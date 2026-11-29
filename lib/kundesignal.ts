@@ -92,3 +92,12 @@ export function underVurdering(m: Metode) {
   const sisteBf = [...m.h].reverse().find((h) => h.f === 'bf');
   return !(sisteBf && ['avsluttet', 'ikke-oppdrag'].includes(sisteBf.s));
 }
+
+/** Det som er aktuelt for et selskap akkurat nå: sakslister, åpne blåreseptsaker og metoder under vurdering. */
+export function kundeSignaler(s: Selskap, acc: AccessData) {
+  return {
+    saksliste: sakslisteTreff(s, acc),
+    bla: blaresept(s, acc).saker.filter((b) => !b.avsluttet),
+    vurdering: selskapsMetoder(s, acc).filter(([, m]) => underVurdering(m)),
+  };
+}

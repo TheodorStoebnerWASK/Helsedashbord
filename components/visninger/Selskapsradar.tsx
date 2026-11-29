@@ -10,7 +10,8 @@ import { legemiddelNokkel, veienTilNorge, terapiomrade, OMRADE_REKKEFOLGE } from
 import type { AccessData, MarkedData, Metode, Overvakingsliste, Selskap } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
 import { sakslisteTreff, blaresept, konkurrenter, BLA_STATUS_FORKLARING } from '@/lib/kundesignal';
-import { KundeKort, useKunder, STATUS_NAVN, STATUS_FARGE } from './kunder';
+import { useKunder, STATUS_NAVN, STATUS_FARGE, iso } from './kunder';
+import { apneKundekort } from './KundeOversikt';
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rxAv = (s?: string) => { try { return s ? new RegExp(s, 'i') : null; } catch { return null; } };
@@ -227,9 +228,7 @@ export function Selskapsradar() {
             </div>
           </div>
 
-          <Seksjon tittel="Kundestatus og notater">
-            <KundeKort nokkel={s.nokkel} />
-          </Seksjon>
+          <KundeStripe nokkel={s.nokkel} />
 
           <div className="stats kompakt seks">
             <Stat tall={telle('vurdering')} etikett="under vurdering" hint="i Nye metoder nå" />
@@ -372,5 +371,21 @@ export function Selskapsradar() {
         </>
       )}
     </>
+  );
+}
+
+/** Kort kundelinje i radaren: ansvarlig, neste møte og vei videre til kundekortet. */
+function KundeStripe({ nokkel }: { nokkel: string }) {
+  const { data } = useKunder();
+  if (!data?.aktivert) return null;
+  const k = data.kunder[nokkel];
+  const neste = (k?.moter || []).find((m) => m.dato >= iso(new Date()));
+  return (
+    <div className="kunde-stripe">
+      <span>{k?.ansvarlig ? <>Ansvarlig hos WA: <b>{k.ansvarlig}</b></> : <span className="dempet">Ingen ansvarlig hos WA</span>}</span>
+      <span>{neste ? <>Neste møte: <b>{datoKort(neste.dato)}{neste.tid ? ` kl. ${neste.tid}` : ''}</b>, {neste.tema}</> : <span className="dempet">Ingen møter planlagt</span>}</span>
+      <span>{k?.notater?.length ? `${k.notater.length} notater` : <span className="dempet">Ingen notater</span>}</span>
+      <button className="knapp knapp--stille" onClick={() => apneKundekort(nokkel)}>Åpne kundekortet</button>
+    </div>
   );
 }

@@ -22,25 +22,26 @@ import { Access, type AccessVisning } from './visninger/Access';
 import { Marked } from './visninger/Marked';
 import { Selskapsradar } from './visninger/Selskapsradar';
 import { KundeOversikt } from './visninger/KundeOversikt';
+import { Kundekort } from './visninger/Kundekort';
 
 // Seks hovedfaner; de med flere visninger har undervalg. Adressen er #hovedfane/undervalg.
 const FANER = [
   { id: 'oversikt', navn: 'Oversikt', under: [
     { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' }, { id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' },
   ] },
+  { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'politikk', navn: 'Politikk', under: [
     { id: 'sporsmal', navn: 'Spørsmål' }, { id: 'saker', navn: 'Saker og høringer' }, { id: 'innspill', navn: 'Høringsinnspill' }, { id: 'debatter', navn: 'Debatter' },
     { id: 'voteringer', navn: 'Voteringer' }, { id: 'komite', navn: 'Komiteen' }, { id: 'regjeringen', navn: 'Regjeringen' },
+  ] },
+  { id: 'marked', navn: 'Marked', under: [
+    { id: 'selskaper', navn: 'Selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }, { id: 'kommer', navn: 'Kommer til Norge' }, { id: 'pipeline', navn: 'Pipeline' },
   ] },
   { id: 'access', navn: 'Access', under: [
     { id: 'lopet', navn: 'Tilgangsløpet' }, { id: 'beslutning', navn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum' },
     { id: 'ema', navn: 'EMA' }, { id: 'metode', navn: 'Finn metode' }, { id: 'blaresept', navn: 'Blå resept og politikk' },
   ] },
-  { id: 'marked', navn: 'Marked', under: [
-    { id: 'selskaper', navn: 'Selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }, { id: 'kommer', navn: 'Kommer til Norge' }, { id: 'pipeline', navn: 'Pipeline' },
-  ] },
-  { id: 'nyheter', navn: 'Nyheter', under: [] },
-  { id: 'kunder', navn: 'Kunder', under: [{ id: 'kundeoversikt', navn: 'Kundeoversikt' }, { id: 'radar', navn: 'Selskapsradar' }, { id: 'lister', navn: 'Egne søkelister' }] },
+  { id: 'kunder', navn: 'Kunder', under: [{ id: 'kundeoversikt', navn: 'Oversikt og møter' }, { id: 'kundekort', navn: 'Kundekort' }, { id: 'radar', navn: 'Selskapsradar' }, { id: 'lister', navn: 'Egne søkelister' }] },
 ] as const;
 type Hoved = (typeof FANER)[number]['id'];
 export type Visning = Hoved | (typeof FANER)[number]['under'][number]['id'];
@@ -69,8 +70,9 @@ const INTRO: Record<string, string> = {
   blaresept: 'Her kan du følge det politiske løpet for legemidler på blå resept, og hva som skjer på Stortinget og hos etatene.',
   selskaper: 'Her kan du se de største helseselskapene i Norge per sektor, med ansatte, omsetning og resultat. Klikk på et selskap for regnskap, EMA-saker, studier og omtale.',
   nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
-  radar: 'Her kan du velge et selskap og se alt om det samlet: kundestatus og notater, anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
-  kundeoversikt: 'Her ser du selskapene dere har markert som kunde eller prospekt, hva som er aktuelt for hver av dem, og hvilke selskaper som står på kommende sakslister i Nye metoder og har saker om blå resept hos DMP.',
+  radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
+  kundeoversikt: 'Her ser du kundemøtene denne uken og måneden, hvem hos WA som har ansvar for hvilke kunder, og hva som er aktuelt for hver av dem. Velg et navn under «Hvem hos WA» for å se bare dine møter og kunder.',
+  kundekort: 'Her har hvert selskap sitt kundekort: status, ansvarlig hos WA, kontaktperson, møter og notater. Alt deles med teamet og lagres privat.',
   lister: 'Her kan du sette opp egne søkelister, for eksempel for en kunde eller et produkt, og se alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
 };
 
@@ -253,6 +255,7 @@ export default function Dashboard() {
           {hoved === 'marked' && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
           {vis('kundeoversikt') && <KundeOversikt />}
+          {vis('kundekort') && <Kundekort />}
           {vis('radar') && <Selskapsradar />}
           {vis('lister') && <Overvaking />}
         </main>

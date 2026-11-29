@@ -46,6 +46,14 @@ export async function POST(req: Request) {
       if (t) k.notater = [{ id: crypto.randomUUID().slice(0, 8), tekst: t, av, dato: new Date().toISOString() }, ...(k.notater || [])].slice(0, 200);
     }
     if (b.slettNotat) k.notater = (k.notater || []).filter((n) => n.id !== b.slettNotat);
+    if (b.mote) {
+      const m = b.mote;
+      const dato = tekst(m.dato, 10), tid = tekst(m.tid, 5), tema = tekst(m.tema, 300);
+      if (!dato || !/^\d{4}-\d{2}-\d{2}$/.test(dato) || (tid && !/^\d{2}:\d{2}$/.test(tid)) || !tema) return NextResponse.json({ feil: 'Møtet mangler dato eller tema' }, { status: 400 });
+      const ny = { id: tekst(m.id, 12) || crypto.randomUUID().slice(0, 8), dato, tid: tid || undefined, tema, deltakere: tekst(m.deltakere, 200) || undefined, sted: tekst(m.sted, 200) || undefined, av, opprettet: new Date().toISOString() };
+      k.moter = [...(k.moter || []).filter((x) => x.id !== ny.id), ny].sort((a, c) => (a.dato + (a.tid || '')).localeCompare(c.dato + (c.tid || ''))).slice(-300);
+    }
+    if (b.slettMote) k.moter = (k.moter || []).filter((x) => x.id !== b.slettMote);
     k.endret = new Date().toISOString();
     k.endretAv = av;
     data[nokkel] = k;

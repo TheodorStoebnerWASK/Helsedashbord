@@ -147,5 +147,7 @@ export interface BlaResept { kilde: string; hentet: string; status: BlaReseptSak
 // Kundestatus og notater (delt i teamet, lagret i Vercel Blob)
 export type KundeStatus = 'kunde' | 'prospekt' | 'tidligere';
 export interface KundeNotat { id: string; tekst: string; av: string; dato: string }
-export interface KundeInfo { status?: KundeStatus; kontakt?: string; ansvarlig?: string; notater: KundeNotat[]; endret?: string; endretAv?: string }
+/** Møte med et selskap. dato er YYYY-MM-DD, tid er HH:MM. */
+export interface KundeMote { id: string; dato: string; tid?: string; tema: string; deltakere?: string; sted?: string; av: string; opprettet: string }
+export interface KundeInfo { status?: KundeStatus; kontakt?: string; ansvarlig?: string; notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }
 export interface KundeData { aktivert: boolean; kunder: Record<string, KundeInfo>; feil?: string }
