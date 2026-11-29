@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
 import { useLat } from './Innspill';
+import { sendTil } from '../GlobalSok';
 import {
   useKunder, STATUS_NAVN, STATUS_FARGE, alleMoter, periodeGrenser, waPersoner, gjelder, ukeStart, ukenummer, iso,
   MoteDager, NyttMote, IkkeAktivert, type Periode,
@@ -12,12 +13,12 @@ import type { AccessData, KundeStatus, MarkedData, Selskap } from '@/lib/types';
 
 /** Åpner kundekortet for et selskap. */
 export function apneKundekort(nokkel: string) {
-  try { sessionStorage.setItem('kunde-valgt', nokkel); } catch { /* ok */ }
+  sendTil('kunde-valgt', nokkel);
   location.hash = 'kunder/kundekort';
 }
 /** Åpner selskapsradaren (analysen) for et selskap. */
 export function apneProfil(nokkel: string) {
-  try { sessionStorage.setItem('kunde-valgt', nokkel); } catch { /* ok */ }
+  sendTil('kunde-valgt', nokkel);
   location.hash = 'kunder/radar';
 }
 

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
 import { HeatmapChart } from 'echarts/charts';
-import { GridComponent, TooltipComponent } from 'echarts/components';
+import { GridComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { useData, Seksjon, Segment, PartiMerke } from '../felles';
 import { PARTIER, PARTI_REKKEFOLGE } from '@/lib/parti';
@@ -10,7 +10,7 @@ import { FONT, WA, kopierBilde, lastNed, filnavn } from '@/lib/graf';
 import { datoKort, filterNavn } from '@/lib/analyse';
 import type { Votering } from '@/lib/types';
 
-echarts.use([HeatmapChart, GridComponent, TooltipComponent, CanvasRenderer]);
+echarts.use([HeatmapChart, GridComponent, TooltipComponent, VisualMapComponent, CanvasRenderer]);
 
 type Vis = 'likt' | 'for' | 'mot';
 type Type = 'alle' | 'innstilling' | 'forslag';
@@ -113,6 +113,8 @@ export function Voteringer() {
           return `<b>${PARTIER[a]?.kort} × ${PARTIER[b]?.kort}</b><br/>${c.andel} % (${c.treff} av ${c.n} voteringer)<br/><span style="color:${WA.muted}">Klikk for detaljer</span>`;
         },
       },
+      // Heatmap krever visualMap; fargene settes likevel per celle
+      visualMap: { show: false, min: 0, max: 100, dimension: 2, inRange: { color: [SKALA[0], SKALA[SKALA.length - 1]] } },
       series: [{ type: 'heatmap', data: celler, label: { show: true, fontSize: 14, fontFamily: FONT }, emphasis: { itemStyle: { borderColor: WA.ink, borderWidth: 2 } } }],
     }, true);
   // eslint-disable-next-line react-hooks/exhaustive-deps

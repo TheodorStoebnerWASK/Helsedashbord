@@ -1,4 +1,5 @@
 'use client';
+import { useSendt } from '../GlobalSok';
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon } from '../felles';
 import { useLat } from './Innspill';
@@ -17,14 +18,14 @@ export function Kundekort() {
   const [visTidligere, setVisTidligere] = useState(false);
   const selskaper = useMemo(() => [...(marked?.selskaper || [])].sort((a, b) => a.navn.localeCompare(b.navn, 'nb')), [marked]);
 
-  useEffect(() => { try { const v = sessionStorage.getItem('kunde-valgt'); if (v) { setValgt(v); sessionStorage.removeItem('kunde-valgt'); } } catch { /* ok */ } }, []);
+  useSendt('kunde-valgt', setValgt);
   // Standard: første kunde med kommende møte, ellers første kunde, ellers Roche
   useEffect(() => {
     if (valgt || !selskaper.length || !kunder) return;
     const idag = iso(new Date());
     const markerte = selskaper.filter((s) => kunder.kunder[s.nokkel]?.status === 'kunde');
     const medMote = markerte.find((s) => kunder.kunder[s.nokkel].moter?.some((m) => m.dato >= idag));
-    setValgt((medMote || markerte[0] || selskaper.find((x) => /^roche norge/i.test(x.navn)) || selskaper[0]).nokkel);
+    setValgt((v) => v || (medMote || markerte[0] || selskaper.find((x) => /^roche norge/i.test(x.navn)) || selskaper[0]).nokkel);
   }, [selskaper, kunder, valgt]);
 
   if (!marked || !acc || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
@@ -63,6 +64,7 @@ export function Kundekort() {
               <h2>{s.navn} {k?.status && <span className="status-merke" style={{ ['--sf' as string]: STATUS_FARGE[k.status] }}>{STATUS_NAVN[k.status]}</span>}</h2>
               <p className="dempet">{k?.endret ? `Sist endret ${datoKort(k.endret)} av ${k.endretAv}` : 'Ikke registrert som kunde ennå'}</p>
               <p className="kunde-lenker">
+                <a className="knapp" href={`/rapport?selskap=${s.nokkel}`} target="_blank" rel="noreferrer">Selskapsrapport (PDF)</a>
                 <button className="navnlenke" onClick={() => apneProfil(s.nokkel)}>Se analysen i Selskapsradaren</button>
                 {(s.hjemmeside || s.domene) && <a href={`https://${(s.hjemmeside || s.domene)!.replace(/^https?:\/\//, '')}`} target="_blank" rel="noreferrer">Nettsted ↗</a>}
               </p>

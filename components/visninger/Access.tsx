@@ -1,4 +1,5 @@
 'use client';
+import { useSendt } from '../GlobalSok';
 import { useEffect, useMemo, useState } from 'react';
 import { useData, Seksjon, Stat, Segment, Chips, ElementListe } from '../felles';
 import { BLA_STATUS_FORKLARING } from '@/lib/kundesignal';
@@ -275,6 +276,7 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
   const [emaType, setEmaType] = useState<EmaHendelse['type'][]>([]);
   const [emaFlagg, setEmaFlagg] = useState<string[]>([]);
   const [sok, setSok] = useState('');
+  useSendt('metode-sok', setSok);
   const [emaAntall, setEmaAntall] = useState(40);
 
   const beregnet = useMemo(() => {

@@ -23,31 +23,53 @@ import { Marked } from './visninger/Marked';
 import { Selskapsradar } from './visninger/Selskapsradar';
 import { KundeOversikt } from './visninger/KundeOversikt';
 import { Kundekort } from './visninger/Kundekort';
+import { Salgsmuligheter } from './visninger/Salgsmuligheter';
+import { GlobalSok, type SokSide } from './GlobalSok';
 
-// Seks hovedfaner; de med flere visninger har undervalg. Adressen er #hovedfane/undervalg.
+// Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
+// Adressen er #hovedfane/visning.
 const FANER = [
   { id: 'oversikt', navn: 'Oversikt', under: [
-    { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' }, { id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' },
+    { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' },
+    { id: 'temaer', navn: 'Temaer og store endringer', deler: [{ id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'politikk', navn: 'Politikk', under: [
-    { id: 'sporsmal', navn: 'Spørsmål' }, { id: 'saker', navn: 'Saker og høringer' }, { id: 'innspill', navn: 'Høringsinnspill' }, { id: 'debatter', navn: 'Debatter' },
-    { id: 'voteringer', navn: 'Voteringer' }, { id: 'komite', navn: 'Komiteen' }, { id: 'regjeringen', navn: 'Regjeringen' },
+    { id: 'sporsmal', navn: 'Spørsmål' },
+    { id: 'saker', navn: 'Saker og høringer', deler: [{ id: 'saker', navn: 'Saker og høringer' }, { id: 'innspill', navn: 'Høringsinnspill' }] },
+    { id: 'debatter', navn: 'Debatter og voteringer', deler: [{ id: 'debatter', navn: 'Debatter' }, { id: 'voteringer', navn: 'Voteringer' }] },
+    { id: 'komite', navn: 'Komiteen og regjeringen', deler: [{ id: 'komite', navn: 'Komiteen' }, { id: 'regjeringen', navn: 'Regjeringen' }] },
   ] },
   { id: 'marked', navn: 'Marked', under: [
-    { id: 'selskaper', navn: 'Selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }, { id: 'kommer', navn: 'Kommer til Norge' }, { id: 'pipeline', navn: 'Pipeline' },
+    { id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
+    { id: 'kommer', navn: 'Legemidler på vei', deler: [{ id: 'kommer', navn: 'Kommer til Norge' }, { id: 'pipeline', navn: 'Pipeline (fase 3)' }] },
   ] },
   { id: 'access', navn: 'Access', under: [
-    { id: 'lopet', navn: 'Tilgangsløpet' }, { id: 'beslutning', navn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum' },
-    { id: 'ema', navn: 'EMA' }, { id: 'metode', navn: 'Finn metode' }, { id: 'blaresept', navn: 'Blå resept og politikk' },
+    { id: 'lopet', navn: 'Tilgangsløpet' },
+    { id: 'beslutning', navn: 'Nye metoder', deler: [{ id: 'beslutning', navn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum' }, { id: 'metode', navn: 'Finn metode' }] },
+    { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
   ] },
-  { id: 'kunder', navn: 'Kunder', under: [{ id: 'kundeoversikt', navn: 'Oversikt og møter' }, { id: 'kundekort', navn: 'Kundekort' }, { id: 'radar', navn: 'Selskapsradar' }, { id: 'lister', navn: 'Egne søkelister' }] },
+  { id: 'kunder', navn: 'Kunder', under: [
+    { id: 'kundeoversikt', navn: 'Oversikt og møter' }, { id: 'salg', navn: 'Salgsmuligheter' }, { id: 'kundekort', navn: 'Kundekort' },
+    { id: 'radar', navn: 'Selskapsradar', deler: [{ id: 'radar', navn: 'Ett selskap' }, { id: 'lister', navn: 'Egne søkelister' }] },
+  ] },
 ] as const;
 type Hoved = (typeof FANER)[number]['id'];
-export type Visning = Hoved | (typeof FANER)[number]['under'][number]['id'];
-// Hovedfane for hver visning (også gamle adresser som #sporsmal)
-const FORELDER: Record<string, Hoved> = Object.fromEntries(FANER.flatMap((f) => [[f.id, f.id], ...f.under.map((u) => [u.id, f.id])])) as Record<string, Hoved>;
+type UnderValg = (typeof FANER)[number]['under'][number];
+type DelIder<T> = T extends { deler: readonly { id: infer I }[] } ? I : never;
+export type Visning = Hoved | UnderValg['id'] | DelIder<UnderValg>;
+type Gruppe = { id: string; navn: string; deler?: readonly { id: string; navn: string }[] };
+// Visning → hovedfane, og visning → undervalget den hører til
+const FORELDER: Record<string, Hoved> = {};
+const GRUPPE: Record<string, Gruppe> = {};
+for (const f of FANER) {
+  FORELDER[f.id] = f.id;
+  for (const u of f.under as readonly Gruppe[]) { FORELDER[u.id] = f.id; GRUPPE[u.id] = u; for (const d of u.deler || []) { FORELDER[d.id] = f.id; GRUPPE[d.id] = u; } }
+}
 FORELDER.overvaking = 'kunder';
+// Sidene søket øverst kan hoppe til
+const SIDER: SokSide[] = FANER.flatMap((f) => (f.under.length ? (f.under as readonly Gruppe[]).flatMap((u) => (u.deler ? u.deler.map((d) => ({ id: d.id, navn: d.navn, sti: `${f.navn} › ${u.navn}` })) : [{ id: u.id, navn: u.navn, sti: f.navn }])) : [{ id: f.id, navn: f.navn, sti: 'Hovedfane' }]));
+GRUPPE.overvaking = GRUPPE.lister;
 // Faner der de globale filtrene (periode, kategori, søk) gir mening
 const MED_FILTER = new Set<Hoved>(['oversikt', 'politikk', 'nyheter', 'kunder']);
 
@@ -72,6 +94,7 @@ const INTRO: Record<string, string> = {
   nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
   kundeoversikt: 'Her ser du kundemøtene denne uken og måneden, hvem hos WA som har ansvar for hvilke kunder, og hva som er aktuelt for hver av dem. Velg et navn under «Hvem hos WA» for å se bare dine møter og kunder.',
+  salg: 'Her ser du selskaper som har en konkret grunn til å trenge hjelp akkurat nå: legemidler på sakslisten, ikke innført, klokkestopp eller avslag hos DMP, nye godkjenninger i EU og saker som venter på beslutning. De sterkeste og ferskeste grunnene står øverst.',
   kundekort: 'Her har hvert selskap sitt kundekort: status, ansvarlig hos WA, kontaktperson, møter og notater. Alt deles med teamet og lagres privat.',
   lister: 'Her kan du sette opp egne søkelister, for eksempel for en kunde eller et produkt, og se alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
 };
@@ -148,7 +171,7 @@ export default function Dashboard() {
   }, [data, filtre, filtrert, byttFane]);
 
   const aktivFane = FANER.find((f) => f.id === hoved)!;
-  const aktivUnder = under[hoved] || aktivFane.under[0]?.id;
+  const aktivUnder: string = under[hoved] || aktivFane.under[0]?.id || '';
   const vis = (id: string) => (aktivFane.under.length ? aktivUnder === id : hoved === id);
   if (feil) return <div className="laster">{feil}</div>;
   if (!data || !ctx) return <div className="laster"><span className="spinner" /> Laster helsepolitiske data …</div>;
@@ -162,6 +185,7 @@ export default function Dashboard() {
               <img src="/wa-logo.svg" alt="Wergeland/Apenes" width={401} height={26} />
             </a>
             <span className="topp-produkt">WA Helse</span>
+            <GlobalSok sider={SIDER} gaTil={(id) => byttFane(id as Visning)} />
             <div className="topp-hoyre">
               <SamlingKnapp />
               <button className="knapp knapp--naken" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
@@ -179,8 +203,8 @@ export default function Dashboard() {
           {aktivFane.under.length > 0 && (
             <nav className="underfaner" aria-label={`Visninger i ${aktivFane.navn}`}>
               <div className="underfaner-indre">
-                {aktivFane.under.map((u) => (
-                  <button key={u.id} className={aktivUnder === u.id ? 'på' : ''} aria-current={aktivUnder === u.id ? 'page' : undefined} onClick={() => byttFane(u.id)}>
+                {(aktivFane.under as readonly Gruppe[]).map((u) => (
+                  <button key={u.id} className={GRUPPE[aktivUnder] === u ? 'på' : ''} aria-current={GRUPPE[aktivUnder] === u ? 'page' : undefined} onClick={() => byttFane(u.id as Visning)}>
                     {u.navn}
                   </button>
                 ))}
@@ -239,6 +263,11 @@ export default function Dashboard() {
           </div>
         </div>}
         <main className="innhold hoved">
+          {GRUPPE[aktivUnder]?.deler && (
+            <div className="delvelger">
+              <Segment etikett={GRUPPE[aktivUnder].navn} verdi={aktivUnder} sett={(v) => byttFane(v as Visning)} valg={[...GRUPPE[aktivUnder].deler!]} />
+            </div>
+          )}
           {INTRO[aktivUnder || hoved] && <p className="visning-intro">{INTRO[aktivUnder || hoved]}</p>}
           {vis('sammendrag') && <Oversikt gaTil={byttFane} />}
           {vis('kalender') && <Kalender />}
@@ -255,6 +284,7 @@ export default function Dashboard() {
           {hoved === 'marked' && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
           {vis('kundeoversikt') && <KundeOversikt />}
+          {vis('salg') && <Salgsmuligheter />}
           {vis('kundekort') && <Kundekort />}
           {vis('radar') && <Selskapsradar />}
           {vis('lister') && <Overvaking />}
