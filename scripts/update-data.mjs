@@ -103,7 +103,10 @@ for (const sesjon of sesjoner) {
       const tilHod = [q.sporsmal_til_minister_id, q.besvart_av_minister_id, q.rette_vedkommende_minister_id].includes(HOD_MINISTER);
       // Noen interpellasjoner har ikke fått tittel ennå i Stortingets data – lag en forklarende reservetittel
       const tekst = (q.tittel || '').trim() || `${t.navn} nr. ${q.sporsmal_nummer} til ${q.sporsmal_til_minister_tittel} (tittel ikke publisert ennå)`;
-      if (!tilHod && !regler.helse.test(tekst)) continue;
+      // Med i feeden: alle spørsmål til helse- og omsorgsministeren. Til andre statsråder: fra helsekomiteens
+      // medlemmer når de handler om helse, fra andre representanter bare når selve spørsmålet (starten av teksten) gjelder helse.
+      const fraKomite = komiteMedlemmer.includes(q.sporsmal_fra?.id);
+      if (!tilHod && !(fraKomite ? regler.helse.test(tekst) : regler.helse.test(tekst.slice(0, 220)))) continue;
       kandidater.push({
         id: `${t.type}-${q.id}`, type: t.type, typeNavn: t.navn, tittel: tekst.trim(), direkte: tilHod,
         kontekst: tilHod ? undefined : `Stilt til ${q.sporsmal_til_minister_tittel}`,

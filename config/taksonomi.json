@@ -28,7 +28,7 @@
       "navn": "Kreft og onkologi",
       "kategori": "legemidler",
       "ord": [
-        "*kreft",
+        "*(?<!be|av)kreft(?!er\\b|ene\\b)",
         "onkolog",
         "cancer",
         "cellegift",
@@ -2325,7 +2325,7 @@
     ]
   },
   "helseord": [
-    "*helse",
+    "*(?<!dyre|plante|fiske)helse",
     "*sykehus",
     "pasient",
     "\\bleger?\\b",
@@ -2346,7 +2346,7 @@
     "eldreomsorg",
     "tannhelse",
     "tannleg",
-    "*kreft",
+    "*(?<!be|av)kreft(?!er\\b|ene\\b)",
     "ambulanse",
     "folkehelse",
     "*vaksin",
