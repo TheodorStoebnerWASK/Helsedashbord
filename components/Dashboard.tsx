@@ -21,7 +21,7 @@ import { Nyheter } from './visninger/Nyheter';
 import { Access, type AccessVisning } from './visninger/Access';
 import { Marked } from './visninger/Marked';
 import { Selskapsradar } from './visninger/Selskapsradar';
-import { KundeOversikt } from './visninger/KundeOversikt';
+import { KundeOversikt, KundeMoter, KundeListe } from './visninger/KundeOversikt';
 import { Kundekort } from './visninger/Kundekort';
 import { Salgsmuligheter } from './visninger/Salgsmuligheter';
 import { GlobalSok, type SokSide } from './GlobalSok';
@@ -50,8 +50,9 @@ const FANER = [
     { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
   ] },
   { id: 'kunder', navn: 'Kunder', under: [
-    { id: 'kundeoversikt', navn: 'Oversikt og møter' }, { id: 'salg', navn: 'Salgsmuligheter' }, { id: 'kundekort', navn: 'Kundekort' },
-    { id: 'radar', navn: 'Selskapsradar', deler: [{ id: 'radar', navn: 'Ett selskap' }, { id: 'lister', navn: 'Egne søkelister' }] },
+    { id: 'kundeoversikt', navn: 'Aktuelt' }, { id: 'moter', navn: 'Møter' }, { id: 'kundeliste', navn: 'Kunder og ansvar' },
+    { id: 'salg', navn: 'Salgsmuligheter' },
+    { id: 'kundekort', navn: 'Kundekort', deler: [{ id: 'kundekort', navn: 'Kundekort' }, { id: 'radar', navn: 'Analyse' }, { id: 'lister', navn: 'Egne søkelister' }] },
   ] },
 ] as const;
 type Hoved = (typeof FANER)[number]['id'];
@@ -93,7 +94,9 @@ const INTRO: Record<string, string> = {
   selskaper: 'Her kan du se de største helseselskapene i Norge per sektor, med ansatte, omsetning og resultat. Klikk på et selskap for regnskap, EMA-saker, studier og omtale.',
   nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
-  kundeoversikt: 'Her ser du kundemøtene denne uken og måneden, hvem hos WA som har ansvar for hvilke kunder, og hva som er aktuelt for hver av dem. Velg et navn under «Hvem hos WA» for å se bare dine møter og kunder.',
+  kundeoversikt: 'Her ser du hva som skjer med kundenes saker: siste beslutninger i Nye metoder, kommende sakslister, blå resept hos DMP og nytt fra EMA. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.',
+  moter: 'Her ser du kundemøtene denne uken, neste uke og måneden. Legg inn nye møter her eller fra kundekortet.',
+  kundeliste: 'Her ser du alle kunder og prospekter, hvem hos WA som har ansvaret, neste møte og hva som er aktuelt for hver av dem.',
   salg: 'Her ser du selskaper som har en konkret grunn til å trenge hjelp akkurat nå: legemidler på sakslisten, ikke innført, klokkestopp eller avslag hos DMP, nye godkjenninger i EU og saker som venter på beslutning. De sterkeste og ferskeste grunnene står øverst.',
   kundekort: 'Her har hvert selskap sitt kundekort: status, ansvarlig hos WA, kontaktperson, møter og notater. Alt deles med teamet og lagres privat.',
   lister: 'Her kan du sette opp egne søkelister, for eksempel for en kunde eller et produkt, og se alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
@@ -284,6 +287,8 @@ export default function Dashboard() {
           {hoved === 'marked' && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
           {vis('kundeoversikt') && <KundeOversikt />}
+          {vis('moter') && <KundeMoter />}
+          {vis('kundeliste') && <KundeListe />}
           {vis('salg') && <Salgsmuligheter />}
           {vis('kundekort') && <Kundekort />}
           {vis('radar') && <Selskapsradar />}
