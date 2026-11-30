@@ -632,3 +632,8 @@ html:has(.login) { background: var(--surface-inverse); }
   .globalsok { order: 3; flex-basis: 100%; max-width: none; }
   .globalsok-treff { min-width: 0; }
 }
+/* Valgt chip med egen farge (partier, kategorier): lys tone i fargen i stedet for svart */
+.chip.på.farget { background: color-mix(in srgb, var(--cf) 12%, #fff); border-color: var(--cf); color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--cf); }
+.sammenlign-kontroller .velger-gruppe, .sammenlign-valg { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sammenlign-valg { margin-bottom: var(--space-4); }
+.sammenlign-valg .eyebrow, .sammenlign-kontroller .eyebrow { min-width: 0; }

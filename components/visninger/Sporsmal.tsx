@@ -63,7 +63,7 @@ export function Sporsmal() {
   );
 }
 
-export function Sammenligning({ liste, standardDim = 'parti' }: { liste: ReturnType<typeof useData>['filtrert']; standardDim?: Dim }) {
+export function Sammenligning({ liste, standardDim = 'parti', etikett = 'Helsespørsmål', enhet = 'spørsmål' }: { liste: ReturnType<typeof useData>['filtrert']; standardDim?: Dim; etikett?: string; enhet?: string }) {
   const c = useData();
   const { data } = c;
   const [dim, setDim] = useState<Dim>(standardDim);
@@ -88,7 +88,9 @@ export function Sammenligning({ liste, standardDim = 'parti' }: { liste: ReturnT
   }[dim];
   const aktive = dim === 'representant' && !valgt.representant.length ? repValg.slice(0, 4).map((r) => r.id) : valgt[dim];
 
-  const enheter: Enhet[] = aktive.map((id, i) => {
+  // Partier i fast rekkefølge (venstre til høyre), ellers i valgt rekkefølge
+  const sortert = dim === 'parti' ? PARTI_REKKEFOLGE.filter((p) => aktive.includes(p)) : aktive;
+  const enheter: Enhet[] = sortert.map((id, i) => {
     if (dim === 'parti') return { id, navn: PARTIER[id]?.kort || id, farge: partiFarge(id), treff: (e) => !!e.fra && data.personer[e.fra]?.parti === id };
     if (dim === 'representant') return { id, navn: data.personer[id]?.navn || id, farge: SAMMENLIGN_FARGER[i % 6], treff: (e) => e.fra === id };
     if (dim === 'tema') return { id, navn: c.temaNavn(id), farge: SAMMENLIGN_FARGER[i % 6], treff: (e) => e.temaer.includes(id) };
@@ -96,20 +98,27 @@ export function Sammenligning({ liste, standardDim = 'parti' }: { liste: ReturnT
   });
   const dimNavn = { parti: 'partier', representant: 'representanter', tema: 'temaer', kategori: 'kategorier' }[dim];
   const spec = useMemo(() => {
-    const base = { id: `sammenlign-${dim}-${visning}-${aktive.join('_')}`, tittel: `Sammenligning av ${dimNavn}` };
+    const base = { id: `sammenlign-${dim}-${visning}-${aktive.join('_')}`, tittel: `${etikett}: sammenligning av ${dimNavn}` };
     if (visning === 'sesjon' || visning === 'samme')
-      return sammenlignPerSesjon(liste, enheter, c.sesjoner, { ...base, sammePeriode: visning === 'samme', undertittel: visning === 'samme' ? `Antall spørsmål per sesjon, like mange dager inn i hver sesjon` : 'Antall spørsmål per sesjon' });
-    return sammenlignOverTid(liste, enheter, { ...base, kumulativ: visning === 'kumulativ', undertittel: visning === 'kumulativ' ? 'Kumulativt antall spørsmål' : 'Antall spørsmål per måned' });
+      return sammenlignPerSesjon(liste, enheter, c.sesjoner, { ...base, enhet, sammePeriode: visning === 'samme', undertittel: visning === 'samme' ? `Antall ${enhet} per sesjon, like mange dager inn i hver sesjon` : `Antall ${enhet} per sesjon` });
+    return sammenlignOverTid(liste, enheter, { ...base, kumulativ: visning === 'kumulativ', undertittel: visning === 'kumulativ' ? `Kumulativt antall ${enhet}` : `Antall ${enhet} per måned` });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liste, dim, visning, aktive.join(','), data]);
 
   return (
     <Seksjon tittel="Sammenlign">
       <div className="sammenlign-kontroller">
-        <Segment etikett="Sammenlign" verdi={dim} sett={setDim} valg={[{ id: 'parti', navn: 'Partier' }, { id: 'representant', navn: 'Representanter' }, { id: 'tema', navn: 'Temaer' }, { id: 'kategori', navn: 'Kategorier' }]} />
-        <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'tid', navn: 'Per måned' }, { id: 'kumulativ', navn: 'Kumulativt' }, { id: 'sesjon', navn: 'Per sesjon' }, { id: 'samme', navn: 'Samme periode i fjor' }]} />
+        <div className="velger-gruppe"><span className="eyebrow">Sammenlign</span>
+          <Segment etikett="Sammenlign" verdi={dim} sett={setDim} valg={[{ id: 'parti', navn: 'Partier' }, { id: 'representant', navn: 'Representanter' }, { id: 'tema', navn: 'Temaer' }, { id: 'kategori', navn: 'Kategorier' }]} />
+        </div>
+        <div className="velger-gruppe"><span className="eyebrow">Vis</span>
+          <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'tid', navn: 'Per måned' }, { id: 'kumulativ', navn: 'Kumulativt' }, { id: 'sesjon', navn: 'Per sesjon' }, { id: 'samme', navn: 'Samme periode i fjor' }]} />
+        </div>
       </div>
-      <Chips valg={valg} valgt={aktive} sett={(v) => setValgt({ ...valgt, [dim]: v })} maks={dim === 'parti' || dim === 'kategori' ? 10 : 6} farge={dim === 'parti' ? partiFarge : dim === 'kategori' ? c.katFarge : undefined} />
+      <div className="sammenlign-valg">
+        <span className="eyebrow">Velg {dimNavn} <span className="dempet">({aktive.length} av maks {dim === 'parti' || dim === 'kategori' ? 10 : 6})</span></span>
+        <Chips valg={valg} valgt={aktive} sett={(v) => setValgt({ ...valgt, [dim]: v })} maks={dim === 'parti' || dim === 'kategori' ? 10 : 6} farge={dim === 'parti' ? partiFarge : dim === 'kategori' ? c.katFarge : undefined} />
+      </div>
       <Graf spec={spec} hoyde={340} />
     </Seksjon>
   );

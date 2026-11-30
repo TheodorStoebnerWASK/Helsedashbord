@@ -130,7 +130,8 @@ export function Chips<T extends string>({
         return (
           <button
             key={v.id}
-            className={`chip${på ? ' på' : ''}`}
+            className={`chip${på ? ' på' : ''}${på && farge ? ' farget' : ''}`}
+            style={på && farge ? { ['--cf' as string]: farge(v.id) } : undefined}
             aria-pressed={på}
             onClick={() => sett(på ? valgt.filter((x) => x !== v.id) : maks && valgt.length >= maks ? [...valgt.slice(1), v.id] : [...valgt, v.id])}
           >

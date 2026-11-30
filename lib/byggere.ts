@@ -91,18 +91,29 @@ export function sammenlignOverTid(liste: Element[], enheter: Enhet[], o: { titte
 /** Sammenligning per sesjon (grupperte stolper). «Samme periode» sammenligner like mange dager inn i hver sesjon. */
 export function sammenlignPerSesjon(
   liste: Element[], enheter: Enhet[], sesjoner: string[],
-  o: { tittel: string; undertittel?: string; id: string; sammePeriode?: boolean },
+  o: { tittel: string; undertittel?: string; id: string; sammePeriode?: boolean; enhet?: string },
 ): GrafSpec {
   const grense = o.sammePeriode ? dagISesjon(new Date().toISOString()) : Infinity;
   const l = liste.filter((e) => e.dato && dagISesjon(e.dato) <= grense);
-  const farger = ['#9C988D', '#0A0A0A', '#3D99C7']; // forrige sesjon grå, inneværende svart
+  // Hver enhet beholder sin egen farge: eldste sesjon lysest, inneværende i full farge
+  const n = sesjoner.length;
+  const tone = (hex: string, lys: number) => {
+    const h = hex.replace('#', ''); if (h.length !== 6) return hex;
+    const k = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).map((v) => Math.round(v + (255 - v) * lys));
+    return '#' + k.map((v) => v.toString(16).padStart(2, '0')).join('');
+  };
   return {
-    id: o.id, tittel: o.tittel, undertittel: o.undertittel, form: 'stolpe',
+    id: o.id, tittel: o.tittel, form: 'stolpe', skjulLegende: true, enhet: o.enhet,
+    undertittel: [o.undertittel, n > 1 ? `Lys stolpe: ${sesjoner.slice(0, -1).map(sesjonKort).join(', ')}. Mørk stolpe: ${sesjonKort(sesjoner[n - 1])}` : null].filter(Boolean).join(' · '),
     kategorier: enheter.map((e) => e.navn),
-    serier: sesjoner.map((s, i) => ({
-      navn: sesjonKort(s) + (o.sammePeriode ? ' (samme periode)' : ''),
-      farge: farger[i % farger.length],
-      data: enheter.map((en) => l.filter((e) => e.sesjon === s && en.treff(e)).length),
-    })),
+    serier: sesjoner.map((s, i) => {
+      const lys = n > 1 ? ((n - 1 - i) / n) * 0.75 : 0;
+      return {
+        navn: `Sesjonen ${sesjonKort(s)}${o.sammePeriode ? ' (samme periode)' : ''}`,
+        farge: tone('#4A4843', lys),
+        fargerPerPunkt: enheter.map((en) => tone(en.farge, lys)),
+        data: enheter.map((en) => l.filter((e) => e.sesjon === s && en.treff(e)).length),
+      };
+    }),
   };
 }

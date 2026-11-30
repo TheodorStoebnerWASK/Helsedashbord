@@ -20,6 +20,7 @@ export interface GrafSpec {
   kategoriStil?: ('dempet' | null)[]; // kursiv og grå tekst, f.eks. representanter utenfor helsekomiteen
   serier: Serie[];
   enhet?: string;
+  skjulLegende?: boolean; // når undertittelen forklarer fargene selv
 }
 
 export const WA = {
@@ -44,7 +45,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
   const liggende = spec.form === 'liggende';
   const linje = spec.form === 'linje';
   const flere = spec.serier.length > 1;
-  const visVerdier = !spec.stablet && !linje && spec.kategorier.length <= 24 && !flere;
+  const visVerdier = !spec.stablet && !linje && spec.kategorier.length * spec.serier.length <= 24;
   // Med verdier på stolpene er verdiaksen overflødig: renere graf, særlig i presentasjoner
   const skjulVerdiakse = visVerdier && liggende;
   const enhet = spec.enhet ? ' ' + spec.enhet : '';
@@ -91,8 +92,8 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
     textStyle: { fontFamily: FONT },
     color: spec.serier.map((s) => s.farge || WA.blue),
     // Logoer på aksen måles ikke av ECharts, så de får fast plass til venstre
-    grid: { left: spec.kategoriBilder && liggende ? 64 : 4, right: visVerdier ? 44 : 16, top: flere ? 44 : 12, bottom: spec.kategoriBilder && !liggende ? 36 : 4, containLabel: true },
-    legend: flere ? { top: 0, left: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 18, textStyle: { color: WA.ink2, fontFamily: FONT, fontSize: 12 } } : undefined,
+    grid: { left: spec.kategoriBilder && liggende ? 64 : 4, right: visVerdier ? 44 : 16, top: flere && !spec.skjulLegende ? 44 : 16, bottom: spec.kategoriBilder && !liggende ? 36 : 4, containLabel: true },
+    legend: flere && !spec.skjulLegende ? { top: 0, left: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 18, textStyle: { color: WA.ink2, fontFamily: FONT, fontSize: 12 } } : undefined,
     tooltip: {
       trigger: 'axis',
       confine: true,

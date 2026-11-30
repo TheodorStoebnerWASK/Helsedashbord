@@ -87,7 +87,7 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
             </ul>
           )}
         </Seksjon>
-        <Seksjon tittel="Mest aktive siste 90 dager" hoyre={<span className="dempet liten-tekst">Spørsmål om helse</span>}>
+        <Seksjon tittel="Flest helsespørsmål siste 90 dager" hoyre={<span className="dempet liten-tekst">Antall spørsmål om helse</span>}>
           <ol className="toppliste">
             {t.aktive.map(([id, n]) => (
               <li key={id} className={data.komite.medlemmer.includes(id) ? '' : 'utenfor-komite'}><PersonLenke id={id} /><span className="tall">{n}</span></li>

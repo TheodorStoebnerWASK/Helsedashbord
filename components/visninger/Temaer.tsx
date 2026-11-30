@@ -50,7 +50,7 @@ export function Temaer({ valgt, setValgt }: { valgt: string | null; setValgt: (t
           </div>
         </Seksjon>
       ))}
-      <Sammenligning liste={filtrert} standardDim="tema" />
+      <Sammenligning liste={filtrert} standardDim="tema" etikett="Helsepolitikken" enhet="spørsmål, saker og høringer" />
       <p className="dempet liten-tekst">Tre nivåer: kategori → tema → undertema. Antall = spørsmål, saker, høringer og regjeringsdokumenter der temaet er blant de tre viktigste. Under hvert tema står de største undertemaene; klikk på et tema for å se og filtrere på alle undertemaene. Endring sammenligner siste 90 dager med de 90 dagene før. Temaene redigeres i <code>config/taksonomi.json</code>.</p>
     </>
   );
@@ -104,7 +104,7 @@ function TemaDetalj({ id, startUndertema, tilbake }: { id: string; startUndertem
           <ElementListe liste={liste} />
         </Seksjon>
         <aside>
-          <Seksjon tittel="Mest aktive">
+          <Seksjon tittel="Flest spørsmål om temaet">
             <ol className="toppliste">{aktive.map(([pid, n]) => <li key={pid}><PersonLenke id={pid} /><span className="tall">{n}</span></li>)}</ol>
           </Seksjon>
           {stikkord.length > 0 && (
