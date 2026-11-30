@@ -142,6 +142,7 @@ export async function hentSelskaper(cfg, cache, { rot, logg = console.log }) {
         bransje: e.naeringskode1 ? `${e.naeringskode1.kode} ${e.naeringskode1.beskrivelse}` : undefined,
         kommune: e.forretningsadresse?.kommune || e.beliggenhetsadresse?.kommune, stiftet: e.stiftelsesdato,
         hjemmeside: e.hjemmeside, slettet: e.slettedato || undefined,
+        formaal: (e.vedtektsfestetFormaal || e.aktivitet || []).join(' ').replace(/\s+/g, ' ').trim() || undefined,
       });
       const r = await json(`${BRREG}/regnskapsregisteret/regnskap/${s.orgnr}`);
       const regnskap = (r || []).map(lesRegnskap).filter((y) => y.aar).sort((a, b) => b.aar - a.aar);

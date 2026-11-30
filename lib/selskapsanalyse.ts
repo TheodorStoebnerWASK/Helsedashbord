@@ -90,7 +90,7 @@ export function analyserSelskap(s: Selskap, acc: AccessData, opts: { nyheter?: N
       anl.push({ type: 'Ikke innført', farge: '#E5402A', dato: x.dato, vekt: 3, navn: x.navn, tekst: `ble ikke innført ${datoKort(x.dato)} (${x.id}). Selskapet kan komme tilbake med nytt pristilbud eller ny dokumentasjon, og kan trenge hjelp med en ny runde.` });
     }
     if (x.fase === 'vurdering' && x.bestilt && x.bestilt >= dagerFra(-730)) {
-      anl.push({ type: 'Venter på beslutning', farge: '#2F86B8', dato: x.bestilt, vekt: 2, navn: x.navn, tekst: `metodevurdering bestilt ${datoKort(x.bestilt)}, ${mndSiden(x.bestilt)} måneder siden (${x.id}).${nesteMote ? ` Neste møte i Beslutningsforum er ${datoKort(nesteMote)}.` : ''}` });
+      anl.push({ type: 'Venter på beslutning', farge: '#2F86B8', dato: x.bestilt, vekt: 2, navn: x.navn, tekst: `metodevurdering bestilt ${datoKort(x.bestilt)}, ${mndSiden(x.bestilt)} ${mndSiden(x.bestilt) === 1 ? "måned" : "måneder"} siden (${x.id}).${nesteMote ? ` Neste møte i Beslutningsforum er ${datoKort(nesteMote)}.` : ''}` });
     }
   }
   for (const e of ema.filter((e) => e.dato >= aarSiden && (e.type === 'godkjent' || e.type === 'opinion'))) {
