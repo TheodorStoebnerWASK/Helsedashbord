@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main # alltid nyeste main, også når kjøringen har ventet i kø bak en annen
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -43,4 +45,11 @@ jobs:
           git add data/ public/logo/
           if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
           git commit -m "Oppdater data $(date -u +'%Y-%m-%d %H:%M') UTC"
-          git push
+          # Hvis noen andre har lastet opp i mellomtiden: legg våre data oppå (nyeste data vinner) og prøv igjen
+          for i in 1 2 3 4; do
+            git push && exit 0
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1
