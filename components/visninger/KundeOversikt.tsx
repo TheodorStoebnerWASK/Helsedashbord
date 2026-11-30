@@ -8,7 +8,7 @@ import {
   MoteDager, NyttMote, IkkeAktivert, type Periode,
 } from './kunder';
 import { datoKort } from '@/lib/analyse';
-import { rxAv, kommendeSakslister, kundeSignaler, BLA_STATUS_FORKLARING } from '@/lib/kundesignal';
+import { rxAv, kommendeSakslister, kundeSignaler } from '@/lib/kundesignal';
 import { delTittel } from '@/lib/selskapsanalyse';
 import type { AccessData, KundeData, KundeStatus, MarkedData, Selskap } from '@/lib/types';
 
@@ -84,7 +84,19 @@ const BF: Record<string, { navn: string; farge: string }> = {
   'ikke-oppdrag': { navn: 'Ikke oppdrag', farge: '#8A877F' }, avsluttet: { navn: 'Avsluttet', farge: '#8A877F' }, utsatt: { navn: 'Utsatt', farge: '#DDA21A' },
   opprettholdt: { navn: 'Opprettholdt', farge: '#8A877F' }, orientering: { navn: 'Orientering', farge: '#8A877F' }, annet: { navn: 'Annet', farge: '#8A877F' },
 };
-const EMA_NAVN: Record<string, string> = { opinion: 'Positiv CHMP-opinion', godkjent: 'Godkjent i EU', avslag: 'Avslag', trukket: 'Søknad trukket' };
+const EMA_MERKE: Record<string, { navn: string; farge: string }> = {
+  godkjent: { navn: 'Godkjent i EU', farge: '#2E9E6E' }, opinion: { navn: 'Positiv CHMP', farge: '#8A5AB0' },
+  avslag: { navn: 'Avslag', farge: '#E5402A' }, trukket: { navn: 'Trukket', farge: '#8A877F' },
+};
+const BLA_MERKE = (status?: string) =>
+  /§2|forhåndsgodkjent/i.test(status || '') ? { navn: 'Innvilget', farge: '#2E9E6E' }
+  : /avslag/i.test(status || '') ? { navn: 'Avslag', farge: '#E5402A' }
+  : /§3|individuell/i.test(status || '') ? { navn: 'Individuell stønad', farge: '#DDA21A' }
+  : /ferdigstilt/i.test(status || '') ? { navn: 'Ferdig vurdert', farge: '#3D99C7' }
+  : { navn: status || 'Avsluttet', farge: '#8A877F' };
+type Kilde = 'bsf' | 'bf' | 'ema' | 'bla';
+interface BeslRad { merke: { navn: string; farge: string }; navn: string; tekst: string; url?: string; s?: Selskap; firma: string; ekstra: string }
+interface BeslGruppe { id: string; tittel: string; lenke?: { href: string; tekst: string }; rader: BeslRad[] }
 
 /**
  * Aktuelt: det som skjer med kundenes saker. Siste beslutninger i Nye metoder, kommende sakslister,
@@ -96,8 +108,9 @@ export function KundeOversikt() {
   const { data: kunder } = useKunder();
   const [person, setPerson] = usePerson();
   const [utvalg, setUtvalg] = useState<'mine' | 'alle' | ''>('');
-  const [forum, setForum] = useState<'bsf' | 'bf'>('bsf');
+  const [kilde, setKilde] = useState<Kilde>('bsf');
   const [antallMoter, setAntallMoter] = useState(3);
+  const [alleSaker, setAlleSaker] = useState(false);
   const finnSelskap = useFinnSelskap(marked, acc);
   const idag = iso(new Date());
 
@@ -113,19 +126,45 @@ export function KundeOversikt() {
   const statusAv = (s?: Selskap) => (s ? kunder?.kunder[s.nokkel]?.status : undefined);
   const tell = (s?: Selskap) => !bare || (!!s && folger.has(s.nokkel));
 
-  // Beslutninger siste seks måneder, møte for møte, med selskapet koblet på
-  const beslutninger = useMemo(() => {
-    if (!acc) return [];
+  // Siste seks måneder fra alle fire kilder, gruppert per møte (Nye metoder) eller per måned (EMA, DMP)
+  const alleGrupper = useMemo(() => {
+    const ut: Record<Kilde, BeslGruppe[]> = { bsf: [], bf: [], ema: [], bla: [] };
+    if (!acc) return ut;
     const fra = dagerFra(-183);
-    const moter = (forum === 'bsf' ? acc.beslutningsforum : acc.bestillerforum) || [];
-    return moter.filter((m) => m.dato >= fra && m.saker?.length).sort((a, b) => b.dato.localeCompare(a.dato)).map((m) => ({
-      dato: m.dato, protokoll: m.dokumenter.protokoll,
-      saker: m.saker!.map((x) => {
-        const metode = acc.metoder?.[x.ider[0]];
-        return { ...x, s: finnSelskap(metode?.selskap, /\(([^)]+)\)/.exec(x.tittel)?.[1]), metodeSelskap: metode?.selskap };
-      }),
-    }));
-  }, [acc, forum, finnSelskap]);
+    for (const k of ['bsf', 'bf'] as const) {
+      const moter = (k === 'bsf' ? acc.beslutningsforum : acc.bestillerforum) || [];
+      ut[k] = moter.filter((m) => m.dato >= fra && m.saker?.length).sort((a, b) => b.dato.localeCompare(a.dato)).map((m) => ({
+        id: m.dato, tittel: `${k === 'bsf' ? 'Beslutningsforum' : 'Bestillerforum'} ${datoKort(m.dato)}`,
+        lenke: m.dokumenter.protokoll ? { href: m.dokumenter.protokoll, tekst: 'Protokoll (PDF)' } : undefined,
+        rader: m.saker!.map((x) => {
+          const metode = acc.metoder?.[x.ider[0]];
+          const { navn, indikasjon } = delTittel(x.tittel);
+          return {
+            merke: (k === 'bsf' ? BSF : BF)[x.status] || BF.annet, navn, tekst: indikasjon,
+            url: `https://www.nyemetoder.no/metoder/${x.ider[0].toLowerCase()}/`,
+            s: finnSelskap(metode?.selskap, /\(([^)]+)\)/.exec(x.tittel)?.[1]), firma: metode?.selskap || 'Selskap ikke oppgitt', ekstra: x.ider.join(', '),
+          };
+        }),
+      }));
+    }
+    const perMaaned = (rader: (BeslRad & { dato: string })[], navn: string) => {
+      const g = new Map<string, BeslRad[]>();
+      for (const r of rader.sort((a, b) => b.dato.localeCompare(a.dato))) g.set(r.dato.slice(0, 7), [...(g.get(r.dato.slice(0, 7)) || []), r]);
+      return [...g].map(([m, r]) => ({ id: m, tittel: `${navn}, ${new Date(m + '-15').toLocaleDateString('nb-NO', { month: 'long', year: 'numeric' })}`, rader: r }));
+    };
+    ut.ema = perMaaned((acc.ema || []).filter((e) => e.dato >= fra && !e.generisk).map((e) => ({
+      dato: e.dato, merke: EMA_MERKE[e.type], navn: e.navn, url: e.url,
+      tekst: [e.virkestoff, e.omrade.slice(0, 2).join(', ')].filter(Boolean).join(' · '),
+      s: finnSelskap(e.innehaver), firma: e.innehaver || '',
+      ekstra: `${datoKort(e.dato)}${e.orphan ? ' · orphan' : ''}${e.biotilsvarende ? ' · biotilsvarende' : ''} · ${e.nm?.length ? `i Nye metoder (${e.nm.join(', ')})` : 'ikke i Nye metoder ennå'}`,
+    })), 'EMA');
+    ut.bla = perMaaned((acc.blaresept?.status || []).filter((b) => b.avsluttet && b.avsluttet >= fra).map((b) => ({
+      dato: b.avsluttet!, merke: BLA_MERKE(b.status), navn: b.preparat, tekst: [b.sykdom, b.indikasjon].filter(Boolean).join(' · '),
+      s: finnSelskap(b.firma, b.preparat), firma: b.firma || '',
+      ekstra: `${datoKort(b.avsluttet!)}${b.dager ? ` · ${b.dager} dager hos DMP` : ''}`,
+    })), 'Blå resept');
+    return ut;
+  }, [acc, finnSelskap]);
 
   const kommende = useMemo(() => (acc ? kommendeSakslister(acc) : []), [acc]);
   const moter = useMemo(() => alleMoter(kunder), [kunder]);
@@ -135,18 +174,25 @@ export function KundeOversikt() {
   const [fra, til] = periodeGrenser(helg() ? 'nesteuke' : 'uke');
   const ukensMoter = moter.filter((m) => m.dato >= fra && m.dato <= til && m.dato >= idag && gjelder(person, m.deltakere, m.ansvarlig));
 
-  const visBeslutninger = beslutninger.map((m) => ({ ...m, saker: m.saker.filter((x) => tell(x.s)) })).filter((m) => m.saker.length);
+  const filtrer = (g: BeslGruppe[]) => g.map((x) => ({ ...x, rader: x.rader.filter((r) => tell(r.s)) })).filter((x) => x.rader.length);
+  const grupper = filtrer(alleGrupper[kilde]);
+  const antall = (k: Kilde) => filtrer(alleGrupper[k]).reduce((n, g) => n + g.rader.length, 0);
+  const visGrupper = grupper.length ? (bare ? grupper : grupper.slice(0, 3)) : bare ? alleGrupper[kilde].slice(0, 1) : [];
   const sakslister = kommende.map(({ forum: f, mote }) => ({
     forum: f, mote,
     saker: mote.sakslisteSaker!.map((x) => ({ ...x, s: finnSelskap(acc.metoder?.[x.ider[0]]?.selskap, /\(([^)]+)\)/.exec(x.tittel)?.[1]) })).filter((x) => tell(x.s)),
   })).filter((x) => x.saker.length);
-  const bla = (acc.blaresept?.status || []).map((b) => ({ b, s: finnSelskap(b.firma, b.preparat) }))
-    .filter(({ b, s }) => tell(s) && (!b.avsluttet || b.avsluttet >= dagerFra(-183)))
-    .sort((a, b) => Number(!!a.b.avsluttet) - Number(!!b.b.avsluttet) || (b.b.avsluttet || b.b.akseptert || '').localeCompare(a.b.avsluttet || a.b.akseptert || ''));
-  const ema = (acc.ema || []).filter((e) => e.dato >= dagerFra(-120)).map((e) => ({ e, s: finnSelskap(e.innehaver) })).filter(({ s }) => (bare ? tell(s) : !!s));
-  const antBesl = visBeslutninger.reduce((n, m) => n + m.saker.length, 0);
+  const aapneBla = (acc.blaresept?.status || []).filter((b) => !b.avsluttet).map((b) => ({ b, s: finnSelskap(b.firma, b.preparat) }))
+    .filter(({ s }) => tell(s))
+    .sort((a, b) => Number(b.b.status === 'Klokkestopp') - Number(a.b.status === 'Klokkestopp') || (b.b.dager || 0) - (a.b.dager || 0));
   const antSaksliste = sakslister.reduce((n, x) => n + x.saker.length, 0);
   const hvem = bare ? (person ? `${person}s kunder og prospekter` : 'kunder og prospekter') : 'alle selskaper';
+  const KILDER: { id: Kilde; navn: string }[] = [
+    { id: 'bsf', navn: `Beslutningsforum (${antall('bsf')})` }, { id: 'bf', navn: `Bestillerforum (${antall('bf')})` },
+    { id: 'ema', navn: `EMA (${antall('ema')})` }, { id: 'bla', navn: `Blå resept (${antall('bla')})` },
+  ];
+  const tomTekst: Record<Kilde, string> = { bsf: 'beslutninger i Beslutningsforum', bf: 'saker i Bestillerforum', ema: 'nytt fra EMA', bla: 'avgjorte blåreseptsaker hos DMP' };
+  const fullside: Record<Kilde, [string, string]> = { bsf: ['#access/beslutning', 'Access › Nye metoder'], bf: ['#access/bestilling', 'Access › Nye metoder'], ema: ['#access/ema', 'Access › EMA'], bla: ['#access/blaresept', 'Access › Blå resept'] };
 
   return (
     <>
@@ -182,94 +228,80 @@ export function KundeOversikt() {
       )}
 
       <div className="stats kompakt">
-        <Stat tall={antBesl} etikett={forum === 'bsf' ? 'beslutninger i Beslutningsforum' : 'saker i Bestillerforum'} hint={`siste seks måneder, ${hvem}`} />
+        <Stat tall={antall('bsf')} etikett="beslutninger i Beslutningsforum" hint={`siste seks måneder, ${hvem}`} />
         <Stat tall={antSaksliste} etikett="saker på kommende sakslister" hint={hvem} />
-        <Stat tall={bla.filter((x) => !x.b.avsluttet).length} etikett="åpne blåreseptsaker hos DMP" hint={hvem} />
-        <Stat tall={ema.length} etikett="nytt fra EMA" hint={`siste fire måneder, ${hvem}`} />
+        <Stat tall={aapneBla.length} etikett="åpne blåreseptsaker hos DMP" hint={`${aapneBla.filter((x) => x.b.status === 'Klokkestopp').length} med klokkestopp`} />
+        <Stat tall={antall('ema')} etikett="nytt fra EMA" hint={`siste seks måneder, ${hvem}`} />
       </div>
 
-      <Seksjon
-        tittel={forum === 'bsf' ? 'Siste beslutninger i Nye metoder' : 'Siste bestillinger i Nye metoder'}
-        hoyre={<Segment etikett="Forum" verdi={forum} sett={setForum} valg={[{ id: 'bsf', navn: 'Beslutningsforum' }, { id: 'bf', navn: 'Bestillerforum' }]} />}
-      >
-        {visBeslutninger.length === 0 && (
-          <p className="tomt">Ingen {forum === 'bsf' ? 'beslutninger' : 'saker i Bestillerforum'} for {hvem} de siste seks månedene.{bare && beslutninger.length ? ' Her er det siste møtet for alle selskaper:' : ''}</p>
-        )}
-        {(visBeslutninger.length ? visBeslutninger.slice(0, bare ? 99 : 3) : bare ? beslutninger.slice(0, 1) : []).map((m) => (
-          <div key={m.dato} className="besl-mote">
-            <h4>{forum === 'bsf' ? 'Beslutningsforum' : 'Bestillerforum'} {datoKort(m.dato)} <span className="dempet">({m.saker.length})</span> {m.protokoll && <a className="lenkeknapp liten" href={m.protokoll} target="_blank" rel="noreferrer">Protokoll (PDF)</a>}</h4>
-            <ul className="besl-liste">
-              {m.saker.map((x, i) => {
-                const st = (forum === 'bsf' ? BSF : BF)[x.status] || BF.annet;
-                const { navn, indikasjon } = delTittel(x.tittel);
-                const kst = statusAv(x.s);
-                return (
-                  <li key={i} className={kst === 'kunde' || kst === 'prospekt' ? 'uthevet' : ''}>
-                    <span className="besl-merke" style={{ ['--bf' as string]: st.farge }}>{st.navn}</span>
-                    <div>
-                      <a href={`https://www.nyemetoder.no/metoder/${x.ider[0].toLowerCase()}/`} target="_blank" rel="noreferrer"><b>{navn}</b></a> <span className="liten-tekst">{indikasjon.slice(0, 170)}{indikasjon.length > 170 ? ' …' : ''}</span>
-                      <div className="liten-tekst dempet">{x.s ? <SelskapNavn s={x.s} status={kst} liten /> : x.metodeSelskap || 'Selskap ikke oppgitt'} · {x.ider.join(', ')}</div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-        {!bare && visBeslutninger.length > 3 && <p className="dempet liten-tekst">Viser de tre siste møtene. Alle møter finner du under <a href="#access/beslutning">Access › Nye metoder</a>.</p>}
-      </Seksjon>
+      <div className="rutenett-sidepanel">
+        <Seksjon tittel="Siste beslutninger">
+          <div className="lokale-filtre"><Segment etikett="Kilde" verdi={kilde} sett={setKilde} valg={KILDER} /></div>
+          {grupper.length === 0 && (
+            <p className="tomt">Ingen {tomTekst[kilde]} for {hvem} de siste seks månedene.{bare && alleGrupper[kilde].length ? ' Her er det siste for alle selskaper:' : ''}</p>
+          )}
+          {visGrupper.map((g) => (
+            <div key={g.id} className="besl-mote">
+              <h4>{g.tittel} <span className="dempet">({g.rader.length})</span> {g.lenke && <a className="lenkeknapp liten" href={g.lenke.href} target="_blank" rel="noreferrer">{g.lenke.tekst}</a>}</h4>
+              <ul className="besl-liste">
+                {g.rader.map((r, i) => {
+                  const kst = statusAv(r.s);
+                  return (
+                    <li key={i} className={kst === 'kunde' || kst === 'prospekt' ? 'uthevet' : ''}>
+                      <span className="besl-merke" style={{ ['--bf' as string]: r.merke.farge }}>{r.merke.navn}</span>
+                      <div>
+                        {r.url ? <a href={r.url} target="_blank" rel="noreferrer"><b>{r.navn}</b></a> : <b>{r.navn}</b>} <span className="liten-tekst">{r.tekst.slice(0, 170)}{r.tekst.length > 170 ? ' …' : ''}</span>
+                        <div className="liten-tekst dempet">{r.s ? <SelskapNavn s={r.s} status={kst} liten /> : r.firma} · {r.ekstra}</div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+          {grupper.length > visGrupper.length && <p className="dempet liten-tekst">Viser de tre siste. Alt finner du under <a href={fullside[kilde][0]}>{fullside[kilde][1]}</a>.</p>}
+        </Seksjon>
 
-      <div className="rutenett-2">
-        <Seksjon tittel="Kommende sakslister">
-          {sakslister.length === 0 ? (
-            <p className="tomt">
-              {kommende.length ? `Ingen saker for ${hvem} på sakslistene som er publisert.` : 'Ingen sakslister for kommende møter er publisert ennå. De kommer cirka en uke før møtet'}
-              {!kommende.length && acc.moteplan?.beslutningsforum.find((d) => d >= idag) ? ` (neste møte i Beslutningsforum ${datoKort(acc.moteplan.beslutningsforum.find((d) => d >= idag)!)}).` : !kommende.length ? '.' : ''}
-            </p>
-          ) : sakslister.map(({ forum: f, mote, saker }) => (
-            <div key={f + mote.dato} className="mote">
-              <h4>{f} {datoKort(mote.dato)} {mote.dokumenter.saksliste && <a className="lenkeknapp liten" href={mote.dokumenter.saksliste} target="_blank" rel="noreferrer">Saksliste (PDF)</a>}</h4>
-              <ul className="kortliste">{saker.map((x, i) => {
-                const st = statusAv(x.s);
+        <div>
+          <Seksjon tittel={`Blå resept hos DMP (${aapneBla.length} åpne)`}>
+            {aapneBla.length === 0 ? <p className="tomt">Ingen åpne saker for {hvem}.</p> : (
+              <ul className="kortliste">{aapneBla.slice(0, bare ? 99 : 15).map(({ b, s }, i) => {
+                const st = statusAv(s);
                 return (
-                  <li key={i} className={st === 'kunde' || st === 'prospekt' ? 'uthevet' : ''}>
-                    <b>{x.ider.join(', ')}</b> {x.tittel.slice(0, 160)}{x.tittel.length > 160 ? ' …' : ''}
-                    {x.s && <div><SelskapNavn s={x.s} status={st} liten /></div>}
+                  <li key={i} className={`${st === 'kunde' || st === 'prospekt' ? 'uthevet ' : ''}signal ${b.status === 'Klokkestopp' ? 'oransje' : 'bla'}`}>
+                    <b>{b.preparat}</b> · {b.sykdom} · <em>{b.status}</em>
+                    <div className="dempet liten-tekst">{s ? <SelskapNavn s={s} status={st} liten /> : b.firma}{b.dager ? ` · ${b.dager} dager hos DMP` : ''}</div>
                   </li>
                 );
               })}</ul>
-            </div>
-          ))}
-        </Seksjon>
-        <Seksjon tittel="Blå resept hos DMP">
-          {bla.length === 0 ? <p className="tomt">Ingen åpne eller nylig avgjorte saker for {hvem}.</p> : (
-            <ul className="kortliste">{bla.slice(0, 30).map(({ b, s }, i) => {
-              const st = statusAv(s);
-              return (
-                <li key={i} className={st === 'kunde' || st === 'prospekt' ? 'uthevet' : ''}>
-                  <b>{b.preparat}</b> · {b.sykdom} · <em>{b.status}</em>{b.avsluttet ? ` ${datoKort(b.avsluttet)}` : ''}
-                  <div className="dempet liten-tekst">{s ? <SelskapNavn s={s} status={st} liten /> : b.firma}{BLA_STATUS_FORKLARING[b.status || ''] ? ` · ${BLA_STATUS_FORKLARING[b.status || '']}` : ''}{b.dager ? ` · ${b.dager} dager hos DMP` : ''}</div>
-                </li>
-              );
-            })}</ul>
-          )}
-          {acc.blaresept && <p className="dempet liten-tekst">Åpne saker og saker avgjort siste seks måneder. Kilde: <a href={acc.blaresept.kilde} target="_blank" rel="noreferrer">DMPs saksbehandlingsstatus</a>. Klokkestopp betyr at DMP venter på firmaet.</p>}
-        </Seksjon>
+            )}
+            {!bare && aapneBla.length > 15 && <p className="dempet liten-tekst">Viser 15 av {aapneBla.length}. Alle under <a href="#access/blaresept">Access › Blå resept</a>.</p>}
+            {acc.blaresept && <p className="dempet liten-tekst">Klokkestopp betyr at DMP venter på svar fra firmaet. Kilde: <a href={acc.blaresept.kilde} target="_blank" rel="noreferrer">DMP</a>. Avgjorte saker ligger under «Blå resept» i Siste beslutninger.</p>}
+          </Seksjon>
+          <Seksjon tittel="Kommende sakslister">
+            {sakslister.length === 0 ? (
+              <p className="tomt">
+                {kommende.length ? `Ingen saker for ${hvem} på sakslistene som er publisert.` : 'Ingen sakslister for kommende møter er publisert ennå. De kommer cirka en uke før møtet'}
+                {!kommende.length && acc.moteplan?.beslutningsforum.find((d) => d >= idag) ? ` (neste møte i Beslutningsforum ${datoKort(acc.moteplan.beslutningsforum.find((d) => d >= idag)!)}).` : !kommende.length ? '.' : ''}
+              </p>
+            ) : sakslister.map(({ forum: f, mote, saker }) => (
+              <div key={f + mote.dato} className="mote">
+                <h4>{f} {datoKort(mote.dato)} {mote.dokumenter.saksliste && <a className="lenkeknapp liten" href={mote.dokumenter.saksliste} target="_blank" rel="noreferrer">Saksliste (PDF)</a>}</h4>
+                <ul className="kortliste">{(bare || alleSaker ? saker : [...saker].sort((p, q) => Number(!!statusAv(q.s)) - Number(!!statusAv(p.s))).slice(0, 5)).map((x, i) => {
+                  const st = statusAv(x.s);
+                  return (
+                    <li key={i} className={st === 'kunde' || st === 'prospekt' ? 'uthevet' : ''}>
+                      <b>{x.ider.join(', ')}</b> {x.tittel.slice(0, 140)}{x.tittel.length > 140 ? ' …' : ''}
+                      {x.s && <div><SelskapNavn s={x.s} status={st} liten /></div>}
+                    </li>
+                  );
+                })}</ul>
+                {!bare && !alleSaker && saker.length > 5 && <button className="lenkeknapp" onClick={() => setAlleSaker(true)}>Vis alle {saker.length} sakene</button>}
+              </div>
+            ))}
+          </Seksjon>
+        </div>
       </div>
-
-      <Seksjon tittel="Nytt fra EMA">
-        {ema.length === 0 ? <p className="tomt">Ingenting fra EMA for {hvem} de siste fire månedene.</p> : (
-          <ul className="kortliste">{ema.slice(0, 20).map(({ e, s }, i) => {
-            const st = statusAv(s);
-            return (
-              <li key={i} className={st === 'kunde' || st === 'prospekt' ? 'uthevet' : ''}>
-                <b>{datoKort(e.dato)}</b> {e.url ? <a href={e.url} target="_blank" rel="noreferrer"><b>{e.navn}</b></a> : <b>{e.navn}</b>} ({e.virkestoff}): {EMA_NAVN[e.type]?.toLowerCase()}{e.omrade.length ? `, ${e.omrade.slice(0, 2).join(', ')}` : ''}
-                <div className="dempet liten-tekst">{s ? <SelskapNavn s={s} status={st} liten /> : e.innehaver}{e.nm?.length ? ` · i Nye metoder (${e.nm.join(', ')})` : ' · ikke i Nye metoder ennå'}</div>
-              </li>
-            );
-          })}</ul>
-        )}
-      </Seksjon>
     </>
   );
 }
