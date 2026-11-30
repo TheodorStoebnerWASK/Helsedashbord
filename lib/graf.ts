@@ -37,16 +37,24 @@ export const WA = {
 export const FONT = '"DM Sans", system-ui, sans-serif';
 const STANDARD_KILDE = 'Kilde: Stortinget (data.stortinget.no) og regjeringen.no. Bearbeidet av Wergeland Apenes.';
 
+const tall = (v: unknown) => (typeof v === 'number' ? v.toLocaleString('nb-NO') : String(v ?? ''));
+const prikk = (f: string) => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${f};margin-right:8px;vertical-align:-1px"></span>`;
+
 export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
   const liggende = spec.form === 'liggende';
   const linje = spec.form === 'linje';
   const flere = spec.serier.length > 1;
   const visVerdier = !spec.stablet && !linje && spec.kategorier.length <= 24 && !flere;
+  // Med verdier på stolpene er verdiaksen overflødig: renere graf, særlig i presentasjoner
+  const skjulVerdiakse = visVerdier && liggende;
+  const enhet = spec.enhet ? ' ' + spec.enhet : '';
+  const langeEtiketter = Math.max(0, ...spec.kategorier.map((k) => k.length)) > 7;
   const verdiAkse = {
     type: 'value' as const,
     minInterval: 1,
-    axisLabel: { color: WA.muted, fontFamily: FONT, fontSize: 11 },
-    splitLine: { lineStyle: { color: WA.line, width: 1 } },
+    show: !skjulVerdiakse,
+    axisLabel: { color: WA.muted, fontFamily: FONT, fontSize: 11, formatter: (v: number) => v.toLocaleString('nb-NO') },
+    splitLine: { lineStyle: { color: WA.line, width: 1, type: [3, 3] as number[] } },
     axisLine: { show: false },
     axisTick: { show: false },
   };
@@ -55,9 +63,11 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
     data: spec.kategorier,
     inverse: liggende,
     axisLabel: {
-      color: WA.ink2, fontFamily: FONT, fontSize: 12, interval: 0,
-      width: liggende ? 170 : undefined, overflow: 'truncate' as const,
-      rotate: !liggende && !linje && spec.kategorier.length > 8 ? 35 : 0,
+      color: WA.ink2, fontFamily: FONT, fontSize: 12, margin: 10,
+      // Korte etiketter (f.eks. måneder) står rett og tynnes ut ved behov; lange skråstilles
+      interval: !liggende && !linje && langeEtiketter === false && spec.kategorier.length > 12 ? ('auto' as const) : 0,
+      width: liggende ? 190 : undefined, overflow: 'truncate' as const,
+      rotate: !liggende && !linje && spec.kategorier.length > 8 && langeEtiketter ? 35 : 0,
       hideOverlap: linje,
       ...(spec.kategoriBilder || spec.kategoriStil ? {
         formatter: (v: string, i: number) => {
@@ -71,54 +81,120 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
         },
       } : {}),
     },
-    axisLine: { lineStyle: { color: WA.ink } },
+    // Liggende stolper trenger ingen akselinje; stående og linjer får en tynn grunnlinje
+    axisLine: { show: !liggende, lineStyle: { color: WA.ink2, width: 1 } },
     axisTick: { show: false },
   };
   return {
-    animationDuration: 400,
+    animationDuration: 500,
+    animationEasing: 'cubicOut',
     textStyle: { fontFamily: FONT },
     color: spec.serier.map((s) => s.farge || WA.blue),
     // Logoer på aksen måles ikke av ECharts, så de får fast plass til venstre
-    grid: { left: spec.kategoriBilder && liggende ? 64 : 8, right: visVerdier ? 36 : 16, top: flere ? 40 : 16, bottom: spec.kategoriBilder && !liggende ? 36 : 8, containLabel: true },
-    legend: flere ? { top: 0, left: 0, icon: 'roundRect', itemWidth: 12, itemHeight: 12, textStyle: { color: WA.ink2, fontFamily: FONT, fontSize: 12 } } : undefined,
+    grid: { left: spec.kategoriBilder && liggende ? 64 : 4, right: visVerdier ? 44 : 16, top: flere ? 44 : 12, bottom: spec.kategoriBilder && !liggende ? 36 : 4, containLabel: true },
+    legend: flere ? { top: 0, left: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 18, textStyle: { color: WA.ink2, fontFamily: FONT, fontSize: 12 } } : undefined,
     tooltip: {
       trigger: 'axis',
-      axisPointer: { type: linje ? 'line' : 'shadow', shadowStyle: { color: 'rgba(10,10,10,0.04)' }, lineStyle: { color: WA.muted } },
-      backgroundColor: '#fff', borderColor: WA.line, textStyle: { color: WA.ink, fontFamily: FONT, fontSize: 12 },
-      valueFormatter: (v) => `${v}${spec.enhet ? ' ' + spec.enhet : ''}`,
+      confine: true,
+      axisPointer: { type: linje ? 'line' : 'shadow', shadowStyle: { color: 'rgba(10,10,10,0.04)' }, lineStyle: { color: WA.muted, type: [3, 3] } },
+      backgroundColor: '#fff', borderColor: WA.line, borderWidth: 1, padding: [10, 12],
+      extraCssText: 'box-shadow:0 6px 24px rgba(10,10,10,.10);border-radius:4px;',
+      textStyle: { color: WA.ink, fontFamily: FONT, fontSize: 12 },
+      formatter: (ps: unknown) => {
+        const liste = (Array.isArray(ps) ? ps : [ps]) as { axisValue?: string; name: string; seriesName: string; value: number; color: string }[];
+        const synlige = liste.filter((p) => p.value !== 0 || liste.length === 1);
+        const rader = synlige.map((p) => `<div style="display:flex;justify-content:space-between;gap:18px;line-height:1.7">${flere ? `<span>${prikk(p.color)}${p.seriesName}</span>` : `<span>${prikk(p.color)}${spec.tittel.split(':')[0]}</span>`}<b style="font-weight:600">${tall(p.value)}${enhet}</b></div>`);
+        const sum = spec.stablet && synlige.length > 1 ? `<div style="display:flex;justify-content:space-between;gap:18px;border-top:1px solid ${WA.line};margin-top:4px;padding-top:4px"><span>Totalt</span><b style="font-weight:600">${tall(synlige.reduce((a, p) => a + (Number(p.value) || 0), 0))}${enhet}</b></div>` : '';
+        return `<div style="font-weight:600;margin-bottom:4px">${liste[0]?.axisValue ?? liste[0]?.name ?? ''}</div>${rader.join('')}${sum}`;
+      },
     },
     xAxis: liggende ? verdiAkse : katAkse,
     yAxis: liggende ? katAkse : verdiAkse,
     series: spec.serier.map((s, si) => {
       const sisteStabel = si === spec.serier.length - 1;
-      const radius = spec.stablet && !sisteStabel ? 0 : liggende ? [0, 4, 4, 0] : [4, 4, 0, 0];
+      const radius = spec.stablet && !sisteStabel ? 0 : liggende ? [0, 3, 3, 0] : [3, 3, 0, 0];
       if (linje) {
+        const farge = /^#[0-9a-f]{6}$/i.test(s.farge || '') ? s.farge! : WA.blue;
         return {
-          type: 'line', name: s.navn, data: s.data, smooth: false, symbol: 'circle', symbolSize: 7, showSymbol: s.data.length <= 30,
-          lineStyle: { width: 2, color: s.farge }, itemStyle: { color: s.farge, borderColor: '#fff', borderWidth: 2 },
+          type: 'line', name: s.navn, data: s.data, smooth: 0.15, symbol: 'circle', symbolSize: 8, showSymbol: s.data.length <= 14,
+          lineStyle: { width: 2, color: farge }, itemStyle: { color: farge, borderColor: '#fff', borderWidth: 2 },
+          // Én serie: svak fyll under linjen
+          areaStyle: flere ? undefined : { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: farge + '33' }, { offset: 1, color: farge + '00' }] } },
           emphasis: { focus: 'series' },
           endLabel: flere && spec.serier.length <= 4 ? { show: true, formatter: '{a}', color: WA.ink2, fontFamily: FONT, fontSize: 11 } : undefined,
         };
       }
       return {
-        type: 'bar', name: s.navn, stack: spec.stablet ? 'total' : undefined, barMaxWidth: liggende ? 22 : 36, barGap: '12%',
+        type: 'bar', name: s.navn, stack: spec.stablet ? 'total' : undefined, barMaxWidth: liggende ? 20 : 34, barGap: '16%', barCategoryGap: liggende ? '32%' : '28%',
         data: s.data.map((v, i) => ({ value: v, itemStyle: { color: s.fargerPerPunkt?.[i] || s.farge, borderRadius: radius } })),
+        // 2 px hvit luft mellom stablede segmenter
         itemStyle: spec.stablet ? { borderColor: '#fff', borderWidth: 1 } : undefined,
-        label: visVerdier ? { show: true, position: liggende ? 'right' : 'top', color: WA.ink2, fontFamily: FONT, fontSize: 11 } : undefined,
-        emphasis: { focus: flere ? 'series' : 'none' },
+        label: visVerdier ? { show: true, position: liggende ? 'right' : 'top', distance: 6, color: WA.ink, fontFamily: FONT, fontSize: 12, fontWeight: 500, formatter: (p: { value: number }) => tall(p.value) } : undefined,
+        emphasis: { focus: flere ? 'series' : 'none', itemStyle: { opacity: 0.85 } },
       };
     }) as EChartsOption['series'],
   };
 }
 
 // ---------- PNG ----------
+function brytLinjer(ctx: CanvasRenderingContext2D, tekst: string, bredde: number) {
+  const ord = tekst.split(' '); const linjer: string[] = []; let l = '';
+  for (const o of ord) { const t = l ? `${l} ${o}` : o; if (ctx.measureText(t).width > bredde && l) { linjer.push(l); l = o; } else l = t; }
+  if (l) linjer.push(l);
+  return linjer;
+}
+async function lastBilde(src: string) { const img = new Image(); img.src = src; await img.decode(); return img; }
+
+/**
+ * PNG klar for presentasjon: tittel, undertittel, grafen, kilde og WA-logo på hvit bakgrunn.
+ * grafUrl er grafen tegnet med pixelRatio = skala.
+ */
+export async function lagPresentasjonsPng(spec: GrafSpec, grafUrl: string, grafBredde: number, grafHoyde: number, skala = 2) {
+  await Promise.all([document.fonts?.load('300 30px "Source Serif 4"'), document.fonts?.load('400 15px "DM Sans"'), document.fonts?.load('300 12px "DM Sans"')].map((p) => p?.catch(() => null)));
+  const pad = 44, bredde = Math.max(grafBredde, 640) + pad * 2;
+  const maal = document.createElement('canvas').getContext('2d')!;
+  maal.font = '300 30px "Source Serif 4", Georgia, serif';
+  const tittel = brytLinjer(maal, spec.tittel, bredde - pad * 2);
+  maal.font = '400 15px "DM Sans", sans-serif';
+  const under = spec.undertittel ? brytLinjer(maal, spec.undertittel, bredde - pad * 2) : [];
+  maal.font = '300 12px "DM Sans", sans-serif';
+  const kilde = brytLinjer(maal, spec.kilde || STANDARD_KILDE, bredde - pad * 2 - 190);
+  const topp = pad + tittel.length * 38 + (under.length ? 6 + under.length * 22 : 0) + 22;
+  const bunn = 30 + kilde.length * 17 + pad;
+  const hoyde = topp + grafHoyde + bunn;
+  const c = document.createElement('canvas');
+  c.width = bredde * skala; c.height = hoyde * skala;
+  const ctx = c.getContext('2d')!;
+  ctx.scale(skala, skala);
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, bredde, hoyde);
+  let y = pad;
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = WA.ink; ctx.font = '300 30px "Source Serif 4", Georgia, serif';
+  for (const l of tittel) { ctx.fillText(l, pad, y); y += 38; }
+  ctx.fillStyle = WA.ink2; ctx.font = '400 15px "DM Sans", sans-serif';
+  if (under.length) { y += 6; for (const l of under) { ctx.fillText(l, pad, y); y += 22; } }
+  const graf = await lastBilde(grafUrl);
+  ctx.drawImage(graf, pad, topp, grafBredde, grafHoyde);
+  y = topp + grafHoyde + 22;
+  ctx.fillStyle = WA.line; ctx.fillRect(pad, y, bredde - pad * 2, 1);
+  y += 12;
+  ctx.fillStyle = WA.muted; ctx.font = '300 12px "DM Sans", sans-serif';
+  for (const [i, l] of kilde.entries()) ctx.fillText(l, pad, y + i * 17);
+  try {
+    const logo = await lastBilde('/wa-logo.svg');
+    const lb = 160, lh = (lb * logo.naturalHeight) / logo.naturalWidth || 10;
+    ctx.drawImage(logo, bredde - pad - lb, y + 1, lb, lh);
+  } catch { /* uten logo */ }
+  return c.toDataURL('image/png');
+}
+
 export async function dataUrlTilBlob(url: string) {
   return (await fetch(url)).blob();
 }
 
-export async function kopierBilde(dataUrl: string) {
-  const blob = await dataUrlTilBlob(dataUrl);
-  await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+export async function kopierBilde(dataUrl: string | Promise<string>) {
+  // Safari krever at ClipboardItem får et løfte direkte i klikket
+  await navigator.clipboard.write([new ClipboardItem({ 'image/png': Promise.resolve(dataUrl).then(dataUrlTilBlob) })]);
 }
 
 export function lastNed(dataUrl: string, filnavn: string) {

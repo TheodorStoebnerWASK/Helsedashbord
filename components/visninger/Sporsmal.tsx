@@ -29,14 +29,14 @@ export function Sporsmal() {
   ), [filtrert, typer, kunKomite, andre, partier, data]);
 
   const utvalg = [
-    typer.length < 3 ? typer.map((t) => TYPE_NAVN[t]).join(', ') : 'Alle spørsmålstyper',
+    typer.length < 3 ? typer.map((t) => TYPE_NAVN[t]).join(', ') : 'Skriftlige spørsmål, spørretimen og interpellasjoner',
     filterNavn(c.filtre.sesjon, data),
     kunKomite ? 'kun komiteens medlemmer' : null,
   ].filter(Boolean).join(' · ');
 
   const sParti = useMemo(() => perParti(liste, c, { id: `sp-parti-${etterKat}`, tittel: 'Helsespørsmål per parti', undertittel: utvalg, etterKategori: etterKat }), [liste, c, utvalg, etterKat]);
-  const sRep = useMemo(() => perRepresentant(liste, c, { id: 'sp-rep', tittel: 'Mest aktive representanter', undertittel: utvalg, topp: 20 }), [liste, c, utvalg]);
-  const sTema = useMemo(() => perTema(liste, c, { id: 'sp-tema', tittel: 'Spørsmål per tema', undertittel: utvalg, topp: 22 }), [liste, c, utvalg]);
+  const sRep = useMemo(() => perRepresentant(liste, c, { id: 'sp-rep', tittel: 'Mest aktive representanter i helsespørsmål', undertittel: utvalg, topp: 20 }), [liste, c, utvalg]);
+  const sTema = useMemo(() => perTema(liste, c, { id: 'sp-tema', tittel: 'Helsespørsmål per tema', undertittel: utvalg, topp: 22 }), [liste, c, utvalg]);
 
   return (
     <>

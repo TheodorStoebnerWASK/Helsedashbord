@@ -4,7 +4,7 @@ import * as echarts from 'echarts/core';
 import { BarChart, LineChart } from 'echarts/charts';
 import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
-import { lagEchartsOpsjon, kopierBilde, lastNed, lagPowerPoint, filnavn, type GrafSpec } from '@/lib/graf';
+import { lagEchartsOpsjon, kopierBilde, lastNed, lagPowerPoint, lagPresentasjonsPng, filnavn, type GrafSpec } from '@/lib/graf';
 import { useSamling } from './Samling';
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer]);
@@ -32,7 +32,8 @@ export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: numb
   }, [spec]);
 
   const vis = (m: string) => { setMelding(m); setTimeout(() => setMelding(''), 2200); };
-  const png = () => inst.current!.getDataURL({ type: 'png', pixelRatio: 3, backgroundColor: '#FFFFFF' });
+  // PNG med tittel, kilde og WA-logo, klar til å limes inn i en presentasjon
+  const png = () => lagPresentasjonsPng(spec, inst.current!.getDataURL({ type: 'png', pixelRatio: 3, backgroundColor: '#FFFFFF' }), inst.current!.getWidth(), inst.current!.getHeight(), 3);
   const tom = spec.serier.every((s) => s.data.every((v) => !v));
 
   return (
@@ -44,9 +45,10 @@ export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: numb
         </div>
         <div className="graf-verktoy" role="toolbar" aria-label="Eksporter graf">
           <button title="Kopier som bilde og lim rett inn i PowerPoint" onClick={async () => {
-            try { await kopierBilde(png()); vis('Kopiert. Lim inn i PowerPoint'); } catch { lastNed(png(), `${filnavn(spec.tittel)}.png`); vis('Lastet ned som PNG'); }
+            const bilde = png();
+            try { await kopierBilde(bilde); vis('Kopiert. Lim inn i PowerPoint'); } catch { lastNed(await bilde, `${filnavn(spec.tittel)}.png`); vis('Lastet ned som PNG'); }
           }}>Kopier</button>
-          <button title="Last ned PNG i høy oppløsning" onClick={() => lastNed(png(), `${filnavn(spec.tittel)}.png`)}>PNG</button>
+          <button title="Last ned PNG i høy oppløsning" onClick={async () => lastNed(await png(), `${filnavn(spec.tittel)}.png`)}>PNG</button>
           <button title="Last ned som redigerbar PowerPoint-graf" onClick={async () => { vis('Lager PowerPoint …'); await lagPowerPoint([spec], spec.tittel); vis('PowerPoint lastet ned'); }}>PPT</button>
           <button
             title="Legg til i samlet presentasjon"
