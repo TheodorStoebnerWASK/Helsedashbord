@@ -7,6 +7,7 @@ import { useKunder, STATUS_NAVN, iso } from './visninger/kunder';
 import { analyserSelskap, FASER, mill, mndSiden, sokenavn } from '@/lib/selskapsanalyse';
 import { BLA_STATUS_FORKLARING } from '@/lib/kundesignal';
 import { lagOrdRegex, treffI } from '@/lib/ord';
+import { sykdomsomrader, politikkOmOmrader } from '@/lib/sykdom';
 import { datoKort } from '@/lib/analyse';
 import type { AccessData, Data, MarkedData } from '@/lib/types';
 
@@ -30,6 +31,13 @@ export function Rapport() {
     return data.elementer.filter((e) => (e.dato || '') >= fra && treffI(`${e.tittel} ${e.fullTittel || ''} ${e.beskrivelse || ''}`, rx).length)
       .sort((a, b) => (b.dato || '').localeCompare(a.dato || '')).slice(0, 12);
   }, [r, data]);
+  // Politikere nevner sjelden legemiddelnavnet: finn også spørsmål og saker om de samme sykdommene
+  const omrader = useMemo(() => (r ? sykdomsomrader(r) : []), [r]);
+  const omradePolitikk = useMemo(() => {
+    if (!data || !omrader.length) return { liste: [], totalt: 0 };
+    const fra = new Date(Date.now() - 2 * 365 * 86400000).toISOString().slice(0, 10);
+    return politikkOmOmrader(data.elementer, omrader, fra, new Set(politikk.map((e) => e.id)));
+  }, [data, omrader, politikk]);
 
   const klar = !!(s && r && data && nyheterLastet && kunder);
   useEffect(() => { if (klar && s) document.title = `${sokenavn(s)} · selskapsrapport WA Helse ${iso(new Date())}`; }, [klar, s]);
@@ -142,8 +150,24 @@ export function Rapport() {
 
       <section>
         <h2>Politikk: Stortinget og regjeringen siste to år</h2>
-        {politikk.length === 0 ? <p className="dempet">Fant ingen saker, spørsmål eller høringer som nevner selskapet eller legemidlene.</p> : (
+        <h3>Nevner selskapet eller legemidlene</h3>
+        {politikk.length === 0 ? <p className="dempet">Ingen saker, spørsmål eller høringer nevner selskapet eller legemidlene ved navn. Det er vanlig: politikerne spør heller om sykdommen.</p> : (
           <ul>{politikk.map((e) => <li key={e.id}><span className="dempet">{datoKort(e.dato)} · {TYPE_NAVN[e.type] || e.type}:</span> {e.url ? <a href={e.url}>{e.tittel}</a> : e.tittel}</li>)}</ul>
+        )}
+        {omrader.length > 0 && (
+          <>
+            <h3>Om de samme sykdomsområdene: {omrader.map((o) => o.navn.toLowerCase()).join(', ')}</h3>
+            {omradePolitikk.liste.length === 0 ? <p className="dempet">Ingen spørsmål, saker eller høringer om disse sykdomsområdene de siste to årene.</p> : (
+              <>
+                <ul>{omradePolitikk.liste.map(({ e, omrade }) => (
+                  <li key={e.id}>
+                    <span className="dempet">{datoKort(e.dato)} · {TYPE_NAVN[e.type] || e.type}{e.fra && data?.personer[e.fra] ? ` fra ${data.personer[e.fra].navn}${data.personer[e.fra].parti ? ` (${data.personer[e.fra].parti})` : ''}` : ''} · <b>{omrade}</b>:</span> {e.url ? <a href={e.url}>{e.tittel}</a> : e.tittel}
+                  </li>
+                ))}</ul>
+                <p className="dempet liten-tekst">Viser {omradePolitikk.liste.length} av {omradePolitikk.totalt} treff. Sykdomsområdene er hentet fra selskapets metoder i Nye metoder, EMA, blå resept og studier.</p>
+              </>
+            )}
+          </>
         )}
       </section>
 
