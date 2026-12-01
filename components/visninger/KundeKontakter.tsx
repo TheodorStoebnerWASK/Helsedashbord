@@ -155,22 +155,26 @@ export function Kontaktinfo() {
   );
 }
 
-export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Aktuell', kontaktet: 'I kontakt', mote: 'Møte avtalt', tilbud: 'Tilbud sendt', vunnet: 'Kunde', 'ikke-na': 'Ikke nå / nei' };
-export const FASE_FARGE: Record<PitchFase, string> = { aktuell: '#8A877F', kontaktet: '#2F86B8', mote: '#C77D1A', tilbud: '#7A4FB0', vunnet: '#2E9E6E', 'ikke-na': '#B4B0A6' };
+export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Skal ta kontakt', kontaktet: 'Kontaktet', mote: 'Møte avtalt', avholdt: 'Møte avholdt', tilbud: 'Tilbud sendt', vunnet: 'Kunde', vent: 'På vent', 'ikke-na': 'Avslag' };
+export const FASE_FARGE: Record<PitchFase, string> = { aktuell: '#8A877F', kontaktet: '#2F86B8', mote: '#C77D1A', avholdt: '#B0601A', tilbud: '#7A4FB0', vunnet: '#2E9E6E', vent: '#9A8F5C', 'ikke-na': '#B4B0A6' };
 const FASER = Object.keys(FASE_NAVN) as PitchFase[];
 const dagerSiden = (d?: string) => (d ? Math.floor((Date.now() - new Date(d + 'T12:00').getTime()) / 864e5) : null);
 
-/** Datofelt som lagrer først når datoen er hel (år fra 2000), etter en kort pause eller når man forlater feltet. */
+/** Datofelt som lagrer først når datoen er hel (år fra 2000). Tomt felt vises som en diskret knapp, ikke «dd.mm.åååå». */
 function DatoFelt({ verdi, lagre }: { verdi?: string; lagre: (v: string) => void }) {
   const [lokal, setLokal] = useState(verdi || '');
+  const [apen, setApen] = useState(false);
   const tid = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const felt = useRef<HTMLInputElement>(null);
   useEffect(() => { setLokal(verdi || ''); }, [verdi]);
+  useEffect(() => { if (apen) { felt.current?.focus(); try { felt.current?.showPicker?.(); } catch { /* ikke støttet */ } } }, [apen]);
   const gyldig = (v: string) => v === '' || (/^\d{4}-\d{2}-\d{2}$/.test(v) && Number(v.slice(0, 4)) >= 2000 && Number(v.slice(0, 4)) < 2100);
   const send = (v: string) => { clearTimeout(tid.current); if (gyldig(v) && v !== (verdi || '')) lagre(v); };
+  if (!lokal && !apen) return <button type="button" className="dato-tom" title="Legg inn dato" onClick={() => setApen(true)}>+ dato</button>;
   return (
     <span className="dato-felt">
-      <input type="date" value={lokal} onChange={(e) => { const v = e.target.value; setLokal(v); clearTimeout(tid.current); tid.current = setTimeout(() => send(v), 900); }}
-        onBlur={() => send(lokal)} />
+      <input ref={felt} type="date" value={lokal} onChange={(e) => { const v = e.target.value; setLokal(v); clearTimeout(tid.current); tid.current = setTimeout(() => send(v), 900); }}
+        onBlur={() => { send(lokal); setApen(false); }} />
       {lokal && <button type="button" className="fjern liten" title="Fjern dato" aria-label="Fjern dato" onClick={() => { setLokal(''); send(''); }}>×</button>}
     </span>
   );
@@ -262,7 +266,7 @@ export function Pitch() {
 
   const neste = (k: KundeInfo) => (k.moter || []).find((m) => m.dato >= idag)?.dato;
   const iListen = alle.filter((s) => iPitch(kunder.kunder[s.nokkel])).map((s) => ({ s, k: kunder.kunder[s.nokkel] }));
-  const erAktiv = (k: KundeInfo) => k.status !== 'tidligere' && k.fase !== 'ikke-na';
+  const erAktiv = (k: KundeInfo) => k.status !== 'tidligere' && k.fase !== 'ikke-na' && k.fase !== 'vent';
   const grunnlag = filter === 'selskaper' ? alle.map((s) => ({ s, k: kunder.kunder[s.nokkel] || ({} as KundeInfo) })) : iListen;
   const sektorer = [...marked.sektorer, { id: 'egen', navn: 'Egne selskaper og organisasjoner' }];
   const rader = grunnlag.filter(({ s, k }) => (filter === 'selskaper' || filter === 'alle' || (filter === 'aktive' ? erAktiv(k) : k.status === filter))
@@ -300,7 +304,7 @@ export function Pitch() {
       </div>
       <div className="stats kompakt">
         <Stat tall={aktive.length} etikett="aktive pitcher" />
-        <Stat tall={aktive.filter(({ k }) => k.fase === 'mote' || k.fase === 'tilbud' || (k.avtaltMote && k.avtaltMote >= idag) || neste(k)).length} etikett="med møte eller tilbud" />
+        <Stat tall={aktive.filter(({ k }) => k.fase === 'mote' || k.fase === 'avholdt' || k.fase === 'tilbud' || (k.avtaltMote && k.avtaltMote >= idag) || neste(k)).length} etikett="med møte eller tilbud" />
         <Stat tall={aktive.filter(({ k }) => !k.sistKontakt || (dagerSiden(k.sistKontakt) ?? 0) > 60).length} etikett="ikke kontaktet siste 60 dager" />
         <Stat tall={aktive.filter(({ k }) => !k.ansvarlig).length} etikett="uten ansvarlig" />
       </div>

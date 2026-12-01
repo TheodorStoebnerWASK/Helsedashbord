@@ -2,34 +2,26 @@
 // så ingenting havner i det offentlige repoet. Ruten ligger bak passordet (middleware).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from 'next/server';
-import { lesJson, endreJson } from '@/lib/blobJson';
 import type { KundeInfo, KundeData } from '@/lib/types';
 import { finnTeam } from '@/lib/team';
+import { endreKunder, flyttKunde, kunderAktivert as aktivert, lesKunder, PITCHFELT } from '@/lib/kundeLager';
+import { ryddDubletter } from '@/lib/rydd';
 
 export const dynamic = 'force-dynamic';
-const STI = 'kunder/kunder.json';
 const STATUSER = ['kunde', 'prospekt', 'tidligere', ''];
-const FASER = ['aktuell', 'kontaktet', 'mote', 'tilbud', 'vunnet', 'ikke-na', ''];
-// KUNDER_TESTFIL brukes bare ved lokal testing (ingen Blob-tilgang); i produksjon er den ikke satt.
-const TESTFIL = process.env.NODE_ENV !== 'production' || process.env.KUNDER_TESTFIL_TILLAT ? process.env.KUNDER_TESTFIL : undefined;
-const aktivert = () => !!(TESTFIL || process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-
-async function les(): Promise<{ data: Record<string, KundeInfo>; etag?: string }> {
-  if (TESTFIL) { const fs = await import('node:fs'); return { data: fs.existsSync(TESTFIL) ? JSON.parse(fs.readFileSync(TESTFIL, 'utf8')) : {} }; }
-  const r = await lesJson<Record<string, KundeInfo>>(STI);
-  return { data: r.data || {}, etag: r.etag };
-}
-
+const FASER = ['aktuell', 'kontaktet', 'mote', 'avholdt', 'tilbud', 'vunnet', 'vent', 'ikke-na', ''];
 export async function GET() {
   if (!aktivert()) return NextResponse.json({ aktivert: false, kunder: {} } satisfies KundeData);
-  try { return NextResponse.json({ aktivert: true, kunder: (await les()).data } satisfies KundeData); }
+  try {
+    await ryddDubletter().catch((e) => console.error('Opprydding feilet:', e));
+    return NextResponse.json({ aktivert: true, kunder: await lesKunder() } satisfies KundeData);
+  }
   catch (e) { return NextResponse.json({ aktivert: true, kunder: {}, feil: (e as Error).message.slice(0, 200) } satisfies KundeData, { status: 500 }); }
 }
 
 const tekst = (v: unknown, maks: number) => (typeof v === 'string' ? v.trim().slice(0, maks) : undefined);
 
 const NOKKEL = /^[\w-]{1,60}$/;
-const PITCHFELT = ['status', 'fase', 'ansvarlig', 'sistKontakt', 'avtaltMote', 'kommentar'] as const;
 
 /** Bruker én endring på ett selskap. «tomme» betyr at bare tomme felt fylles (brukes ved import). */
 function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string, tomme = false): string | null {
@@ -73,7 +65,9 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
     if (nytt) {
       const idag = new Date(Date.now() + 36e5).toISOString().slice(0, 10);
       if (!k.status) k.status = 'prospekt';
-      if (!k.fase || k.fase === 'aktuell' || k.fase === 'kontaktet') k.fase = 'mote';
+      // Fremtidig møte: «Møte avtalt». Møte som alt er holdt: «Møte avholdt». Senere faser (tilbud, kunde) beholdes.
+      const tidlig = !k.fase || ['aktuell', 'kontaktet', 'vent', 'mote'].includes(k.fase);
+      if (tidlig) k.fase = dato >= idag ? 'mote' : k.fase === 'mote' && k.avtaltMote && k.avtaltMote >= idag ? 'mote' : 'avholdt';
       if (dato >= idag) { if (!k.avtaltMote || k.avtaltMote < idag || dato < k.avtaltMote) k.avtaltMote = dato; }
       else if (!k.sistKontakt || dato > k.sistKontakt) k.sistKontakt = dato;
       if (ansvarlig) k.ansvarlig = finnTeam(ansvarlig)?.navn || ansvarlig;
@@ -130,17 +124,7 @@ async function skriv(b: Record<string, any>, av: string, nokkel: string | undefi
       // Et eget selskap er lagt inn i markedslisten: flytt pitch, kontakter, møter og notater over til org.nr.
       const til = tekst(b.flyttTil, 60);
       if (!til || !NOKKEL.test(til) || !nokkel!.startsWith('egen-')) throw new Brukerfeil('Ugyldig flytting');
-      const fra = data[nokkel!];
-      if (fra) {
-        const t: KundeInfo = data[til] || { notater: [] };
-        for (const n of PITCHFELT) if (fra[n] && !t[n]) (t as any)[n] = fra[n];
-        t.notater = [...(t.notater || []), ...(fra.notater || [])].sort((a, c) => c.dato.localeCompare(a.dato));
-        t.moter = [...(t.moter || []), ...(fra.moter || [])].sort((a, c) => a.dato.localeCompare(c.dato));
-        t.kontakter = [...(t.kontakter || []), ...(fra.kontakter || []).filter((x) => !(t.kontakter || []).some((y) => y.navn === x.navn))];
-        t.endret = new Date().toISOString(); t.endretAv = av;
-        data[til] = t;
-        delete data[nokkel!];
-      }
+      flyttKunde(data, nokkel!, til, av);
       svar = { ok: true, kunde: null, flyttet: data[til] ?? null };
     } else {
       const k: KundeInfo = data[nokkel!] || { notater: [] };
@@ -152,14 +136,7 @@ async function skriv(b: Record<string, any>, av: string, nokkel: string | undefi
     return svar;
   };
   try {
-    if (TESTFIL) {
-      const fs = await import('node:fs');
-      const data = fs.existsSync(TESTFIL) ? JSON.parse(fs.readFileSync(TESTFIL, 'utf8')) : {};
-      const svar = bruk(data);
-      fs.writeFileSync(TESTFIL, JSON.stringify(data));
-      return NextResponse.json(svar);
-    }
-    return NextResponse.json(await endreJson<Record<string, KundeInfo>, Record<string, unknown>>(STI, {}, bruk));
+    return NextResponse.json(await endreKunder(bruk));
   } catch (e) {
     if (e instanceof Brukerfeil) return NextResponse.json({ feil: e.message }, { status: 400 });
     throw e;

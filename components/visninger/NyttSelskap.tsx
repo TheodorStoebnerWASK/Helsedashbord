@@ -30,6 +30,7 @@ export function NyttSelskap({ start, fra, sektorer, lukk, ferdig, tilPitch = tru
   const [navn, setNavn] = useState(start);
   const [jobber, setJobber] = useState(false);
   const [melding, setMelding] = useState('');
+  const [finnes, setFinnes] = useState('');
   useEffect(() => {
     if (sok.trim().length < 2) { setTreff(null); return; }
     const t = setTimeout(() => {
@@ -40,10 +41,10 @@ export function NyttSelskap({ start, fra, sektorer, lukk, ferdig, tilPitch = tru
 
   const leggInn = async () => {
     if (!valgt || !sektor) return;
-    setJobber(true); setMelding('');
+    setJobber(true); setMelding(''); setFinnes('');
     const r = await fetch('/api/marked/ekstra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orgnr: valgt.orgnr, sektor, navn, av: mittNavn() }) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) { setJobber(false); setMelding(d.feil || 'Kunne ikke legge til.'); return; }
+    if (!r.ok) { setJobber(false); setMelding(d.feil || 'Kunne ikke legge til.'); setFinnes(d.finnes || ''); return; }
     oppdaterLat('/api/marked');
     if (fra) await lagre(fra, { flyttTil: d.nokkel });
     else if (tilPitch) await lagre(d.nokkel, { felt: { status: 'prospekt', fase: 'aktuell' } });
@@ -69,7 +70,7 @@ export function NyttSelskap({ start, fra, sektorer, lukk, ferdig, tilPitch = tru
           {treff.map((t) => (
             <li key={t.orgnr}>
               <button type="button" className={valgt?.orgnr === t.orgnr ? 'valgt' : ''} onClick={() => {
-                if (t.iListen) { if (tilPitch && !fra) lagre(t.orgnr, { felt: { status: 'prospekt' } }); ferdig?.(t.orgnr); lukk(); return; } setValgt(t); setNavn(start && !/^\d+$/.test(start) ? start : tittel(t.navn).replace(/\b(As|Asa)$/, (m) => m.toUpperCase())); }}>
+                if (t.iListen) { if (tilPitch && !fra) lagre(t.orgnr, { felt: { status: 'prospekt' } }); ferdig?.(t.orgnr); lukk(); return; } setValgt(t); setMelding(''); setFinnes(''); setNavn(tittel(t.navn).replace(/\s+(As|Asa)$/, '')); }}>
                 <b>{t.navn}</b>
                 <span className="dempet liten-tekst">{[t.orgnr, t.ansatte != null && `${t.ansatte} ansatte`, t.bransje, t.kommune].filter(Boolean).join(' · ')}{t.iListen ? ' · står i listen, klikk for å velge' : ''}</span>
               </button>
@@ -89,7 +90,7 @@ export function NyttSelskap({ start, fra, sektorer, lukk, ferdig, tilPitch = tru
           <button type="button" className="knapp" disabled={!sektor || jobber} onClick={leggInn}>{jobber ? 'Henter fra Brønnøysund …' : 'Legg inn i markedslisten'}</button>
         </div>
       )}
-      {melding && <p className="feilmelding">{melding}</p>}
+      {melding && <p className="feilmelding">{melding}{finnes && <> <button type="button" className="lenkeknapp" onClick={() => { if (tilPitch && !fra) lagre(finnes, { felt: { status: 'prospekt' } }); ferdig?.(finnes); lukk(); }}>Velg selskapet som står i listen</button></>}</p>}
       {!fra && <p className="liten-tekst"><button type="button" className="lenkeknapp" onClick={utenOrgnr}>Har ikke org.nr.? Legg til «{(navn || sok).trim()}» bare i Pitch</button></p>}
     </div>
   );

@@ -84,9 +84,11 @@ export function tilFase(r: NewbizRad): PitchFase {
   const st = (r.status || '').toLowerCase(), k = (r.kommentar || '').toLowerCase();
   if (/er kunde/.test(k)) return 'vunnet';
   if (/takket nei|ikke aktuelt/.test(k) || (/nei/.test(st) && /nei/.test(k))) return 'ikke-na';
-  if (/møte|tilbud/.test(st)) return /tilbud/.test(k) && !/møte/.test(k) ? 'tilbud' : 'mote';
+  if (/vent/.test(st) || /på vent/.test(k)) return 'vent';
+  if (/møte|tilbud/.test(st)) return /tilbud/.test(k) && !/møte/.test(k) ? 'tilbud' : /har hatt møte|møte (gjennomført|avholdt)/.test(k) ? 'avholdt' : 'mote';
   if (/kontakt/.test(st) && !/ikke/.test(st)) return 'kontaktet';
-  if (/møte (avtalt|gjennomført|\d)|har hatt møte|^møte\b/.test(k)) return 'mote';
+  if (/har hatt møte|møte (gjennomført|avholdt)/.test(k)) return 'avholdt';
+  if (/møte (avtalt|\d)|^møte\b/.test(k)) return 'mote';
   if (/i kontakt|har vært i kontakt/.test(k)) return 'kontaktet';
   return 'aktuell';
 }

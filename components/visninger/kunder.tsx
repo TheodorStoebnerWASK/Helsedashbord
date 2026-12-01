@@ -138,7 +138,7 @@ export function MoteRad({ m, selskap, slett }: { m: KundeMote; selskap?: React.R
       <div>
         {selskap && <div className="mote-selskap">{selskap}</div>}
         <b>{m.tema}</b>
-        <div className="dempet liten-tekst">{[m.deltakere && `Fra WA: ${m.deltakere}`, m.sted].filter(Boolean).join(' · ')}{slett && <> <button className="lenkeknapp liten" onClick={() => confirm('Slette møtet?') && slett()}>Slett</button></>}</div>
+        <div className="dempet liten-tekst">{[m.deltakere && `Fra WA: ${m.deltakere}`, m.sted].filter(Boolean).join(' · ')}{slett && <> <button className="lenkeknapp liten" onClick={() => confirm(`Er du sikker på at du vil slette møtet «${m.tema}» ${datoKort(m.dato)}?\n\nMøtet forsvinner for hele teamet og kan ikke hentes tilbake.`) && slett()}>Slett</button></>}</div>
       </div>
     </li>
   );

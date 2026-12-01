@@ -723,6 +723,8 @@ button.fjern:hover { color: #C0392B; }
 .kontakt-gruppe h3 { margin: 0 0 12px; }
 .dato-felt { display: flex; align-items: center; gap: 2px; }
 .dato-felt input { flex: 1; }
+button.dato-tom { background: none; border: 1px dashed transparent; color: var(--text-muted); font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 4px; cursor: pointer; opacity: .55; }
+tr:hover button.dato-tom, button.dato-tom:focus { opacity: 1; border-color: var(--border, #d6d3cc); }
 button.fjern.liten { font-size: 15px; padding: 2px 3px; }
 table.pitch tr.pitch-gruppe th { text-align: left; padding: 22px 8px 8px; font: var(--type-subhead); font-size: 18px; color: var(--wa-blue); border-bottom: 1px solid var(--wa-blue); background: transparent; text-transform: none; letter-spacing: 0; }
 table.pitch tbody:first-of-type tr.pitch-gruppe th { padding-top: 10px; }
