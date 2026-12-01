@@ -153,5 +153,7 @@ export interface KundeKontakt { id: string; navn: string; rolle?: string; epost?
 export type PitchFase = 'aktuell' | 'kontaktet' | 'mote' | 'tilbud' | 'vunnet' | 'ikke-na';
 export interface KundeInfo {
   status?: KundeStatus; kontakt?: string; ansvarlig?: string; kontakter?: KundeKontakt[];
+  /** Bare for egne selskaper som ikke står i Marked-listen (nøkkel «egen-…») */
+  navn?: string; sektor?: string;
   fase?: PitchFase; sistKontakt?: string; avtaltMote?: string; kommentar?: string; notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }
 export interface KundeData { aktivert: boolean; kunder: Record<string, KundeInfo>; feil?: string }

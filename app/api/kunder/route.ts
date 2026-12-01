@@ -1,5 +1,6 @@
 // Kundestatus og notater som hele teamet deler. Lagres som én privat JSON-fil i Vercel Blob,
 // så ingenting havner i det offentlige repoet. Ruten ligger bak passordet (middleware).
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from 'next/server';
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 import type { KundeInfo, KundeData } from '@/lib/types';
@@ -27,54 +28,87 @@ export async function GET() {
 
 const tekst = (v: unknown, maks: number) => (typeof v === 'string' ? v.trim().slice(0, maks) : undefined);
 
+const NOKKEL = /^[\w-]{1,60}$/;
+const PITCHFELT = ['status', 'fase', 'ansvarlig', 'sistKontakt', 'avtaltMote', 'kommentar'] as const;
+
+/** Bruker én endring på ett selskap. «tomme» betyr at bare tomme felt fylles (brukes ved import). */
+function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string, tomme = false): string | null {
+  const settes = (n: keyof KundeInfo) => !tomme || k[n] === undefined || k[n] === '';
+  if (b.felt) {
+    const f = b.felt;
+    if (f.status !== undefined && STATUSER.includes(f.status) && settes('status')) k.status = f.status || undefined;
+    for (const n of ['kontakt', 'ansvarlig'] as const) if (f[n] !== undefined && settes(n)) k[n] = tekst(f[n], 200) || undefined;
+    if (f.kommentar !== undefined && settes('kommentar')) k.kommentar = tekst(f.kommentar, 1000) || undefined;
+    if (f.fase !== undefined && FASER.includes(f.fase) && settes('fase')) k.fase = f.fase || undefined;
+    for (const n of ['sistKontakt', 'avtaltMote'] as const) if (f[n] !== undefined && settes(n)) { const d = tekst(f[n], 10); k[n] = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined; }
+    // Egne selskaper (ikke i Marked-listen) har navn og sektor lagret her
+    if (nokkel.startsWith('egen-')) for (const n of ['navn', 'sektor'] as const) if (f[n] !== undefined && settes(n)) k[n] = tekst(f[n], 120) || undefined;
+  }
+  if (b.kontaktperson) {
+    const p = b.kontaktperson;
+    const navn = tekst(p.navn, 120);
+    if (!navn) return 'Kontaktpersonen mangler navn';
+    const liste = k.kontakter || [];
+    const finnes = liste.find((x) => x.id === p.id || (tomme && x.navn.toLowerCase() === navn.toLowerCase()));
+    if (tomme && finnes) return null;
+    const ny = { id: finnes?.id || tekst(p.id, 12) || crypto.randomUUID().slice(0, 8), navn, rolle: tekst(p.rolle, 120) || undefined, epost: tekst(p.epost, 160) || undefined, mobil: tekst(p.mobil, 40) || undefined, av, endret: new Date().toISOString() };
+    k.kontakter = finnes ? liste.map((x) => (x.id === ny.id ? ny : x)) : [...liste, ny].slice(-50);
+  }
+  if (b.slettKontakt) k.kontakter = (k.kontakter || []).filter((x) => x.id !== b.slettKontakt);
+  if (b.fjernPitch) for (const n of PITCHFELT) delete k[n];
+  if (b.notat) {
+    const t = tekst(b.notat, 4000);
+    if (t) k.notater = [{ id: crypto.randomUUID().slice(0, 8), tekst: t, av, dato: new Date().toISOString() }, ...(k.notater || [])].slice(0, 200);
+  }
+  if (b.slettNotat) k.notater = (k.notater || []).filter((n) => n.id !== b.slettNotat);
+  if (b.mote) {
+    const m = b.mote;
+    const dato = tekst(m.dato, 10), tid = tekst(m.tid, 5), tema = tekst(m.tema, 300);
+    if (!dato || !/^\d{4}-\d{2}-\d{2}$/.test(dato) || (tid && !/^\d{2}:\d{2}$/.test(tid)) || !tema) return 'Møtet mangler dato eller tema';
+    const ny = { id: tekst(m.id, 12) || crypto.randomUUID().slice(0, 8), dato, tid: tid || undefined, tema, deltakere: tekst(m.deltakere, 200) || undefined, sted: tekst(m.sted, 200) || undefined, av, opprettet: new Date().toISOString() };
+    k.moter = [...(k.moter || []).filter((x) => x.id !== ny.id), ny].sort((a, c) => (a.dato + (a.tid || '')).localeCompare(c.dato + (c.tid || ''))).slice(-300);
+  }
+  if (b.slettMote) k.moter = (k.moter || []).filter((x) => x.id !== b.slettMote);
+  k.endret = new Date().toISOString();
+  k.endretAv = av;
+  return null;
+}
+
+/** Et eget selskap uten innhold igjen fjernes helt. */
+const tom = (nokkel: string, k: KundeInfo) => nokkel.startsWith('egen-') && !PITCHFELT.some((n) => k[n]) && !k.notater?.length && !k.moter?.length && !k.kontakter?.length;
+
 export async function POST(req: Request) {
   if (!aktivert()) return NextResponse.json({ feil: 'Lagring er ikke aktivert' }, { status: 503 });
   const b = await req.json().catch(() => null);
-  const nokkel = tekst(b?.nokkel, 40);
-  if (!nokkel || !/^[\w-]+$/.test(nokkel)) return NextResponse.json({ feil: 'Ugyldig selskap' }, { status: 400 });
   const av = tekst(b?.av, 60) || 'Ukjent';
+  // Import: mange selskaper i én lagring. Fyller bare tomme felt, så ingenting teamet har skrevet overskrives.
+  const importer = Array.isArray(b?.import) ? (b.import as Record<string, any>[]).slice(0, 500) : null;
+  const nokkel = tekst(b?.nokkel, 60);
+  if (!importer && (!nokkel || !NOKKEL.test(nokkel))) return NextResponse.json({ feil: 'Ugyldig selskap' }, { status: 400 });
   // Les, endre og skriv tilbake. ifMatch hindrer at to samtidige lagringer overskriver hverandre.
   for (let forsok = 0; forsok < 4; forsok++) {
     const { data, etag } = await les();
-    const k: KundeInfo = data[nokkel] || { notater: [] };
-    if (b.felt) {
-      const f = b.felt;
-      if (f.status !== undefined && STATUSER.includes(f.status)) k.status = f.status || undefined;
-      for (const n of ['kontakt', 'ansvarlig'] as const) if (f[n] !== undefined) k[n] = tekst(f[n], 200) || undefined;
-      if (f.kommentar !== undefined) k.kommentar = tekst(f.kommentar, 1000) || undefined;
-      if (f.fase !== undefined) k.fase = FASER.includes(f.fase) ? f.fase || undefined : k.fase;
-      for (const n of ['sistKontakt', 'avtaltMote'] as const) if (f[n] !== undefined) { const d = tekst(f[n], 10); k[n] = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined; }
+    let svar: Record<string, unknown>;
+    if (importer) {
+      let antall = 0;
+      for (const rad of importer) {
+        const n = tekst(rad?.nokkel, 60);
+        if (!n || !NOKKEL.test(n)) continue;
+        const k: KundeInfo = data[n] || { notater: [] };
+        if (endre(k, rad, av, n, true) === null) { data[n] = k; antall++; }
+      }
+      svar = { ok: true, antall, kunder: data };
+    } else {
+      const k: KundeInfo = data[nokkel!] || { notater: [] };
+      const feil = endre(k, b, av, nokkel!);
+      if (feil) return NextResponse.json({ feil }, { status: 400 });
+      if (tom(nokkel!, k)) delete data[nokkel!]; else data[nokkel!] = k;
+      svar = { ok: true, kunde: data[nokkel!] ?? null };
     }
-    if (b.notat) {
-      const t = tekst(b.notat, 4000);
-      if (t) k.notater = [{ id: crypto.randomUUID().slice(0, 8), tekst: t, av, dato: new Date().toISOString() }, ...(k.notater || [])].slice(0, 200);
-    }
-    if (b.kontaktperson) {
-      const p = b.kontaktperson;
-      const navn = tekst(p.navn, 120);
-      if (!navn) return NextResponse.json({ feil: 'Kontaktpersonen mangler navn' }, { status: 400 });
-      const ny = { id: tekst(p.id, 12) || crypto.randomUUID().slice(0, 8), navn, rolle: tekst(p.rolle, 120) || undefined, epost: tekst(p.epost, 160) || undefined, mobil: tekst(p.mobil, 40) || undefined, av, endret: new Date().toISOString() };
-      const liste = k.kontakter || [];
-      const i = liste.findIndex((x) => x.id === ny.id);
-      k.kontakter = i >= 0 ? liste.map((x, j) => (j === i ? ny : x)) : [...liste, ny].slice(-50);
-    }
-    if (b.slettKontakt) k.kontakter = (k.kontakter || []).filter((x) => x.id !== b.slettKontakt);
-    if (b.slettNotat) k.notater = (k.notater || []).filter((n) => n.id !== b.slettNotat);
-    if (b.mote) {
-      const m = b.mote;
-      const dato = tekst(m.dato, 10), tid = tekst(m.tid, 5), tema = tekst(m.tema, 300);
-      if (!dato || !/^\d{4}-\d{2}-\d{2}$/.test(dato) || (tid && !/^\d{2}:\d{2}$/.test(tid)) || !tema) return NextResponse.json({ feil: 'Møtet mangler dato eller tema' }, { status: 400 });
-      const ny = { id: tekst(m.id, 12) || crypto.randomUUID().slice(0, 8), dato, tid: tid || undefined, tema, deltakere: tekst(m.deltakere, 200) || undefined, sted: tekst(m.sted, 200) || undefined, av, opprettet: new Date().toISOString() };
-      k.moter = [...(k.moter || []).filter((x) => x.id !== ny.id), ny].sort((a, c) => (a.dato + (a.tid || '')).localeCompare(c.dato + (c.tid || ''))).slice(-300);
-    }
-    if (b.slettMote) k.moter = (k.moter || []).filter((x) => x.id !== b.slettMote);
-    k.endret = new Date().toISOString();
-    k.endretAv = av;
-    data[nokkel] = k;
     try {
-      if (TESTFIL) { (await import('node:fs')).writeFileSync(TESTFIL, JSON.stringify(data)); return NextResponse.json({ ok: true, kunde: k }); }
+      if (TESTFIL) { (await import('node:fs')).writeFileSync(TESTFIL, JSON.stringify(data)); return NextResponse.json(svar); }
       await put(STI, JSON.stringify(data), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json', ...(etag ? { ifMatch: etag } : {}) });
-      return NextResponse.json({ ok: true, kunde: k });
+      return NextResponse.json(svar);
     } catch (e) {
       if (e instanceof BlobPreconditionFailedError) continue;
       return NextResponse.json({ feil: (e as Error).message.slice(0, 200) }, { status: 500 });

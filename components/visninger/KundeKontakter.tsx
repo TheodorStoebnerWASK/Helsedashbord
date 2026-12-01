@@ -1,14 +1,48 @@
 'use client';
-// Kunder → Kontakter og Pitchansvar. Lagres privat i Vercel Blob sammen med resten av kundedataene.
-import { useEffect, useMemo, useState } from 'react';
+// Kunder → Kontaktinfo og Pitch. Lagres privat i Vercel Blob sammen med resten av kundedataene.
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
 import { useLat } from './Innspill';
 import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder } from './kunder';
-import { SelskapNavn, usePerson, PersonVelger, apneKundekort } from './KundeOversikt';
+import { SelskapNavn, usePerson, PersonVelger } from './KundeOversikt';
 import { datoKort } from '@/lib/analyse';
-import type { KundeInfo, KundeKontakt, KundeStatus, MarkedData, PitchFase, Selskap } from '@/lib/types';
+import { TEAM, finnTeam } from '@/lib/team';
+import { lesXlsx, newbizRader, harInnhold, tilEndring, egenNokkel } from '@/lib/newbiz';
+import type { KundeData, KundeInfo, KundeKontakt, KundeStatus, MarkedData, PitchFase, Selskap } from '@/lib/types';
 
 const tittel = (t: string) => t.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
+
+/** Selskapene i Marked-listen pluss egne selskaper teamet har lagt til (organisasjoner o.l.). */
+export function useAlleSelskaper(marked?: MarkedData | null, kunder?: KundeData | null) {
+  return useMemo(() => {
+    const egne: Selskap[] = Object.entries(kunder?.kunder || {}).filter(([n]) => n.startsWith('egen-'))
+      .map(([nokkel, k]) => ({ nokkel, navn: k.navn || nokkel.slice(5), sektor: 'egen', egenSektor: k.sektor } as Selskap & { egenSektor?: string }));
+    return [...(marked?.selskaper || []), ...egne].sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
+  }, [marked, kunder]);
+}
+
+/** Rundt bilde av en i teamet. Ukjente navn får initialer. */
+export function Avatar({ navn, str = 26 }: { navn?: string; str?: number }) {
+  const p = finnTeam(navn);
+  if (p) return <img className="avatar" src={`/team/${p.id}.jpg`} alt={p.navn} title={p.fullt} width={str} height={str} />;
+  return <span className="avatar tom" style={{ width: str, height: str, fontSize: str * 0.4 }} title={navn}>{(navn || '?').slice(0, 2)}</span>;
+}
+
+/** Velg ansvarlig hos WA: fire hoder, klikk for å velge eller fjerne. */
+function TeamVelger({ verdi, sett }: { verdi?: string; sett: (v: string) => void }) {
+  const valgt = finnTeam(verdi);
+  return (
+    <div className="teamvelger" role="radiogroup" aria-label="Ansvarlig hos WA">
+      {TEAM.map((p) => (
+        <button key={p.id} type="button" role="radio" aria-checked={valgt?.id === p.id} className={valgt?.id === p.id ? 'valgt' : ''} title={p.fullt}
+          onClick={() => sett(valgt?.id === p.id ? '' : p.navn)}>
+          <img src={`/team/${p.id}.jpg`} alt="" width={28} height={28} />
+        </button>
+      ))}
+      <span className="teamvelger-navn">{valgt?.navn || (verdi ? verdi : <span className="dempet">Ingen</span>)}</span>
+    </div>
+  );
+}
 
 /** Ledelse fra Brønnøysund og kontaktpersonene teamet har lagt inn, med skjema for å legge til og endre. */
 export function KontaktListe({ s, kompakt }: { s: Selskap; kompakt?: boolean }) {
@@ -32,6 +66,7 @@ export function KontaktListe({ s, kompakt }: { s: Selskap; kompakt?: boolean }) 
             <div className="kontakt-kanaler">
               {p.epost && <a href={`mailto:${p.epost}`}>{p.epost}</a>}
               {p.mobil && <a href={`tel:${p.mobil.replace(/\s/g, '')}`}>{p.mobil}</a>}
+              {!p.epost && !p.mobil && <span className="dempet">Mangler e-post og mobil</span>}
               <button className="lenkeknapp liten" onClick={() => setRedigerer(p)}>Endre</button>
               <button className="lenkeknapp liten" onClick={() => confirm(`Slette ${p.navn}?`) && lagre(s.nokkel, { slettKontakt: p.id })}>Slett</button>
             </div>
@@ -71,26 +106,28 @@ export function KontaktListe({ s, kompakt }: { s: Selskap; kompakt?: boolean }) 
 }
 
 const csvCelle = (v?: string) => `"${(v || '').replace(/"/g, '""')}"`;
+const iPitch = (k?: KundeInfo) => !!(k && (k.status || k.fase || k.ansvarlig || k.sistKontakt || k.avtaltMote || k.kommentar));
 
-/** Kunder → Kontakter: hvem man snakker med i hvert selskap. */
-export function Kontakter() {
+/** Kunder → Kontaktinfo: kontaktpersonene per selskap. */
+export function Kontaktinfo() {
   const { data: marked } = useLat<MarkedData>('/api/marked');
   const { data: kunder } = useKunder();
-  const [vis, setVis] = useState<'mine' | 'kontakter' | 'alle'>('mine');
   const [sok, setSok] = useState('');
-  const selskaper = useMemo(() => [...(marked?.selskaper || [])].sort((a, b) => a.navn.localeCompare(b.navn, 'nb')), [marked]);
+  const alle = useAlleSelskaper(marked, kunder);
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
   if (!kunder.aktivert) return <IkkeAktivert />;
   const k = (s: Selskap) => kunder.kunder[s.nokkel];
   const q = sok.trim().toLowerCase();
-  const treff = (s: Selskap) => !q || [s.navn, s.ledelse?.dagligLeder, ...(k(s)?.kontakter || []).flatMap((p) => [p.navn, p.epost, p.rolle])].some((t) => t?.toLowerCase().includes(q));
-  const liste = selskaper.filter((s) => treff(s) && (q || vis === 'alle' || (vis === 'mine' ? !!k(s)?.status && k(s)?.status !== 'tidligere' : !!k(s)?.kontakter?.length)));
+  const treff = (s: Selskap) => [s.navn, s.ledelse?.dagligLeder, ...(k(s)?.kontakter || []).flatMap((p) => [p.navn, p.epost, p.rolle])].some((t) => t?.toLowerCase().includes(q));
+  // Uten søk: selskapene teamet jobber med (i Pitch) og alle som har kontaktpersoner. Med søk: alle selskaper.
+  const liste = alle.filter((s) => (q ? treff(s) : iPitch(k(s)) || !!k(s)?.kontakter?.length))
+    .sort((a, b) => (k(b)?.kontakter?.length ? 1 : 0) - (k(a)?.kontakter?.length ? 1 : 0) || a.navn.localeCompare(b.navn, 'nb'));
+  const visListe = liste.slice(0, q ? 60 : 300);
   const antallPersoner = Object.values(kunder.kunder).reduce((a, x) => a + (x.kontakter?.length || 0), 0);
-  const visListe = liste.slice(0, q ? 60 : vis === 'alle' ? 40 : 200);
 
   const lastNed = () => {
     const rader = [['Selskap', 'Status', 'Navn', 'Rolle', 'E-post', 'Mobil'].map(csvCelle).join(';')];
-    for (const s of selskaper) for (const p of k(s)?.kontakter || []) rader.push([s.navn, k(s)?.status ? STATUS_NAVN[k(s)!.status!] : '', p.navn, p.rolle, p.epost, p.mobil].map(csvCelle).join(';'));
+    for (const s of alle) for (const p of k(s)?.kontakter || []) rader.push([s.navn, k(s)?.status ? STATUS_NAVN[k(s)!.status!] : '', p.navn, p.rolle, p.epost, p.mobil].map(csvCelle).join(';'));
     const url = URL.createObjectURL(new Blob(['﻿' + rader.join('\n')], { type: 'text/csv;charset=utf-8' }));
     const a = Object.assign(document.createElement('a'), { href: url, download: `wa-helse-kontakter-${iso(new Date())}.csv` });
     a.click(); URL.revokeObjectURL(url);
@@ -99,46 +136,51 @@ export function Kontakter() {
   return (
     <>
       <div className="lokale-filtre">
-        <Segment etikett="Vis" verdi={vis} sett={setVis} valg={[{ id: 'mine', navn: 'Kunder og prospekter' }, { id: 'kontakter', navn: 'Med kontaktpersoner' }, { id: 'alle', navn: 'Alle selskaper' }]} />
-        <input className="sokefelt" type="search" placeholder="Søk selskap eller person …" value={sok} onChange={(e) => setSok(e.target.value)} />
+        <input className="sokefelt" type="search" placeholder="Søk opp et selskap eller en person …" value={sok} onChange={(e) => setSok(e.target.value)} />
         <Navnefelt />
       </div>
       <div className="stats kompakt">
         <Stat tall={antallPersoner} etikett="kontaktpersoner lagt inn" />
         <Stat tall={Object.values(kunder.kunder).filter((x) => x.kontakter?.length).length} etikett="selskaper med kontakter" />
-        <Stat tall={selskaper.filter((s) => k(s)?.status === 'kunde' && !k(s)?.kontakter?.length).length} etikett="kunder uten kontaktperson" />
+        <Stat tall={alle.filter((s) => iPitch(k(s)) && k(s)?.fase !== 'ikke-na' && !k(s)?.kontakter?.length).length} etikett="i Pitch uten kontaktperson" />
       </div>
-      <Seksjon tittel={`Kontakter per selskap (${liste.length})`} hoyre={antallPersoner > 0 && <button className="lenkeknapp" onClick={lastNed}>Last ned som CSV</button>}>
-        {!liste.length && <p className="tomt">{vis === 'mine' ? 'Ingen kunder eller prospekter ennå. Marker dem under «Pitchansvar», eller velg «Alle selskaper».' : 'Ingen treff.'}</p>}
+      <Seksjon tittel={`Kontaktinfo per selskap (${liste.length})`} hoyre={antallPersoner > 0 && <button className="lenkeknapp" onClick={lastNed}>Last ned som CSV</button>}>
+        {!liste.length && <p className="tomt">{q ? 'Ingen treff.' : 'Ingen selskaper ennå. Legg dem til under «Pitch», eller søk opp et selskap over.'}</p>}
         <div className="kontaktkort">
           {visListe.map((s) => (
             <div key={s.nokkel} className="kort">
-              <SelskapNavn s={s} status={k(s)?.status} />
+              <div className="kort-hode">
+                <SelskapNavn s={s} status={k(s)?.status} />
+                {k(s)?.ansvarlig && <Avatar navn={k(s)!.ansvarlig} str={24} />}
+              </div>
               <KontaktListe s={s} kompakt />
             </div>
           ))}
         </div>
         {liste.length > visListe.length && <p className="dempet liten-tekst">Viser {visListe.length} av {liste.length}. Søk for å finne flere.</p>}
-        <p className="dempet liten-tekst">Daglig leder og styreleder hentes fra Brønnøysundregistrene. E-post og mobil legger dere inn selv; det lagres privat og vises bare for innloggede.</p>
+        <p className="dempet liten-tekst">Uten søk vises selskapene i «Pitch» og alle som har kontaktpersoner. Daglig leder og styreleder hentes fra Brønnøysundregistrene. E-post og mobil lagres privat og vises bare for innloggede.</p>
       </Seksjon>
     </>
   );
 }
 
-export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Aktuell', kontaktet: 'Kontaktet', mote: 'Møte avtalt', tilbud: 'Tilbud sendt', vunnet: 'Vunnet', 'ikke-na': 'Ikke nå' };
+export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Aktuell', kontaktet: 'I kontakt', mote: 'Møte avtalt', tilbud: 'Tilbud sendt', vunnet: 'Vunnet', 'ikke-na': 'Ikke nå / nei' };
 export const FASE_FARGE: Record<PitchFase, string> = { aktuell: '#8A877F', kontaktet: '#2F86B8', mote: '#C77D1A', tilbud: '#7A4FB0', vunnet: '#2E9E6E', 'ikke-na': '#B4B0A6' };
 const FASER = Object.keys(FASE_NAVN) as PitchFase[];
 const dagerSiden = (d?: string) => (d ? Math.floor((Date.now() - new Date(d + 'T12:00').getTime()) / 864e5) : null);
 
-function PitchRad({ s, k, neste }: { s: Selskap; k: KundeInfo; neste?: string }) {
+function PitchRad({ s, k, neste }: { s: Selskap & { egenSektor?: string }; k: KundeInfo; neste?: string }) {
   const { lagre } = useKunder();
-  const [f, setF] = useState({ ansvarlig: '', kommentar: '' });
-  useEffect(() => { setF({ ansvarlig: k.ansvarlig || '', kommentar: k.kommentar || '' }); }, [k.ansvarlig, k.kommentar]);
+  const [kommentar, setKommentar] = useState('');
+  useEffect(() => { setKommentar(k.kommentar || ''); }, [k.kommentar]);
   const sett = (felt: Parameters<typeof lagre>[1]['felt']) => lagre(s.nokkel, { felt });
   const siden = dagerSiden(k.sistKontakt);
   return (
     <tr>
-      <td><SelskapNavn s={s} liten /></td>
+      <td>
+        <SelskapNavn s={s} liten />
+        {s.egenSektor && <div className="dempet liten-tekst">{s.egenSektor}</div>}
+      </td>
       <td>
         <select value={k.status || ''} onChange={(e) => sett({ status: e.target.value as KundeStatus | '' })}>
           <option value="">Ingen</option>
@@ -151,7 +193,7 @@ function PitchRad({ s, k, neste }: { s: Selskap; k: KundeInfo; neste?: string })
           {FASER.map((x) => <option key={x} value={x}>{FASE_NAVN[x]}</option>)}
         </select>
       </td>
-      <td><input value={f.ansvarlig} placeholder="Hvem hos WA" onChange={(e) => setF({ ...f, ansvarlig: e.target.value })} onBlur={() => f.ansvarlig !== (k.ansvarlig || '') && sett({ ansvarlig: f.ansvarlig })} /></td>
+      <td><TeamVelger verdi={k.ansvarlig} sett={(v) => sett({ ansvarlig: v })} /></td>
       <td>
         <input type="date" value={k.sistKontakt || ''} onChange={(e) => sett({ sistKontakt: e.target.value })} />
         {siden !== null && siden > 60 && <div className="signal oransje liten-tekst">{siden} dager siden</div>}
@@ -160,83 +202,117 @@ function PitchRad({ s, k, neste }: { s: Selskap; k: KundeInfo; neste?: string })
         <input type="date" value={k.avtaltMote || ''} onChange={(e) => sett({ avtaltMote: e.target.value })} />
         {!k.avtaltMote && neste && <div className="dempet liten-tekst">I møtekalenderen: {datoKort(neste)}</div>}
       </td>
-      <td><textarea rows={1} value={f.kommentar} placeholder="Neste steg, hva de er opptatt av …" onChange={(e) => setF({ ...f, kommentar: e.target.value })} onBlur={() => f.kommentar !== (k.kommentar || '') && sett({ kommentar: f.kommentar })} /></td>
+      <td><textarea rows={1} value={kommentar} placeholder="Neste steg, hva de er opptatt av …" onChange={(e) => setKommentar(e.target.value)} onBlur={() => kommentar !== (k.kommentar || '') && sett({ kommentar })} /></td>
+      <td><button className="fjern" title={`Fjern ${s.navn} fra Pitch`} aria-label={`Fjern ${s.navn} fra Pitch`} onClick={() => confirm(`Fjerne ${s.navn} fra Pitch? Status, fase, ansvarlig, datoer og kommentar slettes. Kontaktpersoner, møter og notater beholdes.`) && lagre(s.nokkel, { fjernPitch: true })}>×</button></td>
     </tr>
   );
 }
 
-/** Kunder → Pitchansvar: hvem hos WA følger opp hvilket selskap, og hvor langt det har kommet. */
-export function Pitchansvar() {
+/** Importerer newbiz-arket (.xlsx). Fyller bare tomme felt, så det som er lagt inn i dashbordet beholdes. */
+function NewbizImport({ selskaper }: { selskaper: Selskap[] }) {
+  const { importer } = useKunder();
+  const fil = useRef<HTMLInputElement>(null);
+  const [melding, setMelding] = useState('');
+  const [jobber, setJobber] = useState(false);
+  return (
+    <div className="newbiz-import">
+      <input ref={fil} type="file" accept=".xlsx" hidden onChange={async (e) => {
+        const f = e.target.files?.[0];
+        e.target.value = '';
+        if (!f) return;
+        setJobber(true); setMelding('');
+        try {
+          const rader = newbizRader(await lesXlsx(await f.arrayBuffer())).filter(harInnhold);
+          const idag = iso(new Date());
+          const endringer = rader.map((r) => tilEndring(r, selskaper, idag));
+          const koblet = endringer.filter((x) => x.treff).length;
+          const antall = await importer(endringer.map(({ treff, ...x }) => x));
+          setMelding(`Importerte ${antall} rader fra arket. ${koblet} ble koblet til selskaper i Marked-listen, ${antall - koblet} ble lagt inn som egne selskaper. Felt som allerede var fylt ut er ikke endret.`);
+        } catch (err) { setMelding(`Kunne ikke lese arket: ${(err as Error).message}`); }
+        setJobber(false);
+      }} />
+      <button className="knapp knapp--stille" disabled={jobber} onClick={() => fil.current?.click()}>{jobber ? 'Importerer …' : 'Importer newbiz-arket (.xlsx)'}</button>
+      {melding && <p className="dempet liten-tekst">{melding}</p>}
+    </div>
+  );
+}
+
+/** Kunder → Pitch: hvem hos WA følger opp hvilket selskap, og hvor langt det har kommet. */
+export function Pitch() {
   const { data: marked } = useLat<MarkedData>('/api/marked');
   const { data: kunder, lagre, feil } = useKunder();
   const [person, setPerson] = usePerson();
-  const [filter, setFilter] = useState<'alle' | KundeStatus>('alle');
+  const [filter, setFilter] = useState<'aktive' | 'alle' | KundeStatus>('aktive');
   const [sorter, setSorter] = useState<'fase' | 'kontakt' | 'navn'>('fase');
   const [nytt, setNytt] = useState('');
   const idag = iso(new Date());
-  const selskaper = useMemo(() => [...(marked?.selskaper || [])].sort((a, b) => a.navn.localeCompare(b.navn, 'nb')), [marked]);
+  const alle = useAlleSelskaper(marked, kunder);
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
   if (!kunder.aktivert) return <IkkeAktivert />;
 
-  const iListen = (k?: KundeInfo) => !!(k && (k.status || k.fase || k.ansvarlig || k.sistKontakt || k.avtaltMote || k.kommentar));
   const neste = (k: KundeInfo) => (k.moter || []).find((m) => m.dato >= idag)?.dato;
-  const alle = selskaper.filter((s) => iListen(kunder.kunder[s.nokkel])).map((s) => ({ s, k: kunder.kunder[s.nokkel] }));
-  const rader = alle.filter(({ k }) => (filter === 'alle' || k.status === filter) && gjelder(person, k.ansvarlig))
+  const iListen = alle.filter((s) => iPitch(kunder.kunder[s.nokkel])).map((s) => ({ s, k: kunder.kunder[s.nokkel] }));
+  const erAktiv = (k: KundeInfo) => k.status !== 'tidligere' && k.fase !== 'ikke-na';
+  const rader = iListen.filter(({ k }) => (filter === 'alle' || (filter === 'aktive' ? erAktiv(k) : k.status === filter)) && gjelder(person, k.ansvarlig))
     .sort((a, b) => sorter === 'navn' ? a.s.navn.localeCompare(b.s.navn, 'nb')
       : sorter === 'kontakt' ? (a.k.sistKontakt || '0').localeCompare(b.k.sistKontakt || '0')
       : (a.k.fase ? FASER.indexOf(a.k.fase) : 99) - (b.k.fase ? FASER.indexOf(b.k.fase) : 99) || a.s.navn.localeCompare(b.s.navn, 'nb'));
-  const aktive = rader.filter(({ k }) => k.status !== 'tidligere' && k.fase !== 'ikke-na' && k.fase !== 'vunnet');
-  const ansvar = new Map<string, Selskap[]>();
-  for (const { s, k } of alle) if (k.status !== 'tidligere') for (const p of (k.ansvarlig || 'Ingen ansvarlig').split(/,|\bog\b|&|\//).map((t) => t.trim()).filter(Boolean)) ansvar.set(p, [...(ansvar.get(p) || []), s]);
+  const aktive = iListen.filter(({ k }) => erAktiv(k) && k.fase !== 'vunnet' && gjelder(person, k.ansvarlig));
+  const perPerson = TEAM.map((p) => ({ p, antall: iListen.filter(({ k }) => erAktiv(k) && finnTeam(k.ansvarlig)?.id === p.id).length }));
+  const leggTil = async () => {
+    const t = nytt.trim();
+    if (!t) return;
+    const s = alle.find((x) => x.navn.toLowerCase() === t.toLowerCase());
+    const nokkel = s?.nokkel || egenNokkel(t);
+    const k = kunder.kunder[nokkel];
+    if (await lagre(nokkel, { felt: { status: k?.status || 'prospekt', fase: k?.fase || 'aktuell', ...(s ? {} : { navn: t }) } })) setNytt('');
+  };
 
   return (
     <>
       <div className="lokale-filtre">
         <PersonVelger person={person} sett={setPerson} kunder={kunder} />
-        <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[{ id: 'alle', navn: 'Alle' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }, { id: 'tidligere', navn: 'Tidligere' }]} />
+        <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[{ id: 'aktive', navn: 'Aktive' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }, { id: 'alle', navn: 'Alle' }]} />
         <Segment etikett="Sorter" verdi={sorter} sett={setSorter} valg={[{ id: 'fase', navn: 'Fase' }, { id: 'kontakt', navn: 'Lengst siden kontakt' }, { id: 'navn', navn: 'Selskap' }]} />
-        <Navnefelt />
       </div>
       <div className="stats kompakt">
-        <Stat tall={aktive.length} etikett="aktive pitcher og kunder" />
-        <Stat tall={rader.filter(({ k }) => (k.avtaltMote && k.avtaltMote >= idag) || neste(k)).length} etikett="med avtalt møte" />
+        <Stat tall={aktive.length} etikett="aktive pitcher" />
+        <Stat tall={aktive.filter(({ k }) => k.fase === 'mote' || k.fase === 'tilbud' || (k.avtaltMote && k.avtaltMote >= idag) || neste(k)).length} etikett="med møte eller tilbud" />
         <Stat tall={aktive.filter(({ k }) => !k.sistKontakt || (dagerSiden(k.sistKontakt) ?? 0) > 60).length} etikett="ikke kontaktet siste 60 dager" />
         <Stat tall={aktive.filter(({ k }) => !k.ansvarlig).length} etikett="uten ansvarlig" />
       </div>
-      <Seksjon tittel={`Pitchansvar (${rader.length})`}>
-        <form className="legg-til-rad" onSubmit={async (e) => { e.preventDefault(); if (!nytt) return; if (await lagre(nytt, { felt: { status: kunder.kunder[nytt]?.status || 'prospekt', fase: kunder.kunder[nytt]?.fase || 'aktuell' } })) setNytt(''); }}>
-          <label className="velger liten bred">
-            <span className="eyebrow">Legg til selskap</span>
-            <select value={nytt} onChange={(e) => setNytt(e.target.value)}>
-              <option value="">Velg selskap …</option>
-              {selskaper.filter((s) => !iListen(kunder.kunder[s.nokkel])).map((s) => <option key={s.nokkel} value={s.nokkel}>{s.navn}</option>)}
-            </select>
-          </label>
-          <button className="knapp" disabled={!nytt}>Legg til som prospekt</button>
-          {feil && <p className="feilmelding">{feil}</p>}
-        </form>
-        {rader.length === 0 ? <p className="tomt">{alle.length ? 'Ingen treff med dette filteret.' : 'Ingen selskaper ennå. Legg til et selskap over.'}</p> : (
+      <div className="team-oversikt">
+        {perPerson.map(({ p, antall }) => (
+          <button key={p.id} className={`team-kort${person === p.navn ? ' valgt' : ''}`} onClick={() => setPerson(person === p.navn ? '' : p.navn)}>
+            <img src={`/team/${p.id}.jpg`} alt="" width={44} height={44} />
+            <span><b>{p.navn}</b><span className="dempet liten-tekst">{antall} aktive</span></span>
+          </button>
+        ))}
+      </div>
+      <Seksjon tittel={`Pitch (${rader.length})`}>
+        <div className="pitch-verktoy">
+          <form className="legg-til-rad" onSubmit={(e) => { e.preventDefault(); leggTil(); }}>
+            <label className="velger liten bred">
+              <span className="eyebrow">Legg til selskap</span>
+              <input list="pitch-selskaper" value={nytt} onChange={(e) => setNytt(e.target.value)} placeholder="Skriv navnet, eller velg fra listen" />
+              <datalist id="pitch-selskaper">{alle.filter((s) => !iPitch(kunder.kunder[s.nokkel])).map((s) => <option key={s.nokkel} value={s.navn} />)}</datalist>
+            </label>
+            <button className="knapp" disabled={!nytt.trim()}>Legg til som prospekt</button>
+          </form>
+          <NewbizImport selskaper={marked.selskaper} />
+        </div>
+        {feil && <p className="feilmelding">{feil}</p>}
+        {rader.length === 0 ? <p className="tomt">{iListen.length ? 'Ingen treff med dette filteret.' : 'Ingen selskaper ennå. Legg til et selskap eller importer newbiz-arket.'}</p> : (
           <div className="pitch-rull">
             <table className="tabell bred pitch">
-              <thead><tr><th>Selskap</th><th>Status</th><th>Fase</th><th>Ansvarlig hos WA</th><th>Siste kontakt</th><th>Avtalt møte</th><th>Kommentar</th></tr></thead>
+              <thead><tr><th>Selskap</th><th>Status</th><th>Fase</th><th>Ansvarlig hos WA</th><th>Siste kontakt</th><th>Avtalt møte</th><th>Kommentar</th><th aria-label="Fjern" /></tr></thead>
               <tbody>{rader.map(({ s, k }) => <PitchRad key={s.nokkel} s={s} k={k} neste={neste(k)} />)}</tbody>
             </table>
           </div>
         )}
-        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. Møter med tid og sted legges inn under «Møter».</p>
-      </Seksjon>
-      <Seksjon tittel="Ansvar i teamet">
-        {ansvar.size === 0 ? <p className="tomt">Sett «Ansvarlig hos WA» i tabellen, så vises fordelingen her.</p> : (
-          <ul className="ansvar">
-            {[...ansvar].sort((a, b) => (a[0] === 'Ingen ansvarlig' ? 1 : b[0] === 'Ingen ansvarlig' ? -1 : b[1].length - a[1].length)).map(([p, liste]) => (
-              <li key={p}>
-                <button className="navnlenke" onClick={() => setPerson(p === 'Ingen ansvarlig' ? '' : p)}><b>{p}</b></button> <span className="dempet">({liste.length})</span>
-                <div className="liten-tekst">{liste.map((s, i) => <span key={s.nokkel}>{i > 0 && ', '}<button className="navnlenke" onClick={() => apneKundekort(s.nokkel)}>{s.navn}</button></span>)}</div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. Selskaper som ikke står i Marked-listen (for eksempel organisasjoner) kan skrives inn med navn. Møter med tid og sted legges inn under «Møter».</p>
       </Seksjon>
     </>
   );
 }
+

@@ -684,11 +684,10 @@
      "match": "karl storz"
     },
     {
-     "orgnr": "812878042",
-     "navn": "Alcon Nordic",
-     "domene": "alcon.com",
-     "match": "alcon",
-     "sponsor": "Alcon Research"
+     "orgnr": "971648457",
+     "navn": "Dansac / Hollister",
+     "domene": "hollister.com",
+     "match": "hollister|dansac"
     }
    ]
   },
@@ -798,6 +797,30 @@
      "navn": "Legelisten.no",
      "domene": "legelisten.no",
      "match": "legelisten"
+    },
+    {
+     "orgnr": "912220036",
+     "navn": "Diffia",
+     "domene": "diffia.com",
+     "match": "diffia"
+    },
+    {
+     "orgnr": "916293739",
+     "navn": "Youwell",
+     "domene": "youwell.no",
+     "match": "youwell"
+    },
+    {
+     "orgnr": "919329211",
+     "navn": "VitalThings",
+     "domene": "vitalthings.com",
+     "match": "vitalthings|vita things"
+    },
+    {
+     "orgnr": "936869335",
+     "navn": "Abilia",
+     "domene": "abilia.com",
+     "match": "abilia"
     }
    ]
   },
@@ -831,12 +854,6 @@
      "match": "diakonhjemmet"
     },
     {
-     "orgnr": "977102278",
-     "navn": "Colosseumklinikken",
-     "domene": "colosseumklinikken.no",
-     "match": "colosseum"
-    },
-    {
      "orgnr": "981230787",
      "navn": "Unilabs Norge",
      "domene": "unilabs.no",
@@ -847,12 +864,6 @@
      "navn": "Dr. Fürst Medisinsk Laboratorium",
      "domene": "furst.no",
      "match": "f[üu]rst"
-    },
-    {
-     "orgnr": "884039312",
-     "navn": "Avonova Helse",
-     "domene": "avonova.no",
-     "match": "avonova"
     },
     {
      "orgnr": "919149795",
@@ -873,18 +884,6 @@
      "match": "revmatismesykehuset"
     },
     {
-     "orgnr": "985194653",
-     "navn": "Stendi",
-     "domene": "stendi.no",
-     "match": "stendi"
-    },
-    {
-     "orgnr": "980478076",
-     "navn": "Norlandia Care Norge",
-     "domene": "norlandia.no",
-     "match": "norlandia"
-    },
-    {
      "orgnr": "983044778",
      "navn": "Apotek 1 Gruppen",
      "domene": "apotek1.no",
@@ -903,18 +902,48 @@
      "match": "boots|alliance healthcare"
     },
     {
-     "orgnr": "859010172",
-     "navn": "Memira",
-     "domene": "memira.no",
-     "match": "memira"
+     "orgnr": "816690242",
+     "navn": "Abel Health",
+     "domene": "abelhealth.no",
+     "match": "abel health|\\babel\\b"
+    },
+    {
+     "orgnr": "957423426",
+     "navn": "MDCO",
+     "domene": "mdco.no",
+     "match": "\\bmdco\\b"
+    },
+    {
+     "orgnr": "918605878",
+     "navn": "Hjemmelegene",
+     "domene": "hjemmelegene.no",
+     "match": "hjemmelegene"
     }
    ]
   },
   {
    "id": "arbeid",
-   "navn": "Arbeidsinkludering",
+   "navn": "Arbeidshelse og arbeidsinkludering",
    "kategori": "regulering",
    "selskaper": [
+    {
+     "orgnr": "991441654",
+     "navn": "Falck Norge",
+     "domene": "falck.no",
+     "match": "falck"
+    },
+    {
+     "orgnr": "884039312",
+     "navn": "Avonova Helse",
+     "domene": "avonova.no",
+     "match": "avonova"
+    },
+    {
+     "orgnr": "981428781",
+     "navn": "JobLearn",
+     "domene": "joblearn.no",
+     "match": "joblearn"
+    },
     {
      "orgnr": "976377362",
      "navn": "IFront Karriere",
@@ -978,44 +1007,382 @@
    ]
   },
   {
-   "id": "andre",
-   "navn": "Andre",
+   "id": "omsorg",
+   "navn": "Omsorg og velferd",
    "kategori": "regulering",
    "selskaper": [
     {
-     "orgnr": "912161668",
-     "navn": "Evidensia Smådyr",
-     "domene": "evidensia.no",
-     "match": "evidensia",
-     "gruppe": "Dyrehelse"
+     "orgnr": "980478076",
+     "navn": "Norlandia Care Norge",
+     "domene": "norlandia.no",
+     "match": "norlandia"
     },
     {
-     "orgnr": "911627604",
-     "navn": "AniCura",
-     "domene": "anicura.no",
-     "match": "anicura",
-     "gruppe": "Dyrehelse"
+     "orgnr": "985194653",
+     "navn": "Stendi",
+     "domene": "stendi.no",
+     "match": "stendi"
     },
     {
-     "orgnr": "987268069",
-     "navn": "Agria Dyreforsikring",
-     "domene": "agria.no",
-     "match": "agria",
-     "gruppe": "Dyrehelse"
+     "orgnr": "991737308",
+     "navn": "Ecura",
+     "domene": "ecura.no",
+     "match": "ecura"
     },
+    {
+     "orgnr": "997915038",
+     "navn": "Human Care",
+     "domene": "humancare.no",
+     "match": "human care"
+    },
+    {
+     "orgnr": "950990449",
+     "navn": "Aberia Omsorg & Assistanse",
+     "domene": "aberia.no",
+     "match": "aberia"
+    },
+    {
+     "orgnr": "975984168",
+     "navn": "Unicare",
+     "domene": "unicare.no",
+     "match": "unicare"
+    },
+    {
+     "orgnr": "963890095",
+     "navn": "Uloba",
+     "domene": "uloba.no",
+     "match": "uloba"
+    },
+    {
+     "orgnr": "989748319",
+     "navn": "Prima Assistanse",
+     "domene": "prima-assistanse.no",
+     "match": "prima assistanse"
+    },
+    {
+     "orgnr": "924481358",
+     "navn": "Medvind Assistanse",
+     "domene": "medvind.no",
+     "match": "medvind"
+    },
+    {
+     "orgnr": "989951750",
+     "navn": "2Care Hjemmetjenester",
+     "domene": "2care.no",
+     "match": "2care"
+    },
+    {
+     "orgnr": "912105008",
+     "navn": "Assent",
+     "domene": "assent.no",
+     "match": "\\bassent\\b"
+    }
+   ]
+  },
+  {
+   "id": "syn",
+   "navn": "Syn og hørsel",
+   "kategori": "regulering",
+   "selskaper": [
     {
      "orgnr": "994496093",
      "navn": "Synsam",
      "domene": "synsam.no",
      "match": "synsam",
-     "gruppe": "Syn og optikk"
+     "gruppe": "Syn"
     },
     {
      "orgnr": "987644087",
      "navn": "Specsavers",
      "domene": "specsavers.no",
      "match": "specsavers",
-     "gruppe": "Syn og optikk"
+     "gruppe": "Syn"
+    },
+    {
+     "orgnr": "859010172",
+     "navn": "Memira",
+     "domene": "memira.no",
+     "match": "memira",
+     "gruppe": "Syn"
+    },
+    {
+     "orgnr": "971583134",
+     "navn": "Interoptik",
+     "domene": "interoptik.no",
+     "match": "interoptik",
+     "gruppe": "Syn"
+    },
+    {
+     "orgnr": "925911860",
+     "navn": "Krogh Optikk",
+     "domene": "kroghoptikk.no",
+     "match": "krogh optikk",
+     "gruppe": "Syn"
+    },
+    {
+     "orgnr": "917959269",
+     "navn": "Essilor Norge",
+     "domene": "essilorluxottica.com",
+     "match": "essilor",
+     "gruppe": "Syn"
+    },
+    {
+     "orgnr": "991011552",
+     "navn": "Carl Zeiss",
+     "domene": "zeiss.no",
+     "match": "zeiss",
+     "gruppe": "Syn"
+    },
+    {
+     "orgnr": "812878042",
+     "navn": "Alcon Nordic",
+     "domene": "alcon.com",
+     "match": "alcon",
+     "sponsor": "Alcon Research",
+     "gruppe": "Syn"
+    },
+    {
+     "orgnr": "976847350",
+     "navn": "Sonova (Phonak)",
+     "domene": "sonova.com",
+     "match": "sonova|phonak",
+     "gruppe": "Hørsel"
+    },
+    {
+     "orgnr": "818885032",
+     "navn": "Demant (Oticon)",
+     "domene": "demant.com",
+     "match": "demant|oticon",
+     "gruppe": "Hørsel"
+    },
+    {
+     "orgnr": "912920437",
+     "navn": "GN Hearing (ReSound)",
+     "domene": "gn.com",
+     "match": "gn hearing|resound",
+     "gruppe": "Hørsel"
+    },
+    {
+     "orgnr": "940953456",
+     "navn": "WS Audiology (Widex, Signia)",
+     "domene": "wsa.com",
+     "match": "ws audiology|widex|signia",
+     "gruppe": "Hørsel"
+    },
+    {
+     "orgnr": "975825337",
+     "navn": "Starkey",
+     "domene": "starkey.no",
+     "match": "starkey",
+     "gruppe": "Hørsel"
+    },
+    {
+     "orgnr": "999642993",
+     "navn": "Cochlear",
+     "domene": "cochlear.com",
+     "match": "cochlear",
+     "gruppe": "Hørsel"
+    }
+   ]
+  },
+  {
+   "id": "dyrehelse",
+   "navn": "Dyrehelse",
+   "kategori": "regulering",
+   "selskaper": [
+    {
+     "orgnr": "912161668",
+     "navn": "Evidensia Smådyr",
+     "domene": "evidensia.no",
+     "match": "evidensia"
+    },
+    {
+     "orgnr": "911627604",
+     "navn": "AniCura",
+     "domene": "anicura.no",
+     "match": "anicura"
+    },
+    {
+     "orgnr": "987268069",
+     "navn": "Agria Dyreforsikring",
+     "domene": "agria.no",
+     "match": "agria"
+    },
+    {
+     "orgnr": "978603769",
+     "navn": "MSD Animal Health",
+     "domene": "msd-animal-health.no",
+     "match": "msd animal health"
+    },
+    {
+     "orgnr": "886953402",
+     "navn": "PHARMAQ",
+     "domene": "pharmaq.com",
+     "match": "pharmaq"
+    },
+    {
+     "orgnr": "985525331",
+     "navn": "Patogen",
+     "domene": "patogen.com",
+     "match": "patogen"
+    },
+    {
+     "orgnr": "995153637",
+     "navn": "Vaxxinova",
+     "domene": "vaxxinova.no",
+     "match": "vaxxinova"
+    },
+    {
+     "orgnr": "988013617",
+     "navn": "Dechra",
+     "domene": "dechra.no",
+     "match": "dechra"
+    },
+    {
+     "orgnr": "990985596",
+     "navn": "Boehringer Ingelheim Animal Health",
+     "domene": "boehringer-ingelheim.com",
+     "match": "boehringer ingelheim animal"
+    },
+    {
+     "orgnr": "983506925",
+     "navn": "Benchmark Genetics",
+     "domene": "bmkgenetics.com",
+     "match": "benchmark genetics"
+    },
+    {
+     "id": "zoetis",
+     "navn": "Zoetis",
+     "domene": "zoetis.no",
+     "match": "zoetis"
+    },
+    {
+     "id": "elanco",
+     "navn": "Elanco",
+     "domene": "elanco.com",
+     "match": "elanco"
+    }
+   ]
+  },
+  {
+   "id": "forsikring",
+   "navn": "Helseforsikring",
+   "kategori": "regulering",
+   "selskaper": [
+    {
+     "orgnr": "995568217",
+     "navn": "Gjensidige",
+     "domene": "gjensidige.no",
+     "match": "gjensidige"
+    },
+    {
+     "orgnr": "981290666",
+     "navn": "If",
+     "domene": "if.no",
+     "match": "\\bif skadeforsikring|\\bif forsikring"
+    },
+    {
+     "orgnr": "989563521",
+     "navn": "Tryg",
+     "domene": "tryg.no",
+     "match": "\\btryg\\b"
+    },
+    {
+     "orgnr": "930553506",
+     "navn": "Storebrand Forsikring",
+     "domene": "storebrand.no",
+     "match": "storebrand"
+    },
+    {
+     "orgnr": "914782007",
+     "navn": "DNB Livsforsikring",
+     "domene": "dnb.no",
+     "match": "dnb liv"
+    },
+    {
+     "orgnr": "924508264",
+     "navn": "Euro Accident",
+     "domene": "euroaccident.com",
+     "match": "euro accident"
+    },
+    {
+     "orgnr": "935478146",
+     "navn": "ERGO Forsikring",
+     "domene": "ergo.no",
+     "match": "ergo forsikring"
+    },
+    {
+     "orgnr": "979429096",
+     "navn": "Vertikal Helse",
+     "domene": "vertikalhelse.no",
+     "match": "vertikal helse"
+    },
+    {
+     "orgnr": "985279721",
+     "navn": "Protector Forsikring",
+     "domene": "protectorforsikring.no",
+     "match": "protector forsikring"
+    },
+    {
+     "orgnr": "915651232",
+     "navn": "Fremtind",
+     "domene": "fremtind.no",
+     "match": "fremtind"
+    },
+    {
+     "orgnr": "970896856",
+     "navn": "KLP Skadeforsikring",
+     "domene": "klp.no",
+     "match": "\\bklp\\b"
+    }
+   ]
+  },
+  {
+   "id": "andre",
+   "navn": "Andre",
+   "kategori": "regulering",
+   "selskaper": [
+    {
+     "orgnr": "977102278",
+     "navn": "Colosseum Tannlege",
+     "domene": "colosseumklinikken.no",
+     "match": "colosseum",
+     "gruppe": "Tannhelse"
+    },
+    {
+     "orgnr": "921349890",
+     "navn": "Oris Dental",
+     "domene": "orisdental.no",
+     "match": "oris dental",
+     "gruppe": "Tannhelse"
+    },
+    {
+     "orgnr": "917834393",
+     "navn": "Odontia",
+     "domene": "odontia.no",
+     "match": "odontia",
+     "gruppe": "Tannhelse"
+    },
+    {
+     "orgnr": "963561180",
+     "navn": "Straumann",
+     "domene": "straumann.com",
+     "match": "straumann",
+     "gruppe": "Tannhelse"
+    },
+    {
+     "orgnr": "929180852",
+     "navn": "Dentsply Sirona",
+     "domene": "dentsplysirona.com",
+     "match": "dentsply",
+     "gruppe": "Tannhelse"
+    },
+    {
+     "orgnr": "914768217",
+     "navn": "Plandent",
+     "domene": "plandent.no",
+     "match": "plandent",
+     "gruppe": "Tannhelse"
     }
    ]
   }

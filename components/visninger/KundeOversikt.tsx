@@ -27,7 +27,7 @@ export function SelskapNavn({ s, status, liten }: { s: Selskap; status?: KundeSt
   return (
     <span className={`selskap-navn firmanavn${liten ? ' liten' : ''}`}>
       {s.logo ? <img className="logo" src={s.logo} alt="" width={liten ? 18 : 28} height={liten ? 18 : 28} /> : <span className="logo tom">{s.navn.slice(0, 2)}</span>}
-      <button className="navnlenke" onClick={() => apneKundekort(s.nokkel)}>{s.navn}</button>
+      {s.nokkel.startsWith('egen-') ? <span>{s.navn}</span> : <button className="navnlenke" onClick={() => apneKundekort(s.nokkel)}>{s.navn}</button>}
       {status && <span className="status-merke" style={{ ['--sf' as string]: STATUS_FARGE[status] }}>{STATUS_NAVN[status]}</span>}
     </span>
   );

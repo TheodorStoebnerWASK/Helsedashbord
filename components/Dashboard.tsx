@@ -23,7 +23,7 @@ import { Marked } from './visninger/Marked';
 import { Selskapsradar } from './visninger/Selskapsradar';
 import { KundeOversikt, KundeMoter } from './visninger/KundeOversikt';
 import { Kundekort } from './visninger/Kundekort';
-import { Kontakter, Pitchansvar } from './visninger/KundeKontakter';
+import { Kontaktinfo, Pitch } from './visninger/KundeKontakter';
 import { Salgsmuligheter } from './visninger/Salgsmuligheter';
 import { GlobalSok, type SokSide } from './GlobalSok';
 
@@ -52,8 +52,9 @@ const FANER = [
     { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
   ] },
   { id: 'kunder', navn: 'Kunder', under: [
-    { id: 'kundeoversikt', navn: 'Aktuelt' }, { id: 'kontakter', navn: 'Kontakter' }, { id: 'pitch', navn: 'Pitchansvar' }, { id: 'moter', navn: 'Møter' },
+    { id: 'kundeoversikt', navn: 'Aktuelt' },
     { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'lister', navn: 'Egne søkelister' }] },
+    { id: 'kontakter', navn: 'Kontaktinfo' }, { id: 'pitch', navn: 'Pitch' }, { id: 'moter', navn: 'Møter' },
   ] },
 ] as const;
 type Hoved = (typeof FANER)[number]['id'];
@@ -97,8 +98,8 @@ const INTRO: Record<string, string> = {
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
   kundeoversikt: 'Her ser du hva som skjer med kundenes saker: siste beslutninger i Nye metoder, kommende sakslister, blå resept hos DMP og nytt fra EMA. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.',
   moter: 'Her ser du kundemøtene denne uken, neste uke og måneden. Legg inn nye møter her.',
-  kontakter: 'Her finner du kontaktpersonene i hvert selskap: navn, rolle, e-post og mobil. Daglig leder og styreleder hentes automatisk fra Brønnøysundregistrene.',
-  pitch: 'Her setter dere opp hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Alt lagres med en gang og deles med teamet.',
+  kontakter: 'Her finner du kontaktinfo per selskap: navn, rolle, e-post og mobil. Daglig leder og styreleder hentes automatisk fra Brønnøysundregistrene. Søk for å finne et selskap som ikke står i listen.',
+  pitch: 'Her ser dere hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Klikk på et hode for å sette ansvarlig, og på × for å fjerne et selskap. Alt lagres med en gang og deles med teamet.',
   salg: 'Her ser du selskaper som har en konkret grunn til å trenge hjelp akkurat nå: legemidler på sakslisten, ikke innført, klokkestopp eller avslag hos DMP, nye godkjenninger i EU og saker som venter på beslutning. De sterkeste og ferskeste grunnene står øverst.',
   kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, terapiområder, ledelse og kontaktpersoner, hva som er aktuelt i Nye metoder og hos DMP, og teamets notater.',
   lister: 'Her kan du sette opp egne søkelister, for eksempel for en kunde eller et produkt, og se alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
@@ -290,8 +291,8 @@ export default function Dashboard() {
           {vis('nyheter') && <Nyheter />}
           {vis('kundeoversikt') && <KundeOversikt />}
           {vis('moter') && <KundeMoter />}
-          {vis('kontakter') && <Kontakter />}
-          {vis('pitch') && <Pitchansvar />}
+          {vis('kontakter') && <Kontaktinfo />}
+          {vis('pitch') && <Pitch />}
           {vis('salg') && <Salgsmuligheter />}
           {vis('kundekort') && <Kundekort />}
           {vis('radar') && <Selskapsradar />}

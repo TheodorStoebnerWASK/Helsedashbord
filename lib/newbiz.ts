@@ -1,0 +1,115 @@
+// Leser WA Helse sitt newbiz-ark (.xlsx) i nettleseren og gjør det om til pitchdata.
+// Ingenting fra arket lagres i repoet; radene sendes rett til den private kundelagringen.
+import JSZip from 'jszip';
+import { rxAv } from './kundesignal';
+import { finnTeam } from './team';
+import type { PitchFase, Selskap } from './types';
+
+export interface NewbizRad {
+  sektor: string; selskap: string; kontaktperson?: string; kontaktinfo?: string;
+  ansvarlig?: string; dato?: string; status?: string; kommentar?: string;
+}
+
+const attr = (tag: string, navn: string) => tag.match(new RegExp(`\\b${navn}="([^"]*)"`))?.[1];
+const xmlTekst = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const kolonne = (ref: string) => ref.replace(/\d+/g, '').split('').reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1;
+
+/** Leser første ark (eller arket som heter noe med «newbiz») til en tabell av tekst og tall. */
+export async function lesXlsx(fil: ArrayBuffer): Promise<(string | number | null)[][]> {
+  const zip = await JSZip.loadAsync(fil);
+  const delte = [...((await zip.file('xl/sharedStrings.xml')?.async('string')) || '').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => xmlTekst(m[1]));
+  const wb = (await zip.file('xl/workbook.xml')?.async('string')) || '';
+  const rels = (await zip.file('xl/_rels/workbook.xml.rels')?.async('string')) || '';
+  const ark = [...wb.matchAll(/<sheet\b[^>]*>/g)].map((m) => ({ navn: attr(m[0], 'name') || '', rid: attr(m[0], 'r:id') || '' }));
+  const valgt = ark.find((a) => /newbiz/i.test(a.navn)) || ark[0];
+  const rel = [...rels.matchAll(/<Relationship\b[^>]*>/g)].map((m) => m[0]).find((r) => attr(r, 'Id') === valgt?.rid);
+  const sti = 'xl/' + (attr(rel || '', 'Target') || 'worksheets/sheet1.xml').replace(/^\/?xl\//, '');
+  const xml = (await zip.file(sti)?.async('string')) || '';
+  const rader: (string | number | null)[][] = [];
+  for (const r of xml.matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
+    const rad: (string | number | null)[] = [];
+    for (const c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const t = attr(c[1], 't'), ref = attr(c[1], 'r') || '';
+      const v = c[2]?.match(/<v>([\s\S]*?)<\/v>/)?.[1];
+      const inl = c[2]?.match(/<is>([\s\S]*?)<\/is>/)?.[1];
+      rad[kolonne(ref)] = t === 's' ? delte[Number(v)] ?? null : t === 'inlineStr' ? xmlTekst(inl || '') : t === 'str' ? xmlTekst(v || '') : v != null && v !== '' ? Number(v) : null;
+    }
+    rader.push(Array.from(rad, (x) => x ?? null));
+  }
+  return rader;
+}
+
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/** Excel-dato (tall) eller fritekst som «10.11.26» / «15,09.26» til YYYY-MM-DD. */
+export function lesDato(v: string | number | null | undefined): string | undefined {
+  if (v == null || v === '') return undefined;
+  if (typeof v === 'number') return v > 20000 && v < 80000 ? iso(new Date(Math.round((v - 25569) * 864e5) + 12 * 36e5)) : undefined;
+  const m = v.match(/(\d{1,2})\D+(\d{1,2})\D*(\d{2,4})?/);
+  if (!m) return undefined;
+  const aar = m[3] ? (m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3])) : new Date().getFullYear();
+  const d = new Date(aar, Number(m[2]) - 1, Number(m[1]));
+  return isNaN(d.getTime()) ? undefined : iso(d);
+}
+
+/** Finner radene under overskriftsraden (Sektor, Selskap, Kontaktperson …). */
+export function newbizRader(tabell: (string | number | null)[][]): NewbizRad[] {
+  const h = tabell.findIndex((r) => r.some((c) => /^selskap$/i.test(String(c || '').trim())) && r.some((c) => /ansvarlig/i.test(String(c || ''))));
+  if (h < 0) throw new Error('Fant ikke overskriftsraden med «Selskap» og «Ansvarlig i WA».');
+  const hode = tabell[h].map((c) => String(c || '').toLowerCase());
+  const k = (rx: RegExp) => hode.findIndex((c) => rx.test(c));
+  const kol = { sektor: k(/^sektor/), selskap: k(/^selskap/), person: k(/kontaktperson/), info: k(/kontaktinfo|telefon|e-?post/), ansvarlig: k(/ansvarlig/), dato: k(/dato/), status: k(/^status/), kommentar: k(/kommentar/) };
+  const t = (r: (string | number | null)[], i: number) => (i >= 0 && r[i] != null ? String(r[i]).trim() : '') || undefined;
+  return tabell.slice(h + 1).map((r) => ({
+    sektor: t(r, kol.sektor) || '', selskap: t(r, kol.selskap) || '', kontaktperson: t(r, kol.person), kontaktinfo: t(r, kol.info),
+    ansvarlig: t(r, kol.ansvarlig), dato: kol.dato >= 0 ? lesDato(r[kol.dato]) : undefined, status: t(r, kol.status), kommentar: t(r, kol.kommentar),
+  })).filter((r) => r.selskap);
+}
+
+const norm = (s: string) => s.toLowerCase().replace(/ö/g, 'ø').replace(/ä/g, 'æ').replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9æøåäöü]+/g, ' ')
+  .replace(/\b(as|asa|nuf|norge|norway|nordic|nordics|scandinavia|group|gruppen|pharma|pharmaceuticals|healthcare|health|helse|ab|a s)\b/g, ' ').replace(/\s+/g, ' ').trim();
+export const egenNokkel = (navn: string) => 'egen-' + navn.toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+
+/** Kobler et navn fra arket til et selskap i Marked-listen. */
+export function finnSelskap(navn: string, selskaper: Selskap[]): Selskap | undefined {
+  const n = norm(navn);
+  if (!n) return undefined;
+  const lik = selskaper.find((s) => norm(s.navn) === n || (s.offisieltNavn && norm(s.offisieltNavn) === n));
+  if (lik) return lik;
+  const treff = selskaper.filter((s) => rxAv(s.match)?.test(navn) || rxAv(s.match)?.test(navn.replace(/ø/gi, 'ö')));
+  if (treff.length) return treff.sort((a, b) => a.navn.length - b.navn.length)[0];
+  return selskaper.find((s) => norm(s.navn).startsWith(n + ' ') || n.startsWith(norm(s.navn) + ' '));
+}
+
+export function tilFase(r: NewbizRad): PitchFase {
+  const st = (r.status || '').toLowerCase(), k = (r.kommentar || '').toLowerCase();
+  if (/er kunde/.test(k)) return 'vunnet';
+  if (/takket nei|ikke aktuelt/.test(k) || (/nei/.test(st) && /nei/.test(k))) return 'ikke-na';
+  if (/møte|tilbud/.test(st)) return /tilbud/.test(k) && !/møte/.test(k) ? 'tilbud' : 'mote';
+  if (/kontakt/.test(st) && !/ikke/.test(st)) return 'kontaktet';
+  if (/møte (avtalt|gjennomført|\d)|har hatt møte|^møte\b/.test(k)) return 'mote';
+  if (/i kontakt|har vært i kontakt/.test(k)) return 'kontaktet';
+  return 'aktuell';
+}
+
+/** Rader som har noe innhold (ansvarlig, dato, kommentar eller en reell status). */
+export const harInnhold = (r: NewbizRad) => !!(r.ansvarlig || r.dato || r.kommentar || r.kontaktperson || (r.status && !/ingen info/i.test(r.status)));
+
+/** Gjør en rad om til en endring for kundelagringen. */
+export function tilEndring(r: NewbizRad, selskaper: Selskap[], idag: string) {
+  const s = finnSelskap(r.selskap, selskaper);
+  const nokkel = s?.nokkel || egenNokkel(r.selskap);
+  const fase = tilFase(r);
+  const info = r.kontaktinfo || '';
+  return {
+    nokkel, treff: s?.navn,
+    felt: {
+      status: fase === 'vunnet' ? 'kunde' as const : 'prospekt' as const, fase,
+      ansvarlig: r.ansvarlig ? finnTeam(r.ansvarlig)?.navn || r.ansvarlig : undefined,
+      sistKontakt: r.dato && r.dato <= idag ? r.dato : undefined,
+      avtaltMote: r.dato && r.dato > idag ? r.dato : undefined,
+      kommentar: r.kommentar,
+      ...(s ? {} : { navn: r.selskap, sektor: r.sektor }),
+    },
+    kontaktperson: r.kontaktperson ? { navn: r.kontaktperson, epost: /@/.test(info) ? info : undefined, mobil: /^[+\d\s()-]{8,}$/.test(info) ? info : undefined } : undefined,
+  };
+}

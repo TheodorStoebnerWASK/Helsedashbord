@@ -2,6 +2,7 @@
 // Delt kundestatus, møter og notater (lagret privat i Vercel Blob via /api/kunder).
 import { useCallback, useEffect, useState } from 'react';
 import { datoKort } from '@/lib/analyse';
+import { TEAM } from '@/lib/team';
 import type { KundeData, KundeInfo, KundeKontakt, KundeMote, KundeStatus, PitchFase, Selskap } from '@/lib/types';
 
 export const STATUS_NAVN: Record<KundeStatus, string> = { kunde: 'Kunde', prospekt: 'Prospekt', tidligere: 'Tidligere kunde' };
@@ -13,8 +14,8 @@ const lyttere = new Set<(d: KundeData) => void>();
 const sett = (d: KundeData) => { delt = d; lyttere.forEach((f) => f(d)); };
 
 type Endring = {
-  felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
-  kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string;
+  felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
+  kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string; fjernPitch?: boolean;
   notat?: string; slettNotat?: string;
   mote?: Partial<KundeMote>; slettMote?: string;
 };
@@ -35,10 +36,20 @@ export function useKunder() {
     const svar = await r.json().catch(() => ({}));
     if (!r.ok) { setFeil(svar.feil || 'Kunne ikke lagre.'); return false; }
     setFeil('');
-    if (delt) sett({ ...delt, kunder: { ...delt.kunder, [nokkel]: svar.kunde } });
+    if (delt) { const kunder = { ...delt.kunder }; if (svar.kunde) kunder[nokkel] = svar.kunde; else delete kunder[nokkel]; sett({ ...delt, kunder }); }
     return true;
   }, []);
-  return { data, lagre, feil };
+  /** Lagrer mange selskaper på én gang (import fra newbiz-arket). Fyller bare tomme felt. */
+  const importer = useCallback(async (rader: (Endring & { nokkel: string })[]) => {
+    let av = '';
+    try { av = localStorage.getItem(NAVN) || ''; } catch { /* ok */ }
+    const r = await fetch('/api/kunder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ import: rader, av }) });
+    const svar = await r.json().catch(() => ({}));
+    if (!r.ok) { setFeil(svar.feil || 'Kunne ikke importere.'); return 0; }
+    if (delt) sett({ ...delt, kunder: svar.kunder });
+    return svar.antall as number;
+  }, []);
+  return { data, lagre, importer, feil };
 }
 
 // ---------- Datoer ----------
@@ -75,7 +86,7 @@ export function alleMoter(data?: KundeData | null): MoteMedSelskap[] {
 }
 /** Navn på alle som er ansvarlige eller deltar i møter, for filteret «Hvem hos WA». */
 export function waPersoner(data?: KundeData | null) {
-  const navn = new Map<string, string>();
+  const navn = new Map<string, string>(TEAM.map((p) => [p.navn.toLowerCase(), p.navn]));
   const legg = (t?: string) => t?.split(/,|\bog\b|&|\//).map((x) => x.trim()).filter((x) => x.length > 1).forEach((x) => navn.set(x.toLowerCase(), x));
   for (const k of Object.values(data?.kunder || {})) { legg(k.ansvarlig); for (const m of k.moter || []) legg(m.deltakere); }
   return [...navn.values()].sort((a, b) => a.localeCompare(b, 'nb'));

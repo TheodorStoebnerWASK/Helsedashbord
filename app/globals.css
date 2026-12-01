@@ -681,13 +681,38 @@ dl.om-selskapet dd { margin: 0; }
 .legg-til-rad .velger.bred { flex: 0 1 340px; }
 .legg-til-rad select { width: 100%; border: 0; border-bottom: 1px solid var(--border-hairline); background: transparent; padding: 6px 0; font: var(--type-body-sm); }
 .pitch-rull { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table.pitch { min-width: 980px; }
+table.pitch { min-width: 1180px; }
 table.pitch td { vertical-align: top; }
 table.pitch input, table.pitch select, table.pitch textarea { font: var(--type-body-sm); color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--border-hairline); padding: 4px 0; width: 100%; min-width: 0; }
 table.pitch td:nth-child(1) { min-width: 170px; }
-table.pitch td:nth-child(4) { min-width: 130px; }
+table.pitch td:nth-child(3) { min-width: 130px; }
+table.pitch td:nth-child(2) { min-width: 105px; }
+table.pitch td:nth-child(4) { min-width: 200px; }
 table.pitch td:nth-child(5), table.pitch td:nth-child(6) { width: 130px; }
 table.pitch td:nth-child(7) { min-width: 220px; }
 table.pitch textarea { resize: vertical; field-sizing: content; min-height: 28px; }
 table.pitch select { cursor: pointer; }
 @media (max-width: 720px) { .kontaktkort { grid-template-columns: 1fr; } }
+
+.avatar { border-radius: 50%; object-fit: cover; flex: none; vertical-align: middle; }
+.avatar.tom { display: inline-flex; align-items: center; justify-content: center; background: var(--border-hairline); color: var(--text-secondary); text-transform: uppercase; }
+.kontaktkort .kort-hode { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.teamvelger { display: flex; align-items: center; gap: 4px; }
+.teamvelger button { padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; line-height: 0; opacity: .38; filter: grayscale(1); transition: opacity .15s, filter .15s, border-color .15s; }
+.teamvelger button:hover { opacity: .8; filter: none; }
+.teamvelger button.valgt { opacity: 1; filter: none; border-color: var(--wa-blue); }
+.teamvelger img { border-radius: 50%; object-fit: cover; display: block; }
+.teamvelger-navn { margin-left: 6px; font: var(--type-body-sm); white-space: nowrap; }
+.team-oversikt { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 var(--space-6, 24px); }
+.team-kort { display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border: 1px solid var(--border-hairline); background: var(--surface-card, #fff); cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.team-kort img { border-radius: 50%; object-fit: cover; }
+.team-kort > span { display: flex; flex-direction: column; }
+.team-kort.valgt { border-color: var(--text-primary, #111); box-shadow: inset 0 0 0 1px var(--text-primary, #111); }
+.pitch-verktoy { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 14px; }
+.pitch-verktoy .legg-til-rad { margin-bottom: 0; }
+.legg-til-rad input { width: 100%; border: 0; border-bottom: 1px solid var(--border-hairline); background: transparent; padding: 6px 0; font: var(--type-body-sm); color: inherit; }
+.newbiz-import { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 420px; }
+.newbiz-import p { margin: 0; text-align: right; }
+button.fjern { border: 0; background: none; cursor: pointer; font-size: 20px; line-height: 1; color: var(--text-secondary); padding: 2px 6px; }
+button.fjern:hover { color: #C0392B; }
+@media (max-width: 720px) { .newbiz-import { align-items: flex-start; } .newbiz-import p { text-align: left; } .team-kort { flex: 1 1 140px; } }
