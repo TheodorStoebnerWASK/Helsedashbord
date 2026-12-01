@@ -12,6 +12,18 @@ const NAVN = 'wa-helse-navn';
 let delt: KundeData | null = null;
 const lyttere = new Set<(d: KundeData) => void>();
 const sett = (d: KundeData) => { delt = d; lyttere.forEach((f) => f(d)); };
+const hent = () => fetch('/api/kunder', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(sett);
+
+// Flere kan jobbe samtidig: hent endringer fra de andre hvert halve minutt mens siden er åpen, og når man kommer tilbake til fanen.
+let oppfrisker = false;
+function startOppfrisking() {
+  if (oppfrisker || typeof window === 'undefined') return;
+  oppfrisker = true;
+  const kanskje = () => { if (document.visibilityState === 'visible' && lyttere.size > 0) hent().catch(() => {}); };
+  setInterval(kanskje, 30000);
+  window.addEventListener('focus', kanskje);
+  document.addEventListener('visibilitychange', kanskje);
+}
 
 type Endring = {
   felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
@@ -26,7 +38,8 @@ export function useKunder() {
   const [feil, setFeil] = useState('');
   useEffect(() => {
     lyttere.add(setData);
-    if (!delt) fetch('/api/kunder').then((r) => r.json()).then(sett).catch(() => setFeil('Kunne ikke hente kundedata.'));
+    if (!delt) hent().catch(() => setFeil('Kunne ikke hente kundedata.'));
+    startOppfrisking();
     return () => { lyttere.delete(setData); };
   }, []);
   const lagre = useCallback(async (nokkel: string, endring: Endring) => {
