@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<!--[if lte IE 7 ]><html class="ie7"><![endif]-->
+<!--[if IE 8 ]><html class="ie8"><![endif]-->
+<!--[if IE 9 ]><html class="ie9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!-->
+<html lang="en">
+  <!--<![endif]-->
+
+<head>
+
+  <script>(function(){var s=document.createElement('script');s.src='/assets/js/dynatrace-loader.js';document.head.appendChild(s)})();</script>
+  
+     <script type="application/ld+json">
+     {
+       "@context": "https://schema.org",
+       "@type": "Organization",
+       "name": "Zoetis",
+       "url": "https://www.zoetisus.com",
+       "description": "Zoetis US provides veterinary professionals and B2B customers with animal health medicines, vaccines, and diagnostics.",
+       "sameAs": [
+     	"https://www.zoetis.com",
+     	"https://www.zoetispetcare.com"
+       ]
+     }
+     </script>
+
+    <meta charset="utf-8" />
+	<!-- Site onership for metatag for Bing Ownership Master -->
+	<meta name="msvalidate.01" content="F89B0023B10EEE1E59E664AE47595132" />
+	
+	<script src="/assets/js/seo-metadata.js"></script>
+
+    <title>Zoetis</title>
+    <meta name="description" content="Zoetis - For Animals. For Health. For You." />
+
+    <!-- Content Security Policy -->
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src *"> -->
+    <!-- Browser Optimization -->
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	
+	
+	
+
+    <!-- Mobile Optimization -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/assets/images/favicon.ico?v=zoetis">
+
+    <!-- CSS -->
+    <link rel="preload" href="/assets/css/main.css?20260526000000" as="style" onload="this.rel='stylesheet'">
+    
+    <style>
+      .pre-loader {
+          position: absolute; 
+          z-index: 0;
+          top: 250px; 
+          left: 48.5%;
+          transform: translateY(-50%);
+      }
+
+      @media screen and (max-width: 767px) {
+        .pre-loader {
+          top: 150px;
+          left: 45%;
+        }
+      }
+
+      .pre-loader img {
+        animation: spin 1.5s linear infinite;
+        color: inherit;
+        background-color: transparent;
+        mix-blend-mode: multiply;
+      }
+    </style>
+</head>
+
+  <body class="zoetis-react-redesign">   
+    <div id="preLoader" class="pre-loader"><img src="/global/assets/images/icons/spinner.svg" alt="spinner" width="42" height="42"></div>
+    
+    <div id="root"></div>
+
+    <!--Gigya -->   
+    <script fetchpriority="high" src="/gigya.js" async></script> 
+    <script src="/config.js?20240722194700?reload=true" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+    <script src="/assets/js/runtime.js" defer></script>
+    <script src="/assets/js/main~88a3c260.js" defer></script>
+    <script src="/assets/js/main~545bcf4c.js" defer></script>
+    <script src="/assets/js/main~748942c6.js" defer></script>
+    <script src="/assets/js/main~b2d5db14.js" defer></script>
+    <script src="/assets/js/vendors~9c5b28f6.js" defer></script>
+    <script src="/assets/js/vendors~253ae210.js" defer></script>
+    <script>
+        window.addEventListener('load', function () {
+            const videoComponents = document.querySelectorAll('.maincol-textblock-image-video .image-video-block__button, .video-inline-player, .video-carousel, .video-link, .video-description, .video-hero');
+
+            if(videoComponents.length > 0 || document.querySelector('iframe[src*="youtube.com/embed"]')) {
+                var tag = document.createElement('script');
+                tag.src = "https://www.youtube.com/iframe_api";
+                tag.defer = true;
+                document.body.appendChild(tag);
+            }
+        });
+    </script>
+    <script>
+      window.addEventListener("load", function () {
+        var s = document.createElement("script");
+        s.src = "https://dev.visualwebsiteoptimizer.com";
+        s.async = true;
+        document.head.appendChild(s);
+      });
+    </script>
+
+  </body>
+
+</html>
