@@ -483,6 +483,24 @@
      "navn": "Shanghai Pharma",
      "domene": "sphchina.com",
      "match": "shanghai pharma"
+    },
+    {
+     "orgnr": "968671340",
+     "navn": "Sana Pharma Medical",
+     "domene": "sanapharma.com",
+     "match": "sana pharma"
+    },
+    {
+     "orgnr": "917296200",
+     "navn": "Karo Healthcare",
+     "domene": "karohealthcare.com",
+     "match": "\\bkaro (pharma|healthcare)"
+    },
+    {
+     "orgnr": "970983082",
+     "navn": "Signum Life Science",
+     "domene": "signum.no",
+     "match": "signum life ?sci"
     }
    ]
   },
@@ -615,7 +633,7 @@
      "orgnr": "979512341",
      "navn": "Mölnlycke Health Care",
      "domene": "molnlycke.no",
-     "match": "m[öo]lnlycke"
+     "match": "m[öoø]lnlycke"
     },
     {
      "orgnr": "981062310",
@@ -688,6 +706,12 @@
      "navn": "Dansac / Hollister",
      "domene": "hollister.com",
      "match": "hollister|dansac"
+    },
+    {
+     "id": "kernel",
+     "navn": "Kernel",
+     "domene": "kernel.com",
+     "match": "\\bkernel\\b"
     }
    ]
   },
@@ -821,6 +845,12 @@
      "navn": "Abilia",
      "domene": "abilia.com",
      "match": "abilia"
+    },
+    {
+     "orgnr": "933474224",
+     "navn": "Oiva Health",
+     "domene": "oivahealth.com",
+     "match": "\\boiva\\b"
     }
    ]
   },
@@ -902,12 +932,6 @@
      "match": "boots|alliance healthcare"
     },
     {
-     "orgnr": "816690242",
-     "navn": "Abel Health",
-     "domene": "abelhealth.no",
-     "match": "abel health|\\babel\\b"
-    },
-    {
      "orgnr": "957423426",
      "navn": "MDCO",
      "domene": "mdco.no",
@@ -918,6 +942,18 @@
      "navn": "Hjemmelegene",
      "domene": "hjemmelegene.no",
      "match": "hjemmelegene"
+    },
+    {
+     "orgnr": "982718112",
+     "navn": "Grethe Roede",
+     "domene": "greteroede.no",
+     "match": "grethe roede|\\broede as"
+    },
+    {
+     "orgnr": "934930339",
+     "navn": "Trolle Care",
+     "domene": "trollecare.no",
+     "match": "trolle care"
     }
    ]
   },
@@ -1003,6 +1039,12 @@
      "navn": "Attende",
      "domene": "attende.no",
      "match": "attende"
+    },
+    {
+     "orgnr": "816690242",
+     "navn": "Abel Health",
+     "domene": "abelhealth.no",
+     "match": "abel health|\\babel\\b"
     }
    ]
   },
@@ -1076,6 +1118,12 @@
      "navn": "Assent",
      "domene": "assent.no",
      "match": "\\bassent\\b"
+    },
+    {
+     "id": "humana",
+     "navn": "Humana",
+     "domene": "humana.no",
+     "match": "\\bhumana\\b"
     }
    ]
   },
@@ -1373,6 +1421,27 @@
      "domene": "feel24.no",
      "match": "feel24",
      "gruppe": "Trening"
+    },
+    {
+     "orgnr": "945457546",
+     "navn": "Norsk Revmatikerforbund",
+     "domene": "revmatiker.no",
+     "match": "revmatikerforbund",
+     "gruppe": "Organisasjoner"
+    },
+    {
+     "orgnr": "971285850",
+     "navn": "GS1 Norway",
+     "domene": "gs1.no",
+     "match": "\\bgs1\\b",
+     "gruppe": "Organisasjoner"
+    },
+    {
+     "orgnr": "970966498",
+     "navn": "Optikerbransjen",
+     "domene": "optikerbransjen.no",
+     "match": "optikerbransjen",
+     "gruppe": "Organisasjoner"
     }
    ]
   }

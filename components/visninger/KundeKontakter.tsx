@@ -182,7 +182,7 @@ export function Kontaktinfo() {
   );
 }
 
-export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Aktuell', kontaktet: 'I kontakt', mote: 'Møte avtalt', tilbud: 'Tilbud sendt', vunnet: 'Vunnet', 'ikke-na': 'Ikke nå / nei' };
+export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Aktuell', kontaktet: 'I kontakt', mote: 'Møte avtalt', tilbud: 'Tilbud sendt', vunnet: 'Kunde', 'ikke-na': 'Ikke nå / nei' };
 export const FASE_FARGE: Record<PitchFase, string> = { aktuell: '#8A877F', kontaktet: '#2F86B8', mote: '#C77D1A', tilbud: '#7A4FB0', vunnet: '#2E9E6E', 'ikke-na': '#B4B0A6' };
 const FASER = Object.keys(FASE_NAVN) as PitchFase[];
 const dagerSiden = (d?: string) => (d ? Math.floor((Date.now() - new Date(d + 'T12:00').getTime()) / 864e5) : null);
@@ -277,14 +277,15 @@ export function Pitch() {
       : (a.k.fase ? FASER.indexOf(a.k.fase) : 99) - (b.k.fase ? FASER.indexOf(b.k.fase) : 99) || a.s.navn.localeCompare(b.s.navn, 'nb'));
   const aktive = iListen.filter(({ k }) => erAktiv(k) && k.fase !== 'vunnet' && gjelder(person, k.ansvarlig));
   const perPerson = TEAM.map((p) => ({ p, antall: iListen.filter(({ k }) => erAktiv(k) && finnTeam(k.ansvarlig)?.id === p.id).length }));
-  const leggTil = async () => {
+  const leggTil = async (valgtNokkel?: string) => {
     const t = nytt.trim();
-    if (!t) return;
-    const s = alle.find((x) => x.navn.toLowerCase() === t.toLowerCase());
+    const s = valgtNokkel ? alle.find((x) => x.nokkel === valgtNokkel) : alle.find((x) => x.navn.toLowerCase() === t.toLowerCase());
+    if (!s && !t) return;
     const nokkel = s?.nokkel || egenNokkel(t);
     const k = kunder.kunder[nokkel];
-    if (await lagre(nokkel, { felt: { status: k?.status || 'prospekt', fase: k?.fase || 'aktuell', ...(s ? {} : { navn: t }) } })) setNytt('');
+    if (await lagre(nokkel, { felt: { status: k?.status || 'prospekt', fase: k?.fase || 'aktuell', ...(s ? {} : { navn: t }) } }) && !valgtNokkel) setNytt('');
   };
+  const ledige = alle.filter((s) => !iPitch(kunder.kunder[s.nokkel]));
 
   return (
     <>
@@ -309,11 +310,21 @@ export function Pitch() {
       </div>
       <Seksjon tittel={`Pitch (${rader.length})`}>
         <div className="pitch-verktoy">
+          <label className="velger liten">
+            <span className="eyebrow">Velg selskap fra listen</span>
+            <select value="" onChange={(e) => e.target.value && leggTil(e.target.value)}>
+              <option value="">Velg for å legge til …</option>
+              {[...marked.sektorer, { id: 'egen', navn: 'Egne selskaper og organisasjoner' }].map((sek) => {
+                const i = ledige.filter((s) => s.sektor === sek.id).sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
+                return i.length > 0 && <optgroup key={sek.id} label={sek.navn}>{i.map((s) => <option key={s.nokkel} value={s.nokkel}>{s.navn}</option>)}</optgroup>;
+              })}
+            </select>
+          </label>
           <form className="legg-til-rad" onSubmit={(e) => { e.preventDefault(); leggTil(); }}>
             <label className="velger liten bred">
-              <span className="eyebrow">Legg til selskap</span>
-              <input list="pitch-selskaper" value={nytt} onChange={(e) => setNytt(e.target.value)} placeholder="Skriv navnet, eller velg fra listen" />
-              <datalist id="pitch-selskaper">{alle.filter((s) => !iPitch(kunder.kunder[s.nokkel])).map((s) => <option key={s.nokkel} value={s.navn} />)}</datalist>
+              <span className="eyebrow">Eller søk</span>
+              <input list="pitch-selskaper" value={nytt} onChange={(e) => setNytt(e.target.value)} placeholder="Skriv navnet på selskapet" />
+              <datalist id="pitch-selskaper">{ledige.map((s) => <option key={s.nokkel} value={s.navn} />)}</datalist>
             </label>
             <button className="knapp" disabled={!nytt.trim()}>Legg til som prospekt</button>
           </form>
