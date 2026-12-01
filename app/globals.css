@@ -716,3 +716,5 @@ table.pitch select { cursor: pointer; }
 button.fjern { border: 0; background: none; cursor: pointer; font-size: 20px; line-height: 1; color: var(--text-secondary); padding: 2px 6px; }
 button.fjern:hover { color: #C0392B; }
 @media (max-width: 720px) { .newbiz-import { align-items: flex-start; } .newbiz-import p { text-align: left; } .team-kort { flex: 1 1 140px; } }
+.kontakt-gruppe { margin-bottom: var(--space-7, 32px); }
+.kontakt-gruppe h3 { margin: 0 0 12px; }

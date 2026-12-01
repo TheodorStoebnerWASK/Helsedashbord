@@ -108,27 +108,33 @@ export function KontaktListe({ s, kompakt }: { s: Selskap; kompakt?: boolean }) 
 const csvCelle = (v?: string) => `"${(v || '').replace(/"/g, '""')}"`;
 const iPitch = (k?: KundeInfo) => !!(k && (k.status || k.fase || k.ansvarlig || k.sistKontakt || k.avtaltMote || k.kommentar));
 
-/** Kunder → Kontaktinfo: kontaktpersonene per selskap. */
+/** Kunder → Kontaktinfo: alle selskapene med kontaktinfo, gruppert etter sektor. */
 export function Kontaktinfo() {
   const { data: marked } = useLat<MarkedData>('/api/marked');
   const { data: kunder } = useKunder();
   const [sok, setSok] = useState('');
+  const [sektor, setSektor] = useState('');
+  const [kunMed, setKunMed] = useState(false);
   const alle = useAlleSelskaper(marked, kunder);
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
   if (!kunder.aktivert) return <IkkeAktivert />;
   const k = (s: Selskap) => kunder.kunder[s.nokkel];
   const q = sok.trim().toLowerCase();
-  const treff = (s: Selskap) => [s.navn, s.ledelse?.dagligLeder, ...(k(s)?.kontakter || []).flatMap((p) => [p.navn, p.epost, p.rolle])].some((t) => t?.toLowerCase().includes(q));
-  // Uten søk: selskapene teamet jobber med (i Pitch) og alle som har kontaktpersoner. Med søk: alle selskaper.
-  const liste = alle.filter((s) => (q ? treff(s) : iPitch(k(s)) || !!k(s)?.kontakter?.length))
-    .sort((a, b) => (k(b)?.kontakter?.length ? 1 : 0) - (k(a)?.kontakter?.length ? 1 : 0) || a.navn.localeCompare(b.navn, 'nb'));
-  const visListe = liste.slice(0, q ? 60 : 300);
+  const treff = (s: Selskap) => !q || [s.navn, s.ledelse?.dagligLeder, s.ledelse?.styreleder, ...(k(s)?.kontakter || []).flatMap((p) => [p.navn, p.epost, p.rolle])].some((t) => t?.toLowerCase().includes(q));
+  const liste = alle.filter((s) => treff(s) && (!sektor || s.sektor === sektor) && (!kunMed || !!k(s)?.kontakter?.length));
+  const sektorer = [...marked.sektorer, ...(alle.some((s) => s.sektor === 'egen') ? [{ id: 'egen', navn: 'Egne selskaper og organisasjoner' }] : [])];
+  const grupper = sektorer.map((sek) => ({ sek, liste: liste.filter((s) => s.sektor === sek.id) })).filter((g) => g.liste.length);
   const antallPersoner = Object.values(kunder.kunder).reduce((a, x) => a + (x.kontakter?.length || 0), 0);
 
   const lastNed = () => {
-    const rader = [['Selskap', 'Status', 'Navn', 'Rolle', 'E-post', 'Mobil'].map(csvCelle).join(';')];
-    for (const s of alle) for (const p of k(s)?.kontakter || []) rader.push([s.navn, k(s)?.status ? STATUS_NAVN[k(s)!.status!] : '', p.navn, p.rolle, p.epost, p.mobil].map(csvCelle).join(';'));
-    const url = URL.createObjectURL(new Blob(['﻿' + rader.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    const rader = [['Selskap', 'Sektor', 'Status', 'Navn', 'Rolle', 'E-post', 'Mobil'].map(csvCelle).join(';')];
+    for (const s of alle) {
+      const sek = sektorer.find((x) => x.id === s.sektor)?.navn;
+      const st = k(s)?.status ? STATUS_NAVN[k(s)!.status!] : '';
+      for (const p of k(s)?.kontakter || []) rader.push([s.navn, sek, st, p.navn, p.rolle, p.epost, p.mobil].map(csvCelle).join(';'));
+      if (s.ledelse?.dagligLeder && !(k(s)?.kontakter || []).some((p) => p.navn.toLowerCase() === tittel(s.ledelse!.dagligLeder!).toLowerCase())) rader.push([s.navn, sek, st, tittel(s.ledelse.dagligLeder), 'Daglig leder (Brønnøysund)', '', ''].map(csvCelle).join(';'));
+    }
+    const url = URL.createObjectURL(new Blob(['\ufeff' + rader.join('\n')], { type: 'text/csv;charset=utf-8' }));
     const a = Object.assign(document.createElement('a'), { href: url, download: `wa-helse-kontakter-${iso(new Date())}.csv` });
     a.click(); URL.revokeObjectURL(url);
   };
@@ -136,29 +142,41 @@ export function Kontaktinfo() {
   return (
     <>
       <div className="lokale-filtre">
-        <input className="sokefelt" type="search" placeholder="Søk opp et selskap eller en person …" value={sok} onChange={(e) => setSok(e.target.value)} />
+        <input className="sokefelt" type="search" placeholder="Søk etter selskap eller person …" value={sok} onChange={(e) => setSok(e.target.value)} />
+        <label className="velger">
+          <span className="eyebrow">Sektor</span>
+          <select value={sektor} onChange={(e) => setSektor(e.target.value)}>
+            <option value="">Alle sektorer</option>
+            {sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}
+          </select>
+        </label>
+        <label className="bryter"><input type="checkbox" checked={kunMed} onChange={(e) => setKunMed(e.target.checked)} /> Bare de med egne kontaktpersoner</label>
         <Navnefelt />
       </div>
       <div className="stats kompakt">
+        <Stat tall={alle.length} etikett="selskaper" />
+        <Stat tall={alle.filter((s) => s.ledelse?.dagligLeder).length} etikett="med daglig leder fra Brønnøysund" />
         <Stat tall={antallPersoner} etikett="kontaktpersoner lagt inn" />
-        <Stat tall={Object.values(kunder.kunder).filter((x) => x.kontakter?.length).length} etikett="selskaper med kontakter" />
-        <Stat tall={alle.filter((s) => iPitch(k(s)) && k(s)?.fase !== 'ikke-na' && !k(s)?.kontakter?.length).length} etikett="i Pitch uten kontaktperson" />
       </div>
-      <Seksjon tittel={`Kontaktinfo per selskap (${liste.length})`} hoyre={antallPersoner > 0 && <button className="lenkeknapp" onClick={lastNed}>Last ned som CSV</button>}>
-        {!liste.length && <p className="tomt">{q ? 'Ingen treff.' : 'Ingen selskaper ennå. Legg dem til under «Pitch», eller søk opp et selskap over.'}</p>}
-        <div className="kontaktkort">
-          {visListe.map((s) => (
-            <div key={s.nokkel} className="kort">
-              <div className="kort-hode">
-                <SelskapNavn s={s} status={k(s)?.status} />
-                {k(s)?.ansvarlig && <Avatar navn={k(s)!.ansvarlig} str={24} />}
-              </div>
-              <KontaktListe s={s} kompakt />
+      <Seksjon tittel={`Kontaktinfo per selskap (${liste.length})`} hoyre={<button className="lenkeknapp" onClick={lastNed}>Last ned som CSV</button>}>
+        {!liste.length && <p className="tomt">Ingen treff.</p>}
+        {grupper.map(({ sek, liste: l }) => (
+          <div key={sek.id} className="kontakt-gruppe">
+            <h3 className="eyebrow">{sek.navn} ({l.length})</h3>
+            <div className="kontaktkort">
+              {l.map((s) => (
+                <div key={s.nokkel} className="kort">
+                  <div className="kort-hode">
+                    <SelskapNavn s={s} status={k(s)?.status} />
+                    {k(s)?.ansvarlig && <Avatar navn={k(s)!.ansvarlig} str={24} />}
+                  </div>
+                  <KontaktListe s={s} kompakt />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        {liste.length > visListe.length && <p className="dempet liten-tekst">Viser {visListe.length} av {liste.length}. Søk for å finne flere.</p>}
-        <p className="dempet liten-tekst">Uten søk vises selskapene i «Pitch» og alle som har kontaktpersoner. Daglig leder og styreleder hentes fra Brønnøysundregistrene. E-post og mobil lagres privat og vises bare for innloggede.</p>
+          </div>
+        ))}
+        <p className="dempet liten-tekst">Daglig leder og styreleder hentes fra Brønnøysundregistrene. E-post og mobil legger dere inn selv; det lagres privat og vises bare for innloggede.</p>
       </Seksjon>
     </>
   );

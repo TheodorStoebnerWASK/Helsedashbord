@@ -98,7 +98,7 @@ const INTRO: Record<string, string> = {
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
   kundeoversikt: 'Her ser du hva som skjer med kundenes saker: siste beslutninger i Nye metoder, kommende sakslister, blå resept hos DMP og nytt fra EMA. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.',
   moter: 'Her ser du kundemøtene denne uken, neste uke og måneden. Legg inn nye møter her.',
-  kontakter: 'Her finner du kontaktinfo per selskap: navn, rolle, e-post og mobil. Daglig leder og styreleder hentes automatisk fra Brønnøysundregistrene. Søk for å finne et selskap som ikke står i listen.',
+  kontakter: 'Her finner du kontaktinfo for alle selskapene, gruppert etter sektor: navn, rolle, e-post og mobil. Daglig leder og styreleder hentes automatisk fra Brønnøysundregistrene.',
   pitch: 'Her ser dere hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Klikk på et hode for å sette ansvarlig, og på × for å fjerne et selskap. Alt lagres med en gang og deles med teamet.',
   salg: 'Her ser du selskaper som har en konkret grunn til å trenge hjelp akkurat nå: legemidler på sakslisten, ikke innført, klokkestopp eller avslag hos DMP, nye godkjenninger i EU og saker som venter på beslutning. De sterkeste og ferskeste grunnene står øverst.',
   kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, terapiområder, ledelse og kontaktpersoner, hva som er aktuelt i Nye metoder og hos DMP, og teamets notater.',

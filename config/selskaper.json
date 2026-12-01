@@ -1265,79 +1265,6 @@
    ]
   },
   {
-   "id": "forsikring",
-   "navn": "Helseforsikring",
-   "kategori": "regulering",
-   "selskaper": [
-    {
-     "orgnr": "995568217",
-     "navn": "Gjensidige",
-     "domene": "gjensidige.no",
-     "match": "gjensidige"
-    },
-    {
-     "orgnr": "981290666",
-     "navn": "If",
-     "domene": "if.no",
-     "match": "\\bif skadeforsikring|\\bif forsikring"
-    },
-    {
-     "orgnr": "989563521",
-     "navn": "Tryg",
-     "domene": "tryg.no",
-     "match": "\\btryg\\b"
-    },
-    {
-     "orgnr": "930553506",
-     "navn": "Storebrand Forsikring",
-     "domene": "storebrand.no",
-     "match": "storebrand"
-    },
-    {
-     "orgnr": "914782007",
-     "navn": "DNB Livsforsikring",
-     "domene": "dnb.no",
-     "match": "dnb liv"
-    },
-    {
-     "orgnr": "924508264",
-     "navn": "Euro Accident",
-     "domene": "euroaccident.com",
-     "match": "euro accident"
-    },
-    {
-     "orgnr": "935478146",
-     "navn": "ERGO Forsikring",
-     "domene": "ergo.no",
-     "match": "ergo forsikring"
-    },
-    {
-     "orgnr": "979429096",
-     "navn": "Vertikal Helse",
-     "domene": "vertikalhelse.no",
-     "match": "vertikal helse"
-    },
-    {
-     "orgnr": "985279721",
-     "navn": "Protector Forsikring",
-     "domene": "protectorforsikring.no",
-     "match": "protector forsikring"
-    },
-    {
-     "orgnr": "915651232",
-     "navn": "Fremtind",
-     "domene": "fremtind.no",
-     "match": "fremtind"
-    },
-    {
-     "orgnr": "970896856",
-     "navn": "KLP Skadeforsikring",
-     "domene": "klp.no",
-     "match": "\\bklp\\b"
-    }
-   ]
-  },
-  {
    "id": "andre",
    "navn": "Andre",
    "kategori": "regulering",
@@ -1383,6 +1310,69 @@
      "domene": "plandent.no",
      "match": "plandent",
      "gruppe": "Tannhelse"
+    },
+    {
+     "orgnr": "924508264",
+     "navn": "Euro Accident",
+     "domene": "euroaccident.com",
+     "match": "euro accident",
+     "gruppe": "Helseforsikring"
+    },
+    {
+     "orgnr": "979429096",
+     "navn": "Vertikal Helse",
+     "domene": "vertikalhelse.no",
+     "match": "vertikal helse",
+     "gruppe": "Helseforsikring"
+    },
+    {
+     "orgnr": "892625522",
+     "navn": "SATS",
+     "domene": "sats.no",
+     "match": "\\bsats\\b",
+     "gruppe": "Trening"
+    },
+    {
+     "orgnr": "994588117",
+     "navn": "Mova",
+     "domene": "mova.no",
+     "match": "\\bmova\\b",
+     "gruppe": "Trening"
+    },
+    {
+     "orgnr": "946921815",
+     "navn": "Sporty (Puls)",
+     "domene": "sporty.no",
+     "match": "sporty norge|\\bpuls trening",
+     "gruppe": "Trening"
+    },
+    {
+     "orgnr": "979193734",
+     "navn": "3T",
+     "domene": "3t.no",
+     "match": "\\b3t\\b",
+     "gruppe": "Trening"
+    },
+    {
+     "orgnr": "995415569",
+     "navn": "Fresh Fitness",
+     "domene": "freshfitness.no",
+     "match": "fresh fitness",
+     "gruppe": "Trening"
+    },
+    {
+     "orgnr": "879438462",
+     "navn": "Actic",
+     "domene": "actic.no",
+     "match": "\\bactic\\b",
+     "gruppe": "Trening"
+    },
+    {
+     "orgnr": "918478361",
+     "navn": "Feel24",
+     "domene": "feel24.no",
+     "match": "feel24",
+     "gruppe": "Trening"
     }
    ]
   }
