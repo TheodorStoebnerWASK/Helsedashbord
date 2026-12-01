@@ -283,7 +283,7 @@ function KundeStripe({ nokkel }: { nokkel: string }) {
       <span>{k?.ansvarlig ? <>Ansvarlig hos WA: <b>{k.ansvarlig}</b></> : <span className="dempet">Ingen ansvarlig hos WA</span>}</span>
       <span>{neste ? <>Neste møte: <b>{datoKort(neste.dato)}{neste.tid ? ` kl. ${neste.tid}` : ''}</b>, {neste.tema}</> : <span className="dempet">Ingen møter planlagt</span>}</span>
       <span>{k?.notater?.length ? `${k.notater.length} notater` : <span className="dempet">Ingen notater</span>}</span>
-      <button className="knapp knapp--stille" onClick={() => apneKundekort(nokkel)}>Åpne kundekortet</button>
+      <button className="knapp knapp--stille" onClick={() => apneKundekort(nokkel)}>Åpne selskapsprofilen</button>
     </div>
   );
 }

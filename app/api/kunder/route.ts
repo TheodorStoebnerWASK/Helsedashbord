@@ -7,6 +7,7 @@ import type { KundeInfo, KundeData } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 const STI = 'kunder/kunder.json';
 const STATUSER = ['kunde', 'prospekt', 'tidligere', ''];
+const FASER = ['aktuell', 'kontaktet', 'mote', 'tilbud', 'vunnet', 'ikke-na', ''];
 // KUNDER_TESTFIL brukes bare ved lokal testing (ingen Blob-tilgang); i produksjon er den ikke satt.
 const TESTFIL = process.env.NODE_ENV !== 'production' || process.env.KUNDER_TESTFIL_TILLAT ? process.env.KUNDER_TESTFIL : undefined;
 const aktivert = () => !!(TESTFIL || process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -40,11 +41,24 @@ export async function POST(req: Request) {
       const f = b.felt;
       if (f.status !== undefined && STATUSER.includes(f.status)) k.status = f.status || undefined;
       for (const n of ['kontakt', 'ansvarlig'] as const) if (f[n] !== undefined) k[n] = tekst(f[n], 200) || undefined;
+      if (f.kommentar !== undefined) k.kommentar = tekst(f.kommentar, 1000) || undefined;
+      if (f.fase !== undefined) k.fase = FASER.includes(f.fase) ? f.fase || undefined : k.fase;
+      for (const n of ['sistKontakt', 'avtaltMote'] as const) if (f[n] !== undefined) { const d = tekst(f[n], 10); k[n] = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined; }
     }
     if (b.notat) {
       const t = tekst(b.notat, 4000);
       if (t) k.notater = [{ id: crypto.randomUUID().slice(0, 8), tekst: t, av, dato: new Date().toISOString() }, ...(k.notater || [])].slice(0, 200);
     }
+    if (b.kontaktperson) {
+      const p = b.kontaktperson;
+      const navn = tekst(p.navn, 120);
+      if (!navn) return NextResponse.json({ feil: 'Kontaktpersonen mangler navn' }, { status: 400 });
+      const ny = { id: tekst(p.id, 12) || crypto.randomUUID().slice(0, 8), navn, rolle: tekst(p.rolle, 120) || undefined, epost: tekst(p.epost, 160) || undefined, mobil: tekst(p.mobil, 40) || undefined, av, endret: new Date().toISOString() };
+      const liste = k.kontakter || [];
+      const i = liste.findIndex((x) => x.id === ny.id);
+      k.kontakter = i >= 0 ? liste.map((x, j) => (j === i ? ny : x)) : [...liste, ny].slice(-50);
+    }
+    if (b.slettKontakt) k.kontakter = (k.kontakter || []).filter((x) => x.id !== b.slettKontakt);
     if (b.slettNotat) k.notater = (k.notater || []).filter((n) => n.id !== b.slettNotat);
     if (b.mote) {
       const m = b.mote;

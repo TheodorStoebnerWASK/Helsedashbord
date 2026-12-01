@@ -134,7 +134,7 @@ export interface Regnskap { aar: number; valuta: string; omsetning: number | nul
 export interface Studie { id: string; t: string; tilstand: string[]; legemiddel: string[]; status: string; ferdig?: string; norge?: boolean; norden?: boolean }
 export interface Selskap {
   orgnr?: string; nokkel: string; navn: string; sektor: string; domene?: string; match?: string; sponsor?: string;
-  offisieltNavn?: string; formaal?: string; ansatte?: number | null; form?: string; bransje?: string; kommune?: string; stiftet?: string; hjemmeside?: string;
+  offisieltNavn?: string; formaal?: string; ledelse?: { dagligLeder?: string; styreleder?: string }; gruppe?: string; ansatte?: number | null; form?: string; bransje?: string; kommune?: string; stiftet?: string; hjemmeside?: string;
   regnskap?: Regnskap[]; omsetningNok?: number | null; logo?: string | null; studier?: Studie[];
 }
 export interface MarkedData { oppdatert?: string; sektorer: { id: string; navn: string; kategori: string }[]; selskaper: Selskap[] }
@@ -149,5 +149,9 @@ export type KundeStatus = 'kunde' | 'prospekt' | 'tidligere';
 export interface KundeNotat { id: string; tekst: string; av: string; dato: string }
 /** Møte med et selskap. dato er YYYY-MM-DD, tid er HH:MM. */
 export interface KundeMote { id: string; dato: string; tid?: string; tema: string; deltakere?: string; sted?: string; av: string; opprettet: string }
-export interface KundeInfo { status?: KundeStatus; kontakt?: string; ansvarlig?: string; notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }
+export interface KundeKontakt { id: string; navn: string; rolle?: string; epost?: string; mobil?: string; av?: string; endret?: string }
+export type PitchFase = 'aktuell' | 'kontaktet' | 'mote' | 'tilbud' | 'vunnet' | 'ikke-na';
+export interface KundeInfo {
+  status?: KundeStatus; kontakt?: string; ansvarlig?: string; kontakter?: KundeKontakt[];
+  fase?: PitchFase; sistKontakt?: string; avtaltMote?: string; kommentar?: string; notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }
 export interface KundeData { aktivert: boolean; kunder: Record<string, KundeInfo>; feil?: string }

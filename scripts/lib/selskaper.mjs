@@ -121,6 +121,16 @@ async function hentStudier(sponsor) {
   return { totalt: d?.totalCount ?? studier.length, studier: studier.filter((s) => (s.sponsor || '').toLowerCase().includes(rot)) };
 }
 
+const personNavn = (p) => p && [p.fornavn, p.mellomnavn, p.etternavn].filter(Boolean).join(' ');
+/** Daglig leder og styreleder fra Enhetsregisteret (offentlige roller). */
+export async function hentLedelse(orgnr) {
+  const r = await json(`${BRREG}/enhetsregisteret/api/enheter/${orgnr}/roller`);
+  const roller = (r?.rollegrupper || []).flatMap((g) => g.roller || []).filter((x) => !x.fratraadt && !x.avregistrert);
+  const finn = (kode) => { const x = roller.find((y) => y.type?.kode === kode); return personNavn(x?.person?.navn) || x?.enhet?.navn?.join?.(' ') || undefined; };
+  const l = { dagligLeder: finn('DAGL'), styreleder: finn('LEDE') };
+  return l.dagligLeder || l.styreleder ? l : undefined;
+}
+
 /**
  * Henter selskapsdata. Enhet og regnskap hentes hver gang (raskt), logoer bare én gang,
  * studier fra ClinicalTrials.gov oppdateres hver kjøring for selskaper med sponsornavn.
@@ -144,6 +154,7 @@ export async function hentSelskaper(cfg, cache, { rot, logg = console.log }) {
         hjemmeside: e.hjemmeside, slettet: e.slettedato || undefined,
         formaal: (e.vedtektsfestetFormaal || e.aktivitet || []).join(' ').replace(/\s+/g, ' ').trim() || undefined,
       });
+      x.ledelse = await hentLedelse(s.orgnr).catch(() => gammel.ledelse);
       const r = await json(`${BRREG}/regnskapsregisteret/regnskap/${s.orgnr}`);
       const regnskap = (r || []).map(lesRegnskap).filter((y) => y.aar).sort((a, b) => b.aar - a.aar);
       // Behold også eldre år fra cache, så vi kan vise utvikling over tid

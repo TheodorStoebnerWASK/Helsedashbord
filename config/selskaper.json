@@ -901,6 +901,121 @@
      "navn": "Alliance Healthcare (Boots apotek)",
      "domene": "boots.no",
      "match": "boots|alliance healthcare"
+    },
+    {
+     "orgnr": "859010172",
+     "navn": "Memira",
+     "domene": "memira.no",
+     "match": "memira"
+    }
+   ]
+  },
+  {
+   "id": "arbeid",
+   "navn": "Arbeidsinkludering",
+   "kategori": "regulering",
+   "selskaper": [
+    {
+     "orgnr": "976377362",
+     "navn": "IFront Karriere",
+     "domene": "ifront.no",
+     "match": "ifront"
+    },
+    {
+     "orgnr": "919763914",
+     "navn": "Fretex Jobb og Oppfølging",
+     "domene": "fretex.no",
+     "match": "fretex"
+    },
+    {
+     "orgnr": "919534893",
+     "navn": "Varodd Inkludering",
+     "domene": "varodd.no",
+     "match": "varodd"
+    },
+    {
+     "orgnr": "928214311",
+     "navn": "Grep Arbeid",
+     "domene": "grep.no",
+     "match": "grep arbeid"
+    },
+    {
+     "orgnr": "991977392",
+     "navn": "A2G Kompetanse",
+     "domene": "a2g.no",
+     "match": "a2g"
+    },
+    {
+     "orgnr": "925787205",
+     "navn": "Avigo Arbeid og Inkludering",
+     "domene": "avigo.no",
+     "match": "avigo"
+    },
+    {
+     "orgnr": "927485990",
+     "navn": "Fønix Arbeidsinkludering",
+     "domene": "fonix.no",
+     "match": "fønix"
+    },
+    {
+     "orgnr": "929295986",
+     "navn": "Aksis Arbeidsinkludering",
+     "domene": "aksis.no",
+     "match": "aksis"
+    },
+    {
+     "orgnr": "955376269",
+     "navn": "Jobbklar",
+     "domene": "jobbklar.no",
+     "match": "jobbklar"
+    },
+    {
+     "orgnr": "961449189",
+     "navn": "Attende",
+     "domene": "attende.no",
+     "match": "attende"
+    }
+   ]
+  },
+  {
+   "id": "andre",
+   "navn": "Andre",
+   "kategori": "regulering",
+   "selskaper": [
+    {
+     "orgnr": "912161668",
+     "navn": "Evidensia Smådyr",
+     "domene": "evidensia.no",
+     "match": "evidensia",
+     "gruppe": "Dyrehelse"
+    },
+    {
+     "orgnr": "911627604",
+     "navn": "AniCura",
+     "domene": "anicura.no",
+     "match": "anicura",
+     "gruppe": "Dyrehelse"
+    },
+    {
+     "orgnr": "987268069",
+     "navn": "Agria Dyreforsikring",
+     "domene": "agria.no",
+     "match": "agria",
+     "gruppe": "Dyrehelse"
+    },
+    {
+     "orgnr": "994496093",
+     "navn": "Synsam",
+     "domene": "synsam.no",
+     "match": "synsam",
+     "gruppe": "Syn og optikk"
+    },
+    {
+     "orgnr": "987644087",
+     "navn": "Specsavers",
+     "domene": "specsavers.no",
+     "match": "specsavers",
+     "gruppe": "Syn og optikk"
     }
    ]
   }

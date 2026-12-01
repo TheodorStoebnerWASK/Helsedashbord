@@ -21,8 +21,9 @@ import { Nyheter } from './visninger/Nyheter';
 import { Access, type AccessVisning } from './visninger/Access';
 import { Marked } from './visninger/Marked';
 import { Selskapsradar } from './visninger/Selskapsradar';
-import { KundeOversikt, KundeMoter, KundeListe } from './visninger/KundeOversikt';
+import { KundeOversikt, KundeMoter } from './visninger/KundeOversikt';
 import { Kundekort } from './visninger/Kundekort';
+import { Kontakter, Pitchansvar } from './visninger/KundeKontakter';
 import { Salgsmuligheter } from './visninger/Salgsmuligheter';
 import { GlobalSok, type SokSide } from './GlobalSok';
 
@@ -42,6 +43,7 @@ const FANER = [
   ] },
   { id: 'marked', navn: 'Marked', under: [
     { id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
+    { id: 'kundekort', navn: 'Selskapsprofil', deler: [{ id: 'kundekort', navn: 'Profil' }, { id: 'radar', navn: 'Analyse' }] },
     { id: 'kommer', navn: 'Legemidler på vei', deler: [{ id: 'kommer', navn: 'Kommer til Norge' }, { id: 'pipeline', navn: 'Pipeline (fase 3)' }] },
   ] },
   { id: 'access', navn: 'Access', under: [
@@ -50,9 +52,8 @@ const FANER = [
     { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
   ] },
   { id: 'kunder', navn: 'Kunder', under: [
-    { id: 'kundeoversikt', navn: 'Aktuelt' }, { id: 'moter', navn: 'Møter' }, { id: 'kundeliste', navn: 'Kunder og ansvar' },
-    { id: 'salg', navn: 'Salgsmuligheter' },
-    { id: 'kundekort', navn: 'Kundekort', deler: [{ id: 'kundekort', navn: 'Kundekort' }, { id: 'radar', navn: 'Analyse' }, { id: 'lister', navn: 'Egne søkelister' }] },
+    { id: 'kundeoversikt', navn: 'Aktuelt' }, { id: 'kontakter', navn: 'Kontakter' }, { id: 'pitch', navn: 'Pitchansvar' }, { id: 'moter', navn: 'Møter' },
+    { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'lister', navn: 'Egne søkelister' }] },
   ] },
 ] as const;
 type Hoved = (typeof FANER)[number]['id'];
@@ -95,10 +96,11 @@ const INTRO: Record<string, string> = {
   nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
   kundeoversikt: 'Her ser du hva som skjer med kundenes saker: siste beslutninger i Nye metoder, kommende sakslister, blå resept hos DMP og nytt fra EMA. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.',
-  moter: 'Her ser du kundemøtene denne uken, neste uke og måneden. Legg inn nye møter her eller fra kundekortet.',
-  kundeliste: 'Her ser du alle kunder og prospekter, hvem hos WA som har ansvaret, neste møte og hva som er aktuelt for hver av dem.',
+  moter: 'Her ser du kundemøtene denne uken, neste uke og måneden. Legg inn nye møter her.',
+  kontakter: 'Her finner du kontaktpersonene i hvert selskap: navn, rolle, e-post og mobil. Daglig leder og styreleder hentes automatisk fra Brønnøysundregistrene.',
+  pitch: 'Her setter dere opp hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Alt lagres med en gang og deles med teamet.',
   salg: 'Her ser du selskaper som har en konkret grunn til å trenge hjelp akkurat nå: legemidler på sakslisten, ikke innført, klokkestopp eller avslag hos DMP, nye godkjenninger i EU og saker som venter på beslutning. De sterkeste og ferskeste grunnene står øverst.',
-  kundekort: 'Her har hvert selskap sitt kundekort: status, ansvarlig hos WA, kontaktperson, møter og notater. Alt deles med teamet og lagres privat.',
+  kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, terapiområder, ledelse og kontaktpersoner, hva som er aktuelt i Nye metoder og hos DMP, og teamets notater.',
   lister: 'Her kan du sette opp egne søkelister, for eksempel for en kunde eller et produkt, og se alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
 };
 
@@ -284,11 +286,12 @@ export default function Dashboard() {
           {vis('komite') && <Komite />}
           {vis('regjeringen') && <Regjeringen />}
           {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
-          {hoved === 'marked' && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
+          {hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
           {vis('kundeoversikt') && <KundeOversikt />}
           {vis('moter') && <KundeMoter />}
-          {vis('kundeliste') && <KundeListe />}
+          {vis('kontakter') && <Kontakter />}
+          {vis('pitch') && <Pitchansvar />}
           {vis('salg') && <Salgsmuligheter />}
           {vis('kundekort') && <Kundekort />}
           {vis('radar') && <Selskapsradar />}

@@ -125,7 +125,7 @@ function Selskaper({ marked, k }: { marked: MarkedData; k: ReturnType<typeof use
                   <button className="selskap-rad" onClick={() => setApen(apen === s.nokkel ? null : s.nokkel)} aria-expanded={apen === s.nokkel}>
                     <span className="nr">{i + 1}</span>
                     <Logo s={s} />
-                    <span className="selskap-navn"><strong>{s.navn}</strong><span className="dempet liten-tekst">{s.kommune || ''}</span></span>
+                    <span className="selskap-navn"><strong>{s.navn}</strong><span className="dempet liten-tekst">{[s.gruppe, s.kommune].filter(Boolean).join(' · ')}</span></span>
                     <span className="tall"><b>{s.ansatte?.toLocaleString('nb-NO') ?? '–'}</b><span>ansatte</span></span>
                     <span className="tall"><b>{mill(r?.omsetning)}{r && r.valuta !== 'NOK' ? ` ${r.valuta}` : ''}</b><span>omsetning {r?.aar || ''}{vekst !== null && <em className={vekst >= 0 ? 'opp' : 'ned'}> {vekst >= 0 ? '+' : ''}{vekst.toFixed(0)} %</em>}</span></span>
                     <span className="tall"><b>{mill(r?.resultat)}</b><span>årsresultat</span></span>

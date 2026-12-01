@@ -15,12 +15,12 @@ import type { AccessData, KundeData, KundeStatus, MarkedData, Selskap } from '@/
 /** Åpner kundekortet for et selskap. */
 export function apneKundekort(nokkel: string) {
   sendTil('kunde-valgt', nokkel);
-  location.hash = 'kunder/kundekort';
+  location.hash = 'marked/kundekort';
 }
 /** Åpner selskapsradaren (analysen) for et selskap. */
 export function apneProfil(nokkel: string) {
   sendTil('kunde-valgt', nokkel);
-  location.hash = 'kunder/radar';
+  location.hash = 'marked/radar';
 }
 
 export function SelskapNavn({ s, status, liten }: { s: Selskap; status?: KundeStatus; liten?: boolean }) {
@@ -42,14 +42,14 @@ const helg = () => [0, 6].includes(new Date().getDay());
 const dagerFra = (n: number) => iso(new Date(Date.now() + n * 86400000));
 
 /** «Hvem hos WA»: valget huskes og følger med mellom underfanene. */
-function usePerson() {
+export function usePerson() {
   const [person, setRaw] = useState('');
   useEffect(() => { try { setRaw(localStorage.getItem(PERSON) || ''); } catch { /* ok */ } }, []);
   const sett = (v: string) => { setRaw(v); try { localStorage.setItem(PERSON, v); } catch { /* ok */ } };
   return [person, sett] as const;
 }
 
-function PersonVelger({ person, sett, kunder }: { person: string; sett: (v: string) => void; kunder?: KundeData | null }) {
+export function PersonVelger({ person, sett, kunder }: { person: string; sett: (v: string) => void; kunder?: KundeData | null }) {
   const personer = useMemo(() => waPersoner(kunder), [kunder]);
   if (!kunder?.aktivert || !personer.length) return null;
   return (
@@ -344,85 +344,9 @@ export function KundeMoter() {
           moter={periode === 'siste30' ? [...iPeriode].reverse() : iPeriode}
           selskap={(m) => { const s = selskapAv.get(m.nokkel!); return s ? <SelskapNavn s={s} status={kunder.kunder[s.nokkel]?.status} /> : m.nokkel; }}
           slett={(m) => lagre(m.nokkel!, { slettMote: m.id })}
-          tomt={`Ingen møter ${PERIODER.find((p) => p.id === periode)!.navn.toLowerCase()}${person ? ` for ${person}` : ''}. Legg inn møter med «Nytt møte» eller fra kundekortet.`}
+          tomt={`Ingen møter ${PERIODER.find((p) => p.id === periode)!.navn.toLowerCase()}${person ? ` for ${person}` : ''}. Legg inn møter med «Nytt møte».`}
         />
       </Seksjon>
-    </>
-  );
-}
-
-/** Kunder og ansvar: alle kunder og prospekter med ansvarlig, neste møte og det som er aktuelt, og fordelingen i teamet. */
-export function KundeListe() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
-  const { data: acc } = useLat<AccessData>('/api/access');
-  const { data: kunder } = useKunder();
-  const [person, setPerson] = usePerson();
-  const [filter, setFilter] = useState<'alle' | KundeStatus>('alle');
-  const idag = iso(new Date());
-
-  const rader = useMemo(() => {
-    if (!marked || !acc || !kunder) return [];
-    return marked.selskaper.filter((s) => kunder.kunder[s.nokkel]?.status).map((s) => {
-      const k = kunder.kunder[s.nokkel];
-      return { s, k, neste: (k.moter || []).find((m) => m.dato >= idag), ...kundeSignaler(s, acc) };
-    }).sort((a, b) => (a.neste?.dato || '9999').localeCompare(b.neste?.dato || '9999') || b.saksliste.length - a.saksliste.length || a.s.navn.localeCompare(b.s.navn, 'nb'));
-  }, [marked, acc, kunder, idag]);
-
-  if (!marked || !acc || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
-  if (!kunder.aktivert) return <IkkeAktivert />;
-  const vis = rader.filter((x) => (filter === 'alle' || x.k.status === filter) && gjelder(person, x.k.ansvarlig));
-  const telle = (st: KundeStatus) => rader.filter((x) => x.k.status === st && gjelder(person, x.k.ansvarlig)).length;
-  const ansvar = new Map<string, Selskap[]>();
-  for (const x of rader) if (x.k.status !== 'tidligere') for (const p of (x.k.ansvarlig || 'Ingen ansvarlig').split(/,|\bog\b|&|\//).map((t) => t.trim()).filter(Boolean)) ansvar.set(p, [...(ansvar.get(p) || []), x.s]);
-
-  return (
-    <>
-      <div className="lokale-filtre">
-        <PersonVelger person={person} sett={setPerson} kunder={kunder} />
-        <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[{ id: 'alle', navn: 'Alle' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }, { id: 'tidligere', navn: 'Tidligere' }]} />
-      </div>
-      <div className="stats kompakt">
-        <Stat tall={telle('kunde')} etikett="kunder" />
-        <Stat tall={telle('prospekt')} etikett="prospekter" />
-        <Stat tall={vis.filter((x) => x.neste).length} etikett="med planlagt møte" />
-        <Stat tall={vis.filter((x) => x.k.status !== 'tidligere' && !x.k.ansvarlig).length} etikett="uten ansvarlig" />
-      </div>
-      <div className="rutenett-sidepanel">
-        <Seksjon tittel={`Kunder og prospekter (${vis.length})`}>
-          {vis.length === 0 ? (
-            <p className="tomt">{rader.length ? 'Ingen treff med dette filteret.' : 'Ingen selskaper er markert ennå. Gå til «Kundekort», velg et selskap og marker det som kunde eller prospekt.'}</p>
-          ) : (
-            <table className="tabell">
-              <thead><tr><th>Selskap</th><th>Ansvarlig hos WA</th><th>Neste møte</th><th>Aktuelt nå</th></tr></thead>
-              <tbody>{vis.map(({ s, k, neste, saksliste, bla, vurdering }) => (
-                <tr key={s.nokkel}>
-                  <td><SelskapNavn s={s} status={k.status} />{k.kontakt && <div className="dempet liten-tekst">Kontakt: {k.kontakt}</div>}</td>
-                  <td className="liten-tekst">{k.ansvarlig || <span className="dempet">Ikke satt</span>}</td>
-                  <td className="liten-tekst">{neste ? <><b>{datoKort(neste.dato)}</b>{neste.tid ? ` kl. ${neste.tid}` : ''}<div className="dempet">{neste.tema}</div></> : <span className="dempet">Ingen planlagt</span>}</td>
-                  <td className="liten-tekst">
-                    {saksliste.map((t, i) => <div key={i} className="signal oransje">På sakslisten {datoKort(t.dato)}: {t.tittel.split(/\s+(?:til|som|i kombinasjon)\s/)[0]}</div>)}
-                    {bla.map((b, i) => <div key={i} className="signal bla">Blå resept: {b.preparat}, {b.status?.toLowerCase()}</div>)}
-                    {vurdering.length > 0 && <div>{vurdering.length} {vurdering.length === 1 ? 'metode' : 'metoder'} under vurdering i Nye metoder</div>}
-                    {!saksliste.length && !bla.length && !vurdering.length && <span className="dempet">Ingenting akkurat nå</span>}
-                  </td>
-                </tr>
-              ))}</tbody>
-            </table>
-          )}
-        </Seksjon>
-        <Seksjon tittel="Ansvar i teamet">
-          {ansvar.size === 0 ? <p className="tomt">Sett «Ansvarlig hos WA» på kundekortene, så vises fordelingen her.</p> : (
-            <ul className="ansvar">
-              {[...ansvar].sort((a, b) => (a[0] === 'Ingen ansvarlig' ? 1 : b[0] === 'Ingen ansvarlig' ? -1 : b[1].length - a[1].length)).map(([p, liste]) => (
-                <li key={p}>
-                  <button className="navnlenke" onClick={() => setPerson(p === 'Ingen ansvarlig' ? '' : p)}><b>{p}</b></button> <span className="dempet">({liste.length})</span>
-                  <div className="liten-tekst">{liste.map((s, i) => <span key={s.nokkel}>{i > 0 && ', '}<button className="navnlenke" onClick={() => apneKundekort(s.nokkel)}>{s.navn}</button></span>)}</div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Seksjon>
-      </div>
     </>
   );
 }

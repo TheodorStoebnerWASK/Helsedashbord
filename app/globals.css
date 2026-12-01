@@ -661,7 +661,33 @@ html:has(.login) { background: var(--surface-inverse); }
 .selskap-navn.firmanavn.liten .logo { width: 18px; height: 18px; }
 .selskap-navn.firmanavn.liten .logo.tom { font-size: 9px; }
 .selskap-navn.firmanavn.liten .status-merke { font-size: 10px; padding: 1px 6px; }
-.rapport-om dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 14px; margin: 0; font-size: 13px; line-height: 1.45; }
-.rapport-om dt { font: var(--type-label); font-size: 10.5px; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-secondary); padding-top: 2px; }
-.rapport-om dd { margin: 0; }
-@media (max-width: 720px) { .rapport-om dl { grid-template-columns: 1fr; } .rapport-om dd { margin-bottom: 6px; } }
+dl.om-selskapet { display: grid; grid-template-columns: 130px 1fr; gap: 4px 14px; margin: 0; font-size: 13px; line-height: 1.45; }
+dl.om-selskapet dt { font: var(--type-label); font-size: 10.5px; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-secondary); padding-top: 2px; }
+dl.om-selskapet dd { margin: 0; }
+@media (max-width: 720px) { dl.om-selskapet { grid-template-columns: 1fr; } dl.om-selskapet dd { margin-bottom: 6px; } }
+
+/* Kunder → Kontakter og Pitchansvar */
+.kontaktkort { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.kontaktkort .kort { border: 1px solid var(--border-hairline); background: var(--surface-card, #fff); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.kontaktliste ul { list-style: none; margin: 0 0 6px; padding: 0; font: var(--type-body-sm); }
+.kontaktliste li { padding: 6px 0; border-bottom: 1px solid var(--border-subtle, var(--border-hairline)); }
+.kontaktliste li:last-child { border-bottom: 0; }
+.kontaktliste li.fra-brreg b { font-weight: 500; }
+.kontakt-kanaler { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; overflow-wrap: anywhere; }
+.kontakt-skjema { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; padding: 10px 0; }
+.kontakt-skjema .velger.liten { flex: 1 1 140px; }
+.kontakt-skjema .velger.liten input { width: 100%; min-width: 0; }
+.legg-til-rad { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin-bottom: 14px; }
+.legg-til-rad .velger.bred { flex: 0 1 340px; }
+.legg-til-rad select { width: 100%; border: 0; border-bottom: 1px solid var(--border-hairline); background: transparent; padding: 6px 0; font: var(--type-body-sm); }
+.pitch-rull { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.pitch { min-width: 980px; }
+table.pitch td { vertical-align: top; }
+table.pitch input, table.pitch select, table.pitch textarea { font: var(--type-body-sm); color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--border-hairline); padding: 4px 0; width: 100%; min-width: 0; }
+table.pitch td:nth-child(1) { min-width: 170px; }
+table.pitch td:nth-child(4) { min-width: 130px; }
+table.pitch td:nth-child(5), table.pitch td:nth-child(6) { width: 130px; }
+table.pitch td:nth-child(7) { min-width: 220px; }
+table.pitch textarea { resize: vertical; field-sizing: content; min-height: 28px; }
+table.pitch select { cursor: pointer; }
+@media (max-width: 720px) { .kontaktkort { grid-template-columns: 1fr; } }

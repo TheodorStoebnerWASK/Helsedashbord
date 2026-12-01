@@ -98,7 +98,7 @@ export function Salgsmuligheter() {
                       </li>
                     ))}
                   </ul>
-                  {anl.length > 3 && <p className="dempet liten-tekst">og {anl.length - 3} grunner til. Se kundekortet eller Selskapsradaren.</p>}
+                  {anl.length > 3 && <p className="dempet liten-tekst">og {anl.length - 3} grunner til. Se selskapsprofilen under Marked.</p>}
                 </li>
               );
             })}

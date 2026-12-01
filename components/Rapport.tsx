@@ -9,6 +9,7 @@ import { BLA_STATUS_FORKLARING } from '@/lib/kundesignal';
 import { lagOrdRegex, treffI } from '@/lib/ord';
 import { sykdomsomrader, politikkOmOmrader } from '@/lib/sykdom';
 import { datoKort } from '@/lib/analyse';
+import { OmSelskapet } from './OmSelskapet';
 import type { AccessData, Data, MarkedData } from '@/lib/types';
 
 const TYPE_NAVN: Record<string, string> = { skriftlig: 'Skriftlig spørsmål', muntlig: 'Spørretimen', interpellasjon: 'Interpellasjon', sak: 'Sak på Stortinget', horing: 'Høring', regjering: 'Regjeringen' };
@@ -42,7 +43,7 @@ export function Rapport() {
   const klar = !!(s && r && data && nyheterLastet && kunder);
   useEffect(() => { if (klar && s) document.title = `${sokenavn(s)} · selskapsrapport WA Helse ${iso(new Date())}`; }, [klar, s]);
 
-  if (marked && !s) return <p className="laster">Fant ikke selskapet. Åpne rapporten fra kundekortet eller Selskapsradaren.</p>;
+  if (marked && !s) return <p className="laster">Fant ikke selskapet. Åpne rapporten fra selskapsprofilen under Marked.</p>;
   if (!klar || !s || !r) return <p className="laster"><span className="spinner" /> Lager rapporten …</p>;
 
   const k = kunder?.aktivert ? kunder.kunder[s.nokkel] : undefined;
@@ -56,17 +57,13 @@ export function Rapport() {
   const fargeAv = (f: string) => FASER.find((x) => x.id === f)!;
   const neste = (k?.moter || []).filter((m) => m.dato >= idag).slice(0, 3);
   const sektor = marked!.sektorer.find((x) => x.id === s.sektor)?.navn;
-  const bransje = s.bransje?.replace(/^[\d.]+\s*/, '');
-  const po = new Map<string, number>();
-  for (const x of r.pipeline) if (x.omrade !== 'Annet') po.set(x.omrade, (po.get(x.omrade) || 0) + 1);
-  const pipelineOmr = [...po].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([o]) => o);
 
   return (
     <div className="rapport">
       <div className="rapport-verktoy">
         <button className="knapp" onClick={() => window.print()}>Lagre som PDF</button>
         <span className="dempet liten-tekst">Velg «Lagre som PDF» som skriver i utskriftsvinduet.</span>
-        <a className="lenkeknapp" href="/#kunder/kundekort">Tilbake til dashbordet</a>
+        <a className="lenkeknapp" href="/#marked/kundekort">Tilbake til dashbordet</a>
       </div>
 
       <header className="rapport-hode">
@@ -90,17 +87,7 @@ export function Rapport() {
 
       <section className="rapport-om">
         <h2>Om selskapet</h2>
-        <dl>
-          {s.formaal && <><dt>Virksomhet</dt><dd>{s.formaal.charAt(0).toUpperCase() + s.formaal.slice(1)}{/[.!]$/.test(s.formaal) ? '' : '.'} <span className="dempet">(formål i Brønnøysundregistrene)</span></dd></>}
-          <dt>Felt</dt>
-          <dd>{sektor}{bransje ? `. ${bransje}` : ''}{s.sponsor && !s.navn.toLowerCase().includes(s.sponsor.toLowerCase()) ? `. Norsk del av ${s.sponsor}` : ''}.</dd>
-          {omrader.length > 0 && <><dt>Terapiområder</dt><dd>{omrader.map((o) => `${o.navn}${o.antall > 1 ? ` (${o.antall})` : ''}`).join(', ')}<span className="dempet"> · antall legemidler, metoder og studier</span></dd></>}
-          {r.merker.length > 0 && <><dt>Legemidler i EU</dt><dd>{r.merker.slice(0, 12).join(', ')}{r.merker.length > 12 ? ` og ${r.merker.length - 12} til` : ''}</dd></>}
-          {r.metoder.length > 0 && <><dt>I Nye metoder</dt><dd>{r.metoder.length} metoder totalt, {vurdering.length} under vurdering nå. Siste: {r.metoder[0].navn} ({fargeAv(r.metoder[0].fase).navn.toLowerCase()}, {datoKort(r.metoder[0].dato)})</dd></>}
-          {r.pipeline.length > 0 && <><dt>Pipeline</dt><dd>{r.pipeline.length} fase 3-studier{r.pipeline.filter((x) => x.norge).length ? `, ${r.pipeline.filter((x) => x.norge).length} med norske sentre` : ''}{pipelineOmr.length ? `. Mest innen ${pipelineOmr.join(', ').toLowerCase()}` : ''}</dd></>}
-          <dt>Selskapet</dt>
-          <dd>{[s.offisieltNavn, s.kommune && `${s.kommune.charAt(0)}${s.kommune.slice(1).toLowerCase()}`, s.stiftet && `stiftet ${s.stiftet.slice(0, 4)}`, (s.hjemmeside || s.domene)?.replace(/^https?:\/\//, '')].filter(Boolean).join(' · ')}</dd>
-        </dl>
+        <OmSelskapet s={s} r={r} sektor={sektor} />
       </section>
 
       <div className="rapport-tall">

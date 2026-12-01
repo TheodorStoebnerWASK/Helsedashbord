@@ -2,7 +2,7 @@
 // Delt kundestatus, møter og notater (lagret privat i Vercel Blob via /api/kunder).
 import { useCallback, useEffect, useState } from 'react';
 import { datoKort } from '@/lib/analyse';
-import type { KundeData, KundeInfo, KundeMote, KundeStatus, Selskap } from '@/lib/types';
+import type { KundeData, KundeInfo, KundeKontakt, KundeMote, KundeStatus, PitchFase, Selskap } from '@/lib/types';
 
 export const STATUS_NAVN: Record<KundeStatus, string> = { kunde: 'Kunde', prospekt: 'Prospekt', tidligere: 'Tidligere kunde' };
 export const STATUS_FARGE: Record<KundeStatus, string> = { kunde: '#2E9E6E', prospekt: '#2F86B8', tidligere: '#8A877F' };
@@ -13,7 +13,8 @@ const lyttere = new Set<(d: KundeData) => void>();
 const sett = (d: KundeData) => { delt = d; lyttere.forEach((f) => f(d)); };
 
 type Endring = {
-  felt?: Partial<Pick<KundeInfo, 'status' | 'kontakt' | 'ansvarlig'>> | { status: '' };
+  felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
+  kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string;
   notat?: string; slettNotat?: string;
   mote?: Partial<KundeMote>; slettMote?: string;
 };
@@ -183,7 +184,7 @@ export function KundeFelt({ nokkel }: { nokkel: string }) {
       <div className="segment" role="group" aria-label="Kundestatus">
         {(['kunde', 'prospekt', 'tidligere'] as KundeStatus[]).map((s) => (
           <button key={s} className={status === s ? 'på' : ''} style={status === s ? { background: STATUS_FARGE[s], color: '#fff' } : undefined}
-            onClick={() => lagre(nokkel, { felt: { status: status === s ? '' : s } as { status: '' } })}>{STATUS_NAVN[s]}</button>
+            onClick={() => lagre(nokkel, { felt: { status: status === s ? '' : s } })}>{STATUS_NAVN[s]}</button>
         ))}
       </div>
       <label className="velger liten">
