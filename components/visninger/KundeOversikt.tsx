@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
+import { NyttMote } from './NyttSelskap';
 import { useLat } from './Innspill';
 import { sendTil } from '../GlobalSok';
 import {
   useKunder, STATUS_NAVN, STATUS_FARGE, alleMoter, periodeGrenser, waPersoner, gjelder, ukeStart, ukenummer, iso, ukedag,
-  MoteDager, NyttMote, IkkeAktivert, type Periode,
+  MoteDager, IkkeAktivert, type Periode,
 } from './kunder';
 import { datoKort } from '@/lib/analyse';
 import { rxAv, kommendeSakslister, kundeSignaler } from '@/lib/kundesignal';
@@ -335,7 +336,7 @@ export function KundeMoter() {
         <Stat tall={antall('nestemaned')} etikett="møter neste måned" />
       </div>
       <Seksjon tittel="Møter" hoyre={<button className="knapp" onClick={() => setNyttMote(!nyttMote)}>{nyttMote ? 'Lukk' : 'Nytt møte'}</button>}>
-        {nyttMote && <NyttMote selskaper={marked.selskaper} ferdig={() => setNyttMote(false)} />}
+        {nyttMote && <NyttMote />}
         <div className="lokale-filtre">
           <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={PERIODER} />
         </div>

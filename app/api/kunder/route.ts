@@ -4,6 +4,7 @@
 import { NextResponse } from 'next/server';
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 import type { KundeInfo, KundeData } from '@/lib/types';
+import { finnTeam } from '@/lib/team';
 
 export const dynamic = 'force-dynamic';
 const STI = 'kunder/kunder.json';
@@ -63,10 +64,23 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
   if (b.slettNotat) k.notater = (k.notater || []).filter((n) => n.id !== b.slettNotat);
   if (b.mote) {
     const m = b.mote;
-    const dato = tekst(m.dato, 10), tid = tekst(m.tid, 5), tema = tekst(m.tema, 300);
-    if (!dato || !/^\d{4}-\d{2}-\d{2}$/.test(dato) || (tid && !/^\d{2}:\d{2}$/.test(tid)) || !tema) return 'Møtet mangler dato eller tema';
-    const ny = { id: tekst(m.id, 12) || crypto.randomUUID().slice(0, 8), dato, tid: tid || undefined, tema, deltakere: tekst(m.deltakere, 200) || undefined, sted: tekst(m.sted, 200) || undefined, av, opprettet: new Date().toISOString() };
+    const dato = tekst(m.dato, 10), tid = tekst(m.tid, 5), tema = tekst(m.tema, 300) || 'Møte';
+    if (!dato || !/^\d{4}-\d{2}-\d{2}$/.test(dato)) return 'Velg en dato for møtet';
+    const ansvarlig = tekst(m.ansvarlig, 60);
+    const nytt = !m.id;
+    const ny = { id: tekst(m.id, 12) || crypto.randomUUID().slice(0, 8), dato, tid: tid && /^\d{2}:\d{2}$/.test(tid) ? tid : undefined, tema, deltakere: tekst(m.deltakere, 200) || undefined, ansvarlig: ansvarlig || undefined, sted: tekst(m.sted, 200) || undefined, av, opprettet: new Date().toISOString() };
     k.moter = [...(k.moter || []).filter((x) => x.id !== ny.id), ny].sort((a, c) => (a.dato + (a.tid || '')).localeCompare(c.dato + (c.tid || ''))).slice(-300);
+    // Et nytt møte oppdaterer Pitch: prospekt, fase «Møte avtalt», dato og ansvarlig
+    if (nytt) {
+      const idag = new Date(Date.now() + 36e5).toISOString().slice(0, 10);
+      if (!k.status) k.status = 'prospekt';
+      if (!k.fase || k.fase === 'aktuell' || k.fase === 'kontaktet') k.fase = 'mote';
+      if (dato >= idag) { if (!k.avtaltMote || k.avtaltMote < idag || dato < k.avtaltMote) k.avtaltMote = dato; }
+      else if (!k.sistKontakt || dato > k.sistKontakt) k.sistKontakt = dato;
+      if (ansvarlig) k.ansvarlig = finnTeam(ansvarlig)?.navn || ansvarlig;
+      const kommentar = tekst(m.kommentar, 1000);
+      if (kommentar) k.kommentar = kommentar;
+    }
   }
   if (b.slettMote) k.moter = (k.moter || []).filter((x) => x.id !== b.slettMote);
   k.endret = new Date().toISOString();
@@ -86,7 +100,21 @@ export async function POST(req: Request) {
   const nokkel = tekst(b?.nokkel, 60);
   if (!importer && (!nokkel || !NOKKEL.test(nokkel))) return NextResponse.json({ feil: 'Ugyldig selskap' }, { status: 400 });
   // Les, endre og skriv tilbake. ifMatch hindrer at to samtidige lagringer overskriver hverandre.
-  for (let forsok = 0; forsok < 4; forsok++) {
+  try { return await skriv(b, av, nokkel, importer); }
+  catch (e) { return NextResponse.json({ feil: forklar(e) }, { status: 500 }); }
+}
+
+/** Gjør tekniske feil fra lagringen forståelige. */
+function forklar(e: unknown) {
+  const m = (e as Error)?.message || String(e);
+  console.error('Kundelagring feilet:', m);
+  if (/public/i.test(m) && /private/i.test(m)) return 'Lagringen i Vercel er satt opp som offentlig, men må være privat. Opprett Blob-lageret på nytt med «Private».';
+  if (/token|unauthori|forbidden|403|401/i.test(m)) return 'Dashbordet har ikke tilgang til lagringen i Vercel. Sjekk at Blob-lageret er koblet til prosjektet, og send en ny deploy.';
+  return `Kunne ikke lagre akkurat nå. Prøv igjen om litt. (${m.slice(0, 160)})`;
+}
+
+async function skriv(b: Record<string, any>, av: string, nokkel: string | undefined, importer: Record<string, any>[] | null) {
+  for (let forsok = 0; forsok < 6; forsok++) {
     const { data, etag } = await les();
     let svar: Record<string, unknown>;
     if (importer) {
@@ -126,8 +154,8 @@ export async function POST(req: Request) {
       await put(STI, JSON.stringify(data), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json', ...(etag ? { ifMatch: etag } : {}) });
       return NextResponse.json(svar);
     } catch (e) {
-      if (e instanceof BlobPreconditionFailedError) continue;
-      return NextResponse.json({ feil: (e as Error).message.slice(0, 200) }, { status: 500 });
+      if (e instanceof BlobPreconditionFailedError) { await new Promise((r) => setTimeout(r, 150 * (forsok + 1))); continue; }
+      throw e;
     }
   }
   return NextResponse.json({ feil: 'Noen andre lagret samtidig. Prøv igjen.' }, { status: 409 });

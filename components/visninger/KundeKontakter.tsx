@@ -2,8 +2,13 @@
 // Kunder → Kontaktinfo og Pitch. Lagres privat i Vercel Blob sammen med resten av kundedataene.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
-import { useLat, oppdaterLat } from './Innspill';
-import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder, mittNavn } from './kunder';
+import { useLat } from './Innspill';
+import { Avatar, TeamVelger } from './Team';
+import { NyttSelskap, useAlleSelskaper } from './NyttSelskap';
+export { useAlleSelskaper };
+import { finnSelskap } from '@/lib/newbiz';
+export { Avatar };
+import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder } from './kunder';
 import { SelskapNavn, usePerson, PersonVelger } from './KundeOversikt';
 import { datoKort } from '@/lib/analyse';
 import { TEAM, finnTeam } from '@/lib/team';
@@ -11,38 +16,6 @@ import { lesXlsx, newbizRader, harInnhold, tilEndring, egenNokkel } from '@/lib/
 import type { KundeData, KundeInfo, KundeKontakt, KundeStatus, MarkedData, PitchFase, Selskap } from '@/lib/types';
 
 const tittel = (t: string) => t.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
-
-/** Selskapene i Marked-listen pluss egne selskaper teamet har lagt til (organisasjoner o.l.). */
-export function useAlleSelskaper(marked?: MarkedData | null, kunder?: KundeData | null) {
-  return useMemo(() => {
-    const egne: Selskap[] = Object.entries(kunder?.kunder || {}).filter(([n]) => n.startsWith('egen-'))
-      .map(([nokkel, k]) => ({ nokkel, navn: k.navn || nokkel.slice(5), sektor: 'egen', egenSektor: k.sektor } as Selskap & { egenSektor?: string }));
-    return [...(marked?.selskaper || []), ...egne].sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
-  }, [marked, kunder]);
-}
-
-/** Rundt bilde av en i teamet. Ukjente navn får initialer. */
-export function Avatar({ navn, str = 26 }: { navn?: string; str?: number }) {
-  const p = finnTeam(navn);
-  if (p) return <img className="avatar" src={`/team/${p.id}.jpg`} alt={p.navn} title={p.fullt} width={str} height={str} />;
-  return <span className="avatar tom" style={{ width: str, height: str, fontSize: str * 0.4 }} title={navn}>{(navn || '?').slice(0, 2)}</span>;
-}
-
-/** Velg ansvarlig hos WA: fire hoder, klikk for å velge eller fjerne. */
-function TeamVelger({ verdi, sett }: { verdi?: string; sett: (v: string) => void }) {
-  const valgt = finnTeam(verdi);
-  return (
-    <div className="teamvelger" role="radiogroup" aria-label="Ansvarlig hos WA">
-      {TEAM.map((p) => (
-        <button key={p.id} type="button" role="radio" aria-checked={valgt?.id === p.id} className={valgt?.id === p.id ? 'valgt' : ''} title={p.fullt}
-          onClick={() => sett(valgt?.id === p.id ? '' : p.navn)}>
-          <img src={`/team/${p.id}.jpg`} alt="" width={28} height={28} />
-        </button>
-      ))}
-      <span className="teamvelger-navn">{valgt?.navn || verdi ? <b>{valgt?.navn || verdi}</b> : <span className="dempet">Ingen</span>}</span>
-    </div>
-  );
-}
 
 /** Ledelse fra Brønnøysund og kontaktpersonene teamet har lagt inn, med skjema for å legge til og endre. */
 export function KontaktListe({ s, kompakt }: { s: Selskap; kompakt?: boolean }) {
@@ -272,82 +245,6 @@ function NewbizImport({ selskaper }: { selskaper: Selskap[] }) {
   );
 }
 
-interface BrregTreff { orgnr: string; navn: string; ansatte?: number; bransje?: string; kommune?: string; iListen?: boolean }
-
-/** Nytt selskap som ikke står i markedslisten: finn det i Brønnøysund, velg sektor, og legg det inn i markedslisten og Pitch. */
-function NyttSelskap({ start, fra, sektorer, lukk }: { start: string; fra?: string; sektorer: MarkedData['sektorer']; lukk: () => void }) {
-  const { lagre } = useKunder();
-  const [sok, setSok] = useState(start);
-  const [treff, setTreff] = useState<BrregTreff[] | null>(null);
-  const [valgt, setValgt] = useState<BrregTreff | null>(null);
-  const [sektor, setSektor] = useState('');
-  const [navn, setNavn] = useState(start);
-  const [jobber, setJobber] = useState(false);
-  const [melding, setMelding] = useState('');
-  useEffect(() => {
-    if (sok.trim().length < 2) { setTreff(null); return; }
-    const t = setTimeout(() => {
-      fetch(`/api/marked/ekstra?sok=${encodeURIComponent(sok.trim())}`).then((r) => r.json()).then((d) => setTreff(d.treff || [])).catch(() => setTreff([]));
-    }, 350);
-    return () => clearTimeout(t);
-  }, [sok]);
-
-  const leggInn = async () => {
-    if (!valgt || !sektor) return;
-    setJobber(true); setMelding('');
-    const r = await fetch('/api/marked/ekstra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orgnr: valgt.orgnr, sektor, navn, av: mittNavn() }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) { setJobber(false); setMelding(d.feil || 'Kunne ikke legge til.'); return; }
-    oppdaterLat('/api/marked');
-    if (fra) await lagre(fra, { flyttTil: d.nokkel });
-    else await lagre(d.nokkel, { felt: { status: 'prospekt', fase: 'aktuell' } });
-    setJobber(false); lukk();
-  };
-  const utenOrgnr = async () => {
-    const t = navn.trim() || sok.trim();
-    if (!t) return;
-    await lagre(egenNokkel(t), { felt: { status: 'prospekt', fase: 'aktuell', navn: t } });
-    lukk();
-  };
-
-  return (
-    <div className="nytt-selskap">
-      <div className="nytt-selskap-hode">
-        <h3>{fra ? `Legg ${start} inn i markedslisten` : 'Nytt selskap'}</h3>
-        <button type="button" className="fjern" aria-label="Lukk" onClick={lukk}>×</button>
-      </div>
-      <p className="dempet liten-tekst">Finn selskapet i Brønnøysundregistrene. Det legges inn i markedslisten med ansatte, regnskap og ledelse, og {fra ? 'det som er lagt inn i Pitch flyttes over' : 'legges til i Pitch som prospekt'}.</p>
-      <label className="velger liten bred"><span className="eyebrow">Søk på navn eller org.nr.</span><input value={sok} onChange={(e) => { setSok(e.target.value); setValgt(null); }} autoFocus /></label>
-      {treff && (treff.length === 0 ? <p className="tomt">Ingen treff i Brønnøysund.</p> : (
-        <ul className="brreg-treff">
-          {treff.map((t) => (
-            <li key={t.orgnr}>
-              <button type="button" className={valgt?.orgnr === t.orgnr ? 'valgt' : ''} disabled={t.iListen} onClick={() => { setValgt(t); setNavn(start && !/^\d+$/.test(start) ? start : tittel(t.navn).replace(/\b(As|Asa)$/, (m) => m.toUpperCase())); }}>
-                <b>{t.navn}</b>
-                <span className="dempet liten-tekst">{[t.orgnr, t.ansatte != null && `${t.ansatte} ansatte`, t.bransje, t.kommune].filter(Boolean).join(' · ')}{t.iListen ? ' · står allerede i listen' : ''}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ))}
-      {valgt && (
-        <div className="nytt-selskap-valg">
-          <label className="velger liten"><span className="eyebrow">Navn i listen</span><input value={navn} onChange={(e) => setNavn(e.target.value)} /></label>
-          <label className="velger liten"><span className="eyebrow">Sektor</span>
-            <select value={sektor} onChange={(e) => setSektor(e.target.value)}>
-              <option value="">Velg sektor …</option>
-              {sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}
-            </select>
-          </label>
-          <button type="button" className="knapp" disabled={!sektor || jobber} onClick={leggInn}>{jobber ? 'Henter fra Brønnøysund …' : 'Legg inn i markedslisten'}</button>
-        </div>
-      )}
-      {melding && <p className="feilmelding">{melding}</p>}
-      {!fra && <p className="liten-tekst"><button type="button" className="lenkeknapp" onClick={utenOrgnr}>Har ikke org.nr.? Legg til «{(navn || sok).trim()}» bare i Pitch</button></p>}
-    </div>
-  );
-}
-
 /** Kunder → Pitch: hvem hos WA følger opp hvilket selskap, og hvor langt det har kommet. */
 export function Pitch() {
   const { data: marked } = useLat<MarkedData>('/api/marked');
@@ -377,7 +274,7 @@ export function Pitch() {
   const perPerson = TEAM.map((p) => ({ p, antall: iListen.filter(({ k }) => erAktiv(k) && finnTeam(k.ansvarlig)?.id === p.id).length }));
   const leggTil = async (valgtNokkel?: string) => {
     const t = nytt.trim();
-    const s = valgtNokkel ? alle.find((x) => x.nokkel === valgtNokkel) : alle.find((x) => x.navn.toLowerCase() === t.toLowerCase());
+    const s = valgtNokkel ? alle.find((x) => x.nokkel === valgtNokkel) : alle.find((x) => x.navn.toLowerCase() === t.toLowerCase()) || finnSelskap(t, alle);
     if (!s && !t) return;
     // Ikke i listen: finn det i Brønnøysund og legg det inn i markedslisten
     if (!s) { setPanel({ navn: t }); setNytt(''); return; }

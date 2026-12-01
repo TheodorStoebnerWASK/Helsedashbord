@@ -30,7 +30,7 @@ type Endring = {
   felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
   kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string; fjernPitch?: boolean; flyttTil?: string;
   notat?: string; slettNotat?: string;
-  mote?: Partial<KundeMote>; slettMote?: string;
+  mote?: Partial<KundeMote> & { kommentar?: string }; slettMote?: string;
 };
 
 /** Henter kundedataene én gang og deler dem mellom alle visningene. */
@@ -46,9 +46,11 @@ export function useKunder() {
   const lagre = useCallback(async (nokkel: string, endring: Endring) => {
     let av = '';
     try { av = localStorage.getItem(NAVN) || ''; } catch { /* ok */ }
-    const r = await fetch('/api/kunder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nokkel, av, ...endring }) });
+    let r: Response;
+    try { r = await fetch('/api/kunder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nokkel, av, ...endring }) }); }
+    catch { setFeil('Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.'); return false; }
     const svar = await r.json().catch(() => ({}));
-    if (!r.ok) { setFeil(svar.feil || 'Kunne ikke lagre.'); return false; }
+    if (!r.ok) { setFeil(svar.feil || `Kunne ikke lagre (feil ${r.status}). Prøv igjen.`); return false; }
     setFeil('');
     if (delt) { const kunder = { ...delt.kunder }; if (svar.kunde) kunder[nokkel] = svar.kunde; else delete kunder[nokkel]; if (endring.flyttTil && svar.flyttet) kunder[endring.flyttTil] = svar.flyttet; sett({ ...delt, kunder }); }
     return true;
@@ -125,42 +127,6 @@ export function Navnefelt() {
       <span className="eyebrow">Ditt navn</span>
       <input value={navn} placeholder="Vises på det du legger inn" onChange={(e) => { setNavn(e.target.value); try { localStorage.setItem(NAVN, e.target.value); } catch { /* ok */ } }} />
     </label>
-  );
-}
-
-/** Skjema for nytt møte. Uten fast selskap kan man velge selskap fra listen. */
-export function NyttMote({ nokkel, selskaper, ferdig }: { nokkel?: string; selskaper?: Selskap[]; ferdig?: () => void }) {
-  const { lagre, feil } = useKunder();
-  const [valgt, setValgt] = useState(nokkel || '');
-  const [f, setF] = useState({ dato: iso(new Date()), tid: '', tema: '', deltakere: '', sted: '' });
-  const [lagrer, setLagrer] = useState(false);
-  const endre = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
-  const mal = nokkel || valgt;
-  return (
-    <form className="mote-skjema" onSubmit={async (e) => {
-      e.preventDefault();
-      if (!mal || !f.tema.trim()) return;
-      setLagrer(true);
-      if (await lagre(mal, { mote: f })) { setF({ ...f, tema: '', sted: '' }); ferdig?.(); }
-      setLagrer(false);
-    }}>
-      {!nokkel && selskaper && (
-        <label className="velger liten bred">
-          <span className="eyebrow">Selskap</span>
-          <select value={valgt} onChange={(e) => setValgt(e.target.value)} required>
-            <option value="">Velg selskap …</option>
-            {[...selskaper].sort((a, b) => a.navn.localeCompare(b.navn, 'nb')).map((s) => <option key={s.nokkel} value={s.nokkel}>{s.navn}</option>)}
-          </select>
-        </label>
-      )}
-      <label className="velger liten"><span className="eyebrow">Dato</span><input type="date" value={f.dato} onChange={endre('dato')} required /></label>
-      <label className="velger liten kort"><span className="eyebrow">Klokken</span><input type="time" value={f.tid} onChange={endre('tid')} /></label>
-      <label className="velger liten bred"><span className="eyebrow">Tema</span><input value={f.tema} onChange={endre('tema')} placeholder="For eksempel «Strategi før Beslutningsforum»" required /></label>
-      <label className="velger liten"><span className="eyebrow">Fra WA</span><input value={f.deltakere} onChange={endre('deltakere')} placeholder="Navn, skill med komma" /></label>
-      <label className="velger liten"><span className="eyebrow">Sted</span><input value={f.sted} onChange={endre('sted')} placeholder="Hos oss, hos dem, Teams …" /></label>
-      <button className="knapp" disabled={lagrer || !mal || !f.tema.trim()}>{lagrer ? 'Lagrer …' : 'Legg inn møte'}</button>
-      {feil && <p className="feilmelding">{feil}</p>}
-    </form>
   );
 }
 

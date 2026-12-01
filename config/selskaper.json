@@ -224,7 +224,7 @@
     },
     {
      "orgnr": "914829674",
-     "navn": "GE HealthCare (Oslo/Lindesnes)",
+     "navn": "GE HealthCare",
      "domene": "gehealthcare.com",
      "match": "ge healthcare",
      "sponsor": "GE Healthcare"
@@ -959,7 +959,7 @@
   },
   {
    "id": "arbeid",
-   "navn": "Arbeidshelse og arbeidsinkludering",
+   "navn": "Arbeidsinkludering",
    "kategori": "regulering",
    "selskaper": [
     {
@@ -1313,6 +1313,132 @@
    ]
   },
   {
+   "id": "organisasjoner",
+   "navn": "Organisasjoner",
+   "kategori": "regulering",
+   "selskaper": [
+    {
+     "orgnr": "971422483",
+     "navn": "Legemiddelindustrien (LMI)",
+     "domene": "lmi.no",
+     "match": "legemiddelindustrien|\\blmi\\b",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "orgnr": "929102274",
+     "navn": "NHO Geneo",
+     "domene": "nhogeneo.no",
+     "match": "nho geneo|\\bgeneo\\b",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "id": "medtek-norge",
+     "navn": "Medtek Norge",
+     "domene": "medteknorge.no",
+     "match": "medtek norge",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "orgnr": "971033541",
+     "navn": "Apotekforeningen",
+     "domene": "apotek.no",
+     "match": "apotekforeningen",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "orgnr": "970134646",
+     "navn": "Virke",
+     "domene": "virke.no",
+     "match": "\\bvirke\\b",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "orgnr": "871281602",
+     "navn": "Spekter",
+     "domene": "spekter.no",
+     "match": "\\bspekter\\b",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "orgnr": "971285850",
+     "navn": "GS1 Norway",
+     "domene": "gs1.no",
+     "match": "\\bgs1\\b",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "orgnr": "970966498",
+     "navn": "Optikerbransjen",
+     "domene": "optikerbransjen.no",
+     "match": "optikerbransjen",
+     "gruppe": "Bransjeforeninger"
+    },
+    {
+     "orgnr": "997305140",
+     "navn": "Norway Health Tech",
+     "domene": "norwayhealthtech.com",
+     "match": "norway health ?tech",
+     "gruppe": "Klynger"
+    },
+    {
+     "orgnr": "991068503",
+     "navn": "Oslo Cancer Cluster",
+     "domene": "oslocancercluster.no",
+     "match": "oslo cancer cluster",
+     "gruppe": "Klynger"
+    },
+    {
+     "orgnr": "960474341",
+     "navn": "Legeforeningen",
+     "domene": "legeforeningen.no",
+     "match": "legeforening",
+     "gruppe": "Profesjonsforeninger"
+    },
+    {
+     "orgnr": "960893506",
+     "navn": "Norsk Sykepleierforbund",
+     "domene": "nsf.no",
+     "match": "sykepleierforbund",
+     "gruppe": "Profesjonsforeninger"
+    },
+    {
+     "orgnr": "970169237",
+     "navn": "Farmasiforbundet",
+     "domene": "farmasiforbundet.no",
+     "match": "farmasiforbund",
+     "gruppe": "Profesjonsforeninger"
+    },
+    {
+     "orgnr": "951812528",
+     "navn": "Kreftforeningen",
+     "domene": "kreftforeningen.no",
+     "match": "kreftforeningen",
+     "gruppe": "Pasientorganisasjoner"
+    },
+    {
+     "orgnr": "970954406",
+     "navn": "FFO",
+     "domene": "ffo.no",
+     "match": "\\bffo\\b|funksjonshemmedes fellesorg",
+     "gruppe": "Pasientorganisasjoner"
+    },
+    {
+     "orgnr": "970169113",
+     "navn": "Diabetesforbundet",
+     "domene": "diabetes.no",
+     "match": "diabetesforbund",
+     "gruppe": "Pasientorganisasjoner"
+    },
+    {
+     "orgnr": "945457546",
+     "navn": "Norsk Revmatikerforbund",
+     "domene": "revmatiker.no",
+     "match": "revmatikerforbund",
+     "gruppe": "Pasientorganisasjoner"
+    }
+   ]
+  },
+  {
    "id": "andre",
    "navn": "Andre",
    "kategori": "regulering",
@@ -1421,27 +1547,6 @@
      "domene": "feel24.no",
      "match": "feel24",
      "gruppe": "Trening"
-    },
-    {
-     "orgnr": "945457546",
-     "navn": "Norsk Revmatikerforbund",
-     "domene": "revmatiker.no",
-     "match": "revmatikerforbund",
-     "gruppe": "Organisasjoner"
-    },
-    {
-     "orgnr": "971285850",
-     "navn": "GS1 Norway",
-     "domene": "gs1.no",
-     "match": "\\bgs1\\b",
-     "gruppe": "Organisasjoner"
-    },
-    {
-     "orgnr": "970966498",
-     "navn": "Optikerbransjen",
-     "domene": "optikerbransjen.no",
-     "match": "optikerbransjen",
-     "gruppe": "Organisasjoner"
     }
    ]
   }

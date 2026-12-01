@@ -741,3 +741,8 @@ ul.brreg-treff button.valgt { border-color: var(--wa-blue); background: rgba(47,
 ul.brreg-treff button:disabled { opacity: .5; cursor: default; }
 .nytt-selskap-valg { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; }
 .nytt-selskap-valg .velger { flex: 1 1 220px; }
+.mote-skjema .velger.bred { flex-wrap: wrap; }
+.mote-skjema .velger.bred > .liten-tekst { flex-basis: 100%; }
+.mote-skjema .mote-finn { flex-basis: 100%; }
+.mote-skjema .mote-finn .nytt-selskap { margin: 0; }
+.ok-melding { color: #2E9E6E; font-size: 14px; flex-basis: 100%; margin: 0; }
