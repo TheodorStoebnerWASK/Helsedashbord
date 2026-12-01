@@ -39,7 +39,7 @@ function TeamVelger({ verdi, sett }: { verdi?: string; sett: (v: string) => void
           <img src={`/team/${p.id}.jpg`} alt="" width={28} height={28} />
         </button>
       ))}
-      <span className="teamvelger-navn">{valgt?.navn || (verdi ? verdi : <span className="dempet">Ingen</span>)}</span>
+      <span className="teamvelger-navn">{valgt?.navn || verdi ? <b>{valgt?.navn || verdi}</b> : <span className="dempet">Ingen</span>}</span>
     </div>
   );
 }
@@ -187,6 +187,22 @@ export const FASE_FARGE: Record<PitchFase, string> = { aktuell: '#8A877F', konta
 const FASER = Object.keys(FASE_NAVN) as PitchFase[];
 const dagerSiden = (d?: string) => (d ? Math.floor((Date.now() - new Date(d + 'T12:00').getTime()) / 864e5) : null);
 
+/** Datofelt som lagrer først når datoen er hel (år fra 2000), etter en kort pause eller når man forlater feltet. */
+function DatoFelt({ verdi, lagre }: { verdi?: string; lagre: (v: string) => void }) {
+  const [lokal, setLokal] = useState(verdi || '');
+  const tid = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => { setLokal(verdi || ''); }, [verdi]);
+  const gyldig = (v: string) => v === '' || (/^\d{4}-\d{2}-\d{2}$/.test(v) && Number(v.slice(0, 4)) >= 2000 && Number(v.slice(0, 4)) < 2100);
+  const send = (v: string) => { clearTimeout(tid.current); if (gyldig(v) && v !== (verdi || '')) lagre(v); };
+  return (
+    <span className="dato-felt">
+      <input type="date" value={lokal} onChange={(e) => { const v = e.target.value; setLokal(v); clearTimeout(tid.current); tid.current = setTimeout(() => send(v), 900); }}
+        onBlur={() => send(lokal)} />
+      {lokal && <button type="button" className="fjern liten" title="Fjern dato" aria-label="Fjern dato" onClick={() => { setLokal(''); send(''); }}>×</button>}
+    </span>
+  );
+}
+
 function PitchRad({ s, k, neste }: { s: Selskap & { egenSektor?: string }; k: KundeInfo; neste?: string }) {
   const { lagre } = useKunder();
   const [kommentar, setKommentar] = useState('');
@@ -213,15 +229,15 @@ function PitchRad({ s, k, neste }: { s: Selskap & { egenSektor?: string }; k: Ku
       </td>
       <td><TeamVelger verdi={k.ansvarlig} sett={(v) => sett({ ansvarlig: v })} /></td>
       <td>
-        <input type="date" value={k.sistKontakt || ''} onChange={(e) => sett({ sistKontakt: e.target.value })} />
+        <DatoFelt verdi={k.sistKontakt} lagre={(v) => sett({ sistKontakt: v })} />
         {siden !== null && siden > 60 && <div className="signal oransje liten-tekst">{siden} dager siden</div>}
       </td>
       <td>
-        <input type="date" value={k.avtaltMote || ''} onChange={(e) => sett({ avtaltMote: e.target.value })} />
+        <DatoFelt verdi={k.avtaltMote} lagre={(v) => sett({ avtaltMote: v })} />
         {!k.avtaltMote && neste && <div className="dempet liten-tekst">I møtekalenderen: {datoKort(neste)}</div>}
       </td>
-      <td><textarea rows={1} value={kommentar} placeholder="Neste steg, hva de er opptatt av …" onChange={(e) => setKommentar(e.target.value)} onBlur={() => kommentar !== (k.kommentar || '') && sett({ kommentar })} /></td>
-      <td><button className="fjern" title={`Fjern ${s.navn} fra Pitch`} aria-label={`Fjern ${s.navn} fra Pitch`} onClick={() => confirm(`Fjerne ${s.navn} fra Pitch? Status, fase, ansvarlig, datoer og kommentar slettes. Kontaktpersoner, møter og notater beholdes.`) && lagre(s.nokkel, { fjernPitch: true })}>×</button></td>
+      <td><textarea rows={1} value={kommentar} placeholder="Neste steg …" onChange={(e) => setKommentar(e.target.value)} onBlur={() => kommentar !== (k.kommentar || '') && sett({ kommentar })} /></td>
+      <td>{iPitch(k) && <button className="fjern" title={`Fjern ${s.navn} fra Pitch`} aria-label={`Fjern ${s.navn} fra Pitch`} onClick={() => confirm(`Fjerne ${s.navn} fra Pitch? Status, fase, ansvarlig, datoer og kommentar slettes. Kontaktpersoner, møter og notater beholdes.`) && lagre(s.nokkel, { fjernPitch: true })}>×</button>}</td>
     </tr>
   );
 }
@@ -260,7 +276,8 @@ export function Pitch() {
   const { data: marked } = useLat<MarkedData>('/api/marked');
   const { data: kunder, lagre, feil } = useKunder();
   const [person, setPerson] = usePerson();
-  const [filter, setFilter] = useState<'aktive' | 'alle' | KundeStatus>('aktive');
+  const [filter, setFilter] = useState<'selskaper' | 'aktive' | 'alle' | KundeStatus>('selskaper');
+  const [sektor, setSektor] = useState('');
   const [sorter, setSorter] = useState<'fase' | 'kontakt' | 'navn'>('fase');
   const [nytt, setNytt] = useState('');
   const idag = iso(new Date());
@@ -271,7 +288,10 @@ export function Pitch() {
   const neste = (k: KundeInfo) => (k.moter || []).find((m) => m.dato >= idag)?.dato;
   const iListen = alle.filter((s) => iPitch(kunder.kunder[s.nokkel])).map((s) => ({ s, k: kunder.kunder[s.nokkel] }));
   const erAktiv = (k: KundeInfo) => k.status !== 'tidligere' && k.fase !== 'ikke-na';
-  const rader = iListen.filter(({ k }) => (filter === 'alle' || (filter === 'aktive' ? erAktiv(k) : k.status === filter)) && gjelder(person, k.ansvarlig))
+  const grunnlag = filter === 'selskaper' ? alle.map((s) => ({ s, k: kunder.kunder[s.nokkel] || ({} as KundeInfo) })) : iListen;
+  const sektorer = [...marked.sektorer, { id: 'egen', navn: 'Egne selskaper og organisasjoner' }];
+  const rader = grunnlag.filter(({ s, k }) => (filter === 'selskaper' || filter === 'alle' || (filter === 'aktive' ? erAktiv(k) : k.status === filter))
+      && gjelder(person, k.ansvarlig) && (!sektor || s.sektor === sektor))
     .sort((a, b) => sorter === 'navn' ? a.s.navn.localeCompare(b.s.navn, 'nb')
       : sorter === 'kontakt' ? (a.k.sistKontakt || '0').localeCompare(b.k.sistKontakt || '0')
       : (a.k.fase ? FASER.indexOf(a.k.fase) : 99) - (b.k.fase ? FASER.indexOf(b.k.fase) : 99) || a.s.navn.localeCompare(b.s.navn, 'nb'));
@@ -291,7 +311,14 @@ export function Pitch() {
     <>
       <div className="lokale-filtre">
         <PersonVelger person={person} sett={setPerson} kunder={kunder} />
-        <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[{ id: 'aktive', navn: 'Aktive' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }, { id: 'alle', navn: 'Alle' }]} />
+        <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[{ id: 'selskaper', navn: 'Alle selskaper' }, { id: 'alle', navn: 'I pitch' }, { id: 'aktive', navn: 'Aktive' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }]} />
+        <label className="velger">
+          <span className="eyebrow">Sektor</span>
+          <select value={sektor} onChange={(e) => setSektor(e.target.value)}>
+            <option value="">Alle sektorer</option>
+            {sektorer.map((x) => { const n = grunnlag.filter(({ s }) => s.sektor === x.id).length; return n > 0 && <option key={x.id} value={x.id}>{x.navn} ({n})</option>; })}
+          </select>
+        </label>
         <Segment etikett="Sorter" verdi={sorter} sett={setSorter} valg={[{ id: 'fase', navn: 'Fase' }, { id: 'kontakt', navn: 'Lengst siden kontakt' }, { id: 'navn', navn: 'Selskap' }]} />
       </div>
       <div className="stats kompakt">
@@ -308,7 +335,7 @@ export function Pitch() {
           </button>
         ))}
       </div>
-      <Seksjon tittel={`Pitch (${rader.length})`}>
+      <Seksjon tittel={`${filter === 'selskaper' ? 'Alle selskaper' : 'Pitch'} (${rader.length})`}>
         <div className="pitch-verktoy">
           <label className="velger liten">
             <span className="eyebrow">Velg selskap fra listen</span>
@@ -322,8 +349,8 @@ export function Pitch() {
           </label>
           <form className="legg-til-rad" onSubmit={(e) => { e.preventDefault(); leggTil(); }}>
             <label className="velger liten bred">
-              <span className="eyebrow">Eller søk</span>
-              <input list="pitch-selskaper" value={nytt} onChange={(e) => setNytt(e.target.value)} placeholder="Skriv navnet på selskapet" />
+              <span className="eyebrow">Søk</span>
+              <input list="pitch-selskaper" value={nytt} onChange={(e) => setNytt(e.target.value)} placeholder="Søk eller skriv inn et nytt navn" />
               <datalist id="pitch-selskaper">{ledige.map((s) => <option key={s.nokkel} value={s.navn} />)}</datalist>
             </label>
             <button className="knapp" disabled={!nytt.trim()}>Legg til som prospekt</button>
@@ -335,7 +362,15 @@ export function Pitch() {
           <div className="pitch-rull">
             <table className="tabell bred pitch">
               <thead><tr><th>Selskap</th><th>Status</th><th>Fase</th><th>Ansvarlig hos WA</th><th>Siste kontakt</th><th>Avtalt møte</th><th>Kommentar</th><th aria-label="Fjern" /></tr></thead>
-              <tbody>{rader.map(({ s, k }) => <PitchRad key={s.nokkel} s={s} k={k} neste={neste(k)} />)}</tbody>
+              {sektorer.map((sek) => {
+                const i = rader.filter(({ s }) => s.sektor === sek.id);
+                return i.length > 0 && (
+                  <tbody key={sek.id}>
+                    <tr className="pitch-gruppe"><th colSpan={8}>{sek.navn} <span className="dempet">({i.length})</span></th></tr>
+                    {i.map(({ s, k }) => <PitchRad key={s.nokkel} s={s} k={k} neste={neste(k)} />)}
+                  </tbody>
+                );
+              })}
             </table>
           </div>
         )}

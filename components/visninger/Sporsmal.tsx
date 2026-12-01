@@ -20,6 +20,7 @@ export function Sporsmal() {
   const [andre, setAndre] = useState(true);
   const [partier, setPartier] = useState<string[]>([]);
   const [etterKat, setEtterKat] = useState(false);
+  const [utvidTema, setUtvidTema] = useState(false);
 
   const liste = useMemo(() => filtrert.filter((e) =>
     SPORSMAL_TYPER.includes(e.type) && typer.includes(e.type) &&
@@ -35,8 +36,11 @@ export function Sporsmal() {
   ].filter(Boolean).join(' · ');
 
   const sParti = useMemo(() => perParti(liste, c, { id: `sp-parti-${etterKat}`, tittel: 'Helsespørsmål per parti', undertittel: utvalg, etterKategori: etterKat }), [liste, c, utvalg, etterKat]);
-  const sRep = useMemo(() => perRepresentant(liste, c, { id: 'sp-rep', tittel: 'Mest aktive representanter i helsespørsmål', undertittel: utvalg, topp: 20 }), [liste, c, utvalg]);
-  const sTema = useMemo(() => perTema(liste, c, { id: 'sp-tema', tittel: 'Helsespørsmål per tema', undertittel: utvalg, topp: 22 }), [liste, c, utvalg]);
+  const sRep = useMemo(() => perRepresentant(liste, c, { id: 'sp-rep', tittel: 'Mest aktive representanter i helsespørsmål', undertittel: utvalg, topp: 20, kunKomite: true }), [liste, c, utvalg]);
+  const temaTopp = Math.max(8, sParti.kategorier.length);
+  const sTemaAlle = useMemo(() => perTema(liste, c, { id: 'sp-tema', tittel: 'Helsespørsmål per tema', undertittel: utvalg, topp: 40 }), [liste, c, utvalg]);
+  const sTema = useMemo(() => utvidTema ? sTemaAlle : { ...sTemaAlle, kategorier: sTemaAlle.kategorier.slice(0, temaTopp), serier: sTemaAlle.serier.map((x) => ({ ...x, data: x.data.slice(0, temaTopp), fargerPerPunkt: x.fargerPerPunkt?.slice(0, temaTopp) })) }, [sTemaAlle, utvidTema, temaTopp]);
+  const flereTema = sTemaAlle.kategorier.length - temaTopp;
 
   return (
     <>
@@ -50,7 +54,7 @@ export function Sporsmal() {
 
       <div className="rutenett-2">
         <Graf spec={sParti} kontroller={<label className="bryter"><input type="checkbox" checked={etterKat} onChange={(e) => setEtterKat(e.target.checked)} /> Fordel på kategori</label>} />
-        <Graf spec={sTema} />
+        <Graf spec={sTema} kontroller={flereTema > 0 ? <button type="button" className="lenkeknapp" onClick={() => setUtvidTema(!utvidTema)}>{utvidTema ? '− Vis færre' : `+ Utvid (${flereTema} temaer til)`}</button> : undefined} />
       </div>
       <Graf spec={sRep} />
 

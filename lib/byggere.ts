@@ -29,13 +29,14 @@ export function perParti(liste: Element[], c: Ctx, o: { tittel: string; undertit
   };
 }
 
-export function perRepresentant(liste: Element[], c: Ctx, o: { tittel: string; undertittel?: string; id: string; topp?: number }): GrafSpec {
+export function perRepresentant(liste: Element[], c: Ctx, o: { tittel: string; undertittel?: string; id: string; topp?: number; kunKomite?: boolean }): GrafSpec {
   const m = telle(liste, (e) => e.fra);
+  if (o.kunKomite) for (const id of [...m.keys()]) if (!c.data.komite.medlemmer.includes(id)) m.delete(id);
   const topp = [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, o.topp ?? 15);
   const utenfor = topp.filter(([id]) => !c.data.komite.medlemmer.includes(id)).length;
   return {
     id: o.id, tittel: o.tittel, form: 'liggende', enhet: 'stk',
-    undertittel: [o.undertittel, utenfor ? 'Kursiv: ikke medlem av helse- og omsorgskomiteen' : null].filter(Boolean).join(' · '),
+    undertittel: [o.undertittel, o.kunKomite ? 'Medlemmer av helse- og omsorgskomiteen' : null, utenfor ? 'Kursiv: ikke medlem av helse- og omsorgskomiteen' : null].filter(Boolean).join(' · '),
     kategoriStil: topp.map(([id]) => (c.data.komite.medlemmer.includes(id) ? null : 'dempet')),
     kategorier: topp.map(([id]) => `${c.data.personer[id]?.navn || id} (${partiKort(c.data.personer[id]?.parti)})`),
     serier: [{ navn: 'Antall', data: topp.map(([, n]) => n), fargerPerPunkt: topp.map(([id]) => partiFarge(c.data.personer[id]?.parti)) }],

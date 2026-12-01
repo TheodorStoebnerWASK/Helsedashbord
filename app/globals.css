@@ -718,3 +718,9 @@ button.fjern:hover { color: #C0392B; }
 @media (max-width: 720px) { .newbiz-import { align-items: flex-start; } .newbiz-import p { text-align: left; } .team-kort { flex: 1 1 140px; } }
 .kontakt-gruppe { margin-bottom: var(--space-7, 32px); }
 .kontakt-gruppe h3 { margin: 0 0 12px; }
+.dato-felt { display: flex; align-items: center; gap: 2px; }
+.dato-felt input { flex: 1; }
+button.fjern.liten { font-size: 15px; padding: 2px 3px; }
+table.pitch tr.pitch-gruppe th { text-align: left; padding: 22px 8px 8px; font: var(--type-subhead); font-size: 18px; color: var(--wa-blue); border-bottom: 1px solid var(--wa-blue); background: transparent; text-transform: none; letter-spacing: 0; }
+table.pitch tbody:first-of-type tr.pitch-gruppe th { padding-top: 10px; }
+.teamvelger-navn b { font-weight: 700; color: var(--text-primary); }
