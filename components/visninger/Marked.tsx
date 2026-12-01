@@ -1,4 +1,5 @@
 'use client';
+import { medlemAv } from '@/lib/medlemskap';
 import { useMemo, useState } from 'react';
 import { useData, Seksjon, Stat, Segment, Chips } from '../felles';
 import { Graf } from '../Graf';
@@ -47,6 +48,7 @@ function SelskapDetalj({ s, k }: { s: Selskap; k: ReturnType<typeof useKoblinger
     <div className="selskap-detalj">
       <div className="rutenett-2">
         <div>
+          {medlemAv(s.nokkel).length > 0 && <p><b>{medlemAv(s.nokkel).map((m) => `Medlem av ${m}`).join(', ')}</b></p>}
           <p className="dempet liten-tekst">
             {s.offisieltNavn || s.navn} · {s.orgnr ? `org.nr. ${s.orgnr}` : 'Ingen norsk enhet registrert'}{s.form ? ` · ${s.form}` : ''}{s.kommune ? ` · ${s.kommune}` : ''}{s.stiftet ? ` · stiftet ${s.stiftet.slice(0, 4)}` : ''}<br />
             {s.bransje}<br />

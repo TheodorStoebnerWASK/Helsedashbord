@@ -4,6 +4,7 @@ import { FASER, type SelskapsAnalyse } from '@/lib/selskapsanalyse';
 import { sykdomsomrader } from '@/lib/sykdom';
 import { datoKort } from '@/lib/analyse';
 import type { Selskap } from '@/lib/types';
+import { medlemAv } from '@/lib/medlemskap';
 
 const stor = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
@@ -19,6 +20,7 @@ export function OmSelskapet({ s, r, sektor }: { s: Selskap; r: SelskapsAnalyse; 
   const ledelse = [s.ledelse?.dagligLeder && `${s.ledelse.dagligLeder} (daglig leder)`, s.ledelse?.styreleder && s.ledelse.styreleder !== s.ledelse.dagligLeder && `${s.ledelse.styreleder} (styreleder)`].filter(Boolean);
   return (
     <dl className="om-selskapet">
+      {medlemAv(s.nokkel).length > 0 && <><dt>Medlemskap</dt><dd><b>{medlemAv(s.nokkel).map((m) => `Medlem av ${m}`).join(', ')}</b></dd></>}
       {s.formaal && <><dt>Virksomhet</dt><dd>{stor(s.formaal)}{/[.!]$/.test(s.formaal) ? '' : '.'} <span className="dempet">(formål i Brønnøysundregistrene)</span></dd></>}
       {felt && <><dt>Felt</dt><dd>{felt}{s.sponsor && !s.navn.toLowerCase().includes(s.sponsor.toLowerCase()) ? `. Norsk del av ${s.sponsor}` : ''}.</dd></>}
       {omrader.length > 0 && <><dt>Terapiområder</dt><dd>{omrader.map((o) => `${o.navn}${o.antall > 1 ? ` (${o.antall})` : ''}`).join(', ')}<span className="dempet"> · antall legemidler, metoder og studier</span></dd></>}

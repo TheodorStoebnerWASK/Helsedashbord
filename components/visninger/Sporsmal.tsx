@@ -12,13 +12,20 @@ const SAMMENLIGN_FARGER = ['#2F86B8', '#E5402A', '#2E9E6E', '#DDA21A', '#8A5AB0'
 
 type Dim = 'parti' | 'representant' | 'tema' | 'kategori';
 
-export function Sporsmal() {
+// Filtrene huskes når man bytter mellom «Spørsmål» og «Statistikk»
+const husket: Record<string, unknown> = {};
+function useHusk<T>(n: string, start: T): [T, (v: T) => void] {
+  const [v, setV] = useState<T>(n in husket ? (husket[n] as T) : start);
+  return [v, (x: T) => { husket[n] = x; setV(x); }];
+}
+
+export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
   const c = useData();
   const { data, filtrert } = c;
-  const [typer, setTyper] = useState<ElementType[]>(['skriftlig', 'muntlig', 'interpellasjon']);
-  const [kunKomite, setKunKomite] = useState(false);
-  const [andre, setAndre] = useState(true);
-  const [partier, setPartier] = useState<string[]>([]);
+  const [typer, setTyper] = useHusk<ElementType[]>('typer', ['skriftlig', 'muntlig', 'interpellasjon']);
+  const [kunKomite, setKunKomite] = useHusk('kunKomite', false);
+  const [andre, setAndre] = useHusk('andre', true);
+  const [partier, setPartier] = useHusk<string[]>('partier', []);
   const [etterKat, setEtterKat] = useState(false);
   const [utvidTema, setUtvidTema] = useState(false);
 
@@ -52,6 +59,7 @@ export function Sporsmal() {
       </div>
       <p className="dempet liten-tekst">{liste.length} spørsmål i utvalget</p>
 
+      {statistikk ? <>
       <div className="rutenett-2">
         <Graf spec={sParti} kontroller={<label className="bryter"><input type="checkbox" checked={etterKat} onChange={(e) => setEtterKat(e.target.checked)} /> Fordel på kategori</label>} />
         <Graf spec={sTema} kontroller={flereTema > 0 ? <button type="button" className="lenkeknapp" onClick={() => setUtvidTema(!utvidTema)}>{utvidTema ? '− Vis færre' : `+ Utvid (${flereTema} temaer til)`}</button> : undefined} />
@@ -60,9 +68,11 @@ export function Sporsmal() {
 
       <Sammenligning liste={filtrert.filter((e) => SPORSMAL_TYPER.includes(e.type) && typer.includes(e.type) && (andre || e.direkte) && (!kunKomite || (e.fra && data.komite.medlemmer.includes(e.fra))))} />
 
+      </> : (
       <Seksjon tittel="Alle spørsmål i utvalget">
         <ElementListe liste={liste} />
       </Seksjon>
+      )}
     </>
   );
 }
