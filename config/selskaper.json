@@ -378,113 +378,6 @@
      "sponsor": "Grünenthal GmbH"
     },
     {
-     "id": "menarini",
-     "navn": "Menarini",
-     "domene": "menarini.com",
-     "match": "menarini",
-     "sponsor": "Menarini Group"
-    },
-    {
-     "id": "servier",
-     "navn": "Servier",
-     "domene": "servier.com",
-     "match": "servier",
-     "sponsor": "Institut de Recherches Internationales Servier"
-    },
-    {
-     "id": "sandoz",
-     "navn": "Sandoz",
-     "domene": "sandoz.com",
-     "match": "sandoz"
-    },
-    {
-     "id": "baxter",
-     "navn": "Baxter",
-     "domene": "baxter.com",
-     "match": "baxter",
-     "sponsor": "Baxter Healthcare Corporation"
-    },
-    {
-     "id": "biontech",
-     "navn": "BioNTech",
-     "domene": "biontech.com",
-     "match": "biontech",
-     "sponsor": "BioNTech SE"
-    },
-    {
-     "id": "regeneron",
-     "navn": "Regeneron",
-     "domene": "regeneron.com",
-     "match": "regeneron",
-     "sponsor": "Regeneron Pharmaceuticals"
-    },
-    {
-     "id": "rovi",
-     "navn": "Rovi",
-     "domene": "rovi.es",
-     "match": "\\brovi\\b",
-     "sponsor": "Laboratorios Farmacéuticos Rovi, S.A."
-    },
-    {
-     "id": "esteve",
-     "navn": "Esteve",
-     "domene": "esteve.com",
-     "match": "esteve",
-     "sponsor": "Esteve Pharmaceuticals, S.A."
-    },
-    {
-     "id": "ferrer",
-     "navn": "Ferrer",
-     "domene": "ferrer.com",
-     "match": "ferrer internacional|\\bferrer\\b",
-     "sponsor": "Ferrer Internacional S.A."
-    },
-    {
-     "id": "italfarmaco",
-     "navn": "Italfarmaco",
-     "domene": "italfarmacogroup.com",
-     "match": "italfarmaco",
-     "sponsor": "Italfarmaco"
-    },
-    {
-     "id": "nestle-health-science",
-     "navn": "Nestlé Health Science",
-     "domene": "nestlehealthscience.com",
-     "match": "nestl[ée] health|aimmune",
-     "sponsor": "Nestlé"
-    },
-    {
-     "id": "kern-pharma",
-     "navn": "Kern Pharma",
-     "domene": "kernpharma.com",
-     "match": "kern pharma"
-    },
-    {
-     "id": "faes-farma",
-     "navn": "Faes Farma",
-     "domene": "faesfarma.com",
-     "match": "faes farma"
-    },
-    {
-     "id": "normon",
-     "navn": "Normon",
-     "domene": "normon.es",
-     "match": "normon"
-    },
-    {
-     "id": "sinopharm",
-     "navn": "Sinopharm",
-     "domene": "sinopharm.com",
-     "match": "sinopharm|china national biotec",
-     "sponsor": "China National Biotec Group Company Limited"
-    },
-    {
-     "id": "shanghai-pharma",
-     "navn": "Shanghai Pharma",
-     "domene": "sphchina.com",
-     "match": "shanghai pharma"
-    },
-    {
      "orgnr": "968671340",
      "navn": "Sana Pharma Medical",
      "domene": "sanapharma.com",
@@ -706,12 +599,6 @@
      "navn": "Dansac / Hollister",
      "domene": "hollister.com",
      "match": "hollister|dansac"
-    },
-    {
-     "id": "kernel",
-     "navn": "Kernel",
-     "domene": "kernel.com",
-     "match": "\\bkernel\\b"
     }
    ]
   },
@@ -1118,12 +1005,6 @@
      "navn": "Assent",
      "domene": "assent.no",
      "match": "\\bassent\\b"
-    },
-    {
-     "id": "humana",
-     "navn": "Humana",
-     "domene": "humana.no",
-     "match": "\\bhumana\\b"
     }
    ]
   },
@@ -1297,18 +1178,6 @@
      "navn": "Benchmark Genetics",
      "domene": "bmkgenetics.com",
      "match": "benchmark genetics"
-    },
-    {
-     "id": "zoetis",
-     "navn": "Zoetis",
-     "domene": "zoetis.no",
-     "match": "zoetis"
-    },
-    {
-     "id": "elanco",
-     "navn": "Elanco",
-     "domene": "elanco.com",
-     "match": "elanco"
     }
    ]
   },
@@ -1329,13 +1198,6 @@
      "navn": "NHO Geneo",
      "domene": "nhogeneo.no",
      "match": "nho geneo|\\bgeneo\\b",
-     "gruppe": "Bransjeforeninger"
-    },
-    {
-     "id": "medtek-norge",
-     "navn": "Medtek Norge",
-     "domene": "medteknorge.no",
-     "match": "medtek norge",
      "gruppe": "Bransjeforeninger"
     },
     {
