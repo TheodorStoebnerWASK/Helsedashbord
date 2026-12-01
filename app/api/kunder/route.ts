@@ -2,7 +2,7 @@
 // så ingenting havner i det offentlige repoet. Ruten ligger bak passordet (middleware).
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from 'next/server';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { lesJson, endreJson } from '@/lib/blobJson';
 import type { KundeInfo, KundeData } from '@/lib/types';
 import { finnTeam } from '@/lib/team';
 
@@ -16,9 +16,8 @@ const aktivert = () => !!(TESTFIL || process.env.BLOB_READ_WRITE_TOKEN || proces
 
 async function les(): Promise<{ data: Record<string, KundeInfo>; etag?: string }> {
   if (TESTFIL) { const fs = await import('node:fs'); return { data: fs.existsSync(TESTFIL) ? JSON.parse(fs.readFileSync(TESTFIL, 'utf8')) : {} }; }
-  const r = await get(STI, { access: 'private', useCache: false });
-  if (!r || r.statusCode !== 200) return { data: {} };
-  return { data: JSON.parse(await new Response(r.stream).text()), etag: r.blob.etag };
+  const r = await lesJson<Record<string, KundeInfo>>(STI);
+  return { data: r.data || {}, etag: r.etag };
 }
 
 export async function GET() {
@@ -113,9 +112,10 @@ function forklar(e: unknown) {
   return `Kunne ikke lagre akkurat nå. Prøv igjen om litt. (${m.slice(0, 160)})`;
 }
 
+class Brukerfeil extends Error {}
+
 async function skriv(b: Record<string, any>, av: string, nokkel: string | undefined, importer: Record<string, any>[] | null) {
-  for (let forsok = 0; forsok < 6; forsok++) {
-    const { data, etag } = await les();
+  const bruk = (data: Record<string, KundeInfo>) => {
     let svar: Record<string, unknown>;
     if (importer) {
       let antall = 0;
@@ -129,7 +129,7 @@ async function skriv(b: Record<string, any>, av: string, nokkel: string | undefi
     } else if (b.flyttTil) {
       // Et eget selskap er lagt inn i markedslisten: flytt pitch, kontakter, møter og notater over til org.nr.
       const til = tekst(b.flyttTil, 60);
-      if (!til || !NOKKEL.test(til) || !nokkel!.startsWith('egen-')) return NextResponse.json({ feil: 'Ugyldig flytting' }, { status: 400 });
+      if (!til || !NOKKEL.test(til) || !nokkel!.startsWith('egen-')) throw new Brukerfeil('Ugyldig flytting');
       const fra = data[nokkel!];
       if (fra) {
         const t: KundeInfo = data[til] || { notater: [] };
@@ -145,18 +145,23 @@ async function skriv(b: Record<string, any>, av: string, nokkel: string | undefi
     } else {
       const k: KundeInfo = data[nokkel!] || { notater: [] };
       const feil = endre(k, b, av, nokkel!);
-      if (feil) return NextResponse.json({ feil }, { status: 400 });
+      if (feil) throw new Brukerfeil(feil);
       if (tom(nokkel!, k)) delete data[nokkel!]; else data[nokkel!] = k;
       svar = { ok: true, kunde: data[nokkel!] ?? null };
     }
-    try {
-      if (TESTFIL) { (await import('node:fs')).writeFileSync(TESTFIL, JSON.stringify(data)); return NextResponse.json(svar); }
-      await put(STI, JSON.stringify(data), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json', ...(etag ? { ifMatch: etag } : {}) });
+    return svar;
+  };
+  try {
+    if (TESTFIL) {
+      const fs = await import('node:fs');
+      const data = fs.existsSync(TESTFIL) ? JSON.parse(fs.readFileSync(TESTFIL, 'utf8')) : {};
+      const svar = bruk(data);
+      fs.writeFileSync(TESTFIL, JSON.stringify(data));
       return NextResponse.json(svar);
-    } catch (e) {
-      if (e instanceof BlobPreconditionFailedError) { await new Promise((r) => setTimeout(r, 150 * (forsok + 1))); continue; }
-      throw e;
     }
+    return NextResponse.json(await endreJson<Record<string, KundeInfo>, Record<string, unknown>>(STI, {}, bruk));
+  } catch (e) {
+    if (e instanceof Brukerfeil) return NextResponse.json({ feil: e.message }, { status: 400 });
+    throw e;
   }
-  return NextResponse.json({ feil: 'Noen andre lagret samtidig. Prøv igjen.' }, { status: 409 });
 }
