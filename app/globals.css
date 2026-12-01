@@ -724,3 +724,5 @@ button.fjern.liten { font-size: 15px; padding: 2px 3px; }
 table.pitch tr.pitch-gruppe th { text-align: left; padding: 22px 8px 8px; font: var(--type-subhead); font-size: 18px; color: var(--wa-blue); border-bottom: 1px solid var(--wa-blue); background: transparent; text-transform: none; letter-spacing: 0; }
 table.pitch tbody:first-of-type tr.pitch-gruppe th { padding-top: 10px; }
 .teamvelger-navn b { font-weight: 700; color: var(--text-primary); }
+.liten-overskrift { font: var(--type-eyebrow); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 18px 0 6px; }
+.liten-overskrift:first-child { margin-top: 0; }

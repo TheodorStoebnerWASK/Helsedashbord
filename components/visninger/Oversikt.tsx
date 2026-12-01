@@ -23,11 +23,15 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
     const frister = data.elementer
       .filter((e) => e.type === 'horing' && e.frist && new Date(e.frist).getTime() > nå)
       .sort((a, b) => a.frist!.localeCompare(b.frist!));
+    // Departementets høringer (regjeringen.no). RSS-en har ikke frist, så vi viser dem som er sendt ut siste 90 dager.
+    const hod = data.elementer
+      .filter((e) => e.type === 'regjering' && e.dokType === 'Høring' && dagerSiden(e.dato) <= 90)
+      .sort((a, b) => (b.dato || '').localeCompare(a.dato || ''));
     const store30 = filtrert.filter((e) => e.storEndring && dagerSiden(e.dato) <= 30);
     const reg30 = filtrert.filter((e) => e.type === 'regjering' && dagerSiden(e.dato) <= 30);
     const ubesvart = sp.filter((e) => e.type === 'skriftlig' && !e.besvartDato);
     const aktive = [...telle(sp.filter((e) => dagerSiden(e.dato) <= 90), (e) => e.fra).entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
-    return { sp, siste7, kommende, frister, store30, reg30, ubesvart, aktive };
+    return { sp, siste7, kommende, frister, hod, store30, reg30, ubesvart, aktive };
   }, [filtrert, data, nå]);
 
   const siste = filtrert.filter((e) => e.type !== 'horing').slice(0, 10);
@@ -46,7 +50,7 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
         <Stat tall={t.sp.length} etikett="helsespørsmål" hint={`${t.ubesvart.length} skriftlige ubesvart`} onClick={() => gaTil('sporsmal')} />
         <Stat tall={t.siste7.length} etikett="nye saker siste 7 dager" hint="spørsmål, saker og regjeringen" />
         <Stat tall={t.store30.length} etikett="store endringer siste 30 dager" hint="lov, forskrift, reform, finansiering" onClick={() => gaTil('endringer')} />
-        <Stat tall={t.kommende.length} etikett="kommende høringer" hint={t.kommende[0] ? datoTid(t.kommende[0].tider![0].tid) : 'ingen planlagt'} onClick={() => gaTil('saker')} />
+        <Stat tall={t.kommende.length + t.hod.length} etikett="høringer på gang" hint={`${t.kommende.length} i Stortinget, ${t.hod.length} fra departementet`} onClick={() => gaTil('saker')} />
         <Stat tall={t.reg30.length} etikett="fra departementet siste 30 dager" onClick={() => gaTil('regjeringen')} />
       </div>
 
@@ -67,8 +71,9 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
       </div>
 
       <div className="rutenett-2 oversikt-rad">
-        <Seksjon tittel="Kommende høringer" hoyre={<button className="lenkeknapp" onClick={() => gaTil('kalender')}>Kalender</button>}>
-          {t.kommende.length === 0 && t.frister.length === 0 ? <p className="tomt">Ingen planlagte høringer nå.</p> : (
+        <Seksjon tittel="Høringer på gang" hoyre={<button className="lenkeknapp" onClick={() => gaTil('kalender')}>Kalender</button>}>
+          <h3 className="liten-overskrift">I Stortinget</h3>
+          {t.kommende.length === 0 && t.frister.length === 0 ? <p className="tomt">Ingen planlagte høringer i helse- og omsorgskomiteen nå.</p> : (
             <ul className="kalender">
               {t.kommende.slice(0, 6).map((h) => (
                 <li key={h.id}>
@@ -82,6 +87,17 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
                   <time>Frist {datoTid(h.frist)}</time>
                   <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a>
                   <span className="dempet liten-tekst">Skriftlig innspill</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <h3 className="liten-overskrift">Fra Helse- og omsorgsdepartementet</h3>
+          {t.hod.length === 0 ? <p className="tomt">Ingen nye høringer siste 90 dager.</p> : (
+            <ul className="kalender">
+              {t.hod.slice(0, 6).map((h) => (
+                <li key={h.id}>
+                  <time>Sendt {new Date(h.dato!).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' })}</time>
+                  <a href={h.url} target="_blank" rel="noreferrer">{horingTittel(h.tittel)}</a>
                 </li>
               ))}
             </ul>
@@ -110,4 +126,10 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
       </Seksjon>
     </>
   );
+}
+
+/** «Høring - NOU 2026:12 …» → «NOU 2026:12 …», «Høring av rapporten - X» → «Rapporten X». */
+function horingTittel(t: string) {
+  const r = t.replace(/^h[øo]y?ring\s*[-–:]?\s*/i, '').replace(/^av rapporten\s*[-–:]?\s*/i, 'Rapporten ').replace(/^(om|av)\s+/i, '').trim();
+  return r.charAt(0).toUpperCase() + r.slice(1);
 }
