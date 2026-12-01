@@ -2,8 +2,8 @@
 // Kunder → Kontaktinfo og Pitch. Lagres privat i Vercel Blob sammen med resten av kundedataene.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
-import { useLat } from './Innspill';
-import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder } from './kunder';
+import { useLat, oppdaterLat } from './Innspill';
+import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder, mittNavn } from './kunder';
 import { SelskapNavn, usePerson, PersonVelger } from './KundeOversikt';
 import { datoKort } from '@/lib/analyse';
 import { TEAM, finnTeam } from '@/lib/team';
@@ -203,7 +203,7 @@ function DatoFelt({ verdi, lagre }: { verdi?: string; lagre: (v: string) => void
   );
 }
 
-function PitchRad({ s, k, neste }: { s: Selskap & { egenSektor?: string }; k: KundeInfo; neste?: string }) {
+function PitchRad({ s, k, neste, tilListen }: { s: Selskap & { egenSektor?: string }; k: KundeInfo; neste?: string; tilListen?: () => void }) {
   const { lagre } = useKunder();
   const [kommentar, setKommentar] = useState('');
   useEffect(() => { setKommentar(k.kommentar || ''); }, [k.kommentar]);
@@ -214,6 +214,7 @@ function PitchRad({ s, k, neste }: { s: Selskap & { egenSektor?: string }; k: Ku
       <td>
         <SelskapNavn s={s} liten />
         {s.egenSektor && <div className="dempet liten-tekst">{s.egenSektor}</div>}
+        {tilListen && <button type="button" className="lenkeknapp liten-tekst" onClick={tilListen}>Legg i markedslisten</button>}
       </td>
       <td>
         <select value={k.status || ''} onChange={(e) => sett({ status: e.target.value as KundeStatus | '' })}>
@@ -271,6 +272,82 @@ function NewbizImport({ selskaper }: { selskaper: Selskap[] }) {
   );
 }
 
+interface BrregTreff { orgnr: string; navn: string; ansatte?: number; bransje?: string; kommune?: string; iListen?: boolean }
+
+/** Nytt selskap som ikke står i markedslisten: finn det i Brønnøysund, velg sektor, og legg det inn i markedslisten og Pitch. */
+function NyttSelskap({ start, fra, sektorer, lukk }: { start: string; fra?: string; sektorer: MarkedData['sektorer']; lukk: () => void }) {
+  const { lagre } = useKunder();
+  const [sok, setSok] = useState(start);
+  const [treff, setTreff] = useState<BrregTreff[] | null>(null);
+  const [valgt, setValgt] = useState<BrregTreff | null>(null);
+  const [sektor, setSektor] = useState('');
+  const [navn, setNavn] = useState(start);
+  const [jobber, setJobber] = useState(false);
+  const [melding, setMelding] = useState('');
+  useEffect(() => {
+    if (sok.trim().length < 2) { setTreff(null); return; }
+    const t = setTimeout(() => {
+      fetch(`/api/marked/ekstra?sok=${encodeURIComponent(sok.trim())}`).then((r) => r.json()).then((d) => setTreff(d.treff || [])).catch(() => setTreff([]));
+    }, 350);
+    return () => clearTimeout(t);
+  }, [sok]);
+
+  const leggInn = async () => {
+    if (!valgt || !sektor) return;
+    setJobber(true); setMelding('');
+    const r = await fetch('/api/marked/ekstra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orgnr: valgt.orgnr, sektor, navn, av: mittNavn() }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { setJobber(false); setMelding(d.feil || 'Kunne ikke legge til.'); return; }
+    oppdaterLat('/api/marked');
+    if (fra) await lagre(fra, { flyttTil: d.nokkel });
+    else await lagre(d.nokkel, { felt: { status: 'prospekt', fase: 'aktuell' } });
+    setJobber(false); lukk();
+  };
+  const utenOrgnr = async () => {
+    const t = navn.trim() || sok.trim();
+    if (!t) return;
+    await lagre(egenNokkel(t), { felt: { status: 'prospekt', fase: 'aktuell', navn: t } });
+    lukk();
+  };
+
+  return (
+    <div className="nytt-selskap">
+      <div className="nytt-selskap-hode">
+        <h3>{fra ? `Legg ${start} inn i markedslisten` : 'Nytt selskap'}</h3>
+        <button type="button" className="fjern" aria-label="Lukk" onClick={lukk}>×</button>
+      </div>
+      <p className="dempet liten-tekst">Finn selskapet i Brønnøysundregistrene. Det legges inn i markedslisten med ansatte, regnskap og ledelse, og {fra ? 'det som er lagt inn i Pitch flyttes over' : 'legges til i Pitch som prospekt'}.</p>
+      <label className="velger liten bred"><span className="eyebrow">Søk på navn eller org.nr.</span><input value={sok} onChange={(e) => { setSok(e.target.value); setValgt(null); }} autoFocus /></label>
+      {treff && (treff.length === 0 ? <p className="tomt">Ingen treff i Brønnøysund.</p> : (
+        <ul className="brreg-treff">
+          {treff.map((t) => (
+            <li key={t.orgnr}>
+              <button type="button" className={valgt?.orgnr === t.orgnr ? 'valgt' : ''} disabled={t.iListen} onClick={() => { setValgt(t); setNavn(start && !/^\d+$/.test(start) ? start : tittel(t.navn).replace(/\b(As|Asa)$/, (m) => m.toUpperCase())); }}>
+                <b>{t.navn}</b>
+                <span className="dempet liten-tekst">{[t.orgnr, t.ansatte != null && `${t.ansatte} ansatte`, t.bransje, t.kommune].filter(Boolean).join(' · ')}{t.iListen ? ' · står allerede i listen' : ''}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ))}
+      {valgt && (
+        <div className="nytt-selskap-valg">
+          <label className="velger liten"><span className="eyebrow">Navn i listen</span><input value={navn} onChange={(e) => setNavn(e.target.value)} /></label>
+          <label className="velger liten"><span className="eyebrow">Sektor</span>
+            <select value={sektor} onChange={(e) => setSektor(e.target.value)}>
+              <option value="">Velg sektor …</option>
+              {sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}
+            </select>
+          </label>
+          <button type="button" className="knapp" disabled={!sektor || jobber} onClick={leggInn}>{jobber ? 'Henter fra Brønnøysund …' : 'Legg inn i markedslisten'}</button>
+        </div>
+      )}
+      {melding && <p className="feilmelding">{melding}</p>}
+      {!fra && <p className="liten-tekst"><button type="button" className="lenkeknapp" onClick={utenOrgnr}>Har ikke org.nr.? Legg til «{(navn || sok).trim()}» bare i Pitch</button></p>}
+    </div>
+  );
+}
+
 /** Kunder → Pitch: hvem hos WA følger opp hvilket selskap, og hvor langt det har kommet. */
 export function Pitch() {
   const { data: marked } = useLat<MarkedData>('/api/marked');
@@ -280,6 +357,7 @@ export function Pitch() {
   const [sektor, setSektor] = useState('');
   const [sorter, setSorter] = useState<'fase' | 'kontakt' | 'navn'>('fase');
   const [nytt, setNytt] = useState('');
+  const [panel, setPanel] = useState<{ navn: string; fra?: string } | null>(null);
   const idag = iso(new Date());
   const alle = useAlleSelskaper(marked, kunder);
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
@@ -301,7 +379,9 @@ export function Pitch() {
     const t = nytt.trim();
     const s = valgtNokkel ? alle.find((x) => x.nokkel === valgtNokkel) : alle.find((x) => x.navn.toLowerCase() === t.toLowerCase());
     if (!s && !t) return;
-    const nokkel = s?.nokkel || egenNokkel(t);
+    // Ikke i listen: finn det i Brønnøysund og legg det inn i markedslisten
+    if (!s) { setPanel({ navn: t }); setNytt(''); return; }
+    const nokkel = s.nokkel;
     const k = kunder.kunder[nokkel];
     if (await lagre(nokkel, { felt: { status: k?.status || 'prospekt', fase: k?.fase || 'aktuell', ...(s ? {} : { navn: t }) } }) && !valgtNokkel) setNytt('');
   };
@@ -337,26 +417,30 @@ export function Pitch() {
       </div>
       <Seksjon tittel={`${filter === 'selskaper' ? 'Alle selskaper' : 'Pitch'} (${rader.length})`}>
         <div className="pitch-verktoy">
-          <label className="velger liten">
-            <span className="eyebrow">Velg selskap fra listen</span>
-            <select value="" onChange={(e) => e.target.value && leggTil(e.target.value)}>
-              <option value="">Velg for å legge til …</option>
-              {[...marked.sektorer, { id: 'egen', navn: 'Egne selskaper og organisasjoner' }].map((sek) => {
-                const i = ledige.filter((s) => s.sektor === sek.id).sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
-                return i.length > 0 && <optgroup key={sek.id} label={sek.navn}>{i.map((s) => <option key={s.nokkel} value={s.nokkel}>{s.navn}</option>)}</optgroup>;
-              })}
-            </select>
-          </label>
-          <form className="legg-til-rad" onSubmit={(e) => { e.preventDefault(); leggTil(); }}>
-            <label className="velger liten bred">
-              <span className="eyebrow">Søk</span>
-              <input list="pitch-selskaper" value={nytt} onChange={(e) => setNytt(e.target.value)} placeholder="Søk eller skriv inn et nytt navn" />
-              <datalist id="pitch-selskaper">{ledige.map((s) => <option key={s.nokkel} value={s.navn} />)}</datalist>
+          <div className="pitch-legg-til">
+            <form className="legg-til-rad" onSubmit={(e) => { e.preventDefault(); leggTil(); }}>
+              <label className="velger liten bred">
+                <span className="eyebrow">Legg til selskap</span>
+                <input list="pitch-selskaper" value={nytt} onChange={(e) => setNytt(e.target.value)} placeholder="Søk eller skriv inn et nytt navn" />
+                <datalist id="pitch-selskaper">{ledige.map((s) => <option key={s.nokkel} value={s.navn} />)}</datalist>
+              </label>
+              <button className="knapp" disabled={!nytt.trim()}>Legg til</button>
+            </form>
+            <label className="velger liten">
+              <span className="eyebrow">Eller velg fra listen</span>
+              <select value="" onChange={(e) => e.target.value && leggTil(e.target.value)}>
+                <option value="">Velg selskap …</option>
+                {[...marked.sektorer, { id: 'egen', navn: 'Egne selskaper og organisasjoner' }].map((sek) => {
+                  const i = ledige.filter((s) => s.sektor === sek.id).sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
+                  return i.length > 0 && <optgroup key={sek.id} label={sek.navn}>{i.map((s) => <option key={s.nokkel} value={s.nokkel}>{s.navn}</option>)}</optgroup>;
+                })}
+              </select>
             </label>
-            <button className="knapp" disabled={!nytt.trim()}>Legg til som prospekt</button>
-          </form>
+            <button type="button" className="knapp knapp--stille" onClick={() => setPanel({ navn: nytt.trim() })}>+ Nytt selskap (ikke i listen)</button>
+          </div>
           <NewbizImport selskaper={marked.selskaper} />
         </div>
+        {panel && <NyttSelskap key={panel.navn + (panel.fra || '')} start={panel.navn} fra={panel.fra} sektorer={marked.sektorer} lukk={() => setPanel(null)} />}
         {feil && <p className="feilmelding">{feil}</p>}
         {rader.length === 0 ? <p className="tomt">{iListen.length ? 'Ingen treff med dette filteret.' : 'Ingen selskaper ennå. Legg til et selskap eller importer newbiz-arket.'}</p> : (
           <div className="pitch-rull">
@@ -367,14 +451,14 @@ export function Pitch() {
                 return i.length > 0 && (
                   <tbody key={sek.id}>
                     <tr className="pitch-gruppe"><th colSpan={8}>{sek.navn} <span className="dempet">({i.length})</span></th></tr>
-                    {i.map(({ s, k }) => <PitchRad key={s.nokkel} s={s} k={k} neste={neste(k)} />)}
+                    {i.map(({ s, k }) => <PitchRad key={s.nokkel} s={s} k={k} neste={neste(k)} tilListen={s.sektor === 'egen' ? () => setPanel({ navn: s.navn, fra: s.nokkel }) : undefined} />)}
                   </tbody>
                 );
               })}
             </table>
           </div>
         )}
-        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. Selskaper som ikke står i Marked-listen (for eksempel organisasjoner) kan skrives inn med navn. Møter med tid og sted legges inn under «Møter».</p>
+        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. Selskaper som ikke står i markedslisten finner du i Brønnøysund med «Nytt selskap», og de legges da inn i markedslisten for hele teamet. Møter med tid og sted legges inn under «Møter».</p>
       </Seksjon>
     </>
   );

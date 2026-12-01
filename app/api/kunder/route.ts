@@ -98,6 +98,22 @@ export async function POST(req: Request) {
         if (endre(k, rad, av, n, true) === null) { data[n] = k; antall++; }
       }
       svar = { ok: true, antall, kunder: data };
+    } else if (b.flyttTil) {
+      // Et eget selskap er lagt inn i markedslisten: flytt pitch, kontakter, møter og notater over til org.nr.
+      const til = tekst(b.flyttTil, 60);
+      if (!til || !NOKKEL.test(til) || !nokkel!.startsWith('egen-')) return NextResponse.json({ feil: 'Ugyldig flytting' }, { status: 400 });
+      const fra = data[nokkel!];
+      if (fra) {
+        const t: KundeInfo = data[til] || { notater: [] };
+        for (const n of PITCHFELT) if (fra[n] && !t[n]) (t as any)[n] = fra[n];
+        t.notater = [...(t.notater || []), ...(fra.notater || [])].sort((a, c) => c.dato.localeCompare(a.dato));
+        t.moter = [...(t.moter || []), ...(fra.moter || [])].sort((a, c) => a.dato.localeCompare(c.dato));
+        t.kontakter = [...(t.kontakter || []), ...(fra.kontakter || []).filter((x) => !(t.kontakter || []).some((y) => y.navn === x.navn))];
+        t.endret = new Date().toISOString(); t.endretAv = av;
+        data[til] = t;
+        delete data[nokkel!];
+      }
+      svar = { ok: true, kunde: null, flyttet: data[til] ?? null };
     } else {
       const k: KundeInfo = data[nokkel!] || { notater: [] };
       const feil = endre(k, b, av, nokkel!);

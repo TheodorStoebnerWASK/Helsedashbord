@@ -136,6 +136,8 @@ export interface Selskap {
   orgnr?: string; nokkel: string; navn: string; sektor: string; domene?: string; match?: string; sponsor?: string;
   offisieltNavn?: string; formaal?: string; ledelse?: { dagligLeder?: string; styreleder?: string }; gruppe?: string; ansatte?: number | null; form?: string; bransje?: string; kommune?: string; stiftet?: string; hjemmeside?: string;
   regnskap?: Regnskap[]; omsetningNok?: number | null; logo?: string | null; studier?: Studie[];
+  /** Lagt til av teamet i dashbordet (lagres privat i Vercel Blob, ikke i repoet) */
+  lagtTil?: { av: string; dato: string };
 }
 export interface MarkedData { oppdatert?: string; sektorer: { id: string; navn: string; kategori: string }[]; selskaper: Selskap[] }
 

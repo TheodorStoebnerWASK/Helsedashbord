@@ -8,6 +8,7 @@ import type { KundeData, KundeInfo, KundeKontakt, KundeMote, KundeStatus, PitchF
 export const STATUS_NAVN: Record<KundeStatus, string> = { kunde: 'Kunde', prospekt: 'Prospekt', tidligere: 'Tidligere kunde' };
 export const STATUS_FARGE: Record<KundeStatus, string> = { kunde: '#2E9E6E', prospekt: '#2F86B8', tidligere: '#8A877F' };
 const NAVN = 'wa-helse-navn';
+export const mittNavn = () => { try { return localStorage.getItem(NAVN) || ''; } catch { return ''; } };
 
 let delt: KundeData | null = null;
 const lyttere = new Set<(d: KundeData) => void>();
@@ -27,7 +28,7 @@ function startOppfrisking() {
 
 type Endring = {
   felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
-  kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string; fjernPitch?: boolean;
+  kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string; fjernPitch?: boolean; flyttTil?: string;
   notat?: string; slettNotat?: string;
   mote?: Partial<KundeMote>; slettMote?: string;
 };
@@ -49,7 +50,7 @@ export function useKunder() {
     const svar = await r.json().catch(() => ({}));
     if (!r.ok) { setFeil(svar.feil || 'Kunne ikke lagre.'); return false; }
     setFeil('');
-    if (delt) { const kunder = { ...delt.kunder }; if (svar.kunde) kunder[nokkel] = svar.kunde; else delete kunder[nokkel]; sett({ ...delt, kunder }); }
+    if (delt) { const kunder = { ...delt.kunder }; if (svar.kunde) kunder[nokkel] = svar.kunde; else delete kunder[nokkel]; if (endring.flyttTil && svar.flyttet) kunder[endring.flyttTil] = svar.flyttet; sett({ ...delt, kunder }); }
     return true;
   }, []);
   /** Lagrer mange selskaper på én gang (import fra newbiz-arket). Fyller bare tomme felt. */

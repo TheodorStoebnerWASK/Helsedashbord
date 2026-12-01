@@ -12,7 +12,12 @@ export function useLat<T>(url: string) {
   const [data, setData] = useState<T | null>(null);
   const [feil, setFeil] = useState(false);
   useEffect(() => {
-    fetch(url).then((r) => (r.ok ? r.json() : Promise.reject())).then(setData).catch(() => setFeil(true));
+    const hent = () => fetch(url, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject())).then(setData).catch(() => setFeil(true));
+    hent();
+    // Andre deler av dashbordet kan be om ny henting, f.eks. når et selskap legges til i markedslisten
+    const lytt = (e: Event) => { if ((e as CustomEvent).detail === url) hent(); };
+    window.addEventListener('lat-oppdater', lytt);
+    return () => window.removeEventListener('lat-oppdater', lytt);
   }, [url]);
   return { data, feil };
 }
@@ -176,3 +181,6 @@ function HoringBlokk({ h, bidrag, velgOrg, sok }: { h: Element; bidrag: Bidrag[]
     </li>
   );
 }
+
+/** Ber alle visninger som bruker useLat(url) om å hente på nytt. */
+export const oppdaterLat = (url: string) => window.dispatchEvent(new CustomEvent('lat-oppdater', { detail: url }));

@@ -1,8 +1,14 @@
 import data from '@/data/marked.json';
+import { lesEkstra } from '@/lib/markedEkstra';
+import type { MarkedData } from '@/lib/types';
 
-// Store data lastes bare når fanen åpnes. Beskyttet av middleware som resten.
-export const dynamic = 'force-static';
+// Markedslisten fra repoet pluss selskaper teamet har lagt til selv (privat Blob). Beskyttet av middleware som resten.
+export const dynamic = 'force-dynamic';
 
-export function GET() {
-  return Response.json(data, { headers: { 'Cache-Control': 'private, max-age=300' } });
+export async function GET() {
+  const m = data as unknown as MarkedData;
+  const ekstra = await lesEkstra().then((x) => Object.values(x.data)).catch(() => []);
+  const har = new Set(m.selskaper.map((s) => s.nokkel));
+  const selskaper = [...m.selskaper, ...ekstra.filter((s) => !har.has(s.nokkel))];
+  return Response.json({ ...m, selskaper }, { headers: { 'Cache-Control': 'private, no-store' } });
 }
