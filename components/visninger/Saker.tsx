@@ -1,14 +1,15 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useHusk } from '../husk';
 import { useData, Seksjon, ElementListe, Segment } from '../felles';
 import { Graf } from '../Graf';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { datoTid, telle } from '@/lib/analyse';
 import type { GrafSpec } from '@/lib/graf';
 
-export function Saker() {
+export function Saker({ statistikk = false }: { statistikk?: boolean }) {
   const { data, filtrert } = useData();
-  const [omfang, setOmfang] = useState<'komite' | 'alle'>('komite');
+  const [omfang, setOmfang] = useHusk<'komite' | 'alle'>('saker.omfang', 'komite');
   const nå = Date.now();
   const iOmfang = (e: (typeof filtrert)[number]) => omfang === 'alle' || e.komite === data.komite.id;
 
@@ -41,28 +42,28 @@ export function Saker() {
       <div className="lokale-filtre">
         <Segment etikett="Omfang" verdi={omfang} sett={setOmfang} valg={[{ id: 'komite', navn: 'Helse- og omsorgskomiteen' }, { id: 'alle', navn: 'Alle helserelevante (også andre komiteer)' }]} />
       </div>
-      <div className="rutenett-sidepanel">
-        <Seksjon tittel="Høringskalender">
-          {kommende.length === 0 ? <p className="tomt">Ingen kommende høringer eller åpne innspillsfrister.</p> : (
-            <ul className="kalender stor">
-              {kommende.map((h) => (
-                <li key={h.id}>
-                  <time>{h.tider?.length ? datoTid(h.tider[0].tid) : `Frist ${datoTid(h.frist)}`}</time>
-                  <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a>
-                  <span className="dempet liten-tekst">
-                    {data.komiteNavn[h.komite || '']} · {h.horingStatus}{h.skriftlig ? ' · skriftlig høring' : ''}
-                    {h.frist ? ` · innspillsfrist ${datoTid(h.frist)}` : ''}{h.tider?.[0]?.sted ? ` · ${h.tider[0].sted}` : ''}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Seksjon>
-        <aside>
+      {statistikk ? (
+        <div className="rutenett-2">
           <Graf spec={typeSpec} />
           <Graf spec={forslagSpec} />
-        </aside>
-      </div>
+        </div>
+      ) : <>
+        <Seksjon tittel="Høringskalender">
+        {kommende.length === 0 ? <p className="tomt">Ingen kommende høringer eller åpne innspillsfrister.</p> : (
+          <ul className="kalender stor">
+            {kommende.map((h) => (
+              <li key={h.id}>
+                <time>{h.tider?.length ? datoTid(h.tider[0].tid) : `Frist ${datoTid(h.frist)}`}</time>
+                <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a>
+                <span className="dempet liten-tekst">
+                  {data.komiteNavn[h.komite || '']} · {h.horingStatus}{h.skriftlig ? ' · skriftlig høring' : ''}
+                  {h.frist ? ` · innspillsfrist ${datoTid(h.frist)}` : ''}{h.tider?.[0]?.sted ? ` · ${h.tider[0].sted}` : ''}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Seksjon>
       <Seksjon tittel={`Til behandling (${tilBehandling.length})`}>
         <ElementListe liste={tilBehandling} tom="Ingen saker til behandling i utvalget." />
       </Seksjon>
@@ -72,6 +73,7 @@ export function Saker() {
       <Seksjon tittel={`Alle høringer (${horinger.length})`}>
         <ElementListe liste={horinger} />
       </Seksjon>
+      </>}
     </>
   );
 }

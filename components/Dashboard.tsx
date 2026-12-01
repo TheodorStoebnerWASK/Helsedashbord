@@ -36,10 +36,11 @@ const FANER = [
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'politikk', navn: 'Politikk', under: [
-    { id: 'sporsmal', navn: 'Spørsmål', deler: [{ id: 'sporsmal', navn: 'Spørsmål' }, { id: 'spstat', navn: 'Statistikk' }] },
+    { id: 'sporsmal', navn: 'Spørsmål' },
     { id: 'saker', navn: 'Saker og høringer', deler: [{ id: 'saker', navn: 'Saker og høringer' }, { id: 'innspill', navn: 'Høringsinnspill' }] },
-    { id: 'debatter', navn: 'Debatter og voteringer', deler: [{ id: 'debatter', navn: 'Debatter' }, { id: 'voteringer', navn: 'Voteringer' }] },
+    { id: 'debatter', navn: 'Debatter' },
     { id: 'komite', navn: 'Komiteen og regjeringen', deler: [{ id: 'komite', navn: 'Komiteen' }, { id: 'regjeringen', navn: 'Regjeringen' }] },
+    { id: 'spstat', navn: 'Statistikk', deler: [{ id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'debstat', navn: 'Debatter' }, { id: 'voteringer', navn: 'Voteringer' }] },
   ] },
   { id: 'marked', navn: 'Marked', under: [
     { id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
@@ -81,8 +82,10 @@ const INTRO: Record<string, string> = {
   kalender: 'Her kan du se hva som skjer de neste månedene: høringer, høringsfrister, frister for komiteens innstilling, debatter i salen og viktige datoer i budsjettåret.',
   temaer: 'Her kan du utforske helsepolitikken tema for tema, fra kreft og legemiddeltilgang til psykisk helse og digitalisering. Klikk på et tema for undertemaer, utvikling over tid og alle saker.',
   endringer: 'Her kan du se saker som kan bety omfattende endringer: nye lover og forskrifter, reformer, endret finansiering og nedleggelser. Sakene flagges automatisk ut fra nøkkelord, og grunnen står under hver sak.',
-  sporsmal: 'Her kan du lese alle helsespørsmål fra stortingsrepresentantene: skriftlige spørsmål, spørretimen og interpellasjoner. Grafer og sammenligninger ligger under «Statistikk».',
+  sporsmal: 'Her kan du lese alle helsespørsmål fra stortingsrepresentantene: skriftlige spørsmål, spørretimen og interpellasjoner. Grafer og sammenligninger ligger under Statistikk.',
   spstat: 'Her kan du sammenligne helsespørsmålene etter parti, representant og tema, og se utviklingen over tid.',
+  sakstat: 'Her kan du se sakene i Stortinget fordelt på dokumenttype, og hvilke partier som står bak representantforslagene.',
+  debstat: 'Her kan du se hvilke partier og representanter som deltar mest i helsedebattene og spørretimen.',
   saker: 'Her kan du følge sakene Stortinget behandler og høringene i komiteene, med status, saksordfører og frister.',
   innspill: 'Her kan du se hvem som har levert høringsinnspill eller deltatt i komiteens høringer, og hva de har sagt.',
   debatter: 'Her kan du lese hva representantene og statsrådene har sagt i helsedebattene i Stortinget og i spørretimen.',
@@ -283,8 +286,10 @@ export default function Dashboard() {
           {vis('sporsmal') && <Sporsmal />}
           {vis('spstat') && <Sporsmal statistikk />}
           {vis('saker') && <Saker />}
+          {vis('sakstat') && <Saker statistikk />}
           {vis('innspill') && <Innspill />}
           {vis('debatter') && <Debatter />}
+          {vis('debstat') && <Debatter statistikk />}
           {vis('voteringer') && <Voteringer />}
           {vis('komite') && <Komite />}
           {vis('regjeringen') && <Regjeringen />}

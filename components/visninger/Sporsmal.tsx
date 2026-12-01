@@ -1,4 +1,5 @@
 'use client';
+import { useHusk } from '../husk';
 import { useMemo, useState } from 'react';
 import { useData, Seksjon, ElementListe, Chips, Segment } from '../felles';
 import { Graf } from '../Graf';
@@ -12,20 +13,13 @@ const SAMMENLIGN_FARGER = ['#2F86B8', '#E5402A', '#2E9E6E', '#DDA21A', '#8A5AB0'
 
 type Dim = 'parti' | 'representant' | 'tema' | 'kategori';
 
-// Filtrene huskes når man bytter mellom «Spørsmål» og «Statistikk»
-const husket: Record<string, unknown> = {};
-function useHusk<T>(n: string, start: T): [T, (v: T) => void] {
-  const [v, setV] = useState<T>(n in husket ? (husket[n] as T) : start);
-  return [v, (x: T) => { husket[n] = x; setV(x); }];
-}
-
 export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
   const c = useData();
   const { data, filtrert } = c;
-  const [typer, setTyper] = useHusk<ElementType[]>('typer', ['skriftlig', 'muntlig', 'interpellasjon']);
-  const [kunKomite, setKunKomite] = useHusk('kunKomite', false);
-  const [andre, setAndre] = useHusk('andre', true);
-  const [partier, setPartier] = useHusk<string[]>('partier', []);
+  const [typer, setTyper] = useHusk<ElementType[]>('sp.typer', ['skriftlig', 'muntlig', 'interpellasjon']);
+  const [kunKomite, setKunKomite] = useHusk('sp.kunKomite', false);
+  const [andre, setAndre] = useHusk('sp.andre', true);
+  const [partier, setPartier] = useHusk<string[]>('sp.partier', []);
   const [etterKat, setEtterKat] = useState(false);
   const [utvidTema, setUtvidTema] = useState(false);
 

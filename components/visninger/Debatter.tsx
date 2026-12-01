@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { useHusk } from '../husk';
 import { useData, Seksjon, Stat, KategoriMerke, Chips, Segment, PartiMerke, Portrett, RolleMerke, PersonLenke } from '../felles';
 import { Graf } from '../Graf';
 import { useLat } from './Innspill';
@@ -16,12 +17,12 @@ const referatUrl = (refId: string, sesjon: string) =>
 // Parti fra «(Sp)» i referatet; statsråder står uten parti
 const partiAv = (i: Innlegg) => (i.parti === 'Ap' ? 'A' : i.parti);
 
-export function Debatter() {
+export function Debatter({ statistikk = false }: { statistikk?: boolean }) {
   const { data: rå, feil } = useLat<DebattData>('/api/debatter');
   const { filtre, sesjoner, data } = useData();
-  const [type, setType] = useState<'alle' | 'sak' | 'spørretime'>('alle');
-  const [partier, setPartier] = useState<string[]>([]);
-  const [sok, setSok] = useState('');
+  const [type, setType] = useHusk<'alle' | 'sak' | 'spørretime'>('deb.type', 'alle');
+  const [partier, setPartier] = useHusk<string[]>('deb.partier', []);
+  const [sok, setSok] = useHusk('deb.sok', '');
 
   const debatter: Debatt[] = useMemo(() => {
     if (!rå) return [];
@@ -64,27 +65,30 @@ export function Debatter() {
 
   return (
     <>
-      <div className="stats">
+      {statistikk && <div className="stats">
         <Stat tall={utvalg.filter((d) => d.type === 'sak').length} etikett="debatter om helsesaker" />
         <Stat tall={utvalg.filter((d) => d.type === 'spørretime').length} etikett="spørsmål i spørretimen" />
         <Stat tall={innlegg.length} etikett={q ? `innlegg som nevner «${q}»` : 'innlegg og replikker'} />
         <Stat tall={new Set(innlegg.map((i) => i.navn)).size} etikett="talere" />
-      </div>
+      </div>}
       <div className="lokale-filtre">
         <input className="sokefelt" type="search" placeholder="Hvem sa hva? Søk i debattene, for eksempel «fritt behandlingsvalg», «terskelverdi»" value={sok} onChange={(e) => setSok(e.target.value)} aria-label="Søk i debattene" />
         <Segment etikett="Type" verdi={type} sett={setType} valg={[{ id: 'alle', navn: 'Alle' }, { id: 'sak', navn: 'Debatter' }, { id: 'spørretime', navn: 'Spørretimen' }]} />
         <div className="chips-med-etikett"><span className="eyebrow">Parti</span><Chips valg={PARTI_REKKEFOLGE.map((p) => ({ id: p, navn: partiKort(p) }))} valgt={partier} sett={setPartier} farge={partiFarge} /></div>
       </div>
+      {statistikk ? (
       <div className="rutenett-2">
         <Graf spec={partiSpec} />
         <Graf spec={talerSpec} />
       </div>
+      ) : (
       <Seksjon tittel={`Debatter og spørsmål (${utvalg.length})`}>
         <ul className="elementer">
           {utvalg.slice(0, 80).map((d, i) => <DebattRad key={`${d.refId}-${i}`} d={d} q={q} partier={partier} />)}
         </ul>
         {utvalg.length > 80 && <p className="dempet liten-tekst">Viser 80 av {utvalg.length}. Bruk søk eller filtre for å snevre inn.</p>}
       </Seksjon>
+      )}
     </>
   );
 }
