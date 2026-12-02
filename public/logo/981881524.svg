@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" viewBox="0 0 260 260">
+  <defs>
+    <style>.cls-1{fill:#d91e37;}.cls-2{fill:#231f20;}</style>
+  </defs>
+  <polygon class="cls-1" points="3.44 124.03 98.39 29.08 98.39 124.03 3.44 124.03"></polygon>
+  <polygon class="cls-1" points="110.88 124.03 110.88 46.04 188.87 124.03 110.88 124.03"></polygon>
+  <polygon class="cls-1" points="3.44 135.97 98.39 135.97 98.39 230.92 3.44 135.97"></polygon>
+  <polygon class="cls-1" points="110.88 135.97 188.87 135.97 110.88 213.97 110.88 135.97"></polygon>
+  <g>
+    <path class="cls-2" d="M99.79,29.34h65.43v13.33h-41.75l82.76,82.76h53.7L177.18,42.67h-8.32V25.71H99.79L.07,125.43H99.79V29.34Zm-2.42,93.67H5.91L97.37,31.56V123.01Z"></path>
+    <path class="cls-2" d="M109.48,42.67V125.43h82.76L109.48,42.67Zm2.42,5.85l74.5,74.49H111.9V48.52Z"></path>
+    <path class="cls-2" d="M109.48,217.34l82.76-82.76H109.48v82.76Zm2.42-80.34h74.5l-74.5,74.49v-74.49Z"></path>
+    <path class="cls-2" d="M123.47,217.34h41.75v13.32H99.79v-96.08H.07l99.72,99.72h69.07v-16.96h8.32l82.76-82.76h-53.7l-82.76,82.76Zm-26.11,11.11L5.91,137H97.37v91.45Z"></path>
+  </g>
+</svg>
