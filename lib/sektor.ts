@@ -44,8 +44,8 @@ export const SEKTORER: Record<SektorId, Sektor> = {
     id: 'kritisk', navn: 'WA Kritisk infrastruktur', sti: '/kritisk', feltet: 'kritisk infrastruktur', politikken: 'Infrastrukturpolitikken',
     sp: 'infrastrukturspørsmål', Sp: 'Infrastrukturspørsmål', saker: 'infrastruktursaker', Saker: 'Infrastruktursaker', debattene: 'infrastrukturdebattene', horingene: 'infrastrukturhøringene', relevante: 'infrastrukturrelevante',
     komite: 'Samferdselskomiteen', komiteKort: 'Samferdselskomiteen',
-    dep: 'Samferdselsdepartementet', depKort: 'SD', depUrl: 'https://www.regjeringen.no/no/dep/sd/id791/',
-    ministeren: 'samferdselsministeren', slagord: ['Bedre kommunikasjon gir ', 'tryggere infrastruktur'],
+    dep: 'Samferdselsdepartementet, Energidepartementet og Justis- og beredskapsdepartementet', depKort: 'Departementet', depUrl: 'https://www.regjeringen.no/no/dep/sd/id791/',
+    ministeren: 'samferdselsministeren og energiministeren', slagord: ['Bedre kommunikasjon gir ', 'tryggere infrastruktur'],
   },
 };
 

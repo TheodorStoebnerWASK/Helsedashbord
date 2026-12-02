@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Data } from '@/lib/types';
 import { sok, sesjonKort, datoTid, sesjonerI, settMndStart } from '@/lib/analyse';
 import { DataCtx, Chips, Segment, type Filtre } from './felles';
@@ -161,15 +161,36 @@ const introSektor = (): Record<string, string> => {
   };
 };
 
-/** Lenker mellom dashbordene den innloggede har tilgang til. */
+const ALLE_DASHBORD = [{ id: 'helse', navn: 'WA Helse', sti: '/' }, { id: 'maritim', navn: 'WA Maritim', sti: '/maritim' }, { id: 'kritisk', navn: 'WA Kritisk infrastruktur', sti: '/kritisk' }];
+
+/** Navnet øverst er en meny med alle tre dashbordene. De man ikke er logget inn på, går via innloggingen. */
 function DashbordVelger() {
-  const [liste, setListe] = useState<{ id: string; navn: string; sti: string }[]>([]);
-  useEffect(() => { fetch('/api/tilgang').then((r) => r.json()).then(setListe).catch(() => {}); }, []);
-  if (liste.length < 2) return null;
+  const [tilgang, setTilgang] = useState<string[]>([]);
+  const [apen, setApen] = useState(false);
+  const boks = useRef<HTMLDivElement>(null);
+  useEffect(() => { fetch('/api/tilgang').then((r) => r.json()).then((l: { id: string }[]) => setTilgang(l.map((x) => x.id))).catch(() => {}); }, []);
+  useEffect(() => {
+    const ut = (e: MouseEvent) => { if (boks.current && !boks.current.contains(e.target as Node)) setApen(false); };
+    document.addEventListener('mousedown', ut);
+    return () => document.removeEventListener('mousedown', ut);
+  }, []);
   return (
-    <nav className="dashbordvelger" aria-label="Bytt dashbord">
-      {liste.map((d) => <a key={d.id} href={d.sti} className={d.id === S().id ? 'på' : ''} aria-current={d.id === S().id ? 'page' : undefined}>{d.navn.replace('WA ', '')}</a>)}
-    </nav>
+    <div className="dashbordvelger" ref={boks}>
+      <button className="topp-produkt" aria-haspopup="menu" aria-expanded={apen} onClick={() => setApen(!apen)}>{S().navn} <span aria-hidden className="pil">▾</span></button>
+      {apen && (
+        <div className="dashbordmeny" role="menu">
+          {ALLE_DASHBORD.map((d) => {
+            const har = tilgang.includes(d.id);
+            const href = har ? d.sti : d.id === 'helse' ? '/login' : `/login?til=${d.id}`;
+            return (
+              <a key={d.id} role="menuitem" href={href} className={d.id === S().id ? 'på' : ''} aria-current={d.id === S().id ? 'page' : undefined}>
+                {d.navn}{!har && <span className="dempet liten-tekst"> · logg inn</span>}
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -262,7 +283,6 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <a className="topp-logo" href={S().sti} aria-label={`${S().navn}, til forsiden`}>
               <img src="/wa-logo.svg" alt="Wergeland/Apenes" width={401} height={26} />
             </a>
-            <span className="topp-produkt">{S().navn}</span>
             <DashbordVelger />
             <GlobalSok sider={SIDER} gaTil={(id) => byttFane(id as Visning)} />
             <div className="topp-hoyre">

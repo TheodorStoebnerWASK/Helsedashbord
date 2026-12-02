@@ -264,11 +264,14 @@ function PitchlisteImport({ selskaper }: { selskaper: Selskap[] }) {
         if (!f) return;
         setJobber(true); setMelding('');
         try {
-          const endringer = pitchlisteEndringer(await lesXlsx(await f.arrayBuffer(), /pitchliste/i), selskaper, iso(new Date()));
-          const koblet = endringer.filter((x) => x.treff).length;
+          const alle = pitchlisteEndringer(await lesXlsx(await f.arrayBuffer(), /pitchliste/i), selskaper, iso(new Date()));
+          // Bare selskaper som står i denne markedslisten. Et selskap skal bare finnes i ett av dashbordene,
+          // så rader som ikke står her (for eksempel havner som er flyttet til kritisk infrastruktur), hoppes over.
+          const endringer = alle.filter((x) => x.treff);
+          const utenfor = alle.filter((x) => !x.treff).map((x) => x.felt.navn).filter(Boolean);
           let antall = 0;
           for (let i = 0; i < endringer.length; i += 400) antall += await importer(endringer.slice(i, i + 400).map(({ treff, ...x }) => x));
-          setMelding(`Importerte ${antall} rader fra pitchlisten. ${koblet} ble koblet til selskaper i markedslisten, ${antall - koblet} ble lagt inn som egne selskaper. Felt som allerede var fylt ut er ikke endret.`);
+          setMelding(`Importerte ${antall} selskaper fra pitchlisten. Felt som allerede var fylt ut er ikke endret.${utenfor.length ? ` ${utenfor.length} rader står ikke i markedslisten her og ble hoppet over: ${utenfor.slice(0, 12).join(', ')}${utenfor.length > 12 ? ' …' : ''}. Legg dem til med «Legg til» om de skal med.` : ''}`);
         } catch (err) { setMelding(`Kunne ikke lese arket: ${(err as Error).message}`); }
         setJobber(false);
       }} />

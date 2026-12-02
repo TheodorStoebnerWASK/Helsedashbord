@@ -1,5 +1,5 @@
 {
- "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Rediger fritt.",
+ "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Rediger fritt. Et selskap står bare i én av listene (maritim eller kritisk infrastruktur).",
  "kategorier": [
   {
    "id": "energi-kraftproduksjon",
@@ -410,8 +410,7 @@
    "under": "Vind- og havvind",
    "eierskap": "Privat (norsk)",
    "om": "Norsk havvindutvikler.",
-   "id": "deep-wind-offshore",
-   "ogsaI": "maritim"
+   "id": "deep-wind-offshore"
   },
   {
    "navn": "Norsk Vind",
@@ -659,8 +658,7 @@
    "under": "Gass- og petroleumsinfrastruktur",
    "eierskap": "Børsnotert",
    "om": "Største operatør på sokkelen; også havvind (Hywind) og CCS. Staten er hovedeier.",
-   "id": "equinor",
-   "ogsaI": "maritim"
+   "id": "equinor"
   },
   {
    "navn": "Petoro",
@@ -1388,8 +1386,7 @@
    "under": "Havner: Østlandet",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Norges største containerhavn; også ferje- og cruisetrafikk.",
-   "id": "oslo-havn-kf",
-   "ogsaI": "maritim"
+   "id": "oslo-havn-kf"
   },
   {
    "navn": "Drammen Havn",
@@ -1397,8 +1394,7 @@
    "under": "Havner: Østlandet",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Stor havn for bilimport og stykkgods.",
-   "id": "drammen-havn",
-   "ogsaI": "maritim"
+   "id": "drammen-havn"
   },
   {
    "navn": "Borg Havn IKS",
@@ -1406,8 +1402,7 @@
    "under": "Havner: Østlandet",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Havn i Fredrikstad og Sarpsborg; container og bulk.",
-   "id": "borg-havn-iks",
-   "ogsaI": "maritim"
+   "id": "borg-havn-iks"
   },
   {
    "navn": "Larvik Havn KF",
@@ -1415,8 +1410,7 @@
    "under": "Havner: Østlandet",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Gods- og ferjehavn (Danmark-ferjer).",
-   "id": "larvik-havn-kf",
-   "ogsaI": "maritim"
+   "id": "larvik-havn-kf"
   },
   {
    "navn": "Grenland Havn IKS",
@@ -1424,8 +1418,7 @@
    "under": "Havner: Østlandet",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Industrihavn for Porsgrunn, Skien og Bamble.",
-   "id": "grenland-havn-iks",
-   "ogsaI": "maritim"
+   "id": "grenland-havn-iks"
   },
   {
    "navn": "Kristiansand Havn",
@@ -1433,8 +1426,7 @@
    "under": "Havner: Sørlandet",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Gods-, ferje- og cruisehavn med forbindelse til kontinentet.",
-   "id": "kristiansand-havn",
-   "ogsaI": "maritim"
+   "id": "kristiansand-havn"
   },
   {
    "navn": "Arendal Havn KF",
@@ -1442,8 +1434,7 @@
    "under": "Havner: Sørlandet",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Arendal; gods og cruise.",
-   "id": "arendal-havn-kf",
-   "ogsaI": "maritim"
+   "id": "arendal-havn-kf"
   },
   {
    "navn": "Stavangerregionen Havn IKS",
@@ -1459,8 +1450,7 @@
    "under": "Havner: Vestlandet",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Havn for Haugesund, Karmøy m.fl.; industri og gods.",
-   "id": "karmsund-havn-iks",
-   "ogsaI": "maritim"
+   "id": "karmsund-havn-iks"
   },
   {
    "navn": "Bergen Havn",
@@ -1468,8 +1458,7 @@
    "under": "Havner: Vestlandet",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Norges største cruisehavn; flytting av godshavna er aktuell sak.",
-   "id": "bergen-havn",
-   "ogsaI": "maritim"
+   "id": "bergen-havn"
   },
   {
    "navn": "Florø havn (Kinn kommune)",
@@ -1493,8 +1482,7 @@
    "under": "Havner: Midt-Norge",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Havn for Ålesund-regionen; fiskeri, gods og cruise.",
-   "id": "alesundregionens-havnevesen-arh",
-   "ogsaI": "maritim"
+   "id": "alesundregionens-havnevesen-arh"
   },
   {
    "navn": "Molde og Romsdal Havn IKS",
@@ -1502,8 +1490,7 @@
    "under": "Havner: Midt-Norge",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Havn for Molde og Romsdal.",
-   "id": "molde-og-romsdal-havn-iks",
-   "ogsaI": "maritim"
+   "id": "molde-og-romsdal-havn-iks"
   },
   {
    "navn": "Kristiansund og Nordmøre Havn IKS",
@@ -1511,8 +1498,7 @@
    "under": "Havner: Midt-Norge",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Havn for Kristiansund og Nordmøre; tett knyttet til offshorebasene.",
-   "id": "kristiansund-og-nordmore-havn-iks",
-   "ogsaI": "maritim"
+   "id": "kristiansund-og-nordmore-havn-iks"
   },
   {
    "navn": "Trondheim Havn (Trondheimsfjorden IKS)",
@@ -1528,8 +1514,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Brønnøysund.",
-   "id": "bronnoy-havn-kf",
-   "ogsaI": "maritim"
+   "id": "bronnoy-havn-kf"
   },
   {
    "navn": "Alstahaug Havnevesen KF",
@@ -1553,8 +1538,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Industrihavn i Mo i Rana.",
-   "id": "mo-i-rana-havn-kf",
-   "ogsaI": "maritim"
+   "id": "mo-i-rana-havn-kf"
   },
   {
    "navn": "Bodø Havn KF",
@@ -1562,8 +1546,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Bodø; gods, ferje og hurtigbåt.",
-   "id": "bodo-havn-kf",
-   "ogsaI": "maritim"
+   "id": "bodo-havn-kf"
   },
   {
    "navn": "Narvik Havn KF",
@@ -1571,8 +1554,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Malm- og godshavn; knutepunkt mot Ofotbanen.",
-   "id": "narvik-havn-kf",
-   "ogsaI": "maritim"
+   "id": "narvik-havn-kf"
   },
   {
    "navn": "Harstad Havn KF",
@@ -1580,8 +1562,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Harstad.",
-   "id": "harstad-havn-kf",
-   "ogsaI": "maritim"
+   "id": "harstad-havn-kf"
   },
   {
    "navn": "Senja Havn KF",
@@ -1597,8 +1578,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Tromsø; gods, cruise og ishavsforskning.",
-   "id": "tromso-havn-kf",
-   "ogsaI": "maritim"
+   "id": "tromso-havn-kf"
   },
   {
    "navn": "Alta Havn KF",
@@ -1606,8 +1586,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Alta.",
-   "id": "alta-havn-kf",
-   "ogsaI": "maritim"
+   "id": "alta-havn-kf"
   },
   {
    "navn": "Hammerfest Havn KF",
@@ -1615,8 +1594,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Hammerfest; nær gassanlegget på Melkøya.",
-   "id": "hammerfest-havn-kf",
-   "ogsaI": "maritim"
+   "id": "hammerfest-havn-kf"
   },
   {
    "navn": "Nordkapp Havn KF",
@@ -1632,8 +1610,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Vardø; strategisk beliggenhet mot nordøst.",
-   "id": "vardo-havn-kf",
-   "ogsaI": "maritim"
+   "id": "vardo-havn-kf"
   },
   {
    "navn": "Kirkenes Havn (Sør-Varanger)",
@@ -1641,8 +1618,7 @@
    "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn i Kirkenes nær den russiske grensen.",
-   "id": "kirkenes-havn-sor-varanger",
-   "ogsaI": "maritim"
+   "id": "kirkenes-havn-sor-varanger"
   },
   {
    "navn": "Port of Longyearbyen",
@@ -1651,32 +1627,6 @@
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Havn for Svalbard; eid av Longyearbyen lokalstyre.",
    "id": "port-of-longyearbyen"
-  },
-  {
-   "navn": "NorSea Group",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: forsyningsbaser og terminaloperatører",
-   "eierskap": "Privat (norsk)",
-   "om": "Forsyningsbaser langs kysten (bl.a. Dusavik, Mongstad, Vestbase, Polarbase).",
-   "id": "norsea-group",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Coast Center Base (CCB)",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: forsyningsbaser og terminaloperatører",
-   "eierskap": "Privat (norsk)",
-   "om": "Forsyningsbase på Ågotnes ved Bergen.",
-   "id": "coast-center-base-ccb"
-  },
-  {
-   "navn": "ASCO Norge",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: forsyningsbaser og terminaloperatører",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Forsyningsbase- og logistikkselskap for offshore.",
-   "id": "asco-norge",
-   "ogsaI": "maritim"
   },
   {
    "navn": "Yilport Oslo",
@@ -1692,35 +1642,7 @@
    "under": "Havner: bransjeforening",
    "eierskap": "Organisasjon",
    "om": "Bransjeforening for havnene; del av Samfunnsbedriftene.",
-   "id": "norske-havner",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Fjord1",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Største ferjeselskap.",
-   "id": "fjord1",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Norled",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Ferje- og hurtigbåtselskap (Torghatten-konsernet).",
-   "id": "norled",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Boreal Sjø",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Ferje- og hurtigbåtselskap.",
-   "id": "boreal-sjo",
-   "ogsaI": "maritim"
+   "id": "norske-havner"
   },
   {
    "navn": "Torghatten Nord",
@@ -1731,84 +1653,12 @@
    "id": "torghatten-nord"
   },
   {
-   "navn": "Bastø Fosen",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Ferje Moss-Horten.",
-   "id": "basto-fosen",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Hurtigruten",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Kystruten Bergen-Kirkenes.",
-   "id": "hurtigruten",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Havila Kystruten",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Kystruten Bergen-Kirkenes.",
-   "id": "havila-kystruten",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Color Line",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Utenlandsferjer.",
-   "id": "color-line",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Fjord Line",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Utenlandsferjer.",
-   "id": "fjord-line",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "North Sea Container Line (NCL)",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Godstransport og logistikk",
-   "eierskap": "Privat (norsk)",
-   "om": "Containerfeeder langs kysten.",
-   "id": "north-sea-container-line-ncl",
-   "ogsaI": "maritim"
-  },
-  {
-   "navn": "Sea-Cargo",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Godstransport og logistikk",
-   "eierskap": "Privat (norsk)",
-   "om": "Kystlinje for gods.",
-   "id": "sea-cargo",
-   "ogsaI": "maritim"
-  },
-  {
    "navn": "Posten Bring",
    "kategori": "samferdsel-sjo-kystfart-og-havner",
    "under": "Godstransport og logistikk",
    "eierskap": "Statlig",
    "om": "Post og logistikk; samfunnskritisk leveranse.",
    "id": "posten-bring"
-  },
-  {
-   "navn": "Norges Rederiforbund",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Interesseorganisasjon for rederier.",
-   "id": "norges-rederiforbund",
-   "ogsaI": "maritim"
   },
   {
    "navn": "NHO Logistikk og Transport",

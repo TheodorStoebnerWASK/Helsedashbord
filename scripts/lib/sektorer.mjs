@@ -17,10 +17,11 @@ export const SEKTORER = {
   },
   kritisk: {
     navn: 'WA Kritisk infrastruktur', data: 'data/kritisk/', taksonomi: 'config/kritisk/taksonomi.json', ledelse: 'config/kritisk/ledelse.json', bilder: 'ledelse',
-    // Samferdselskomiteen og samferdselsministeren; energi, vann og avløp og beredskap fanges opp med nøkkelord og emner
-    komite: 'SAM', ministre: ['SD'], depEier: 791,
+    // Samferdselskomiteen, samferdselsministeren og energiministeren. Justis- og beredskapsdepartementet tas med
+    // når saken gjelder kritisk infrastruktur (nøkkelordene), ellers ville politi og domstoler fylt opp alt.
+    komite: 'SAM', ministre: ['SD', 'END'], depEier: [791, 750, { id: 463, filtrer: true }],
     // Samferdsel, ferger, vegvesen, jernbaner, vegtrafikk, havner, luftfart, kommunikasjonsteknologi, elektrisitet, samfunnssikkerhet
     emner: [2, 111, 189, 107, 47, 147, 109, 179, 71, 181],
-    ministerRx: /samferdselsminister/i,
+    ministerRx: /samferdselsminister|energiminister/i,
   },
 };

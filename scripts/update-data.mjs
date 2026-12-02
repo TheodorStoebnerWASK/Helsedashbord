@@ -32,7 +32,8 @@ const PERIODER = [
 const FORSTE_SESJON = PERIODER[0].fra;
 const KOMITE = S.komite;
 const MINISTRE = new Set(S.ministre); // spørsmål til disse statsrådene tas alltid med
-const DEP_EIER = S.depEier; // departementet på regjeringen.no
+// Departementene på regjeringen.no. «filtrer» = bare saker som treffer dashbordets nøkkelord.
+const DEP_EIERE = [S.depEier].flat().map((d) => (typeof d === 'number' ? { id: d } : d));
 const HELSE_EMNER = new Set(S.emner); // Stortingets emner som alltid regnes som relevante
 const BRUK_KI = process.argv.includes('--ki');
 const logg = (...a) => console.log(new Date().toISOString().slice(11, 19), `[${SEKTOR}]`, ...a);
@@ -186,20 +187,21 @@ const DOKTYPER = [
   [/strategi|handlingsplan|opptrappingsplan|\bplan\b/i, 'Strategi/plan'], [/forskrift/i, 'Forskrift'], [/rapport|evaluering|utredning/i, 'Rapport'],
   [/^presseinvitasjon/i, 'Presseinvitasjon'],
 ];
-for (const [feed, standardType] of [['aktuelt/nyheter', 'Nyhet'], ['dokumenter', 'Dokument']]) {
+for (const dep of DEP_EIERE) for (const [feed, standardType] of [['aktuelt/nyheter', 'Nyhet'], ['dokumenter', 'Dokument']]) {
   try {
-    const tekst = await hent(`https://www.regjeringen.no/no/rss/Rss/2581966/?documentType=${feed}&owner=${DEP_EIER}`, { json: false });
+    const tekst = await hent(`https://www.regjeringen.no/no/rss/Rss/2581966/?documentType=${feed}&owner=${dep.id}`, { json: false });
     let items = xml.parse(tekst.replace(/^﻿/, '')).rss?.channel?.item || [];
     if (!Array.isArray(items)) items = [items];
     for (const it of items) {
       const tittel = String(it.title || '').trim();
       const type = DOKTYPER.find(([rx]) => rx.test(tittel))?.[1] || standardType;
-      arkiv[String(it.guid)] = rens({
+      if (dep.filtrer && !regler.helse.test(`${tittel} ${it.description || ''}`)) continue;
+      arkiv[String(it.guid)] = rens({ dep: dep.id,
         tittel, beskrivelse: String(it.description || '').trim().slice(0, 400), lenke: String(it.link || '').replace(/\?utm_.*$/, ''),
         dato: new Date(it.pubDate).toISOString(), type, feed: standardType,
       });
     }
-    logg(`Regjeringen ${feed}: ${items.length} elementer`);
+    logg(`Regjeringen ${dep.id} ${feed}: ${items.length} elementer`);
   } catch (e) {
     logg(`ADVARSEL: kunne ikke hente regjeringen ${feed}: ${e.message}`);
   }

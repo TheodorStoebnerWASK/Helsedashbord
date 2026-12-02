@@ -283,7 +283,8 @@ aside .seksjon-hode h2 { font-size: 24px; }
   .rutenett-2, .rutenett-sidepanel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 719px) {
-  .topp-produkt { display: none; }
+  .topp-produkt, button.topp-produkt { font-size: 15px; padding-left: var(--space-3); }
+  .dashbordmeny { min-width: 220px; }
   .topp-logo img { height: 16px; }
   .topp-hoyre { gap: var(--space-3); }
   .faner-indre { gap: 0 var(--space-4); }
@@ -757,12 +758,15 @@ ul.brreg-treff button:disabled { opacity: .5; cursor: default; }
 .etat-kort h3 a:hover { color: var(--wa-blue-deep); }
 .etat-kort p { margin: var(--space-1) 0; font: var(--type-body-sm); }
 
-/* Dashbordvelger øverst */
-.dashbordvelger { display: inline-flex; gap: 2px; }
-.dashbordvelger a { padding: 4px 10px; font: var(--type-body-sm); font-size: 13px; color: var(--text-secondary); text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
-.dashbordvelger a:hover { color: var(--text-primary); border-color: var(--border-hairline); }
-.dashbordvelger a.på { color: var(--text-primary); border-color: var(--wa-black); }
-.dashbordvelger select { font: var(--type-body-sm); font-size: 13px; }
+/* Dashbordvelger: navnet øverst er en meny */
+.dashbordvelger { position: relative; }
+button.topp-produkt { background: none; border: 0; border-left: 1px solid var(--border-hairline); padding: 0 0 0 var(--space-5); cursor: pointer; color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px; }
+button.topp-produkt .pil { font-size: 0.55em; color: var(--text-secondary); }
+button.topp-produkt:hover .pil { color: var(--text-primary); }
+.dashbordmeny { position: absolute; top: calc(100% + 8px); left: 0; z-index: 60; min-width: 260px; background: var(--surface-card); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-3); display: flex; flex-direction: column; padding: 6px 0; }
+.dashbordmeny a { padding: 9px 16px; font: var(--type-body-sm); color: var(--text-primary); text-decoration: none; border: 0; }
+.dashbordmeny a:hover { background: var(--surface-page); }
+.dashbordmeny a.på { font-weight: 600; box-shadow: inset 2px 0 0 var(--wa-blue-deep, #2F86B8); }
 
 /* Markedslisten for maritim og kritisk infrastruktur */
 .marked-rad { cursor: pointer; }

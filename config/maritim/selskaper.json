@@ -1,5 +1,5 @@
 {
- "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Rediger fritt.",
+ "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Rediger fritt. Et selskap står bare i én av listene (maritim eller kritisk infrastruktur).",
  "kategorier": [
   {
    "id": "rederier",
@@ -664,8 +664,7 @@
    "hq": "Bergen",
    "eierskap": "Privat",
    "om": "Roro og lo-lo mellom Norge og kontinentet.",
-   "id": "sea-cargo",
-   "ogsaI": "kritisk"
+   "id": "sea-cargo"
   },
   {
    "navn": "Samskip (Nor Lines)",
@@ -683,8 +682,7 @@
    "hq": "Haugesund",
    "eierskap": "Privat",
    "om": "Containerfeeder mellom Norge og kontinentet.",
-   "id": "north-sea-container-line",
-   "ogsaI": "kritisk"
+   "id": "north-sea-container-line"
   },
   {
    "navn": "Egil Ulvan Rederi",
@@ -767,8 +765,7 @@
    "under": "Ferje og hurtigbåt",
    "hq": "Florø",
    "om": "Norges største ferjeselskap; høy andel elektriske ferjer.",
-   "id": "fjord1",
-   "ogsaI": "kritisk"
+   "id": "fjord1"
   },
   {
    "navn": "Norled",
@@ -776,8 +773,7 @@
    "under": "Ferje og hurtigbåt",
    "hq": "Stavanger",
    "om": "Ferjer og hurtigbåter; driver hydrogenferja Hydra.",
-   "id": "norled",
-   "ogsaI": "kritisk"
+   "id": "norled"
   },
   {
    "navn": "Boreal Sjø",
@@ -785,8 +781,7 @@
    "under": "Ferje og hurtigbåt",
    "hq": "Stavanger",
    "om": "Ferjer og hurtigbåter.",
-   "id": "boreal-sjo",
-   "ogsaI": "kritisk"
+   "id": "boreal-sjo"
   },
   {
    "navn": "Torghatten",
@@ -804,8 +799,7 @@
    "hq": "Horten",
    "eierskap": "Del av Torghatten",
    "om": "Ferjesambandet Moss-Horten med elektriske ferjer.",
-   "id": "basto-fosen",
-   "ogsaI": "kritisk"
+   "id": "basto-fosen"
   },
   {
    "navn": "Color Line",
@@ -814,8 +808,7 @@
    "hq": "Oslo",
    "eierskap": "Privat/familieeid",
    "om": "Utenlandsferger til Tyskland, Danmark og Sverige.",
-   "id": "color-line",
-   "ogsaI": "kritisk"
+   "id": "color-line"
   },
   {
    "navn": "Fjord Line",
@@ -824,16 +817,14 @@
    "hq": "Egersund",
    "eierskap": "Privat",
    "om": "Utenlandsferger Norge-Danmark.",
-   "id": "fjord-line",
-   "ogsaI": "kritisk"
+   "id": "fjord-line"
   },
   {
    "navn": "Hurtigruten",
    "kategori": "rederier",
    "under": "Cruise og kystruter",
    "om": "Kystruten Bergen-Kirkenes på statlig kontrakt.",
-   "id": "hurtigruten",
-   "ogsaI": "kritisk"
+   "id": "hurtigruten"
   },
   {
    "navn": "HX Hurtigruten Expeditions",
@@ -850,8 +841,7 @@
    "hq": "Fosnavåg",
    "eierskap": "Børsnotert",
    "om": "Kystruten Bergen-Kirkenes med fire skip.",
-   "id": "havila-kystruten",
-   "ogsaI": "kritisk"
+   "id": "havila-kystruten"
   },
   {
    "navn": "Viking",
@@ -1078,16 +1068,6 @@
    "hq": "Bergen",
    "om": "Medlem i Rederiforbundet.",
    "id": "westfal-larsen-management"
-  },
-  {
-   "navn": "Equinor",
-   "kategori": "offshorenaeringen",
-   "under": "Operatørselskaper (olje og gass)",
-   "hq": "Stavanger",
-   "eierskap": "Børsnotert, staten 67 %",
-   "om": "Største operatør på sokkelen; også havvind og CO2-lagring.",
-   "id": "equinor",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Aker BP",
@@ -1365,8 +1345,7 @@
    "hq": "Tananger",
    "eierskap": "Wilhelmsen majoritet",
    "om": "Forsyningsbaser langs kysten, blant annet Vestbase og Polarbase.",
-   "id": "norsea",
-   "ogsaI": "kritisk"
+   "id": "norsea"
   },
   {
    "navn": "CCB (Coast Center Base)",
@@ -1390,8 +1369,7 @@
    "under": "Forsyningsbaser og offshorelogistikk",
    "eierskap": "Utenlandsk eid",
    "om": "Base- og logistikktjenester.",
-   "id": "asco-norge",
-   "ogsaI": "kritisk"
+   "id": "asco-norge"
   },
   {
    "navn": "Karmsund Servicebase",
@@ -1409,16 +1387,6 @@
    "eierskap": "Privat",
    "om": "Havvindutvikler; vant Sørlige Nordsjø II i 2024.",
    "id": "ventyr"
-  },
-  {
-   "navn": "Deep Wind Offshore",
-   "kategori": "offshorenaeringen",
-   "under": "Havvind og havbunnsmineraler",
-   "hq": "Haugesund",
-   "eierskap": "Privat",
-   "om": "Havvindutvikler, aktiv i Norge og internasjonalt.",
-   "id": "deep-wind-offshore",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Fred. Olsen Seawind / Windcarrier",
@@ -2716,26 +2684,6 @@
    "id": "shm-solutions"
   },
   {
-   "navn": "Oslo Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Oslo",
-   "eierskap": "Kommunalt foretak",
-   "om": "Norges største containerhavn og cruisehavn.",
-   "id": "oslo-havn",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Bergen Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Bergen",
-   "eierskap": "Kommunal/interkommunal",
-   "om": "Havn for Bergen og omegn; planlegger flytting av godshavnen.",
-   "id": "bergen-havn",
-   "ogsaI": "kritisk"
-  },
-  {
    "navn": "Stavangerregionens Havn",
    "kategori": "havner-og-maritim-logistikk",
    "under": "Offentlige havner",
@@ -2743,26 +2691,6 @@
    "eierskap": "IKS",
    "om": "Havn for Stavanger-regionen.",
    "id": "stavangerregionens-havn"
-  },
-  {
-   "navn": "Kristiansand Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Kristiansand",
-   "eierskap": "Kommunalt foretak",
-   "om": "Container-, ferje- og cruisehavn.",
-   "id": "kristiansand-havn",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Ålesundregionens Havnevesen",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Ålesund",
-   "eierskap": "IKS",
-   "om": "Havn for Ålesund-regionen; stor cruisehavn.",
-   "id": "alesundregionens-havnevesen",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Trondheimsfjorden interkommunale havn",
@@ -2774,56 +2702,6 @@
    "id": "trondheimsfjorden-interkommunale-havn"
   },
   {
-   "navn": "Grenland Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Porsgrunn",
-   "eierskap": "IKS",
-   "om": "Industrihavn i Grenland.",
-   "id": "grenland-havn",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Borg Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Fredrikstad",
-   "eierskap": "IKS",
-   "om": "Havn i Nedre Glomma-regionen.",
-   "id": "borg-havn",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Narvik Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Narvik",
-   "eierskap": "Kommunalt foretak",
-   "om": "Malmhavn og intermodalt knutepunkt i nord.",
-   "id": "narvik-havn",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Tromsø Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Tromsø",
-   "eierskap": "Kommunalt foretak",
-   "om": "Havn for Tromsø; stor cruisetrafikk.",
-   "id": "tromso-havn",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Alta Havn KF",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Alta",
-   "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
-   "id": "alta-havn-kf",
-   "ogsaI": "kritisk"
-  },
-  {
    "navn": "Andenes Havn",
    "kategori": "havner-og-maritim-logistikk",
    "under": "Offentlige havner",
@@ -2832,41 +2710,12 @@
    "id": "andenes-havn"
   },
   {
-   "navn": "Arendal Havn KF",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Arendal",
-   "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
-   "id": "arendal-havn-kf",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Bodø Havn KF",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Bodø",
-   "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
-   "id": "bodo-havn-kf",
-   "ogsaI": "kritisk"
-  },
-  {
    "navn": "Brevik Havn",
    "kategori": "havner-og-maritim-logistikk",
    "under": "Offentlige havner",
    "hq": "Brevik",
    "om": "Offentlig havn.",
    "id": "brevik-havn"
-  },
-  {
-   "navn": "Brønnøy Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Brønnøysund",
-   "om": "Offentlig havn.",
-   "id": "bronnoy-havn",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Båtsfjord Havn KF",
@@ -2884,15 +2733,6 @@
    "hq": "Bømlo",
    "om": "Offentlig havn.",
    "id": "bomlo-havn"
-  },
-  {
-   "navn": "Drammen Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Drammen",
-   "om": "Offentlig havn.",
-   "id": "drammen-havn",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Drøbak Havn",
@@ -2968,26 +2808,6 @@
    "id": "hamar-havn"
   },
   {
-   "navn": "Hammerfest Havn KF",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Hammerfest",
-   "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
-   "id": "hammerfest-havn-kf",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Harstad Havn KF",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Harstad",
-   "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
-   "id": "harstad-havn-kf",
-   "ogsaI": "kritisk"
-  },
-  {
    "navn": "Helgeland Havn IKS",
    "kategori": "havner-og-maritim-logistikk",
    "under": "Offentlige havner",
@@ -3002,25 +2822,6 @@
    "hq": "Horten",
    "om": "Offentlig havn.",
    "id": "horten-havn"
-  },
-  {
-   "navn": "Karmsund Havn IKS",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Haugesund",
-   "eierskap": "IKS",
-   "om": "Offentlig havn.",
-   "id": "karmsund-havn-iks",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Kirkenes Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Kirkenes",
-   "om": "Offentlig havn.",
-   "id": "kirkenes-havn",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Kopervik Havn",
@@ -3039,31 +2840,12 @@
    "id": "kragero-havnevesen"
   },
   {
-   "navn": "Kristiansund og Nordmøre Havn IKS",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Kristiansund",
-   "eierskap": "IKS",
-   "om": "Offentlig havn.",
-   "id": "kristiansund-og-nordmore-havn-iks",
-   "ogsaI": "kritisk"
-  },
-  {
    "navn": "Langesund Havn",
    "kategori": "havner-og-maritim-logistikk",
    "under": "Offentlige havner",
    "hq": "Langesund",
    "om": "Offentlig havn.",
    "id": "langesund-havn"
-  },
-  {
-   "navn": "Larvik Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Larvik",
-   "om": "Offentlig havn.",
-   "id": "larvik-havn",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Leirvik Havn",
@@ -3112,25 +2894,6 @@
    "hq": "Melbu",
    "om": "Offentlig havn.",
    "id": "melbu-havn"
-  },
-  {
-   "navn": "Mo i Rana Havn",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Mo i Rana",
-   "om": "Offentlig havn.",
-   "id": "mo-i-rana-havn",
-   "ogsaI": "kritisk"
-  },
-  {
-   "navn": "Molde og Romsdal Havn IKS",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Molde",
-   "eierskap": "IKS",
-   "om": "Offentlig havn.",
-   "id": "molde-og-romsdal-havn-iks",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Mosjøen Havn KF",
@@ -3307,16 +3070,6 @@
    "id": "tonsberg-havn-kf"
   },
   {
-   "navn": "Vardø Havn KF",
-   "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
-   "hq": "Vardø",
-   "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
-   "id": "vardo-havn-kf",
-   "ogsaI": "kritisk"
-  },
-  {
    "navn": "Vestvågøy Havn",
    "kategori": "havner-og-maritim-logistikk",
    "under": "Offentlige havner",
@@ -3348,8 +3101,7 @@
    "hq": "Oslo",
    "eierskap": "Organisasjon",
    "om": "Interesse- og arbeidsgiverorganisasjon for rederier.",
-   "id": "norges-rederiforbund",
-   "ogsaI": "kritisk"
+   "id": "norges-rederiforbund"
   },
   {
    "navn": "Maritimt Forum",
@@ -3395,16 +3147,6 @@
    "eierskap": "Organisasjon",
    "om": "Interesseorganisasjon for nærskips- og kystrederier.",
    "id": "kystrederiene"
-  },
-  {
-   "navn": "Norske Havner",
-   "kategori": "organisasjoner-og-klynger",
-   "under": "Interesse- og arbeidstakerorganisasjoner",
-   "hq": "Oslo",
-   "eierskap": "Organisasjon",
-   "om": "Interesseorganisasjon for norske havner.",
-   "id": "norske-havner",
-   "ogsaI": "kritisk"
   },
   {
    "navn": "Norsk Sjømannsforbund",
