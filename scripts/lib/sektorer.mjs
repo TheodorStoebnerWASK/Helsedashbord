@@ -10,7 +10,9 @@ export const SEKTORER = {
   maritim: {
     navn: 'WA Maritim', data: 'data/maritim/', taksonomi: 'config/maritim/taksonomi.json', ledelse: 'config/maritim/ledelse.json', bilder: 'ledelse',
     // Næringskomiteen, næringsministeren og fiskeri- og havministeren (begge i Nærings- og fiskeridepartementet)
-    komite: 'NÆRING', ministre: ['NFD', 'NFDFH'], depEier: 709,
+    // Næringskomiteen og næringsministeren dekker mye mer enn maritim næring, så derfra tas bare det som treffer
+    // de maritime nøkkelordene (eller som KI vurderer som maritimt). Fiskeri- og havministeren tas alltid med.
+    komite: 'NÆRING', ministre: ['NFD', 'NFDFH'], komiteFiltrer: true, ministreFiltrer: ['NFD'], depEier: { id: 709, filtrer: true },
     // Fiskerier, havbruk, fangst, fiskeomsetning, sjøfart, sikkerhet til sjøs, havner, verftsindustri, ferger
     emner: [8, 92, 9, 91, 143, 146, 147, 195, 111],
     ministerRx: /næringsminister|fiskeri- og havminister/i,

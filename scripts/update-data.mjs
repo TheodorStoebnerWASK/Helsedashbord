@@ -34,6 +34,10 @@ const PERIODER = [
 const FORSTE_SESJON = PERIODER[0].fra;
 const KOMITE = S.komite;
 const MINISTRE = new Set(S.ministre); // spørsmål til disse statsrådene tas alltid med
+// Komiteer og statsråder med bredere ansvar enn dashbordet (næringskomiteen, næringsministeren): sakene derfra
+// tas bare med når de faktisk gjelder sektoren (nøkkelord eller KI), ikke automatisk.
+const KOMITE_FILTRER = !!S.komiteFiltrer;
+const MINISTRE_FILTRER = new Set(S.ministreFiltrer || []);
 // Departementene på regjeringen.no. «filtrer» = bare saker som treffer dashbordets nøkkelord.
 const DEP_EIERE = [S.depEier].flat().map((d) => (typeof d === 'number' ? { id: d } : d));
 const HELSE_EMNER = new Set(S.emner); // Stortingets emner som alltid regnes som relevante
@@ -110,13 +114,15 @@ for (const sesjon of sesjoner) {
     const liste = (await sth(`${t.sti}?sesjonid=${sesjon}&status=alle`)).sporsmal_liste || [];
     for (const q of liste) {
       leggTilPerson(q.sporsmal_fra);
-      const tilHod = [q.sporsmal_til_minister_id, q.besvart_av_minister_id, q.rette_vedkommende_minister_id].some((id) => MINISTRE.has(id));
+      const ids = [q.sporsmal_til_minister_id, q.besvart_av_minister_id, q.rette_vedkommende_minister_id];
+      const tilHod = ids.some((id) => MINISTRE.has(id) && !MINISTRE_FILTRER.has(id));
+      const tilFiltrert = !tilHod && ids.some((id) => MINISTRE_FILTRER.has(id));
       // Noen interpellasjoner har ikke fått tittel ennå i Stortingets data – lag en forklarende reservetittel
       const tekst = (q.tittel || '').trim() || `${t.navn} nr. ${q.sporsmal_nummer} til ${q.sporsmal_til_minister_tittel} (tittel ikke publisert ennå)`;
       // Med i feeden: alle spørsmål til helse- og omsorgsministeren. Til andre statsråder: fra helsekomiteens
       // medlemmer når de handler om helse, fra andre representanter bare når selve spørsmålet (starten av teksten) gjelder helse.
       const fraKomite = komiteMedlemmer.includes(q.sporsmal_fra?.id);
-      if (!tilHod && !(fraKomite ? regler.helse.test(tekst) : regler.helse.test(tekst.slice(0, 220)))) continue;
+      if (!tilHod && !((fraKomite || tilFiltrert) ? regler.helse.test(tekst) : regler.helse.test(tekst.slice(0, 220)))) continue;
       kandidater.push({
         id: `${t.type}-${q.id}`, type: t.type, typeNavn: t.navn, tittel: tekst.trim(), direkte: tilHod,
         kontekst: tilHod ? undefined : `Stilt til ${q.sporsmal_til_minister_tittel}`,
@@ -139,10 +145,11 @@ for (const sesjon of sesjoner) {
   for (const s of saker) {
     for (const p of [...(s.forslagstiller_liste || []), ...(s.saksordfoerer_liste || [])]) leggTilPerson(p);
     const emner = (s.emne_liste || []).flatMap((e) => [e, ...(e.underemne_liste || [])]);
-    const direkte = s.komite?.id === KOMITE;
+    const iKomite = s.komite?.id === KOMITE;
+    const direkte = iKomite && !KOMITE_FILTRER;
     const helseEmne = emner.some((e) => HELSE_EMNER.has(e.id) || HELSE_EMNER.has(e.hovedemne_id));
     const tittel = (s.korttittel || s.tittel || '').trim();
-    if (!direkte && !helseEmne && !regler.helse.test(`${tittel} ${s.tittel}`)) continue;
+    if (!iKomite && !helseEmne && !regler.helse.test(`${tittel} ${s.tittel}`)) continue;
     kandidater.push({
       id: `sak-${s.id}`, type: 'sak', typeNavn: 'Sak i Stortinget', tittel, direkte: direkte || helseEmne,
       ekstra: `${s.tittel} ${emner.map((e) => e.navn).join(' ')}`,
@@ -164,8 +171,9 @@ for (const sesjon of sesjoner) {
   for (const h of horinger) {
     const sakerH = (h.horing_sak_info_liste || []).map((x) => ({ id: x.sak_id, tittel: (x.sak_korttittel || x.sak_tittel || '').trim(), henvisning: x.sak_henvisning }));
     const tittel = sakerH.map((x) => x.tittel).join(' / ') || 'Høring';
-    const direkte = h.komite?.id === KOMITE || sakerH.some((x) => helseSaker.has(`sak-${x.id}`) && kandidater.find((k) => k.id === `sak-${x.id}`)?.direkte);
-    if (!direkte && !regler.helse.test(tittel)) continue;
+    const iKomite = h.komite?.id === KOMITE;
+    const direkte = (iKomite && !KOMITE_FILTRER) || sakerH.some((x) => helseSaker.has(`sak-${x.id}`) && kandidater.find((k) => k.id === `sak-${x.id}`)?.direkte);
+    if (!direkte && !(iKomite && KOMITE_FILTRER) && !regler.helse.test(tittel)) continue;
     const tider = (h.horingstidspunkt_liste || []).map((t) => rens({ tid: dato(t.tidspunkt), sted: t.sted })).filter((t) => t.tid);
     kandidater.push({
       id: `horing-${h.id}`, type: 'horing', typeNavn: 'Høring i Stortinget', tittel, direkte,
@@ -236,7 +244,9 @@ for (const k of kandidater) {
   const h = hashTekst(k.tittel + (k.kontekst || ''));
   const c = cache[k.id];
   // Regelbaserte resultater regnes ut på nytt hver gang, så endrede nøkkelord slår inn med en gang
-  if (!c || c.h !== h || c.kilde !== 'ki') cache[k.id] = { ...regelKlassifiser(k, regler, kategoriAv), h };
+  // Før komitéfilteret ble KI-svaret lagret som relevant for alt fra komiteen; de klassifiseres på nytt
+  const utdatert = KOMITE_FILTRER && c?.kilde === 'ki' && !c.v2;
+  if (!c || c.h !== h || c.kilde !== 'ki' || utdatert) cache[k.id] = { ...regelKlassifiser(k, regler, kategoriAv), h };
   if (BRUK_KI && cache[k.id].kilde !== 'ki') trengerKi.push(k);
 }
 let kiStatus = BRUK_KI ? 'ikke kjørt' : 'av';
@@ -254,7 +264,7 @@ if (BRUK_KI && trengerKi.length) {
       .catch((e) => { logg(`KI: feilet (${e.message}) – bruker nøkkelord`); return new Map(); });
     for (const [id, r] of res) {
       const k = kandidater.find((x) => x.id === id);
-      if (k) cache[id] = { ...r, relevant: k.direkte || r.relevant, h: cache[id].h };
+      if (k) cache[id] = { ...r, relevant: r.relevant, h: cache[id].h, v2: true };
     }
     kiStatus = `${res.size} klassifisert med KI denne kjøringen`;
   }

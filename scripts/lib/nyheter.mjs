@@ -58,7 +58,6 @@ export const KILDER_MARITIM = [
   { id: 'kyst', navn: 'Kyst.no / Norsk Fiskeoppdrett', type: 'medie', finn: () => fraSitemap('https://www.kyst.no/sitemap.xml', /kyst\.no\/[a-z0-9-]+\/[a-z0-9-]+\/\d{5,}$/) },
   { id: 'kystogfjord', navn: 'Kyst og Fjord', type: 'medie', finn: rss('https://www.kystogfjord.no/rss') },
   { id: 'skipsrevyen', navn: 'Skipsrevyen', type: 'medie', finn: () => fraSitemap('https://www.skipsrevyen.no/sitemap.xml', /skipsrevyen\.no\/[a-z0-9-]+\/[a-z0-9-]+\/\d{5,}$/) },
-  { id: 'tradewinds', navn: 'TradeWinds', type: 'medie', finn: () => fraSitemap('https://www.tradewindsnews.com/sitemap/news.xml', /tradewindsnews\.com\/.+\/2-1-\d+/) },
 ];
 
 // WA Kritisk infrastruktur: energi, samferdsel, bygg og anlegg, digital infrastruktur og kommunene
