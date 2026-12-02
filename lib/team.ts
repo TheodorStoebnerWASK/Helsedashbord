@@ -16,8 +16,8 @@ const P: Record<string, TeamPerson> = {
 };
 export const TEAMS: Record<SektorId, TeamPerson[]> = {
   helse: [P.geiro, P.nicklas, P.sebastian, P.theodor, P.karen],
-  maritim: [P.rune, P.victoria, P.jenny],
-  kritisk: [P.oyvind, P.sebastian, P.bendik],
+  maritim: [P.rune, P.victoria, P.oyvind, P.sebastian],
+  kritisk: [P.oyvind, P.sebastian, P.bendik, P.rune],
 };
 /** Teamet for dashbordet som vises (WA Helse som standard). */
 export const team = () => TEAMS[S().id];
