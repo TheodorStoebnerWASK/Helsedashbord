@@ -1,17 +1,20 @@
 'use client';
-// Marked for WA Maritim og WA Kritisk infrastruktur: selskapene fra pitchlistene, delt inn etter kategori og underkategori,
-// med tall fra Brønnøysund, eierskap, kort om og pitchstatus. Vinkel, merknad, kontakter og notater lagres privat.
+// Marked for WA Maritim og WA Kritisk infrastruktur, bygd som markedssiden i WA Helse: kategorier øverst, de største
+// selskapene rangert med tall fra Brønnøysund, graf ved siden av og detaljer når man klikker. Vinkel, merknad,
+// kontakter og notater lagres privat i kundelagringen.
 import { useEffect, useMemo, useState } from 'react';
 import { Segment, Seksjon, Stat, useData } from '../felles';
 import { Graf } from '../Graf';
-import type { GrafSpec } from '@/lib/graf';
 import { useLat } from './Innspill';
 import { useKunder, Notater, IkkeAktivert } from './kunder';
 import { KontaktListe, FASE_NAVN, FASE_FARGE } from './KundeKontakter';
+import { Logo } from './Marked';
+import { SammenlignSelskaper } from './SammenlignSelskaper';
 import { useHusk } from '../husk';
 import { S, api, SEKTORER } from '@/lib/sektor';
 import { erOffentlig, type SektorKategori } from '@/lib/sektorMarked';
 import type { KundeInfo, MarkedData, Selskap } from '@/lib/types';
+import type { GrafSpec } from '@/lib/graf';
 
 type Data = MarkedData & { kategorier: SektorKategori[]; oppdatert?: string };
 const KILDE = 'Kilde: Brønnøysundregistrene (Enhetsregisteret og Regnskapsregisteret). Bearbeidet av Wergeland Apenes.';
@@ -20,115 +23,157 @@ type Sort = 'omsetning' | 'ansatte' | 'resultat' | 'navn';
 const SORTER: { id: Sort; navn: string }[] = [{ id: 'omsetning', navn: 'Omsetning' }, { id: 'ansatte', navn: 'Ansatte' }, { id: 'resultat', navn: 'Resultat' }, { id: 'navn', navn: 'Navn' }];
 const verdi = (s: Selskap, sort: Sort) => sort === 'omsetning' ? s.omsetningNok ?? -Infinity : sort === 'ansatte' ? s.ansatte ?? -Infinity : (s.regnskap?.[0]?.resultat ?? -Infinity);
 const EIERSKAP = [
-  { id: '', navn: 'Alle' }, { id: 'offentlig', navn: 'Offentlig eid' }, { id: 'privat', navn: 'Privat' },
+  { id: '', navn: 'Alle eierformer' }, { id: 'offentlig', navn: 'Offentlig eid' }, { id: 'privat', navn: 'Privat' },
   { id: 'bors', navn: 'Børsnotert' }, { id: 'org', navn: 'Organisasjoner' },
 ];
 const passer = (e: string, s: Selskap) => !e
   || (e === 'offentlig' ? erOffentlig(s.eierskap)
     : e === 'bors' ? /børs/i.test(s.eierskap || '')
-      : e === 'org' ? /organisasjon|forening|klynge/i.test(s.eierskap || '')
+      : e === 'org' ? /organisasjon|forening|klynge/i.test(s.eierskap || '') || /^(FLI|BA|ORGL|STI)$/.test(s.form || '')
         : /privat|familie/i.test(s.eierskap || ''));
 
-export function MarkedSektor() {
+export function MarkedSektor({ visning = 'selskaper' }: { visning?: 'selskaper' | 'sammenlign' }) {
   const { data, feil } = useLat<Data>(api('marked'));
-  const { data: kunder } = useKunder();
+  if (feil) return <p className="feilmelding">Kunne ikke laste markedslisten.</p>;
+  if (!data) return <p className="laster"><span className="spinner" /> Laster selskaper …</p>;
+  if (visning === 'sammenlign') return <SammenlignSelskaper marked={data} acc={null} />;
+  return <Selskaper data={data} />;
+}
+
+function Selskaper({ data }: { data: Data }) {
   const { katFarge } = useData();
-  const [kat, setKat] = useHusk(`${S().id}.marked.kat`, '');
+  const { data: kunder } = useKunder();
+  const [kat, setKat] = useHusk(`${S().id}.marked.kategori`, data.kategorier[0]?.id || '');
+  const [under, setUnder] = useState('');
   const [sort, setSort] = useHusk<Sort>(`${S().id}.marked.sort`, 'omsetning');
   const [eier, setEier] = useHusk(`${S().id}.marked.eier`, '');
-  const [q, setQ] = useHusk(`${S().id}.marked.q`, '');
-  const [kunPitch, setKunPitch] = useHusk(`${S().id}.marked.pitch`, false);
-  const [valgt, setValgt] = useState<Selskap | null>(null);
+  const [q, setQ] = useState('');
+  const [apen, setApen] = useState<string | null>(null);
+  const [panel, setPanel] = useState<Selskap | null>(null);
   const k = (s: Selskap): KundeInfo | undefined => kunder?.kunder[s.nokkel];
+  const aktiv = data.kategorier.find((x) => x.id === kat) || data.kategorier[0];
+  const sok = q.trim().toLowerCase();
 
-  const liste = useMemo(() => (data?.selskaper || []).filter((s) => (!kat || s.sektor === kat) && passer(eier, s)
-    && (!kunPitch || !!k(s)?.fase)
-    && (!q || `${s.navn} ${s.om || ''} ${s.under || ''} ${s.kommune || ''}`.toLowerCase().includes(q.toLowerCase()))),
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  [data, kat, eier, q, kunPitch, kunder]);
-  const sorter = (l: Selskap[]) => [...l].sort((a, b) => sort === 'navn' ? a.navn.localeCompare(b.navn, 'nb') : verdi(b, sort) - verdi(a, sort) || a.navn.localeCompare(b.navn, 'nb'));
+  const liste = useMemo(() => {
+    const l = data.selskaper.filter((s) => (sok ? true : s.sektor === aktiv?.id) && (!under || sok || s.under === under) && passer(eier, s)
+      && (!sok || `${s.navn} ${s.offisieltNavn || ''} ${s.om || ''} ${s.under || ''} ${s.kommune || ''}`.toLowerCase().includes(sok)));
+    return l.sort((a, b) => sort === 'navn' ? a.navn.localeCompare(b.navn, 'nb') : verdi(b, sort) - verdi(a, sort) || a.navn.localeCompare(b.navn, 'nb'));
+  }, [data, aktiv, under, eier, sok, sort]);
+
   const spec: GrafSpec | null = useMemo(() => {
     const topp = liste.filter((s) => s.omsetningNok).sort((a, b) => b.omsetningNok! - a.omsetningNok!).slice(0, 15);
-    if (topp.length < 3) return null;
-    const navn = data?.kategorier.find((x) => x.id === kat)?.navn || S().navn.replace('WA ', '');
+    if (topp.length < 2) return null;
+    const aar = topp[0]?.regnskap?.[0]?.aar;
+    const navn = sok ? `søk på «${q.trim()}»` : under || aktiv?.navn;
     return {
-      id: `${S().id}-marked-oms-${kat || 'alle'}`, tittel: `Største selskaper: ${navn}`, undertittel: `Driftsinntekter siste år, millioner kroner`, form: 'liggende', enhet: 'mill. kr', kilde: KILDE,
+      id: `${S().id}-marked-oms-${aktiv?.id}-${under}`, tittel: `Største selskaper i Norge: ${navn}`, undertittel: `Driftsinntekter ${aar || ''}, millioner kroner`, form: 'liggende', enhet: 'mill. kr', kilde: KILDE,
       kategorier: topp.map((s) => s.navn), serier: [{ navn: 'Omsetning', data: topp.map((s) => Math.round(s.omsetningNok! / 1e6)), farge: katFarge('') }],
     };
-  }, [liste, kat, data, katFarge]);
+  }, [liste, aktiv, under, sok, q, katFarge]);
 
-  if (feil) return <p className="feilmelding">Kunne ikke laste markedslisten.</p>;
-  if (!data) return <p className="laster"><span className="spinner" /> Laster …</p>;
-  const aktivKat = data.kategorier.find((x) => x.id === kat);
-  const harHq = data.selskaper.some((s) => s.kommune);
-  const offentlige = data.selskaper.filter((s) => erOffentlig(s.eierskap)).length;
-
+  const offentlige = liste.filter((s) => erOffentlig(s.eierskap)).length;
   return (
     <>
       <div className="lokale-filtre">
-        <Segment etikett="Kategori" verdi={kat} sett={setKat} valg={[{ id: '', navn: 'Alle' }, ...data.kategorier.map((x) => ({ id: x.id, navn: x.navn }))]} />
+        <Segment etikett="Kategori" verdi={aktiv?.id || ''} sett={(v) => { setKat(v); setUnder(''); setApen(null); setQ(''); }} valg={data.kategorier.map((x) => ({ id: x.id, navn: x.navn }))} />
       </div>
       <div className="lokale-filtre">
         <Segment etikett="Sorter" verdi={sort} sett={setSort} valg={SORTER} />
-        <Segment etikett="Eierskap" verdi={eier} sett={setEier} valg={EIERSKAP} />
-        <label className="bryter"><input type="checkbox" checked={kunPitch} onChange={(e) => setKunPitch(e.target.checked)} /> Bare selskaper i pitch</label>
-        <input className="sokefelt" type="search" placeholder="Søk etter selskap, sted eller stikkord" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Søk i markedslisten" />
+        {aktiv && aktiv.under.length > 1 && (
+          <label className="velger">
+            <span className="eyebrow">Underkategori</span>
+            <select value={under} onChange={(e) => setUnder(e.target.value)}>
+              <option value="">Alle ({data.selskaper.filter((s) => s.sektor === aktiv.id).length})</option>
+              {aktiv.under.map((u) => <option key={u.navn} value={u.navn}>{u.navn} ({data.selskaper.filter((s) => s.sektor === aktiv.id && s.under === u.navn).length})</option>)}
+            </select>
+          </label>
+        )}
+        <label className="velger">
+          <span className="eyebrow">Eierskap</span>
+          <select value={eier} onChange={(e) => setEier(e.target.value)}>{EIERSKAP.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
+        </label>
+        <input className="sokefelt" type="search" placeholder="Søk i alle kategorier" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Søk i markedslisten" />
       </div>
-      {aktivKat && (aktivKat.om || aktivKat.vinkler) && (
-        <div className="kort" style={{ marginBottom: 'var(--space-5)' }}>
-          {aktivKat.om && <p><b>{aktivKat.navn}:</b> {aktivKat.om}</p>}
-          {aktivKat.vinkler && <p><b>Politiske inngangsvinkler:</b> {aktivKat.vinkler}</p>}
-          {aktivKat.myndigheter && <p><b>Myndigheter:</b> {aktivKat.myndigheter}</p>}
-        </div>
+      {!sok && (aktiv?.om || aktiv?.vinkler) && (
+        <p className="ingress liten">{aktiv.om}{aktiv.vinkler && <><br /><span className="dempet">Politiske inngangsvinkler: {aktiv.vinkler}</span></>}</p>
       )}
       <div className="stats kompakt">
-        <Stat tall={liste.length} etikett="selskaper og organisasjoner" hint={S().id === 'kritisk' ? `${offentlige} offentlig eid i hele listen` : undefined} />
+        <Stat tall={liste.length} etikett="selskaper" hint={offentlige ? `${offentlige} offentlig eid` : undefined} />
         <Stat tall={liste.reduce((a, s) => a + (s.ansatte || 0), 0).toLocaleString('nb-NO')} etikett="ansatte i Norge" />
         <Stat tall={`${Math.round(liste.reduce((a, s) => a + (s.omsetningNok || 0), 0) / 1e9).toLocaleString('nb-NO')} mrd.`} etikett="samlet omsetning" />
-        <Stat tall={liste.filter((s) => k(s)?.fase).length} etikett="i pitch" />
+        <Stat tall={liste.filter((s) => k(s)?.fase).length} etikett="i pitch hos WA" />
       </div>
       {kunder && !kunder.aktivert && <IkkeAktivert />}
-      <Seksjon tittel={aktivKat?.navn || 'Alle kategorier'}>
-      {liste.length === 0 ? <p className="tomt">Ingen treff.</p> : (
-        <div className="pitch-rull">
-          <table className="tabell bred">
-            <thead><tr><th>Selskap</th>{harHq && <th>Sted</th>}<th className="hoyre">Ansatte</th><th className="hoyre">Omsetning</th><th className="hoyre">Resultat</th><th>Eierskap</th><th>Fase</th></tr></thead>
-            {data.kategorier.filter((x) => !kat || x.id === kat).map((x) => {
-              const i = liste.filter((s) => s.sektor === x.id);
-              if (!i.length) return null;
-              const under = [...new Set([...x.under.map((u) => u.navn), ...i.map((s) => s.under || '')])].filter((u) => i.some((s) => (s.under || '') === u));
-              return (
-                <tbody key={x.id}>
-                  <tr className="pitch-gruppe"><th colSpan={harHq ? 7 : 6}>{x.navn} <span className="dempet">({i.length})</span></th></tr>
-                  {under.map((u) => [
-                    u && under.length > 1 ? <tr key={`u-${u}`}><td colSpan={harHq ? 7 : 6} className="eyebrow">{u}</td></tr> : null,
-                    ...sorter(i.filter((s) => (s.under || '') === u)).map((s) => {
-                      const f = k(s)?.fase;
-                      const r = s.regnskap?.[0];
-                      return (
-                        <tr key={s.nokkel} className="marked-rad" onClick={() => setValgt(s)}>
-                          <td><b>{s.navn}</b>{s.ogsaI && <span className="merke-boks" title={`Står også i markedslisten for ${SEKTORER[s.ogsaI as 'maritim' | 'kritisk']?.navn}`}>Også i {s.ogsaI === 'kritisk' ? 'kritisk infrastruktur' : 'maritim'}</span>}{s.om && <span className="dempet liten-tekst marked-om">{s.om}</span>}</td>
-                          {harHq && <td>{s.kommune || ''}</td>}
-                          <td className="hoyre">{s.ansatte?.toLocaleString('nb-NO') ?? '–'}</td>
-                          <td className="hoyre">{mill(r?.omsetning)}{r && r.valuta !== 'NOK' ? ` ${r.valuta}` : ''}{r?.aar ? <span className="dempet liten-tekst"> {r.aar}</span> : null}</td>
-                          <td className="hoyre">{mill(r?.resultat)}</td>
-                          <td className="liten-tekst">{s.eierskap || ''}</td>
-                          <td>{f && <span className="merke"><span className="prikk" style={{ background: FASE_FARGE[f] }} />{FASE_NAVN[f]}</span>}</td>
-                        </tr>
-                      );
-                    }),
-                  ])}
-                </tbody>
-              );
-            })}
-          </table>
-        </div>
-      )}
-      <p className="dempet liten-tekst">Tall for det norske selskapet (ikke konsernet globalt) fra siste innleverte årsregnskap i Brønnøysundregistrene{data.oppdatert ? `, hentet ${new Date(data.oppdatert).toLocaleDateString('nb-NO')}` : ''}. Selskaper uten norsk organisasjonsnummer i listen står uten tall. Klikk på et selskap for detaljer, vinkel, kontakter og notater.</p>
-      </Seksjon>
-      {spec && <Seksjon tittel="Størst etter omsetning"><div style={{ maxWidth: 900 }}><Graf spec={spec} /></div></Seksjon>}
-      {valgt && <SelskapPanel s={valgt} kategori={data.kategorier.find((x) => x.id === valgt.sektor)} lukk={() => setValgt(null)} />}
+      <div className="rutenett-sidepanel">
+        <Seksjon tittel={sok ? `Søk: ${q.trim()}` : under || aktiv?.navn || ''}>
+          {liste.length === 0 ? <p className="tomt">Ingen treff.</p> : (
+            <ul className="selskaper">
+              {liste.map((s, i) => {
+                const r = s.regnskap?.[0];
+                const forrige = s.regnskap?.[1];
+                const vekst = r?.omsetning && forrige?.omsetning ? (r.omsetning / forrige.omsetning - 1) * 100 : null;
+                const f = k(s)?.fase;
+                return (
+                  <li key={s.nokkel} className={apen === s.nokkel ? 'apen' : ''}>
+                    <button className="selskap-rad" onClick={() => setApen(apen === s.nokkel ? null : s.nokkel)} aria-expanded={apen === s.nokkel}>
+                      <span className="nr">{i + 1}</span>
+                      <Logo s={s} />
+                      <span className="selskap-navn"><strong>{s.navn}</strong><span className="dempet liten-tekst">{[s.under, s.kommune].filter(Boolean).join(' · ')}</span></span>
+                      <span className="tall"><b>{s.ansatte?.toLocaleString('nb-NO') ?? '–'}</b><span>ansatte</span></span>
+                      <span className="tall"><b>{mill(r?.omsetning)}{r && r.valuta !== 'NOK' ? ` ${r.valuta}` : ''}</b><span>omsetning {r?.aar || ''}{vekst !== null && <em className={vekst >= 0 ? 'opp' : 'ned'}> {vekst >= 0 ? '+' : ''}{vekst.toFixed(0)} %</em>}</span></span>
+                      <span className="tall"><b>{mill(r?.resultat)}</b><span>årsresultat</span></span>
+                      <span className="tall">{f ? <><b><i className="prikk" style={{ background: FASE_FARGE[f] }} /> {FASE_NAVN[f]}</b><span>pitch</span></> : <><b>{(s.eierskap || '').split(/[/(,;]/)[0].trim()}</b><span>{s.eierskap ? 'eierskap' : ''}</span></>}</span>
+                    </button>
+                    {apen === s.nokkel && <Detalj s={s} kategori={data.kategorier.find((x) => x.id === s.sektor)} k={k(s)} visPanel={() => setPanel(s)} />}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <p className="dempet liten-tekst">Tall for det norske selskapet (ikke konsernet globalt), fra siste innleverte årsregnskap{data.oppdatert ? `, hentet ${new Date(data.oppdatert).toLocaleDateString('nb-NO')}` : ''}. Kommunale foretak og etater leverer ofte ikke regnskap til Regnskapsregisteret. Listen redigeres i <code>config/{S().id}/selskaper.json</code>.</p>
+        </Seksjon>
+        <aside>{spec && <Graf spec={spec} />}</aside>
+      </div>
+      {panel && <SelskapPanel s={panel} kategori={data.kategorier.find((x) => x.id === panel.sektor)} lukk={() => setPanel(null)} />}
     </>
+  );
+}
+
+function Detalj({ s, kategori, k, visPanel }: { s: Selskap; kategori?: SektorKategori; k?: KundeInfo; visPanel: () => void }) {
+  const underInfo = kategori?.under.find((u) => u.navn === s.under);
+  const vinkler = underInfo?.vinkler || kategori?.vinkler;
+  return (
+    <div className="selskap-detalj">
+      <div className="rutenett-2">
+        <div>
+          <p className="dempet liten-tekst">
+            {s.offisieltNavn || s.navn} · org.nr. {s.orgnr}{s.form ? ` · ${s.form}` : ''}{s.kommune ? ` · ${s.kommune}` : ''}{s.stiftet ? ` · stiftet ${s.stiftet.slice(0, 4)}` : ''}<br />
+            {s.bransje}{s.bransje && <br />}
+            {s.ledelse?.dagligLeder && <>Daglig leder: {s.ledelse.dagligLeder}<br /></>}
+            {s.ledelse?.styreleder && <>Styreleder: {s.ledelse.styreleder}<br /></>}
+            <a href={`https://virksomhet.brreg.no/nb/oppslag/enheter/${s.orgnr}`} target="_blank" rel="noreferrer">Brønnøysund</a>
+            {s.hjemmeside && <> · <a href={s.hjemmeside.startsWith('http') ? s.hjemmeside : `https://${s.hjemmeside}`} target="_blank" rel="noreferrer">Nettsted</a></>}
+          </p>
+          {s.regnskap?.length ? (
+            <table className="tabell">
+              <thead><tr><th>År</th><th>Omsetning</th><th>Driftsresultat</th><th>Årsresultat</th></tr></thead>
+              <tbody>{s.regnskap.map((r) => <tr key={r.aar}><td>{r.aar}</td><td>{mill(r.omsetning)} {r.valuta !== 'NOK' ? r.valuta : ''}</td><td>{mill(r.driftsresultat)}</td><td>{mill(r.resultat)}</td></tr>)}</tbody>
+            </table>
+          ) : <p className="dempet liten-tekst">Ingen regnskap i Regnskapsregisteret. Kommunale foretak og etater rapporterer ofte gjennom kommunen.</p>}
+        </div>
+        <div>
+          {s.om && <><h4 className="eyebrow">Kort om</h4><p>{s.om}</p></>}
+          {s.eierskap && <p className="liten-tekst"><b>Eierskap:</b> {s.eierskap}</p>}
+          {vinkler && <><h4 className="eyebrow">Politiske inngangsvinkler</h4><p className="liten-tekst">{vinkler}</p></>}
+          <h4 className="eyebrow">Hos WA</h4>
+          <p className="liten-tekst">
+            {k?.fase ? <><i className="prikk" style={{ background: FASE_FARGE[k.fase] }} /> {FASE_NAVN[k.fase]}{k.ansvarlig ? ` · ${k.ansvarlig}` : ''}</> : 'Ikke i pitch ennå.'}
+            {k?.vinkel && <><br /><b>Vinkel:</b> {k.vinkel}</>}
+          </p>
+          <button className="knapp" onClick={visPanel}>Vinkel, kontakter og notater</button>
+        </div>
+      </div>
+    </div>
   );
 }
 

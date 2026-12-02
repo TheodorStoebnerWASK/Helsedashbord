@@ -6,6 +6,7 @@ import { useNyheter } from './Nyheter';
 import { maneder, mndNavn, mndNokkel } from '@/lib/analyse';
 import type { AccessData, MarkedData, Selskap } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
+import { S } from '@/lib/sektor';
 
 // Samme validerte sammenligningsfarger som ellers i dashbordet
 const FARGER = ['#2F86B8', '#E5402A', '#2E9E6E', '#DDA21A', '#8A5AB0', '#B5651D'];
@@ -17,9 +18,13 @@ const nok = (v: number | null | undefined, valuta: string) => (v == null ? 0 : M
 
 /** Sammenlign opptil seks selskaper: økonomi, ansatte, Nye metoder, EMA, pipeline og medieomtale. */
 export function SammenlignSelskaper({ marked, acc }: { marked: MarkedData; acc: AccessData | null }) {
-  const { liste: nyheter } = useNyheter();
-  const [sektor, setSektor] = useState<string>('legemidler');
-  const startvalg = useMemo(() => ['935925525', '965599614', '915213596', '918229353'].filter((id) => marked.selskaper.some((s) => s.nokkel === id)), [marked]);
+  const helse = S().id === 'helse';
+  const { liste: alleNyheter } = useNyheter();
+  const nyheter = helse ? alleNyheter : [];
+  const [sektor, setSektor] = useState<string>(helse ? 'legemidler' : marked.sektorer[0]?.id || '');
+  // Helse starter med fire kjente legemiddelselskaper, de andre dashbordene med de fire største i første kategori
+  const startvalg = useMemo(() => (helse ? ['935925525', '965599614', '915213596', '918229353'].filter((id) => marked.selskaper.some((s) => s.nokkel === id))
+    : marked.selskaper.filter((s) => s.sektor === marked.sektorer[0]?.id && s.omsetningNok).sort((a, b) => b.omsetningNok! - a.omsetningNok!).slice(0, 4).map((s) => s.nokkel)), [marked, helse]);
   const [valgt, setValgt] = useState<string[]>(startvalg);
   const valgbare = marked.selskaper.filter((s) => s.sektor === sektor).sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
   const sel = valgt.map((id) => marked.selskaper.find((s) => s.nokkel === id)).filter(Boolean) as Selskap[];
@@ -110,7 +115,7 @@ export function SammenlignSelskaper({ marked, acc }: { marked: MarkedData; acc: 
       <p className="ingress">Velg opptil seks selskaper og sammenlign dem. Alle grafene kan kopieres, lastes ned som PNG eller legges i en redigerbar PowerPoint.</p>
       <div className="lokale-filtre">
         <label className="velger">
-          <span className="eyebrow">Sektor</span>
+          <span className="eyebrow">{helse ? 'Sektor' : 'Kategori'}</span>
           <select value={sektor} onChange={(e) => setSektor(e.target.value)}>
             {marked.sektorer.map((s) => <option key={s.id} value={s.id}>{s.navn}</option>)}
           </select>
@@ -120,15 +125,15 @@ export function SammenlignSelskaper({ marked, acc }: { marked: MarkedData; acc: 
       <Chips valg={valgbare.map((s) => ({ id: s.nokkel, navn: kort(s) }))} valgt={valgt} sett={setValgt} maks={6} farge={(id) => (valgt.includes(id) ? farge(valgt.indexOf(id)) : '#C9C6BE')} />
       {sel.length === 0 ? <p className="tomt">Velg minst ett selskap.</p> : (
         <>
-          <p className="dempet liten-tekst">Valgt: {undertittel}. Du kan blande sektorer: bytt sektor og velg flere.</p>
+          <p className="dempet liten-tekst">Valgt: {undertittel}. Du kan blande {helse ? 'sektorer: bytt sektor' : 'kategorier: bytt kategori'} og velg flere.</p>
           <Seksjon tittel="Nøkkeltall">
             <table className="tabell">
-              <thead><tr><th>Selskap</th><th>Ansatte</th><th>Omsetning</th><th>Årsresultat</th><th>Fase 3</th></tr></thead>
+              <thead><tr><th>Selskap</th><th>Ansatte</th><th>Omsetning</th><th>Årsresultat</th>{helse && <th>Fase 3</th>}</tr></thead>
               <tbody>{sel.map((s, i) => { const r = s.regnskap?.[0]; return (
                 <tr key={s.nokkel}><td><i className="prikk" style={{ background: farge(i) }} /> {s.navn}</td><td>{s.ansatte?.toLocaleString('nb-NO') ?? '–'}</td>
                   <td>{r?.omsetning != null ? `${nok(r.omsetning, r.valuta).toLocaleString('nb-NO')} mill. (${r.aar})` : '–'}</td>
                   <td>{r?.resultat != null ? `${nok(r.resultat, r.valuta).toLocaleString('nb-NO')} mill.` : '–'}</td>
-                  <td>{s.studier?.length ?? '–'}</td></tr>
+                  {helse && <td>{s.studier?.length ?? '–'}</td>}</tr>
               ); })}</tbody>
             </table>
           </Seksjon>

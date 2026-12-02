@@ -26,6 +26,9 @@ function lesRegnskap(r) {
   };
 }
 
+/** «www.firma.no/om» → «firma.no» */
+const domeneFra = (h) => (h ? h.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0].toLowerCase() || undefined : undefined);
+
 async function hentLogo(s, dir, logg) {
   const domene = s.domene;
   if (!domene) return null;
@@ -135,13 +138,13 @@ export async function hentLedelse(orgnr) {
  * Henter selskapsdata. Enhet og regnskap hentes hver gang (raskt), logoer bare én gang,
  * studier fra ClinicalTrials.gov oppdateres hver kjøring for selskaper med sponsornavn.
  */
-export async function hentSelskaper(cfg, cache, { rot, logg = console.log, logoer = true, nokkel = (s) => s.orgnr || s.id }) {
+export async function hentSelskaper(cfg, cache, { rot, logg = console.log, logoer = true, lmiLogoer = logoer, nokkel = (s) => s.orgnr || s.id }) {
   const logoDir = `${rot}public/logo`;
   mkdirSync(logoDir, { recursive: true });
   const ut = [];
   const alle = cfg.sektorer.flatMap((sek) => sek.selskaper.map((s) => ({ ...s, nokkel: nokkel(s), sektor: sek.id })));
   let feil = 0;
-  const lmi = logoer ? await hentLmiLogoer(alle, logoDir, logg) : new Map();
+  const lmi = lmiLogoer ? await hentLmiLogoer(alle, logoDir, logg) : new Map();
   await parallell(alle, 5, async (s) => {
     const gammel = cache[s.nokkel] || {};
     const x = { ...s };
@@ -164,7 +167,7 @@ export async function hentSelskaper(cfg, cache, { rot, logg = console.log, logoe
     if (logoer) {
     // LMI-logo først, deretter tidligere lagret logo, til slutt ikon fra selskapets nettsted
     const lmiFil = ['svg', 'png', 'webp', 'jpg'].map((e) => `/logo/${s.nokkel}-lmi.${e}`).find((f) => existsSync(`${rot}public${f}`));
-    x.logo = lmi.get(s.nokkel) || lmiFil || (gammel.logo && existsSync(`${rot}public${gammel.logo}`) ? gammel.logo : await hentLogo(s, logoDir, null));
+    x.logo = lmi.get(s.nokkel) || lmiFil || (gammel.logo && existsSync(`${rot}public${gammel.logo}`) ? gammel.logo : await hentLogo({ ...s, domene: s.domene || domeneFra(x.hjemmeside) }, logoDir, null));
     }
     if (s.sponsor) {
       try { const st = await hentStudier(s.sponsor); x.fase3 = st.totalt; x.studier = st.studier; }

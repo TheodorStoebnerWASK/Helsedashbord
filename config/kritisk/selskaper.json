@@ -1,5 +1,5 @@
 {
- "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Rediger fritt. Et selskap står bare i én av listene (maritim eller kritisk infrastruktur).",
+ "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Bare selskaper med norsk organisasjonsnummer (orgnr) er med; tallene hentes fra Brønnøysund. Rediger fritt. Et selskap står bare i én av listene (maritim eller kritisk infrastruktur).",
  "kategorier": [
   {
    "id": "energi-kraftproduksjon",
@@ -16,9 +16,6 @@
     },
     {
      "navn": "Fjernvarme og termisk energi"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Vannkraft, vind/havvind, kjernekraft, fjernvarme",
@@ -73,9 +70,6 @@
     },
     {
      "navn": "Sektornett"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Mobil, fiber, sjøkabler, satellitt, sektornett",
@@ -94,9 +88,6 @@
     },
     {
      "navn": "Hyperscalere og skyleverandører"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Colocation, AI/hyperscale, sky",
@@ -157,9 +148,6 @@
     },
     {
      "navn": "Togoperatører"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Infrastruktur, togoperatører",
@@ -175,9 +163,6 @@
     },
     {
      "navn": "Flyselskaper og bakketjenester"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Lufthavner, flysikring, flyselskaper",
@@ -190,9 +175,6 @@
    "under": [
     {
      "navn": "Godstransport og logistikk"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Godstransport og logistikk. Havner, ferjer og kystrute ligger i WA Maritim.",
@@ -208,9 +190,6 @@
     },
     {
      "navn": "Operatører"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Fylkeskommunale selskaper, operatører",
@@ -226,9 +205,6 @@
     },
     {
      "navn": "Markedsplasser og oppgjør"
-    },
-    {
-     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Betaling, identitet, oppgjør",
@@ -268,7 +244,8 @@
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Oslo-dominert energikonsern; vannkraft, fjernvarme (Celsio) og medeier i Eidsiva.",
-   "id": "hafslund"
+   "id": "hafslund",
+   "domene": "hafslund.no"
   },
   {
    "navn": "Eviny",
@@ -295,7 +272,8 @@
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Energikonsern fra fusjonen Agder Energi/Glitre Energi; eier Glitre Nett.",
-   "id": "a-energi"
+   "id": "a-energi",
+   "domene": "aenergi.no"
   },
   {
    "navn": "Aneo",
@@ -331,7 +309,8 @@
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Blandet offentlig/privat",
    "om": "Telemark/Vestfold-basert kraftkonsern; Statkraft og Grenland-kommuner som eiere.",
-   "id": "skagerak-energi"
+   "id": "skagerak-energi",
+   "domene": "skagerakenergi.no"
   },
   {
    "navn": "Norsk Hydro (Hydro Energi/Rein)",
@@ -349,7 +328,8 @@
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Regional kraftprodusent eid av kommuner i Østfold.",
-   "id": "ostfold-energi"
+   "id": "ostfold-energi",
+   "domene": "ostfoldenergi.no"
   },
   {
    "navn": "Sognekraft",
@@ -376,15 +356,8 @@
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Kraftprodusent på Helgeland.",
-   "id": "helgeland-kraft"
-  },
-  {
-   "navn": "Ringeriks-Kraft",
-   "kategori": "energi-kraftproduksjon",
-   "under": "Vannkraft og integrerte energikonsern",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Regionalt energiselskap; også aktiv i datasenterutvikling.",
-   "id": "ringeriks-kraft"
+   "id": "helgeland-kraft",
+   "domene": "helgelandkraft.no"
   },
   {
    "navn": "Fred. Olsen Seawind / Renewables",
@@ -402,7 +375,8 @@
    "under": "Vind- og havvind",
    "eierskap": "Privat (norsk)",
    "om": "Norsk havvindutvikler.",
-   "id": "deep-wind-offshore"
+   "id": "deep-wind-offshore",
+   "domene": "deepwindoffshore.com"
   },
   {
    "navn": "Norsk Vind",
@@ -411,7 +385,8 @@
    "under": "Vind- og havvind",
    "eierskap": "Privat (norsk)",
    "om": "Utvikler og driver landbaserte vindparker.",
-   "id": "norsk-vind"
+   "id": "norsk-vind",
+   "domene": "norskvind.no"
   },
   {
    "navn": "Zephyr",
@@ -429,7 +404,8 @@
    "under": "Kjernekraft og ny kraftteknologi",
    "eierskap": "Privat (norsk)",
    "om": "Utvikler SMR-prosjekter i samarbeid med kommuner; høy politisk aktualitet.",
-   "id": "norsk-kjernekraft"
+   "id": "norsk-kjernekraft",
+   "domene": "norskkjernekraft.no"
   },
   {
    "navn": "Institutt for energiteknikk (IFE)",
@@ -450,14 +426,6 @@
    "id": "hafslund-celsio"
   },
   {
-   "navn": "Statkraft Varme",
-   "kategori": "energi-kraftproduksjon",
-   "under": "Fjernvarme og termisk energi",
-   "eierskap": "Statlig",
-   "om": "Fjernvarme i bl.a. Trondheim og flere byer.",
-   "id": "statkraft-varme"
-  },
-  {
    "navn": "Kvitebjørn Varme",
    "orgnr": "979899114",
    "kategori": "energi-kraftproduksjon",
@@ -465,22 +433,6 @@
    "eierskap": "Privat (norsk)",
    "om": "Fjernvarmeselskap.",
    "id": "kvitebjorn-varme"
-  },
-  {
-   "navn": "Fornybar Norge",
-   "kategori": "energi-kraftproduksjon",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Næringsorganisasjon for fornybar energi, kraft og nett.",
-   "id": "fornybar-norge"
-  },
-  {
-   "navn": "Distriktsenergi",
-   "kategori": "energi-kraftproduksjon",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Bransjeforening for fjernvarme og -kjøling.",
-   "id": "distriktsenergi"
   },
   {
    "navn": "Statnett",
@@ -498,7 +450,8 @@
    "under": "Transmisjon, systemdrift og kraftmarked",
    "eierskap": "Statlig",
    "om": "Nasjonal datahub for målerdata; datterselskap av Statnett.",
-   "id": "elhub"
+   "id": "elhub",
+   "domene": "elhub.no"
   },
   {
    "navn": "Nord Pool",
@@ -507,7 +460,8 @@
    "under": "Transmisjon, systemdrift og kraftmarked",
    "eierskap": "Privat (utenlandsk)",
    "om": "Kraftbørs for Norden og Baltikum (Euronext-eid).",
-   "id": "nord-pool"
+   "id": "nord-pool",
+   "domene": "nordpoolgroup.com"
   },
   {
    "navn": "Elvia",
@@ -543,7 +497,8 @@
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Nettselskap for Trøndelag (tidl. NTE Nett og TrønderEnergi Nett).",
-   "id": "tensio"
+   "id": "tensio",
+   "domene": "tensio.no"
   },
   {
    "navn": "Lede",
@@ -564,29 +519,14 @@
    "id": "lnett"
   },
   {
-   "navn": "Norgesnett",
-   "kategori": "energi-stromnett",
-   "under": "Distribusjons- og regionalnett",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Nettselskap i Østfold-området.",
-   "id": "norgesnett"
-  },
-  {
    "navn": "Fagne",
    "orgnr": "915635857",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Nettselskap på Haugalandet (tidl. Haugaland Kraft Nett).",
-   "id": "fagne"
-  },
-  {
-   "navn": "Mørenett",
-   "kategori": "energi-stromnett",
-   "under": "Distribusjons- og regionalnett",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Nettselskap i Møre og Romsdal.",
-   "id": "morenett"
+   "id": "fagne",
+   "domene": "fagne.no"
   },
   {
    "navn": "Linja",
@@ -595,7 +535,8 @@
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Nettselskap i Sogn og Fjordane-regionen.",
-   "id": "linja"
+   "id": "linja",
+   "domene": "linja.no"
   },
   {
    "navn": "Arva",
@@ -622,7 +563,8 @@
    "under": "Nettentreprenører og leverandører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Kabelprodusent (bl.a. Halden); sentral for kraftkabler og utenlandsforbindelser.",
-   "id": "nexans-norway"
+   "id": "nexans-norway",
+   "domene": "nexans.no"
   },
   {
    "navn": "Hitachi Energy Norge",
@@ -631,7 +573,8 @@
    "under": "Nettentreprenører og leverandører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Leverandør av transformatorer og nettknutepunkt.",
-   "id": "hitachi-energy-norge"
+   "id": "hitachi-energy-norge",
+   "domene": "hitachienergy.com"
   },
   {
    "navn": "Netel Norge (Nett-Tjenester)",
@@ -640,7 +583,8 @@
    "under": "Nettentreprenører og leverandører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Nettentreprenør med rammeavtaler hos flere nettselskaper.",
-   "id": "netel-norge-nett-tjenester"
+   "id": "netel-norge-nett-tjenester",
+   "domene": "netel.no"
   },
   {
    "navn": "Eltel Networks",
@@ -650,14 +594,6 @@
    "eierskap": "Privat (utenlandsk)",
    "om": "Entreprenør for kraft- og telenett.",
    "id": "eltel-networks"
-  },
-  {
-   "navn": "Omexom Norge",
-   "kategori": "energi-stromnett",
-   "under": "Nettentreprenører og leverandører",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Energientreprenør (Vinci Energies).",
-   "id": "omexom-norge"
   },
   {
    "navn": "Gassco",
@@ -693,7 +629,8 @@
    "under": "CO₂-håndtering (CCS)",
    "eierskap": "Privat (utenlandsk)",
    "om": "CO₂-transport og lagring; JV Equinor, Shell og TotalEnergies.",
-   "id": "northern-lights"
+   "id": "northern-lights",
+   "domene": "norlights.com"
   },
   {
    "navn": "Gassnova",
@@ -711,7 +648,8 @@
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Børsnotert",
    "om": "Største mobil- og bredbåndsoperatør; staten er hovedeier i Telenor ASA.",
-   "id": "telenor-norge"
+   "id": "telenor-norge",
+   "domene": "telenor.no"
   },
   {
    "navn": "Telia Norge",
@@ -720,7 +658,8 @@
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Nest største mobiloperatør (Telia Company).",
-   "id": "telia-norge"
+   "id": "telia-norge",
+   "domene": "telia.no"
   },
   {
    "navn": "Ice",
@@ -729,15 +668,8 @@
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Tredje mobilnett; eid av Lyse.",
-   "id": "ice"
-  },
-  {
-   "navn": "Telia/Ice felles radionett (RAN-selskap)",
-   "kategori": "digital-infrastruktur-nettverk",
-   "under": "Mobil- og bredbåndsoperatører",
-   "eierskap": "Blandet offentlig/privat",
-   "om": "Nytt 50/50-selskap som eier radionettet til Telia og Ice.",
-   "id": "telia-ice-felles-radionett-ran-selskap"
+   "id": "ice",
+   "domene": "ice.no"
   },
   {
    "navn": "Altibox",
@@ -746,15 +678,8 @@
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Største fiberbredbåndsaktør; del av Lyse.",
-   "id": "altibox"
-  },
-  {
-   "navn": "Telenor Kystradio",
-   "kategori": "digital-infrastruktur-nettverk",
-   "under": "Mobil- og bredbåndsoperatører",
-   "eierskap": "Børsnotert",
-   "om": "Maritim nød- og sikkerhetskommunikasjon.",
-   "id": "telenor-kystradio"
+   "id": "altibox",
+   "domene": "altibox.no"
   },
   {
    "navn": "Globalconnect",
@@ -799,7 +724,8 @@
    "under": "Satellitt og rom",
    "eierskap": "Statlig",
    "om": "Statlig satellittselskap (inkl. tidl. Telenor Satellite).",
-   "id": "space-norway"
+   "id": "space-norway",
+   "domene": "spacenorway.no"
   },
   {
    "navn": "KSAT: Kongsberg Satellite Services",
@@ -829,14 +755,6 @@
    "id": "norsk-helsenett"
   },
   {
-   "navn": "IKT-Norge",
-   "kategori": "digital-infrastruktur-nettverk",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Interesseorganisasjon for IKT-næringen.",
-   "id": "ikt-norge"
-  },
-  {
    "navn": "Green Mountain",
    "orgnr": "994989391",
    "kategori": "digital-infrastruktur-datasentre",
@@ -861,7 +779,8 @@
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Privat (utenlandsk)",
    "om": "Internasjonal operatør; overtok DigiPlex-sentrene i Norge.",
-   "id": "stack-infrastructure"
+   "id": "stack-infrastructure",
+   "domene": "stackinfra.com"
   },
   {
    "navn": "Lefdal Mine Datacenter",
@@ -870,7 +789,8 @@
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Privat (norsk)",
    "om": "Datasenter i tidligere gruve i Nordfjord.",
-   "id": "lefdal-mine-datacenter"
+   "id": "lefdal-mine-datacenter",
+   "domene": "lefdal.com"
   },
   {
    "navn": "AQ Compute",
@@ -882,21 +802,14 @@
    "id": "aq-compute"
   },
   {
-   "navn": "Basefarm",
-   "kategori": "digital-infrastruktur-datasentre",
-   "under": "Kommersielle datasenteroperatører (colocation)",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Drifts- og datasenterleverandør (Orange Business).",
-   "id": "basefarm"
-  },
-  {
    "navn": "Skygard",
    "orgnr": "930086339",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Blandet offentlig/privat",
    "om": "Datasenter i Oslo-regionen med varmegjenvinning.",
-   "id": "skygard"
+   "id": "skygard",
+   "domene": "skygard.no"
   },
   {
    "navn": "Stargate Norway",
@@ -923,15 +836,8 @@
    "under": "Hyperscalere og skyleverandører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Har eid tomt for datasenter i Skien.",
-   "id": "google-norge"
-  },
-  {
-   "navn": "Norsk Datasenterindustri",
-   "kategori": "digital-infrastruktur-datasentre",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Bransjeforening for datasentre, del av IKT-Norge.",
-   "id": "norsk-datasenterindustri"
+   "id": "google-norge",
+   "domene": "google.no"
   },
   {
    "navn": "IVAR IKS",
@@ -949,15 +855,8 @@
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Norges største renseanlegg (Oslo, Asker, Bærum).",
-   "id": "veas"
-  },
-  {
-   "navn": "Nedre Romerike Vannverk (NRV IKS)",
-   "kategori": "vann-og-avlop",
-   "under": "Interkommunale VA-selskaper",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Drikkevann for Nedre Romerike.",
-   "id": "nedre-romerike-vannverk-nrv-iks"
+   "id": "veas",
+   "domene": "veas.nu"
   },
   {
    "navn": "Nedre Romerike Avløpsselskap (NRA IKS)",
@@ -975,7 +874,8 @@
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Drikkevann for Drammens-regionen.",
-   "id": "glitrevannverket-iks"
+   "id": "glitrevannverket-iks",
+   "domene": "glitrevannverket.no"
   },
   {
    "navn": "MOVAR IKS",
@@ -1002,7 +902,8 @@
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
    "om": "Vann, avløp og energi i Fredrikstad.",
-   "id": "frevar-kf"
+   "id": "frevar-kf",
+   "domene": "frevar.no"
   },
   {
    "navn": "Oslo kommune: Vann- og avløpsetaten",
@@ -1011,15 +912,8 @@
    "under": "Kommunale VA-etater (store byer)",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Ansvar for ny vannforsyning til Oslo (reservevann).",
-   "id": "oslo-kommune-vann-og-avlopsetaten"
-  },
-  {
-   "navn": "Bergen Vann KF",
-   "kategori": "vann-og-avlop",
-   "under": "Kommunale VA-etater (store byer)",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Vann og avløp i Bergen.",
-   "id": "bergen-vann-kf"
+   "id": "oslo-kommune-vann-og-avlopsetaten",
+   "domene": "oslo.kommune.no"
   },
   {
    "navn": "Trondheim kommune: Kommunalteknikk VA",
@@ -1055,7 +949,8 @@
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Rådgiver innen VA og infrastruktur.",
-   "id": "cowi-norge"
+   "id": "cowi-norge",
+   "domene": "cowi.no"
   },
   {
    "navn": "Multiconsult",
@@ -1064,7 +959,8 @@
    "under": "Rådgivere og leverandører",
    "eierskap": "Børsnotert",
    "om": "Rådgiver innen VA, energi og samferdsel.",
-   "id": "multiconsult"
+   "id": "multiconsult",
+   "domene": "multiconsult.no"
   },
   {
    "navn": "Asplan Viak",
@@ -1073,7 +969,8 @@
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (norsk)",
    "om": "Rådgiver innen planlegging og VA.",
-   "id": "asplan-viak"
+   "id": "asplan-viak",
+   "domene": "asplanviak.no"
   },
   {
    "navn": "Pipelife Norge",
@@ -1091,7 +988,8 @@
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Pumper og vannbehandling.",
-   "id": "xylem-norge"
+   "id": "xylem-norge",
+   "domene": "xylem.com"
   },
   {
    "navn": "Norsk Vann",
@@ -1103,21 +1001,14 @@
    "id": "norsk-vann"
   },
   {
-   "navn": "Samfunnsbedriftene",
-   "kategori": "vann-og-avlop",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Arbeidsgiver- og interesseorganisasjon for kommunalt eide selskaper.",
-   "id": "samfunnsbedriftene"
-  },
-  {
    "navn": "Nye Veier",
    "orgnr": "915488099",
    "kategori": "samferdsel-vei",
    "under": "Utbyggere og drift",
    "eierskap": "Statlig",
    "om": "Statlig utbyggingsselskap for store veiprosjekter.",
-   "id": "nye-veier"
+   "id": "nye-veier",
+   "domene": "nyeveier.no"
   },
   {
    "navn": "Mesta",
@@ -1135,7 +1026,8 @@
    "under": "Entreprenører (anlegg)",
    "eierskap": "Børsnotert",
    "om": "Stor bygg- og anleggsentreprenør.",
-   "id": "veidekke"
+   "id": "veidekke",
+   "domene": "veidekke.no"
   },
   {
    "navn": "AF Gruppen",
@@ -1153,7 +1045,8 @@
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (utenlandsk)",
    "om": "Bygg- og anleggsentreprenør.",
-   "id": "skanska-norge"
+   "id": "skanska-norge",
+   "domene": "skanska.no"
   },
   {
    "navn": "Implenia Norge",
@@ -1171,7 +1064,8 @@
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (utenlandsk)",
    "om": "Anleggsentreprenør.",
-   "id": "peab-anlegg"
+   "id": "peab-anlegg",
+   "domene": "peab.no"
   },
   {
    "navn": "Hæhre Entreprenør",
@@ -1180,7 +1074,8 @@
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (norsk)",
    "om": "Stor anleggsentreprenør, mye for Nye Veier.",
-   "id": "haehre-entreprenor"
+   "id": "haehre-entreprenor",
+   "domene": "hent.no"
   },
   {
    "navn": "Leonhard Nilsen & Sønner (LNS)",
@@ -1189,15 +1084,8 @@
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (norsk)",
    "om": "Anleggsentreprenør, tunnel og gruve.",
-   "id": "leonhard-nilsen-sonner-lns"
-  },
-  {
-   "navn": "Kolo Veidekke",
-   "kategori": "samferdsel-vei",
-   "under": "Entreprenører (anlegg)",
-   "eierskap": "Privat (norsk)",
-   "om": "Asfalt og vegvedlikehold.",
-   "id": "kolo-veidekke"
+   "id": "leonhard-nilsen-sonner-lns",
+   "domene": "lns.no"
   },
   {
    "navn": "Fjellinjen",
@@ -1215,7 +1103,8 @@
    "under": "Bompenge- og betalingsselskaper",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Bompengeselskap for flere fylker på Sør- og Vestlandet.",
-   "id": "ferde"
+   "id": "ferde",
+   "domene": "ferde.no"
   },
   {
    "navn": "Vegamot",
@@ -1260,7 +1149,8 @@
    "under": "Lade- og energiinfrastruktur for transport",
    "eierskap": "Statlig",
    "om": "Ladeoperatør; del av Statkraft.",
-   "id": "mer"
+   "id": "mer",
+   "domene": "mer.eco"
   },
   {
    "navn": "Recharge",
@@ -1269,7 +1159,8 @@
    "under": "Lade- og energiinfrastruktur for transport",
    "eierskap": "Privat (utenlandsk)",
    "om": "Ladeoperatør.",
-   "id": "recharge"
+   "id": "recharge",
+   "domene": "rechargeinfra.com"
   },
   {
    "navn": "Circle K Norge",
@@ -1317,21 +1208,14 @@
    "id": "bane-nor"
   },
   {
-   "navn": "Spordrift",
-   "kategori": "samferdsel-jernbane",
-   "under": "Infrastruktur og forvaltning",
-   "eierskap": "Statlig",
-   "om": "Vedlikehold av jernbanenettet.",
-   "id": "spordrift"
-  },
-  {
    "navn": "Norske tog",
    "orgnr": "917445060",
    "kategori": "samferdsel-jernbane",
    "under": "Infrastruktur og forvaltning",
    "eierskap": "Statlig",
    "om": "Eier og anskaffer persontogmateriell.",
-   "id": "norske-tog"
+   "id": "norske-tog",
+   "domene": "norsketog.no"
   },
   {
    "navn": "Mantena",
@@ -1349,7 +1233,8 @@
    "under": "Infrastruktur og forvaltning",
    "eierskap": "Statlig",
    "om": "Nasjonal reiseplanlegger- og billettinfrastruktur.",
-   "id": "entur"
+   "id": "entur",
+   "domene": "entur.org"
   },
   {
    "navn": "Vy",
@@ -1358,7 +1243,8 @@
    "under": "Togoperatører",
    "eierskap": "Statlig",
    "om": "Største togoperatør; også buss.",
-   "id": "vy"
+   "id": "vy",
+   "domene": "vy.no"
   },
   {
    "navn": "Go-Ahead Norge",
@@ -1367,7 +1253,8 @@
    "under": "Togoperatører",
    "eierskap": "Privat (utenlandsk)",
    "om": "Togoperatør (Sørlandsbanen m.fl.).",
-   "id": "go-ahead-norge"
+   "id": "go-ahead-norge",
+   "domene": "go-aheadnordic.no"
   },
   {
    "navn": "SJ Norge",
@@ -1385,7 +1272,8 @@
    "under": "Togoperatører",
    "eierskap": "Statlig",
    "om": "Flytogtilbudet Oslo lufthavn.",
-   "id": "flytoget"
+   "id": "flytoget",
+   "domene": "flytoget.no"
   },
   {
    "navn": "CargoNet",
@@ -1395,14 +1283,6 @@
    "eierskap": "Statlig",
    "om": "Godstogoperatør.",
    "id": "cargonet"
-  },
-  {
-   "navn": "Jernbaneforum Norge",
-   "kategori": "samferdsel-jernbane",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Interesseorganisasjon for jernbane.",
-   "id": "jernbaneforum-norge"
   },
   {
    "navn": "Avinor",
@@ -1420,23 +1300,8 @@
    "under": "Lufthavner og flysikring",
    "eierskap": "Statlig",
    "om": "Lufttrafikktjeneste; datter av Avinor.",
-   "id": "avinor-flysikring"
-  },
-  {
-   "navn": "Torp Sandefjord Lufthavn",
-   "kategori": "samferdsel-luftfart",
-   "under": "Lufthavner og flysikring",
-   "eierskap": "Blandet offentlig/privat",
-   "om": "Privat drevet lufthavn.",
-   "id": "torp-sandefjord-lufthavn"
-  },
-  {
-   "navn": "Norwegian",
-   "kategori": "samferdsel-luftfart",
-   "under": "Flyselskaper og bakketjenester",
-   "eierskap": "Børsnotert",
-   "om": "Største norske flyselskap; eier Widerøe.",
-   "id": "norwegian"
+   "id": "avinor-flysikring",
+   "domene": "avinor.no"
   },
   {
    "navn": "Widerøe",
@@ -1445,7 +1310,8 @@
    "under": "Flyselskaper og bakketjenester",
    "eierskap": "Børsnotert",
    "om": "Regionalflyselskap; kritisk for kortbanenettet og FOT-ruter.",
-   "id": "wideroe"
+   "id": "wideroe",
+   "domene": "wideroe.no"
   },
   {
    "navn": "SAS Norge",
@@ -1454,7 +1320,8 @@
    "under": "Flyselskaper og bakketjenester",
    "eierskap": "Privat (utenlandsk)",
    "om": "Skandinavisk flyselskap.",
-   "id": "sas-norge"
+   "id": "sas-norge",
+   "domene": "flysas.com"
   },
   {
    "navn": "Widerøe Ground Handling (WGH)",
@@ -1466,29 +1333,14 @@
    "id": "wideroe-ground-handling-wgh"
   },
   {
-   "navn": "NHO Luftfart",
-   "kategori": "samferdsel-luftfart",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Bransjeforening for luftfart.",
-   "id": "nho-luftfart"
-  },
-  {
    "navn": "Posten Bring",
    "orgnr": "984661185",
    "kategori": "samferdsel-sjo-kystfart-og-havner",
    "under": "Godstransport og logistikk",
    "eierskap": "Statlig",
    "om": "Post og logistikk; samfunnskritisk leveranse.",
-   "id": "posten-bring"
-  },
-  {
-   "navn": "NHO Logistikk og Transport",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Bransjeforening for transport og logistikk.",
-   "id": "nho-logistikk-og-transport"
+   "id": "posten-bring",
+   "domene": "bring.no"
   },
   {
    "navn": "Ruter",
@@ -1500,21 +1352,14 @@
    "id": "ruter"
   },
   {
-   "navn": "Skyss",
-   "kategori": "samferdsel-kollektivtransport",
-   "under": "Kollektivselskaper (administrasjon)",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Kollektivtrafikk i Vestland.",
-   "id": "skyss"
-  },
-  {
    "navn": "Kolumbus",
    "orgnr": "914749360",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Kollektivselskaper (administrasjon)",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Kollektivtrafikk i Rogaland.",
-   "id": "kolumbus"
+   "id": "kolumbus",
+   "domene": "kolumbus.no"
   },
   {
    "navn": "AtB",
@@ -1526,29 +1371,14 @@
    "id": "atb"
   },
   {
-   "navn": "Brakar",
-   "kategori": "samferdsel-kollektivtransport",
-   "under": "Kollektivselskaper (administrasjon)",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Kollektivtrafikk i Buskerud.",
-   "id": "brakar"
-  },
-  {
-   "navn": "Innlandstrafikk",
-   "kategori": "samferdsel-kollektivtransport",
-   "under": "Kollektivselskaper (administrasjon)",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Kollektivtrafikk i Innlandet.",
-   "id": "innlandstrafikk"
-  },
-  {
    "navn": "Sporveien",
    "orgnr": "915070434",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Operatører",
    "eierskap": "Kommunalt/fylkeskommunalt",
    "om": "Driver T-bane og trikk i Oslo.",
-   "id": "sporveien"
+   "id": "sporveien",
+   "domene": "sporveien.com"
   },
   {
    "navn": "Vy Buss",
@@ -1557,7 +1387,8 @@
    "under": "Operatører",
    "eierskap": "Statlig",
    "om": "Bussoperatør (Vy).",
-   "id": "vy-buss"
+   "id": "vy-buss",
+   "domene": "vy.no"
   },
   {
    "navn": "Tide",
@@ -1567,30 +1398,6 @@
    "eierskap": "Privat (norsk)",
    "om": "Buss- og sjøoperatør.",
    "id": "tide"
-  },
-  {
-   "navn": "Boreal Transport",
-   "kategori": "samferdsel-kollektivtransport",
-   "under": "Operatører",
-   "eierskap": "Privat (norsk)",
-   "om": "Bussoperatør.",
-   "id": "boreal-transport"
-  },
-  {
-   "navn": "Norgesbuss",
-   "kategori": "samferdsel-kollektivtransport",
-   "under": "Operatører",
-   "eierskap": "Privat (norsk)",
-   "om": "Bussoperatør.",
-   "id": "norgesbuss"
-  },
-  {
-   "navn": "Kollektivtrafikkforeningen",
-   "kategori": "samferdsel-kollektivtransport",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Forening for fylkeskommunale kollektivselskaper.",
-   "id": "kollektivtrafikkforeningen"
   },
   {
    "navn": "Vipps MobilePay",
@@ -1611,14 +1418,6 @@
    "id": "sto-bankid-bankaxept"
   },
   {
-   "navn": "Nets / Nexi Norge",
-   "kategori": "finansiell-infrastruktur-forslag",
-   "under": "Betaling og identitet",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Betalingsinfrastruktur og oppgjør.",
-   "id": "nets-nexi-norge"
-  },
-  {
    "navn": "Bits",
    "orgnr": "916960190",
    "kategori": "finansiell-infrastruktur-forslag",
@@ -1634,23 +1433,8 @@
    "under": "Markedsplasser og oppgjør",
    "eierskap": "Privat (utenlandsk)",
    "om": "Norges børs.",
-   "id": "euronext-oslo-bors"
-  },
-  {
-   "navn": "Euronext Securities Oslo",
-   "kategori": "finansiell-infrastruktur-forslag",
-   "under": "Markedsplasser og oppgjør",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Verdipapirsentral (tidl. VPS).",
-   "id": "euronext-securities-oslo"
-  },
-  {
-   "navn": "Finans Norge",
-   "kategori": "finansiell-infrastruktur-forslag",
-   "under": "Bransjeorganisasjoner",
-   "eierskap": "Organisasjon",
-   "om": "Interesseorganisasjon for finansnæringen.",
-   "id": "finans-norge"
+   "id": "euronext-oslo-bors",
+   "domene": "euronext.com"
   },
   {
    "navn": "mnemonic",
@@ -1677,7 +1461,8 @@
    "under": "Digital sikkerhet",
    "eierskap": "Privat (utenlandsk)",
    "om": "Sikkerhetsselskap.",
-   "id": "orange-cyberdefense-norge"
+   "id": "orange-cyberdefense-norge",
+   "domene": "orangecyberdefense.com"
   },
   {
    "navn": "Securitas Norge",
@@ -1686,7 +1471,8 @@
    "under": "Fysisk sikring",
    "eierskap": "Privat (utenlandsk)",
    "om": "Vakt og sikring, bl.a. kritiske anlegg.",
-   "id": "securitas-norge"
+   "id": "securitas-norge",
+   "domene": "securitas.no"
   },
   {
    "navn": "Avarn Security",

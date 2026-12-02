@@ -68,7 +68,7 @@ const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[2].under } as 
 const FANER_MARITIM = [
   { id: 'oversikt', navn: 'Oversikt', under: FANER[0].under },
   politikk,
-  { id: 'marked', navn: 'Marked', under: [] },
+  { id: 'marked', navn: 'Marked', under: [{ id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] }] },
   { id: 'kunder', navn: 'Kunder', under: [{ id: 'pitch', navn: 'Pitch' }, { id: 'moter', navn: 'Møter' }, { id: 'kontakter', navn: 'Kontaktinfo' }] },
 ] as const;
 const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[3]] as const;
@@ -389,7 +389,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('komite') && <Komite />}
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && <Etater />}
-          {sektor !== 'helse' && hoved === 'marked' && <MarkedSektor />}
+          {sektor !== 'helse' && hoved === 'marked' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
           {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}

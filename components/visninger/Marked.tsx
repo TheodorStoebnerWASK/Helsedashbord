@@ -16,7 +16,7 @@ const mill = (n?: number | null) => (n == null ? '–' : `${(n / 1e6).toLocaleSt
 const regex = (s?: string) => { try { return s ? new RegExp(s, 'i') : null; } catch { return null; } };
 const EMA_NAVN: Record<EmaHendelse['type'], string> = { opinion: 'Positiv CHMP-opinion', godkjent: 'Markedsføringstillatelse', avslag: 'Avslag', trukket: 'Søknad trukket' };
 
-function Logo({ s, str = 40 }: { s: Selskap; str?: number }) {
+export function Logo({ s, str = 40 }: { s: Selskap; str?: number }) {
   const [feil, setFeil] = useState(false);
   const init = s.navn.replace(/\(.*?\)/g, '').split(/\s+/).filter((w) => /^[A-ZÆØÅ0-9]/i.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   if (s.logo && !feil) return <img className="logo" src={s.logo} alt="" width={str} height={str} onError={() => setFeil(true)} />;

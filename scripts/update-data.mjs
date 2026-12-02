@@ -407,10 +407,10 @@ if (!ER_HELSE) {
   try {
     const cfg = await lesJson(ROT + 'config/' + SEKTOR + '/selskaper.json', { kategorier: [], selskaper: [] });
     const gammel = await lesJson(markedFil, { selskaper: [] });
-    const cache = Object.fromEntries((gammel.selskaper || []).map((s) => [s.id, s]));
+    const cache = Object.fromEntries((gammel.selskaper || []).map((s) => [s.orgnr, s]));
     const med = cfg.selskaper.filter((s) => s.orgnr);
-    const hentet = await hentSelskaper({ sektorer: [{ id: '', selskaper: med }] }, cache, { rot: ROT, logg, logoer: false, nokkel: (s) => s.id });
-    const FELT = ['id', 'orgnr', 'offisieltNavn', 'ansatte', 'form', 'bransje', 'kommune', 'stiftet', 'hjemmeside', 'slettet', 'ledelse', 'regnskap', 'omsetningNok'];
+    const hentet = await hentSelskaper({ sektorer: [{ id: '', selskaper: med }] }, cache, { rot: ROT, logg, lmiLogoer: false, nokkel: (s) => s.orgnr });
+    const FELT = ['id', 'orgnr', 'offisieltNavn', 'ansatte', 'form', 'bransje', 'kommune', 'stiftet', 'hjemmeside', 'slettet', 'ledelse', 'regnskap', 'omsetningNok', 'logo'];
     const selskaper = hentet.map((x) => Object.fromEntries(FELT.filter((f) => x[f] != null).map((f) => [f, x[f]])));
     await writeFile(markedFil, JSON.stringify({ oppdatert: new Date().toISOString(), selskaper }));
   } catch (e) { logg(`ADVARSEL: selskaper feilet (${e.message})`); }
