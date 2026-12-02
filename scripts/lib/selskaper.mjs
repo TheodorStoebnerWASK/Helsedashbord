@@ -27,9 +27,9 @@ function lesRegnskap(r) {
 }
 
 /** «www.firma.no/om» → «firma.no» */
-const domeneFra = (h) => (h ? h.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0].toLowerCase() || undefined : undefined);
+export const domeneFra = (h) => (h ? h.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0].toLowerCase() || undefined : undefined);
 
-async function hentLogo(s, dir, logg) {
+export async function hentLogo(s, dir, logg) {
   const domene = s.domene;
   if (!domene) return null;
   const fil = (ext) => `${dir}/${s.nokkel}.${ext}`;

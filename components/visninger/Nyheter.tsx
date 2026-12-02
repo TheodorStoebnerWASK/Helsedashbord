@@ -6,15 +6,19 @@ import { useLat } from './Innspill';
 import { datoKort, ukeNokkel } from '@/lib/analyse';
 import type { Nyhet, NyhetData } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
+import { api } from '@/lib/sektor';
 
 // Faste farger per kilde (samme rekkefølge som sammenligningsfargene)
 const KILDE_FARGE: Record<string, string> = {
   dagensmedisin: '#2F86B8', medwatch: '#E5402A', healthtalk: '#2E9E6E', dmp: '#DDA21A', sykehusinnkjop: '#8A5AB0', nyemetoder: '#B5651D', ema: '#7D7A74',
 };
+const FARGER = ['#2F86B8', '#E5402A', '#2E9E6E', '#DDA21A', '#8A5AB0', '#B5651D', '#3D99C7', '#C2185B', '#5D8C3A', '#7D7A74'];
+/** Fargen til en kilde: faste farger for helse, ellers etter rekkefølgen i kildelisten. */
+export const kildeFarge = (id: string, kilder?: { id: string }[]) => KILDE_FARGE[id] || FARGER[Math.max(0, (kilder || []).findIndex((k) => k.id === id)) % FARGER.length];
 export type NyhetMedUrl = Nyhet & { url: string };
 
 export function useNyheter() {
-  const { data, feil } = useLat<NyhetData>('/api/nyheter');
+  const { data, feil } = useLat<NyhetData>(api('nyheter'));
   const liste = useMemo(() => Object.entries(data || {}).map(([url, n]) => ({ ...n, url })).sort((a, b) => b.d.localeCompare(a.d)), [data]);
   return { liste, lastet: !!data, feil };
 }
@@ -25,7 +29,7 @@ export function NyhetRad({ n, ekstra }: { n: NyhetMedUrl; ekstra?: React.ReactNo
   return (
     <li className={`element${n.se ? ' stor' : ''}`}>
       <div className="element-meta">
-        <span className="type"><i className="prikk" style={{ background: KILDE_FARGE[n.k] || '#7D7A74' }} /> {kilde}</span>
+        <span className="type"><i className="prikk" style={{ background: kildeFarge(n.k, data.nyhetskilder) }} /> {kilde}</span>
         <time>{datoKort(n.d)}</time>
         {n.se && <span className="flagg">▲ Stor endring</span>}
       </div>
@@ -36,7 +40,7 @@ export function NyhetRad({ n, ekstra }: { n: NyhetMedUrl; ekstra?: React.ReactNo
           {n.kat && <KategoriMerke id={n.kat} />}
           {n.tem?.filter((t) => t !== 'annet').map((t) => <button key={t} className="tema-merke" onClick={() => visTema(t)}>{temaNavn(t)}</button>)}
           {n.und?.map((u) => <button key={u} className="tema-merke under" onClick={() => visTema(u)}>› {undertemaNavn(u)}</button>)}
-          {n.s && n.k === 'medwatch' && <span className="stikkord">{n.s}</span>}
+          {n.s && n.k !== 'dagensmedisin' && n.k !== 'healthtalk' && <span className="stikkord">{n.s}</span>}
         </div>
         {ekstra}
       </div>
@@ -66,9 +70,9 @@ export function Nyheter() {
     const aktive = kilder.filter((k) => (!valgte.length || valgte.includes(k.id)) && liste.some((n) => n.k === k.id));
     return {
       id: 'nyheter-uke', tittel: 'Saker per uke', undertittel: 'Fordelt på kilde, siste 26 uker', form: 'stolpe', stablet: true,
-      kilde: 'Kilde: Dagens Medisin, Medwatch, HealthTalk, DMP, Sykehusinnkjøp og EMA. Bearbeidet av Wergeland Apenes.',
+      kilde: `Kilde: ${kilder.map((k) => k.navn).join(', ')}. Bearbeidet av Wergeland Apenes.`,
       kategorier: uker.map((u) => u.replace(/^\d{4}-U/, 'uke ')),
-      serier: aktive.map((k) => ({ navn: k.navn, farge: KILDE_FARGE[k.id], data: uker.map((u) => liste.filter((n) => n.k === k.id && ukeNokkel(n.d) === u).length) })),
+      serier: aktive.map((k) => ({ navn: k.navn, farge: kildeFarge(k.id, kilder), data: uker.map((u) => liste.filter((n) => n.k === k.id && ukeNokkel(n.d) === u).length) })),
     };
   }, [liste, kilder, valgte]);
 
@@ -96,7 +100,7 @@ export function Nyheter() {
   return (
     <>
       <div className="lokale-filtre">
-        <Chips valg={kilder.filter((k) => liste.some((n) => n.k === k.id)).map((k) => ({ id: k.id, navn: k.navn }))} valgt={valgte} sett={setValgte} farge={(id) => KILDE_FARGE[id]} />
+        <Chips valg={kilder.filter((k) => liste.some((n) => n.k === k.id)).map((k) => ({ id: k.id, navn: k.navn }))} valgt={valgte} sett={setValgte} farge={(id) => kildeFarge(id, kilder)} />
         <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={[{ id: '7', navn: '7 dager' }, { id: '30', navn: '30 dager' }, { id: '180', navn: '6 måneder' }]} />
         <label className="bryter"><input type="checkbox" checked={kunEndring} onChange={(e) => setKunEndring(e.target.checked)} /> Kun store endringer</label>
       </div>

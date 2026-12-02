@@ -776,3 +776,34 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .panel .felt textarea { font: var(--type-body-sm); width: 100%; padding: 8px 10px; border: 1px solid var(--border-hairline); background: var(--surface-card); }
 .tabell .hoyre { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .marked-om { display: block; max-width: 46ch; margin-top: 2px; }
+
+/* Teamet i forsidefeltet */
+.hero-indre { display: flex; gap: var(--space-8); align-items: center; justify-content: space-between; }
+.hero-tekstdel { flex: 1 1 auto; min-width: 0; }
+.hero-team { flex: 0 0 auto; max-width: 420px; }
+.hero-team ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-5); }
+.hero-team li { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 104px; text-align: center; font: var(--type-body-sm); color: var(--text-secondary); line-height: 1.3; }
+.hero-team img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--surface, #fff), 0 0 0 4px var(--wa-blue); }
+@media (max-width: 900px) { .hero-indre { flex-direction: column; align-items: flex-start; } .hero-team { max-width: none; } .hero-team li { width: 84px; } .hero-team img { width: 72px; height: 72px; } }
+
+/* Etatoversikten: én rad per etat */
+.etat-grupper { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.etat-grupper button { border: 1px solid var(--border, #d8d4cc); background: var(--surface, #fff); padding: 6px 12px; font: var(--type-body-sm); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.etat-grupper button.valgt { background: var(--text-primary, #111); color: var(--surface, #fff); border-color: var(--text-primary, #111); }
+.etat-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.etat-rad { display: grid; grid-template-columns: 56px minmax(0, 1fr) 240px 120px; gap: var(--space-4); align-items: center; background: var(--surface, #fff); border: 1px solid var(--border, #e4e0d8); border-left: 4px solid var(--etat); padding: var(--space-3) var(--space-4); }
+.etat-logo { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; }
+.etat-logo img { max-width: 44px; max-height: 44px; object-fit: contain; }
+.etat-merke { width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--etat) 14%, transparent); color: var(--etat); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+.etat-hoved h3 { margin: 0; font: var(--type-heading-sm, 600 1.05rem/1.3 inherit); }
+.etat-hoved h3 a { color: inherit; text-decoration: none; }
+.etat-hoved h3 a:hover { text-decoration: underline; }
+.etat-hoved .eyebrow { margin: 2px 0 4px; }
+.etat-rolle { margin: 0; font: var(--type-body-sm); color: var(--text-secondary); }
+.etat-ledelse p { margin: 0 0 4px; display: flex; flex-direction: column; font: var(--type-body-sm); }
+.etat-ledelse .eyebrow { font-size: 10px; }
+.etat-omtale { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.etat-omtale b { font: var(--type-display-3, 600 1.6rem/1 inherit); color: var(--etat); }
+.etat-stolpe { width: 100%; height: 4px; background: var(--border, #e4e0d8); }
+.etat-stolpe i { display: block; height: 100%; background: var(--etat); }
+@media (max-width: 900px) { .etat-rad { grid-template-columns: 48px minmax(0, 1fr); } .etat-ledelse, .etat-omtale { grid-column: 2; align-items: flex-start; } .etat-omtale { flex-direction: row; align-items: center; gap: var(--space-2); } .etat-stolpe { width: 80px; } }

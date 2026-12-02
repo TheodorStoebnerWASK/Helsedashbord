@@ -5,7 +5,7 @@
 import { XMLParser } from 'fast-xml-parser';
 import { hentTekst, lesMeta, parallell, isoDato, renTekst } from './nett.mjs';
 
-const xml = new XMLParser({ ignoreAttributes: true });
+const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '' });
 
 export const KILDER = [
   {
@@ -48,21 +48,57 @@ export const KILDER = [
   },
 ];
 
-/** Artikler fra et sitemap, nyest endret først. */
+const rss = (u) => async () => rssItems(await hentTekst(u));
+
+// WA Maritim: fiskeri, havbruk og skipsfart. «filtrer» betyr at bare saker som treffer temaene i dashbordet tas med.
+export const KILDER_MARITIM = [
+  { id: 'fiskeribladet', navn: 'Fiskeribladet', type: 'medie', finn: () => fraSitemap('https://www.fiskeribladet.no/sitemap/news.xml', /fiskeribladet\.no\/.+\/2-1-\d+/) },
+  { id: 'intrafish', navn: 'IntraFish', type: 'medie', finn: () => fraSitemap('https://www.intrafish.no/sitemap/news.xml', /intrafish\.no\/.+\/2-1-\d+/) },
+  { id: 'ilaks', navn: 'iLaks', type: 'medie', finn: rss('https://ilaks.no/feed/') },
+  { id: 'kyst', navn: 'Kyst.no / Norsk Fiskeoppdrett', type: 'medie', finn: () => fraSitemap('https://www.kyst.no/sitemap.xml', /kyst\.no\/[a-z0-9-]+\/[a-z0-9-]+\/\d{5,}$/) },
+  { id: 'kystogfjord', navn: 'Kyst og Fjord', type: 'medie', finn: rss('https://www.kystogfjord.no/rss') },
+  { id: 'skipsrevyen', navn: 'Skipsrevyen', type: 'medie', finn: () => fraSitemap('https://www.skipsrevyen.no/sitemap.xml', /skipsrevyen\.no\/[a-z0-9-]+\/[a-z0-9-]+\/\d{5,}$/) },
+  { id: 'tradewinds', navn: 'TradeWinds', type: 'medie', finn: () => fraSitemap('https://www.tradewindsnews.com/sitemap/news.xml', /tradewindsnews\.com\/.+\/2-1-\d+/) },
+];
+
+// WA Kritisk infrastruktur: energi, samferdsel, bygg og anlegg, digital infrastruktur og kommunene
+export const KILDER_KRITISK = [
+  { id: 'europower', navn: 'Europower', type: 'medie', finn: () => fraSitemap('https://www.europower.no/sitemap/news.xml', /europower\.no\/.+\/2-1-\d+/) },
+  { id: 'energiteknikk', navn: 'Energiteknikk', type: 'medie', finn: rss('https://energiteknikk.net/feed/') },
+  { id: 'energiogklima', navn: 'Energi og Klima', type: 'medie', finn: rss('https://www.energiogklima.no/feed/') },
+  { id: 'tu', navn: 'Teknisk Ukeblad', type: 'medie', filtrer: true, finn: rss('https://www.tu.no/rss') },
+  { id: 'digi', navn: 'Digi.no', type: 'medie', filtrer: true, finn: rss('https://www.digi.no/rss') },
+  { id: 'bygg', navn: 'Byggeindustrien', type: 'medie', filtrer: true, finn: () => fraSitemap('https://www.bygg.no/sitemap.xml', /bygg\.no\/[a-z0-9-]+\/\d{5,}$/) },
+  { id: 'kommunalrapport', navn: 'Kommunal Rapport', type: 'medie', filtrer: true, finn: () => fraSitemap('https://www.kommunal-rapport.no/sitemap.xml', /kommunal-rapport\.no\/[a-z0-9-]+\/[a-z0-9-]+\/\d{5,}$/) },
+];
+export const KILDER_PER_SEKTOR = { maritim: KILDER_MARITIM, kritisk: KILDER_KRITISK };
+
+/** Artikler fra et sitemap, nyest endret først. Nyhetssitemaps har også tittel og publiseringsdato. */
 async function fraSitemap(url, filter) {
   const t = await hentTekst(url);
   return [...t.matchAll(/<url>([\s\S]*?)<\/url>/g)]
-    .map((m) => ({ url: (/<loc>([^<]+)<\/loc>/.exec(m[1])?.[1] || '').trim(), endret: /<lastmod>([^<]+)<\/lastmod>/.exec(m[1])?.[1] || '' }))
+    .map((m) => {
+      const x = m[1];
+      const tittel = renTekst(/<news:title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/news:title>/.exec(x)?.[1] || '');
+      const dato = /<news:publication_date>([^<]+)</.exec(x)?.[1] || '';
+      return {
+        url: (/<loc>([^<]+)<\/loc>/.exec(x)?.[1] || '').trim(), endret: dato || /<lastmod>([^<]+)<\/lastmod>/.exec(x)?.[1] || '',
+        meta: tittel && dato ? { tittel, ingress: '', dato } : undefined,
+      };
+    })
     .filter((x) => filter.test(x.url))
     .sort((a, b) => b.endret.localeCompare(a.endret));
 }
 
+const txt = (v) => (v && typeof v === 'object' ? v['#text'] ?? '' : v ?? '');
 function rssItems(tekst) {
-  let items = xml.parse(tekst.replace(/^﻿/, '')).rss?.channel?.item || [];
+  const p = xml.parse(tekst.replace(/^\uFEFF/, ''));
+  let items = p.rss?.channel?.item || p.feed?.entry || [];
   if (!Array.isArray(items)) items = [items];
   return items.map((it) => ({
-    url: String(it.link || '').trim(), meta: { tittel: renTekst(it.title), ingress: renTekst(it.description).slice(0, 400), dato: it.pubDate || it['dc:date'] || '' },
-  })).filter((x) => x.url);
+    url: String((Array.isArray(it.link) ? it.link[0]?.href : typeof it.link === 'object' ? it.link?.href || txt(it.link) : it.link) || txt(it.id) || txt(it.guid) || '').trim(),
+    meta: { tittel: renTekst(txt(it.title)), ingress: renTekst(txt(it.description || it.summary || '')).slice(0, 400), dato: txt(it.pubDate || it['dc:date'] || it.published || it.updated) },
+  })).filter((x) => x.url.startsWith('http'));
 }
 
 async function lenkerFraSider(base, sider, rx) {
@@ -83,10 +119,10 @@ async function lenkerFraSider(base, sider, rx) {
  * Oppdaterer cache (url → artikkel) med nye artikler fra alle kilder.
  * maksPerKilde begrenser antall artikkelsider som leses per kjøring, så første kjøring ikke tar for lang tid.
  */
-export async function hentNyheter(cache, { logg = console.log, dager = 180, maksPerKilde = 250, klassifiser } = {}) {
+export async function hentNyheter(cache, { logg = console.log, dager = 180, maksPerKilde = 250, klassifiser, kilder = KILDER } = {}) {
   const grense = new Date(Date.now() - dager * 86400000).toISOString();
   const status = {};
-  for (const k of KILDER) {
+  for (const k of kilder) {
     let funnet = [];
     try { funnet = await k.finn(); } catch (e) { status[k.id] = { ok: false, feil: e.message.slice(0, 120) }; logg(`Nyheter ${k.navn}: kunne ikke hentes (${e.message.slice(0, 80)})`); continue; }
     const nye = funnet.filter((f) => !cache[f.url] && (!f.endret || f.endret >= grense)).slice(0, maksPerKilde);
@@ -94,7 +130,7 @@ export async function hentNyheter(cache, { logg = console.log, dager = 180, maks
     await parallell(nye, 4, async (f) => {
       try {
         const m = f.meta?.tittel ? f.meta : lesMeta(await hentTekst(f.url, { forsøk: 1 }));
-        let tittel = (m.tittel || '').replace(/\s*[|–-]\s*(Dagens Medisin|MedWatch|HealthTalk|DMP)$/i, '').trim();
+        let tittel = (m.tittel || '').replace(/\s*[|–-]\s*(Dagens Medisin|MedWatch|HealthTalk|DMP|Fiskeribladet|IntraFish|iLaks|Kyst\.no|Europower|TU\.no|Teknisk Ukeblad|Digi\.no|Byggeindustrien|Kommunal Rapport|TradeWinds|Skipsrevyen|Energiteknikk)$/i, '').trim();
         const pluss = /^\(\+\)\s*/.test(tittel);
         tittel = tittel.replace(/^\(\+\)\s*/, '');
         const dato = isoDato(m.dato) || isoDato(f.endret);
@@ -108,5 +144,8 @@ export async function hentNyheter(cache, { logg = console.log, dager = 180, maks
   }
   for (const [url, a] of Object.entries(cache)) if (a.d < grense) delete cache[url];
   if (klassifiser) for (const a of Object.values(cache)) Object.assign(a, klassifiser(a));
+  // Brede medier (TU, Digi, Kommunal Rapport …): behold bare saker som treffer temaene i dashbordet
+  const brede = new Set(kilder.filter((k) => k.filtrer).map((k) => k.id));
+  if (klassifiser && brede.size) for (const [url, a] of Object.entries(cache)) if (brede.has(a.k) && (!a.tem?.length || a.tem.every((t) => t === 'annet'))) delete cache[url];
   return status;
 }

@@ -1,10 +1,11 @@
 // Portretter av politisk ledelse for WA Maritim og WA Kritisk infrastruktur, lagret i public/ledelse/.
 // 1) Stortingets personbilde for statsråder som er stortingsrepresentanter (navnet finnes i personregisteret).
-// 2) Ellers bildet (og:image) fra personens side på regjeringen.no, funnet via lenken på departementssiden.
+// 2) Ellers portrettet fra personens artikkel på norsk Wikipedia (Wikimedia Commons, fritt lisensiert).
+// 3) Til sist bildet (og:image) fra personens side på regjeringen.no (stenger ofte for automatisk henting).
 // Et bilde hentes bare én gang; eksisterende filer røres ikke.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
-const UA = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' };
+const UA = { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' };
 export const filnavn = (navn) => navn.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
 
 async function lagre(url, fil) {
@@ -14,6 +15,14 @@ async function lagre(url, fil) {
   if (buf.length < 2000) return false;
   writeFileSync(fil, buf);
   return true;
+}
+
+async function fraWikipedia(navn) {
+  const u = `https://no.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(navn)}&prop=pageimages&piprop=thumbnail&pithumbsize=400&format=json&formatversion=2&redirects=1`;
+  const r = await fetch(u, { headers: { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' }, signal: AbortSignal.timeout(30000) });
+  if (!r.ok) return null;
+  const side = (await r.json()).query?.pages?.[0];
+  return side?.thumbnail?.source || null;
 }
 
 async function fraRegjeringen(p, depUrl) {
@@ -40,7 +49,11 @@ export async function hentLedelseBilder(ledelse, personer, { rot, logg = console
         const id = perNavn.get(p.navn);
         let ok = id && await lagre(`https://data.stortinget.no/eksport/personbilde?personid=${encodeURIComponent(id)}&storrelse=stort&erstatningsbilde=false`, `${dir}/${fil}`);
         if (!ok) {
-          const url = await fraRegjeringen(p, p.dep || ledelse.kilde);
+          const url = await fraWikipedia(p.navn).catch(() => null);
+          ok = url && await lagre(url, `${dir}/${fil}`);
+        }
+        if (!ok) {
+          const url = await fraRegjeringen(p, p.dep || ledelse.kilde).catch(() => null);
           ok = url && await lagre(url, `${dir}/${fil}`);
         }
         logg(`Bilde ${p.navn}: ${ok ? 'hentet' : 'ikke funnet'}`);

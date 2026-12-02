@@ -9,10 +9,11 @@ import { lagRegler, regelKlassifiser, kiKlassifiser, hashTekst, finnUndertemaer 
 import { hentVoteringer } from './lib/voteringer.mjs';
 import { hentInnspill } from './lib/innspill.mjs';
 import { hentDebatter } from './lib/debatter.mjs';
-import { hentNyheter, KILDER as NYHETSKILDER } from './lib/nyheter.mjs';
+import { hentNyheter, KILDER as NYHETSKILDER, KILDER_PER_SEKTOR } from './lib/nyheter.mjs';
 import { hentEma, hentNyeMetoder, byggMetoder, hentMoteplan, hentBlaresept } from './lib/access.mjs';
 import { hentSelskaper } from './lib/selskaper.mjs';
 import { hentLedelseBilder } from './lib/ledelseBilder.mjs';
+import { hentEtater } from './lib/etater.mjs';
 import { SEKTORER } from './lib/sektorer.mjs';
 import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
 
@@ -215,7 +216,7 @@ for (const [guid, r] of Object.entries(arkiv)) {
   kandidater.push({
     id: `regjering-${guid}`, type: 'regjering', typeNavn: `Regjeringen: ${r.type}`, tittel: r.tittel, direkte: true,
     ekstra: r.beskrivelse, kontekst: r.beskrivelse,
-    data: rens({ sesjon: sesjonFor(r.dato), dato: r.dato, url: r.lenke, dokType: r.type, beskrivelse: r.beskrivelse }),
+    data: rens({ sesjon: sesjonFor(r.dato), dato: r.dato, url: r.lenke, dokType: r.type, beskrivelse: r.beskrivelse, dep: DEP_EIERE.length > 1 ? r.dep : undefined }),
   });
 }
 
@@ -341,15 +342,25 @@ try {
 await writeFile(debattFil, JSON.stringify(debatter));
 
 
-// ---------- Nyhetsstrøm (Dagens Medisin, Medwatch, HealthTalk, DMP, Sykehusinnkjøp, EMA) ----------
-// Nyheter, Access og Marked (Brønnøysund og studier) gjelder bare WA Helse.
+// ---------- Etatene: leder, ansatte og logo fra Brønnøysund og nettstedene ----------
+{
+  const etatCfg = await lesJson(`${ROT}config/${ER_HELSE ? '' : SEKTOR + '/'}etater.json`, { etater: [] });
+  const etatFil = DATA + 'etater.json';
+  try { await writeFile(etatFil, JSON.stringify(await hentEtater(etatCfg.etater, { rot: ROT, logg, gammel: await lesJson(etatFil, {}) }))); }
+  catch (e) { logg(`ADVARSEL: etater feilet (${e.message})`); }
+}
+
+// ---------- Nyhetsstrøm: helse (Dagens Medisin, Medwatch, HealthTalk, DMP, Sykehusinnkjøp, EMA) og fagmediene for maritim og kritisk ----------
+const NYHETSKILDER_AKTIV = ER_HELSE ? NYHETSKILDER : KILDER_PER_SEKTOR[SEKTOR] || [];
 let nyhetStatus = {};
-if (ER_HELSE) {
+{
 const nyhetFil = DATA + 'nyheter.json';
 const nyheter = await lesJson(nyhetFil, {});
 try {
   nyhetStatus = await hentNyheter(nyheter, {
     logg,
+    kilder: NYHETSKILDER_AKTIV,
+    ...(ER_HELSE ? {} : { dager: 120, maksPerKilde: 120 }),
     klassifiser: (a) => {
       const k = regelKlassifiser({ tittel: a.t, ekstra: a.i, type: 'nyhet' }, regler, kategoriAv);
       const und = k.temaer[0] !== 'annet' ? finnUndertemaer({ tittel: a.t, ekstra: a.i }, k.temaer, regler) : [];
@@ -358,7 +369,10 @@ try {
   });
 } catch (e) { logg(`ADVARSEL: nyheter feilet (${e.message})`); }
 await writeFile(nyhetFil, JSON.stringify(nyheter));
+}
 
+// Access og Marked (Brønnøysund og studier) gjelder bare WA Helse.
+if (ER_HELSE) {
 // ---------- Access: EMA, Bestillerforum, Beslutningsforum ----------
 const accessFil = DATA + 'access.json';
 const access = await lesJson(accessFil, {});
@@ -485,7 +499,7 @@ const ut = {
   voteringer,
   kalender: { salen },
   overvaking: overvaking.lister,
-  nyhetskilder: (ER_HELSE ? NYHETSKILDER : []).map(({ id, navn, type }) => ({ id, navn, type, status: nyhetStatus[id] })),
+  nyhetskilder: NYHETSKILDER_AKTIV.map(({ id, navn, type }) => ({ id, navn, type, status: nyhetStatus[id] })),
   hod: { personer: hod.personer, kilde: hod.kilde, sistKontrollert: hod.sistKontrollert },
   personer: personerUt,
   elementer,

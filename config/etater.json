@@ -5,31 +5,36 @@
    "navn": "Helse- og omsorgsdepartementet",
    "type": "Departement",
    "rolle": "Helse- og omsorgspolitikken, legemiddelpolitikken og eierskapet til de regionale helseforetakene.",
-   "url": "https://www.regjeringen.no/no/dep/hod/id421/"
+   "url": "https://www.regjeringen.no/no/dep/hod/id421/",
+   "orgnr": "983887406"
   },
   {
    "navn": "Helsedirektoratet",
    "type": "Direktorat",
    "rolle": "Iverksetter helsepolitikken, nasjonale retningslinjer og e-helse.",
-   "url": "https://www.helsedirektoratet.no"
+   "url": "https://www.helsedirektoratet.no",
+   "orgnr": "983544622"
   },
   {
    "navn": "Direktoratet for medisinske produkter (DMP)",
    "type": "Direktorat",
    "rolle": "Godkjenning og overvåking av legemidler og medisinsk utstyr, priser og blå resept.",
-   "url": "https://www.dmp.no"
+   "url": "https://www.dmp.no",
+   "orgnr": "974761122"
   },
   {
    "navn": "Folkehelseinstituttet (FHI)",
    "type": "Institutt",
    "rolle": "Kunnskap om folkehelse, smittevern og metodevurderinger.",
-   "url": "https://www.fhi.no"
+   "url": "https://www.fhi.no",
+   "orgnr": "983744516"
   },
   {
    "navn": "Statens helsetilsyn",
    "type": "Tilsyn",
    "rolle": "Tilsyn med helse- og omsorgstjenestene.",
-   "url": "https://www.helsetilsynet.no"
+   "url": "https://www.helsetilsynet.no",
+   "orgnr": "974761394"
   },
   {
    "navn": "Nye metoder",
@@ -41,37 +46,44 @@
    "navn": "Sykehusinnkjøp",
    "type": "Helseforetak",
    "rolle": "Felles anskaffelser for sykehusene, også legemiddelanbud (LIS).",
-   "url": "https://www.sykehusinnkjop.no"
+   "url": "https://www.sykehusinnkjop.no",
+   "orgnr": "916879067"
   },
   {
    "navn": "De regionale helseforetakene",
    "type": "Helseforetak",
    "rolle": "Helse Sør-Øst, Helse Vest, Helse Midt-Norge og Helse Nord sørger for spesialisthelsetjenester.",
-   "url": "https://www.helse-sorost.no"
+   "url": "https://www.helse-sorost.no",
+   "orgnr": "991324968",
+   "_orgnrMerknad": "Orgnr er Helse Sør-Øst RHF, det største av de fire"
   },
   {
    "navn": "Norsk helsenett",
    "type": "Statsforetak",
    "rolle": "Nasjonal e-helseinfrastruktur og helsenettet.",
-   "url": "https://www.nhn.no"
+   "url": "https://www.nhn.no",
+   "orgnr": "994598759"
   },
   {
    "navn": "Helseklage",
    "type": "Direktorat",
    "rolle": "Klager på pasientrettigheter og pasientskadeerstatning.",
-   "url": "https://www.helseklage.no"
+   "url": "https://www.helseklage.no",
+   "orgnr": "984936966"
   },
   {
    "navn": "Direktoratet for strålevern og atomsikkerhet (DSA)",
    "type": "Direktorat",
    "rolle": "Strålevern i helsetjenesten og atomberedskap.",
-   "url": "https://www.dsa.no"
+   "url": "https://www.dsa.no",
+   "orgnr": "867668292"
   },
   {
    "navn": "Bioteknologirådet",
    "type": "Rådgivende organ",
    "rolle": "Råd om bioteknologi og genteknologi.",
-   "url": "https://www.bioteknologiradet.no"
+   "url": "https://www.bioteknologiradet.no",
+   "orgnr": "980633446"
   }
  ]
 }

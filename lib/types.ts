@@ -22,6 +22,8 @@ export interface Element {
   status?: string;
   sakType?: string;
   dokType?: string;
+  /** Departementet (regjeringen.no-eier) når dashbordet følger flere */
+  dep?: number;
   forslagstillere?: string[];
   saksordforere?: string[];
   emner?: string[];
@@ -58,7 +60,7 @@ export interface Person {
 /** Én personlig votering. p = partienes standpunkt: 1 for, -1 mot (mangler = ikke standpunkt). */
 export interface Votering { s: number; id: number; t?: string; ty: 'innstilling' | 'forslag' | 'annet'; tema?: string; p: Record<string, 1 | -1> }
 
-export interface HodPerson { navn: string; rolle: string; parti?: string; fra?: string; bilde?: string; statsraad?: boolean }
+export interface HodPerson { navn: string; rolle: string; parti?: string; fra?: string; bilde?: string; statsraad?: boolean; dep?: string; departement?: string; for?: string }
 
 export interface Kategori { id: string; navn: string; farge: string }
 export interface Tema { id: string; navn: string; kategori: string; undertemaer?: { id: string; navn: string }[] }

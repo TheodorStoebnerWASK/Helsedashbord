@@ -29,6 +29,8 @@ import { GlobalSok, type SokSide } from './GlobalSok';
 import { Etater } from './visninger/Etater';
 import { MarkedSektor } from './visninger/MarkedSektor';
 import { Anbud } from './visninger/Anbud';
+import { team } from '@/lib/team';
+import { SektorAktuelt, SektorSalg, SektorProfil } from './visninger/KunderSektor';
 import { S, settSektor, type SektorId } from '@/lib/sektor';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
@@ -68,10 +70,17 @@ const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[2].under } as 
 const FANER_MARITIM = [
   { id: 'oversikt', navn: 'Oversikt', under: FANER[0].under },
   politikk,
-  { id: 'marked', navn: 'Marked', under: [{ id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] }] },
-  { id: 'kunder', navn: 'Kunder', under: [{ id: 'pitch', navn: 'Pitch' }, { id: 'moter', navn: 'Møter' }, { id: 'kontakter', navn: 'Kontaktinfo' }] },
+  { id: 'nyheter', navn: 'Nyheter', under: [] },
+  { id: 'marked', navn: 'Marked', under: [
+    { id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
+    { id: 'kundekort', navn: 'Selskapsprofil' },
+  ] },
+  { id: 'kunder', navn: 'Kunder', under: [
+    { id: 'kundeoversikt', navn: 'Aktuelt' }, { id: 'salg', navn: 'Salgsmuligheter' },
+    { id: 'kontakter', navn: 'Kontaktinfo' }, { id: 'pitch', navn: 'Pitch' }, { id: 'moter', navn: 'Møter' },
+  ] },
 ] as const;
-const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[3]] as const;
+const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], FANER_MARITIM[3], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[4]] as const;
 type AlleFaner = typeof FANER[number] | typeof FANER_KRITISK[number];
 type Hoved = AlleFaner['id'];
 type UnderValg = AlleFaner['under'][number];
@@ -158,6 +167,10 @@ const introSektor = (): Record<string, string> => {
     pitch: 'Her ser dere hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Pitchlisten fra Excel kan importeres nederst. Alt lagres med en gang og deles med teamet.',
     moter: 'Her ser du møtene denne uken, neste uke og måneden. Legg inn nye møter her.',
     kontakter: 'Her finner du kontaktinfo for selskapene, gruppert etter kategori: navn, rolle, e-post og mobil.',
+    nyheter: 'Her kan du lese siste nytt fra fagmediene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
+    kundeoversikt: `Her ser du hva som skjer med kundene og prospektene: saker i fagmediene, omtale i Stortinget og fra departementet, høringsinnspill${s.id === 'kritisk' ? ' og anbud' : ''}. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.`,
+    salg: `Her ser du selskaper som ikke er kunder ennå, rangert etter hvor mye som skjer rundt dem: høringsinnspill, omtale i politikken${s.id === 'kritisk' ? ', anbud' : ''}, saker i fagmediene og store endringer i regnskapet.`,
+    kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, regnskap, ledelse og kontaktpersoner, hva som er aktuelt i mediene og politikken, og teamets notater.',
   };
 };
 
@@ -313,7 +326,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
         </header>
         {hoved === 'oversikt' && aktivUnder === 'sammendrag' && (
           <div className="hero">
-            <div className="innhold">
+            <div className="innhold hero-indre"><div className="hero-tekstdel">
               <p className="eyebrow">{S().komite} · Stortingsperioden {data.meta.periode.replace('-', '–')}</p>
               <h1>{S().slagord[0]}<em>{S().slagord[1]}</em></h1>
               <p className="hero-tekst">
@@ -328,6 +341,21 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                 {' '}Bruk det til å se hva som skjer, finne riktig tidspunkt å påvirke og forberede møter med kunder og politikere.
               </p>
               <p className="hero-meta">Oppdatert {datoTid(data.meta.oppdatert)}</p>
+            </div>
+            <aside className="hero-team" aria-label={`Teamet bak ${S().navn}`}>
+              <p className="eyebrow">Teamet bak {S().navn}</p>
+              <ul>
+                {team().map((p) => (
+                  <li key={p.id}>
+                    {p.bilde
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src={`/team/${p.id}.jpg`} alt="" width={84} height={84} />
+                      : <span className="avatar tom" style={{ width: 84, height: 84, fontSize: 28 }}>{p.navn.slice(0, 2)}</span>}
+                    <span>{p.fullt}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
             </div>
           </div>
         )}
@@ -389,17 +417,17 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('komite') && <Komite />}
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && <Etater />}
-          {sektor !== 'helse' && hoved === 'marked' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
+          {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
           {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
-          {vis('kundeoversikt') && <KundeOversikt />}
+          {vis('kundeoversikt') && (sektor === 'helse' ? <KundeOversikt /> : <SektorAktuelt />)}
           {vis('moter') && <KundeMoter />}
           {vis('kontakter') && <Kontaktinfo />}
           {vis('pitch') && <Pitch />}
-          {vis('salg') && <Salgsmuligheter />}
-          {vis('kundekort') && <Kundekort />}
+          {vis('salg') && (sektor === 'helse' ? <Salgsmuligheter /> : <SektorSalg />)}
+          {vis('kundekort') && (sektor === 'helse' ? <Kundekort /> : <SektorProfil />)}
           {vis('radar') && <Selskapsradar />}
           {vis('lister') && <Overvaking />}
         </main>

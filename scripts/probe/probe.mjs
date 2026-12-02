@@ -1,14 +1,16 @@
-// Midlertidig: sjekker hvordan Wikipedia lister statssekretærene. Skriver bare ut struktur.
-const get = async (u) => { try { const r = await fetch(u, { headers: { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' }, signal: AbortSignal.timeout(20000) }); return { s: r.status, t: await r.text() }; } catch (e) { return { s: 0, t: '', e: e.message }; } };
-const r = await get(`https://no.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent('Regjeringen Støre')}&prop=wikitext&format=json&formatversion=2&redirects=1`);
-const w = JSON.parse(r.t).parse?.wikitext || '';
-console.log('OVERSKRIFTER:', [...w.matchAll(/^(=+)\s*(.+?)\s*\1\s*$/gm)].map((m) => m[1].length + ':' + m[2]).join(' | '));
-const i = w.search(/^=+\s*Statssekretærer/m);
-console.log('STATSSEKRETÆRER @', i);
-if (i >= 0) {
-  const del = w.slice(i, i + 40000);
-  for (const dep of ['Nærings- og fiskeri', 'Samferdsel', 'Energi', 'Justis']) {
-    const j = del.indexOf(dep);
-    console.log(`--- ${dep} @${j}: ${del.slice(Math.max(0, j - 200), j + 2500).replace(/\n/g, ' ⏎ ')}`);
-  }
+// Midlertidig: sjekker hva Wikidata har om statssekretærer i departementene. Skriver bare ut struktur.
+const q = `SELECT ?p ?pLabel ?posLabel ?start ?bilde WHERE {
+  ?pos wdt:P279* wd:Q15991262 .
+  ?p p:P39 ?st . ?st ps:P39 ?pos ; pq:P580 ?start .
+  FILTER NOT EXISTS { ?st pq:P582 ?slutt }
+  FILTER(?start > "2021-01-01"^^xsd:dateTime)
+  OPTIONAL { ?p wdt:P18 ?bilde }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "nb,nn,en". }
+} LIMIT 300`;
+const alt = `SELECT ?pos ?posLabel WHERE { ?pos rdfs:label ?l . FILTER(LANG(?l)="nb" && STRSTARTS(?l, "statssekretær i")) SERVICE wikibase:label { bd:serviceParam wikibase:language "nb". } } LIMIT 50`;
+for (const [navn, sparql] of [['under Q15991262', q], ['posisjoner', alt]]) {
+  const r = await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`, { headers: { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)', Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(60000) }).catch((e) => ({ status: 0, text: async () => e.message }));
+  const t = await r.text();
+  console.log(`=== ${navn} ${r.status}`);
+  try { for (const b of JSON.parse(t).results.bindings) console.log(Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value]))); } catch { console.log(t.slice(0, 500)); }
 }

@@ -5,85 +5,99 @@
    "navn": "Samferdselsdepartementet",
    "type": "Departement",
    "rolle": "Vei, jernbane, luftfart, havner og kollektivtransport. Nasjonal transportplan.",
-   "url": "https://www.regjeringen.no/no/dep/sd/id791/"
+   "url": "https://www.regjeringen.no/no/dep/sd/id791/",
+   "orgnr": "972417904"
   },
   {
    "navn": "Energidepartementet",
    "type": "Departement",
    "rolle": "Kraftforsyning, strømnett, petroleum og havvind.",
-   "url": "https://www.regjeringen.no/no/dep/ed/id750/"
+   "url": "https://www.regjeringen.no/no/dep/ed/id750/",
+   "orgnr": "977161630"
   },
   {
    "navn": "Kommunal- og distriktsdepartementet",
    "type": "Departement",
    "rolle": "Kommuneøkonomi, plan- og bygningsloven og distriktspolitikk.",
-   "url": "https://www.regjeringen.no/no/dep/kdd/id504/"
+   "url": "https://www.regjeringen.no/no/dep/kdd/id504/",
+   "orgnr": "972417858"
   },
   {
    "navn": "Justis- og beredskapsdepartementet",
    "type": "Departement",
    "rolle": "Samfunnssikkerhet og beredskap, og sikkerhetsloven.",
-   "url": "https://www.regjeringen.no/no/dep/jd/id463/"
+   "url": "https://www.regjeringen.no/no/dep/jd/id463/",
+   "orgnr": "972417831"
   },
   {
    "navn": "Digitaliserings- og forvaltningsdepartementet",
    "type": "Departement",
    "rolle": "Ekom, digital infrastruktur og offentlige anskaffelser.",
-   "url": "https://www.regjeringen.no/no/dep/dfd/id2964326/"
+   "url": "https://www.regjeringen.no/no/dep/dfd/id2964326/",
+   "orgnr": "932384469"
   },
   {
    "navn": "Statens vegvesen",
    "type": "Etat",
    "rolle": "Planlegging, bygging, drift og vedlikehold av riksveiene.",
-   "url": "https://www.vegvesen.no"
+   "url": "https://www.vegvesen.no",
+   "orgnr": "971032081"
   },
   {
    "navn": "Nye Veier",
    "type": "Statsforetak",
    "rolle": "Bygger og drifter store riksveiprosjekter.",
-   "url": "https://www.nyeveier.no"
+   "url": "https://www.nyeveier.no",
+   "orgnr": "915488099"
   },
   {
    "navn": "Jernbanedirektoratet",
    "type": "Direktorat",
    "rolle": "Kjøper togtrafikk og jernbaneinfrastruktur på vegne av staten.",
-   "url": "https://www.jernbanedirektoratet.no"
+   "url": "https://www.jernbanedirektoratet.no",
+   "orgnr": "916810962"
   },
   {
    "navn": "Bane NOR",
    "type": "Statsforetak",
    "rolle": "Eier, bygger og drifter jernbanenettet.",
-   "url": "https://www.banenor.no"
+   "url": "https://www.banenor.no",
+   "orgnr": "917082308"
   },
   {
    "navn": "Statens jernbanetilsyn",
    "type": "Tilsyn",
    "rolle": "Tilsyn med sikkerheten på jernbane, trikk og T-bane.",
-   "url": "https://www.sjt.no"
+   "url": "https://www.sjt.no",
+   "orgnr": "979363974"
   },
   {
    "navn": "Avinor",
    "type": "Statlig aksjeselskap",
    "rolle": "Eier og drifter 43 statlige lufthavner og flysikringstjenesten.",
-   "url": "https://avinor.no"
+   "url": "https://avinor.no",
+   "orgnr": "985198292"
   },
   {
    "navn": "Luftfartstilsynet",
    "type": "Tilsyn",
    "rolle": "Tilsyn med sikkerheten i sivil luftfart.",
-   "url": "https://www.luftfartstilsynet.no"
+   "url": "https://www.luftfartstilsynet.no",
+   "orgnr": "981105516"
   },
   {
    "navn": "Kystverket",
    "type": "Etat",
    "rolle": "Farleder, havner, los og beredskap mot akutt forurensning.",
-   "url": "https://www.kystverket.no"
+   "url": "https://www.kystverket.no",
+   "orgnr": "874783242"
   },
   {
-   "navn": "NVE",
+   "navn": "Norges vassdrags- og energidirektorat (NVE)",
    "type": "Direktorat",
    "rolle": "Konsesjoner for kraft og nett, og forebygging av flom og skred.",
-   "url": "https://www.nve.no"
+   "url": "https://www.nve.no",
+   "orgnr": "970205039"
   },
   {
    "navn": "Reguleringsmyndigheten for energi (RME)",
@@ -95,43 +109,50 @@
    "navn": "Statnett",
    "type": "Statsforetak",
    "rolle": "Systemansvarlig for kraftsystemet og eier av transmisjonsnettet.",
-   "url": "https://www.statnett.no"
+   "url": "https://www.statnett.no",
+   "orgnr": "962986633"
   },
   {
    "navn": "Gassnova",
    "type": "Statsforetak",
    "rolle": "Statens foretak for CO2-fangst og -lagring.",
-   "url": "https://gassnova.no"
+   "url": "https://gassnova.no",
+   "orgnr": "991627626"
   },
   {
-   "navn": "DSB",
+   "navn": "Direktoratet for samfunnssikkerhet og beredskap (DSB)",
    "type": "Direktorat",
    "rolle": "Samfunnssikkerhet, beredskap og tilsyn med el-sikkerhet.",
-   "url": "https://www.dsb.no"
+   "url": "https://www.dsb.no",
+   "orgnr": "974760983"
   },
   {
    "navn": "Nasjonal sikkerhetsmyndighet (NSM)",
    "type": "Direktorat",
    "rolle": "Forebyggende nasjonal sikkerhet og digital sikkerhet.",
-   "url": "https://nsm.no"
+   "url": "https://nsm.no",
+   "orgnr": "985165262"
   },
   {
-   "navn": "Nkom",
+   "navn": "Nasjonal kommunikasjonsmyndighet (Nkom)",
    "type": "Direktorat",
    "rolle": "Tilsyn med ekom, mobil- og bredbåndsnett og registrering av datasentre.",
-   "url": "https://www.nkom.no"
+   "url": "https://www.nkom.no",
+   "orgnr": "974446871"
   },
   {
    "navn": "Mattilsynet",
    "type": "Tilsyn",
    "rolle": "Tilsyn med drikkevann og vannverk.",
-   "url": "https://www.mattilsynet.no"
+   "url": "https://www.mattilsynet.no",
+   "orgnr": "985399077"
   },
   {
    "navn": "Miljødirektoratet",
    "type": "Direktorat",
    "rolle": "Avløp, utslipp og klimatilpasning.",
-   "url": "https://www.miljodirektoratet.no"
+   "url": "https://www.miljodirektoratet.no",
+   "orgnr": "999601391"
   },
   {
    "navn": "Statsforvalteren",
@@ -143,13 +164,15 @@
    "navn": "Direktoratet for forvaltning og økonomistyring (DFØ)",
    "type": "Direktorat",
    "rolle": "Regelverk og veiledning for offentlige anskaffelser, og Doffin.",
-   "url": "https://anskaffelser.no"
+   "url": "https://anskaffelser.no",
+   "orgnr": "986252932"
   },
   {
    "navn": "Klagenemnda for offentlige anskaffelser (KOFA)",
    "type": "Klagenemnd",
    "rolle": "Behandler klager på offentlige anskaffelser.",
-   "url": "https://www.kofa.no"
+   "url": "https://www.kofa.no",
+   "orgnr": "918195548"
   }
  ]
 }
