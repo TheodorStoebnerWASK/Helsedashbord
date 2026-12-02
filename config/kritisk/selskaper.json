@@ -16,6 +16,9 @@
     },
     {
      "navn": "Fjernvarme og termisk energi"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Vannkraft, vind/havvind, kjernekraft, fjernvarme",
@@ -163,6 +166,9 @@
     },
     {
      "navn": "Flyselskaper og bakketjenester"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Lufthavner, flysikring, flyselskaper",
@@ -175,6 +181,9 @@
    "under": [
     {
      "navn": "Godstransport og logistikk"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Godstransport og logistikk. Havner, ferjer og kystrute ligger i WA Maritim.",
@@ -190,51 +199,24 @@
     },
     {
      "navn": "Operatører"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
     }
    ],
    "om": "Fylkeskommunale selskaper, operatører",
    "vinkler": "Fylkeskommunal økonomi og takster, byvekstavtaler, elektrifisering av busser",
    "myndigheter": "Samferdselsdepartementet, fylkeskommunene, storbykommunene"
-  },
-  {
-   "id": "finansiell-infrastruktur-forslag",
-   "navn": "Finansiell infrastruktur (forslag)",
-   "under": [
-    {
-     "navn": "Betaling og identitet"
-    },
-    {
-     "navn": "Markedsplasser og oppgjør"
-    }
-   ],
-   "om": "Betaling, identitet, oppgjør",
-   "vinkler": "Betalingsberedskap og kontanter, digital ID, nasjonal kontroll over betalingsløsninger",
-   "myndigheter": "Finansdepartementet, Norges Bank, Finanstilsynet"
-  },
-  {
-   "id": "sikkerhet-og-beredskap-forslag",
-   "navn": "Sikkerhet og beredskap (forslag)",
-   "under": [
-    {
-     "navn": "Digital sikkerhet"
-    },
-    {
-     "navn": "Fysisk sikring"
-    }
-   ],
-   "om": "Digital og fysisk sikring",
-   "vinkler": "Sikkerhetsloven, digitalsikkerhetsloven (NIS2), totalberedskap",
-   "myndigheter": "Justis- og beredskapsdepartementet, NSM, DSB"
   }
  ],
  "selskaper": [
   {
    "navn": "Statkraft",
-   "orgnr": "987059699",
+   "orgnr": "987059729",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Statlig",
-   "om": "Norges og Europas største produsent av fornybar kraft; vannkraft, vind, sol, fjernvarme og lading.",
+   "om": "Norges og Europas største produsent av fornybar kraft; vannkraft, vind, sol, fjernvarme og lading. Tallene gjelder Statkraft Energi AS, der kraftproduksjonen i Norge ligger.",
    "id": "statkraft"
   },
   {
@@ -1400,88 +1382,58 @@
    "id": "tide"
   },
   {
-   "navn": "Vipps MobilePay",
-   "orgnr": "918713867",
-   "kategori": "finansiell-infrastruktur-forslag",
-   "under": "Betaling og identitet",
-   "eierskap": "Privat (norsk)",
-   "om": "Mobilbetaling; bankeid.",
-   "id": "vipps-mobilepay"
-  },
-  {
-   "navn": "Stø (BankID/BankAxept)",
-   "orgnr": "927611929",
-   "kategori": "finansiell-infrastruktur-forslag",
-   "under": "Betaling og identitet",
-   "eierskap": "Privat (norsk)",
-   "om": "Driver BankID og BankAxept.",
-   "id": "sto-bankid-bankaxept"
-  },
-  {
-   "navn": "Bits",
-   "orgnr": "916960190",
-   "kategori": "finansiell-infrastruktur-forslag",
-   "under": "Betaling og identitet",
+   "navn": "Fornybar Norge",
+   "orgnr": "882818632",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Bransjeorganisasjoner",
    "eierskap": "Organisasjon",
-   "om": "Bankenes infrastrukturselskap (Finans Norge).",
-   "id": "bits"
+   "om": "Bransjeorganisasjon for fornybar energi og kraftnæringen (tidl. Energi Norge og NORWEA).",
+   "id": "fornybar-norge"
   },
   {
-   "navn": "Euronext Oslo Børs",
-   "orgnr": "983268633",
-   "kategori": "finansiell-infrastruktur-forslag",
-   "under": "Markedsplasser og oppgjør",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Norges børs.",
-   "id": "euronext-oslo-bors",
-   "domene": "euronext.com"
+   "navn": "Norwegian Air Shuttle",
+   "orgnr": "965920358",
+   "kategori": "samferdsel-luftfart",
+   "under": "Flyselskaper og bakketjenester",
+   "eierskap": "Børsnotert",
+   "om": "Flyselskap med stor innenriks- og utenriksproduksjon.",
+   "id": "norwegian-air-shuttle"
   },
   {
-   "navn": "mnemonic",
-   "orgnr": "982089549",
-   "kategori": "sikkerhet-og-beredskap-forslag",
-   "under": "Digital sikkerhet",
-   "eierskap": "Privat (norsk)",
-   "om": "Sikkerhetsselskap; mye arbeid for kritisk infrastruktur.",
-   "id": "mnemonic"
+   "navn": "NHO Luftfart",
+   "orgnr": "971481951",
+   "kategori": "samferdsel-luftfart",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for luftfarten i NHO.",
+   "id": "nho-luftfart"
   },
   {
-   "navn": "Netsecurity",
-   "orgnr": "993856886",
-   "kategori": "sikkerhet-og-beredskap-forslag",
-   "under": "Digital sikkerhet",
-   "eierskap": "Privat (norsk)",
-   "om": "Sikkerhetsselskap.",
-   "id": "netsecurity"
+   "navn": "NHO Logistikk og Transport",
+   "orgnr": "983054331",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for transport og logistikk i NHO.",
+   "id": "nho-logistikk-og-transport"
   },
   {
-   "navn": "Orange Cyberdefense Norge",
-   "orgnr": "981548280",
-   "kategori": "sikkerhet-og-beredskap-forslag",
-   "under": "Digital sikkerhet",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Sikkerhetsselskap.",
-   "id": "orange-cyberdefense-norge",
-   "domene": "orangecyberdefense.com"
+   "navn": "Brakar",
+   "orgnr": "995082454",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Kollektivselskaper (administrasjon)",
+   "eierskap": "Fylkeskommunalt",
+   "om": "Kollektivselskapet i Buskerud.",
+   "id": "brakar"
   },
   {
-   "navn": "Securitas Norge",
-   "orgnr": "920144950",
-   "kategori": "sikkerhet-og-beredskap-forslag",
-   "under": "Fysisk sikring",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Vakt og sikring, bl.a. kritiske anlegg.",
-   "id": "securitas-norge",
-   "domene": "securitas.no"
-  },
-  {
-   "navn": "Avarn Security",
-   "orgnr": "943184097",
-   "kategori": "sikkerhet-og-beredskap-forslag",
-   "under": "Fysisk sikring",
-   "eierskap": "Privat (norsk)",
-   "om": "Vakt og sikring.",
-   "id": "avarn-security"
+   "navn": "Kollektivtrafikkforeningen",
+   "orgnr": "891502052",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Samarbeidsorgan for fylkeskommunenes kollektivselskaper.",
+   "id": "kollektivtrafikkforeningen"
   }
  ]
 }

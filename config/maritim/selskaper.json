@@ -3343,6 +3343,78 @@
    "eierskap": "Privat (norsk)",
    "om": "Ferjer og hurtigbåt i Nord-Norge.",
    "id": "torghatten-nord"
+  },
+  {
+   "navn": "Norges Rederiforbund",
+   "orgnr": "971436190",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Arbeidsgiver- og interesseorganisasjon for rederier og offshoreselskaper.",
+   "id": "norges-rederiforbund"
+  },
+  {
+   "navn": "Kystrederiene",
+   "orgnr": "938275319",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for rederier i nærskipsfart og kystfart.",
+   "id": "kystrederiene"
+  },
+  {
+   "navn": "Norsk Industri",
+   "orgnr": "952151266",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Landsforening i NHO; organiserer verft og maritim leverandørindustri.",
+   "id": "norsk-industri"
+  },
+  {
+   "navn": "Norsk Sjømannsforbund",
+   "orgnr": "938709599",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Arbeidstakerorganisasjon for sjøfolk (LO).",
+   "id": "norsk-sjomannsforbund"
+  },
+  {
+   "navn": "Det norske maskinistforbund",
+   "orgnr": "970167935",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Arbeidstakerorganisasjon for maskinister og tekniske offiserer.",
+   "id": "det-norske-maskinistforbund"
+  },
+  {
+   "navn": "Norsk Sjøoffisersforbund",
+   "orgnr": "974266997",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Arbeidstakerorganisasjon for sjøoffiserer.",
+   "id": "norsk-sjooffisersforbund"
+  },
+  {
+   "navn": "Fiskebåt",
+   "orgnr": "958750595",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for havfiskeflåten.",
+   "id": "fiskebat"
+  },
+  {
+   "navn": "Norges Fiskarlag",
+   "orgnr": "938500290",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "eierskap": "Organisasjon",
+   "om": "Landsdekkende organisasjon for fiskere og fiskebåtredere.",
+   "id": "norges-fiskarlag"
   }
  ]
 }
