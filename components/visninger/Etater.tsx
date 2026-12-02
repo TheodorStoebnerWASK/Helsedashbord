@@ -33,7 +33,13 @@ const sokeord = (navn: string) => {
   return [hoved, kort].filter((x): x is string => !!x && x.length > 2);
 };
 /** Merket når logo mangler: forkortelsen i parentes, ellers forbokstavene. */
+const DEP_KORT: Record<string, string> = {
+  'Helse- og omsorgsdepartementet': 'HOD', 'Nærings- og fiskeridepartementet': 'NFD', 'Samferdselsdepartementet': 'SD', 'Energidepartementet': 'ED',
+  'Klima- og miljødepartementet': 'KLD', 'Forsvarsdepartementet': 'FD', 'Finansdepartementet': 'FIN', 'Kommunal- og distriktsdepartementet': 'KDD',
+  'Justis- og beredskapsdepartementet': 'JD', 'Digitaliserings- og forvaltningsdepartementet': 'DFD',
+};
 const merke = (navn: string) => {
+  if (DEP_KORT[navn]) return DEP_KORT[navn];
   const kort = /\(([^)]+)\)/.exec(navn)?.[1];
   if (kort && kort.length <= 5) return kort;
   const ord = navn.replace(/\(.*\)/, '').split(/[\s-]+/).filter((o) => o && !/^(og|for|i|av|til)$/i.test(o));
