@@ -44,12 +44,13 @@ jobs:
       - name: Hent og klassifiser
         run: node scripts/update-data.mjs --ki --sektor=${{ matrix.sektor }} --ki-maks=1500
         env:
+          DOFFIN_API_KEY: ${{ secrets.DOFFIN_API_KEY }} # gratis nøkkel fra Doffins utviklerportal (bare kritisk infrastruktur bruker den)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # Claude – legges inn under Settings → Secrets and variables → Actions
       - name: Lagre endringer
         run: |
           git config user.name "helsedashbord-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ public/logo/
+          git add data/ public/logo/ public/ledelse/
           if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
           git commit -m "Oppdater data (${{ matrix.sektor }}) $(date -u +'%Y-%m-%d %H:%M') UTC"
           # Hvis noen andre har lastet opp i mellomtiden: legg våre data oppå (nyeste data vinner) og prøv igjen

@@ -69,3 +69,63 @@ export async function hentAnbud({ logg = console.log, dager = 365 } = {}) {
   logg(`Anbud: ${ut.length} kunngjøringer fra TED siste ${dager} dager, ${ut.filter((a) => a.ki).length} innen kritisk infrastruktur`);
   return { oppdatert: new Date().toISOString(), kilde: 'TED (ted.europa.eu)', anbud: ut };
 }
+
+// ---------- Doffin (norske kunngjøringer, også under EØS-terskelen) ----------
+// Krever en gratis abonnementsnøkkel fra Doffins utviklerportal i miljøvariabelen DOFFIN_API_KEY (GitHub-hemmelighet).
+// Tekstene i Doffin er på norsk, så områdene matches med norske ord i tillegg.
+const DOFFIN = 'https://api.doffin.no/public/v2/search';
+const OMRADER_NO = [
+  ['Kommunikasjon og samfunnskontakt', /kommunikasjon|samfunnskontakt|\bpr\b|informasjonsarbeid|informasjonstjenest|mediehåndtering|medvirkning|interessent|omdømme/i],
+  ['Beredskap og krise', /beredskap|krisehåndtering|krisekommunikasjon|\bkrise|øvelse|risiko- og sårbarhet|\bros-analyse/i],
+  ['Markedsføring og kampanjer', /reklame|markedsføring|kampanje|merkevare|profilering|grafisk|innholdsproduksjon|film|sosiale medier/i],
+  ['Rådgivning og analyse', /rådgivning|strategi|analyse|evaluering|utredning|undersøkelse|kartlegging|endringsledelse|organisasjonsutvikling/i],
+  ['Arrangement og konferanser', /arrangement|konferanse|seminar|messe|utstilling/i],
+];
+const UTENFOR_NO = /renhold|bedriftshelse|tolk|oversett|rekrutter|vikar|juridisk|advokat|revisjon|regnskap|lønn|forsikring|trykk|arkitekt|prosjektering|byggeledelse|catering|hotell|programvareutvikling|skadedyr/i;
+const KI_ORD_NO = /\b(vei|veg|tunnel|bru|jernbane|havn|hamn|ferje|kollektiv|drikkevann|vannforsyning|avløp|strømnett|kraft|energi|fjernvarme|bredbånd|datasenter|beredskap|flom|skred|klimatilpasning|samferdsel)/i;
+const vent = (ms) => new Promise((r) => setTimeout(r, ms));
+const forstStr = (...v) => v.find((x) => typeof x === 'string' && x.trim()) || '';
+
+export async function hentDoffin({ nokkel, logg = console.log, dager = 365 } = {}) {
+  const fra = new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);
+  const sett = new Map();
+  let vist = false;
+  for (const cpv of Object.keys(CPV)) {
+    for (let side = 1; side <= 3; side++) {
+      const q = new URLSearchParams({ cpvCode: cpv, numHitsPerPage: '100', page: String(side), sortBy: 'PUBLICATION_DATE_DESC' });
+      const res = await fetch(`${DOFFIN}?${q}`, { headers: { 'Ocp-Apim-Subscription-Key': nokkel, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+      if (res.status === 429) { await vent(Number(res.headers.get('retry-after') || 60) * 1000); side--; continue; }
+      if (!res.ok) throw new Error(`Doffin svarte ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      const d = await res.json();
+      const treff = d.hits || d.results || d.notices || d.items || [];
+      if (!vist) { logg(`Doffin: svarfelter ${Object.keys(d).join(', ')}; første treff ${Object.keys(treff[0] || {}).join(', ')}`); vist = true; }
+      let gamle = 0;
+      for (const n of treff) {
+        const publisert = dato(forstStr(n.issueDate, n.publicationDate, n.published, n.publishedDate));
+        if (publisert && publisert < fra) { gamle++; continue; }
+        const id = String(n.id || n.doffinId || n.noticeId || '');
+        if (!id || sett.has(id)) continue;
+        const tittel = forstStr(n.heading, n.title, n.name).replace(/\s+/g, ' ').trim();
+        const beskrivelse = forstStr(n.description, n.shortDescription).replace(/\s+/g, ' ').trim();
+        const kjopere = (Array.isArray(n.buyer) ? n.buyer : n.buyer ? [n.buyer] : n.buyers || []).map((b) => (typeof b === 'string' ? b : b.name)).filter(Boolean);
+        const alt = `${tittel} ${beskrivelse}`;
+        const omrader = [...OMRADER_NO, ...OMRADER].filter(([, rx]) => rx.test(alt)).map(([x]) => x);
+        if (!omrader.length || UTENFOR_NO.test(tittel)) continue;
+        const ki = KI_KJOPER.exec(kjopere.join(' ')) || KI_ORD_NO.exec(alt) || KI_ORD.exec(alt);
+        const verdi = n.estimatedValue?.amount ?? n.estimatedValue ?? n.value;
+        sett.set(id, {
+          omrader: [...new Set(omrader)], id, tittel, type: /result|award|tildel/i.test(n.type || '') ? 'Tildeling' : /plan|prior|forhånd/i.test(n.type || '') ? 'Forhåndskunngjøring' : 'Kunngjøring',
+          oppdragsgiver: kjopere, sted: n.placeOfPerformance?.[0]?.name || n.locationId || undefined, publisert, frist: dato(forstStr(n.deadline, n.tenderDeadline)),
+          verdi: Number(verdi) || undefined, valuta: n.estimatedValue?.currencyCode || (verdi ? 'NOK' : undefined),
+          tjenester: [CPV[cpv]], cpv: [cpv], vinnere: [], beskrivelse: beskrivelse.slice(0, 700) || undefined,
+          url: `https://doffin.no/notices/${id}`, ki: ki ? ki[0].toLowerCase() : undefined, kilde: 'Doffin',
+        });
+      }
+      await vent(7000); // holder oss godt innenfor grensen på forespørsler per minutt
+      if (treff.length < 100 || gamle === treff.length) break;
+    }
+  }
+  const ut = [...sett.values()];
+  logg(`Anbud: ${ut.length} kunngjøringer fra Doffin siste ${dager} dager, ${ut.filter((a) => a.ki).length} innen kritisk infrastruktur`);
+  return ut;
+}

@@ -13,13 +13,15 @@
    "navn": "Terje Aasland",
    "rolle": "Energiminister",
    "parti": "A",
-   "statsraad": true
+   "statsraad": true,
+   "dep": "https://www.regjeringen.no/no/dep/ed/id750/"
   },
   {
    "navn": "Astri Aas-Hansen",
    "rolle": "Justis- og beredskapsminister",
    "parti": "A",
-   "statsraad": true
+   "statsraad": true,
+   "dep": "https://www.regjeringen.no/no/dep/jd/id463/"
   },
   {
    "navn": "Jakob Vorren",

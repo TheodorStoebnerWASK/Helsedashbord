@@ -1,5 +1,5 @@
 'use client';
-// Anbud: offentlige kunngjøringer på kommunikasjon, rådgivning, beredskap og markedsføring (fra TED).
+// Anbud: offentlige kunngjøringer på kommunikasjon, rådgivning, beredskap og markedsføring (fra Doffin og TED).
 // Kunngjøringer fra virksomheter innen kritisk infrastruktur merkes og kan vises alene.
 import { useMemo } from 'react';
 import { Segment, Stat } from '../felles';
@@ -88,7 +88,7 @@ export function Anbud() {
         </ul>
       )}
       <p className="dempet liten-tekst">
-        Kilde: {data.kilde}, oppdatert {datoKort(data.oppdatert)}. TED har anbudene over EØS-terskelverdiene og oversetter titlene til engelsk; mindre anbud som bare kunngjøres på Doffin, er ikke med ennå.
+        Kilde: {data.kilde}, oppdatert {datoKort(data.oppdatert)}. {/doffin/i.test(data.kilde) ? 'Doffin har alle norske kunngjøringer, også de mindre; TED brukes i tillegg for anbud over EØS-terskelverdiene.' : 'TED har anbudene over EØS-terskelverdiene og oversetter titlene til engelsk; mindre anbud som bare kunngjøres på Doffin, kommer med når Doffin-nøkkelen er lagt inn.'}
         «Kritisk infrastruktur» settes ut fra oppdragsgiver (for eksempel Statens vegvesen, Avinor, Statnett, VA-selskaper og havner) og ord i kunngjøringen.
       </p>
     </>

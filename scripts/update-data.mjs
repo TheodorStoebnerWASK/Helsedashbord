@@ -12,8 +12,9 @@ import { hentDebatter } from './lib/debatter.mjs';
 import { hentNyheter, KILDER as NYHETSKILDER } from './lib/nyheter.mjs';
 import { hentEma, hentNyeMetoder, byggMetoder, hentMoteplan, hentBlaresept } from './lib/access.mjs';
 import { hentSelskaper } from './lib/selskaper.mjs';
+import { hentLedelseBilder } from './lib/ledelseBilder.mjs';
 import { SEKTORER } from './lib/sektorer.mjs';
-import { hentAnbud } from './lib/anbud.mjs';
+import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
 
 const ROT = new URL('..', import.meta.url).pathname;
 // --sektor=maritim eller --sektor=kritisk henter for de andre dashbordene (standard: helse)
@@ -418,7 +419,20 @@ if (!ER_HELSE) {
 
 // ---------- Anbud (WA Kritisk infrastruktur): kommunikasjon og rådgivning fra offentlige oppdragsgivere ----------
 if (SEKTOR === 'kritisk') {
-  try { await writeFile(DATA + 'anbud.json', JSON.stringify(await hentAnbud({ logg }))); }
+  try {
+    const ted = await hentAnbud({ logg });
+    if (process.env.DOFFIN_API_KEY) {
+      try {
+        // Kunngjøringer over terskelverdi ligger i begge; behold Doffin-versjonen (norsk tekst) når tittel og oppdragsgiver er like
+        const doffin = await hentDoffin({ nokkel: process.env.DOFFIN_API_KEY, logg });
+        const nok = (a) => `${a.tittel} ${a.oppdragsgiver[0] || ''}`.toLowerCase().replace(/[^a-zæøå0-9]+/g, ' ').trim();
+        const har = new Set(doffin.map(nok));
+        ted.anbud = [...doffin, ...ted.anbud.filter((a) => !har.has(nok(a)))].sort((a, b) => (b.publisert || '').localeCompare(a.publisert || ''));
+        ted.kilde = 'Doffin og TED';
+      } catch (e) { logg(`ADVARSEL: Doffin feilet (${e.message})`); }
+    } else logg('Anbud: DOFFIN_API_KEY mangler, bruker bare TED');
+    await writeFile(DATA + 'anbud.json', JSON.stringify(ted));
+  }
   catch (e) { logg(`ADVARSEL: anbud feilet (${e.message})`); }
 }
 
@@ -455,6 +469,7 @@ const overvaking = ER_HELSE ? await lesJson(ROT + 'config/overvaking.json', { li
 
 const roller = ER_HELSE ? await lesJson(ROT + 'config/komite-roller.json', {}) : {};
 const hod = await lesJson(ROT + S.ledelse, { personer: [] });
+if (!ER_HELSE) await hentLedelseBilder(hod, personer, { rot: ROT, logg });
 // Ta bare med bilder som faktisk finnes i public/hod/ (helse) eller public/ledelse/
 for (const p of hod.personer) if (p.bilde && !existsSync(`${ROT}public/${S.bilder}/${p.bilde}`)) delete p.bilde;
 const ut = {
