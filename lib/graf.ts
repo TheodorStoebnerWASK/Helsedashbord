@@ -1,5 +1,6 @@
 // Én grafdefinisjon → ECharts (skjerm), PNG (utklippstavle/fil) og innebygd PowerPoint-graf (redigerbar i PPT).
 import type { EChartsOption } from 'echarts';
+import { S } from '@/lib/sektor';
 
 export interface Serie {
   navn: string;
@@ -280,7 +281,7 @@ export async function lagPowerPoint(specs: GrafSpec[], navn: string, medForside 
   const { default: PptxGenJS } = await import('pptxgenjs');
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_WIDE';
-  pptx.author = 'Wergeland Apenes, WA Helse';
+  pptx.author = `Wergeland Apenes, ${S().navn}`;
   pptx.title = navn;
   pptx.theme = { headFontFace: 'DM Sans', bodyFontFace: 'DM Sans Light' };
   if (medForside) {

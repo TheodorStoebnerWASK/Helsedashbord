@@ -1,0 +1,26 @@
+// De tre dashbordene. Hvert har egen komité, egne statsråder, eget departement og egen taksonomi.
+// Helse er det opprinnelige oppsettet; maritim og kritisk infrastruktur bruker samme henting med andre filtre.
+export const SEKTORER = {
+  helse: {
+    navn: 'WA Helse', data: 'data/', taksonomi: 'config/taksonomi.json', ledelse: 'config/hod-ledelse.json', bilder: 'hod',
+    komite: 'HELSEOMS', ministre: ['HHD'], depEier: 421,
+    emner: [61, 188, 62, 211, 48, 65, 63, 64, 224, 66],
+    ministerRx: /helse- og omsorgsminister/i,
+  },
+  maritim: {
+    navn: 'WA Maritim', data: 'data/maritim/', taksonomi: 'config/maritim/taksonomi.json', ledelse: 'config/maritim/ledelse.json', bilder: 'ledelse',
+    // Næringskomiteen, næringsministeren og fiskeri- og havministeren (begge i Nærings- og fiskeridepartementet)
+    komite: 'NÆRING', ministre: ['NFD', 'NFDFH'], depEier: 709,
+    // Fiskerier, havbruk, fangst, fiskeomsetning, sjøfart, sikkerhet til sjøs, havner, verftsindustri, ferger
+    emner: [8, 92, 9, 91, 143, 146, 147, 195, 111],
+    ministerRx: /næringsminister|fiskeri- og havminister/i,
+  },
+  kritisk: {
+    navn: 'WA Kritisk infrastruktur', data: 'data/kritisk/', taksonomi: 'config/kritisk/taksonomi.json', ledelse: 'config/kritisk/ledelse.json', bilder: 'ledelse',
+    // Samferdselskomiteen og samferdselsministeren; energi, vann og avløp og beredskap fanges opp med nøkkelord og emner
+    komite: 'SAM', ministre: ['SD'], depEier: 791,
+    // Samferdsel, ferger, vegvesen, jernbaner, vegtrafikk, havner, luftfart, kommunikasjonsteknologi, elektrisitet, samfunnssikkerhet
+    emner: [2, 111, 189, 107, 47, 147, 109, 179, 71, 181],
+    ministerRx: /samferdselsminister/i,
+  },
+};

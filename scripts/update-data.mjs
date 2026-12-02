@@ -12,9 +12,16 @@ import { hentDebatter } from './lib/debatter.mjs';
 import { hentNyheter, KILDER as NYHETSKILDER } from './lib/nyheter.mjs';
 import { hentEma, hentNyeMetoder, byggMetoder, hentMoteplan, hentBlaresept } from './lib/access.mjs';
 import { hentSelskaper } from './lib/selskaper.mjs';
+import { SEKTORER } from './lib/sektorer.mjs';
+import { hentAnbud } from './lib/anbud.mjs';
 
 const ROT = new URL('..', import.meta.url).pathname;
-const DATA = ROT + 'data/';
+// --sektor=maritim eller --sektor=kritisk henter for de andre dashbordene (standard: helse)
+const SEKTOR = (process.argv.find((a) => a.startsWith('--sektor=')) || '--sektor=helse').slice(9);
+const S = SEKTORER[SEKTOR];
+if (!S) throw new Error(`Ukjent sektor «${SEKTOR}»`);
+const ER_HELSE = SEKTOR === 'helse';
+const DATA = ROT + S.data;
 const API = 'https://data.stortinget.no/eksport';
 const PERIODE = '2025-2029';
 // To stortingsperioder gir sammenligningsgrunnlag: forrige (2021–2025) og inneværende (2025–2029)
@@ -23,14 +30,14 @@ const PERIODER = [
   { id: '2025-2029', navn: '2025–2029', fra: '2025-2026', til: '2028-2029', start: '2025-10-01' },
 ];
 const FORSTE_SESJON = PERIODER[0].fra;
-const KOMITE = 'HELSEOMS';
-const HOD_MINISTER = 'HHD';
-const HOD_EIER = 421; // Helse- og omsorgsdepartementet på regjeringen.no
-const HELSE_EMNER = new Set([61, 188, 62, 211, 48, 65, 63, 64, 224, 66]);
+const KOMITE = S.komite;
+const MINISTRE = new Set(S.ministre); // spørsmål til disse statsrådene tas alltid med
+const DEP_EIER = S.depEier; // departementet på regjeringen.no
+const HELSE_EMNER = new Set(S.emner); // Stortingets emner som alltid regnes som relevante
 const BRUK_KI = process.argv.includes('--ki');
-const logg = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+const logg = (...a) => console.log(new Date().toISOString().slice(11, 19), `[${SEKTOR}]`, ...a);
 
-const taks = JSON.parse(await readFile(ROT + 'config/taksonomi.json', 'utf8'));
+const taks = JSON.parse(await readFile(ROT + S.taksonomi, 'utf8'));
 const regler = lagRegler(taks);
 const kategoriAv = Object.fromEntries(taks.temaer.map((t) => [t.id, t.kategori]));
 
@@ -100,7 +107,7 @@ for (const sesjon of sesjoner) {
     const liste = (await sth(`${t.sti}?sesjonid=${sesjon}&status=alle`)).sporsmal_liste || [];
     for (const q of liste) {
       leggTilPerson(q.sporsmal_fra);
-      const tilHod = [q.sporsmal_til_minister_id, q.besvart_av_minister_id, q.rette_vedkommende_minister_id].includes(HOD_MINISTER);
+      const tilHod = [q.sporsmal_til_minister_id, q.besvart_av_minister_id, q.rette_vedkommende_minister_id].some((id) => MINISTRE.has(id));
       // Noen interpellasjoner har ikke fått tittel ennå i Stortingets data – lag en forklarende reservetittel
       const tekst = (q.tittel || '').trim() || `${t.navn} nr. ${q.sporsmal_nummer} til ${q.sporsmal_til_minister_tittel} (tittel ikke publisert ennå)`;
       // Med i feeden: alle spørsmål til helse- og omsorgsministeren. Til andre statsråder: fra helsekomiteens
@@ -181,7 +188,7 @@ const DOKTYPER = [
 ];
 for (const [feed, standardType] of [['aktuelt/nyheter', 'Nyhet'], ['dokumenter', 'Dokument']]) {
   try {
-    const tekst = await hent(`https://www.regjeringen.no/no/rss/Rss/2581966/?documentType=${feed}&owner=${HOD_EIER}`, { json: false });
+    const tekst = await hent(`https://www.regjeringen.no/no/rss/Rss/2581966/?documentType=${feed}&owner=${DEP_EIER}`, { json: false });
     let items = xml.parse(tekst.replace(/^﻿/, '')).rss?.channel?.item || [];
     if (!Array.isArray(items)) items = [items];
     for (const it of items) {
@@ -234,6 +241,9 @@ if (BRUK_KI && trengerKi.length) {
   if (!token) logg('KI: mangler ANTHROPIC_API_KEY – bruker regelbasert klassifisering');
   else {
     trengerKi.sort((a, b) => (b.direkte - a.direkte) || String(b.data.dato).localeCompare(String(a.data.dato)));
+    // Første gang et nytt dashbord kjøres, er alt uklassifisert. Ta de viktigste først og resten ved neste kjøringer.
+    const maks = Number((process.argv.find((x) => x.startsWith('--ki-maks=')) || '').slice(10)) || Infinity;
+    if (trengerKi.length > maks) { logg(`KI: tar ${maks} av ${trengerKi.length} nå, resten ved neste kjøringer`); trengerKi.length = maks; }
     logg(`KI: ${trengerKi.length} saker skal klassifiseres`);
     // KI-feil skal aldri stoppe datahentingen – da brukes nøkkelordreglene til neste kjøring
     const res = await kiKlassifiser(trengerKi, taks, { logg })
@@ -268,14 +278,17 @@ for (const e of elementer) for (const id of [e.fra, ...(e.forslagstillere || [])
 const personerUt = Object.fromEntries(Object.entries(personer).filter(([id, p]) => nevnt.has(id) || p.aktiv));
 
 // ---------- Voteringer (alle ferdigbehandlede saker i perioden) ----------
-const voteringFil = DATA + 'voteringer.json';
+// Voteringene gjelder alle saker og hentes bare av helsekjøringen; de andre dashbordene leser samme cache.
+const voteringFil = ROT + 'data/voteringer.json';
 const voteringCache = await lesJson(voteringFil, {});
-try {
-  await hentVoteringer([...alleSaker.values()].filter((s) => s.behandlet), voteringCache, { sth, logg });
-} catch (e) {
-  logg(`ADVARSEL: voteringer feilet (${e.message})`);
+if (ER_HELSE) {
+  try {
+    await hentVoteringer([...alleSaker.values()].filter((s) => s.behandlet), voteringCache, { sth, logg });
+  } catch (e) {
+    logg(`ADVARSEL: voteringer feilet (${e.message})`);
+  }
+  await writeFile(voteringFil, JSON.stringify(voteringCache));
 }
-await writeFile(voteringFil, JSON.stringify(voteringCache));
 const helseSakId = new Map(elementer.filter((e) => e.type === 'sak').map((e) => [e.id.replace('sak-', ''), e]));
 const voteringSaker = {};
 const voteringer = [];
@@ -307,6 +320,7 @@ try {
     sth, hent, logg,
     erHelse: (tekst) => regler.helse.test(tekst || ''),
     erHelseSak: (id) => !!id && helseSakId.has(String(id)),
+    ministerRx: S.ministerRx,
   });
   // Tema per debattdel: fra saken hvis den finnes i dataene, ellers nøkkelord på tittel og første innlegg
   for (const ref of Object.values(debatter)) for (const d of ref.deler) {
@@ -317,7 +331,7 @@ try {
     d.kategori = k?.kategori; d.temaer = k?.temaer;
     d.undertemaer = d.temaer ? finnUndertemaer({ tittel: d.tittel, ekstra: d.innlegg.slice(0, 3).map((i) => i.tekst).join(' ') }, d.temaer, regler) : undefined;
   }
-  logg(`Debatter: ${n} nye referater, ${Object.values(debatter).reduce((a, r) => a + r.deler.length, 0)} helsedebatter/-spørsmål totalt`);
+  logg(`Debatter: ${n} nye referater, ${Object.values(debatter).reduce((a, r) => a + r.deler.length, 0)} relevante debatter/spørsmål totalt`);
 } catch (e) {
   logg(`ADVARSEL: debatter feilet (${e.message})`);
 }
@@ -325,9 +339,11 @@ await writeFile(debattFil, JSON.stringify(debatter));
 
 
 // ---------- Nyhetsstrøm (Dagens Medisin, Medwatch, HealthTalk, DMP, Sykehusinnkjøp, EMA) ----------
+// Nyheter, Access og Marked (Brønnøysund og studier) gjelder bare WA Helse.
+let nyhetStatus = {};
+if (ER_HELSE) {
 const nyhetFil = DATA + 'nyheter.json';
 const nyheter = await lesJson(nyhetFil, {});
-let nyhetStatus = {};
 try {
   nyhetStatus = await hentNyheter(nyheter, {
     logg,
@@ -381,6 +397,13 @@ try {
     selskaper,
   }));
 } catch (e) { logg(`ADVARSEL: selskaper feilet (${e.message})`); }
+}
+
+// ---------- Anbud (WA Kritisk infrastruktur): kommunikasjon og rådgivning fra offentlige oppdragsgivere ----------
+if (SEKTOR === 'kritisk') {
+  try { await writeFile(DATA + 'anbud.json', JSON.stringify(await hentAnbud({ logg }))); }
+  catch (e) { logg(`ADVARSEL: anbud feilet (${e.message})`); }
+}
 
 // ---------- Kalender: frister for åpne helsesaker og dagsorden i salen ----------
 const HENDELSE = { SENDT: 'sendt', HOERFRIST: 'horingsfrist', HOER: 'horing', AVGFRIST: 'avgivelsesfrist', AVGITT: 'avgitt' };
@@ -411,15 +434,15 @@ try {
   }
   logg(`Kalender: ${elementer.filter((e) => e.frister).length} saker med frister, ${salen.length} helsesaker på dagsorden i salen`);
 } catch (err) { logg(`ADVARSEL: dagsorden feilet (${err.message})`); }
-const overvaking = await lesJson(ROT + 'config/overvaking.json', { lister: [] });
+const overvaking = ER_HELSE ? await lesJson(ROT + 'config/overvaking.json', { lister: [] }) : { lister: [] };
 
-const roller = await lesJson(ROT + 'config/komite-roller.json', {});
-const hod = await lesJson(ROT + 'config/hod-ledelse.json', { personer: [] });
-// Ta bare med bilder som faktisk finnes i public/hod/
-for (const p of hod.personer) if (p.bilde && !existsSync(ROT + 'public/hod/' + p.bilde)) delete p.bilde;
+const roller = ER_HELSE ? await lesJson(ROT + 'config/komite-roller.json', {}) : {};
+const hod = await lesJson(ROT + S.ledelse, { personer: [] });
+// Ta bare med bilder som faktisk finnes i public/hod/ (helse) eller public/ledelse/
+for (const p of hod.personer) if (p.bilde && !existsSync(`${ROT}public/${S.bilder}/${p.bilde}`)) delete p.bilde;
 const ut = {
   meta: {
-    oppdatert: new Date().toISOString(), sesjoner, innevaerende, periode: PERIODE, perioder: PERIODER,
+    sektor: SEKTOR, oppdatert: new Date().toISOString(), sesjoner, innevaerende, periode: PERIODE, perioder: PERIODER,
     ki: kiStatus, kiAndel: elementer.length ? elementer.filter((e) => e.kilde === 'ki').length / elementer.length : 0,
     antall: Object.fromEntries(['skriftlig', 'muntlig', 'interpellasjon', 'sak', 'horing', 'regjering'].map((t) => [t, elementer.filter((e) => e.type === t).length])),
   },
@@ -430,7 +453,7 @@ const ut = {
   voteringer,
   kalender: { salen },
   overvaking: overvaking.lister,
-  nyhetskilder: NYHETSKILDER.map(({ id, navn, type }) => ({ id, navn, type, status: nyhetStatus[id] })),
+  nyhetskilder: (ER_HELSE ? NYHETSKILDER : []).map(({ id, navn, type }) => ({ id, navn, type, status: nyhetStatus[id] })),
   hod: { personer: hod.personer, kilde: hod.kilde, sistKontrollert: hod.sistKontrollert },
   personer: personerUt,
   elementer,

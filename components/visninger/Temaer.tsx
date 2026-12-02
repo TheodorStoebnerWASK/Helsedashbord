@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { S } from '@/lib/sektor';
 import { useData, Seksjon, ElementListe, PersonLenke, Chips } from '../felles';
 import { Graf } from '../Graf';
 import { perParti, sammenlignOverTid } from '@/lib/byggere';
@@ -50,7 +51,7 @@ export function Temaer({ valgt, setValgt }: { valgt: string | null; setValgt: (t
           </div>
         </Seksjon>
       ))}
-      <Sammenligning liste={filtrert} standardDim="tema" etikett="Helsepolitikken" enhet="spørsmål, saker og høringer" />
+      <Sammenligning liste={filtrert} standardDim="tema" etikett={S().politikken} enhet="spørsmål, saker og høringer" />
       <p className="dempet liten-tekst">Tre nivåer: kategori → tema → undertema. Antall = spørsmål, saker, høringer og regjeringsdokumenter der temaet er blant de tre viktigste. Under hvert tema står de største undertemaene; klikk på et tema for å se og filtrere på alle undertemaene. Endring sammenligner siste 90 dager med de 90 dagene før. Temaene redigeres i <code>config/taksonomi.json</code>.</p>
     </>
   );

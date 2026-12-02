@@ -1,4 +1,5 @@
 'use client';
+import { api } from '@/lib/sektor';
 import { useMemo, useState } from 'react';
 import { useData, Seksjon, Stat, Segment, ElementRad } from '../felles';
 import { Graf } from '../Graf';
@@ -19,8 +20,8 @@ export function Overvaking({ fast, skjulStats }: { fast?: Overvakingsliste; skju
   const lister = data.overvaking || [];
   const [valgt, setValgt] = useState(lister[0]?.id || '');
   const [kilde, setKilde] = useState<'alle' | Kilde>('alle');
-  const { data: inn } = useLat<InnspillData>('/api/innspill');
-  const { data: deb } = useLat<DebattData>('/api/debatter');
+  const { data: inn } = useLat<InnspillData>(api('innspill'));
+  const { data: deb } = useLat<DebattData>(api('debatter'));
   const { liste: nyheter } = useNyheter();
   const liste = fast || lister.find((l) => l.id === valgt);
   const rx = useMemo(() => lagOrdRegex(liste?.ord || []), [liste]);

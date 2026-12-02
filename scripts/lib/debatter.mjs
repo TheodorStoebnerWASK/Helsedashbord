@@ -21,7 +21,7 @@ function innleggI(xml, maks) {
   return ut;
 }
 
-export async function hentDebatter(sesjoner, cache, { sth, hent, logg, erHelse, erHelseSak, maks = 900 }) {
+export async function hentDebatter(sesjoner, cache, { sth, hent, logg, erHelse, erHelseSak, ministerRx = /helse- og omsorgsminister/i, maks = 900 }) {
   let nye = 0;
   for (const sesjon of sesjoner) {
     const liste = ((await sth(`publikasjoner?publikasjontype=referat&sesjonid=${sesjon}`)).publikasjoner_liste || [])
@@ -45,7 +45,7 @@ export async function hentDebatter(sesjoner, cache, { sth, hent, logg, erHelse, 
         for (const m of xml.matchAll(/<Spm\b[^>]*>([\s\S]*?)<\/Spm>/g)) {
           const innlegg = innleggI(m[1], maks);
           const alt = tekstAv(m[1]);
-          if (!innlegg.length || !(/helse- og omsorgsminister/i.test(alt) || erHelse(innlegg[0].tekst))) continue;
+          if (!innlegg.length || !(ministerRx.test(alt) || erHelse(innlegg[0].tekst))) continue;
           const sporsmal = /«([^»]{10,400})»/.exec(innlegg[0].tekst)?.[1];
           deler.push({ type: 'spørretime', tittel: sporsmal || innlegg[0].tekst.slice(0, 200), innlegg });
         }

@@ -1,0 +1,2014 @@
+{
+ "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Rediger fritt.",
+ "kategorier": [
+  {
+   "id": "energi-kraftproduksjon",
+   "navn": "Energi: kraftproduksjon",
+   "under": [
+    {
+     "navn": "Vannkraft og integrerte energikonsern"
+    },
+    {
+     "navn": "Vind- og havvind"
+    },
+    {
+     "navn": "Kjernekraft og ny kraftteknologi"
+    },
+    {
+     "navn": "Fjernvarme og termisk energi"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Vannkraft, vind/havvind, kjernekraft, fjernvarme",
+   "vinkler": "Norgespris og strømstøtte, konsesjonsprosesser, grunnrenteskatt, havvindutlysninger, kjernekraftutredning, lokal motstand mot vind",
+   "myndigheter": "Energidepartementet, NVE, RME, Statsforvalteren, kommunene"
+  },
+  {
+   "id": "energi-stromnett",
+   "navn": "Energi: strømnett",
+   "under": [
+    {
+     "navn": "Transmisjon, systemdrift og kraftmarked"
+    },
+    {
+     "navn": "Distribusjons- og regionalnett"
+    },
+    {
+     "navn": "Nettentreprenører og leverandører"
+    }
+   ],
+   "om": "Transmisjon, distribusjon, leverandører",
+   "vinkler": "Nettleie og tariffmodell, kø for nettilknytning, utbyggingstid, fysisk sikring/sabotasje, leverandørkapasitet",
+   "myndigheter": "Energidepartementet, NVE/RME, Statnett (systemansvar), DSB"
+  },
+  {
+   "id": "energi-gass-co2-og-hydrogen",
+   "navn": "Energi: gass, CO₂ og hydrogen",
+   "under": [
+    {
+     "navn": "Gass- og petroleumsinfrastruktur"
+    },
+    {
+     "navn": "CO₂-håndtering (CCS)"
+    }
+   ],
+   "om": "Gassrør, CCS",
+   "vinkler": "Europeisk forsyningssikkerhet, sikring av rørledninger, CCS-finansiering",
+   "myndigheter": "Energidepartementet, Sokkeldirektoratet, Havtil, Gassnova"
+  },
+  {
+   "id": "digital-infrastruktur-nettverk",
+   "navn": "Digital infrastruktur: nettverk",
+   "under": [
+    {
+     "navn": "Mobil- og bredbåndsoperatører"
+    },
+    {
+     "navn": "Fiber, stamnett og sjøkabler"
+    },
+    {
+     "navn": "Satellitt og rom"
+    },
+    {
+     "navn": "Sektornett"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Mobil, fiber, sjøkabler, satellitt, sektornett",
+   "vinkler": "Ekomloven og sikkerhetskrav, nasjonal kontroll, dekning i distriktene, Telia/Ice-samarbeid om radionett, sårbarhet i sjøkabler",
+   "myndigheter": "Digitaliserings- og forvaltningsdepartementet, Nkom, NSM"
+  },
+  {
+   "id": "digital-infrastruktur-datasentre",
+   "navn": "Digital infrastruktur: datasentre",
+   "under": [
+    {
+     "navn": "Kommersielle datasenteroperatører (colocation)"
+    },
+    {
+     "navn": "AI- og hyperscale-prosjekter"
+    },
+    {
+     "navn": "Hyperscalere og skyleverandører"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Colocation, AI/hyperscale, sky",
+   "vinkler": "Registreringsplikt (Nkom), kraftbehov og konsesjon for kraftkrevende virksomhet, lokal motstand, AI-satsing, varmegjenvinning",
+   "myndigheter": "Digitaliserings- og forvaltningsdepartementet, Nkom, Energidepartementet, NVE"
+  },
+  {
+   "id": "vann-og-avlop",
+   "navn": "Vann og avløp",
+   "under": [
+    {
+     "navn": "Interkommunale VA-selskaper"
+    },
+    {
+     "navn": "Kommunale VA-etater (store byer)"
+    },
+    {
+     "navn": "Rådgivere og leverandører"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "IKS, kommunale etater, rådgivere/leverandører",
+   "vinkler": "Vedlikeholdsetterslep og gebyrvekst, nytt EU-avløpsdirektiv, drikkevannssikkerhet og reservevann, klimatilpasning",
+   "myndigheter": "Mattilsynet, Miljødirektoratet, Statsforvalteren, KDD, Helse- og omsorgsdepartementet"
+  },
+  {
+   "id": "samferdsel-vei",
+   "navn": "Samferdsel: vei",
+   "under": [
+    {
+     "navn": "Utbyggere og drift"
+    },
+    {
+     "navn": "Entreprenører (anlegg)"
+    },
+    {
+     "navn": "Bompenge- og betalingsselskaper"
+    },
+    {
+     "navn": "Lade- og energiinfrastruktur for transport"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Utbyggere, entreprenører, bompenger, lading",
+   "vinkler": "NTP-prioriteringer, bompengepolitikk, Nye Veier-porteføljen, kostnadsvekst i anlegg",
+   "myndigheter": "Samferdselsdepartementet, Statens vegvesen, fylkeskommunene"
+  },
+  {
+   "id": "samferdsel-jernbane",
+   "navn": "Samferdsel: jernbane",
+   "under": [
+    {
+     "navn": "Infrastruktur og forvaltning"
+    },
+    {
+     "navn": "Togoperatører"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Infrastruktur, togoperatører",
+   "vinkler": "Utbyggingstakt (InterCity m.m.), anbud vs. direktekjøp, punktlighet, godsoverføring",
+   "myndigheter": "Samferdselsdepartementet, Jernbanedirektoratet, Statens jernbanetilsyn"
+  },
+  {
+   "id": "samferdsel-luftfart",
+   "navn": "Samferdsel: luftfart",
+   "under": [
+    {
+     "navn": "Lufthavner og flysikring"
+    },
+    {
+     "navn": "Flyselskaper og bakketjenester"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Lufthavner, flysikring, flyselskaper",
+   "vinkler": "Avinors økonomi og flyplasstruktur, flypassasjeravgift, FOT-ruter, ny lufthavn i Bodø",
+   "myndigheter": "Samferdselsdepartementet, Luftfartstilsynet"
+  },
+  {
+   "id": "samferdsel-sjo-kystfart-og-havner",
+   "navn": "Samferdsel: sjø, kystfart og havner",
+   "under": [
+    {
+     "navn": "Havner: Østlandet"
+    },
+    {
+     "navn": "Havner: Sørlandet"
+    },
+    {
+     "navn": "Havner: Vestlandet"
+    },
+    {
+     "navn": "Havner: Midt-Norge"
+    },
+    {
+     "navn": "Havner: Nord-Norge og Svalbard"
+    },
+    {
+     "navn": "Havner: forsyningsbaser og terminaloperatører"
+    },
+    {
+     "navn": "Havner: bransjeforening"
+    },
+    {
+     "navn": "Ferjer, hurtigbåt og kystrute"
+    },
+    {
+     "navn": "Godstransport og logistikk"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Havner etter landsdel, forsyningsbaser, ferje/hurtigbåt, kystrute, gods",
+   "vinkler": "Ferjeanbud og nullutslipp, havnestruktur, kystruteavtalen, gods fra vei til sjø",
+   "myndigheter": "Samferdselsdepartementet, Kystverket (også statlige fiskerihavner), Sjøfartsdirektoratet, fylkeskommunene, havnekommunene"
+  },
+  {
+   "id": "samferdsel-kollektivtransport",
+   "navn": "Samferdsel: kollektivtransport",
+   "under": [
+    {
+     "navn": "Kollektivselskaper (administrasjon)"
+    },
+    {
+     "navn": "Operatører"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Fylkeskommunale selskaper, operatører",
+   "vinkler": "Fylkeskommunal økonomi og takster, byvekstavtaler, elektrifisering av busser",
+   "myndigheter": "Samferdselsdepartementet, fylkeskommunene, storbykommunene"
+  },
+  {
+   "id": "finansiell-infrastruktur-forslag",
+   "navn": "Finansiell infrastruktur (forslag)",
+   "under": [
+    {
+     "navn": "Betaling og identitet"
+    },
+    {
+     "navn": "Markedsplasser og oppgjør"
+    },
+    {
+     "navn": "Bransjeorganisasjoner"
+    }
+   ],
+   "om": "Betaling, identitet, oppgjør",
+   "vinkler": "Betalingsberedskap og kontanter, digital ID, nasjonal kontroll over betalingsløsninger",
+   "myndigheter": "Finansdepartementet, Norges Bank, Finanstilsynet"
+  },
+  {
+   "id": "sikkerhet-og-beredskap-forslag",
+   "navn": "Sikkerhet og beredskap (forslag)",
+   "under": [
+    {
+     "navn": "Digital sikkerhet"
+    },
+    {
+     "navn": "Fysisk sikring"
+    }
+   ],
+   "om": "Digital og fysisk sikring",
+   "vinkler": "Sikkerhetsloven, digitalsikkerhetsloven (NIS2), totalberedskap",
+   "myndigheter": "Justis- og beredskapsdepartementet, NSM, DSB"
+  }
+ ],
+ "selskaper": [
+  {
+   "navn": "Statkraft",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Statlig",
+   "om": "Norges og Europas største produsent av fornybar kraft; vannkraft, vind, sol, fjernvarme og lading.",
+   "id": "statkraft"
+  },
+  {
+   "navn": "Hafslund",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Oslo-dominert energikonsern; vannkraft, fjernvarme (Celsio) og medeier i Eidsiva.",
+   "id": "hafslund"
+  },
+  {
+   "navn": "Eviny",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Vestlandets største energikonsern (tidl. BKK); kraft, nett, fiber og varme.",
+   "id": "eviny"
+  },
+  {
+   "navn": "Lyse",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Sørvestlandets energi- og telekonsern; kraft, nett (Lnett), Altibox og Ice.",
+   "id": "lyse"
+  },
+  {
+   "navn": "Å Energi",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Energikonsern fra fusjonen Agder Energi/Glitre Energi; eier Glitre Nett.",
+   "id": "a-energi"
+  },
+  {
+   "navn": "Aneo",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Trøndersk fornybarselskap (tidl. TrønderEnergi) med HitecVision på eiersiden.",
+   "id": "aneo"
+  },
+  {
+   "navn": "Eidsiva Energi",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Innlandets energikonsern; eier Elvia, bioenergi og fiber.",
+   "id": "eidsiva-energi"
+  },
+  {
+   "navn": "NTE",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nord-Trøndelag Elektrisitetsverk; kraft, fiber og energitjenester.",
+   "id": "nte"
+  },
+  {
+   "navn": "Skagerak Energi",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Telemark/Vestfold-basert kraftkonsern; Statkraft og Grenland-kommuner som eiere.",
+   "id": "skagerak-energi"
+  },
+  {
+   "navn": "Norsk Hydro (Hydro Energi/Rein)",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Børsnotert",
+   "om": "Stor vannkraftprodusent og kraftkjøper for aluminiumsverk.",
+   "id": "norsk-hydro-hydro-energi-rein"
+  },
+  {
+   "navn": "Østfold Energi",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Regional kraftprodusent eid av kommuner i Østfold.",
+   "id": "ostfold-energi"
+  },
+  {
+   "navn": "Sognekraft",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Vannkraftprodusent i Sogn.",
+   "id": "sognekraft"
+  },
+  {
+   "navn": "Nordkraft",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nordnorsk kraftselskap (Narvik-basert), vann- og vindkraft.",
+   "id": "nordkraft"
+  },
+  {
+   "navn": "Helgeland Kraft",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Kraftprodusent på Helgeland.",
+   "id": "helgeland-kraft"
+  },
+  {
+   "navn": "Ringeriks-Kraft",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vannkraft og integrerte energikonsern",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Regionalt energiselskap; også aktiv i datasenterutvikling.",
+   "id": "ringeriks-kraft"
+  },
+  {
+   "navn": "Fred. Olsen Seawind / Renewables",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vind- og havvind",
+   "eierskap": "Privat (norsk)",
+   "om": "Utvikler og eier av vindkraft på land og til havs.",
+   "id": "fred-olsen-seawind-renewables"
+  },
+  {
+   "navn": "Deep Wind Offshore",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vind- og havvind",
+   "eierskap": "Privat (norsk)",
+   "om": "Norsk havvindutvikler.",
+   "id": "deep-wind-offshore",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Norsk Vind",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vind- og havvind",
+   "eierskap": "Privat (norsk)",
+   "om": "Utvikler og driver landbaserte vindparker.",
+   "id": "norsk-vind"
+  },
+  {
+   "navn": "Zephyr",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Vind- og havvind",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Vindkraftselskap eid av offentlige energiselskaper på Østlandet.",
+   "id": "zephyr"
+  },
+  {
+   "navn": "Norsk Kjernekraft",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Kjernekraft og ny kraftteknologi",
+   "eierskap": "Privat (norsk)",
+   "om": "Utvikler SMR-prosjekter i samarbeid med kommuner; høy politisk aktualitet.",
+   "id": "norsk-kjernekraft"
+  },
+  {
+   "navn": "Institutt for energiteknikk (IFE)",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Kjernekraft og ny kraftteknologi",
+   "eierskap": "Organisasjon",
+   "om": "Forskningsstiftelse innen energi og nukleær teknologi.",
+   "id": "institutt-for-energiteknikk-ife"
+  },
+  {
+   "navn": "Hafslund Celsio",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Fjernvarme og termisk energi",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Fjernvarme i Oslo og karbonfangstprosjektet på Klemetsrud.",
+   "id": "hafslund-celsio"
+  },
+  {
+   "navn": "Statkraft Varme",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Fjernvarme og termisk energi",
+   "eierskap": "Statlig",
+   "om": "Fjernvarme i bl.a. Trondheim og flere byer.",
+   "id": "statkraft-varme"
+  },
+  {
+   "navn": "Kvitebjørn Varme",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Fjernvarme og termisk energi",
+   "eierskap": "Privat (norsk)",
+   "om": "Fjernvarmeselskap.",
+   "id": "kvitebjorn-varme"
+  },
+  {
+   "navn": "Fornybar Norge",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Næringsorganisasjon for fornybar energi, kraft og nett.",
+   "id": "fornybar-norge"
+  },
+  {
+   "navn": "Distriktsenergi",
+   "kategori": "energi-kraftproduksjon",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for fjernvarme og -kjøling.",
+   "id": "distriktsenergi"
+  },
+  {
+   "navn": "Statnett",
+   "kategori": "energi-stromnett",
+   "under": "Transmisjon, systemdrift og kraftmarked",
+   "eierskap": "Statlig",
+   "om": "Systemansvarlig og eier av transmisjonsnettet.",
+   "id": "statnett"
+  },
+  {
+   "navn": "Elhub",
+   "kategori": "energi-stromnett",
+   "under": "Transmisjon, systemdrift og kraftmarked",
+   "eierskap": "Statlig",
+   "om": "Nasjonal datahub for målerdata; datterselskap av Statnett.",
+   "id": "elhub"
+  },
+  {
+   "navn": "Nord Pool",
+   "kategori": "energi-stromnett",
+   "under": "Transmisjon, systemdrift og kraftmarked",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Kraftbørs for Norden og Baltikum (Euronext-eid).",
+   "id": "nord-pool"
+  },
+  {
+   "navn": "Elvia",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Norges største nettselskap (Oslo, Akershus, Østfold, Innlandet); del av Eidsiva.",
+   "id": "elvia"
+  },
+  {
+   "navn": "Glitre Nett",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nest største nettselskap (Agder, Buskerud m.fl.); eid av Å Energi.",
+   "id": "glitre-nett"
+  },
+  {
+   "navn": "BKK (BKK Nett)",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Nettselskap i Vestland; del av Eviny.",
+   "id": "bkk-bkk-nett"
+  },
+  {
+   "navn": "Tensio",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap for Trøndelag (tidl. NTE Nett og TrønderEnergi Nett).",
+   "id": "tensio"
+  },
+  {
+   "navn": "Lede",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Nettselskap i Vestfold og Telemark (tidl. Skagerak Nett).",
+   "id": "lede"
+  },
+  {
+   "navn": "Lnett",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap i Sør-Rogaland; del av Lyse.",
+   "id": "lnett"
+  },
+  {
+   "navn": "Norgesnett",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap i Østfold-området.",
+   "id": "norgesnett"
+  },
+  {
+   "navn": "Fagne",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap på Haugalandet (tidl. Haugaland Kraft Nett).",
+   "id": "fagne"
+  },
+  {
+   "navn": "Mørenett",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap i Møre og Romsdal.",
+   "id": "morenett"
+  },
+  {
+   "navn": "Linja",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap i Sogn og Fjordane-regionen.",
+   "id": "linja"
+  },
+  {
+   "navn": "Arva",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap i Troms.",
+   "id": "arva"
+  },
+  {
+   "navn": "Elmea",
+   "kategori": "energi-stromnett",
+   "under": "Distribusjons- og regionalnett",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Nettselskap i Salten.",
+   "id": "elmea"
+  },
+  {
+   "navn": "Nexans Norway",
+   "kategori": "energi-stromnett",
+   "under": "Nettentreprenører og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Kabelprodusent (bl.a. Halden); sentral for kraftkabler og utenlandsforbindelser.",
+   "id": "nexans-norway"
+  },
+  {
+   "navn": "Hitachi Energy Norge",
+   "kategori": "energi-stromnett",
+   "under": "Nettentreprenører og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Leverandør av transformatorer og nettknutepunkt.",
+   "id": "hitachi-energy-norge"
+  },
+  {
+   "navn": "Netel Norge (Nett-Tjenester)",
+   "kategori": "energi-stromnett",
+   "under": "Nettentreprenører og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Nettentreprenør med rammeavtaler hos flere nettselskaper.",
+   "id": "netel-norge-nett-tjenester"
+  },
+  {
+   "navn": "Eltel Networks",
+   "kategori": "energi-stromnett",
+   "under": "Nettentreprenører og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Entreprenør for kraft- og telenett.",
+   "id": "eltel-networks"
+  },
+  {
+   "navn": "Omexom Norge",
+   "kategori": "energi-stromnett",
+   "under": "Nettentreprenører og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Energientreprenør (Vinci Energies).",
+   "id": "omexom-norge"
+  },
+  {
+   "navn": "Gassco",
+   "kategori": "energi-gass-co2-og-hydrogen",
+   "under": "Gass- og petroleumsinfrastruktur",
+   "eierskap": "Statlig",
+   "om": "Operatør for gassrørledningene fra norsk sokkel til Europa.",
+   "id": "gassco"
+  },
+  {
+   "navn": "Equinor",
+   "kategori": "energi-gass-co2-og-hydrogen",
+   "under": "Gass- og petroleumsinfrastruktur",
+   "eierskap": "Børsnotert",
+   "om": "Største operatør på sokkelen; også havvind (Hywind) og CCS. Staten er hovedeier.",
+   "id": "equinor",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Petoro",
+   "kategori": "energi-gass-co2-og-hydrogen",
+   "under": "Gass- og petroleumsinfrastruktur",
+   "eierskap": "Statlig",
+   "om": "Forvalter statens direkte eierandeler (SDØE).",
+   "id": "petoro"
+  },
+  {
+   "navn": "Northern Lights",
+   "kategori": "energi-gass-co2-og-hydrogen",
+   "under": "CO₂-håndtering (CCS)",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "CO₂-transport og lagring; JV Equinor, Shell og TotalEnergies.",
+   "id": "northern-lights"
+  },
+  {
+   "navn": "Gassnova",
+   "kategori": "energi-gass-co2-og-hydrogen",
+   "under": "CO₂-håndtering (CCS)",
+   "eierskap": "Statlig",
+   "om": "Statens foretak for CCS (Langskip).",
+   "id": "gassnova"
+  },
+  {
+   "navn": "Telenor Norge",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Mobil- og bredbåndsoperatører",
+   "eierskap": "Børsnotert",
+   "om": "Største mobil- og bredbåndsoperatør; staten er hovedeier i Telenor ASA.",
+   "id": "telenor-norge"
+  },
+  {
+   "navn": "Telia Norge",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Mobil- og bredbåndsoperatører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Nest største mobiloperatør (Telia Company).",
+   "id": "telia-norge"
+  },
+  {
+   "navn": "Ice",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Mobil- og bredbåndsoperatører",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Tredje mobilnett; eid av Lyse.",
+   "id": "ice"
+  },
+  {
+   "navn": "Telia/Ice felles radionett (RAN-selskap)",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Mobil- og bredbåndsoperatører",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Nytt 50/50-selskap som eier radionettet til Telia og Ice.",
+   "id": "telia-ice-felles-radionett-ran-selskap"
+  },
+  {
+   "navn": "Altibox",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Mobil- og bredbåndsoperatører",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Største fiberbredbåndsaktør; del av Lyse.",
+   "id": "altibox"
+  },
+  {
+   "navn": "Telenor Kystradio",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Mobil- og bredbåndsoperatører",
+   "eierskap": "Børsnotert",
+   "om": "Maritim nød- og sikkerhetskommunikasjon.",
+   "id": "telenor-kystradio"
+  },
+  {
+   "navn": "Globalconnect",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Fiber, stamnett og sjøkabler",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Stort fiber- og stamnett i Norden.",
+   "id": "globalconnect"
+  },
+  {
+   "navn": "Bulk Infrastructure (fiber)",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Fiber, stamnett og sjøkabler",
+   "eierskap": "Privat (norsk)",
+   "om": "Eier av sjøkabler og fiberruter (bl.a. til Danmark/UK).",
+   "id": "bulk-infrastructure-fiber"
+  },
+  {
+   "navn": "Tampnet",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Fiber, stamnett og sjøkabler",
+   "eierskap": "Privat (norsk)",
+   "om": "Offshore kommunikasjonsnett i Nordsjøen.",
+   "id": "tampnet"
+  },
+  {
+   "navn": "Eidsiva Digital",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Fiber, stamnett og sjøkabler",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Fiberutbygging i Innlandet.",
+   "id": "eidsiva-digital"
+  },
+  {
+   "navn": "Space Norway",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Satellitt og rom",
+   "eierskap": "Statlig",
+   "om": "Statlig satellittselskap (inkl. tidl. Telenor Satellite).",
+   "id": "space-norway"
+  },
+  {
+   "navn": "KSAT: Kongsberg Satellite Services",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Satellitt og rom",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Bakkestasjoner (Svalbard, Troll m.fl.).",
+   "id": "ksat-kongsberg-satellite-services"
+  },
+  {
+   "navn": "Andøya Space",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Satellitt og rom",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Oppskytningsbase og romsenter.",
+   "id": "andoya-space"
+  },
+  {
+   "navn": "Norsk Helsenett",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Sektornett",
+   "eierskap": "Statlig",
+   "om": "Nasjonalt helsenett og e-helseinfrastruktur.",
+   "id": "norsk-helsenett"
+  },
+  {
+   "navn": "IKT-Norge",
+   "kategori": "digital-infrastruktur-nettverk",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for IKT-næringen.",
+   "id": "ikt-norge"
+  },
+  {
+   "navn": "Green Mountain",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Kommersielle datasenteroperatører (colocation)",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Stor norsk datasenteroperatør (Stavanger, Telemark, Oslo).",
+   "id": "green-mountain"
+  },
+  {
+   "navn": "Bulk Infrastructure",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Kommersielle datasenteroperatører (colocation)",
+   "eierskap": "Privat (norsk)",
+   "om": "Datasentre og fiber; bl.a. kampus i Kristiansand-regionen.",
+   "id": "bulk-infrastructure"
+  },
+  {
+   "navn": "Stack Infrastructure",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Kommersielle datasenteroperatører (colocation)",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Internasjonal operatør; overtok DigiPlex-sentrene i Norge.",
+   "id": "stack-infrastructure"
+  },
+  {
+   "navn": "Lefdal Mine Datacenter",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Kommersielle datasenteroperatører (colocation)",
+   "eierskap": "Privat (norsk)",
+   "om": "Datasenter i tidligere gruve i Nordfjord.",
+   "id": "lefdal-mine-datacenter"
+  },
+  {
+   "navn": "AQ Compute",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Kommersielle datasenteroperatører (colocation)",
+   "eierskap": "Privat (norsk)",
+   "om": "Datasenterutvikler (Aquila-gruppen).",
+   "id": "aq-compute"
+  },
+  {
+   "navn": "Basefarm",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Kommersielle datasenteroperatører (colocation)",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Drifts- og datasenterleverandør (Orange Business).",
+   "id": "basefarm"
+  },
+  {
+   "navn": "Skygard",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Kommersielle datasenteroperatører (colocation)",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Datasenter i Oslo-regionen med varmegjenvinning.",
+   "id": "skygard"
+  },
+  {
+   "navn": "Stargate Norway",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "AI- og hyperscale-prosjekter",
+   "eierskap": "Privat (norsk)",
+   "om": "AI-datasenter i Narvik; 50/50 Aker og Nscale, med OpenAI som partner.",
+   "id": "stargate-norway"
+  },
+  {
+   "navn": "Microsoft Norge (Azure-regioner)",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Hyperscalere og skyleverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Skyregioner i Oslo- og Stavanger-området.",
+   "id": "microsoft-norge-azure-regioner"
+  },
+  {
+   "navn": "Google Norge",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Hyperscalere og skyleverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Har eid tomt for datasenter i Skien.",
+   "id": "google-norge"
+  },
+  {
+   "navn": "Norsk Datasenterindustri",
+   "kategori": "digital-infrastruktur-datasentre",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for datasentre, del av IKT-Norge.",
+   "id": "norsk-datasenterindustri"
+  },
+  {
+   "navn": "IVAR IKS",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Vann, avløp og renovasjon for Nord-Jæren.",
+   "id": "ivar-iks"
+  },
+  {
+   "navn": "VEAS",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Norges største renseanlegg (Oslo, Asker, Bærum).",
+   "id": "veas"
+  },
+  {
+   "navn": "Nedre Romerike Vannverk (NRV IKS)",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Drikkevann for Nedre Romerike.",
+   "id": "nedre-romerike-vannverk-nrv-iks"
+  },
+  {
+   "navn": "Nedre Romerike Avløpsselskap (NRA IKS)",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Avløpsrensing for Nedre Romerike.",
+   "id": "nedre-romerike-avlopsselskap-nra-iks"
+  },
+  {
+   "navn": "Glitrevannverket IKS",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Drikkevann for Drammens-regionen.",
+   "id": "glitrevannverket-iks"
+  },
+  {
+   "navn": "MOVAR IKS",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Vann, avløp og renovasjon i Mosse-regionen.",
+   "id": "movar-iks"
+  },
+  {
+   "navn": "Vestfold Vann IKS",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Drikkevann for kommuner i Vestfold.",
+   "id": "vestfold-vann-iks"
+  },
+  {
+   "navn": "Frevar KF",
+   "kategori": "vann-og-avlop",
+   "under": "Interkommunale VA-selskaper",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Vann, avløp og energi i Fredrikstad.",
+   "id": "frevar-kf"
+  },
+  {
+   "navn": "Oslo kommune: Vann- og avløpsetaten",
+   "kategori": "vann-og-avlop",
+   "under": "Kommunale VA-etater (store byer)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Ansvar for ny vannforsyning til Oslo (reservevann).",
+   "id": "oslo-kommune-vann-og-avlopsetaten"
+  },
+  {
+   "navn": "Bergen Vann KF",
+   "kategori": "vann-og-avlop",
+   "under": "Kommunale VA-etater (store byer)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Vann og avløp i Bergen.",
+   "id": "bergen-vann-kf"
+  },
+  {
+   "navn": "Trondheim kommune: Kommunalteknikk VA",
+   "kategori": "vann-og-avlop",
+   "under": "Kommunale VA-etater (store byer)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Vann og avløp i Trondheim.",
+   "id": "trondheim-kommune-kommunalteknikk-va"
+  },
+  {
+   "navn": "Norconsult",
+   "kategori": "vann-og-avlop",
+   "under": "Rådgivere og leverandører",
+   "eierskap": "Børsnotert",
+   "om": "Stor rådgiver innen VA, energi og samferdsel.",
+   "id": "norconsult"
+  },
+  {
+   "navn": "Sweco Norge",
+   "kategori": "vann-og-avlop",
+   "under": "Rådgivere og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Rådgiver innen VA og infrastruktur.",
+   "id": "sweco-norge"
+  },
+  {
+   "navn": "COWI Norge",
+   "kategori": "vann-og-avlop",
+   "under": "Rådgivere og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Rådgiver innen VA og infrastruktur.",
+   "id": "cowi-norge"
+  },
+  {
+   "navn": "Multiconsult",
+   "kategori": "vann-og-avlop",
+   "under": "Rådgivere og leverandører",
+   "eierskap": "Børsnotert",
+   "om": "Rådgiver innen VA, energi og samferdsel.",
+   "id": "multiconsult"
+  },
+  {
+   "navn": "Asplan Viak",
+   "kategori": "vann-og-avlop",
+   "under": "Rådgivere og leverandører",
+   "eierskap": "Privat (norsk)",
+   "om": "Rådgiver innen planlegging og VA.",
+   "id": "asplan-viak"
+  },
+  {
+   "navn": "Pipelife Norge",
+   "kategori": "vann-og-avlop",
+   "under": "Rådgivere og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Rørprodusent for VA-sektoren.",
+   "id": "pipelife-norge"
+  },
+  {
+   "navn": "Xylem Norge",
+   "kategori": "vann-og-avlop",
+   "under": "Rådgivere og leverandører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Pumper og vannbehandling.",
+   "id": "xylem-norge"
+  },
+  {
+   "navn": "Norsk Vann",
+   "kategori": "vann-og-avlop",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeorganisasjon for vann og avløp.",
+   "id": "norsk-vann"
+  },
+  {
+   "navn": "Samfunnsbedriftene",
+   "kategori": "vann-og-avlop",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Arbeidsgiver- og interesseorganisasjon for kommunalt eide selskaper.",
+   "id": "samfunnsbedriftene"
+  },
+  {
+   "navn": "Nye Veier",
+   "kategori": "samferdsel-vei",
+   "under": "Utbyggere og drift",
+   "eierskap": "Statlig",
+   "om": "Statlig utbyggingsselskap for store veiprosjekter.",
+   "id": "nye-veier"
+  },
+  {
+   "navn": "Mesta",
+   "kategori": "samferdsel-vei",
+   "under": "Utbyggere og drift",
+   "eierskap": "Statlig",
+   "om": "Drift og vedlikehold av veier.",
+   "id": "mesta"
+  },
+  {
+   "navn": "Veidekke",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Børsnotert",
+   "om": "Stor bygg- og anleggsentreprenør.",
+   "id": "veidekke"
+  },
+  {
+   "navn": "AF Gruppen",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Børsnotert",
+   "om": "Bygg-, anlegg- og energientreprenør.",
+   "id": "af-gruppen"
+  },
+  {
+   "navn": "Skanska Norge",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Bygg- og anleggsentreprenør.",
+   "id": "skanska-norge"
+  },
+  {
+   "navn": "Implenia Norge",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Anleggsentreprenør (tunnel, bru).",
+   "id": "implenia-norge"
+  },
+  {
+   "navn": "PEAB Anlegg",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Anleggsentreprenør.",
+   "id": "peab-anlegg"
+  },
+  {
+   "navn": "Hæhre Entreprenør",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Privat (norsk)",
+   "om": "Stor anleggsentreprenør, mye for Nye Veier.",
+   "id": "haehre-entreprenor"
+  },
+  {
+   "navn": "Leonhard Nilsen & Sønner (LNS)",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Privat (norsk)",
+   "om": "Anleggsentreprenør, tunnel og gruve.",
+   "id": "leonhard-nilsen-sonner-lns"
+  },
+  {
+   "navn": "Kolo Veidekke",
+   "kategori": "samferdsel-vei",
+   "under": "Entreprenører (anlegg)",
+   "eierskap": "Privat (norsk)",
+   "om": "Asfalt og vegvedlikehold.",
+   "id": "kolo-veidekke"
+  },
+  {
+   "navn": "Fjellinjen",
+   "kategori": "samferdsel-vei",
+   "under": "Bompenge- og betalingsselskaper",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Bompengeselskap i Oslo og Akershus.",
+   "id": "fjellinjen"
+  },
+  {
+   "navn": "Ferde",
+   "kategori": "samferdsel-vei",
+   "under": "Bompenge- og betalingsselskaper",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Bompengeselskap for flere fylker på Sør- og Vestlandet.",
+   "id": "ferde"
+  },
+  {
+   "navn": "Vegamot",
+   "kategori": "samferdsel-vei",
+   "under": "Bompenge- og betalingsselskaper",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Bompengeselskap i Trøndelag.",
+   "id": "vegamot"
+  },
+  {
+   "navn": "Vegfinans",
+   "kategori": "samferdsel-vei",
+   "under": "Bompenge- og betalingsselskaper",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Bompengeselskap på Østlandet.",
+   "id": "vegfinans"
+  },
+  {
+   "navn": "Bompengeselskap Nord",
+   "kategori": "samferdsel-vei",
+   "under": "Bompenge- og betalingsselskaper",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Bompengeselskap i Nord-Norge.",
+   "id": "bompengeselskap-nord"
+  },
+  {
+   "navn": "Skyttel",
+   "kategori": "samferdsel-vei",
+   "under": "Bompenge- og betalingsselskaper",
+   "eierskap": "Privat (norsk)",
+   "om": "AutoPASS-utsteder (brikker).",
+   "id": "skyttel"
+  },
+  {
+   "navn": "Mer",
+   "kategori": "samferdsel-vei",
+   "under": "Lade- og energiinfrastruktur for transport",
+   "eierskap": "Statlig",
+   "om": "Ladeoperatør; del av Statkraft.",
+   "id": "mer"
+  },
+  {
+   "navn": "Recharge",
+   "kategori": "samferdsel-vei",
+   "under": "Lade- og energiinfrastruktur for transport",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Ladeoperatør.",
+   "id": "recharge"
+  },
+  {
+   "navn": "Circle K Norge",
+   "kategori": "samferdsel-vei",
+   "under": "Lade- og energiinfrastruktur for transport",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Drivstoff og hurtiglading.",
+   "id": "circle-k-norge"
+  },
+  {
+   "navn": "MEF: Maskinentreprenørenes Forbund",
+   "kategori": "samferdsel-vei",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for maskin- og anleggsentreprenører.",
+   "id": "mef-maskinentreprenorenes-forbund"
+  },
+  {
+   "navn": "EBA: Entreprenørforeningen Bygg og Anlegg",
+   "kategori": "samferdsel-vei",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for entreprenører.",
+   "id": "eba-entreprenorforeningen-bygg-og-anlegg"
+  },
+  {
+   "navn": "OFV: Opplysningsrådet for Veitrafikken",
+   "kategori": "samferdsel-vei",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for veitrafikk.",
+   "id": "ofv-opplysningsradet-for-veitrafikken"
+  },
+  {
+   "navn": "Bane NOR",
+   "kategori": "samferdsel-jernbane",
+   "under": "Infrastruktur og forvaltning",
+   "eierskap": "Statlig",
+   "om": "Eier og forvalter av jernbaneinfrastrukturen.",
+   "id": "bane-nor"
+  },
+  {
+   "navn": "Spordrift",
+   "kategori": "samferdsel-jernbane",
+   "under": "Infrastruktur og forvaltning",
+   "eierskap": "Statlig",
+   "om": "Vedlikehold av jernbanenettet.",
+   "id": "spordrift"
+  },
+  {
+   "navn": "Norske tog",
+   "kategori": "samferdsel-jernbane",
+   "under": "Infrastruktur og forvaltning",
+   "eierskap": "Statlig",
+   "om": "Eier og anskaffer persontogmateriell.",
+   "id": "norske-tog"
+  },
+  {
+   "navn": "Mantena",
+   "kategori": "samferdsel-jernbane",
+   "under": "Infrastruktur og forvaltning",
+   "eierskap": "Statlig",
+   "om": "Vedlikehold av togmateriell.",
+   "id": "mantena"
+  },
+  {
+   "navn": "Entur",
+   "kategori": "samferdsel-jernbane",
+   "under": "Infrastruktur og forvaltning",
+   "eierskap": "Statlig",
+   "om": "Nasjonal reiseplanlegger- og billettinfrastruktur.",
+   "id": "entur"
+  },
+  {
+   "navn": "Vy",
+   "kategori": "samferdsel-jernbane",
+   "under": "Togoperatører",
+   "eierskap": "Statlig",
+   "om": "Største togoperatør; også buss.",
+   "id": "vy"
+  },
+  {
+   "navn": "Go-Ahead Norge",
+   "kategori": "samferdsel-jernbane",
+   "under": "Togoperatører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Togoperatør (Sørlandsbanen m.fl.).",
+   "id": "go-ahead-norge"
+  },
+  {
+   "navn": "SJ Norge",
+   "kategori": "samferdsel-jernbane",
+   "under": "Togoperatører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Togoperatør (Nordlandsbanen, Dovrebanen m.fl.); eid av svenske staten.",
+   "id": "sj-norge"
+  },
+  {
+   "navn": "Flytoget",
+   "kategori": "samferdsel-jernbane",
+   "under": "Togoperatører",
+   "eierskap": "Statlig",
+   "om": "Flytogtilbudet Oslo lufthavn.",
+   "id": "flytoget"
+  },
+  {
+   "navn": "CargoNet",
+   "kategori": "samferdsel-jernbane",
+   "under": "Togoperatører",
+   "eierskap": "Statlig",
+   "om": "Godstogoperatør.",
+   "id": "cargonet"
+  },
+  {
+   "navn": "Jernbaneforum Norge",
+   "kategori": "samferdsel-jernbane",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for jernbane.",
+   "id": "jernbaneforum-norge"
+  },
+  {
+   "navn": "Avinor",
+   "kategori": "samferdsel-luftfart",
+   "under": "Lufthavner og flysikring",
+   "eierskap": "Statlig",
+   "om": "Driver 43 statlige lufthavner.",
+   "id": "avinor"
+  },
+  {
+   "navn": "Avinor Flysikring",
+   "kategori": "samferdsel-luftfart",
+   "under": "Lufthavner og flysikring",
+   "eierskap": "Statlig",
+   "om": "Lufttrafikktjeneste; datter av Avinor.",
+   "id": "avinor-flysikring"
+  },
+  {
+   "navn": "Torp Sandefjord Lufthavn",
+   "kategori": "samferdsel-luftfart",
+   "under": "Lufthavner og flysikring",
+   "eierskap": "Blandet offentlig/privat",
+   "om": "Privat drevet lufthavn.",
+   "id": "torp-sandefjord-lufthavn"
+  },
+  {
+   "navn": "Norwegian",
+   "kategori": "samferdsel-luftfart",
+   "under": "Flyselskaper og bakketjenester",
+   "eierskap": "Børsnotert",
+   "om": "Største norske flyselskap; eier Widerøe.",
+   "id": "norwegian"
+  },
+  {
+   "navn": "Widerøe",
+   "kategori": "samferdsel-luftfart",
+   "under": "Flyselskaper og bakketjenester",
+   "eierskap": "Børsnotert",
+   "om": "Regionalflyselskap; kritisk for kortbanenettet og FOT-ruter.",
+   "id": "wideroe"
+  },
+  {
+   "navn": "SAS Norge",
+   "kategori": "samferdsel-luftfart",
+   "under": "Flyselskaper og bakketjenester",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Skandinavisk flyselskap.",
+   "id": "sas-norge"
+  },
+  {
+   "navn": "Widerøe Ground Handling (WGH)",
+   "kategori": "samferdsel-luftfart",
+   "under": "Flyselskaper og bakketjenester",
+   "eierskap": "Privat (norsk)",
+   "om": "Bakketjenester ved flere lufthavner.",
+   "id": "wideroe-ground-handling-wgh"
+  },
+  {
+   "navn": "NHO Luftfart",
+   "kategori": "samferdsel-luftfart",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for luftfart.",
+   "id": "nho-luftfart"
+  },
+  {
+   "navn": "Oslo Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Østlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Norges største containerhavn; også ferje- og cruisetrafikk.",
+   "id": "oslo-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Drammen Havn",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Østlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Stor havn for bilimport og stykkgods.",
+   "id": "drammen-havn",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Borg Havn IKS",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Østlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn i Fredrikstad og Sarpsborg; container og bulk.",
+   "id": "borg-havn-iks",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Larvik Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Østlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Gods- og ferjehavn (Danmark-ferjer).",
+   "id": "larvik-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Grenland Havn IKS",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Østlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Industrihavn for Porsgrunn, Skien og Bamble.",
+   "id": "grenland-havn-iks",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Kristiansand Havn",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Sørlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Gods-, ferje- og cruisehavn med forbindelse til kontinentet.",
+   "id": "kristiansand-havn",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Arendal Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Sørlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Arendal; gods og cruise.",
+   "id": "arendal-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Stavangerregionen Havn IKS",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Stavanger-regionen; gods, offshore og cruise.",
+   "id": "stavangerregionen-havn-iks"
+  },
+  {
+   "navn": "Karmsund Havn IKS",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Haugesund, Karmøy m.fl.; industri og gods.",
+   "id": "karmsund-havn-iks",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Bergen Havn",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Norges største cruisehavn; flytting av godshavna er aktuell sak.",
+   "id": "bergen-havn",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Florø havn (Kinn kommune)",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Florø; forsyningsbase og fiskeri.",
+   "id": "floro-havn-kinn-kommune"
+  },
+  {
+   "navn": "Bremanger Hamn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Industrihavn i Bremanger.",
+   "id": "bremanger-hamn-kf"
+  },
+  {
+   "navn": "Ålesundregionens Havnevesen (ÅRH)",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Midt-Norge",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Ålesund-regionen; fiskeri, gods og cruise.",
+   "id": "alesundregionens-havnevesen-arh",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Molde og Romsdal Havn IKS",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Midt-Norge",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Molde og Romsdal.",
+   "id": "molde-og-romsdal-havn-iks",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Kristiansund og Nordmøre Havn IKS",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Midt-Norge",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Kristiansund og Nordmøre; tett knyttet til offshorebasene.",
+   "id": "kristiansund-og-nordmore-havn-iks",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Trondheim Havn (Trondheimsfjorden IKS)",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Midt-Norge",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Trondheimsfjorden, inkl. Orkanger og Trondheim.",
+   "id": "trondheim-havn-trondheimsfjorden-iks"
+  },
+  {
+   "navn": "Brønnøy Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Brønnøysund.",
+   "id": "bronnoy-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Alstahaug Havnevesen KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Sandnessjøen; base for Norskehavet.",
+   "id": "alstahaug-havnevesen-kf"
+  },
+  {
+   "navn": "Mosjøen og Omland Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Industrihavn i Vefsn.",
+   "id": "mosjoen-og-omland-havn-kf"
+  },
+  {
+   "navn": "Mo i Rana Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Industrihavn i Mo i Rana.",
+   "id": "mo-i-rana-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Bodø Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Bodø; gods, ferje og hurtigbåt.",
+   "id": "bodo-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Narvik Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Malm- og godshavn; knutepunkt mot Ofotbanen.",
+   "id": "narvik-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Harstad Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Harstad.",
+   "id": "harstad-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Senja Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn på Senja og Finnsnes (tidl. Lenvik havn).",
+   "id": "senja-havn-kf"
+  },
+  {
+   "navn": "Tromsø Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Tromsø; gods, cruise og ishavsforskning.",
+   "id": "tromso-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Alta Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Alta.",
+   "id": "alta-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Hammerfest Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Hammerfest; nær gassanlegget på Melkøya.",
+   "id": "hammerfest-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Nordkapp Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Cruise- og fiskerihavn i Honningsvåg.",
+   "id": "nordkapp-havn-kf"
+  },
+  {
+   "navn": "Vardø Havn KF",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Vardø; strategisk beliggenhet mot nordøst.",
+   "id": "vardo-havn-kf",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Kirkenes Havn (Sør-Varanger)",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Kirkenes nær den russiske grensen.",
+   "id": "kirkenes-havn-sor-varanger",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Port of Longyearbyen",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn for Svalbard; eid av Longyearbyen lokalstyre.",
+   "id": "port-of-longyearbyen"
+  },
+  {
+   "navn": "NorSea Group",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: forsyningsbaser og terminaloperatører",
+   "eierskap": "Privat (norsk)",
+   "om": "Forsyningsbaser langs kysten (bl.a. Dusavik, Mongstad, Vestbase, Polarbase).",
+   "id": "norsea-group",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Coast Center Base (CCB)",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: forsyningsbaser og terminaloperatører",
+   "eierskap": "Privat (norsk)",
+   "om": "Forsyningsbase på Ågotnes ved Bergen.",
+   "id": "coast-center-base-ccb"
+  },
+  {
+   "navn": "ASCO Norge",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: forsyningsbaser og terminaloperatører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Forsyningsbase- og logistikkselskap for offshore.",
+   "id": "asco-norge",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Yilport Oslo",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: forsyningsbaser og terminaloperatører",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Driver containerterminalen i Oslo Havn.",
+   "id": "yilport-oslo"
+  },
+  {
+   "navn": "Norske Havner",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Havner: bransjeforening",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for havnene; del av Samfunnsbedriftene.",
+   "id": "norske-havner",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Fjord1",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Største ferjeselskap.",
+   "id": "fjord1",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Norled",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Ferje- og hurtigbåtselskap (Torghatten-konsernet).",
+   "id": "norled",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Boreal Sjø",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Ferje- og hurtigbåtselskap.",
+   "id": "boreal-sjo",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Torghatten Nord",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Ferjer og hurtigbåt i Nord-Norge.",
+   "id": "torghatten-nord"
+  },
+  {
+   "navn": "Bastø Fosen",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Ferje Moss-Horten.",
+   "id": "basto-fosen",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Hurtigruten",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Kystruten Bergen-Kirkenes.",
+   "id": "hurtigruten",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Havila Kystruten",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Kystruten Bergen-Kirkenes.",
+   "id": "havila-kystruten",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Color Line",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Utenlandsferjer.",
+   "id": "color-line",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Fjord Line",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Ferjer, hurtigbåt og kystrute",
+   "eierskap": "Privat (norsk)",
+   "om": "Utenlandsferjer.",
+   "id": "fjord-line",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "North Sea Container Line (NCL)",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Godstransport og logistikk",
+   "eierskap": "Privat (norsk)",
+   "om": "Containerfeeder langs kysten.",
+   "id": "north-sea-container-line-ncl",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Sea-Cargo",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Godstransport og logistikk",
+   "eierskap": "Privat (norsk)",
+   "om": "Kystlinje for gods.",
+   "id": "sea-cargo",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "Posten Bring",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Godstransport og logistikk",
+   "eierskap": "Statlig",
+   "om": "Post og logistikk; samfunnskritisk leveranse.",
+   "id": "posten-bring"
+  },
+  {
+   "navn": "Norges Rederiforbund",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for rederier.",
+   "id": "norges-rederiforbund",
+   "ogsaI": "maritim"
+  },
+  {
+   "navn": "NHO Logistikk og Transport",
+   "kategori": "samferdsel-sjo-kystfart-og-havner",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for transport og logistikk.",
+   "id": "nho-logistikk-og-transport"
+  },
+  {
+   "navn": "Ruter",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Kollektivselskaper (administrasjon)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Kollektivtrafikk i Oslo og Akershus.",
+   "id": "ruter"
+  },
+  {
+   "navn": "Skyss",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Kollektivselskaper (administrasjon)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Kollektivtrafikk i Vestland.",
+   "id": "skyss"
+  },
+  {
+   "navn": "Kolumbus",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Kollektivselskaper (administrasjon)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Kollektivtrafikk i Rogaland.",
+   "id": "kolumbus"
+  },
+  {
+   "navn": "AtB",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Kollektivselskaper (administrasjon)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Kollektivtrafikk i Trøndelag.",
+   "id": "atb"
+  },
+  {
+   "navn": "Brakar",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Kollektivselskaper (administrasjon)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Kollektivtrafikk i Buskerud.",
+   "id": "brakar"
+  },
+  {
+   "navn": "Innlandstrafikk",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Kollektivselskaper (administrasjon)",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Kollektivtrafikk i Innlandet.",
+   "id": "innlandstrafikk"
+  },
+  {
+   "navn": "Sporveien",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Operatører",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Driver T-bane og trikk i Oslo.",
+   "id": "sporveien"
+  },
+  {
+   "navn": "Vy Buss",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Operatører",
+   "eierskap": "Statlig",
+   "om": "Bussoperatør (Vy).",
+   "id": "vy-buss"
+  },
+  {
+   "navn": "Tide",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Operatører",
+   "eierskap": "Privat (norsk)",
+   "om": "Buss- og sjøoperatør.",
+   "id": "tide"
+  },
+  {
+   "navn": "Boreal Transport",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Operatører",
+   "eierskap": "Privat (norsk)",
+   "om": "Bussoperatør.",
+   "id": "boreal-transport"
+  },
+  {
+   "navn": "Norgesbuss",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Operatører",
+   "eierskap": "Privat (norsk)",
+   "om": "Bussoperatør.",
+   "id": "norgesbuss"
+  },
+  {
+   "navn": "Kollektivtrafikkforeningen",
+   "kategori": "samferdsel-kollektivtransport",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Forening for fylkeskommunale kollektivselskaper.",
+   "id": "kollektivtrafikkforeningen"
+  },
+  {
+   "navn": "Vipps MobilePay",
+   "kategori": "finansiell-infrastruktur-forslag",
+   "under": "Betaling og identitet",
+   "eierskap": "Privat (norsk)",
+   "om": "Mobilbetaling; bankeid.",
+   "id": "vipps-mobilepay"
+  },
+  {
+   "navn": "Stø (BankID/BankAxept)",
+   "kategori": "finansiell-infrastruktur-forslag",
+   "under": "Betaling og identitet",
+   "eierskap": "Privat (norsk)",
+   "om": "Driver BankID og BankAxept.",
+   "id": "sto-bankid-bankaxept"
+  },
+  {
+   "navn": "Nets / Nexi Norge",
+   "kategori": "finansiell-infrastruktur-forslag",
+   "under": "Betaling og identitet",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Betalingsinfrastruktur og oppgjør.",
+   "id": "nets-nexi-norge"
+  },
+  {
+   "navn": "Bits",
+   "kategori": "finansiell-infrastruktur-forslag",
+   "under": "Betaling og identitet",
+   "eierskap": "Organisasjon",
+   "om": "Bankenes infrastrukturselskap (Finans Norge).",
+   "id": "bits"
+  },
+  {
+   "navn": "Euronext Oslo Børs",
+   "kategori": "finansiell-infrastruktur-forslag",
+   "under": "Markedsplasser og oppgjør",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Norges børs.",
+   "id": "euronext-oslo-bors"
+  },
+  {
+   "navn": "Euronext Securities Oslo",
+   "kategori": "finansiell-infrastruktur-forslag",
+   "under": "Markedsplasser og oppgjør",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Verdipapirsentral (tidl. VPS).",
+   "id": "euronext-securities-oslo"
+  },
+  {
+   "navn": "Finans Norge",
+   "kategori": "finansiell-infrastruktur-forslag",
+   "under": "Bransjeorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for finansnæringen.",
+   "id": "finans-norge"
+  },
+  {
+   "navn": "mnemonic",
+   "kategori": "sikkerhet-og-beredskap-forslag",
+   "under": "Digital sikkerhet",
+   "eierskap": "Privat (norsk)",
+   "om": "Sikkerhetsselskap; mye arbeid for kritisk infrastruktur.",
+   "id": "mnemonic"
+  },
+  {
+   "navn": "Netsecurity",
+   "kategori": "sikkerhet-og-beredskap-forslag",
+   "under": "Digital sikkerhet",
+   "eierskap": "Privat (norsk)",
+   "om": "Sikkerhetsselskap.",
+   "id": "netsecurity"
+  },
+  {
+   "navn": "Orange Cyberdefense Norge",
+   "kategori": "sikkerhet-og-beredskap-forslag",
+   "under": "Digital sikkerhet",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Sikkerhetsselskap.",
+   "id": "orange-cyberdefense-norge"
+  },
+  {
+   "navn": "Securitas Norge",
+   "kategori": "sikkerhet-og-beredskap-forslag",
+   "under": "Fysisk sikring",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Vakt og sikring, bl.a. kritiske anlegg.",
+   "id": "securitas-norge"
+  },
+  {
+   "navn": "Avarn Security",
+   "kategori": "sikkerhet-og-beredskap-forslag",
+   "under": "Fysisk sikring",
+   "eierskap": "Privat (norsk)",
+   "om": "Vakt og sikring.",
+   "id": "avarn-security"
+  }
+ ]
+}

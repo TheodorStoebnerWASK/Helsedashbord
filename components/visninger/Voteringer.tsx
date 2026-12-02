@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { S } from '@/lib/sektor';
 import * as echarts from 'echarts/core';
 import { HeatmapChart } from 'echarts/charts';
 import { GridComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
@@ -73,7 +74,7 @@ export function Voteringer() {
   const min = Math.min(...verdier), max = Math.max(...verdier);
   const trinn = (v: number) => (isNaN(v) || max === min ? 4 : Math.round(((v - min) / (max - min)) * (SKALA.length - 1)));
 
-  const utvalgNavn = utvalg === 'alle' ? 'Alle saker i Stortinget' : utvalg === 'helse' ? 'Helsesaker' : utvalg.startsWith('kat:') ? katNavn(utvalg.slice(4)) : temaNavn(utvalg.slice(5));
+  const utvalgNavn = utvalg === 'alle' ? 'Alle saker i Stortinget' : utvalg === 'helse' ? S().Saker : utvalg.startsWith('kat:') ? katNavn(utvalg.slice(4)) : temaNavn(utvalg.slice(5));
   const tittel = `${vis === 'likt' ? 'Hvor ofte partiene stemmer likt' : vis === 'for' ? 'Hvor ofte partiene stemmer for det samme' : 'Hvor ofte partiene stemmer mot det samme'}: ${utvalgNavn.toLowerCase()}`;
   const undertittel = `${voteringer.length} personlige voteringer · ${type === 'alle' ? 'alle voteringer' : type === 'innstilling' ? 'komiteens innstilling' : 'partienes forslag'} · ${filterNavn(filtre.sesjon, data)}`;
 
@@ -165,7 +166,7 @@ export function Voteringer() {
         <label className="velger">
           <span className="eyebrow">Utvalg</span>
           <select value={utvalg} onChange={(e) => { setUtvalg(e.target.value); setPar(null); }}>
-            <option value="helse">Alle helsesaker</option>
+            <option value="helse">Alle {S().saker}</option>
             <optgroup label="Kategori">{data.taksonomi.kategorier.map((k) => <option key={k.id} value={`kat:${k.id}`}>{k.navn}</option>)}</optgroup>
             <optgroup label="Tema">{temaValg.map((t) => <option key={t.id} value={`tema:${t.id}`}>{t.navn}</option>)}</optgroup>
             <option value="alle">Alle saker i Stortinget (til sammenligning)</option>

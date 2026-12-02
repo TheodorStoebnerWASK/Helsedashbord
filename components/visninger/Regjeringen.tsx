@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { S } from '@/lib/sektor';
 import { useData, Seksjon, ElementListe, Chips } from '../felles';
 import { Graf } from '../Graf';
 import { kategoriOverTid } from '@/lib/byggere';
@@ -13,7 +14,7 @@ export function Regjeringen() {
   const [valgt, setValgt] = useState<string[]>([]);
   const liste = valgt.length ? reg.filter((e) => valgt.includes(e.dokType || '')) : reg;
   const spec = useMemo(
-    () => kategoriOverTid(reg, c, { id: 'reg-tid', tittel: 'Helse- og omsorgsdepartementet: publisert per måned', undertittel: 'Nyheter, pressemeldinger og dokumenter fordelt på kategori' }),
+    () => kategoriOverTid(reg, c, { id: 'reg-tid', tittel: `${S().dep}: publisert per måned`, undertittel: 'Nyheter, pressemeldinger og dokumenter fordelt på kategori' }),
     [reg, c],
   );
   return (
@@ -23,9 +24,9 @@ export function Regjeringen() {
         <Graf spec={spec} />
         <div className="infoboks">
           <h3>Om kilden</h3>
-          <p>Hentes fra regjeringen.no sine RSS-strømmer for Helse- og omsorgsdepartementet: nyheter og pressemeldinger, høringer, NOU-er, proposisjoner, stortingsmeldinger, strategier og forskrifter.</p>
+          <p>Hentes fra regjeringen.no sine RSS-strømmer for {S().dep}: nyheter og pressemeldinger, høringer, NOU-er, proposisjoner, stortingsmeldinger, strategier og forskrifter.</p>
           <p className="dempet">RSS-strømmene viser bare de siste ca. 100 publiseringene. Dashbordet lagrer alt fortløpende, så historikken bygges opp og blir mer komplett for hver dag. Nyheter før mai 2026 kan derfor mangle.</p>
-          <p><a href="https://www.regjeringen.no/no/dep/hod/id421/" target="_blank" rel="noreferrer">Helse- og omsorgsdepartementet på regjeringen.no ↗</a></p>
+          <p><a href={S().depUrl} target="_blank" rel="noreferrer">{S().dep} på regjeringen.no ↗</a></p>
         </div>
       </div>
       <Seksjon tittel="Publisert av departementet">

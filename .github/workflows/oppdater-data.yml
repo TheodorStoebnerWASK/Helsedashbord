@@ -21,6 +21,12 @@ concurrency:
 
 jobs:
   oppdater:
+    # Ett dashbord om gangen, så Stortingets API ikke blir overbelastet og opplastingene ikke kolliderer
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        sektor: [helse, maritim, kritisk]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -33,9 +39,10 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Installer pdftotext (for protokollene fra Nye metoder)
+        if: matrix.sektor == 'helse'
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Hent og klassifiser
-        run: node scripts/update-data.mjs --ki
+        run: node scripts/update-data.mjs --ki --sektor=${{ matrix.sektor }} --ki-maks=1500
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # Claude – legges inn under Settings → Secrets and variables → Actions
       - name: Lagre endringer
@@ -44,7 +51,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ public/logo/
           if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
-          git commit -m "Oppdater data $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git commit -m "Oppdater data (${{ matrix.sektor }}) $(date -u +'%Y-%m-%d %H:%M') UTC"
           # Hvis noen andre har lastet opp i mellomtiden: legg våre data oppå (nyeste data vinner) og prøv igjen
           for i in 1 2 3 4; do
             git push && exit 0

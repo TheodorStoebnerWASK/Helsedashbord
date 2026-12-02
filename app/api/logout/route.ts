@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { COOKIE } from '@/lib/auth';
+import { TILGANGER, cookieFor } from '@/lib/auth';
 
 export async function POST() {
   const res = NextResponse.json({ ok: true });
-  res.cookies.delete(COOKIE);
+  for (const s of TILGANGER) res.cookies.delete(cookieFor(s));
   return res;
 }

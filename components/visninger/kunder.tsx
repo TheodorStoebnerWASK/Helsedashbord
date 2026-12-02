@@ -1,8 +1,9 @@
 'use client';
 // Delt kundestatus, møter og notater (lagret privat i Vercel Blob via /api/kunder).
+import { S, api } from '@/lib/sektor';
 import { useCallback, useEffect, useState } from 'react';
 import { datoKort } from '@/lib/analyse';
-import { TEAM } from '@/lib/team';
+import { team } from '@/lib/team';
 import type { KundeData, KundeInfo, KundeKontakt, KundeMote, KundeStatus, PitchFase, Selskap } from '@/lib/types';
 
 export const STATUS_NAVN: Record<KundeStatus, string> = { kunde: 'Kunde', prospekt: 'Prospekt', tidligere: 'Tidligere kunde' };
@@ -13,7 +14,7 @@ export const mittNavn = () => { try { return localStorage.getItem(NAVN) || ''; }
 let delt: KundeData | null = null;
 const lyttere = new Set<(d: KundeData) => void>();
 const sett = (d: KundeData) => { delt = d; lyttere.forEach((f) => f(d)); };
-const hent = () => fetch('/api/kunder', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(sett);
+const hent = () => fetch(api('kunder'), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(sett);
 
 // Flere kan jobbe samtidig: hent endringer fra de andre hvert halve minutt mens siden er åpen, og når man kommer tilbake til fanen.
 let oppfrisker = false;
@@ -27,7 +28,7 @@ function startOppfrisking() {
 }
 
 type Endring = {
-  felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
+  felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor' | 'vinkel' | 'merknad'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
   kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string; fjernPitch?: boolean; flyttTil?: string;
   notat?: string; slettNotat?: string;
   mote?: Partial<KundeMote> & { kommentar?: string }; slettMote?: string;
@@ -47,7 +48,7 @@ export function useKunder() {
     let av = '';
     try { av = localStorage.getItem(NAVN) || ''; } catch { /* ok */ }
     let r: Response;
-    try { r = await fetch('/api/kunder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nokkel, av, ...endring }) }); }
+    try { r = await fetch(api('kunder'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nokkel, av, ...endring }) }); }
     catch { setFeil('Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.'); return false; }
     const svar = await r.json().catch(() => ({}));
     if (!r.ok) { setFeil(svar.feil || `Kunne ikke lagre (feil ${r.status}). Prøv igjen.`); return false; }
@@ -59,7 +60,7 @@ export function useKunder() {
   const importer = useCallback(async (rader: (Endring & { nokkel: string })[]) => {
     let av = '';
     try { av = localStorage.getItem(NAVN) || ''; } catch { /* ok */ }
-    const r = await fetch('/api/kunder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ import: rader, av }) });
+    const r = await fetch(api('kunder'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ import: rader, av }) });
     const svar = await r.json().catch(() => ({}));
     if (!r.ok) { setFeil(svar.feil || 'Kunne ikke importere.'); return 0; }
     if (delt) sett({ ...delt, kunder: svar.kunder });
@@ -102,7 +103,7 @@ export function alleMoter(data?: KundeData | null): MoteMedSelskap[] {
 }
 /** Navn på alle som er ansvarlige eller deltar i møter, for filteret «Hvem hos WA». */
 export function waPersoner(data?: KundeData | null) {
-  const navn = new Map<string, string>(TEAM.map((p) => [p.navn.toLowerCase(), p.navn]));
+  const navn = new Map<string, string>(team().map((p) => [p.navn.toLowerCase(), p.navn]));
   const legg = (t?: string) => t?.split(/,|\bog\b|&|\//).map((x) => x.trim()).filter((x) => x.length > 1).forEach((x) => navn.set(x.toLowerCase(), x));
   for (const k of Object.values(data?.kunder || {})) { legg(k.ansvarlig); for (const m of k.moter || []) legg(m.deltakere); }
   return [...navn.values()].sort((a, b) => a.localeCompare(b, 'nb'));
@@ -201,7 +202,7 @@ export function Notater({ nokkel }: { nokkel: string }) {
   return (
     <>
       <form className="notat-ny" onSubmit={async (e) => { e.preventDefault(); if (!notat.trim()) return; setLagrer(true); if (await lagre(nokkel, { notat })) setNotat(''); setLagrer(false); }}>
-        <textarea value={notat} rows={2} placeholder="Nytt notat, for eksempel «Referat: de vurderer ny pris før neste møte i Beslutningsforum»" onChange={(e) => setNotat(e.target.value)} />
+        <textarea value={notat} rows={2} placeholder={S().id === 'helse' ? 'Nytt notat, for eksempel «Referat: de vurderer ny pris før neste møte i Beslutningsforum»' : 'Nytt notat, for eksempel «Referat: de vil ha hjelp med høringsinnspill til neste melding»'} onChange={(e) => setNotat(e.target.value)} />
         <button className="knapp" disabled={lagrer || !notat.trim()}>{lagrer ? 'Lagrer …' : 'Legg til notat'}</button>
       </form>
       {k?.notater?.length ? (
@@ -213,7 +214,7 @@ export function Notater({ nokkel }: { nokkel: string }) {
             </li>
           ))}
         </ul>
-      ) : <p className="dempet liten-tekst">Ingen notater ennå. Notatene er synlige for alle som er logget inn på WA Helse.</p>}
+      ) : <p className="dempet liten-tekst">Ingen notater ennå. Notatene er synlige for alle som er logget inn på {S().navn}.</p>}
     </>
   );
 }

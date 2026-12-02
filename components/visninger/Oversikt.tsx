@@ -1,5 +1,6 @@
 'use client';
 import { useMemo } from 'react';
+import { S } from '@/lib/sektor';
 import { useData, Stat, Seksjon, ElementListe, PersonLenke } from '../felles';
 import { Graf } from '../Graf';
 import { kategoriOverTid, perTema } from '@/lib/byggere';
@@ -40,14 +41,14 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
     [filtrert, c],
   );
   const tidSpec = useMemo(
-    () => kategoriOverTid(t.sp, c, { id: 'oversikt-kat-tid', tittel: 'Helsespørsmål per måned', undertittel: 'Skriftlige spørsmål, spørretime og interpellasjoner, fordelt på kategori' }),
+    () => kategoriOverTid(t.sp, c, { id: 'oversikt-kat-tid', tittel: `${S().Sp} per måned`, undertittel: 'Skriftlige spørsmål, spørretime og interpellasjoner, fordelt på kategori' }),
     [t.sp, c],
   );
 
   return (
     <>
       <div className="stats">
-        <Stat tall={t.sp.length} etikett="helsespørsmål" hint={`${t.ubesvart.length} skriftlige ubesvart`} onClick={() => gaTil('sporsmal')} />
+        <Stat tall={t.sp.length} etikett={S().sp} hint={`${t.ubesvart.length} skriftlige ubesvart`} onClick={() => gaTil('sporsmal')} />
         <Stat tall={t.siste7.length} etikett="nye saker siste 7 dager" hint="spørsmål, saker og regjeringen" />
         <Stat tall={t.store30.length} etikett="store endringer siste 30 dager" hint="lov, forskrift, reform, finansiering" onClick={() => gaTil('endringer')} />
         <Stat tall={t.kommende.length + t.hod.length} etikett="høringer på gang" hint={`${t.kommende.length} i Stortinget, ${t.hod.length} fra departementet`} onClick={() => gaTil('saker')} />
@@ -73,7 +74,7 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
       <div className="rutenett-2 oversikt-rad">
         <Seksjon tittel="Høringer på gang" hoyre={<button className="lenkeknapp" onClick={() => gaTil('kalender')}>Kalender</button>}>
           <h3 className="liten-overskrift">I Stortinget</h3>
-          {t.kommende.length === 0 && t.frister.length === 0 ? <p className="tomt">Ingen planlagte høringer i helse- og omsorgskomiteen nå.</p> : (
+          {t.kommende.length === 0 && t.frister.length === 0 ? <p className="tomt">Ingen planlagte høringer i {S().komite.toLowerCase()} nå.</p> : (
             <ul className="kalender">
               {t.kommende.slice(0, 6).map((h) => (
                 <li key={h.id}>
@@ -91,7 +92,7 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
               ))}
             </ul>
           )}
-          <h3 className="liten-overskrift">Fra Helse- og omsorgsdepartementet</h3>
+          <h3 className="liten-overskrift">Fra {S().dep}</h3>
           {t.hod.length === 0 ? <p className="tomt">Ingen nye høringer siste 90 dager.</p> : (
             <ul className="kalender">
               {t.hod.slice(0, 6).map((h) => (
@@ -103,13 +104,13 @@ export function Oversikt({ gaTil }: { gaTil: (f: Visning) => void }) {
             </ul>
           )}
         </Seksjon>
-        <Seksjon tittel="Flest helsespørsmål siste 90 dager" hoyre={<span className="dempet liten-tekst">Antall spørsmål om helse</span>}>
+        <Seksjon tittel={`Flest ${S().sp} siste 90 dager`} hoyre={<span className="dempet liten-tekst">Antall {S().sp}</span>}>
           <ol className="toppliste">
             {t.aktive.map(([id, n]) => (
               <li key={id} className={data.komite.medlemmer.includes(id) ? '' : 'utenfor-komite'}><PersonLenke id={id} /><span className="tall">{n}</span></li>
             ))}
           </ol>
-          {t.aktive.some(([id]) => !data.komite.medlemmer.includes(id)) && <p className="dempet liten-tekst">Kursiv: ikke medlem av helse- og omsorgskomiteen. Listen tar med alle som har stilt helsespørsmål, også representanter fra andre komiteer.</p>}
+          {t.aktive.some(([id]) => !data.komite.medlemmer.includes(id)) && <p className="dempet liten-tekst">Kursiv: ikke medlem av {S().komite.toLowerCase()}. Listen tar med alle som har stilt {S().sp}, også representanter fra andre komiteer.</p>}
         </Seksjon>
       </div>
 

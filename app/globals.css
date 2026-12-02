@@ -748,3 +748,25 @@ ul.brreg-treff button:disabled { opacity: .5; cursor: default; }
 .mote-skjema .mote-finn { flex-basis: 100%; }
 .mote-skjema .mote-finn .nytt-selskap { margin: 0; }
 .ok-melding { color: #2E9E6E; font-size: 14px; flex-basis: 100%; margin: 0; }
+
+/* Etatoversikt */
+.etat-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+.etat-kort { border: 1px solid var(--border-subtle); background: var(--surface-card); padding: var(--space-4); }
+.etat-kort h3 { font: var(--type-subhead); margin: 0 0 var(--space-1); }
+.etat-kort h3 a { color: inherit; text-decoration: none; }
+.etat-kort h3 a:hover { color: var(--wa-blue-deep); }
+.etat-kort p { margin: var(--space-1) 0; font: var(--type-body-sm); }
+
+/* Dashbordvelger øverst */
+.dashbordvelger { display: inline-flex; gap: 2px; }
+.dashbordvelger a { padding: 4px 10px; font: var(--type-body-sm); font-size: 13px; color: var(--text-secondary); text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.dashbordvelger a:hover { color: var(--text-primary); border-color: var(--border-hairline); }
+.dashbordvelger a.på { color: var(--text-primary); border-color: var(--wa-black); }
+.dashbordvelger select { font: var(--type-body-sm); font-size: 13px; }
+
+/* Markedslisten for maritim og kritisk infrastruktur */
+.marked-rad { cursor: pointer; }
+.marked-rad:hover td { background: var(--surface-sunken, rgba(0,0,0,.03)); }
+.merke-boks { display: inline-block; font: var(--type-caption); padding: 1px 6px; border: 1px solid var(--border-hairline); color: var(--text-secondary); margin-left: 6px; white-space: nowrap; }
+.anbud-frist.snart { color: var(--wa-red, #E5402A); font-weight: 600; }
+.panel .felt textarea { font: var(--type-body-sm); width: 100%; padding: 8px 10px; border: 1px solid var(--border-hairline); background: var(--surface-card); }

@@ -1,0 +1,24 @@
+{
+ "_kommentar": "Politisk ledelse i Samferdselsdepartementet. Bilder legges i public/ledelse/ med filnavnet i «bilde».",
+ "sistKontrollert": "2026-12-02",
+ "kilde": "https://www.regjeringen.no/no/dep/sd/id791/",
+ "personer": [
+  {
+   "navn": "Kamzy Gunaratnam",
+   "rolle": "Samferdselsminister",
+   "parti": "A",
+   "statsraad": true
+  },
+  {
+   "navn": "Jakob Vorren",
+   "rolle": "Statssekretær",
+   "parti": "A"
+  },
+  {
+   "navn": "Marianne Wilhelmsen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "fra": "2026-10-29"
+  }
+ ]
+}

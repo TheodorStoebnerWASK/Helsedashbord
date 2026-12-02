@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { S } from '@/lib/sektor';
 import { useData, Seksjon, ElementListe, Chips } from '../felles';
 import { Graf } from '../Graf';
 import { kategoriOverTid, perTema } from '@/lib/byggere';
@@ -18,7 +19,7 @@ export function StoreEndringer() {
       <div className="infoboks bred forklaring">
         <h3>Hva er «store endringer»?</h3>
         <p>
-          Et filter som plukker ut sakene som kan <em>endre rammevilkårene</em> på helsefeltet, ikke enkeltspørsmål om én pasient eller ett lokalt tilbud.
+          Et filter som plukker ut sakene som kan <em>endre rammevilkårene</em> {S().id === 'helse' ? 'på helsefeltet, ikke enkeltspørsmål om én pasient eller ett lokalt tilbud' : `for ${S().feltet}, ikke enkeltspørsmål om lokale forhold`}.
           Det er sakene du bør vite om før de blir vedtatt.
         </p>
         <ul>

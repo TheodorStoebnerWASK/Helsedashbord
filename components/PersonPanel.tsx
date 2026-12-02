@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo } from 'react';
+import { S } from '@/lib/sektor';
 import { useData, Portrett, PartiMerke, ElementListe } from './felles';
 import { Graf } from './Graf';
 import { perTema } from '@/lib/byggere';
@@ -40,14 +41,14 @@ export function PersonPanel({ id, lukk }: { id: string; lukk: () => void }) {
           </div>
         </div>
         <div className="stats kompakt">
-          <div className="stat"><div className="stat-tall">{sp.length}</div><div className="stat-etikett">helsespørsmål</div></div>
+          <div className="stat"><div className="stat-tall">{sp.length}</div><div className="stat-etikett">{S().sp}</div></div>
           <div className="stat"><div className="stat-tall">{mine.filter((e) => e.saksordforere?.includes(id)).length}</div><div className="stat-etikett">saksordfører</div></div>
           <div className="stat"><div className="stat-tall">{mine.filter((e) => e.forslagstillere?.includes(id)).length}</div><div className="stat-etikett">forslag</div></div>
           <div className="stat"><div className="stat-tall">{sp.filter((e) => e.storEndring).length}</div><div className="stat-etikett">om store endringer</div></div>
         </div>
         {sp.length > 0 && <Graf spec={temaSpec} />}
         <h3>Aktivitet</h3>
-        <ElementListe liste={mine} tom="Ingen helsesaker i valgt periode." side={15} />
+        <ElementListe liste={mine} tom={`Ingen ${S().saker} i valgt periode.`} side={15} />
       </aside>
     </div>
   );

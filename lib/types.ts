@@ -138,6 +138,8 @@ export interface Selskap {
   regnskap?: Regnskap[]; omsetningNok?: number | null; logo?: string | null; studier?: Studie[];
   /** Lagt til av teamet i dashbordet (lagres privat i Vercel Blob, ikke i repoet) */
   lagtTil?: { av: string; dato: string };
+  /** WA Maritim og WA Kritisk infrastruktur: underkategori, eierskap, kort om og om selskapet også står i det andre dashbordet */
+  under?: string; eierskap?: string; om?: string; ogsaI?: string;
 }
 export interface MarkedData { oppdatert?: string; sektorer: { id: string; navn: string; kategori: string }[]; selskaper: Selskap[] }
 
@@ -157,5 +159,8 @@ export interface KundeInfo {
   status?: KundeStatus; kontakt?: string; ansvarlig?: string; kontakter?: KundeKontakt[];
   /** Bare for egne selskaper som ikke står i Marked-listen (nøkkel «egen-…») */
   navn?: string; sektor?: string;
-  fase?: PitchFase; sistKontakt?: string; avtaltMote?: string; kommentar?: string; notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }
+  fase?: PitchFase; sistKontakt?: string; avtaltMote?: string; kommentar?: string;
+  /** Fra pitchlistene for maritim og kritisk infrastruktur */
+  vinkel?: string; merknad?: string;
+  notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }
 export interface KundeData { aktivert: boolean; kunder: Record<string, KundeInfo>; feil?: string }

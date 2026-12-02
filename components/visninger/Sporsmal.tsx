@@ -1,5 +1,6 @@
 'use client';
 import { useHusk } from '../husk';
+import { S } from '@/lib/sektor';
 import { useMemo, useState } from 'react';
 import { useData, Seksjon, ElementListe, Chips, Segment } from '../felles';
 import { Graf } from '../Graf';
@@ -36,10 +37,10 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
     kunKomite ? 'kun komiteens medlemmer' : null,
   ].filter(Boolean).join(' · ');
 
-  const sParti = useMemo(() => perParti(liste, c, { id: `sp-parti-${etterKat}`, tittel: 'Helsespørsmål per parti', undertittel: utvalg, etterKategori: etterKat }), [liste, c, utvalg, etterKat]);
-  const sRep = useMemo(() => perRepresentant(liste, c, { id: 'sp-rep', tittel: 'Mest aktive representanter i helsespørsmål', undertittel: utvalg, topp: 20, kunKomite: true }), [liste, c, utvalg]);
+  const sParti = useMemo(() => perParti(liste, c, { id: `sp-parti-${etterKat}`, tittel: `${S().Sp} per parti`, undertittel: utvalg, etterKategori: etterKat }), [liste, c, utvalg, etterKat]);
+  const sRep = useMemo(() => perRepresentant(liste, c, { id: 'sp-rep', tittel: `Mest aktive representanter i ${S().sp}`, undertittel: utvalg, topp: 20, kunKomite: true }), [liste, c, utvalg]);
   const temaTopp = Math.max(8, sParti.kategorier.length);
-  const sTemaAlle = useMemo(() => perTema(liste, c, { id: 'sp-tema', tittel: 'Helsespørsmål per tema', undertittel: utvalg, topp: 40 }), [liste, c, utvalg]);
+  const sTemaAlle = useMemo(() => perTema(liste, c, { id: 'sp-tema', tittel: `${S().Sp} per tema`, undertittel: utvalg, topp: 40 }), [liste, c, utvalg]);
   const sTema = useMemo(() => utvidTema ? sTemaAlle : { ...sTemaAlle, kategorier: sTemaAlle.kategorier.slice(0, temaTopp), serier: sTemaAlle.serier.map((x) => ({ ...x, data: x.data.slice(0, temaTopp), fargerPerPunkt: x.fargerPerPunkt?.slice(0, temaTopp) })) }, [sTemaAlle, utvidTema, temaTopp]);
   const flereTema = sTemaAlle.kategorier.length - temaTopp;
 
@@ -48,7 +49,7 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
       <div className="lokale-filtre">
         <Chips valg={SPORSMAL_TYPER.map((t) => ({ id: t, navn: TYPE_NAVN[t] }))} valgt={typer} sett={(v) => setTyper(v.length ? v : typer)} />
         <label className="bryter"><input type="checkbox" checked={kunKomite} onChange={(e) => setKunKomite(e.target.checked)} /> Kun komiteens medlemmer</label>
-        <label className="bryter"><input type="checkbox" checked={andre} onChange={(e) => setAndre(e.target.checked)} /> Ta med helsespørsmål til andre statsråder</label>
+        <label className="bryter"><input type="checkbox" checked={andre} onChange={(e) => setAndre(e.target.checked)} /> Ta med {S().sp} til andre statsråder</label>
         <div className="chips-med-etikett"><span className="eyebrow">Parti</span><Chips valg={PARTI_REKKEFOLGE.map((p) => ({ id: p, navn: partiKort(p) }))} valgt={partier} sett={setPartier} farge={partiFarge} /></div>
       </div>
       <p className="dempet liten-tekst">{liste.length} spørsmål i utvalget</p>
@@ -71,7 +72,7 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
   );
 }
 
-export function Sammenligning({ liste, standardDim = 'parti', etikett = 'Helsespørsmål', enhet = 'spørsmål' }: { liste: ReturnType<typeof useData>['filtrert']; standardDim?: Dim; etikett?: string; enhet?: string }) {
+export function Sammenligning({ liste, standardDim = 'parti', etikett = S().Sp, enhet = 'spørsmål' }: { liste: ReturnType<typeof useData>['filtrert']; standardDim?: Dim; etikett?: string; enhet?: string }) {
   const c = useData();
   const { data } = c;
   const [dim, setDim] = useState<Dim>(standardDim);

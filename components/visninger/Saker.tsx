@@ -1,5 +1,6 @@
 'use client';
 import { useMemo } from 'react';
+import { S } from '@/lib/sektor';
 import { useHusk } from '../husk';
 import { useData, Seksjon, ElementListe, Segment } from '../felles';
 import { Graf } from '../Graf';
@@ -26,7 +27,7 @@ export function Saker({ statistikk = false }: { statistikk?: boolean }) {
   const typeSpec: GrafSpec = useMemo(() => {
     const m = telle(saker, (e) => e.dokType || e.sakType || 'Annet');
     const k = [...m.entries()].sort((a, b) => b[1] - a[1]);
-    return { id: `saker-type-${omfang}`, tittel: 'Saker etter dokumenttype', undertittel: omfang === 'komite' ? 'Helse- og omsorgskomiteen' : 'Alle helserelevante saker', form: 'liggende', enhet: 'saker',
+    return { id: `saker-type-${omfang}`, tittel: 'Saker etter dokumenttype', undertittel: omfang === 'komite' ? S().komite : `Alle ${S().relevante} saker`, form: 'liggende', enhet: 'saker',
       kategorier: k.map(([n]) => n), serier: [{ navn: 'Saker', data: k.map(([, n]) => n), farge: '#3D99C7' }] };
   }, [saker, omfang]);
   const forslagSpec: GrafSpec = useMemo(() => {
@@ -40,7 +41,7 @@ export function Saker({ statistikk = false }: { statistikk?: boolean }) {
   return (
     <>
       <div className="lokale-filtre">
-        <Segment etikett="Omfang" verdi={omfang} sett={setOmfang} valg={[{ id: 'komite', navn: 'Helse- og omsorgskomiteen' }, { id: 'alle', navn: 'Alle helserelevante (også andre komiteer)' }]} />
+        <Segment etikett="Omfang" verdi={omfang} sett={setOmfang} valg={[{ id: 'komite', navn: S().komite }, { id: 'alle', navn: `Alle ${S().relevante} (også andre komiteer)` }]} />
       </div>
       {statistikk ? (
         <div className="rutenett-2">

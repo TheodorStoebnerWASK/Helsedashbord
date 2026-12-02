@@ -1,0 +1,137 @@
+{
+ "_kommentar": "Etatoversikten i dashbordet. Rediger fritt.",
+ "etater": [
+  {
+   "navn": "Nærings- og fiskeridepartementet",
+   "type": "Departement",
+   "rolle": "Skipsfartspolitikk, maritim strategi, verftsindustri, nettolønnsordningen, statlig eierskap (Kongsberg, Equinor m.fl.).",
+   "url": "https://www.regjeringen.no/no/dep/nfd/id709/"
+  },
+  {
+   "navn": "Samferdselsdepartementet",
+   "type": "Departement",
+   "rolle": "Havnepolitikk, Kystverket, godsoverføring og NTP.",
+   "url": "https://www.regjeringen.no/no/dep/sd/id791/"
+  },
+  {
+   "navn": "Energidepartementet",
+   "type": "Departement",
+   "rolle": "Petroleumspolitikk, havvind og havbunnsmineraler.",
+   "url": "https://www.regjeringen.no/no/dep/ed/id750/"
+  },
+  {
+   "navn": "Klima- og miljødepartementet",
+   "type": "Departement",
+   "rolle": "Klimaplan, Enova og miljøkrav til skipsfart.",
+   "url": "https://www.regjeringen.no/no/dep/kld/id668/"
+  },
+  {
+   "navn": "Forsvarsdepartementet / Forsvarsmateriell",
+   "type": "Departement / etat",
+   "rolle": "Fartøyanskaffelser til Sjøforsvaret og Kystvakten; langtidsplanen."
+  },
+  {
+   "navn": "Finansdepartementet",
+   "type": "Departement",
+   "rolle": "Tonnasjeskatt, petroleumsskatt og statsbudsjett.",
+   "url": "https://www.regjeringen.no/no/dep/fin/id216/"
+  },
+  {
+   "navn": "Sjøfartsdirektoratet",
+   "type": "Direktorat",
+   "rolle": "Regelverk og tilsyn for skip og sjøfolk, skipsregistrene (NOR/NIS), nettolønnsordningen.",
+   "url": "https://www.sdir.no"
+  },
+  {
+   "navn": "Kystverket",
+   "type": "Etat",
+   "rolle": "Farleder, havner, los, beredskap mot akutt forurensning, tilskudd til godsoverføring.",
+   "url": "https://www.kystverket.no"
+  },
+  {
+   "navn": "Havindustritilsynet",
+   "type": "Tilsyn",
+   "rolle": "Sikkerhet og arbeidsmiljø i petroleum og havvind (tidl. Petroleumstilsynet).",
+   "url": "https://www.havtil.no"
+  },
+  {
+   "navn": "Sokkeldirektoratet",
+   "type": "Direktorat",
+   "rolle": "Forvaltning av sokkelen, også havbunnsmineraler (tidl. Oljedirektoratet).",
+   "url": "https://www.sodir.no"
+  },
+  {
+   "navn": "Enova",
+   "type": "Statsforetak",
+   "rolle": "Støtte til lav- og nullutslippsfartøy, landstrøm og ny drivstoffinfrastruktur.",
+   "url": "https://www.enova.no"
+  },
+  {
+   "navn": "Innovasjon Norge",
+   "type": "Særlovsselskap",
+   "rolle": "Innovasjons- og eksportfinansiering, klyngeprogrammet.",
+   "url": "https://www.innovasjonnorge.no"
+  },
+  {
+   "navn": "Eksfin",
+   "type": "Forvaltningsorgan",
+   "rolle": "Eksportfinansiering, viktig for skip bygget ved norske verft."
+  },
+  {
+   "navn": "Stortingets næringskomité",
+   "type": "Storting",
+   "rolle": "Skipsfart, verft og maritim næringspolitikk."
+  },
+  {
+   "navn": "Stortingets transport- og kommunikasjonskomité",
+   "type": "Storting",
+   "rolle": "Havner, Kystverket og NTP."
+  },
+  {
+   "navn": "Stortingets energi- og miljøkomité",
+   "type": "Storting",
+   "rolle": "Petroleum, havvind og klimakrav."
+  },
+  {
+   "navn": "Fylkeskommunene",
+   "type": "Regional",
+   "rolle": "Kjøper ferje- og hurtigbåttjenester; setter nullutslippskrav i anbud."
+  },
+  {
+   "navn": "Fiskeridirektoratet",
+   "type": "Direktorat",
+   "rolle": "Forvaltning av fiskeri og havbruk: kvoter, tillatelser, kontroll og arealsaker i sjø.",
+   "url": "https://www.fiskeridir.no"
+  },
+  {
+   "navn": "Mattilsynet",
+   "type": "Tilsyn",
+   "rolle": "Fiskehelse og fiskevelferd i havbruk, og mattrygghet for sjømat.",
+   "url": "https://www.mattilsynet.no"
+  },
+  {
+   "navn": "Havforskningsinstituttet",
+   "type": "Forskningsinstitutt",
+   "rolle": "Kunnskapsgrunnlaget for kvoter, lakselus og trafikklyssystemet.",
+   "url": "https://www.hi.no"
+  },
+  {
+   "navn": "Veterinærinstituttet",
+   "type": "Forskningsinstitutt",
+   "rolle": "Fiskehelserapporten og beredskap mot sykdom i havbruk.",
+   "url": "https://www.vetinst.no"
+  },
+  {
+   "navn": "Eksportfinansiering Norge (Eksfin)",
+   "type": "Statlig forvaltningsorgan",
+   "rolle": "Lån og garantier til eksport, blant annet skip og maritimt utstyr.",
+   "url": "https://www.eksfin.no"
+  },
+  {
+   "navn": "Norges sjømatråd",
+   "type": "Statlig aksjeselskap",
+   "rolle": "Markedsføring av norsk sjømat i utlandet, finansiert av eksportavgift.",
+   "url": "https://www.seafood.no"
+  }
+ ]
+}

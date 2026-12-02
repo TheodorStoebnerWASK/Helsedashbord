@@ -1,0 +1,3820 @@
+{
+ "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Rediger fritt.",
+ "kategorier": [
+  {
+   "id": "rederier",
+   "navn": "Rederier",
+   "under": [
+    {
+     "navn": "Offshorerederier",
+     "om": "Forsynings-, ankerhåndterings-, konstruksjons- og subseafartøy for olje, gass og havvind.",
+     "vinkler": "Nettolønnsordningen og norsk flagg (NOR/NIS); aktivitetsnivå og skatt på sokkelen; havvindtildelinger; EU ETS for offshorefartøy fra 2027."
+    },
+    {
+     "navn": "Tank, gass og kjemikalier",
+     "om": "Råolje-, produkt-, LNG/LPG- og kjemikalietankskip, bøyelastere og flytende gassterminaler.",
+     "vinkler": "Sanksjoner mot Russland og skyggeflåten; krigsrisiko i Rødehavet og Midtøsten; EU ETS og FuelEU Maritime; IMOs netto null-rammeverk (vedtak utsatt okt. 2025); tonnasjeskatt."
+    },
+    {
+     "navn": "Tørrbulk og kombinasjonsskip",
+     "om": "Tørrbulk, open hatch og kombinasjonsskip for våt og tørr last.",
+     "vinkler": "Handelspolitikk og toll; EU ETS og FuelEU; nye drivstoff; tonnasjeskatt og konkurransevilkår for norskkontrollert flåte."
+    },
+    {
+     "navn": "Bil- og rorotransport",
+     "om": "Bilskip (PCTC) og rorotransport med tilhørende logistikk.",
+     "vinkler": "Amerikanske havneavgifter og handelspolitikk; ammoniakk- og metanoldrevne skip; grønne korridorer."
+    },
+    {
+     "navn": "Nærskipsfart og kystgods",
+     "om": "Nærskips tørrlast, containerfeeder, kystgods, fôrtransport og nærskips tank.",
+     "vinkler": "Godsoverføring fra vei til sjø (NTP og tilskuddsordningen); Enova-støtte; havneavgifter; hydrogen og batteri i nærskipsfarten."
+    },
+    {
+     "navn": "Ferje og hurtigbåt",
+     "om": "Riks- og fylkesvegferjer, hurtigbåter og utenlandsferger.",
+     "vinkler": "Fylkeskommunale anbud og fylkesøkonomi; nullutslippskrav; takstpolitikk (gratis og halvert ferje); taxfree-kvote for utenlandsferger."
+    },
+    {
+     "navn": "Cruise og kystruter",
+     "om": "Kystruten Bergen-Kirkenes, ekspedisjonscruise og havcruise.",
+     "vinkler": "Kystruteanbudet etter dagens avtaleperiode; nullutslipp i verdensarvfjordene; ny miljøregulering på Svalbard; turistavgift."
+    },
+    {
+     "navn": "Havbruksfartøy og brønnbåt",
+     "om": "Brønnbåter, servicefartøy og fôrbåter for havbruksnæringen.",
+     "vinkler": "Havbruksregulering og biosikkerhet; grunnrenteskatt og investeringsvilje i havbruk; Enova-støtte til lavutslippsfartøy."
+    },
+    {
+     "navn": "Slep, berging og beredskapsfartøy",
+     "om": "Slepebåter, bergingsselskaper og beredskapsfartøy for sokkel, kyst og havn.",
+     "vinkler": "Statlig slepebåtberedskap (Kystverket); oljevernberedskap; nettolønnsordningen; konkurranse om havneslep."
+    },
+    {
+     "navn": "Andre rederier og shippingselskaper",
+     "om": "Rederier og shippingselskaper som ennå ikke er plassert i et segment. Flytt til riktig underkategori når segmentet er avklart.",
+     "vinkler": "Nettolønnsordningen; tonnasjeskatt; EU ETS og FuelEU; IMO-regelverk."
+    }
+   ]
+  },
+  {
+   "id": "offshorenaeringen",
+   "navn": "Offshorenæringen",
+   "under": [
+    {
+     "navn": "Operatørselskaper (olje og gass)",
+     "om": "Operatører og rettighetshavere på norsk sokkel. Sjekk overlapp med pitchlisten for kritisk infrastruktur.",
+     "vinkler": "Petroleumsskatt; TFO og leting i nord; kraft fra land og elektrifisering; CO2-fangst og lagring."
+    },
+    {
+     "navn": "Rigg, flotell og brønnservice",
+     "om": "Borerigger, flotell (boligrigger), brønnintervensjon, plugging og nedstengning.",
+     "vinkler": "Plugging og nedstengning; HMS og Havindustritilsynet; aktivitetsnivå og riggmarked."
+    },
+    {
+     "navn": "Leverandører, EPC og subsea",
+     "om": "Feltutbygging, modifikasjoner, subseasystemer og tjenester (IMR, ROV).",
+     "vinkler": "Ordrebøker etter investeringstoppen; norsk innhold i havvind og elektrifisering; kompetanse og omstilling i leverandørindustrien."
+    },
+    {
+     "navn": "Forsyningsbaser og offshorelogistikk",
+     "om": "Forsyningsbaser, baselogistikk og offshore havneanlegg.",
+     "vinkler": "Basestruktur og beredskap i nord; havneinfrastruktur; regional næringspolitikk."
+    },
+    {
+     "navn": "Havvind og havbunnsmineraler",
+     "om": "Havvindutviklere, installasjons- og servicefartøy, havbunnsmineraler.",
+     "vinkler": "Havvindtildelinger og statsstøtte (Utsira Nord, Sørlige Nordsjø II); nettilknytning; havbunnsmineraler (lisensrunde utsatt etter budsjettavtalen i des. 2024)."
+    },
+    {
+     "navn": "Seismikk og havkartlegging",
+     "om": "Seismikkselskaper, havbunnskartlegging og ubemannede havfartøy.",
+     "vinkler": "Leteaktivitet og TFO; kartlegging for havbunnsmineraler og havvind; overvåking av kritisk undersjøisk infrastruktur."
+    }
+   ]
+  },
+  {
+   "id": "verft",
+   "navn": "Verft",
+   "under": [
+    {
+     "navn": "Nybyggingsverft",
+     "om": "Verft som bygger offshore-, fiske-, havbruks-, passasjer- og spesialfartøy.",
+     "vinkler": "Statlige fartøyanskaffelser (Forsvaret, Kystvakten, Kystverket, forskningsfartøy); Eksfin; konkurranse fra Asia og Tyrkia; Enova og grønn flåtefornyelse; fagarbeidere."
+    },
+    {
+     "navn": "Reparasjon og ombygging",
+     "om": "Vedlikehold, ombygging av skip og rigger, verft med verkstedsfunksjon.",
+     "vinkler": "Ombygging til nye drivstoff; riggvedlikehold; allmenngjøring av verftsoverenskomsten og arbeidsinnvandring."
+    },
+    {
+     "navn": "Skipsgjenvinning",
+     "om": "Opphugging og gjenvinning av skip og offshoreinstallasjoner.",
+     "vinkler": "Hong Kong-konvensjonen (i kraft juni 2025) og EUs skipsgjenvinningsforordning; sirkulærøkonomi."
+    }
+   ]
+  },
+  {
+   "id": "leverandorindustri-og-maritime-tjenester",
+   "navn": "Leverandørindustri og maritime tjenester",
+   "under": [
+    {
+     "navn": "Skipsdesign og engineering",
+     "om": "Skipsdesignere og maritime ingeniørselskaper.",
+     "vinkler": "Grønn omstilling og nye drivstoff; Enova og Innovasjon Norge; eksport."
+    },
+    {
+     "navn": "Finans, forsikring, klasse og megling",
+     "om": "Klasseselskap, P&I- og kaskoforsikring, krigsforsikring, banker og skipsmeglere.",
+     "vinkler": "Sanksjonsetterlevelse; krigsforsikring; skipsfinansiering og Eksfin; klasseregler for nye drivstoff."
+    },
+    {
+     "navn": "Shipmanagement, bemanning og forpleining",
+     "om": "Teknisk drift, bemanning, forpleining og andre maritime tjenester.",
+     "vinkler": "Rekruttering av sjøfolk; nettolønnsordningen og NIS; lønns- og arbeidsvilkår offshore; sanksjoner."
+    },
+    {
+     "navn": "Havbruks- og fiskeriteknologi",
+     "om": "Utstyr, teknologi og tjenester til havbruk og fiskeflåte.",
+     "vinkler": "Oppfølging av havbruksmeldingen og ny regulering; grunnrenteskatt og investeringer; biosikkerhet og fiskevelferd; eksport."
+    }
+   ]
+  },
+  {
+   "id": "skipsteknologi-og-utstyr",
+   "navn": "Skipsteknologi og utstyr",
+   "under": [
+    {
+     "navn": "Navigasjon, automasjon og digitalisering",
+     "om": "Navigasjon, dynamisk posisjonering, autonomi, sensorer og digitale tjenester.",
+     "vinkler": "Regelverk for autonome og ubemannede fartøy; cybersikkerhet; eksportkontroll; statlig eierskap."
+    },
+    {
+     "navn": "Fremdrift, maskineri og dekksutstyr",
+     "om": "Motorer, thrustere, elektriske systemer, dekksmaskineri og ballastvann.",
+     "vinkler": "Eksportkontroll og nasjonal sikkerhet (jf. Bergen Engines-saken 2021); Enova; industripolitikk."
+    },
+    {
+     "navn": "Grønn skipsteknologi og nye drivstoff",
+     "om": "Batterier, lading, brenselceller, hydrogen, ammoniakk og bunkring.",
+     "vinkler": "Enova og Grønn plattform; infrastruktur for hydrogen og ammoniakk; landstrøm; IMO og EU-regelverk."
+    },
+    {
+     "navn": "Marin forsvarsindustri",
+     "om": "Marine våpensystemer, marinefartøy og industrisamarbeid.",
+     "vinkler": "Langtidsplanen for forsvaret 2025-2036; Type 26-fregatter og industrisamarbeid med Storbritannia; eksportkontroll."
+    },
+    {
+     "navn": "Sikkerhet, interiør og øvrig utstyr",
+     "om": "Rednings- og sikkerhetsutstyr, interiør, kompositt, løfteutstyr og annet skipsutstyr.",
+     "vinkler": "Sjøsikkerhetsregelverk; offentlige anskaffelser; eksport og industripolitikk."
+    }
+   ]
+  },
+  {
+   "id": "havner-og-maritim-logistikk",
+   "navn": "Havner og maritim logistikk",
+   "under": [
+    {
+     "navn": "Offentlige havner",
+     "om": "Kommunale og interkommunale havner.",
+     "vinkler": "Nasjonal havnestrategi og NTP; landstrøm; havneloven; arealbruk og byutvikling; sammenslåing av havner."
+    },
+    {
+     "navn": "Terminaloperatører",
+     "om": "Private container- og stykkgodsterminaler.",
+     "vinkler": "Konkurranse i havn; utenlandsk eierskap i kritisk infrastruktur (sikkerhetsloven); godsoverføring."
+    }
+   ]
+  },
+  {
+   "id": "organisasjoner-og-klynger",
+   "navn": "Organisasjoner og klynger",
+   "under": [
+    {
+     "navn": "Interesse- og arbeidstakerorganisasjoner",
+     "om": "Bransje-, arbeidsgiver- og arbeidstakerorganisasjoner i maritim sektor.",
+     "vinkler": "Statsbudsjett og budsjettinnspill; maritim strategi; nettolønnsordningen; NIS; kampanjer og høringer."
+    },
+    {
+     "navn": "Klynger og forskning",
+     "om": "Næringsklynger og forskningsinstitutter.",
+     "vinkler": "Klyngeprogrammet; forskningsfinansiering; havromsatsing og regional næringsutvikling."
+    }
+   ]
+  },
+  {
+   "id": "havbruk-sjomat",
+   "navn": "Havbruk, fiskeri og sjømat",
+   "om": "Lakseoppdrett, landbasert oppdrett, fiskeri, sjømatindustri, fôr og fiskehelse, og organisasjonene rundt.",
+   "vinkler": "Grunnrenteskatt på havbruk; trafikklyssystemet og produksjonsområder; lakselus, rømming og fiskevelferd; areal i kystsonen; kvotesystemet og strukturkvoter; eksport og tollbarrierer.",
+   "under": [
+    {
+     "navn": "Oppdrett og landbasert"
+    },
+    {
+     "navn": "Fiskeri og havfiske"
+    },
+    {
+     "navn": "Sjømatindustri og foredling"
+    },
+    {
+     "navn": "Fôr, avl og fiskehelse"
+    },
+    {
+     "navn": "Organisasjoner og salgslag"
+    }
+   ]
+  }
+ ],
+ "selskaper": [
+  {
+   "navn": "Solstad Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Skudeneshavn",
+   "eierskap": "Børsnotert",
+   "om": "Et av Norges største offshorerederier: ankerhåndtering, konstruksjon og forsyning.",
+   "id": "solstad-offshore"
+  },
+  {
+   "navn": "DOF Group",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Storebø (Austevoll)",
+   "eierskap": "Børsnotert",
+   "om": "Subsea- og offshorefartøy; kjøpte Maersk Supply Service i 2024.",
+   "id": "dof-group"
+  },
+  {
+   "navn": "Havila Shipping",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Fosnavåg",
+   "eierskap": "Børsnotert",
+   "om": "Forsynings- og ankerhåndteringsfartøy i Sævik-familiens Havila-sfære.",
+   "id": "havila-shipping"
+  },
+  {
+   "navn": "Eidesvik Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Langevåg (Bømlo)",
+   "eierskap": "Børsnotert",
+   "om": "Offshore- og subseafartøy; tidlig ute med LNG, batteri og ammoniakk.",
+   "id": "eidesvik-offshore"
+  },
+  {
+   "navn": "Østensjø Rederi",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Haugesund",
+   "eierskap": "Privat/familieeid",
+   "om": "Offshorefartøy, slepebåter og servicefartøy for havvind.",
+   "id": "ostensjo-rederi"
+  },
+  {
+   "navn": "Simon Møkster Shipping",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Stavanger",
+   "eierskap": "Privat/familieeid",
+   "om": "Forsynings- og beredskapsfartøy.",
+   "id": "simon-mokster-shipping"
+  },
+  {
+   "navn": "Island Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Ulsteinvik",
+   "eierskap": "Privat",
+   "om": "Forsynings- og ankerhåndteringsfartøy.",
+   "id": "island-offshore"
+  },
+  {
+   "navn": "Olympic Subsea",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Fosnavåg",
+   "om": "Subsea- og konstruksjonsfartøy.",
+   "id": "olympic-subsea"
+  },
+  {
+   "navn": "Golden Energy Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Ålesund",
+   "eierskap": "Børsnotert",
+   "om": "Forsyningsfartøy.",
+   "id": "golden-energy-offshore"
+  },
+  {
+   "navn": "Siem Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Kristiansand",
+   "om": "Offshore- og subseafartøy i Kristian Siems Siem Industries.",
+   "id": "siem-offshore"
+  },
+  {
+   "navn": "Akofs Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "om": "Fartøy for brønnintervensjon og subsea.",
+   "id": "akofs-offshore"
+  },
+  {
+   "navn": "Atlantic Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Ålesund",
+   "om": "Offshorefartøy.",
+   "id": "atlantic-offshore"
+  },
+  {
+   "navn": "Aurora Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "om": "Ankerhåndteringsfartøy.",
+   "id": "aurora-offshore"
+  },
+  {
+   "navn": "BOA Offshore",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Trondheim",
+   "om": "Offshore- og subseafartøy.",
+   "id": "boa-offshore"
+  },
+  {
+   "navn": "Bourbon Offshore Norway",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "eierskap": "Utenlandsk eid",
+   "om": "Offshorefartøy.",
+   "id": "bourbon-offshore-norway"
+  },
+  {
+   "navn": "GC Rieber Shipping",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Bergen",
+   "om": "Offshore- og subseafartøy.",
+   "id": "gc-rieber-shipping"
+  },
+  {
+   "navn": "North Sea Shipping",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Bergen",
+   "om": "Offshorefartøy.",
+   "id": "north-sea-shipping"
+  },
+  {
+   "navn": "Rem Maritime",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Fosnavåg",
+   "om": "Offshorefartøy.",
+   "id": "rem-maritime"
+  },
+  {
+   "navn": "Remøy Shipping / Remøy Management",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "hq": "Fosnavåg",
+   "om": "Offshorefartøy og skipsdrift.",
+   "id": "remoy-shipping-remoy-management"
+  },
+  {
+   "navn": "Tidewater Marine",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "eierskap": "Utenlandsk eid",
+   "om": "Offshorefartøy.",
+   "id": "tidewater-marine"
+  },
+  {
+   "navn": "Viking Supply Ships",
+   "kategori": "rederier",
+   "under": "Offshorerederier",
+   "om": "Ankerhåndteringsfartøy.",
+   "id": "viking-supply-ships"
+  },
+  {
+   "navn": "Frontline",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Limassol / Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Et av verdens største tankrederier; Fredriksen-kontrollert.",
+   "id": "frontline"
+  },
+  {
+   "navn": "Flex LNG",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "LNG-skip i Fredriksen-sfæren.",
+   "id": "flex-lng"
+  },
+  {
+   "navn": "Knutsen OAS Shipping",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Haugesund",
+   "eierskap": "Privat/familieeid",
+   "om": "Bøyelastere (shuttle tankers) og LNG-skip.",
+   "id": "knutsen-oas-shipping"
+  },
+  {
+   "navn": "BW Group / BW LPG",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Singapore / Oslo",
+   "eierskap": "BW LPG børsnotert",
+   "om": "Gass, tank og flytende produksjon; Sohmen-Pao-familien.",
+   "id": "bw-group-bw-lpg"
+  },
+  {
+   "navn": "Höegh Evi (tidl. Höegh LNG)",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Oslo",
+   "eierskap": "Privat",
+   "om": "Flytende LNG-terminaler (FSRU); satser på hydrogen og CO2.",
+   "id": "ho-egh-evi-tidl-ho-egh-lng"
+  },
+  {
+   "navn": "Kristian Gerhard Jebsen Skipsrederi",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "eierskap": "Privat/familieeid",
+   "om": "Gass (LPG/ammoniakk) og tørrbulk.",
+   "id": "kristian-gerhard-jebsen-skipsrederi"
+  },
+  {
+   "navn": "Odfjell SE",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "eierskap": "Børsnotert",
+   "om": "Kjemikalietankskip og tankterminaler.",
+   "id": "odfjell-se"
+  },
+  {
+   "navn": "Stolt-Nielsen",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "London (norsk opphav)",
+   "eierskap": "Børsnotert (Oslo)",
+   "om": "Kjemikalietank, terminaler, LNG og sjømat.",
+   "id": "stolt-nielsen"
+  },
+  {
+   "navn": "Utkilen",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "eierskap": "Privat",
+   "om": "Kjemikalietankskip i nærskipsfart.",
+   "id": "utkilen"
+  },
+  {
+   "navn": "Viken Shipping",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "eierskap": "Privat",
+   "om": "Tank og tørrbulk.",
+   "id": "viken-shipping"
+  },
+  {
+   "navn": "Altera Infrastructure Norway",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "om": "Bøyelastere og flytende produksjon.",
+   "id": "altera-infrastructure-norway"
+  },
+  {
+   "navn": "Arriva Shipping",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "om": "Tankskip.",
+   "id": "arriva-shipping"
+  },
+  {
+   "navn": "Bergen Tankers",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "om": "Produkttankskip i nærskipsfart.",
+   "id": "bergen-tankers"
+  },
+  {
+   "navn": "Bergshav Management",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Grimstad",
+   "om": "Tankskip.",
+   "id": "bergshav-management"
+  },
+  {
+   "navn": "Champion Tankers",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "om": "Tankskip.",
+   "id": "champion-tankers"
+  },
+  {
+   "navn": "Hansa Tankers",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "om": "Kjemikalie- og produkttankskip.",
+   "id": "hansa-tankers"
+  },
+  {
+   "navn": "Larvik Shipping",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Larvik",
+   "om": "Tankskip.",
+   "id": "larvik-shipping"
+  },
+  {
+   "navn": "Maran Shuttle Tankers Norway",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "eierskap": "Utenlandsk eid",
+   "om": "Bøyelastere.",
+   "id": "maran-shuttle-tankers-norway"
+  },
+  {
+   "navn": "Rederiet Stenersen",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Bergen",
+   "om": "Produkttankskip.",
+   "id": "rederiet-stenersen"
+  },
+  {
+   "navn": "Solvang",
+   "kategori": "rederier",
+   "under": "Tank, gass og kjemikalier",
+   "hq": "Stavanger",
+   "om": "Gasskip (LPG og ammoniakk).",
+   "id": "solvang"
+  },
+  {
+   "navn": "Klaveness Combination Carriers",
+   "kategori": "rederier",
+   "under": "Tørrbulk og kombinasjonsskip",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Kombinasjonsskip for våt og tørr last; del av Torvald Klaveness.",
+   "id": "klaveness-combination-carriers"
+  },
+  {
+   "navn": "Torvald Klaveness",
+   "kategori": "rederier",
+   "under": "Tørrbulk og kombinasjonsskip",
+   "hq": "Oslo",
+   "eierskap": "Privat/familieeid",
+   "om": "Shippingkonsern med bulk, kombinasjonsskip og digitale tjenester.",
+   "id": "torvald-klaveness"
+  },
+  {
+   "navn": "Belships",
+   "kategori": "rederier",
+   "under": "Tørrbulk og kombinasjonsskip",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Tørrbulk (supramax og ultramax).",
+   "id": "belships"
+  },
+  {
+   "navn": "Western Bulk",
+   "kategori": "rederier",
+   "under": "Tørrbulk og kombinasjonsskip",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Tørrbulkoperatør.",
+   "id": "western-bulk"
+  },
+  {
+   "navn": "Grieg Maritime Group (G2 Ocean)",
+   "kategori": "rederier",
+   "under": "Tørrbulk og kombinasjonsskip",
+   "hq": "Bergen",
+   "eierskap": "Privat/familieeid",
+   "om": "Open hatch-bulk; G2 Ocean drives sammen med Gearbulk.",
+   "id": "grieg-maritime-group-g2-ocean"
+  },
+  {
+   "navn": "Saga Welco",
+   "kategori": "rederier",
+   "under": "Tørrbulk og kombinasjonsskip",
+   "hq": "Oslo",
+   "eierskap": "Under oppkjøp (NYK)",
+   "om": "Open hatch-bulk.",
+   "id": "saga-welco"
+  },
+  {
+   "navn": "Wallenius Wilhelmsen",
+   "kategori": "rederier",
+   "under": "Bil- og rorotransport",
+   "hq": "Lysaker",
+   "eierskap": "Børsnotert",
+   "om": "Bil- og rorotransport og logistikk; Wilhelmsen- og Wallenius-familiene.",
+   "id": "wallenius-wilhelmsen"
+  },
+  {
+   "navn": "Höegh Autoliners",
+   "kategori": "rederier",
+   "under": "Bil- og rorotransport",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Bilskip (PCTC); ny ammoniakk-klar Aurora-klasse.",
+   "id": "ho-egh-autoliners"
+  },
+  {
+   "navn": "Norwegian Car Carriers",
+   "kategori": "rederier",
+   "under": "Bil- og rorotransport",
+   "hq": "Oslo",
+   "om": "Bilskip.",
+   "id": "norwegian-car-carriers"
+  },
+  {
+   "navn": "Wilson",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Bergen",
+   "om": "Nærskips tørrlast i Europa; en av de største flåtene i segmentet.",
+   "id": "wilson"
+  },
+  {
+   "navn": "Sea-Cargo",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Bergen",
+   "eierskap": "Privat",
+   "om": "Roro og lo-lo mellom Norge og kontinentet.",
+   "id": "sea-cargo",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Samskip (Nor Lines)",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Stavanger / Rotterdam",
+   "eierskap": "Utenlandsk eid",
+   "om": "Kystgods og containerruter langs kysten; hydrogenprosjekt (SeaShuttle).",
+   "id": "samskip-nor-lines"
+  },
+  {
+   "navn": "North Sea Container Line",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Haugesund",
+   "eierskap": "Privat",
+   "om": "Containerfeeder mellom Norge og kontinentet.",
+   "id": "north-sea-container-line",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Egil Ulvan Rederi",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Trondheim",
+   "eierskap": "Privat/familieeid",
+   "om": "Nærskips bulk; bygger hydrogendrevne bulkskip.",
+   "id": "egil-ulvan-rederi"
+  },
+  {
+   "navn": "Eidsvaag",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Bergen",
+   "eierskap": "Privat",
+   "om": "Fôrtransport for havbruk og nærskips bulk.",
+   "id": "eidsvaag"
+  },
+  {
+   "navn": "Seatrans",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Bergen",
+   "eierskap": "Privat",
+   "om": "Kjemikalietank og roro i Nordsjøen.",
+   "id": "seatrans"
+  },
+  {
+   "navn": "Brødrene Klovning Shipping",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Haugesund",
+   "om": "Nærskipsfart.",
+   "id": "brodrene-klovning-shipping"
+  },
+  {
+   "navn": "CSL Norway",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "eierskap": "Utenlandsk eid",
+   "om": "Selvlossende bulkskip.",
+   "id": "csl-norway"
+  },
+  {
+   "navn": "DFDS Logistics",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "eierskap": "Utenlandsk eid",
+   "om": "Roro, ferje og logistikk.",
+   "id": "dfds-logistics"
+  },
+  {
+   "navn": "Godby Shipping",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "eierskap": "Utenlandsk eid",
+   "om": "Roro-skip.",
+   "id": "godby-shipping"
+  },
+  {
+   "navn": "Hagland Shipping",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Haugesund",
+   "om": "Nærskips bulk.",
+   "id": "hagland-shipping"
+  },
+  {
+   "navn": "Misje Rederi",
+   "kategori": "rederier",
+   "under": "Nærskipsfart og kystgods",
+   "hq": "Bergen",
+   "om": "Nærskips bulk.",
+   "id": "misje-rederi"
+  },
+  {
+   "navn": "Fjord1",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "hq": "Florø",
+   "om": "Norges største ferjeselskap; høy andel elektriske ferjer.",
+   "id": "fjord1",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Norled",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "hq": "Stavanger",
+   "om": "Ferjer og hurtigbåter; driver hydrogenferja Hydra.",
+   "id": "norled",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Boreal Sjø",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "hq": "Stavanger",
+   "om": "Ferjer og hurtigbåter.",
+   "id": "boreal-sjo",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Torghatten",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "hq": "Brønnøysund",
+   "eierskap": "Privat",
+   "om": "Transportkonsern med ferje- og hurtigbåtselskaper, Bastø Fosen og Widerøe.",
+   "id": "torghatten"
+  },
+  {
+   "navn": "Bastø Fosen",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "hq": "Horten",
+   "eierskap": "Del av Torghatten",
+   "om": "Ferjesambandet Moss-Horten med elektriske ferjer.",
+   "id": "basto-fosen",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Color Line",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "hq": "Oslo",
+   "eierskap": "Privat/familieeid",
+   "om": "Utenlandsferger til Tyskland, Danmark og Sverige.",
+   "id": "color-line",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Fjord Line",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "hq": "Egersund",
+   "eierskap": "Privat",
+   "om": "Utenlandsferger Norge-Danmark.",
+   "id": "fjord-line",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Hurtigruten",
+   "kategori": "rederier",
+   "under": "Cruise og kystruter",
+   "om": "Kystruten Bergen-Kirkenes på statlig kontrakt.",
+   "id": "hurtigruten",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "HX Hurtigruten Expeditions",
+   "kategori": "rederier",
+   "under": "Cruise og kystruter",
+   "hq": "Oslo",
+   "om": "Ekspedisjonscruise; skilt ut fra Hurtigruten i 2024.",
+   "id": "hx-hurtigruten-expeditions"
+  },
+  {
+   "navn": "Havila Kystruten",
+   "kategori": "rederier",
+   "under": "Cruise og kystruter",
+   "hq": "Fosnavåg",
+   "eierskap": "Børsnotert",
+   "om": "Kystruten Bergen-Kirkenes med fire skip.",
+   "id": "havila-kystruten",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Viking",
+   "kategori": "rederier",
+   "under": "Cruise og kystruter",
+   "hq": "Basel / Los Angeles",
+   "eierskap": "Børsnotert (NYSE)",
+   "om": "Elve- og havcruise grunnlagt av Torstein Hagen.",
+   "id": "viking"
+  },
+  {
+   "navn": "Sølvtrans",
+   "kategori": "rederier",
+   "under": "Havbruksfartøy og brønnbåt",
+   "hq": "Ålesund",
+   "eierskap": "Privat",
+   "om": "Brønnbåtrederi; blant de største i verden.",
+   "id": "solvtrans"
+  },
+  {
+   "navn": "Frøy",
+   "kategori": "rederier",
+   "under": "Havbruksfartøy og brønnbåt",
+   "om": "Brønnbåter og servicefartøy for havbruk.",
+   "id": "froy"
+  },
+  {
+   "navn": "Rostein",
+   "kategori": "rederier",
+   "under": "Havbruksfartøy og brønnbåt",
+   "hq": "Harøy",
+   "eierskap": "Privat",
+   "om": "Brønnbåter.",
+   "id": "rostein"
+  },
+  {
+   "navn": "Buksér og Berging",
+   "kategori": "rederier",
+   "under": "Slep, berging og beredskapsfartøy",
+   "hq": "Oslo",
+   "om": "Slepebåter og berging.",
+   "id": "bukse-r-og-berging"
+  },
+  {
+   "navn": "Esvagt Norge",
+   "kategori": "rederier",
+   "under": "Slep, berging og beredskapsfartøy",
+   "eierskap": "Utenlandsk eid",
+   "om": "Beredskapsfartøy for sokkelen.",
+   "id": "esvagt-norge"
+  },
+  {
+   "navn": "MedTug Norway",
+   "kategori": "rederier",
+   "under": "Slep, berging og beredskapsfartøy",
+   "om": "Slepebåter.",
+   "id": "medtug-norway"
+  },
+  {
+   "navn": "Aat Shipinvest (Norbroker)",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "aat-shipinvest-norbroker"
+  },
+  {
+   "navn": "Awilco",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Shippingkonsern.",
+   "id": "awilco"
+  },
+  {
+   "navn": "Blystad Group",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Shipping- og investeringskonsern.",
+   "id": "blystad-group"
+  },
+  {
+   "navn": "Caiano Maritime",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "caiano-maritime"
+  },
+  {
+   "navn": "COG Offshore",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "cog-offshore"
+  },
+  {
+   "navn": "Det Stavangerske Dampskibsselskab (DSD)",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Stavanger",
+   "om": "Shipping- og investeringskonsern.",
+   "id": "det-stavangerske-dampskibsselskab-dsd"
+  },
+  {
+   "navn": "EGD Shipholding",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "egd-shipholding"
+  },
+  {
+   "navn": "Einar Lange",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "einar-lange"
+  },
+  {
+   "navn": "Gard Shipping",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "gard-shipping"
+  },
+  {
+   "navn": "Hav Ship Management",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "hav-ship-management"
+  },
+  {
+   "navn": "J.L. Mowinckels Rederi",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Bergen",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "j-l-mowinckels-rederi"
+  },
+  {
+   "navn": "Kristian Jebsen Rederi",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "kristian-jebsen-rederi"
+  },
+  {
+   "navn": "Lorentzens Skibs",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Oslo",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "lorentzens-skibs"
+  },
+  {
+   "navn": "Mosvold Farsund",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Farsund",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "mosvold-farsund"
+  },
+  {
+   "navn": "Myklebusthaug Management",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Fonnes",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "myklebusthaug-management"
+  },
+  {
+   "navn": "Northshore",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "northshore"
+  },
+  {
+   "navn": "O.H. Meling & Co.",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Stavanger",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "o-h-meling-co"
+  },
+  {
+   "navn": "Sigba",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "sigba"
+  },
+  {
+   "navn": "Tschudi Shipping Company",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Shipping- og logistikkonsern.",
+   "id": "tschudi-shipping-company"
+  },
+  {
+   "navn": "Uglands Rederi",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Grimstad",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "uglands-rederi"
+  },
+  {
+   "navn": "Uksnøy & Co.",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "uksnoy-co"
+  },
+  {
+   "navn": "Ulabrand Marine",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "ulabrand-marine"
+  },
+  {
+   "navn": "Westfal-Larsen Management",
+   "kategori": "rederier",
+   "under": "Andre rederier og shippingselskaper",
+   "hq": "Bergen",
+   "om": "Medlem i Rederiforbundet.",
+   "id": "westfal-larsen-management"
+  },
+  {
+   "navn": "Equinor",
+   "kategori": "offshorenaeringen",
+   "under": "Operatørselskaper (olje og gass)",
+   "hq": "Stavanger",
+   "eierskap": "Børsnotert, staten 67 %",
+   "om": "Største operatør på sokkelen; også havvind og CO2-lagring.",
+   "id": "equinor",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Aker BP",
+   "kategori": "offshorenaeringen",
+   "under": "Operatørselskaper (olje og gass)",
+   "hq": "Fornebu",
+   "eierskap": "Børsnotert",
+   "om": "Nest største produsent på sokkelen; Yggdrasil-utbyggingen.",
+   "id": "aker-bp"
+  },
+  {
+   "navn": "Vår Energi",
+   "kategori": "offshorenaeringen",
+   "under": "Operatørselskaper (olje og gass)",
+   "hq": "Sandnes",
+   "eierskap": "Børsnotert (Eni majoritet)",
+   "om": "Stor operatør med felt i Nordsjøen og Barentshavet.",
+   "id": "var-energi"
+  },
+  {
+   "navn": "OKEA",
+   "kategori": "offshorenaeringen",
+   "under": "Operatørselskaper (olje og gass)",
+   "hq": "Trondheim",
+   "eierskap": "Børsnotert",
+   "om": "Mellomstor operatør med modne felt.",
+   "id": "okea"
+  },
+  {
+   "navn": "DNO",
+   "kategori": "offshorenaeringen",
+   "under": "Operatørselskaper (olje og gass)",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Leting og produksjon i Nordsjøen og Kurdistan.",
+   "id": "dno"
+  },
+  {
+   "navn": "Harbour Energy Norge",
+   "kategori": "offshorenaeringen",
+   "under": "Operatørselskaper (olje og gass)",
+   "hq": "Stavanger",
+   "eierskap": "Utenlandsk eid",
+   "om": "Overtok Wintershall Dea Norge i 2024.",
+   "id": "harbour-energy-norge"
+  },
+  {
+   "navn": "ConocoPhillips Skandinavia",
+   "kategori": "offshorenaeringen",
+   "under": "Operatørselskaper (olje og gass)",
+   "hq": "Tananger",
+   "eierskap": "Utenlandsk eid",
+   "om": "Operatør for Ekofisk-området.",
+   "id": "conocophillips-skandinavia"
+  },
+  {
+   "navn": "Odfjell Drilling",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "hq": "Bergen",
+   "eierskap": "Børsnotert",
+   "om": "Halvt nedsenkbare borerigger (Deepsea-flåten).",
+   "id": "odfjell-drilling"
+  },
+  {
+   "navn": "Transocean Norway",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "hq": "Stavanger",
+   "eierskap": "Utenlandsk eid",
+   "om": "Borerigger på norsk sokkel.",
+   "id": "transocean-norway"
+  },
+  {
+   "navn": "Northern Ocean",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Borerigger i Fredriksen-sfæren.",
+   "id": "northern-ocean"
+  },
+  {
+   "navn": "Archer",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "hq": "Stavanger",
+   "eierskap": "Børsnotert",
+   "om": "Brønntjenester, plugging og nedstengning.",
+   "id": "archer"
+  },
+  {
+   "navn": "COSL Drilling Europe",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "eierskap": "Utenlandsk eid",
+   "om": "Borerigger.",
+   "id": "cosl-drilling-europe"
+  },
+  {
+   "navn": "Dolphin Drilling",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "hq": "Bergen",
+   "om": "Borerigger.",
+   "id": "dolphin-drilling"
+  },
+  {
+   "navn": "Floatel",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "eierskap": "Utenlandsk eid",
+   "om": "Flotell (boligrigger).",
+   "id": "floatel"
+  },
+  {
+   "navn": "Island Drilling Company",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "om": "Borerigger.",
+   "id": "island-drilling-company"
+  },
+  {
+   "navn": "KCA Deutag",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "eierskap": "Utenlandsk eid",
+   "om": "Boring og riggdrift.",
+   "id": "kca-deutag"
+  },
+  {
+   "navn": "Master Marine (Macro Offshore)",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "om": "Flotell (oppjekkbare boligrigger).",
+   "id": "master-marine-macro-offshore"
+  },
+  {
+   "navn": "Noble Drilling Norge",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "eierskap": "Utenlandsk eid",
+   "om": "Borerigger.",
+   "id": "noble-drilling-norge"
+  },
+  {
+   "navn": "Odfjell Technology",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "hq": "Bergen",
+   "om": "Brønn- og riggtjenester.",
+   "id": "odfjell-technology"
+  },
+  {
+   "navn": "Prosafe",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "hq": "Stavanger",
+   "om": "Flotell (boligrigger).",
+   "id": "prosafe"
+  },
+  {
+   "navn": "Saipem Drilling Norway",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "eierskap": "Utenlandsk eid",
+   "om": "Borerigger.",
+   "id": "saipem-drilling-norway"
+  },
+  {
+   "navn": "Seadrill",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "om": "Borerigger.",
+   "id": "seadrill"
+  },
+  {
+   "navn": "Shelf Drilling",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "eierskap": "Utenlandsk eid",
+   "om": "Oppjekkbare borerigger.",
+   "id": "shelf-drilling"
+  },
+  {
+   "navn": "Valaris",
+   "kategori": "offshorenaeringen",
+   "under": "Rigg, flotell og brønnservice",
+   "eierskap": "Utenlandsk eid",
+   "om": "Borerigger.",
+   "id": "valaris"
+  },
+  {
+   "navn": "Aker Solutions",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "hq": "Fornebu",
+   "eierskap": "Børsnotert",
+   "om": "Feltutbygging og modifikasjoner; verft på Stord og i Verdal.",
+   "id": "aker-solutions"
+  },
+  {
+   "navn": "Aibel",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "hq": "Stavanger",
+   "eierskap": "Privat",
+   "om": "Felt- og havvindutbygging; verft i Haugesund.",
+   "id": "aibel"
+  },
+  {
+   "navn": "Subsea7 Norway",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "hq": "Stavanger",
+   "eierskap": "Børsnotert",
+   "om": "Subseautbygging og havvind.",
+   "id": "subsea7-norway"
+  },
+  {
+   "navn": "TechnipFMC Norge",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "eierskap": "Utenlandsk eid",
+   "om": "Subseasystemer og -utbygging.",
+   "id": "technipfmc-norge"
+  },
+  {
+   "navn": "DeepOcean",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "hq": "Haugesund",
+   "eierskap": "Privat",
+   "om": "Subseatjenester, vedlikehold og havvind.",
+   "id": "deepocean"
+  },
+  {
+   "navn": "Reach Subsea",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "hq": "Haugesund",
+   "eierskap": "Børsnotert",
+   "om": "Subseatjenester; utvikler ubemannede fartøy.",
+   "id": "reach-subsea"
+  },
+  {
+   "navn": "Moreld",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "hq": "Stavanger",
+   "eierskap": "Privat",
+   "om": "Vedlikehold, modifikasjon og marine operasjoner.",
+   "id": "moreld"
+  },
+  {
+   "navn": "Oceaneering Norway",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "hq": "Stavanger",
+   "eierskap": "Utenlandsk eid",
+   "om": "ROV og subseatjenester.",
+   "id": "oceaneering-norway"
+  },
+  {
+   "navn": "Ocean Installer",
+   "kategori": "offshorenaeringen",
+   "under": "Leverandører, EPC og subsea",
+   "om": "Subseainstallasjon.",
+   "id": "ocean-installer"
+  },
+  {
+   "navn": "NorSea",
+   "kategori": "offshorenaeringen",
+   "under": "Forsyningsbaser og offshorelogistikk",
+   "hq": "Tananger",
+   "eierskap": "Wilhelmsen majoritet",
+   "om": "Forsyningsbaser langs kysten, blant annet Vestbase og Polarbase.",
+   "id": "norsea",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "CCB (Coast Center Base)",
+   "kategori": "offshorenaeringen",
+   "under": "Forsyningsbaser og offshorelogistikk",
+   "hq": "Ågotnes",
+   "om": "Forsyningsbase og industriområde vest for Bergen.",
+   "id": "ccb-coast-center-base"
+  },
+  {
+   "navn": "Fjord Base",
+   "kategori": "offshorenaeringen",
+   "under": "Forsyningsbaser og offshorelogistikk",
+   "hq": "Florø",
+   "om": "Forsyningsbase.",
+   "id": "fjord-base"
+  },
+  {
+   "navn": "ASCO Norge",
+   "kategori": "offshorenaeringen",
+   "under": "Forsyningsbaser og offshorelogistikk",
+   "eierskap": "Utenlandsk eid",
+   "om": "Base- og logistikktjenester.",
+   "id": "asco-norge",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Karmsund Servicebase",
+   "kategori": "offshorenaeringen",
+   "under": "Forsyningsbaser og offshorelogistikk",
+   "hq": "Karmøy",
+   "om": "Base- og havneservice.",
+   "id": "karmsund-servicebase"
+  },
+  {
+   "navn": "Ventyr",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "hq": "Oslo",
+   "eierskap": "Privat",
+   "om": "Havvindutvikler; vant Sørlige Nordsjø II i 2024.",
+   "id": "ventyr"
+  },
+  {
+   "navn": "Deep Wind Offshore",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "hq": "Haugesund",
+   "eierskap": "Privat",
+   "om": "Havvindutvikler, aktiv i Norge og internasjonalt.",
+   "id": "deep-wind-offshore",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Fred. Olsen Seawind / Windcarrier",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "hq": "Oslo",
+   "eierskap": "Privat/familieeid",
+   "om": "Havvindutvikling og installasjonsfartøy.",
+   "id": "fred-olsen-seawind-windcarrier"
+  },
+  {
+   "navn": "Odfjell Oceanwind",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "hq": "Bergen",
+   "eierskap": "Privat",
+   "om": "Flytende havvind og mobile vindkraftanlegg.",
+   "id": "odfjell-oceanwind"
+  },
+  {
+   "navn": "Edda Wind",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "hq": "Haugesund",
+   "om": "Servicefartøy (CSOV) for havvind; grunnlagt av Østensjø og Wilhelmsen.",
+   "id": "edda-wind"
+  },
+  {
+   "navn": "Adepth Minerals",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "eierskap": "Privat",
+   "om": "Havbunnsmineraler.",
+   "id": "adepth-minerals"
+  },
+  {
+   "navn": "Green Minerals",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Havbunnsmineraler.",
+   "id": "green-minerals"
+  },
+  {
+   "navn": "Havfram",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "om": "Installasjonsfartøy for havvind.",
+   "id": "havfram"
+  },
+  {
+   "navn": "Integrated Wind Solutions (IWS Fleet)",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "om": "Servicefartøy for havvind.",
+   "id": "integrated-wind-solutions-iws-fleet"
+  },
+  {
+   "navn": "Norwind Offshore",
+   "kategori": "offshorenaeringen",
+   "under": "Havvind og havbunnsmineraler",
+   "om": "Servicefartøy for havvind.",
+   "id": "norwind-offshore"
+  },
+  {
+   "navn": "CGG Services (Norway)",
+   "kategori": "offshorenaeringen",
+   "under": "Seismikk og havkartlegging",
+   "eierskap": "Utenlandsk eid",
+   "om": "Seismikk og geodata.",
+   "id": "cgg-services-norway"
+  },
+  {
+   "navn": "Ocean Infinity (Norway)",
+   "kategori": "offshorenaeringen",
+   "under": "Seismikk og havkartlegging",
+   "eierskap": "Utenlandsk eid",
+   "om": "Ubemannede fartøy og havbunnskartlegging.",
+   "id": "ocean-infinity-norway"
+  },
+  {
+   "navn": "Sanco Holding",
+   "kategori": "offshorenaeringen",
+   "under": "Seismikk og havkartlegging",
+   "om": "Seismikkfartøy.",
+   "id": "sanco-holding"
+  },
+  {
+   "navn": "Shearwater GeoServices",
+   "kategori": "offshorenaeringen",
+   "under": "Seismikk og havkartlegging",
+   "hq": "Bergen",
+   "om": "Marin seismikk.",
+   "id": "shearwater-geoservices"
+  },
+  {
+   "navn": "TGS",
+   "kategori": "offshorenaeringen",
+   "under": "Seismikk og havkartlegging",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert",
+   "om": "Seismikk og geodata; fusjonert med PGS.",
+   "id": "tgs"
+  },
+  {
+   "navn": "Vard",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Ålesund",
+   "eierskap": "Utenlandsk eid (Fincantieri)",
+   "om": "Norges største verftsgruppe; verft i Brattvåg, Langsten, Søviknes, Aukra og Brevik.",
+   "id": "vard"
+  },
+  {
+   "navn": "Ulstein Verft",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Ulsteinvik",
+   "eierskap": "Privat/familieeid",
+   "om": "Offshore-, ekspedisjons- og spesialfartøy; kjent for X-BOW.",
+   "id": "ulstein-verft"
+  },
+  {
+   "navn": "Myklebust Verft",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Gursken",
+   "eierskap": "Privat",
+   "om": "Fiske-, havbruks- og offshorefartøy.",
+   "id": "myklebust-verft"
+  },
+  {
+   "navn": "Fiskerstrand Verft",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Fiskarstrand",
+   "eierskap": "Privat/familieeid",
+   "om": "Ferjer og fiskefartøy; tidlig ute med elektriske ferjer.",
+   "id": "fiskerstrand-verft"
+  },
+  {
+   "navn": "Brødrene Aa",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Hyen",
+   "eierskap": "Privat",
+   "om": "Hurtigbåter i karbonfiber, også nullutslippsbåter.",
+   "id": "brodrene-aa"
+  },
+  {
+   "navn": "Båtbygg",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Raudeberg",
+   "eierskap": "Privat",
+   "om": "Fiske- og havbruksfartøy.",
+   "id": "batbygg"
+  },
+  {
+   "navn": "Larsnes Mek. Verksted",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Larsnes",
+   "eierskap": "Privat",
+   "om": "Fiske- og lastefartøy.",
+   "id": "larsnes-mek-verksted"
+  },
+  {
+   "navn": "Aas Mek. Verksted",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Vestnes",
+   "eierskap": "Privat",
+   "om": "Brønnbåter og havbruksfartøy.",
+   "id": "aas-mek-verksted"
+  },
+  {
+   "navn": "Moen Marin",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Kolvereid",
+   "eierskap": "Privat",
+   "om": "Havbruksfartøy og lektere.",
+   "id": "moen-marin"
+  },
+  {
+   "navn": "Kleven Verft",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Ulsteinvik",
+   "om": "Verft med lang historie; konkurs igjen i 2026.",
+   "id": "kleven-verft"
+  },
+  {
+   "navn": "Fitjar Mekaniske Verksted",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Fitjar",
+   "om": "Skipsbygging og ombygging.",
+   "id": "fitjar-mekaniske-verksted"
+  },
+  {
+   "navn": "Folla Maritime",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Flatanger",
+   "om": "Arbeidsbåter og servicefartøy.",
+   "id": "folla-maritime"
+  },
+  {
+   "navn": "GS Marine Produksjon",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "om": "Båtproduksjon og maritimt utstyr.",
+   "id": "gs-marine-produksjon"
+  },
+  {
+   "navn": "Havyard Ship Technology",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Leirvik i Sogn",
+   "om": "Skipsverft.",
+   "id": "havyard-ship-technology"
+  },
+  {
+   "navn": "Maritime Partner",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Ålesund",
+   "om": "Båtbygging og utstyr.",
+   "id": "maritime-partner"
+  },
+  {
+   "navn": "Mundal Båt",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Måløy-området",
+   "om": "Båtbygging.",
+   "id": "mundal-bat"
+  },
+  {
+   "navn": "Salthammer Båtbyggeri",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Vestnes",
+   "om": "Fartøybygging.",
+   "id": "salthammer-batbyggeri"
+  },
+  {
+   "navn": "Selfa Arctic",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Trondheim",
+   "om": "Arbeidsbåter.",
+   "id": "selfa-arctic"
+  },
+  {
+   "navn": "Simek",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Flekkefjord",
+   "om": "Skipsverft.",
+   "id": "simek"
+  },
+  {
+   "navn": "Skarsvåg Boat",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Skarsvåg",
+   "om": "Båtbygging.",
+   "id": "skarsvag-boat"
+  },
+  {
+   "navn": "Sletta Verft",
+   "kategori": "verft",
+   "under": "Nybyggingsverft",
+   "hq": "Mjosundet",
+   "om": "Arbeids- og spesialfartøy.",
+   "id": "sletta-verft"
+  },
+  {
+   "navn": "Westcon Yards",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Ølensvåg",
+   "eierskap": "Privat/familieeid",
+   "om": "Reparasjon, vedlikehold og ombygging av rigger og skip; flere verft langs kysten.",
+   "id": "westcon-yards"
+  },
+  {
+   "navn": "Fosen Yard",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Rissa",
+   "eierskap": "Privat",
+   "om": "Reparasjon og nybygg; kontrollerer Nordseewerke i Tyskland.",
+   "id": "fosen-yard"
+  },
+  {
+   "navn": "Båt og Motorservice",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Nord-Norge",
+   "om": "Service og båtbygging.",
+   "id": "bat-og-motorservice"
+  },
+  {
+   "navn": "Finmar",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Måløy",
+   "om": "Maritim service.",
+   "id": "finmar"
+  },
+  {
+   "navn": "Hammerfest Industriservice",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Hammerfest",
+   "om": "Mekanisk og maritim service.",
+   "id": "hammerfest-industriservice"
+  },
+  {
+   "navn": "Harstad Mek. Verksted (HAMEK)",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Harstad",
+   "om": "Skipsverft og mekaniske tjenester.",
+   "id": "harstad-mek-verksted-hamek"
+  },
+  {
+   "navn": "Hellesøy Verft",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Hellesøy",
+   "om": "Skipsverft.",
+   "id": "hellesoy-verft"
+  },
+  {
+   "navn": "LOS Marine",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Nøtterøy",
+   "om": "Skipsservice og vedlikehold.",
+   "id": "los-marine"
+  },
+  {
+   "navn": "Måløy Verft",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Måløy",
+   "om": "Skipsverft.",
+   "id": "maloy-verft"
+  },
+  {
+   "navn": "Sandsøy Boat Service",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Sandøy",
+   "om": "Båtservice og mindre fartøy.",
+   "id": "sandsoy-boat-service"
+  },
+  {
+   "navn": "Tromsø Mekaniske",
+   "kategori": "verft",
+   "under": "Reparasjon og ombygging",
+   "hq": "Tromsø",
+   "om": "Mekaniske tjenester.",
+   "id": "tromso-mekaniske"
+  },
+  {
+   "navn": "Green Yard Group",
+   "kategori": "verft",
+   "under": "Skipsgjenvinning",
+   "eierskap": "Privat",
+   "om": "Skipsgjenvinning og verftsdrift.",
+   "id": "green-yard-group"
+  },
+  {
+   "navn": "Norscrap West",
+   "kategori": "verft",
+   "under": "Skipsgjenvinning",
+   "hq": "Hanøytangen (Askøy)",
+   "eierskap": "Privat",
+   "om": "Skipsgjenvinning etter EUs gjenvinningsforordning.",
+   "id": "norscrap-west"
+  },
+  {
+   "navn": "Salt Ship Design",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Stord",
+   "eierskap": "Privat",
+   "om": "Skipsdesign, særlig offshore og fiske.",
+   "id": "salt-ship-design"
+  },
+  {
+   "navn": "Skipsteknisk",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Ålesund",
+   "eierskap": "Privat",
+   "om": "Skipsdesign for fiske, havbruk og offshore.",
+   "id": "skipsteknisk"
+  },
+  {
+   "navn": "Ulstein Design & Solutions",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Ulsteinvik",
+   "eierskap": "Privat/familieeid",
+   "om": "Designselskapet i Ulstein-konsernet.",
+   "id": "ulstein-design-solutions"
+  },
+  {
+   "navn": "LMG Marin",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Bergen",
+   "om": "Skipsdesign, blant annet ferjer og hurtigbåter.",
+   "id": "lmg-marin"
+  },
+  {
+   "navn": "NSK Ship Design",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Harstad",
+   "eierskap": "Privat",
+   "om": "Skipsdesign for fiske, havbruk og passasjer.",
+   "id": "nsk-ship-design"
+  },
+  {
+   "navn": "Multi Maritime",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Førde",
+   "eierskap": "Privat",
+   "om": "Skipsdesign, blant annet ferjer.",
+   "id": "multi-maritime"
+  },
+  {
+   "navn": "Moss Maritime",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Lysaker",
+   "eierskap": "Utenlandsk eid (Saipem)",
+   "om": "Engineering for LNG, offshore og flytende havvind.",
+   "id": "moss-maritime"
+  },
+  {
+   "navn": "Havyard Design & Solutions",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Fosnavåg",
+   "om": "Skipsdesign.",
+   "id": "havyard-design-solutions"
+  },
+  {
+   "navn": "Hydrolift Maritime",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Fredrikstad",
+   "om": "Skipsdesign og konstruksjon.",
+   "id": "hydrolift-maritime"
+  },
+  {
+   "navn": "Marin Design",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Møre og Romsdal",
+   "om": "Skipsdesign.",
+   "id": "marin-design"
+  },
+  {
+   "navn": "Multiconsult Maritime",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Trondheim",
+   "eierskap": "Del av Multiconsult (børsnotert)",
+   "om": "Ingeniør- og designmiljø.",
+   "id": "multiconsult-maritime"
+  },
+  {
+   "navn": "Møre Maritime",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Møre og Romsdal",
+   "om": "Design og teknologi for hav og maritim.",
+   "id": "more-maritime"
+  },
+  {
+   "navn": "Naval Consult",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Molde",
+   "om": "Skipskonstruksjon og design.",
+   "id": "naval-consult"
+  },
+  {
+   "navn": "Polaris Engineering",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Tromsø",
+   "om": "Maritime tekniske tjenester.",
+   "id": "polaris-engineering"
+  },
+  {
+   "navn": "Sea Technology",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "om": "Skipsdesign og ingeniørtjenester.",
+   "id": "sea-technology"
+  },
+  {
+   "navn": "Sirius Design & Integration",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "om": "Design og integrasjon av maritime løsninger.",
+   "id": "sirius-design-integration"
+  },
+  {
+   "navn": "Skipskompetanse",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Skipsdesign og engineering",
+   "hq": "Måløy",
+   "om": "Skipsdesign og konsulenttjenester.",
+   "id": "skipskompetanse"
+  },
+  {
+   "navn": "DNV",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Høvik",
+   "eierskap": "Stiftelse",
+   "om": "Klasseselskap og rådgiving; verdensledende innen maritim klassifisering.",
+   "id": "dnv"
+  },
+  {
+   "navn": "Gard",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Arendal",
+   "eierskap": "Gjensidig",
+   "om": "P&I- og marineforsikring.",
+   "id": "gard"
+  },
+  {
+   "navn": "Skuld",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Oslo",
+   "eierskap": "Gjensidig",
+   "om": "P&I- og marineforsikring.",
+   "id": "skuld"
+  },
+  {
+   "navn": "Norwegian Hull Club",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Bergen",
+   "eierskap": "Gjensidig",
+   "om": "Kasko- og marineforsikring.",
+   "id": "norwegian-hull-club"
+  },
+  {
+   "navn": "Den Norske Krigsforsikring for Skib (DNK)",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Oslo",
+   "eierskap": "Gjensidig",
+   "om": "Krigsforsikring for norskkontrollerte skip.",
+   "id": "den-norske-krigsforsikring-for-skib-dnk"
+  },
+  {
+   "navn": "DNB (shipping, offshore og logistikk)",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Oslo",
+   "eierskap": "Børsnotert, staten 34 %",
+   "om": "En av verdens største skipsfinansierende banker.",
+   "id": "dnb-shipping-offshore-og-logistikk"
+  },
+  {
+   "navn": "Clarksons Platou",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Oslo",
+   "eierskap": "Utenlandsk eid",
+   "om": "Skipsmegling og shippingfinans.",
+   "id": "clarksons-platou"
+  },
+  {
+   "navn": "Fearnleys",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Oslo",
+   "eierskap": "Privat",
+   "om": "Skipsmegling og meglerhus i Astrup Fearnley.",
+   "id": "fearnleys"
+  },
+  {
+   "navn": "Lorentzen & Stemoco",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Finans, forsikring, klasse og megling",
+   "hq": "Oslo",
+   "eierskap": "Privat",
+   "om": "Skipsmegling.",
+   "id": "lorentzen-stemoco"
+  },
+  {
+   "navn": "Wilh. Wilhelmsen Holding",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "hq": "Lysaker",
+   "eierskap": "Børsnotert",
+   "om": "Maritime tjenester (Wilhelmsen Ships Service, shipmanagement) og eierskap i NorSea og Wallenius Wilhelmsen.",
+   "id": "wilh-wilhelmsen-holding"
+  },
+  {
+   "navn": "OSM Thome",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "hq": "Arendal",
+   "eierskap": "Privat",
+   "om": "Shipmanagement og bemanning; en av verdens største.",
+   "id": "osm-thome"
+  },
+  {
+   "navn": "4Service Offshore",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "om": "Forpleining og tjenester offshore.",
+   "id": "4service-offshore"
+  },
+  {
+   "navn": "Aramark Norge Offshore",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "eierskap": "Utenlandsk eid",
+   "om": "Forpleining offshore.",
+   "id": "aramark-norge-offshore"
+  },
+  {
+   "navn": "Atlas Cerno (Atlas Professionals)",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "om": "Bemanning.",
+   "id": "atlas-cerno-atlas-professionals"
+  },
+  {
+   "navn": "Bulkship Management",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "om": "Skipsdrift.",
+   "id": "bulkship-management"
+  },
+  {
+   "navn": "ESS Mobile Offshore Units (Compass Group)",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "eierskap": "Utenlandsk eid",
+   "om": "Forpleining offshore.",
+   "id": "ess-mobile-offshore-units-compass-group"
+  },
+  {
+   "navn": "Mercator Crewing",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "om": "Bemanning.",
+   "id": "mercator-crewing"
+  },
+  {
+   "navn": "Norsk Offshore Catering",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "om": "Forpleining offshore.",
+   "id": "norsk-offshore-catering"
+  },
+  {
+   "navn": "Offshorecrew",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "om": "Bemanning.",
+   "id": "offshorecrew"
+  },
+  {
+   "navn": "Sodexo Mobile Units",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "eierskap": "Utenlandsk eid",
+   "om": "Forpleining offshore.",
+   "id": "sodexo-mobile-units"
+  },
+  {
+   "navn": "V.Ships Norway",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Shipmanagement, bemanning og forpleining",
+   "eierskap": "Utenlandsk eid",
+   "om": "Skipsdrift og bemanning.",
+   "id": "v-ships-norway"
+  },
+  {
+   "navn": "AKVA Group",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Bryne",
+   "eierskap": "Børsnotert",
+   "om": "Havbruksteknologi.",
+   "id": "akva-group"
+  },
+  {
+   "navn": "BEWI Synbra Norway",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Frøya",
+   "om": "Emballasje til sjømat.",
+   "id": "bewi-synbra-norway"
+  },
+  {
+   "navn": "Egersund Group",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Egersund",
+   "om": "Utstyr til fiskeri og havbruk.",
+   "id": "egersund-group"
+  },
+  {
+   "navn": "Fluctus",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Norheimsund",
+   "om": "Fôrings- og automasjonsløsninger for havbruk.",
+   "id": "fluctus"
+  },
+  {
+   "navn": "Havfront",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Harstad",
+   "om": "Fiskehåndtering og automasjon.",
+   "id": "havfront"
+  },
+  {
+   "navn": "Heim Maritime / Kongsberg Skipsservice",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Heim",
+   "om": "Løsninger for havbruk og maritim sektor.",
+   "id": "heim-maritime-kongsberg-skipsservice"
+  },
+  {
+   "navn": "Imenco Aqua",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Haugesund",
+   "om": "Utstyr og teknologi til havbruk.",
+   "id": "imenco-aqua"
+  },
+  {
+   "navn": "Lerøy Hydrotech",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Hitra",
+   "eierskap": "Del av Lerøy (børsnotert)",
+   "om": "Havbruksservice.",
+   "id": "leroy-hydrotech"
+  },
+  {
+   "navn": "Optimar",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Ålesund",
+   "om": "Fiskeriteknologi og automatisering.",
+   "id": "optimar"
+  },
+  {
+   "navn": "Osland Havbruk",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Høyanger",
+   "om": "Oppdrettsselskap med maritim aktivitet.",
+   "id": "osland-havbruk"
+  },
+  {
+   "navn": "PHARMAQ",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Overhalla",
+   "eierskap": "Utenlandsk eid",
+   "om": "Vaksiner til havbruk.",
+   "id": "pharmaq"
+  },
+  {
+   "navn": "Scanbio Ingredients",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "hq": "Ørland",
+   "om": "Ingredienser fra sjømatbiprodukter.",
+   "id": "scanbio-ingredients"
+  },
+  {
+   "navn": "Yatek",
+   "kategori": "leverandorindustri-og-maritime-tjenester",
+   "under": "Havbruks- og fiskeriteknologi",
+   "om": "Tekniske løsninger til havbruk og maritim sektor.",
+   "id": "yatek"
+  },
+  {
+   "navn": "Kongsberg Maritime",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Kongsberg",
+   "eierskap": "Børsnotert, staten stor eier",
+   "om": "Global maritim teknologileverandør; skilt ut fra Kongsberg Gruppen og børsnotert april 2026.",
+   "id": "kongsberg-maritime"
+  },
+  {
+   "navn": "Kongsberg Discovery",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Horten",
+   "eierskap": "Del av Kongsberg Gruppen",
+   "om": "Undervannsteknologi, sensorer og autonome undervannsfartøy.",
+   "id": "kongsberg-discovery"
+  },
+  {
+   "navn": "Navtor",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Egersund",
+   "eierskap": "Privat",
+   "om": "Elektroniske sjøkart og digital navigasjon.",
+   "id": "navtor"
+  },
+  {
+   "navn": "Massterly",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Lysaker",
+   "eierskap": "Felleseid (Kongsberg/Wilhelmsen)",
+   "om": "Drift av autonome og fjernstyrte skip.",
+   "id": "massterly"
+  },
+  {
+   "navn": "Zeabuz",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Trondheim",
+   "eierskap": "Privat",
+   "om": "Autonome passasjerferjer i byer.",
+   "id": "zeabuz"
+  },
+  {
+   "navn": "Høglund Marine Solutions",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Tønsberg",
+   "om": "Gass- og automasjonssystemer.",
+   "id": "hoglund-marine-solutions"
+  },
+  {
+   "navn": "Los Elektro",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Florø",
+   "om": "Elektroinstallasjoner maritim og offshore.",
+   "id": "los-elektro"
+  },
+  {
+   "navn": "Marine Technologies",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Egersund",
+   "om": "Navigasjon og DP-løsninger.",
+   "id": "marine-technologies"
+  },
+  {
+   "navn": "Ulstein Power & Control",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Ulsteinvik",
+   "eierskap": "Privat/familieeid",
+   "om": "Maritime systemer og engineering.",
+   "id": "ulstein-power-control"
+  },
+  {
+   "navn": "Westcon Power & Automation",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Navigasjon, automasjon og digitalisering",
+   "hq": "Ølensvåg",
+   "eierskap": "Privat/familieeid",
+   "om": "Elektro og automasjon.",
+   "id": "westcon-power-automation"
+  },
+  {
+   "navn": "Brunvoll",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Molde",
+   "eierskap": "Privat/familieeid",
+   "om": "Thrustere og fremdriftssystemer.",
+   "id": "brunvoll"
+  },
+  {
+   "navn": "Bergen Engines",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Bergen",
+   "eierskap": "Utenlandsk eid (Langley)",
+   "om": "Gass- og dieselmotorer; salget til russisk eier ble stanset av regjeringen i 2021.",
+   "id": "bergen-engines"
+  },
+  {
+   "navn": "Wärtsilä Norway",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Rubbestadneset",
+   "eierskap": "Utenlandsk eid",
+   "om": "Motorer, gass- og fremdriftssystemer.",
+   "id": "wa-rtsila-norway"
+  },
+  {
+   "navn": "MacGregor Norway",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Kristiansand",
+   "eierskap": "Utenlandsk eid",
+   "om": "Laste- og dekksutstyr, offshorekraner.",
+   "id": "macgregor-norway"
+  },
+  {
+   "navn": "Norwegian Electric Systems",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Bergen",
+   "om": "Elektriske og hybride fremdriftssystemer.",
+   "id": "norwegian-electric-systems"
+  },
+  {
+   "navn": "Siemens Energy (marine)",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Trondheim",
+   "eierskap": "Utenlandsk eid",
+   "om": "Elektrisk fremdrift og batterisystemer for skip.",
+   "id": "siemens-energy-marine"
+  },
+  {
+   "navn": "Optimarin",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "om": "Ballastvannbehandling.",
+   "id": "optimarin"
+  },
+  {
+   "navn": "Bergen Hydraulic",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Bergen",
+   "om": "Hydraulikk og kransystemer.",
+   "id": "bergen-hydraulic"
+  },
+  {
+   "navn": "Frydenbø Maritime",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Bergen",
+   "om": "Fremdrift og hybrid- og elløsninger.",
+   "id": "frydenbo-maritime"
+  },
+  {
+   "navn": "Maskin K. Lund",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Grimstad",
+   "om": "Marinemotorer og tekniske systemer.",
+   "id": "maskin-k-lund"
+  },
+  {
+   "navn": "Nogva Motorfabrikk",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Brattvåg",
+   "om": "Motorer, gir og propellsystemer.",
+   "id": "nogva-motorfabrikk"
+  },
+  {
+   "navn": "Red Rock",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Kristiansand",
+   "om": "Offshore- og håndteringsutstyr.",
+   "id": "red-rock"
+  },
+  {
+   "navn": "Servogear",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Bømlo",
+   "om": "Propellsystemer, gir og kontroll.",
+   "id": "servogear"
+  },
+  {
+   "navn": "Østech Marine",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Fremdrift, maskineri og dekksutstyr",
+   "hq": "Os",
+   "om": "Motorer og marinteknikk.",
+   "id": "ostech-marine"
+  },
+  {
+   "navn": "Corvus Energy",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "hq": "Bergen",
+   "om": "Batterisystemer for skip; stor markedsandel globalt.",
+   "id": "corvus-energy"
+  },
+  {
+   "navn": "Hav Group",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "hq": "Fosnavåg",
+   "om": "Hydrogensystemer og skipsdesign.",
+   "id": "hav-group"
+  },
+  {
+   "navn": "Yara Clean Ammonia",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "hq": "Oslo",
+   "eierskap": "Del av Yara (børsnotert)",
+   "om": "Ammoniakk som drivstoff og energibærer.",
+   "id": "yara-clean-ammonia"
+  },
+  {
+   "navn": "Azane Fuel Solutions",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "om": "Bunkringsløsninger for ammoniakk.",
+   "id": "azane-fuel-solutions"
+  },
+  {
+   "navn": "Viridis Bulk Carriers",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "om": "Ammoniakkdrevne nærskips bulkskip.",
+   "id": "viridis-bulk-carriers"
+  },
+  {
+   "navn": "Teco 2030",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "eierskap": "Børsnotert",
+   "om": "Brenselceller og utslippsteknologi for skip.",
+   "id": "teco-2030"
+  },
+  {
+   "navn": "Blueday Technology",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "om": "Lade- og landstrømløsninger for skip.",
+   "id": "blueday-technology"
+  },
+  {
+   "navn": "Evoy",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "om": "Elektriske fremdriftssystemer for småbåter og arbeidsbåter.",
+   "id": "evoy"
+  },
+  {
+   "navn": "Amon Maritime",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "om": "Utvikler ammoniakkdrevne skip.",
+   "id": "amon-maritime"
+  },
+  {
+   "navn": "Otechos",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "hq": "Tønsberg",
+   "om": "Energi og varmegjenvinning.",
+   "id": "otechos"
+  },
+  {
+   "navn": "SEAM",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Grønn skipsteknologi og nye drivstoff",
+   "hq": "Karmøy",
+   "om": "Elektrifisering og hybridløsninger.",
+   "id": "seam"
+  },
+  {
+   "navn": "Kongsberg Defence & Aerospace",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Marin forsvarsindustri",
+   "hq": "Kongsberg",
+   "eierskap": "Del av Kongsberg Gruppen (staten 50 %)",
+   "om": "Sjømålsmissiler (NSM) og marine våpensystemer.",
+   "id": "kongsberg-defence-aerospace"
+  },
+  {
+   "navn": "Umoe Mandal",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Marin forsvarsindustri",
+   "hq": "Mandal",
+   "eierskap": "Privat (Umoe)",
+   "om": "Verft for marinefartøy; bygget Skjold-klassen.",
+   "id": "umoe-mandal"
+  },
+  {
+   "navn": "BAE Systems (Norge)",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Marin forsvarsindustri",
+   "eierskap": "Utenlandsk eid",
+   "om": "Leverandør av Type 26-fregattene Norge valgte i 2025.",
+   "id": "bae-systems-norge"
+  },
+  {
+   "navn": "Carbomont",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Odda",
+   "om": "Skipsinstallasjon og kompositt.",
+   "id": "carbomont"
+  },
+  {
+   "navn": "Castle Hills",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Sotra",
+   "om": "Ankere, kjetting og fendere.",
+   "id": "castle-hills"
+  },
+  {
+   "navn": "Certex Norge",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "om": "Maritim sikkerhet og løfteutstyr.",
+   "id": "certex-norge"
+  },
+  {
+   "navn": "HB Marine",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Sandnes",
+   "om": "Maritimt utstyr og sikkerhet.",
+   "id": "hb-marine"
+  },
+  {
+   "navn": "INKO",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Ålesund",
+   "om": "Kompositt og skipsinteriør.",
+   "id": "inko"
+  },
+  {
+   "navn": "Jets Vacuum",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Hareid",
+   "om": "Vakuumtoaletter og sanitærsystemer.",
+   "id": "jets-vacuum"
+  },
+  {
+   "navn": "KIS Maritime",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Bergen",
+   "om": "Inspeksjon og sertifisering av løfteutstyr.",
+   "id": "kis-maritime"
+  },
+  {
+   "navn": "Libra-Plast",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Hareid",
+   "om": "Dører, luker og vinduer til skip.",
+   "id": "libra-plast"
+  },
+  {
+   "navn": "Mare Safety",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Ulsteinvik",
+   "om": "Redningsbåter og redningsmateriell.",
+   "id": "mare-safety"
+  },
+  {
+   "navn": "Marine Aluminium",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Haugesund",
+   "om": "Aluminiumskonstruksjoner for offshore og marine.",
+   "id": "marine-aluminium"
+  },
+  {
+   "navn": "Marine Safety",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Ålesund",
+   "om": "Sikkerhetsutstyr og livbåter.",
+   "id": "marine-safety"
+  },
+  {
+   "navn": "Norac",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Risør",
+   "om": "Skipsinteriør og modulsystemer.",
+   "id": "norac"
+  },
+  {
+   "navn": "NorLense",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Andenes",
+   "om": "Oljevern og beredskap.",
+   "id": "norlense"
+  },
+  {
+   "navn": "NorSap",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Arendal",
+   "om": "Stoler, konsoller og interiør.",
+   "id": "norsap"
+  },
+  {
+   "navn": "North Sea Maritime",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Bergen",
+   "om": "Dekkutstyr og reservedeler.",
+   "id": "north-sea-maritime"
+  },
+  {
+   "navn": "Norwegian Marine Solutions",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Bergen",
+   "om": "Utstyrsleveranser og engineering.",
+   "id": "norwegian-marine-solutions"
+  },
+  {
+   "navn": "Norwegian Maritime Equipment",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Husnes",
+   "om": "Sikkerhets- og dekksutstyr.",
+   "id": "norwegian-maritime-equipment"
+  },
+  {
+   "navn": "PG Marine Group",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Asker",
+   "om": "Pumper og lastesystemer.",
+   "id": "pg-marine-group"
+  },
+  {
+   "navn": "Rapp Bomek",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Bodø",
+   "om": "Dører og sikkerhetsløsninger.",
+   "id": "rapp-bomek"
+  },
+  {
+   "navn": "Scanjet Marine",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Vestby",
+   "om": "Tankrens og automasjon.",
+   "id": "scanjet-marine"
+  },
+  {
+   "navn": "Scanvi-Interyards",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Oslo",
+   "om": "Representerer utstyrsleverandører.",
+   "id": "scanvi-interyards"
+  },
+  {
+   "navn": "SHM Solutions",
+   "kategori": "skipsteknologi-og-utstyr",
+   "under": "Sikkerhet, interiør og øvrig utstyr",
+   "hq": "Sande",
+   "om": "Maritime sikkerhetsløsninger.",
+   "id": "shm-solutions"
+  },
+  {
+   "navn": "Oslo Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Oslo",
+   "eierskap": "Kommunalt foretak",
+   "om": "Norges største containerhavn og cruisehavn.",
+   "id": "oslo-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Bergen Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Bergen",
+   "eierskap": "Kommunal/interkommunal",
+   "om": "Havn for Bergen og omegn; planlegger flytting av godshavnen.",
+   "id": "bergen-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Stavangerregionens Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Stavanger",
+   "eierskap": "IKS",
+   "om": "Havn for Stavanger-regionen.",
+   "id": "stavangerregionens-havn"
+  },
+  {
+   "navn": "Kristiansand Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Kristiansand",
+   "eierskap": "Kommunalt foretak",
+   "om": "Container-, ferje- og cruisehavn.",
+   "id": "kristiansand-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Ålesundregionens Havnevesen",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Ålesund",
+   "eierskap": "IKS",
+   "om": "Havn for Ålesund-regionen; stor cruisehavn.",
+   "id": "alesundregionens-havnevesen",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Trondheimsfjorden interkommunale havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Trondheim",
+   "eierskap": "IKS",
+   "om": "Havn for Trondheimsfjorden.",
+   "id": "trondheimsfjorden-interkommunale-havn"
+  },
+  {
+   "navn": "Grenland Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Porsgrunn",
+   "eierskap": "IKS",
+   "om": "Industrihavn i Grenland.",
+   "id": "grenland-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Borg Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Fredrikstad",
+   "eierskap": "IKS",
+   "om": "Havn i Nedre Glomma-regionen.",
+   "id": "borg-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Narvik Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Narvik",
+   "eierskap": "Kommunalt foretak",
+   "om": "Malmhavn og intermodalt knutepunkt i nord.",
+   "id": "narvik-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Tromsø Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Tromsø",
+   "eierskap": "Kommunalt foretak",
+   "om": "Havn for Tromsø; stor cruisetrafikk.",
+   "id": "tromso-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Alta Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Alta",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "alta-havn-kf",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Andenes Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Andenes",
+   "om": "Offentlig havn.",
+   "id": "andenes-havn"
+  },
+  {
+   "navn": "Arendal Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Arendal",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "arendal-havn-kf",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Bodø Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Bodø",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "bodo-havn-kf",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Brevik Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Brevik",
+   "om": "Offentlig havn.",
+   "id": "brevik-havn"
+  },
+  {
+   "navn": "Brønnøy Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Brønnøysund",
+   "om": "Offentlig havn.",
+   "id": "bronnoy-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Båtsfjord Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Båtsfjord",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "batsfjord-havn-kf"
+  },
+  {
+   "navn": "Bømlo Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Bømlo",
+   "om": "Offentlig havn.",
+   "id": "bomlo-havn"
+  },
+  {
+   "navn": "Drammen Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Drammen",
+   "om": "Offentlig havn.",
+   "id": "drammen-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Drøbak Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Drøbak",
+   "om": "Offentlig havn.",
+   "id": "drobak-havn"
+  },
+  {
+   "navn": "Egersund Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Egersund",
+   "om": "Offentlig havn.",
+   "id": "egersund-havn"
+  },
+  {
+   "navn": "Farsund Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Farsund",
+   "om": "Offentlig havn.",
+   "id": "farsund-havn"
+  },
+  {
+   "navn": "Flekkefjord Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Flekkefjord",
+   "om": "Offentlig havn.",
+   "id": "flekkefjord-havn"
+  },
+  {
+   "navn": "Flora Hamn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Florø",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "flora-hamn-kf"
+  },
+  {
+   "navn": "Fosnavåg Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Fosnavåg",
+   "om": "Offentlig havn.",
+   "id": "fosnavag-havn"
+  },
+  {
+   "navn": "Grimstad Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Grimstad",
+   "om": "Offentlig havn.",
+   "id": "grimstad-havn"
+  },
+  {
+   "navn": "Halden Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Halden",
+   "om": "Offentlig havn.",
+   "id": "halden-havn"
+  },
+  {
+   "navn": "Hamar Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Hamar",
+   "om": "Offentlig havn.",
+   "id": "hamar-havn"
+  },
+  {
+   "navn": "Hammerfest Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Hammerfest",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "hammerfest-havn-kf",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Harstad Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Harstad",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "harstad-havn-kf",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Helgeland Havn IKS",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "eierskap": "IKS",
+   "om": "Offentlig havn.",
+   "id": "helgeland-havn-iks"
+  },
+  {
+   "navn": "Horten Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Horten",
+   "om": "Offentlig havn.",
+   "id": "horten-havn"
+  },
+  {
+   "navn": "Karmsund Havn IKS",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Haugesund",
+   "eierskap": "IKS",
+   "om": "Offentlig havn.",
+   "id": "karmsund-havn-iks",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Kirkenes Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Kirkenes",
+   "om": "Offentlig havn.",
+   "id": "kirkenes-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Kopervik Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Kopervik",
+   "om": "Offentlig havn.",
+   "id": "kopervik-havn"
+  },
+  {
+   "navn": "Kragerø Havnevesen",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Kragerø",
+   "om": "Offentlig havn.",
+   "id": "kragero-havnevesen"
+  },
+  {
+   "navn": "Kristiansund og Nordmøre Havn IKS",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Kristiansund",
+   "eierskap": "IKS",
+   "om": "Offentlig havn.",
+   "id": "kristiansund-og-nordmore-havn-iks",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Langesund Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Langesund",
+   "om": "Offentlig havn.",
+   "id": "langesund-havn"
+  },
+  {
+   "navn": "Larvik Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Larvik",
+   "om": "Offentlig havn.",
+   "id": "larvik-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Leirvik Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Leirvik (Stord)",
+   "om": "Offentlig havn.",
+   "id": "leirvik-havn"
+  },
+  {
+   "navn": "Levanger Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Levanger",
+   "om": "Offentlig havn.",
+   "id": "levanger-havn"
+  },
+  {
+   "navn": "Lillesand Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Lillesand",
+   "om": "Offentlig havn.",
+   "id": "lillesand-havn"
+  },
+  {
+   "navn": "Longyearbyen Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Longyearbyen",
+   "om": "Offentlig havn.",
+   "id": "longyearbyen-havn"
+  },
+  {
+   "navn": "Mandal Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Mandal",
+   "om": "Offentlig havn.",
+   "id": "mandal-havn"
+  },
+  {
+   "navn": "Melbu Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Melbu",
+   "om": "Offentlig havn.",
+   "id": "melbu-havn"
+  },
+  {
+   "navn": "Mo i Rana Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Mo i Rana",
+   "om": "Offentlig havn.",
+   "id": "mo-i-rana-havn",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Molde og Romsdal Havn IKS",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Molde",
+   "eierskap": "IKS",
+   "om": "Offentlig havn.",
+   "id": "molde-og-romsdal-havn-iks",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Mosjøen Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Mosjøen",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "mosjoen-havn-kf"
+  },
+  {
+   "navn": "Moss Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Moss",
+   "om": "Offentlig havn.",
+   "id": "moss-havn"
+  },
+  {
+   "navn": "Nordkappregionen Havn IKS",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Honningsvåg",
+   "eierskap": "IKS",
+   "om": "Offentlig havn.",
+   "id": "nordkappregionen-havn-iks"
+  },
+  {
+   "navn": "Odda Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Odda",
+   "om": "Offentlig havn.",
+   "id": "odda-havn"
+  },
+  {
+   "navn": "Rana Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Mo i Rana",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "rana-havn-kf"
+  },
+  {
+   "navn": "Risør Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Risør",
+   "om": "Offentlig havn.",
+   "id": "risor-havn"
+  },
+  {
+   "navn": "Rørvik Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Rørvik",
+   "om": "Offentlig havn.",
+   "id": "rorvik-havn"
+  },
+  {
+   "navn": "Sandefjord Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Sandefjord",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "sandefjord-havn-kf"
+  },
+  {
+   "navn": "Sandnes Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Sandnes",
+   "om": "Offentlig havn.",
+   "id": "sandnes-havn"
+  },
+  {
+   "navn": "Sandnessjøen Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Sandnessjøen",
+   "om": "Offentlig havn.",
+   "id": "sandnessjoen-havn"
+  },
+  {
+   "navn": "Sarpsborg Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Sarpsborg",
+   "om": "Offentlig havn.",
+   "id": "sarpsborg-havn"
+  },
+  {
+   "navn": "Sauda Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Sauda",
+   "om": "Offentlig havn.",
+   "id": "sauda-havn"
+  },
+  {
+   "navn": "Sigerfjord Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Sigerfjord",
+   "om": "Offentlig havn.",
+   "id": "sigerfjord-havn"
+  },
+  {
+   "navn": "Skien Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Skien",
+   "om": "Offentlig havn.",
+   "id": "skien-havn"
+  },
+  {
+   "navn": "Skudeneshavn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Skudeneshavn",
+   "om": "Offentlig havn.",
+   "id": "skudeneshavn"
+  },
+  {
+   "navn": "Sortland Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Sortland",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "sortland-havn-kf"
+  },
+  {
+   "navn": "Steinkjer Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Steinkjer",
+   "om": "Offentlig havn.",
+   "id": "steinkjer-havn"
+  },
+  {
+   "navn": "Stokmarknes Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Stokmarknes",
+   "om": "Offentlig havn.",
+   "id": "stokmarknes-havn"
+  },
+  {
+   "navn": "Stord Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Stord",
+   "om": "Offentlig havn.",
+   "id": "stord-havn"
+  },
+  {
+   "navn": "Tvedestrand Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Tvedestrand",
+   "om": "Offentlig havn.",
+   "id": "tvedestrand-havn"
+  },
+  {
+   "navn": "Tønsberg Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Tønsberg",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "tonsberg-havn-kf"
+  },
+  {
+   "navn": "Vardø Havn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Vardø",
+   "eierskap": "Kommunalt foretak",
+   "om": "Offentlig havn.",
+   "id": "vardo-havn-kf",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Vestvågøy Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Leknes",
+   "om": "Offentlig havn.",
+   "id": "vestvagoy-havn"
+  },
+  {
+   "navn": "Vågan Havn",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Offentlige havner",
+   "hq": "Svolvær",
+   "om": "Offentlig havn.",
+   "id": "vagan-havn"
+  },
+  {
+   "navn": "Yilport (Norge)",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Terminaloperatører",
+   "hq": "Oslo",
+   "eierskap": "Utenlandsk eid",
+   "om": "Tyrkisk eid containerterminaloperatør i Norge.",
+   "id": "yilport-norge"
+  },
+  {
+   "navn": "Norges Rederiforbund",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Organisasjon",
+   "om": "Interesse- og arbeidsgiverorganisasjon for rederier.",
+   "id": "norges-rederiforbund",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Maritimt Forum",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Organisasjon",
+   "om": "Paraply for hele den maritime næringen.",
+   "id": "maritimt-forum"
+  },
+  {
+   "navn": "Norsk Industri (maritim)",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Organisasjon",
+   "om": "Landsforening for verft og maritim leverandørindustri.",
+   "id": "norsk-industri-maritim"
+  },
+  {
+   "navn": "NHO Sjøfart",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Organisasjon",
+   "om": "Arbeidsgiverorganisasjon for innenriks sjøfart, ferje og hurtigbåt.",
+   "id": "nho-sjofart"
+  },
+  {
+   "navn": "Offshore Norge",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Stavanger",
+   "eierskap": "Organisasjon",
+   "om": "Interesse- og arbeidsgiverorganisasjon for olje, gass og havvind.",
+   "id": "offshore-norge"
+  },
+  {
+   "navn": "Kystrederiene",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Bergen",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for nærskips- og kystrederier.",
+   "id": "kystrederiene"
+  },
+  {
+   "navn": "Norske Havner",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for norske havner.",
+   "id": "norske-havner",
+   "ogsaI": "kritisk"
+  },
+  {
+   "navn": "Norsk Sjømannsforbund",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Fagforening",
+   "om": "Fagforening for sjøfolk.",
+   "id": "norsk-sjomannsforbund"
+  },
+  {
+   "navn": "Norsk Sjøoffisersforbund",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Fagforening",
+   "om": "Fagforening for maritime ledere.",
+   "id": "norsk-sjooffisersforbund"
+  },
+  {
+   "navn": "Det norske maskinistforbund",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "hq": "Oslo",
+   "eierskap": "Fagforening",
+   "om": "Fagforening for maskinister og teknisk personell.",
+   "id": "det-norske-maskinistforbund"
+  },
+  {
+   "navn": "GCE Blue Maritime",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Klynger og forskning",
+   "hq": "Ålesund",
+   "eierskap": "Klynge",
+   "om": "Maritim klynge på Nordvestlandet.",
+   "id": "gce-blue-maritime"
+  },
+  {
+   "navn": "GCE Ocean Technology",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Klynger og forskning",
+   "hq": "Bergen",
+   "eierskap": "Klynge",
+   "om": "Klynge for havteknologi.",
+   "id": "gce-ocean-technology"
+  },
+  {
+   "navn": "Maritime CleanTech",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Klynger og forskning",
+   "hq": "Stord",
+   "eierskap": "Klynge",
+   "om": "Klynge for grønn maritim teknologi.",
+   "id": "maritime-cleantech"
+  },
+  {
+   "navn": "Ocean Hyway Cluster",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Klynger og forskning",
+   "eierskap": "Klynge",
+   "om": "Klynge for hydrogen og ammoniakk i maritim sektor.",
+   "id": "ocean-hyway-cluster"
+  },
+  {
+   "navn": "Norwegian Offshore Wind",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Klynger og forskning",
+   "hq": "Bergen",
+   "eierskap": "Klynge",
+   "om": "Klynge for havvindleverandører.",
+   "id": "norwegian-offshore-wind"
+  },
+  {
+   "navn": "SINTEF Ocean",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Klynger og forskning",
+   "hq": "Trondheim",
+   "eierskap": "Forskningsinstitutt",
+   "om": "Forskningsinstitutt for havrom, skip og sjømat.",
+   "id": "sintef-ocean"
+  },
+  {
+   "navn": "REV Ocean",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Klynger og forskning",
+   "eierskap": "Stiftelse",
+   "om": "Havforskning og forskningsfartøy.",
+   "id": "rev-ocean"
+  },
+  {
+   "navn": "Mowi",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Bergen",
+   "eierskap": "Børsnotert",
+   "om": "Verdens største lakseoppdretter: fôr, oppdrett, slakting og foredling.",
+   "id": "mowi"
+  },
+  {
+   "navn": "SalMar",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Frøya",
+   "eierskap": "Børsnotert",
+   "om": "Stor lakseoppdretter i Midt- og Nord-Norge, også havbruk til havs.",
+   "id": "salmar"
+  },
+  {
+   "navn": "Lerøy Seafood Group",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Bergen",
+   "eierskap": "Børsnotert",
+   "om": "Oppdrett, havfiske, foredling og distribusjon av sjømat.",
+   "id": "leroy-seafood-group"
+  },
+  {
+   "navn": "Austevoll Seafood",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Storebø (Austevoll)",
+   "eierskap": "Børsnotert",
+   "om": "Eier Lerøy og Pelagia; fiskeri, oppdrett og pelagisk industri.",
+   "id": "austevoll-seafood"
+  },
+  {
+   "navn": "Cermaq Norway",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Steinkjer",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Lakseoppdretter i Nordland og Finnmark, eid av Mitsubishi.",
+   "id": "cermaq-norway"
+  },
+  {
+   "navn": "Grieg Seafood",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Bergen",
+   "eierskap": "Børsnotert",
+   "om": "Lakseoppdrett i Rogaland og Finnmark.",
+   "id": "grieg-seafood"
+  },
+  {
+   "navn": "Måsøval",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Frøya",
+   "eierskap": "Børsnotert",
+   "om": "Lakseoppdretter i Midt-Norge.",
+   "id": "masoval"
+  },
+  {
+   "navn": "Nova Sea",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Lovund",
+   "eierskap": "Privat (norsk)",
+   "om": "Lakseoppdretter på Helgeland.",
+   "id": "nova-sea"
+  },
+  {
+   "navn": "Bremnes Seashore",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Bømlo",
+   "eierskap": "Privat (norsk)",
+   "om": "Lakseoppdretter med merkevaren Salma.",
+   "id": "bremnes-seashore"
+  },
+  {
+   "navn": "Nordlaks",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Stokmarknes",
+   "eierskap": "Privat (norsk)",
+   "om": "Oppdrett, slakteri og eget brønnbåtrederi i Vesterålen.",
+   "id": "nordlaks"
+  },
+  {
+   "navn": "Kvarøy Arctic",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Kvarøy",
+   "eierskap": "Privat (norsk)",
+   "om": "Lakseoppdretter på Helgeland.",
+   "id": "kvaroy-arctic"
+  },
+  {
+   "navn": "Sinkaberg-Hansen",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Rørvik",
+   "eierskap": "Privat (norsk)",
+   "om": "Lakseoppdretter i Nord-Trøndelag.",
+   "id": "sinkaberg-hansen"
+  },
+  {
+   "navn": "Eide Fjordbruk",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "eierskap": "Privat (norsk)",
+   "om": "Lakseoppdretter i Sunnhordland og Hardanger.",
+   "id": "eide-fjordbruk"
+  },
+  {
+   "navn": "Alsaker Fjordbruk",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Tysnes",
+   "eierskap": "Privat (norsk)",
+   "om": "Lakseoppdretter på Vestlandet.",
+   "id": "alsaker-fjordbruk"
+  },
+  {
+   "navn": "Sekkingstad",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Sund",
+   "eierskap": "Privat (norsk)",
+   "om": "Lakseoppdrett, slakting og eksport.",
+   "id": "sekkingstad"
+  },
+  {
+   "navn": "Salmon Evolution",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Hustadvika",
+   "eierskap": "Børsnotert",
+   "om": "Landbasert lakseoppdrett.",
+   "id": "salmon-evolution"
+  },
+  {
+   "navn": "Andfjord Salmon",
+   "kategori": "havbruk-sjomat",
+   "under": "Oppdrett og landbasert",
+   "hq": "Andøy",
+   "eierskap": "Børsnotert",
+   "om": "Landbasert lakseoppdrett med gjennomstrømning av sjøvann.",
+   "id": "andfjord-salmon"
+  },
+  {
+   "navn": "Nergård",
+   "kategori": "havbruk-sjomat",
+   "under": "Fiskeri og havfiske",
+   "hq": "Tromsø",
+   "eierskap": "Privat (norsk)",
+   "om": "Havfiske, kystfiske og hvitfiskforedling i Nord-Norge.",
+   "id": "nergard"
+  },
+  {
+   "navn": "Lerøy Havfisk",
+   "kategori": "havbruk-sjomat",
+   "under": "Fiskeri og havfiske",
+   "hq": "Ålesund",
+   "eierskap": "Børsnotert",
+   "om": "Trålrederi med torskekvoter, del av Lerøy.",
+   "id": "leroy-havfisk"
+  },
+  {
+   "navn": "Br. Birkeland",
+   "kategori": "havbruk-sjomat",
+   "under": "Fiskeri og havfiske",
+   "hq": "Austevoll",
+   "eierskap": "Børsnotert",
+   "om": "Pelagisk fiske og lakseoppdrett.",
+   "id": "br-birkeland"
+  },
+  {
+   "navn": "Aker BioMarine",
+   "kategori": "havbruk-sjomat",
+   "under": "Fiskeri og havfiske",
+   "hq": "Fornebu",
+   "eierskap": "Børsnotert",
+   "om": "Krillfangst i Antarktis og krillprodukter.",
+   "id": "aker-biomarine"
+  },
+  {
+   "navn": "Pelagia",
+   "kategori": "havbruk-sjomat",
+   "under": "Sjømatindustri og foredling",
+   "hq": "Bergen",
+   "eierskap": "Privat (norsk)",
+   "om": "Europas største pelagiske industri: konsumfisk, fiskemel og olje.",
+   "id": "pelagia"
+  },
+  {
+   "navn": "Brødrene Sperre",
+   "kategori": "havbruk-sjomat",
+   "under": "Sjømatindustri og foredling",
+   "hq": "Ålesund",
+   "eierskap": "Privat (norsk)",
+   "om": "Hvitfisk, klippfisk og saltfisk.",
+   "id": "brodrene-sperre"
+  },
+  {
+   "navn": "Hofseth International",
+   "kategori": "havbruk-sjomat",
+   "under": "Sjømatindustri og foredling",
+   "hq": "Ålesund",
+   "eierskap": "Privat (norsk)",
+   "om": "Foredling av laks og ørret.",
+   "id": "hofseth-international"
+  },
+  {
+   "navn": "Skretting",
+   "kategori": "havbruk-sjomat",
+   "under": "Fôr, avl og fiskehelse",
+   "hq": "Stavanger",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Fiskefôr, del av Nutreco.",
+   "id": "skretting"
+  },
+  {
+   "navn": "Cargill Aqua Nutrition",
+   "kategori": "havbruk-sjomat",
+   "under": "Fôr, avl og fiskehelse",
+   "hq": "Bergen",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Fiskefôr (tidligere EWOS).",
+   "id": "cargill-aqua-nutrition"
+  },
+  {
+   "navn": "BioMar",
+   "kategori": "havbruk-sjomat",
+   "under": "Fôr, avl og fiskehelse",
+   "hq": "Trondheim",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Fiskefôr med fabrikker på Karmøy, Myre og i Brønnøysund.",
+   "id": "biomar"
+  },
+  {
+   "navn": "AquaGen",
+   "kategori": "havbruk-sjomat",
+   "under": "Fôr, avl og fiskehelse",
+   "hq": "Trondheim",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Avl og rogn for laks og regnbueørret.",
+   "id": "aquagen"
+  },
+  {
+   "navn": "Benchmark Genetics Norway",
+   "kategori": "havbruk-sjomat",
+   "under": "Fôr, avl og fiskehelse",
+   "hq": "Bergen",
+   "eierskap": "Privat (utenlandsk)",
+   "om": "Genetikk og rogn for havbruk.",
+   "id": "benchmark-genetics-norway"
+  },
+  {
+   "navn": "Sjømat Norge",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "hq": "Trondheim",
+   "eierskap": "Organisasjon",
+   "om": "NHO-forbund for havbruk og sjømatindustri.",
+   "id": "sjomat-norge"
+  },
+  {
+   "navn": "Sjømatbedriftene",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for sjømatbedrifter utenfor NHO.",
+   "id": "sjomatbedriftene"
+  },
+  {
+   "navn": "Norges Fiskarlag",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "hq": "Trondheim",
+   "eierskap": "Organisasjon",
+   "om": "Fiskernes næringsorganisasjon.",
+   "id": "norges-fiskarlag"
+  },
+  {
+   "navn": "Fiskebåt",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "hq": "Ålesund",
+   "eierskap": "Organisasjon",
+   "om": "Interesseorganisasjon for havfiskeflåten.",
+   "id": "fiskebat"
+  },
+  {
+   "navn": "Norges sjømatråd",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "hq": "Tromsø",
+   "eierskap": "Statlig",
+   "om": "Markedsføring av norsk sjømat i utlandet.",
+   "id": "norges-sjomatrad"
+  },
+  {
+   "navn": "Norges Råfisklag",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "hq": "Tromsø",
+   "eierskap": "Organisasjon",
+   "om": "Salgslag for hvitfisk fra Nordmøre til Finnmark.",
+   "id": "norges-rafisklag"
+  },
+  {
+   "navn": "Norges Sildesalgslag",
+   "kategori": "havbruk-sjomat",
+   "under": "Organisasjoner og salgslag",
+   "hq": "Bergen",
+   "eierskap": "Organisasjon",
+   "om": "Salgslag for pelagisk fisk.",
+   "id": "norges-sildesalgslag"
+  }
+ ]
+}

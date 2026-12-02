@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { S } from '@/lib/sektor';
 import type { Data, Element } from '@/lib/types';
 import { TYPE_NAVN } from '@/lib/types';
 import { PARTIER, bildeUrl, partiFarge, partiKort, partiLogo } from '@/lib/parti';
@@ -73,13 +74,13 @@ export function RolleMerke({ id, navn }: { id?: string; navn?: string }) {
   const p = id ? data.personer[id] : undefined;
   const n = p?.navn || navn || '';
   const hod = data.hod?.personer?.find((h) => n && n.includes(h.navn));
-  if (hod) return <span className="rolle-merke hod">{hod.statsraad ? 'Statsråd' : 'HOD'}</span>;
+  if (hod) return <span className="rolle-merke hod">{hod.statsraad ? 'Statsråd' : S().depKort}</span>;
   if (/^statsråd|minister/i.test(navn || '')) return <span className="rolle-merke hod">Regjeringen</span>;
   if (!id) return null;
-  if (data.komite.medlemmer.includes(id)) return <span className="rolle-merke komite" title="Fast medlem av helse- og omsorgskomiteen">Helsekomiteen</span>;
+  if (data.komite.medlemmer.includes(id)) return <span className="rolle-merke komite" title={`Fast medlem av ${S().komite.toLowerCase()}`}>{S().komiteKort}</span>;
   // Alle faste representanter i begge periodene er i persondataene – de som mangler, har møtt som vara
   if (!p || p.vara) return <span className="rolle-merke vara" title="Vararepresentant, ikke fast representant">Vara</span>;
-  return <span className="rolle-merke" title="Fast representant, men ikke medlem av helse- og omsorgskomiteen">Ikke i komiteen</span>;
+  return <span className="rolle-merke" title={`Fast representant, men ikke medlem av ${S().komite.toLowerCase()}`}>Ikke i komiteen</span>;
 }
 
 export function PersonLenke({ id, bilde = true }: { id: string; bilde?: boolean }) {
@@ -208,7 +209,7 @@ export function ElementRad({ e }: { e: Element }) {
             <button key={u} className="tema-merke under" onClick={() => visTema(u)} title={`Undertema under ${temaNavn(u.split('/')[0])}`}>› {undertemaNavn(u)}</button>
           ))}
           {e.stikkord?.map((s) => <span key={s} className="stikkord">#{s}</span>)}
-          {!e.direkte && e.type !== 'regjering' && <span className="stikkord" title="Fanget opp utenfor helse- og omsorgskomiteen/-ministeren">Andre komiteer</span>}
+          {!e.direkte && e.type !== 'regjering' && <span className="stikkord" title={`Fanget opp utenfor ${S().komite.toLowerCase()} og ${S().ministeren}`}>Andre komiteer</span>}
         </div>
       </div>
     </li>

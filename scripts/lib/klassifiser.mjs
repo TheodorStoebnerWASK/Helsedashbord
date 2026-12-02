@@ -11,7 +11,7 @@ const tilRegex = (ord, flagg) =>
 
 export function lagRegler(taks) {
   return {
-    helse: tilRegex(taks.helseord, 'iu'),
+    helse: tilRegex(taks.sektorord || taks.helseord, 'iu'), // «helse» = relevant for dashbordet
     storEndring: tilRegex(taks.storEndring.ord, 'iu'),
     storEndringSp: tilRegex(taks.storEndring.sporsmalOrd || taks.storEndring.ord, 'iu'),
     // Temaets regex dekker både temaets egne ord og alle undertemaenes ord
@@ -62,14 +62,18 @@ export function regelKlassifiser(item, regler, kategoriAv) {
   };
 }
 
-const SYSTEM = (taks) => `Du er en erfaren helsepolitisk rådgiver i et norsk kommunikasjonsbyrå. Du klassifiserer saker fra Stortinget og regjeringen.
+const SYSTEM = (taks) => (taks.kiRolle ? `Du er en erfaren rådgiver i et norsk kommunikasjonsbyrå med ansvar for ${taks.kiRolle}. Du klassifiserer saker fra Stortinget og regjeringen.
+For HVER sak, returner:
+- "id": samme id som input
+- "relevant": true hvis saken handler om ${taks.kiRelevant} (ellers false)
+- "kategori": én av ${taks.kategorier.map((k) => `"${k.id}" (${k.navn})`).join(', ')}. Velg den kategorien saken primært handler om.` : `Du er en erfaren helsepolitisk rådgiver i et norsk kommunikasjonsbyrå. Du klassifiserer saker fra Stortinget og regjeringen.
 For HVER sak, returner:
 - "id": samme id som input
 - "relevant": true hvis saken handler om helse- og omsorgspolitikk, helsetjenester, legemidler, medisinsk utstyr, folkehelse eller helsenæring (ellers false)
-- "kategori": én av ${taks.kategorier.map((k) => `"${k.id}" (${k.navn})`).join(', ')}. Velg legemidler/medtek/digital når saken primært handler om det; ellers "regulering" (som dekker helsetjenester, organisering, finansiering, lov og politikk generelt).
+- "kategori": én av ${taks.kategorier.map((k) => `"${k.id}" (${k.navn})`).join(', ')}. Velg legemidler/medtek/digital når saken primært handler om det; ellers "regulering" (som dekker helsetjenester, organisering, finansiering, lov og politikk generelt).`) + `
 - "temaer": 1–3 tema-id-er fra listen, mest relevant først: ${taks.temaer.map((t) => `"${t.id}" (${t.navn})`).join(', ')}, eller "annet"
 - "stikkord": 1–3 korte, konkrete stikkord på norsk (f.eks. "pollenvarsling", "fødeavdeling Kristiansund", "CAR-T")
-- "storEndring": true KUN hvis saken gjelder eller varsler en omfattende endring i regelverk, finansiering, prioriteringer eller struktur (f.eks. lovendringer, nye forskrifter, endrede terskelverdier for legemidler, reformer, nedleggelser, nye finansieringsmodeller). Vanlige enkeltspørsmål om enkeltpasienter eller lokale forhold er false.
+- "storEndring": true KUN hvis saken gjelder eller varsler en omfattende endring i regelverk, finansiering, prioriteringer eller struktur (f.eks. lovendringer, nye forskrifter, endrede terskelverdier, reformer, nedleggelser, nye finansieringsmodeller). Vanlige enkeltspørsmål om enkeltpasienter eller lokale forhold er false.
 - "begrunnelse": maks 15 ord, kun hvis storEndring er true
 Svar KUN med JSON: {"resultater": [ ... ]}`;
 

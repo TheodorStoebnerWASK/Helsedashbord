@@ -1,5 +1,6 @@
 'use client';
 // Kunder → Kontaktinfo og Pitch. Lagres privat i Vercel Blob sammen med resten av kundedataene.
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
 import { useLat } from './Innspill';
@@ -11,8 +12,8 @@ export { Avatar };
 import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder } from './kunder';
 import { SelskapNavn, usePerson, PersonVelger } from './KundeOversikt';
 import { datoKort } from '@/lib/analyse';
-import { TEAM, finnTeam } from '@/lib/team';
-import { lesXlsx, newbizRader, harInnhold, tilEndring, egenNokkel } from '@/lib/newbiz';
+import { team, finnTeam } from '@/lib/team';
+import { lesXlsx, newbizRader, harInnhold, tilEndring, egenNokkel, pitchlisteEndringer } from '@/lib/newbiz';
 import type { KundeData, KundeInfo, KundeKontakt, KundeStatus, MarkedData, PitchFase, Selskap } from '@/lib/types';
 
 const tittel = (t: string) => t.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
@@ -83,7 +84,7 @@ const iPitch = (k?: KundeInfo) => !!(k && (k.status || k.fase || k.ansvarlig || 
 
 /** Kunder → Kontaktinfo: alle selskapene med kontaktinfo, gruppert etter sektor. */
 export function Kontaktinfo() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder } = useKunder();
   const [sok, setSok] = useState('');
   const [sektor, setSektor] = useState('');
@@ -249,9 +250,37 @@ function NewbizImport({ selskaper }: { selskaper: Selskap[] }) {
   );
 }
 
+/** Import av pitchlisten (.xlsx) for WA Maritim og WA Kritisk infrastruktur: vinkel, merknad, status, ansvarlig og kontaktperson. */
+function PitchlisteImport({ selskaper }: { selskaper: Selskap[] }) {
+  const { importer } = useKunder();
+  const fil = useRef<HTMLInputElement>(null);
+  const [melding, setMelding] = useState('');
+  const [jobber, setJobber] = useState(false);
+  return (
+    <div className="newbiz-import">
+      <input ref={fil} type="file" accept=".xlsx" hidden onChange={async (e) => {
+        const f = e.target.files?.[0];
+        e.target.value = '';
+        if (!f) return;
+        setJobber(true); setMelding('');
+        try {
+          const endringer = pitchlisteEndringer(await lesXlsx(await f.arrayBuffer(), /pitchliste/i), selskaper, iso(new Date()));
+          const koblet = endringer.filter((x) => x.treff).length;
+          let antall = 0;
+          for (let i = 0; i < endringer.length; i += 400) antall += await importer(endringer.slice(i, i + 400).map(({ treff, ...x }) => x));
+          setMelding(`Importerte ${antall} rader fra pitchlisten. ${koblet} ble koblet til selskaper i markedslisten, ${antall - koblet} ble lagt inn som egne selskaper. Felt som allerede var fylt ut er ikke endret.`);
+        } catch (err) { setMelding(`Kunne ikke lese arket: ${(err as Error).message}`); }
+        setJobber(false);
+      }} />
+      <button className="knapp knapp--stille" disabled={jobber} onClick={() => fil.current?.click()}>{jobber ? 'Importerer …' : 'Importer pitchlisten (.xlsx)'}</button>
+      {melding && <p className="dempet liten-tekst">{melding}</p>}
+    </div>
+  );
+}
+
 /** Kunder → Pitch: hvem hos WA følger opp hvilket selskap, og hvor langt det har kommet. */
 export function Pitch() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre, feil } = useKunder();
   const [person, setPerson] = usePerson();
   const [filter, setFilter] = useState<'selskaper' | 'aktive' | 'alle' | KundeStatus>('selskaper');
@@ -275,12 +304,14 @@ export function Pitch() {
       : sorter === 'kontakt' ? (a.k.sistKontakt || '0').localeCompare(b.k.sistKontakt || '0')
       : (a.k.fase ? FASER.indexOf(a.k.fase) : 99) - (b.k.fase ? FASER.indexOf(b.k.fase) : 99) || a.s.navn.localeCompare(b.s.navn, 'nb'));
   const aktive = iListen.filter(({ k }) => erAktiv(k) && k.fase !== 'vunnet' && gjelder(person, k.ansvarlig));
-  const perPerson = TEAM.map((p) => ({ p, antall: iListen.filter(({ k }) => erAktiv(k) && finnTeam(k.ansvarlig)?.id === p.id).length }));
+  const perPerson = team().map((p) => ({ p, antall: iListen.filter(({ k }) => erAktiv(k) && finnTeam(k.ansvarlig)?.id === p.id).length }));
   const leggTil = async (valgtNokkel?: string) => {
     const t = nytt.trim();
     const s = valgtNokkel ? alle.find((x) => x.nokkel === valgtNokkel) : alle.find((x) => x.navn.toLowerCase() === t.toLowerCase()) || finnSelskap(t, alle);
     if (!s && !t) return;
     // Ikke i listen: finn det i Brønnøysund og legg det inn i markedslisten
+    // Helse: finn det i Brønnøysund og legg det inn i markedslisten. De andre dashbordene: eget selskap i Pitch.
+    if (!s && S().id !== 'helse') { if (await lagre(egenNokkel(t), { felt: { status: 'prospekt', fase: 'aktuell', navn: t } })) setNytt(''); return; }
     if (!s) { setPanel({ navn: t }); setNytt(''); return; }
     const nokkel = s.nokkel;
     const k = kunder.kunder[nokkel];
@@ -337,13 +368,13 @@ export function Pitch() {
                 })}
               </select>
             </label>
-            <button type="button" className="knapp knapp--stille" onClick={() => setPanel({ navn: nytt.trim() })}>+ Nytt selskap (ikke i listen)</button>
+            {S().id === 'helse' && <button type="button" className="knapp knapp--stille" onClick={() => setPanel({ navn: nytt.trim() })}>+ Nytt selskap (ikke i listen)</button>}
           </div>
-          <NewbizImport selskaper={marked.selskaper} />
+          {S().id === 'helse' ? <NewbizImport selskaper={marked.selskaper} /> : <PitchlisteImport selskaper={marked.selskaper} />}
         </div>
         {panel && <NyttSelskap key={panel.navn + (panel.fra || '')} start={panel.navn} fra={panel.fra} sektorer={marked.sektorer} lukk={() => setPanel(null)} />}
         {feil && <p className="feilmelding">{feil}</p>}
-        {rader.length === 0 ? <p className="tomt">{iListen.length ? 'Ingen treff med dette filteret.' : 'Ingen selskaper ennå. Legg til et selskap eller importer newbiz-arket.'}</p> : (
+        {rader.length === 0 ? <p className="tomt">{iListen.length ? 'Ingen treff med dette filteret.' : `Ingen selskaper ennå. Legg til et selskap eller importer ${S().id === 'helse' ? 'newbiz-arket' : 'pitchlisten'}.`}</p> : (
           <div className="pitch-rull">
             <table className="tabell bred pitch">
               <thead><tr><th>Selskap</th><th>Status</th><th>Fase</th><th>Ansvarlig hos WA</th><th>Siste kontakt</th><th>Avtalt møte</th><th>Kommentar</th><th aria-label="Fjern" /></tr></thead>
@@ -359,7 +390,7 @@ export function Pitch() {
             </table>
           </div>
         )}
-        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. Selskaper som ikke står i markedslisten finner du i Brønnøysund med «Nytt selskap», og de legges da inn i markedslisten for hele teamet. Møter med tid og sted legges inn under «Møter».</p>
+        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. {S().id === 'helse' ? 'Selskaper som ikke står i markedslisten finner du i Brønnøysund med «Nytt selskap», og de legges da inn i markedslisten for hele teamet.' : 'Selskaper som ikke står i markedslisten legges inn som egne selskaper når du skriver navnet og trykker «Legg til».'} Møter med tid og sted legges inn under «Møter».</p>
       </Seksjon>
     </>
   );

@@ -1,23 +1,23 @@
 'use client';
-// Teamet hos WA: runde bilder og velger for ansvarlig (fire hoder).
-import { TEAM, finnTeam } from '@/lib/team';
+// Teamet hos WA: runde bilder og velger for ansvarlig .
+import { team, finnTeam } from '@/lib/team';
 
 /** Rundt bilde av en i teamet. Ukjente navn får initialer. */
 export function Avatar({ navn, str = 26 }: { navn?: string; str?: number }) {
   const p = finnTeam(navn);
-  if (p) return <img className="avatar" src={`/team/${p.id}.jpg`} alt={p.navn} title={p.fullt} width={str} height={str} />;
+  if (p?.bilde) return <img className="avatar" src={`/team/${p.id}.jpg`} alt={p.navn} title={p.fullt} width={str} height={str} />;
   return <span className="avatar tom" style={{ width: str, height: str, fontSize: str * 0.4 }} title={navn}>{(navn || '?').slice(0, 2)}</span>;
 }
 
-/** Velg ansvarlig hos WA: fire hoder, klikk for å velge eller fjerne. */
+/** Velg ansvarlig hos WA: ett hode per person, klikk for å velge eller fjerne. */
 export function TeamVelger({ verdi, sett }: { verdi?: string; sett: (v: string) => void }) {
   const valgt = finnTeam(verdi);
   return (
     <div className="teamvelger" role="radiogroup" aria-label="Ansvarlig hos WA">
-      {TEAM.map((p) => (
+      {team().map((p) => (
         <button key={p.id} type="button" role="radio" aria-checked={valgt?.id === p.id} className={valgt?.id === p.id ? 'valgt' : ''} title={p.fullt}
           onClick={() => sett(valgt?.id === p.id ? '' : p.navn)}>
-          <img src={`/team/${p.id}.jpg`} alt="" width={28} height={28} />
+          {p.bilde ? <img src={`/team/${p.id}.jpg`} alt="" width={28} height={28} /> : <span className="avatar tom" style={{ width: 28, height: 28, fontSize: 11 }}>{p.navn.slice(0, 2)}</span>}
         </button>
       ))}
       <span className="teamvelger-navn">{valgt?.navn || verdi ? <b>{valgt?.navn || verdi}</b> : <span className="dempet">Ingen</span>}</span>

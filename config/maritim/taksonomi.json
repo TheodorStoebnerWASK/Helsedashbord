@@ -1,0 +1,402 @@
+{
+ "_kommentar": "Tre nivåer: kategori → tema → undertema. Ordregler som i config/taksonomi.json: ordet matcher fra ordstart, «*ord» også inni sammensatte ord, «\\b» på slutten krever helt ord. «sektorord» avgjør hva som regnes som relevant for dashbordet.",
+ "kiRolle": "maritim næringspolitikk (skipsfart, rederier, verft, havbruk, fiskeri, sjømat, havner og havnæringer)",
+ "kiRelevant": "skipsfart, rederier, sjøfolk, verft, maritim leverandørindustri, havbruk, fiskeri, sjømat, havner, kystforvaltning, havvind og andre havnæringer",
+ "kategorier": [
+  {
+   "id": "skipsfart",
+   "navn": "Skipsfart og rederi",
+   "farge": "#2F86B8"
+  },
+  {
+   "id": "havbruk",
+   "navn": "Havbruk, fiskeri og sjømat",
+   "farge": "#2E9E6E"
+  },
+  {
+   "id": "industri",
+   "navn": "Verft og havnæring",
+   "farge": "#DDA21A"
+  },
+  {
+   "id": "regulering",
+   "navn": "Havner og rammevilkår",
+   "farge": "#E5402A"
+  }
+ ],
+ "temaer": [
+  {
+   "id": "rederi",
+   "navn": "Rederier, flagg og sjøfolk",
+   "kategori": "skipsfart",
+   "ord": [
+    "rederi",
+    "*rederi",
+    "nettolønn",
+    "tonnasjeskatt",
+    "skipsregist",
+    "\\bnis\\b",
+    "sjøfolk",
+    "sjømann",
+    "sjømenn",
+    "mannskap",
+    "skipsfart",
+    "*skipsfart",
+    "shipping"
+   ]
+  },
+  {
+   "id": "grontskip",
+   "navn": "Grønn skipsfart",
+   "kategori": "skipsfart",
+   "ord": [
+    "grønn skipsfart",
+    "nullutslipp",
+    "lavutslipp",
+    "landstrøm",
+    "ammoniakk",
+    "fueleu",
+    "\\bets\\b",
+    "\\bimo\\b",
+    "utslipp fra skip",
+    "utslepp frå skip",
+    "biodrivstoff",
+    "*batteriferj",
+    "grønne korridor"
+   ]
+  },
+  {
+   "id": "ferje",
+   "navn": "Ferje, hurtigbåt og kystrute",
+   "kategori": "skipsfart",
+   "ord": [
+    "*ferje",
+    "*ferge",
+    "hurtigbåt",
+    "*hurtigbåt",
+    "hurtigrute",
+    "kystrute",
+    "*ferjeanbud",
+    "ferjefri"
+   ]
+  },
+  {
+   "id": "sjosikkerhet",
+   "navn": "Sjøsikkerhet og beredskap",
+   "kategori": "skipsfart",
+   "ord": [
+    "sjøsikkerhet",
+    "\\blos\\b",
+    "losplikt",
+    "*losplikt",
+    "slepebåt",
+    "*slepebåt",
+    "oljevern",
+    "*oljevern",
+    "skipsulykke",
+    "grunnstøt",
+    "sjøfartsdirektorat",
+    "redningsskøyte",
+    "skyggeflåte"
+   ]
+  },
+  {
+   "id": "havbruk",
+   "navn": "Havbruk og oppdrett",
+   "kategori": "havbruk",
+   "ord": [
+    "havbruk",
+    "*havbruk",
+    "oppdrett",
+    "*oppdrett",
+    "*laks\\b",
+    "laks",
+    "lakselus",
+    "rømming",
+    "rømt",
+    "akvakultur",
+    "brønnbåt",
+    "fiskehelse",
+    "fiskevelferd",
+    "produksjonsområde",
+    "trafikklys",
+    "lukkede anlegg",
+    "merd"
+   ]
+  },
+  {
+   "id": "fiskeri",
+   "navn": "Fiskeri og kvoter",
+   "kategori": "havbruk",
+   "ord": [
+    "fiskeri",
+    "*fiskeri",
+    "fisker\\b",
+    "fiskere",
+    "fiskerne",
+    "*kvote",
+    "kvote",
+    "fiskeflåte",
+    "*flåten",
+    "trål",
+    "*trål",
+    "kystfiske",
+    "torsk",
+    "*torsk",
+    "sild",
+    "makrell",
+    "deltakerlov",
+    "havressurslov",
+    "fangst",
+    "sel\\b",
+    "hval"
+   ]
+  },
+  {
+   "id": "sjomat",
+   "navn": "Sjømatindustri og eksport",
+   "kategori": "havbruk",
+   "ord": [
+    "sjømat",
+    "*sjømat",
+    "fiskeforedl",
+    "foredling",
+    "landindustri",
+    "filet",
+    "råstoff",
+    "fiskeindustri",
+    "fiskeeksport",
+    "eksport av fisk",
+    "sjømatråd"
+   ]
+  },
+  {
+   "id": "verft",
+   "navn": "Verft og skipsbygging",
+   "kategori": "industri",
+   "ord": [
+    "verft",
+    "*verft",
+    "skipsbygg",
+    "*skipsbygg",
+    "skipsverft"
+   ]
+  },
+  {
+   "id": "leverandor",
+   "navn": "Offshore og leverandørindustri",
+   "kategori": "industri",
+   "ord": [
+    "sokkel",
+    "*sokkel",
+    "petroleum",
+    "leverandørindustri",
+    "*leverandørindustri",
+    "offshore",
+    "olje- og gass",
+    "oljeindustri",
+    "subsea"
+   ]
+  },
+  {
+   "id": "havvind",
+   "navn": "Havvind og nye havnæringer",
+   "kategori": "industri",
+   "ord": [
+    "havvind",
+    "*havvind",
+    "flytende vind",
+    "havbunnsmineral",
+    "mineralvirksomhet",
+    "havbunnen",
+    "karbonfangst",
+    "\\bccs\\b",
+    "havnæring"
+   ]
+  },
+  {
+   "id": "forsvar",
+   "navn": "Forsvar og statlige fartøy",
+   "kategori": "industri",
+   "ord": [
+    "kystvakt",
+    "*kystvakt",
+    "sjøforsvar",
+    "marinefartøy",
+    "fregatt",
+    "*fartøy",
+    "forsvarsindustri",
+    "*forsvarsindustri",
+    "ubåt"
+   ]
+  },
+  {
+   "id": "havn",
+   "navn": "Havner og godstransport",
+   "kategori": "regulering",
+   "ord": [
+    "havn\\b",
+    "havna\\b",
+    "havner\\b",
+    "havnene\\b",
+    "havne",
+    "*havn\\b",
+    "*havna\\b",
+    "*havner\\b",
+    "*havnene\\b",
+    "*hamn\\b",
+    "*hamna\\b",
+    "godsoverføring",
+    "sjøtransport",
+    "nærskipsfart",
+    "farlei",
+    "farled",
+    "*farled",
+    "kystverk",
+    "fiskerihavn"
+   ]
+  },
+  {
+   "id": "rammer",
+   "navn": "Skatt og rammevilkår",
+   "kategori": "regulering",
+   "ord": [
+    "grunnrente",
+    "*grunnrente",
+    "eksportfinans",
+    "eksfin",
+    "innovasjon norge",
+    "næringspolitikk",
+    "industripolitikk",
+    "statlig eierskap",
+    "maritim strategi",
+    "*rammevilkår"
+   ]
+  },
+  {
+   "id": "havmiljo",
+   "navn": "Havmiljø og forvaltning",
+   "kategori": "regulering",
+   "ord": [
+    "havmiljø",
+    "marin forsøpling",
+    "marint vern",
+    "*verneområde",
+    "forvaltningsplan",
+    "havplan",
+    "plast i havet",
+    "fjordvern",
+    "*havforsk"
+   ]
+  }
+ ],
+ "storEndring": {
+  "_kommentar": "«ord» brukes for saker, høringer og regjeringsdokumenter; «sporsmalOrd» (strengere) for spørsmål.",
+  "ord": [
+   "prop\\. \\d+ l",
+   "prop\\. \\d+ ls",
+   "lovendring",
+   "endringer i \\S*loven",
+   "endringar i \\S*lova",
+   "endring i \\S*loven",
+   "ny lov",
+   "lovforslag",
+   "forskriftsendring",
+   "endringer i forskrift",
+   "forslag om endringer i forskrift",
+   "\\bnou\\b",
+   "meld\\. st\\.",
+   "stortingsmelding",
+   "reform",
+   "nedlegging",
+   "nedleggelse",
+   "strukturendring",
+   "omorganiser",
+   "avvikle",
+   "nasjonal strategi",
+   "handlingsplan",
+   "ny ordning",
+   "tilskuddsordning",
+   "grunnrenteskatt",
+   "konsesjonsordning"
+  ],
+  "sporsmalOrd": [
+   "lovendring",
+   "lovforslag",
+   "forskriftsendring",
+   "nedlegg",
+   "nedleggelse",
+   "omorganiser",
+   "avvikle",
+   "reform",
+   "grunnrenteskatt"
+  ]
+ },
+ "sektorord": [
+  "maritim",
+  "*maritim",
+  "skipsfart",
+  "*skipsfart",
+  "sjøfart",
+  "*sjøfart",
+  "rederi",
+  "*rederi",
+  "\\bskip\\b",
+  "skipet",
+  "skipa\\b",
+  "skipene",
+  "sjøfolk",
+  "verft",
+  "*verft",
+  "havbruk",
+  "*havbruk",
+  "oppdrett",
+  "*oppdrett",
+  "akvakultur",
+  "laks",
+  "*laks\\b",
+  "lakselus",
+  "sjømat",
+  "*sjømat",
+  "fiskeri",
+  "*fiskeri",
+  "fisker\\b",
+  "fiskere",
+  "fiskerne",
+  "fiskeflåte",
+  "*kvote\\b",
+  "kystfiske",
+  "torsk",
+  "*ferje",
+  "*ferge",
+  "hurtigbåt",
+  "hurtigrute",
+  "kystrute",
+  "havvind",
+  "*havvind",
+  "offshore",
+  "sokkel",
+  "*sokkel",
+  "kystverk",
+  "sjøfartsdirektorat",
+  "fiskeridirektorat",
+  "kystvakt",
+  "sjøsikkerhet",
+  "havbunnsmineral",
+  "brønnbåt",
+  "nettolønn",
+  "tonnasjeskatt",
+  "havnæring",
+  "havn\\b",
+  "havna\\b",
+  "havner\\b",
+  "havnene\\b",
+  "havne",
+  "*havn\\b",
+  "*havna\\b",
+  "*havner\\b",
+  "*havnene\\b",
+  "*hamn\\b",
+  "*hamna\\b"
+ ]
+}

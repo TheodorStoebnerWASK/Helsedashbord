@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { S, api } from '@/lib/sektor';
 import { useData, Seksjon, Stat, KategoriMerke } from '../felles';
 import { Graf } from '../Graf';
 import { datoKort } from '@/lib/analyse';
@@ -27,7 +28,7 @@ const nokkel = orgNokkel;
 interface Bidrag { horing: Element; type: 'skriftlig' | 'muntlig'; org: string; tittel?: string; tekst?: string; lengde?: number; personer?: string[]; dato?: string }
 
 export function Innspill() {
-  const { data: inn, feil } = useLat<InnspillData>('/api/innspill');
+  const { data: inn, feil } = useLat<InnspillData>(api('innspill'));
   const { filtrert } = useData();
   const [org, setOrg] = useState<string | null>(null);
   const [sok, setSok] = useState('');
@@ -68,7 +69,7 @@ export function Innspill() {
     }
     const topp = [...m.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 25);
     return {
-      id: `innspill-topp-${sok}`, tittel: sok ? `Organisasjoner som nevner «${sok}»` : 'Mest aktive organisasjoner i helsehøringene',
+      id: `innspill-topp-${sok}`, tittel: sok ? `Organisasjoner som nevner «${sok}»` : `Mest aktive organisasjoner i ${S().horingene}`,
       undertittel: 'Antall høringer med skriftlig innspill eller muntlig deltakelse', form: 'liggende', enhet: 'høringer',
       kategorier: topp.map(([k]) => orgNavn.get(k) || k), serier: [{ navn: 'Høringer', data: topp.map(([, s]) => s.size), farge: '#3D99C7' }],
     };

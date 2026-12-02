@@ -1,5 +1,6 @@
 'use client';
 // Søk øverst: finner sider, selskaper, legemidler, politikere og saker, og hopper rett dit.
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useData } from './felles';
 import { datoKort } from '@/lib/analyse';
@@ -38,8 +39,8 @@ export function GlobalSok({ sider, gaTil }: { sider: SokSide[]; gaTil: (id: stri
 
   // Henter selskaper og Nye metoder først når søket brukes
   const hent = () => {
-    if (!marked) fetch('/api/marked').then((r) => r.json()).then(setMarked).catch(() => {});
-    if (!acc) fetch('/api/access').then((r) => r.json()).then(setAcc).catch(() => {});
+    if (!marked) fetch(api('marked')).then((r) => r.json()).then(setMarked).catch(() => {});
+    if (!acc && S().id === 'helse') fetch('/api/access').then((r) => r.json()).then(setAcc).catch(() => {});
   };
   useEffect(() => {
     const ut = (e: MouseEvent) => { if (boks.current && !boks.current.contains(e.target as Node)) setApen(false); };
@@ -56,7 +57,7 @@ export function GlobalSok({ sider, gaTil }: { sider: SokSide[]; gaTil: (id: stri
     const ut: Treff[] = [];
     for (const s of sider.filter((x) => har(x.navn)).slice(0, 3)) ut.push({ gruppe: 'Sider', tittel: s.navn, under: s.sti, gjor: () => gaTil(s.id) });
     for (const s of (marked?.selskaper || []).filter((x) => har(x.navn)).slice(0, 6)) {
-      ut.push({ gruppe: 'Selskaper', tittel: s.navn, under: marked!.sektorer.find((x) => x.id === s.sektor)?.navn, gjor: () => { sendTil('kunde-valgt', s.nokkel); gaTil('radar'); } });
+      ut.push({ gruppe: 'Selskaper', tittel: s.navn, under: marked!.sektorer.find((x) => x.id === s.sektor)?.navn, gjor: () => { if (S().id === 'helse') { sendTil('kunde-valgt', s.nokkel); gaTil('radar'); } else gaTil('selskaper'); } });
     }
     const sett = new Set<string>();
     for (const [id, m] of Object.entries(acc?.metoder || {}).filter(([id, m]) => har(id) || har(m.tittel) || har(m.selskap)).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 6)) {
@@ -80,7 +81,7 @@ export function GlobalSok({ sider, gaTil }: { sider: SokSide[]; gaTil: (id: stri
 
   return (
     <div className="globalsok" ref={boks}>
-      <input ref={felt} type="search" value={q} placeholder="Søk etter selskap, legemiddel, politiker eller sak" aria-label="Søk i hele WA Helse"
+      <input ref={felt} type="search" value={q} placeholder={S().id === 'helse' ? 'Søk etter selskap, legemiddel, politiker eller sak' : 'Søk etter selskap, politiker eller sak'} aria-label={`Søk i hele ${S().navn}`}
         onFocus={() => { hent(); setApen(true); }}
         onChange={(e) => { setQ(e.target.value); setAktiv(0); setApen(true); }}
         onKeyDown={(e) => {

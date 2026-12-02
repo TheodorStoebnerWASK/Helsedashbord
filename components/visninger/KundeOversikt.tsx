@@ -1,4 +1,5 @@
 'use client';
+import { api } from '@/lib/sektor';
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
 import { NyttMote } from './NyttSelskap';
@@ -104,7 +105,7 @@ interface BeslGruppe { id: string; tittel: string; lenke?: { href: string; tekst
  * blå resept hos DMP og nytt fra EMA, med en smal stripe over ukens møter øverst.
  */
 export function KundeOversikt() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: acc } = useLat<AccessData>('/api/access');
   const { data: kunder } = useKunder();
   const [person, setPerson] = usePerson();
@@ -309,7 +310,7 @@ export function KundeOversikt() {
 
 /** Møter: kalenderen for uken og måneden, med nytt møte og filter på hvem hos WA. */
 export function KundeMoter() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre } = useKunder();
   const [person, setPerson] = usePerson();
   const [periode, setPeriode] = useState<Periode>(() => (helg() ? 'nesteuke' : 'uke'));

@@ -1,0 +1,19 @@
+{
+ "_kommentar": "Politisk ledelse i Nærings- og fiskeridepartementet. Bilder legges i public/ledelse/ med filnavnet i «bilde».",
+ "sistKontrollert": "2026-12-02",
+ "kilde": "https://www.regjeringen.no/no/dep/nfd/id709/",
+ "personer": [
+  {
+   "navn": "Cecilie Myrseth",
+   "rolle": "Næringsminister",
+   "parti": "A",
+   "statsraad": true
+  },
+  {
+   "navn": "Marianne Sivertsen Næss",
+   "rolle": "Fiskeri- og havminister",
+   "parti": "A",
+   "statsraad": true
+  }
+ ]
+}

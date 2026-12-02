@@ -1,14 +1,33 @@
-// WA Helse-teamet som kan ha pitchansvar. Bildene ligger i public/team.
-export const TEAM = [
-  { id: 'geiro', navn: 'Geiro', fullt: 'Geiro Harnes' },
-  { id: 'nicklas', navn: 'Nicklas', fullt: 'Nicklas Storeng Smelror' },
-  { id: 'sebastian', navn: 'Sebastian', fullt: 'Sebastian Otterhals' },
-  { id: 'theodor', navn: 'Theodor', fullt: 'Theodor Kilen Stoebner' },
-] as const;
-export type TeamNavn = (typeof TEAM)[number]['navn'];
-/** Finner teammedlemmet ut fra et fritt navn («geiro», «Seb» osv.). */
+// Teamene hos WA som kan ha pitchansvar, per dashbord. Bildene ligger i public/team (de som mangler bilde, får initialer).
+import { S, type SektorId } from './sektor';
+
+export interface TeamPerson { id: string; navn: string; fullt: string; bilde?: boolean }
+const P: Record<string, TeamPerson> = {
+  geiro: { id: 'geiro', navn: 'Geiro', fullt: 'Geiro Harnes', bilde: true },
+  nicklas: { id: 'nicklas', navn: 'Nicklas', fullt: 'Nicklas Storeng Smelror', bilde: true },
+  sebastian: { id: 'sebastian', navn: 'Sebastian', fullt: 'Sebastian Otterhals', bilde: true },
+  theodor: { id: 'theodor', navn: 'Theodor', fullt: 'Theodor Kilen Stoebner', bilde: true },
+  karen: { id: 'karen', navn: 'Karen', fullt: 'Karen' },
+  rune: { id: 'rune', navn: 'Rune', fullt: 'Rune' },
+  victoria: { id: 'victoria', navn: 'Victoria', fullt: 'Victoria' },
+  jenny: { id: 'jenny', navn: 'Jenny', fullt: 'Jenny' },
+  oyvind: { id: 'oyvind', navn: 'Øyvind', fullt: 'Øyvind' },
+  bendik: { id: 'bendik', navn: 'Bendik', fullt: 'Bendik' },
+};
+export const TEAMS: Record<SektorId, TeamPerson[]> = {
+  helse: [P.geiro, P.nicklas, P.sebastian, P.theodor, P.karen],
+  maritim: [P.rune, P.victoria, P.jenny],
+  kritisk: [P.oyvind, P.sebastian, P.bendik],
+};
+/** Teamet for dashbordet som vises (WA Helse som standard). */
+export const team = () => TEAMS[S().id];
+/** Hele WA Helse-teamet (bakoverkompatibelt navn). */
+export const TEAM = TEAMS.helse;
+export type TeamNavn = string;
+/** Finner en person i teamene ut fra et fritt navn («geiro», «Seb», «oyvind» osv.). */
 export const finnTeam = (t?: string) => {
   const x = (t || '').trim().toLowerCase();
   if (!x) return undefined;
-  return TEAM.find((p) => p.id === x || p.navn.toLowerCase() === x || p.fullt.toLowerCase() === x || (x.length >= 3 && p.id.startsWith(x)));
+  const alle = Object.values(P);
+  return alle.find((p) => p.id === x || p.navn.toLowerCase() === x || p.fullt.toLowerCase() === x || (x.length >= 3 && (p.id.startsWith(x) || p.navn.toLowerCase().startsWith(x))));
 };

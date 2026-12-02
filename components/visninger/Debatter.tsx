@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { S, api } from '@/lib/sektor';
 import { useHusk } from '../husk';
 import { useData, Seksjon, Stat, KategoriMerke, Chips, Segment, PartiMerke, Portrett, RolleMerke, PersonLenke } from '../felles';
 import { Graf } from '../Graf';
@@ -18,7 +19,7 @@ const referatUrl = (refId: string, sesjon: string) =>
 const partiAv = (i: Innlegg) => (i.parti === 'Ap' ? 'A' : i.parti);
 
 export function Debatter({ statistikk = false }: { statistikk?: boolean }) {
-  const { data: rå, feil } = useLat<DebattData>('/api/debatter');
+  const { data: rå, feil } = useLat<DebattData>(api('debatter'));
   const { filtre, sesjoner, data } = useData();
   const [type, setType] = useHusk<'alle' | 'sak' | 'spørretime'>('deb.type', 'alle');
   const [partier, setPartier] = useHusk<string[]>('deb.partier', []);
@@ -46,7 +47,7 @@ export function Debatter({ statistikk = false }: { statistikk?: boolean }) {
     const m = new Map<string, number>();
     for (const i of innlegg) { const p = partiAv(i); if (p && PARTIER[p]) m.set(p, (m.get(p) || 0) + 1); }
     const ps = PARTI_REKKEFOLGE.filter((p) => m.has(p)).sort((a, b) => m.get(b)! - m.get(a)!);
-    return { id: `debatt-parti-${q}`, tittel: q ? `Innlegg som nevner «${q}», per parti` : 'Innlegg i helsedebatter per parti', undertittel: 'Hovedinnlegg og replikker. Statsråder uten parti er ikke med.', form: 'liggende', enhet: 'innlegg',
+    return { id: `debatt-parti-${q}`, tittel: q ? `Innlegg som nevner «${q}», per parti` : `Innlegg i ${S().debattene} per parti`, undertittel: 'Hovedinnlegg og replikker. Statsråder uten parti er ikke med.', form: 'liggende', enhet: 'innlegg',
       kategorier: ps.map((p) => PARTIER[p].navn), serier: [{ navn: 'Innlegg', data: ps.map((p) => m.get(p)!), fargerPerPunkt: ps.map(partiFarge) }] };
   }, [innlegg, q]);
   const talerSpec: GrafSpec = useMemo(() => {
@@ -54,8 +55,8 @@ export function Debatter({ statistikk = false }: { statistikk?: boolean }) {
     for (const i of innlegg) { const k = i.navn; const x = m.get(k) || { n: 0, parti: partiAv(i), p: i.p }; x.n++; m.set(k, x); }
     const topp = [...m.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 15);
     const iKomite = (x: { p?: string }) => !!x.p && data.komite.medlemmer.includes(x.p);
-    return { id: `debatt-talere-${q}`, tittel: 'Mest aktive i helsedebattene', form: 'liggende', enhet: 'innlegg',
-      undertittel: `Antall innlegg og replikker${topp.some(([, x]) => !iKomite(x)) ? ' · Kursiv: ikke medlem av helse- og omsorgskomiteen (andre representanter, vara og statsråder)' : ''}`,
+    return { id: `debatt-talere-${q}`, tittel: `Mest aktive i ${S().debattene}`, form: 'liggende', enhet: 'innlegg',
+      undertittel: `Antall innlegg og replikker${topp.some(([, x]) => !iKomite(x)) ? ` · Kursiv: ikke medlem av ${S().komite.toLowerCase()} (andre representanter, vara og statsråder)` : ''}`,
       kategoriStil: topp.map(([, x]) => (iKomite(x) ? null : 'dempet')),
       kategorier: topp.map(([n, x]) => (x.parti ? `${n} (${partiKort(x.parti)})` : n)), serier: [{ navn: 'Innlegg', data: topp.map(([, x]) => x.n), fargerPerPunkt: topp.map(([, x]) => partiFarge(x.parti)) }] };
   }, [innlegg, q, data]);
@@ -66,7 +67,7 @@ export function Debatter({ statistikk = false }: { statistikk?: boolean }) {
   return (
     <>
       {statistikk && <div className="stats">
-        <Stat tall={utvalg.filter((d) => d.type === 'sak').length} etikett="debatter om helsesaker" />
+        <Stat tall={utvalg.filter((d) => d.type === 'sak').length} etikett={`debatter om ${S().saker}`} />
         <Stat tall={utvalg.filter((d) => d.type === 'spørretime').length} etikett="spørsmål i spørretimen" />
         <Stat tall={innlegg.length} etikett={q ? `innlegg som nevner «${q}»` : 'innlegg og replikker'} />
         <Stat tall={new Set(innlegg.map((i) => i.navn)).size} etikett="talere" />

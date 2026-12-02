@@ -1,8 +1,12 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+const NAVN: Record<string, string> = { maritim: 'WA Maritim', kritisk: 'WA Kritisk infrastruktur' };
 
 export default function Login() {
   const [pw, setPw] = useState('');
+  const [til, setTil] = useState('');
+  useEffect(() => { setTil(new URLSearchParams(location.search).get('til') || ''); }, []);
   const [feil, setFeil] = useState('');
   const [jobber, setJobber] = useState(false);
   return (
@@ -10,15 +14,15 @@ export default function Login() {
       <div className="login-boks">
         <img className="login-logo" src="/wa-logo-hvit.svg" alt="Wergeland/Apenes" width={320} height={21} />
         <p className="eyebrow">Internt verktøy</p>
-        <h1>WA Helse</h1>
+        <h1>{NAVN[til] || 'WA Helse'}</h1>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
             setJobber(true);
             setFeil('');
             const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pw }) });
-            if (r.ok) location.href = '/';
-            else { setFeil(r.status === 503 ? 'Passordet er ikke satt opp ennå (miljøvariabelen DASHBOARD_PASSWORD).' : 'Feil passord.'); setJobber(false); }
+            if (r.ok) location.href = (await r.json()).sti || '/';
+            else { setFeil(r.status === 503 ? 'Passordet er ikke satt opp ennå (miljøvariablene i Vercel).' : 'Feil passord.'); setJobber(false); }
           }}
         >
           <label className="felt">

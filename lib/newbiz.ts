@@ -15,13 +15,13 @@ const xmlTekst = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').
 const kolonne = (ref: string) => ref.replace(/\d+/g, '').split('').reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1;
 
 /** Leser første ark (eller arket som heter noe med «newbiz») til en tabell av tekst og tall. */
-export async function lesXlsx(fil: ArrayBuffer): Promise<(string | number | null)[][]> {
+export async function lesXlsx(fil: ArrayBuffer, arkRx = /newbiz/i): Promise<(string | number | null)[][]> {
   const zip = await JSZip.loadAsync(fil);
   const delte = [...((await zip.file('xl/sharedStrings.xml')?.async('string')) || '').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => xmlTekst(m[1]));
   const wb = (await zip.file('xl/workbook.xml')?.async('string')) || '';
   const rels = (await zip.file('xl/_rels/workbook.xml.rels')?.async('string')) || '';
   const ark = [...wb.matchAll(/<sheet\b[^>]*>/g)].map((m) => ({ navn: attr(m[0], 'name') || '', rid: attr(m[0], 'r:id') || '' }));
-  const valgt = ark.find((a) => /newbiz/i.test(a.navn)) || ark[0];
+  const valgt = ark.find((a) => arkRx.test(a.navn)) || ark[0];
   const rel = [...rels.matchAll(/<Relationship\b[^>]*>/g)].map((m) => m[0]).find((r) => attr(r, 'Id') === valgt?.rid);
   const sti = 'xl/' + (attr(rel || '', 'Target') || 'worksheets/sheet1.xml').replace(/^\/?xl\//, '');
   const xml = (await zip.file(sti)?.async('string')) || '';
@@ -114,4 +114,49 @@ export function tilEndring(r: NewbizRad, selskaper: Selskap[], idag: string) {
     },
     kontaktperson: r.kontaktperson ? { navn: r.kontaktperson, epost: /@/.test(info) ? info : undefined, mobil: /^[+\d\s()-]{8,}$/.test(info) ? info : undefined } : undefined,
   };
+}
+
+// ---------- Pitchlistene for WA Maritim og WA Kritisk infrastruktur ----------
+/** Status i pitchlistene → fase. «Ikke vurdert» gir ingen fase, så selskapet ikke havner i Pitch før noen tar det. */
+export function pitchlisteFase(status?: string): { fase?: PitchFase; kunde?: boolean } {
+  const s = (status || '').toLowerCase();
+  if (!s || /ikke vurdert/.test(s)) return {};
+  if (/eksisterende kunde|^kunde|vunnet/.test(s)) return { fase: 'vunnet', kunde: true };
+  if (/tilbud/.test(s)) return { fase: 'tilbud' };
+  if (/møte/.test(s)) return { fase: 'mote' };
+  if (/^kontaktet/.test(s)) return { fase: 'kontaktet' };
+  if (/avsl|ikke aktuell/.test(s)) return { fase: 'ikke-na' };
+  if (/konflikt/.test(s)) return { fase: 'vent' };
+  return { fase: 'aktuell' };
+}
+
+/** Leser Pitchliste-arket og kobler radene til selskapene i markedslisten (samme navn). */
+export function pitchlisteEndringer(tabell: (string | number | null)[][], selskaper: Selskap[], idag: string) {
+  const h = tabell.findIndex((r) => r.some((c) => /^selskap/i.test(String(c || '').trim())) && r.some((c) => /^status$/i.test(String(c || '').trim())));
+  if (h < 0) throw new Error('Fant ikke overskriftsraden med «Selskap» og «Status». Bruk fanen «Pitchliste».');
+  const hode = tabell[h].map((c) => String(c || '').toLowerCase().trim());
+  const k = (rx: RegExp) => hode.findIndex((c) => rx.test(c));
+  const kol = { selskap: k(/^selskap/), vinkel: k(/vinkel/), merknad: k(/^merknad/), ansvarlig: k(/ansvarlig/), status: k(/^status$/), neste: k(/neste steg/), person: k(/kontaktperson/), dato: k(/^sist /), kommentar: k(/^kommentar/) };
+  const t = (r: (string | number | null)[], i: number) => (i >= 0 && r[i] != null ? String(r[i]).trim() : '') || undefined;
+  const navnAv = new Map(selskaper.map((s) => [s.navn.toLowerCase(), s]));
+  return tabell.slice(h + 1).filter((r) => t(r, kol.selskap)).map((r) => {
+    const navn = t(r, kol.selskap)!;
+    const s = navnAv.get(navn.toLowerCase()) || finnSelskap(navn, selskaper);
+    const { fase, kunde } = pitchlisteFase(t(r, kol.status));
+    const dato = kol.dato >= 0 ? lesDato(r[kol.dato]) : undefined;
+    const kommentar = [t(r, kol.kommentar), t(r, kol.neste) && `Neste steg: ${t(r, kol.neste)}`].filter(Boolean).join(' · ') || undefined;
+    const ansvarlig = t(r, kol.ansvarlig);
+    return {
+      nokkel: s?.nokkel || egenNokkel(navn), treff: s?.navn,
+      felt: {
+        vinkel: t(r, kol.vinkel), merknad: t(r, kol.merknad),
+        ...(fase ? { fase, status: kunde ? 'kunde' as const : 'prospekt' as const } : {}),
+        ansvarlig: ansvarlig ? finnTeam(ansvarlig)?.navn || ansvarlig : undefined,
+        sistKontakt: dato && dato <= idag ? dato : undefined,
+        kommentar,
+        ...(s ? {} : { navn }),
+      },
+      kontaktperson: t(r, kol.person) ? { navn: t(r, kol.person)! } : undefined,
+    };
+  }).filter((x) => Object.values(x.felt).some((v) => v) || x.kontaktperson);
 }

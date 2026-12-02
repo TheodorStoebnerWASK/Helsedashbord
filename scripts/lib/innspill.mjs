@@ -19,7 +19,7 @@ const penNavn = (navn) => {
 };
 
 export async function hentInnspill(horinger, cache, { sth, logg, utdrag = 900 }) {
-  let nye = 0;
+  let nye = 0, for_mange = 0;
   for (const h of horinger) {
     const id = String(h.id).replace('horing-', '');
     const c = cache[id];
@@ -51,6 +51,12 @@ export async function hentInnspill(horinger, cache, { sth, logg, utdrag = 900 })
       };
       nye++;
     } catch (e) {
+      // 429 = Stortinget ber oss vente. Da lagres ingenting, og høringen hentes ved neste kjøring.
+      if (/\b429\b/.test(e.message)) {
+        if (++for_mange >= 3) { logg('Innspill: Stortinget begrenser antall kall – resten hentes ved neste kjøring'); break; }
+        await new Promise((r) => setTimeout(r, 20000));
+        continue;
+      }
       cache[id] = { status: h.horingStatus, innspill: [], deltakere: [], utilgjengelig: true, sjekket: new Date().toISOString() };
       logg(`Innspill: høring ${id} er ikke tilgjengelig i API-et (${e.message.slice(0, 60)}) – prøver igjen om en uke`);
     }

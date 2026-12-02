@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { S } from '@/lib/sektor';
 import { useData, Seksjon, Chips, Segment } from '../felles';
 
 type Type = 'horing' | 'horingsfrist' | 'innstilling' | 'salen' | 'budsjett';
@@ -19,7 +20,7 @@ function budsjettaret(aar: number): Hendelse[] {
   const h = (mnd: number, dag: number, tittel: string, detalj: string): Hendelse =>
     ({ dato: `${aar}-${String(mnd).padStart(2, '0')}-${String(dag).padStart(2, '0')}`, type: 'budsjett', tittel, detalj, omtrentlig: true });
   return [
-    h(1, 15, 'Satsingsforslag: HOD melder inn behov til Finansdepartementet', 'Innspill til regjeringen fra november til mars'),
+    h(1, 15, `Satsingsforslag: ${S().depKort} melder inn behov til Finansdepartementet`, 'Innspill til regjeringen fra november til mars'),
     h(3, 20, 'Regjeringens budsjettkonferanse: rammene for neste år settes', 'Siste sjanse til å påvirke rammene'),
     h(5, 12, 'Revidert nasjonalbudsjett (RNB) legges fram', 'Ment for uforutsette behov, unntaket og ikke regelen'),
     h(6, 19, 'RNB vedtas: andre sjanse', ''),
@@ -84,13 +85,13 @@ export function Kalender() {
   return (
     <>
       <div className="lokale-filtre">
-        <Segment etikett="Omfang" verdi={omfang} sett={setOmfang} valg={[{ id: 'komite', navn: 'Helse- og omsorgskomiteen' }, { id: 'alle', navn: 'Alle helsesaker' }]} />
+        <Segment etikett="Omfang" verdi={omfang} sett={setOmfang} valg={[{ id: 'komite', navn: S().komite }, { id: 'alle', navn: `Alle ${S().saker}` }]} />
         <Chips valg={TYPER} valgt={typer} sett={setTyper} />
         <label className="bryter"><input type="checkbox" checked={passerte} onChange={(e) => setPasserte(e.target.checked)} /> Vis siste 30 dager</label>
       </div>
       <p className="dempet liten-tekst">
         Fristene for komiteens innstilling viser når det er for sent å påvirke saken i komiteen. Debatter i salen vises når dagsordenen er publisert, vanligvis noen dager før.
-        Budsjettåret er omtrentlig og følger WA Helses Access-modell.
+        Budsjettåret er omtrentlig{S().id === 'helse' ? ' og følger WA Helses Access-modell' : ''}.
       </p>
       {perMnd.size === 0 && <p className="tomt">Ingen hendelser i valgt utvalg.</p>}
       {[...perMnd.entries()].map(([mnd, liste]) => (

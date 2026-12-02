@@ -1,5 +1,6 @@
 // Ferdige grafoppskrifter som brukes på tvers av visningene.
 import type { Data, Element } from './types';
+import { S } from '@/lib/sektor';
 import type { GrafSpec } from './graf';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge, partiKort } from './parti';
 import { telle, maneder, mndNokkel, mndNavn, sesjonKort, dagISesjon } from './analyse';
@@ -36,7 +37,7 @@ export function perRepresentant(liste: Element[], c: Ctx, o: { tittel: string; u
   const utenfor = topp.filter(([id]) => !c.data.komite.medlemmer.includes(id)).length;
   return {
     id: o.id, tittel: o.tittel, form: 'liggende', enhet: 'stk',
-    undertittel: [o.undertittel, o.kunKomite ? 'Medlemmer av helse- og omsorgskomiteen' : null, utenfor ? 'Kursiv: ikke medlem av helse- og omsorgskomiteen' : null].filter(Boolean).join(' · '),
+    undertittel: [o.undertittel, o.kunKomite ? `Medlemmer av ${S().komite.toLowerCase()}` : null, utenfor ? `Kursiv: ikke medlem av ${S().komite.toLowerCase()}` : null].filter(Boolean).join(' · '),
     kategoriStil: topp.map(([id]) => (c.data.komite.medlemmer.includes(id) ? null : 'dempet')),
     kategorier: topp.map(([id]) => `${c.data.personer[id]?.navn || id} (${partiKort(c.data.personer[id]?.parti)})`),
     serier: [{ navn: 'Antall', data: topp.map(([, n]) => n), fargerPerPunkt: topp.map(([id]) => partiFarge(c.data.personer[id]?.parti)) }],
