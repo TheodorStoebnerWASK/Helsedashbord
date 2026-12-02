@@ -34,7 +34,7 @@ export function Malinger() {
     if (!d?.snitt) return [];
     if (periode === 'valg2025') return d.snitt.filter((s) => s.mnd >= '2025-09');
     if (periode === '24') return d.snitt.slice(-24);
-    return d.snitt;
+    return d.snitt.filter((s) => s.mnd >= '2021-09');
   }, [d, periode]);
   const partier = useMemo(() => (d?.partier || []).filter((p) => p !== 'Andre'), [d]);
   const siste = d?.snitt?.[d.snitt.length - 1];

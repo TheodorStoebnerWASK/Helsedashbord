@@ -48,7 +48,7 @@ export function Statsbudsjett() {
     const tider = [...new Set(r.rader.map((x) => String(x.tid)))].sort();
     const serier = new Map<string, Record<string, number>>();
     for (const x of r.rader) {
-      const navn = andre.map((a) => String(x[a])).join(' · ') || 'Verdi';
+      const navn = andre.map((a) => { const t = String(x[a]).replace(/^[A-Z]\.\s*/, '').toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1).replace(/statens pensjonsfond - utland/, 'Statens pensjonsfond utland'); }).join(' · ') || 'Verdi';
       if (!serier.has(navn)) serier.set(navn, {});
       serier.get(navn)![String(x.tid)] = Number(x.v);
     }
