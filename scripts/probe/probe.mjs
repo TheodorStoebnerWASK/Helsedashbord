@@ -1,10 +1,12 @@
 const UA = { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' };
-const get = async (u) => { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); return [r.status, await r.text(), r.headers.get('content-type')]; };
-const [, h] = await get('https://statsregnskapet.dfo.no/departementer');
-const api = [...new Set([...h.matchAll(/"apiUrl":"([^"]+)"/g)].map((m) => m[1].replace(/\\u002F/g, '/')))];
-const titler = [...h.matchAll(/"apiUrl":"([^"]+)","entryType":"[^"]+","title":"([^"]+)"/g)].map((m) => `${m[1].replace(/\\u002F/g, '/')}=${m[2]}`);
-console.log('APIS', titler.slice(0, 30).join(' || '));
-for (const a of api.slice(0, 4)) { const [s, t, ct] = await get('https://statsregnskapet.dfo.no/' + a); console.log('GRAF', a, s, ct, t.slice(0, 1500).replace(/\s+/g, ' ')); }
-for (const p of ['api/v1/page/departementer', 'api/v1/page/', 'api/v1/search/scroll/x']) { const [s, t, ct] = await get('https://statsregnskapet.dfo.no/' + p); console.log('PAGE', p, s, ct, t.slice(0, 800).replace(/\s+/g, ' ')); }
-const [, t4] = await get('https://data.ssb.no/api/pxwebapi/v2/tables?query=funksjon%20statsforvaltningen&lang=no');
-console.log('SSB', JSON.parse(t4).tables?.map((t) => t.label).slice(0, 15).join(' || '));
+const get = async (u) => { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); return [r.status, await r.text()]; };
+const [s, t] = await get('https://statsregnskapet.dfo.no/api/v1/page/departementer');
+const j = JSON.parse(t);
+const lenker = [...new Set([...t.matchAll(/"url":"(departementer\/[^"]+)"/g)].map((m) => m[1]))];
+console.log('LENKER', lenker.slice(0, 40).join(' '));
+const u = lenker[0] || 'departementer/helse-og-omsorgsdepartementet';
+const [s2, t2] = await get('https://statsregnskapet.dfo.no/api/v1/page/' + u);
+console.log('DEPSIDE', s2, u, t2.length);
+const k = t2.indexOf('keyNumbers');
+console.log('KEY', t2.slice(k, k + 3000).replace(/\s+/g, ' '));
+for (const m of [...t2.matchAll(/"(value|number|amount|belop|sum)":\s*"?[\d .,]+/gi)].slice(0, 20)) console.log('NUM', t2.slice(m.index - 200, m.index + 100).replace(/\s+/g, ' '));
