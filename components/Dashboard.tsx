@@ -413,7 +413,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
               sett={(s) => ctx.setFiltre({ sesjon: s })}
               valg={[
                 ...(data.meta.perioder || []).slice().reverse().map((p) => ({ id: `p:${p.id}`, navn: p.id.replace('-', '–') })),
-                { id: 'alle', navn: 'Begge perioder' },
+                ...((data.meta.perioder || []).length > 1 ? [{ id: 'alle', navn: 'Begge perioder' }] : []),
               ]}
             />
             <select className="sesjonvelger" aria-label="Velg én sesjon" value={filtre.sesjon.startsWith('p:') || filtre.sesjon === 'alle' ? '' : filtre.sesjon}
