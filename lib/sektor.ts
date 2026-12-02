@@ -1,6 +1,6 @@
-// De tre dashbordene: WA Helse, WA Maritim og WA Kritisk infrastruktur.
+// Dashbordene: WA Helse, WA Maritim, WA Kritisk infrastruktur og WA Public Affairs.
 // Visningene for Stortinget og regjeringen er felles; ordene og adressene som skiller dem står her.
-export type SektorId = 'helse' | 'maritim' | 'kritisk';
+export type SektorId = 'helse' | 'maritim' | 'kritisk' | 'pa';
 
 export interface Sektor {
   id: SektorId;
@@ -46,6 +46,13 @@ export const SEKTORER: Record<SektorId, Sektor> = {
     komite: 'Samferdselskomiteen', komiteKort: 'Samferdselskomiteen',
     dep: 'Samferdselsdepartementet, Energidepartementet og Justis- og beredskapsdepartementet', depKort: 'Departementet', depUrl: 'https://www.regjeringen.no/no/dep/sd/id791/',
     ministeren: 'samferdselsministeren og energiministeren', slagord: ['Bedre kommunikasjon gir ', 'tryggere infrastruktur'],
+  },
+  pa: {
+    id: 'pa', navn: 'WA Public Affairs', sti: '/pa', feltet: 'norsk politikk', politikken: 'Norsk politikk',
+    sp: 'spørsmål', Sp: 'Spørsmål', saker: 'saker', Saker: 'Saker', debattene: 'debattene', horingene: 'høringene', relevante: 'relevante',
+    komite: 'Alle komiteer', komiteKort: 'Komiteene',
+    dep: 'Regjeringen og departementene', depKort: 'Regjeringen', depUrl: 'https://www.regjeringen.no/no/dep/id933/',
+    ministeren: 'statsrådene', slagord: ['Bedre kommunikasjon gir ', 'gjennomslag'],
   },
 };
 

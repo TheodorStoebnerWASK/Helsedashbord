@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-const NAVN: Record<string, string> = { maritim: 'WA Maritim', kritisk: 'WA Kritisk infrastruktur' };
+const NAVN: Record<string, string> = { maritim: 'WA Maritim', kritisk: 'WA Kritisk infrastruktur', pa: 'WA Public Affairs' };
 
 export default function Login() {
   const [pw, setPw] = useState('');

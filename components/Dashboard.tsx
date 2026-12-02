@@ -32,6 +32,10 @@ import { Anbud } from './visninger/Anbud';
 import { team } from '@/lib/team';
 import { SektorAktuelt, SektorSalg, SektorProfil } from './visninger/KunderSektor';
 import { S, settSektor, type SektorId } from '@/lib/sektor';
+import { Komiteer } from './visninger/pa/Komiteer';
+import { Statsbudsjett } from './visninger/pa/Statsbudsjett';
+import { Malinger } from './visninger/pa/Malinger';
+import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
 // Adressen er #hovedfane/visning.
@@ -81,7 +85,27 @@ const FANER_MARITIM = [
   ] },
 ] as const;
 const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], FANER_MARITIM[3], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[4]] as const;
-type AlleFaner = typeof FANER[number] | typeof FANER_KRITISK[number];
+// WA Public Affairs: hele norsk politikk, uten kunder og marked
+const FANER_PA = [
+  { id: 'oversikt', navn: 'Oversikt', under: FANER[0].under },
+  { id: 'nyheter', navn: 'Nyheter', under: [] },
+  { id: 'stortinget', navn: 'Stortinget', under: [
+    { id: 'komiteer', navn: 'Komiteene' },
+    { id: 'sporsmal', navn: 'Spørsmål' },
+    { id: 'saker', navn: 'Saker og høringer' },
+    { id: 'spstat', navn: 'Statistikk', deler: [{ id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
+  ] },
+  { id: 'regjering', navn: 'Regjeringen', under: [
+    { id: 'regjeringen', navn: 'Statsrådene og publisert' },
+    { id: 'etater', navn: 'Departementene' },
+  ] },
+  { id: 'budsjett', navn: 'Statsbudsjettet', under: [] },
+  { id: 'malinger', navn: 'Målinger', under: [] },
+  { id: 'lokal', navn: 'Lokalpolitikk', under: [
+    { id: 'kommuner', navn: 'Kommunene', deler: [{ id: 'kommuner', navn: 'Kommunestyrene' }, { id: 'fylker', navn: 'Fylkestingene' }] },
+  ] },
+] as const;
+type AlleFaner = typeof FANER[number] | typeof FANER_KRITISK[number] | typeof FANER_PA[number];
 type Hoved = AlleFaner['id'];
 type UnderValg = AlleFaner['under'][number];
 type DelIder<T> = T extends { deler: readonly { id: infer I }[] } ? I : never;
@@ -106,9 +130,10 @@ const KART = {
   helse: lagKart(FANER as unknown as readonly Fane[]),
   maritim: lagKart(FANER_MARITIM as unknown as readonly Fane[]),
   kritisk: lagKart(FANER_KRITISK as unknown as readonly Fane[]),
+  pa: lagKart(FANER_PA as unknown as readonly Fane[]),
 };
 // Faner der de globale filtrene (periode, kategori, søk) gir mening
-const MED_FILTER = new Set<string>(['oversikt', 'politikk', 'nyheter', 'kunder']);
+const MED_FILTER = new Set<string>(['oversikt', 'politikk', 'nyheter', 'kunder', 'stortinget', 'regjering']);
 
 // Kort forklaring øverst i hver visning
 const INTRO: Record<string, string> = {
@@ -171,10 +196,26 @@ const introSektor = (): Record<string, string> => {
     kundeoversikt: `Her ser du hva som skjer med kundene og prospektene: saker i fagmediene, omtale i Stortinget og fra departementet, høringsinnspill${s.id === 'kritisk' ? ' og anbud' : ''}. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.`,
     salg: `Her ser du selskaper som ikke er kunder ennå, rangert etter hvor mye som skjer rundt dem: høringsinnspill, omtale i politikken${s.id === 'kritisk' ? ', anbud' : ''}, saker i fagmediene og store endringer i regnskapet.`,
     kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, regnskap, ledelse og kontaktpersoner, hva som er aktuelt i mediene og politikken, og teamets notater.',
+    ...(s.id === 'pa' ? {
+      temaer: 'Her kan du utforske norsk politikk område for område. Områdene følger Stortingets fagkomiteer: saker får området til komiteen de ligger i, spørsmål området til statsråden de stilles til. Klikk på et område for utvikling over tid og alle saker.',
+      sporsmal: 'Her kan du lese alle spørsmål fra stortingsrepresentantene til regjeringen: skriftlige spørsmål, spørretimen og interpellasjoner. Velg område eller statsråd for å snevre inn. Grafer og sammenligninger ligger under Statistikk.',
+      spstat: 'Her kan du sammenligne spørsmålene etter parti, representant og område, og se utviklingen over tid.',
+      saker: 'Her kan du følge alle sakene Stortinget behandler og høringene i komiteene, med status, saksordfører og frister.',
+      voteringer: 'Her kan du se hvordan partiene har stemt i sakene i Stortinget, og hvor ofte de stemmer likt med hverandre.',
+      komiteer: 'Her finner du alle Stortingets komiteer: medlemmene, sakene og høringene de har til behandling, og spørsmålene på deres område. Velg en komité for detaljene.',
+      regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
+      etater: 'Her finner du alle departementene med statsråd, departementsråd, ansatte og hvor ofte de nevnes i sakene.',
+      nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Søkefeltet og kategoriene øverst gjelder også her.',
+      kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
+      budsjett: 'Her kan du følge statsbudsjettet: budsjettsakene i Stortinget og hvor de står i behandlingen, budsjettkalenderen, bevilgningene per departement og statens inntekter og utgifter måned for måned.',
+      malinger: 'Her ser du meningsmålingene for stortingsvalg fra Poll of polls: gjennomsnittet måned for måned, de siste målingene og hvordan mandatene ville blitt fordelt.',
+      kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, eller se stortingsvalget 2025 i samme kommune.',
+      fylker: 'Her ser du fylkestingene etter valget i 2023: største parti, fylkesordfører og fordelingen av representantene. Klikk på et fylke for detaljene.',
+    } : {}),
   };
 };
 
-const ALLE_DASHBORD = [{ id: 'helse', navn: 'WA Helse', sti: '/' }, { id: 'maritim', navn: 'WA Maritim', sti: '/maritim' }, { id: 'kritisk', navn: 'WA Kritisk infrastruktur', sti: '/kritisk' }];
+const ALLE_DASHBORD = [{ id: 'helse', navn: 'WA Helse', sti: '/' }, { id: 'maritim', navn: 'WA Maritim', sti: '/maritim' }, { id: 'kritisk', navn: 'WA Kritisk infrastruktur', sti: '/kritisk' }, { id: 'pa', navn: 'WA Public Affairs', sti: '/pa' }];
 
 /** Navnet øverst er en meny med alle tre dashbordene. De man ikke er logget inn på, går via innloggingen. */
 function DashbordVelger() {
@@ -214,7 +255,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: 'sporsmal', access: 'lopet', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: 'sporsmal', access: 'lopet', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: 'regjeringen', lokal: 'kommuner' });
   const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -335,6 +376,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                   Her følger du saker, spørsmål og debatter på Stortinget, beslutninger i Nye metoder, nye legemidler fra EMA og de største selskapene i Norge.
                 </> : sektor === 'maritim' ? <>
                   WA Maritim samler den maritime politikken og markedet på ett sted: {S().komite.toLowerCase()}, {S().ministeren} og {S().dep}, etatene, og rederiene, verftene, leverandørene, havnene og havbruks- og sjømatselskapene.
+                </> : sektor === 'pa' ? <>
+                  WA Public Affairs samler hele norsk politikk på ett sted: alle komiteene og sakene på Stortinget, spørsmålene til regjeringen, alt departementene publiserer, statsbudsjettet, meningsmålingene, lokalpolitikken i kommunene og fylkene, og de politiske nyhetene fra de store mediene.
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}
@@ -388,7 +431,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <input
               className="sokefelt"
               type="search"
-              placeholder={sektor === 'helse' ? 'Søk i alt, for eksempel «kreft», «pollen» eller «Toppe»' : sektor === 'maritim' ? 'Søk i alt, for eksempel «lakselus», «nettolønn» eller «verft»' : 'Søk i alt, for eksempel «E39», «strømnett» eller «drikkevann»'}
+              placeholder={sektor === 'helse' ? 'Søk i alt, for eksempel «kreft», «pollen» eller «Toppe»' : sektor === 'pa' ? 'Søk i alt, for eksempel «formuesskatt», «NATO» eller «Listhaug»' : sektor === 'maritim' ? 'Søk i alt, for eksempel «lakselus», «nettolønn» eller «verft»' : 'Søk i alt, for eksempel «E39», «strømnett» eller «drikkevann»'}
               value={filtre.sok}
               onChange={(e) => ctx.setFiltre({ sok: e.target.value })}
               aria-label="Søk"
@@ -430,6 +473,10 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('kundekort') && (sektor === 'helse' ? <Kundekort /> : <SektorProfil />)}
           {vis('radar') && <Selskapsradar />}
           {vis('lister') && <Overvaking />}
+          {vis('komiteer') && <Komiteer />}
+          {hoved === 'budsjett' && <Statsbudsjett />}
+          {hoved === 'malinger' && <Malinger />}
+          {(vis('kommuner') || vis('fylker')) && <Lokalpolitikk niva={aktivUnder === 'fylker' ? 'fylker' : 'kommuner'} />}
         </main>
         <footer className="bunn">
           <div className="innhold bunn-indre">

@@ -16,5 +16,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!login|api/login|_next/static|_next/image|favicon|wa-mark|wa-logo|fonts|team/|hod/|ledelse/|logo/|parti/).*)'],
+  matcher: ['/((?!login|api/login|_next/static|_next/image|favicon|wa-mark|wa-logo|fonts|team/|hod/|ledelse/|logo/|parti/|kart/).*)'],
 };

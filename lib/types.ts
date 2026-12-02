@@ -63,7 +63,7 @@ export interface Votering { s: number; id: number; t?: string; ty: 'innstilling'
 export interface HodPerson { navn: string; rolle: string; parti?: string; fra?: string; bilde?: string; statsraad?: boolean; dep?: string; departement?: string; for?: string; url?: string }
 
 export interface Kategori { id: string; navn: string; farge: string }
-export interface Tema { id: string; navn: string; kategori: string; undertemaer?: { id: string; navn: string }[] }
+export interface Tema { id: string; navn: string; kategori: string; komite?: string; undertemaer?: { id: string; navn: string }[] }
 
 export interface Data {
   meta: {

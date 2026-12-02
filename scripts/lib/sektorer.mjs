@@ -26,4 +26,11 @@ export const SEKTORER = {
     emner: [2, 111, 189, 107, 47, 147, 109, 179, 71, 181],
     ministerRx: /samferdselsminister|energiminister/i,
   },
+  pa: {
+    navn: 'WA Public Affairs', data: 'data/pa/', taksonomi: 'config/pa/taksonomi.json', ledelse: null, bilder: 'ledelse',
+    // Hele Stortinget og hele regjeringen: alle komiteer, alle spørsmål og alle departementer. Bare inneværende
+    // stortingsperiode, ellers blir dataene for store. Temaet settes etter komiteen eller statsråden.
+    alt: true, komite: null, ministre: [], depEier: [], emner: [],
+    ministerRx: /minister/i,
+  },
 };

@@ -70,7 +70,33 @@ export const KILDER_KRITISK = [
   { id: 'bygg', navn: 'Byggeindustrien', type: 'medie', filtrer: true, finn: () => fraSitemap('https://www.bygg.no/sitemap.xml', /bygg\.no\/[a-z0-9-]+\/\d{5,}$/) },
   { id: 'kommunalrapport', navn: 'Kommunal Rapport', type: 'medie', filtrer: true, finn: () => fraSitemap('https://www.kommunal-rapport.no/sitemap.xml', /kommunal-rapport\.no\/[a-z0-9-]+\/[a-z0-9-]+\/\d{5,}$/) },
 ];
-export const KILDER_PER_SEKTOR = { maritim: KILDER_MARITIM, kritisk: KILDER_KRITISK };
+// WA Public Affairs: de store avisene, næringslivsavisene, de politiske fagmediene og regionavisene.
+// Alle er brede, så bare saker som handler om politikk (sektorordene) tas med.
+const pol = (id, navn, url, gruppe) => ({ id, navn, type: 'medie', gruppe, filtrer: true, finn: rss(url) });
+export const KILDER_PA = [
+  pol('nrk', 'NRK', 'https://www.nrk.no/toppsaker.rss', 'Riksmedier'),
+  pol('vg', 'VG', 'https://www.vg.no/rss/feed/', 'Riksmedier'),
+  pol('aftenposten', 'Aftenposten', 'https://www.aftenposten.no/rss/?kat=norge/politikk', 'Riksmedier'),
+  pol('dagbladet', 'Dagbladet', 'https://www.dagbladet.no/?lab_viewport=rss', 'Riksmedier'),
+  pol('nettavisen', 'Nettavisen', 'https://www.nettavisen.no/service/rich-rss', 'Riksmedier'),
+  pol('tv2', 'TV 2', 'https://www.tv2.no/rss/nyheter/politikk', 'Riksmedier'),
+  pol('abc', 'ABC Nyheter', 'https://www.abcnyheter.no/?lab_viewport=rss', 'Riksmedier'),
+  pol('dn', 'DN', 'https://services.dn.no/api/feed/rss/', 'Næringsliv'),
+  pol('e24', 'E24', 'https://e24.no/rss2/', 'Næringsliv'),
+  pol('finansavisen', 'Finansavisen', 'https://ws.finansavisen.no/api/articles.rss', 'Næringsliv'),
+  pol('altinget', 'Altinget', 'https://www.altinget.no/rss', 'Politiske fagmedier'),
+  pol('klassekampen', 'Klassekampen', 'https://klassekampen.no/rss', 'Politiske fagmedier'),
+  pol('dagsavisen', 'Dagsavisen', 'https://www.dagsavisen.no/rss', 'Politiske fagmedier'),
+  pol('vl', 'Vårt Land', 'https://www.vl.no/?lab_viewport=rss', 'Politiske fagmedier'),
+  pol('morgenbladet', 'Morgenbladet', 'https://www.morgenbladet.no/rss', 'Politiske fagmedier'),
+  { id: 'kommunalrapport', navn: 'Kommunal Rapport', type: 'medie', gruppe: 'Politiske fagmedier', filtrer: true, finn: () => fraSitemap('https://www.kommunal-rapport.no/sitemap.xml', /kommunal-rapport\.no\/[a-z0-9-]+\/[a-z0-9-]+\/\d{5,}$/) },
+  pol('bt', 'Bergens Tidende', 'https://www.bt.no/rss', 'Regionaviser'),
+  pol('adressa', 'Adresseavisen', 'https://www.adressa.no/rss', 'Regionaviser'),
+  pol('aftenbladet', 'Stavanger Aftenblad', 'https://www.aftenbladet.no/rss', 'Regionaviser'),
+  pol('fvn', 'Fædrelandsvennen', 'https://www.fvn.no/rss', 'Regionaviser'),
+  pol('itromso', 'iTromsø', 'https://www.itromso.no/rss', 'Regionaviser'),
+];
+export const KILDER_PER_SEKTOR = { maritim: KILDER_MARITIM, kritisk: KILDER_KRITISK, pa: KILDER_PA };
 
 /** Artikler fra et sitemap, nyest endret først. Nyhetssitemaps har også tittel og publiseringsdato. */
 async function fraSitemap(url, filter) {

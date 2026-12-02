@@ -10,11 +10,13 @@ import kritisk from '@/config/kritisk/etater.json';
 import helseData from '@/data/etater.json';
 import maritimData from '@/data/maritim/etater.json';
 import kritiskData from '@/data/kritisk/etater.json';
+import pa from '@/config/pa/etater.json';
+import paData from '@/data/pa/etater.json';
 
 interface Etat { navn: string; type?: string; rolle?: string; url?: string; orgnr?: string; leder?: string }
 interface EtatTall { leder?: string; ansatte?: number; hjemmeside?: string; logo?: string; kommune?: string; offisieltNavn?: string }
-const LISTER: Record<string, Etat[]> = { helse: helse.etater, maritim: maritim.etater, kritisk: kritisk.etater };
-const TALL: Record<string, Record<string, EtatTall>> = { helse: helseData, maritim: maritimData, kritisk: kritiskData };
+const LISTER: Record<string, Etat[]> = { helse: helse.etater, maritim: maritim.etater, kritisk: kritisk.etater, pa: pa.etater as Etat[] };
+const TALL: Record<string, Record<string, EtatTall>> = { helse: helseData, maritim: maritimData, kritisk: kritiskData, pa: paData as Record<string, EtatTall> };
 
 const GRUPPER = [
   { id: 'Departementer', farge: '#2F86B8', leder: 'Departementsråd' },
@@ -58,7 +60,9 @@ export function Etater() {
     return [e.navn, filtrert.filter((x) => ord.some((o) => `${x.tittel} ${x.beskrivelse || ''}`.toLowerCase().includes(o))).length];
   })), [liste, filtrert]);
   // Statsrådene i departementene dashbordet følger (fra politisk ledelse)
-  const statsrader = (e: Etat) => (data.hod?.personer || []).filter((p) => p.statsraad && (((p as { dep?: string }).dep || data.hod?.kilde) === e.url));
+  const statsrader = (e: Etat) => (data.hod?.personer || []).filter((p) => p.statsraad && (S().id === 'pa'
+    ? (p.departement || '').startsWith(e.navn.replace(/\s*\(.*\)\s*/, ''))
+    : (((p as { dep?: string }).dep || data.hod?.kilde) === e.url)));
 
   const vis = liste.filter((e) => (!q || `${e.navn} ${e.rolle} ${e.type} ${tall[e.orgnr || '']?.leder || ''}`.toLowerCase().includes(q.toLowerCase())) && (!valgtGruppe || gruppe(e.type) === valgtGruppe));
   const grupper = GRUPPER.filter((g) => vis.some((e) => gruppe(e.type) === g.id));

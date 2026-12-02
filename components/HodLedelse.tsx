@@ -79,6 +79,14 @@ export function HodLedelse() {
       </Seksjon>
     );
   }
+  // Hele regjeringen (WA Public Affairs): ett samlet rutenett, statsministeren først
+  if (departementer.length > 6) {
+    return (
+      <Seksjon tittel={`Regjeringen (${hod.personer.length} statsråder)`} hoyre={hoyre}>
+        <div className="ledelse">{hod.personer.map(kort)}</div>
+      </Seksjon>
+    );
+  }
   return (
     <Seksjon tittel={`Politisk ledelse (${hod.personer.length})`} hoyre={hoyre}>
       {departementer.map((d) => {

@@ -1,0 +1,158 @@
+{
+ "_kommentar": "Alle departementene. «rss» er eier-id-en i regjeringen.no sine RSS-strømmer.",
+ "etater": [
+  {
+   "navn": "Statsministerens kontor (SMK)",
+   "type": "Departement",
+   "orgnr": "972417777",
+   "url": "https://www.regjeringen.no/no/dep/smk/id875/",
+   "gruppe": "Departementer",
+   "rss": 875,
+   "rolle": "Statsministerens sekretariat og samordningen av regjeringens arbeid."
+  },
+  {
+   "navn": "Arbeids- og inkluderingsdepartementet (AID)",
+   "type": "Departement",
+   "orgnr": "983887457",
+   "url": "https://www.regjeringen.no/no/dep/aid/id165/",
+   "gruppe": "Departementer",
+   "rss": 165,
+   "rolle": "Arbeidsliv, arbeidsmiljø, Nav, trygd, pensjon, innvandring og integrering."
+  },
+  {
+   "navn": "Barne- og familiedepartementet (BFD)",
+   "type": "Departement",
+   "orgnr": "972417793",
+   "url": "https://www.regjeringen.no/no/dep/bfd/id298/",
+   "gruppe": "Departementer",
+   "rss": 298,
+   "rolle": "Barn og familie, barnevern, forbrukerpolitikk og tros- og livssynssamfunn."
+  },
+  {
+   "navn": "Digitaliserings- og forvaltningsdepartementet (DFD)",
+   "type": "Departement",
+   "orgnr": "932384469",
+   "url": "https://www.regjeringen.no/no/dep/dfd/",
+   "gruppe": "Departementer",
+   "rss": null,
+   "rolle": "Digitalisering, statlig forvaltning, arbeidsgiverpolitikk og statens eiendommer."
+  },
+  {
+   "navn": "Energidepartementet (ED)",
+   "type": "Departement",
+   "orgnr": "977161630",
+   "url": "https://www.regjeringen.no/no/dep/ed/id750/",
+   "gruppe": "Departementer",
+   "rss": 750,
+   "rolle": "Energi- og vannressurser, petroleumsvirksomheten og kraftmarkedet."
+  },
+  {
+   "navn": "Finansdepartementet (FIN)",
+   "type": "Departement",
+   "orgnr": "972417807",
+   "url": "https://www.regjeringen.no/no/dep/fin/id216/",
+   "gruppe": "Departementer",
+   "rss": 216,
+   "rolle": "Statsbudsjettet, skatter og avgifter, finansmarkedene og Statens pensjonsfond."
+  },
+  {
+   "navn": "Forsvarsdepartementet (FD)",
+   "type": "Departement",
+   "orgnr": "972417823",
+   "url": "https://www.regjeringen.no/no/dep/fd/id380/",
+   "gruppe": "Departementer",
+   "rss": 380,
+   "rolle": "Forsvarspolitikken og forsvarssektoren."
+  },
+  {
+   "navn": "Helse- og omsorgsdepartementet (HOD)",
+   "type": "Departement",
+   "orgnr": "983887406",
+   "url": "https://www.regjeringen.no/no/dep/hod/id421/",
+   "gruppe": "Departementer",
+   "rss": 421,
+   "rolle": "Helse- og omsorgspolitikken, sykehusene og legemiddelpolitikken."
+  },
+  {
+   "navn": "Justis- og beredskapsdepartementet (JD)",
+   "type": "Departement",
+   "orgnr": "972417831",
+   "url": "https://www.regjeringen.no/no/dep/jd/id463/",
+   "gruppe": "Departementer",
+   "rss": 463,
+   "rolle": "Politi, domstoler, kriminalomsorg, beredskap og samfunnssikkerhet."
+  },
+  {
+   "navn": "Klima- og miljødepartementet (KLD)",
+   "type": "Departement",
+   "orgnr": "972417882",
+   "url": "https://www.regjeringen.no/no/dep/kld/id668/",
+   "gruppe": "Departementer",
+   "rss": 668,
+   "rolle": "Klima, natur, miljøvern og kulturminner."
+  },
+  {
+   "navn": "Kommunal- og distriktsdepartementet (KDD)",
+   "type": "Departement",
+   "orgnr": "972417858",
+   "url": "https://www.regjeringen.no/no/dep/kdd/id504/",
+   "gruppe": "Departementer",
+   "rss": 504,
+   "rolle": "Kommunene og fylkeskommunene, distriktspolitikk, bolig, plan og valg."
+  },
+  {
+   "navn": "Kultur- og likestillingsdepartementet (KUD)",
+   "type": "Departement",
+   "orgnr": "972417866",
+   "url": "https://www.regjeringen.no/no/dep/kud/id545/",
+   "gruppe": "Departementer",
+   "rss": 545,
+   "rolle": "Kultur, medier, idrett, frivillighet og likestilling."
+  },
+  {
+   "navn": "Kunnskapsdepartementet (KD)",
+   "type": "Departement",
+   "orgnr": "872417842",
+   "url": "https://www.regjeringen.no/no/dep/kd/id586/",
+   "gruppe": "Departementer",
+   "rss": 586,
+   "rolle": "Barnehage, skole, høyere utdanning og forskning."
+  },
+  {
+   "navn": "Landbruks- og matdepartementet (LMD)",
+   "type": "Departement",
+   "orgnr": "972417874",
+   "url": "https://www.regjeringen.no/no/dep/lmd/id627/",
+   "gruppe": "Departementer",
+   "rss": 627,
+   "rolle": "Landbruk, mat, skogbruk og reindrift."
+  },
+  {
+   "navn": "Nærings- og fiskeridepartementet (NFD)",
+   "type": "Departement",
+   "orgnr": "912660680",
+   "url": "https://www.regjeringen.no/no/dep/nfd/id709/",
+   "gruppe": "Departementer",
+   "rss": 709,
+   "rolle": "Næringspolitikk, fiskeri, havbruk, sjøfart og statlig eierskap."
+  },
+  {
+   "navn": "Samferdselsdepartementet (SD)",
+   "type": "Departement",
+   "orgnr": "972417904",
+   "url": "https://www.regjeringen.no/no/dep/sd/id791/",
+   "gruppe": "Departementer",
+   "rss": 791,
+   "rolle": "Vei, jernbane, luftfart, kollektivtransport, post og elektronisk kommunikasjon."
+  },
+  {
+   "navn": "Utenriksdepartementet (UD)",
+   "type": "Departement",
+   "orgnr": "972417920",
+   "url": "https://www.regjeringen.no/no/dep/ud/id833/",
+   "gruppe": "Departementer",
+   "rss": 833,
+   "rolle": "Utenrikspolitikken, EU og EØS, handel og utviklingspolitikken."
+  }
+ ]
+}

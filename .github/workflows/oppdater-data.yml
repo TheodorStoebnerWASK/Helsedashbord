@@ -26,7 +26,7 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        sektor: [helse, maritim, kritisk]
+        sektor: [helse, maritim, kritisk, pa]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "helsedashbord-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ public/logo/ public/ledelse/
+          git add data/ public/logo/ public/ledelse/ public/kart/
           if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
           git commit -m "Oppdater data (${{ matrix.sektor }}) $(date -u +'%Y-%m-%d %H:%M') UTC"
           # Hvis noen andre har lastet opp i mellomtiden: legg våre data oppå (nyeste data vinner) og prøv igjen
