@@ -15,16 +15,9 @@ jobs:
       - run: node scripts/probe/probe.mjs
         env:
           URLER: >-
-            https://www.nrk.no/norge/toppsaker.rss https://www.nrk.no/toppsaker.rss https://www.nrk.no/nyheter/siste.rss
-            https://www.vg.no/rss/feed/ https://www.vg.no/rss/feed/?categories=1069
-            https://www.aftenposten.no/rss https://www.aftenposten.no/rss/norge/politikk
-            https://www.dagbladet.no/?lab_viewport=rss https://www.nettavisen.no/service/rich-rss https://www.tv2.no/rss/nyheter https://www.tv2.no/rss/nyheter/innenriks
-            https://www.abcnyheter.no/rss https://services.dn.no/api/feed/rss/ https://e24.no/rss2/ https://ws.finansavisen.no/api/articles.rss https://www.finansavisen.no/rss
-            https://www.altinget.no/rss https://www.altinget.no/rss/forside https://klassekampen.no/rss https://www.dagsavisen.no/rss https://www.vl.no/rss https://www.nationen.no/rss https://www.nationen.no/feed/ https://www.morgenbladet.no/rss
-            https://www.bt.no/rss https://www.adressa.no/rss https://www.aftenbladet.no/rss https://www.fvn.no/rss https://www.nordlys.no/rss https://www.ba.no/rss https://www.itromso.no/rss
-            https://www.aftenposten.no/sitemap/news.xml https://www.vg.no/sitemap/news.xml https://www.dn.no/sitemap/news.xml https://www.altinget.no/sitemap/news.xml
-            https://valgresultat.no/api/2023/ko https://valgresultat.no/api/2023/fy https://valgresultat.no/api/2025/st
-            https://query.wikidata.org/sparql?query=SELECT%20%3Fx%20WHERE%20%7B%20wd%3AQ585%20wdt%3AP6%20%3Fx%20%7D&format=json
-            https://raw.githubusercontent.com/robhop/fylker-og-kommuner/main/Kommuner-S.geojson https://raw.githubusercontent.com/robhop/fylker-og-kommuner/main/Fylker-S.geojson
-            https://www.statsbudsjettet.no/ https://www.statsbudsjettet.no/statsbudsjettet-2027/ https://www.statsbudsjettet.no/api/ https://data.ssb.no/api/v0/no/table/10715
-            https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=104088 https://data.stortinget.no/eksport/budsjett?format=json
+            https://www.pollofpolls.no/ https://www.pollofpolls.no/?cmd=Stortinget&do=snitt https://www.pollofpolls.no/?cmd=Stortinget&do=visallesnitt https://www.pollofpolls.no/?cmd=Maling&gallupid=1
+            https://www.pollofpolls.no/?cmd=Stortinget&do=vispartiutvikling https://www.pollofpolls.no/?cmd=Stortinget&do=bestsnitt
+            https://statsregnskapet.no/ https://statsregnskapet.no/api/ https://www.statsregnskapet.no/aapne-data/ https://data.norge.no/api/datasets?q=statsbudsjett
+            https://data.ssb.no/api/pxwebapi/v2/tables?query=statsbudsjett&lang=no https://data.ssb.no/api/pxwebapi/v2/tables?query=statsregnskap&lang=no
+            https://www.vl.no/?lab_viewport=rss https://www.nationen.no/rss.xml https://www.nordlys.no/rss.xml https://www.ba.no/rss.xml https://www.abcnyheter.no/?lab_viewport=rss https://www.vl.no/rss.xml
+            https://www.nrk.no/norge/politikk/toppsaker.rss https://www.nrk.no/politikk/toppsaker.rss https://www.tv2.no/rss/nyheter/politikk https://www.vg.no/rss/feed/?categories=1069&limit=50
