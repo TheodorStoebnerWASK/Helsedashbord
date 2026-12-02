@@ -1,8 +1,12 @@
 const UA = { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' };
-const r = await fetch('https://statsregnskapet.dfo.no/departementer', { headers: UA });
-const h = await r.text();
-for (const k of ['endpoint', 'api', '__', 'window']) {
-  const idx = [...h.matchAll(new RegExp(k, 'g'))].slice(0, 5).map((m) => m.index);
-  for (const i of idx) console.log('CTX', k, h.slice(Math.max(0, i - 150), i + 250).replace(/\s+/g, ' '));
+const ids = process.env.IDER.split(/\s+/).filter(Boolean);
+for (const id of ids) {
+  try {
+    const r = await fetch(`https://www.regjeringen.no/no/rss/Rss/2581966/?documentType=aktuelt/nyheter&owner=${id}`, { headers: UA, signal: AbortSignal.timeout(20000) });
+    const t = await r.text();
+    const tit = [...t.matchAll(/<title>([^<]{3,140})/g)].slice(0, 3).map((m) => m[1]).join(' | ');
+    const lenk = (/<link>([^<]+)<\/link>\s*<description>/.exec(t) || [])[1];
+    const items = [...t.matchAll(/<item>[\s\S]*?<link>([^<]+)/g)].slice(0, 2).map((m) => m[1]).join(' ');
+    console.log(`DEP ${id} ${r.status} ${tit} :: ${items}`);
+  } catch (e) { console.log(`DEP ${id} ERR ${e.message}`); }
 }
-console.log('LEN', h.length, 'TAIL', h.slice(-1500).replace(/\s+/g, ' '));

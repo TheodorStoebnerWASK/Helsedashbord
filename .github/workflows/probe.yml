@@ -14,10 +14,4 @@ jobs:
           node-version: 22
       - run: node scripts/probe/probe.mjs
         env:
-          URLER: >-
-            https://www.pollofpolls.no/ https://www.pollofpolls.no/?cmd=Stortinget&do=snitt https://www.pollofpolls.no/?cmd=Stortinget&do=visallesnitt https://www.pollofpolls.no/?cmd=Maling&gallupid=1
-            https://www.pollofpolls.no/?cmd=Stortinget&do=vispartiutvikling https://www.pollofpolls.no/?cmd=Stortinget&do=bestsnitt
-            https://statsregnskapet.no/ https://statsregnskapet.no/api/ https://www.statsregnskapet.no/aapne-data/ https://data.norge.no/api/datasets?q=statsbudsjett
-            https://data.ssb.no/api/pxwebapi/v2/tables?query=statsbudsjett&lang=no https://data.ssb.no/api/pxwebapi/v2/tables?query=statsregnskap&lang=no
-            https://www.vl.no/?lab_viewport=rss https://www.nationen.no/rss.xml https://www.nordlys.no/rss.xml https://www.ba.no/rss.xml https://www.abcnyheter.no/?lab_viewport=rss https://www.vl.no/rss.xml
-            https://www.nrk.no/norge/politikk/toppsaker.rss https://www.nrk.no/politikk/toppsaker.rss https://www.tv2.no/rss/nyheter/politikk https://www.vg.no/rss/feed/?categories=1069&limit=50
+          IDER: 875 421 216 833 750 545 504 709 586 380 463 165 668 298 627 1504 791 1153 1155 2000 1000 1500 1503 1505 1502
