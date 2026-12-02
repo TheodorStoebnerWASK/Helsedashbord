@@ -1,0 +1,66 @@
+// WA Public Affairs: avgjør om en nyhetssak handler om norsk politikk. Bredere enn et nøkkelordsøk:
+// saken må ha et tydelig norsk politisk anker (Stortinget, partiene, politikerne, kommunestyrene osv.).
+// Saker om utlandet tas bare med når de også har et slikt anker.
+const G = '(?<![\\p{L}\\d])';
+const S = '(?![\\p{L}\\d])';
+const ord = (liste, flagg = 'iu') => new RegExp(`${G}(?:${liste.join('|')})${S}`, flagg);
+
+// Sterke ankre: gjelder nesten alltid norsk politikk
+const STERK = ord([
+  'stortinget', 'stortingets', 'storting\\p{L}*', '\\p{L}*stortinget', 'statsråd\\p{L}*', 'statsministe\\p{L}*', 'statsbudsjett\\p{L}*', 'budsjettforlik\\p{L}*',
+  'revidert nasjonalbudsjett', 'nasjonalbudsjett\\p{L}*', 'støre-regjeringen', 'regjeringen støre', 'arbeiderpartiregjeringen', 'regjeringa', 'regjeringen', 'regjeringens',
+  '\\p{L}*departementet', '\\p{L}*departementets', 'ordfører\\p{L}*', '\\p{L}*ordfører\\p{L}*', 'kommunestyre\\p{L}*', 'fylkesting\\p{L}*', 'bystyre\\p{L}*', 'byråd\\p{L}*',
+  'statsforvalter\\p{L}*', 'riksrevisjon\\p{L}*', 'sametinget', 'stortingsvalg\\p{L}*', 'kommunevalg\\p{L}*', 'lokalvalg\\p{L}*', 'fylkestingsvalg\\p{L}*',
+  'arbeiderpartiet', 'fremskrittspartiet', 'senterpartiet', 'sosialistisk venstreparti', 'kristelig folkeparti', 'miljøpartiet de grønne', 'industri- og næringspartiet',
+  'høyre-\\p{L}+', 'ap-\\p{L}+', 'frp-\\p{L}+', 'sp-\\p{L}+', 'sv-\\p{L}+', 'krf-\\p{L}+', 'mdg-\\p{L}+', 'rødt-\\p{L}+', 'venstre-\\p{L}+',
+  'partileder\\p{L}*', 'nestleder i \\p{L}+', 'stortingsrepresentant\\p{L}*', 'stortingspolitiker\\p{L}*', 'lokalpolitiker\\p{L}*', 'norsk politikk', 'rikspolitikk\\p{L}*',
+  'lovforslag\\p{L}*', 'høringsnotat\\p{L}*', 'stortingsmelding\\p{L}*', 'nou', 'statsbudsjettet', 'skatteforlik\\p{L}*', 'trygdeoppgjør\\p{L}*', 'jordbruksoppgjør\\p{L}*',
+  'nav', 'helseforetak\\p{L}*', 'kommunesektoren', 'kommuneøkonomi\\p{L}*', 'eiendomsskatt\\p{L}*', 'formuesskatt\\p{L}*', 'arbeidsgiveravgift\\p{L}*', 'oljefond\\p{L}*',
+  'handlingsregel\\p{L}*', 'totalforsvar\\p{L}*', 'langtidsplan\\p{L}*', 'nasjonal transportplan', 'ntp', 'norges bank', 'politisk rådgiver', 'statssekretær\\p{L}*',
+  'regjeringsplattform\\p{L}*', '\\p{L}+ministeren', '\\p{L}+ministerens', 'budsjettavtal\\p{L}*', 'budsjettforhandling\\p{L}*', 'budsjettpart\\p{L}*', 'budsjettenighet\\p{L}*',
+  'nei til eu', 'eu-medlemskap\\p{L}*', 'eu-debatt\\p{L}*', 'eøs-\\p{L}+', 'eøs-avtalen', 'folkevalgt\\p{L}*', 'kommunedirektør\\p{L}*', 'fylkesordfører\\p{L}*', 'kommuneplan\\p{L}*', 'regjeringsforhandling\\p{L}*', 'mistillit\\p{L}*', 'kabinettsspørsmål\\p{L}*', 'spørretime\\p{L}*', 'interpellasjon\\p{L}*', 'riksrett\\p{L}*',
+]);
+// Partiforkortelsene og partinavn som også er vanlige ord, bare med stor forbokstav slik de skrives om partiene
+const PARTI = new RegExp(`${G}(?:Ap|Aps|FrP|Frp|FrPs|Frps|KrF|KrFs|MDG|MDGs|SV|SVs|Sp|Sps|INP|Høyre|Høyres|Venstre|Venstres|Rødt|Rødts|AUF|KrFU|FpU|Unge Høyre|Unge Venstre|Senterungdommen|Grønn Ungdom|Rød Ungdom|Sosialistisk Ungdom|Ap-[\\p{L}]+|H-[\\p{L}]+)${S}`, 'u');
+// Svake ord: politikk, men like gjerne i andre land eller i næringslivet
+const SVAK = ord(['\\p{L}*minister\\p{L}*', 'regjering\\p{L}*', 'politikk\\p{L}*', 'politiker\\p{L}*', 'politisk\\p{L}*', 'budsjett\\p{L}*', 'skatt\\p{L}*', 'avgift\\p{L}*', 'valg\\p{L}*', 'lov', 'loven', 'lovendring\\p{L}*', 'kommune\\p{L}*', 'fylkeskommune\\p{L}*', 'reform\\p{L}*']);
+const NORSK = ord(['norge', 'norges', 'norsk', 'norske', 'nordmenn', 'oslo', 'bergen', 'trondheim', 'stavanger', 'tromsø', 'kristiansand', 'bodø', 'drammen', 'fredrikstad', '\\p{L}+ kommune', '\\p{L}+ fylkeskommune']);
+// Utlandet og næringslivssaker uten norsk politisk vinkel
+const UTLAND = ord([
+  'usa', 'amerikansk\\p{L}*', 'trump\\p{L}*', 'biden', 'vance', 'washington', 'kongressen', 'senatet', 'det hvite hus', 'kina', 'kinesisk\\p{L}*', 'russland', 'russisk\\p{L}*', 'putin\\p{L}*',
+  'ukraina', 'ukrainsk\\p{L}*', 'zelenskyj\\p{L}*', 'iran\\p{L}*', 'israel\\p{L}*', 'gaza', 'netanyahu\\p{L}*', 'europa', 'europeisk\\p{L}*', 'tyskland', 'tysk\\p{L}*', 'frankrike', 'fransk\\p{L}*',
+  'sverige', 'svensk\\p{L}*', 'danmark', 'dansk\\p{L}*', 'finland', 'storbritannia', 'britisk\\p{L}*', 'london', 'brussel', 'paris', 'berlin', 'stockholm', 'københavn', 'india', 'japan', 'syria',
+  'venezuela', 'argentina', 'brasil', 'tyrkia', 'ungarn', 'polen', 'palantir', 'tesla', 'nvidia', 'apple', 'microsoft', 'google', 'meta', 'amazon', 'openai', 'wall street', 'nasdaq',
+]);
+// Sport, krim og underholdning fra brede medier slipper igjennom på ord som «valg» og «kommune»
+const STOY = ord(['fotball\\p{L}*', 'eliteserien', 'landslaget', 'vm', 'em', 'ol', 'håndball\\p{L}*', 'langrenn', 'skiskyting', 'konsert\\p{L}*', 'film\\p{L}*', 'serie', 'kjendis\\p{L}*', 'oppskrift\\p{L}*', 'quiz', 'horoskop', 'aksje\\p{L}*', 'børs\\p{L}*', 'kvartalstall\\p{L}*', 'resultat før skatt']);
+
+/** Lager filteret. «navn» er politikernes fulle navn (stortingsrepresentantene og regjeringen). */
+// Vanlige etternavn som også tilhører andre enn politikerne; de krever fullt navn
+const VANLIGE = new Set(['solberg', 'eide', 'hansen', 'johansen', 'olsen', 'larsen', 'andersen', 'pedersen', 'nilsen', 'berg', 'haugen', 'johnsen', 'karlsen', 'jensen', 'lie', 'moe', 'dahl', 'lund', 'strand', 'bakke', 'holm', 'aas', 'vik', 'myhre', 'sæther', 'tveit']);
+// Medier som bare skriver om politikk og forvaltning; der holder det at saken ikke er støy
+const POLITISKE_KILDER = new Set(['kommunalrapport', 'altinget']);
+const rx = (n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Lager filteret. «navn» er politikernes fulle navn, «etternavn» de som også gjenkjennes på etternavnet alene (regjeringen og partilederne). */
+export function lagPolitiskFilter(navn = [], etternavn = []) {
+  const unike = [...new Set(navn.filter((n) => n && n.split(' ').length >= 2))].map(rx);
+  const enkle = [...new Set(etternavn.map((n) => n.split(' ').pop()).filter((n) => n && n.length >= 4 && !VANLIGE.has(n.toLowerCase())))].map(rx);
+  const NAVN = unike.length || enkle.length ? new RegExp(`${G}(?:${[...unike, ...enkle].join('|')})${S}`, 'iu') : null;
+  return (tittel, ingress = '', kilde = '') => {
+    if (POLITISKE_KILDER.has(kilde)) return !STOY.test(tittel);
+    const tekst = `${tittel} ${ingress}`;
+    const sterk = STERK.test(tekst) || PARTI.test(tekst) || (NAVN?.test(tekst) ?? false);
+    const svake = (tekst.match(new RegExp(SVAK.source, 'giu')) || []).length;
+    const utland = UTLAND.test(tekst);
+    const norsk = NORSK.test(tekst);
+    if (STOY.test(tittel) && !sterk) return false;
+    if (sterk) {
+      // «regjeringen» og «departementet» alene i en utenlandssak handler om et annet lands regjering
+      if (utland && !norsk && !PARTI.test(tekst) && !(NAVN?.test(tekst)) && !/stortinget|statsbudsjett|ordfører|kommunestyre|fylkesting|nav\b|norges bank/iu.test(tekst)) return false;
+      return true;
+    }
+    // Uten sterkt anker: minst to politiske ord og en tydelig norsk vinkel, og ikke utenriks
+    return svake >= 2 && norsk && !utland;
+  };
+}

@@ -23,18 +23,25 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
   const [partier, setPartier] = useHusk<string[]>('sp.partier', []);
   const [etterKat, setEtterKat] = useState(false);
   const [utvidTema, setUtvidTema] = useState(false);
+  // WA Public Affairs: spørsmålene følger komiteen for området til statsråden de er stilt til
+  const erPa = S().id === 'pa';
+  const komiteKat = (data.taksonomi.kategorier as { id: string; navn: string; komite?: string }[]).filter((k) => k.komite);
+  const [komite, setKomite] = useHusk('sp.komite', '');
+  const [sortering, setSortering] = useState<'dato' | 'komite'>('dato');
 
   const liste = useMemo(() => filtrert.filter((e) =>
     SPORSMAL_TYPER.includes(e.type) && typer.includes(e.type) &&
     (andre || e.direkte) &&
     (!kunKomite || (e.fra && data.komite.medlemmer.includes(e.fra))) &&
-    (!partier.length || (e.fra && partier.includes(data.personer[e.fra]?.parti || '')))
-  ), [filtrert, typer, kunKomite, andre, partier, data]);
+    (!partier.length || (e.fra && partier.includes(data.personer[e.fra]?.parti || ''))) &&
+    (!komite || e.kategori === komite)
+  ), [filtrert, typer, kunKomite, andre, partier, data, komite]);
 
   const utvalg = [
     typer.length < 3 ? typer.map((t) => TYPE_NAVN[t]).join(', ') : 'Skriftlige spørsmål, spørretimen og interpellasjoner',
     filterNavn(c.filtre.sesjon, data),
     kunKomite ? 'kun komiteens medlemmer' : null,
+    komite ? data.komiteNavn[komiteKat.find((k) => k.id === komite)?.komite || ''] : null,
   ].filter(Boolean).join(' · ');
 
   const sParti = useMemo(() => perParti(liste, c, { id: `sp-parti-${etterKat}`, tittel: `${S().Sp} per parti`, undertittel: utvalg, etterKategori: etterKat }), [liste, c, utvalg, etterKat]);
@@ -48,8 +55,16 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
     <>
       <div className="lokale-filtre">
         <Chips valg={SPORSMAL_TYPER.map((t) => ({ id: t, navn: TYPE_NAVN[t] }))} valgt={typer} sett={(v) => setTyper(v.length ? v : typer)} />
+        {erPa ? (
+          <select className="sesjonvelger" value={komite} onChange={(e) => setKomite(e.target.value)} aria-label="Komité">
+            <option value="">Alle komiteene</option>
+            {komiteKat.map((k) => <option key={k.id} value={k.id}>{data.komiteNavn[k.komite!] || k.navn} ({filtrert.filter((e) => SPORSMAL_TYPER.includes(e.type) && e.kategori === k.id).length})</option>)}
+          </select>
+        ) : <>
         <label className="bryter"><input type="checkbox" checked={kunKomite} onChange={(e) => setKunKomite(e.target.checked)} /> Kun komiteens medlemmer</label>
         <label className="bryter"><input type="checkbox" checked={andre} onChange={(e) => setAndre(e.target.checked)} /> Ta med {S().sp} til andre statsråder</label>
+        </>}
+        {erPa && !statistikk && <Segment etikett="Sorter" verdi={sortering} sett={setSortering} valg={[{ id: 'dato', navn: 'Nyeste først' }, { id: 'komite', navn: 'Etter komité' }]} />}
         <div className="chips-med-etikett"><span className="eyebrow">Parti</span><Chips valg={PARTI_REKKEFOLGE.map((p) => ({ id: p, navn: partiKort(p) }))} valgt={partier} sett={setPartier} farge={partiFarge} /></div>
       </div>
       <p className="dempet liten-tekst">{liste.length} spørsmål i utvalget</p>
@@ -64,6 +79,12 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
       <Sammenligning liste={filtrert.filter((e) => SPORSMAL_TYPER.includes(e.type) && typer.includes(e.type) && (andre || e.direkte) && (!kunKomite || (e.fra && data.komite.medlemmer.includes(e.fra))))} />
 
       </> : (
+      sortering === 'komite' && erPa ? <>
+        {komiteKat.map((k) => ({ k, l: liste.filter((e) => e.kategori === k.id) })).filter((x) => x.l.length).sort((a, b) => b.l.length - a.l.length).map(({ k, l }) => (
+          <Seksjon key={k.id} tittel={`${data.komiteNavn[k.komite!] || k.navn} (${l.length})`}><ElementListe liste={l} side={5} /></Seksjon>
+        ))}
+        {liste.some((e) => !komiteKat.some((k) => k.id === e.kategori)) && <Seksjon tittel="Uten komité"><ElementListe liste={liste.filter((e) => !komiteKat.some((k) => k.id === e.kategori))} side={5} /></Seksjon>}
+      </> :
       <Seksjon tittel="Alle spørsmål i utvalget">
         <ElementListe liste={liste} />
       </Seksjon>

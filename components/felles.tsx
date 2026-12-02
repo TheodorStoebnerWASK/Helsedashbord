@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { S } from '@/lib/sektor';
 import type { Data, Element } from '@/lib/types';
 import { TYPE_NAVN } from '@/lib/types';
@@ -230,4 +230,24 @@ export function ElementListe({ liste, tom = 'Ingen treff.', side = 25 }: { liste
       )}
     </>
   );
+}
+
+/** Underside i adressen (tredje ledd: #regjering/etater/fin), så den kan deles som lenke og tilbakeknappen virker. */
+export function useUnderside(): [string, (v: string) => void] {
+  const les = () => (typeof location === 'undefined' ? '' : decodeURIComponent(location.hash.slice(1).split('/')[2] || ''));
+  const [v, setV] = useState('');
+  useEffect(() => {
+    setV(les());
+    const f = () => setV(les());
+    window.addEventListener('hashchange', f);
+    window.addEventListener('popstate', f);
+    return () => { window.removeEventListener('hashchange', f); window.removeEventListener('popstate', f); };
+  }, []);
+  const sett = (ny: string) => {
+    const [a, b] = location.hash.slice(1).split('/');
+    history.pushState(null, '', `#${a}${b ? '/' + b : ''}${ny ? '/' + encodeURIComponent(ny) : ''}`);
+    setV(ny);
+    window.scrollTo({ top: 0 });
+  };
+  return [v, sett];
 }

@@ -841,3 +841,36 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .pa-tabell tr.klikkbar:hover td { background: var(--wa-bg, #F8F7F3); }
 .kart-detalj h4 { margin: var(--space-4) 0 var(--space-2); font: var(--type-body-sm); font-weight: 600; color: var(--text-secondary); }
 .enkel-liste { margin: 0; padding-left: 1.1em; } .enkel-liste li { margin: 4px 0; }
+
+/* WA Public Affairs runde 2: departementssider, detaljer i kartet, målinger */
+.dep-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-3); }
+.dep-kort { display: flex; gap: var(--space-3); align-items: flex-start; text-align: left; background: var(--surface-1, #fff); border: 1px solid var(--border-hairline); border-radius: 6px; padding: var(--space-4); cursor: pointer; font: inherit; color: inherit; }
+.dep-kort:hover { border-color: var(--border-strong); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.dep-logo { flex: none; object-fit: contain; border-radius: 3px; }
+.dep-tekst { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dep-statsrad { display: flex; flex-direction: column; font: var(--type-body-sm); }
+.dep-hode { display: flex; gap: var(--space-4); align-items: center; margin: var(--space-3) 0 var(--space-4); }
+.dep-hode img { object-fit: contain; flex: none; }
+.dep-hode p { margin: 4px 0; }
+.dep-ledelse { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-3); }
+.dep-person { display: flex; gap: var(--space-3); align-items: center; }
+.dep-person img { object-fit: cover; border-radius: 4px; flex: none; }
+.dep-person > div { display: flex; flex-direction: column; gap: 2px; }
+.dep-person-tom { width: 72px; height: 90px; flex: none; border-radius: 4px; background: var(--bg-subtle, #F1EFE9); display: grid; place-items: center; font-weight: 600; color: var(--text-secondary); }
+.detalj-hode { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); }
+.lukk-knapp { background: none; border: 1px solid var(--border-hairline); border-radius: 50%; width: 30px; height: 30px; line-height: 1; font-size: 20px; cursor: pointer; color: var(--text-secondary); flex: none; }
+.lukk-knapp:hover { border-color: var(--border-strong); color: var(--text-primary, #0A0A0A); }
+.partirad.med-mandater, .partirad-hode.med-mandater { grid-template-columns: 96px 1fr 58px 40px; }
+.partirad .tall { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.partirad .mandat { font-weight: 600; }
+.partirad-hode { display: grid; gap: var(--space-2); align-items: end; margin-top: var(--space-4); font: var(--type-body-sm); color: var(--text-secondary); }
+.partirad-hode h4 { margin: 0 !important; }
+.partirad-hode .tall { text-align: right; font-size: 11px; }
+.valgte-liste h4 { margin: var(--space-3) 0 2px !important; }
+.valgte-liste p { margin: 0; }
+.maling-valgt { position: relative; }
+.maling-valgt .lukk-knapp { position: absolute; right: 8px; top: 8px; z-index: 2; background: #fff; }
+.pa-tabell tr.valgt td { background: var(--blue-light, #D8EBF4); }
+.pa-tabell.kryss td, .pa-tabell.kryss th { text-align: center; white-space: nowrap; }
+.pa-tabell.kryss td:first-child, .pa-tabell.kryss th:first-child { text-align: left; }
+@media (max-width: 600px) { .dep-rutenett { grid-template-columns: 1fr; } .partirad.med-mandater, .partirad-hode.med-mandater { grid-template-columns: 80px 1fr 52px 32px; } }

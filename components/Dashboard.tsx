@@ -36,6 +36,8 @@ import { Komiteer } from './visninger/pa/Komiteer';
 import { Statsbudsjett } from './visninger/pa/Statsbudsjett';
 import { Malinger } from './visninger/pa/Malinger';
 import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
+import { PaStatistikk } from './visninger/pa/Statistikk';
+import { Departementer } from './visninger/pa/Departementer';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
 // Adressen er #hovedfane/visning.
@@ -93,16 +95,17 @@ const FANER_PA = [
     { id: 'komiteer', navn: 'Komiteene' },
     { id: 'sporsmal', navn: 'Spørsmål' },
     { id: 'saker', navn: 'Saker og høringer' },
-    { id: 'spstat', navn: 'Statistikk', deler: [{ id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
+    { id: 'pastat', navn: 'Statistikk', deler: [{ id: 'pastat', navn: 'Oversikt' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
   ] },
   { id: 'regjering', navn: 'Regjeringen', under: [
-    { id: 'regjeringen', navn: 'Statsrådene og publisert' },
     { id: 'etater', navn: 'Departementene' },
+    { id: 'regjeringen', navn: 'Statsrådene og publisert' },
   ] },
   { id: 'budsjett', navn: 'Statsbudsjettet', under: [] },
   { id: 'malinger', navn: 'Målinger', under: [] },
   { id: 'lokal', navn: 'Lokalpolitikk', under: [
-    { id: 'kommuner', navn: 'Kommunene', deler: [{ id: 'kommuner', navn: 'Kommunestyrene' }, { id: 'fylker', navn: 'Fylkestingene' }] },
+    { id: 'kommuner', navn: 'Kommunene' },
+    { id: 'fylker', navn: 'Fylkene' },
   ] },
 ] as const;
 type AlleFaner = typeof FANER[number] | typeof FANER_KRITISK[number] | typeof FANER_PA[number];
@@ -204,13 +207,14 @@ const introSektor = (): Record<string, string> => {
       voteringer: 'Her kan du se hvordan partiene har stemt i sakene i Stortinget, og hvor ofte de stemmer likt med hverandre.',
       komiteer: 'Her finner du alle Stortingets komiteer: medlemmene, sakene og høringene de har til behandling, og spørsmålene på deres område. Velg en komité for detaljene.',
       regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
-      etater: 'Her finner du alle departementene med statsråd, departementsråd, ansatte og hvor ofte de nevnes i sakene.',
+      etater: 'Her finner du alle departementene. Klikk på et departement for å åpne siden: statsråd og statssekretærer, budsjettet, hva departementet publiserer, spørsmålene til statsråden og omtalen i mediene.',
+      pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
       nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Søkefeltet og kategoriene øverst gjelder også her.',
       kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
       budsjett: 'Her kan du følge statsbudsjettet: budsjettsakene i Stortinget og hvor de står i behandlingen, budsjettkalenderen, bevilgningene per departement og statens inntekter og utgifter måned for måned.',
-      malinger: 'Her ser du meningsmålingene for stortingsvalg fra Poll of polls: gjennomsnittet måned for måned, de siste målingene og hvordan mandatene ville blitt fordelt.',
-      kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, eller se stortingsvalget 2025 i samme kommune.',
-      fylker: 'Her ser du fylkestingene etter valget i 2023: største parti, fylkesordfører og fordelingen av representantene. Klikk på et fylke for detaljene.',
+      malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Lag grafer av gjennomsnittet, av enkeltmålinger eller av ett byrå. Dataene oppdateres hver dag.',
+      kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, de valgte representantene og lokale målinger.',
+      fylker: 'Her ser du fylkestingene etter valget i 2023: største parti, fylkesordfører og fordelingen av representantene. Klikk på et fylke for detaljene, de valgte representantene og lokale målinger.',
     } : {}),
   };
 };
@@ -255,7 +259,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: 'sporsmal', access: 'lopet', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: 'regjeringen', lokal: 'kommuner' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: 'sporsmal', access: 'lopet', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
   const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -289,7 +293,10 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   useEffect(() => {
     const u = under[hoved];
     const har = (FANER_AKTIV.find((f) => f.id === hoved)?.under.length || 0) > 0;
-    history.replaceState(null, '', `#${hoved}${har && u ? '/' + u : ''}`);
+    const ny = `#${hoved}${har && u ? '/' + u : ''}`;
+    // Behold undersiden (tredje ledd, f.eks. #regjering/etater/fin) når fanen er den samme
+    if (location.hash.startsWith(ny + '/')) return;
+    history.replaceState(null, '', ny);
   }, [hoved, under]);
 
   const filtrert = useMemo(() => {
@@ -459,7 +466,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('voteringer') && <Voteringer />}
           {vis('komite') && <Komite />}
           {vis('regjeringen') && <Regjeringen />}
-          {vis('etater') && <Etater />}
+          {vis('etater') && (sektor === 'pa' ? <Departementer /> : <Etater />)}
+          {vis('pastat') && <PaStatistikk />}
           {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
           {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
@@ -476,7 +484,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('komiteer') && <Komiteer />}
           {hoved === 'budsjett' && <Statsbudsjett />}
           {hoved === 'malinger' && <Malinger />}
-          {(vis('kommuner') || vis('fylker')) && <Lokalpolitikk niva={aktivUnder === 'fylker' ? 'fylker' : 'kommuner'} />}
+          {(vis('kommuner') || vis('fylker')) && <Lokalpolitikk key={aktivUnder} niva={aktivUnder === 'fylker' ? 'fylker' : 'kommuner'} />}
         </main>
         <footer className="bunn">
           <div className="innhold bunn-indre">

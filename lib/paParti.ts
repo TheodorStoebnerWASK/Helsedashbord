@@ -3,7 +3,7 @@ import { PARTIER, partiFarge } from './parti';
 
 const KODER: Record<string, string> = {
   ap: 'A', a: 'A', arbeiderpartiet: 'A', høyre: 'H', h: 'H', frp: 'FrP', fremskrittspartiet: 'FrP', sv: 'SV', sp: 'Sp', senterpartiet: 'Sp',
-  krf: 'KrF', 'kristelig folkeparti': 'KrF', venstre: 'V', v: 'V', mdg: 'MDG', rødt: 'R', r: 'R', pf: 'PF', pasientfokus: 'PF',
+  krf: 'KrF', 'kristelig folkeparti': 'KrF', 'sv - sosialistisk venstreparti': 'SV', 'sosialistisk venstreparti': 'SV', 'miljøpartiet de grønne': 'MDG', venstre: 'V', v: 'V', mdg: 'MDG', rødt: 'R', r: 'R', pf: 'PF', pasientfokus: 'PF',
 };
 /** Dashbordets parti-id, eller undefined for lokale lister og «Andre». */
 export const partiId = (kode?: string) => (kode ? KODER[kode.trim().toLowerCase()] : undefined);

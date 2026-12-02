@@ -16,7 +16,8 @@ import { hentLedelseBilder } from './lib/ledelseBilder.mjs';
 import { hentEtater } from './lib/etater.mjs';
 import { SEKTORER } from './lib/sektorer.mjs';
 import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
-import { hentMalinger, hentLokal, hentStatsregnskap, hentRegjeringen } from './lib/pa.mjs';
+import { lagPolitiskFilter } from './lib/politisk.mjs';
+import { hentMalinger, hentLokal, hentStatsregnskap, hentRegjeringen, hentStatssekretarer } from './lib/pa.mjs';
 
 const ROT = new URL('..', import.meta.url).pathname;
 // --sektor=maritim eller --sektor=kritisk henter for de andre dashbordene (standard: helse)
@@ -278,28 +279,35 @@ if (BRUK_KI && trengerKi.length) {
 for (const id of Object.keys(cache)) if (!kandidater.some((k) => k.id === id)) delete cache[id];
 await writeFile(cacheFil, JSON.stringify(cache, null, 0));
 
-// ---------- WA Public Affairs: tema etter komiteen, statsråden eller departementet ----------
-const KOMITE_TEMA = Object.fromEntries(taks.temaer.filter((t) => t.komite).map((t) => [t.komite, t.id]));
-const MINISTER_TEMA = [
-  [/finansminister/i, 'finans'], [/nærings|fiskeri|landbruk/i, 'naering'], [/arbeids/i, 'arbeid'], [/helse/i, 'helse'],
+// ---------- WA Public Affairs: kategori etter komiteen, statsråden eller departementet ----------
+// Kategorien følger komiteen (saker og høringer), statsråden (spørsmål) eller departementet (regjeringen.no).
+// Innenfor kategorien velges temaet med flest nøkkelordtreff, ellers kategoriens hovedtema.
+const KOMITE_KAT = Object.fromEntries(taks.kategorier.filter((k) => k.komite).map((k) => [k.komite, k.id]));
+const HOVEDTEMA = Object.fromEntries(taks.temaer.filter((t) => t.komite).map((t) => [t.kategori, t.id]));
+const MINISTER_KAT = [
+  [/finansminister/i, 'okonomi'], [/fiskeri|hav/i, 'naering'], [/nærings|landbruk/i, 'naering'], [/arbeids/i, 'arbeid'], [/helse/i, 'helse'],
   [/kunnskap|forskning|utdanning/i, 'utdanning'], [/barne|kultur|likestilling/i, 'familie'], [/kommunal|digitalisering|forvaltning/i, 'kommunal'],
   [/energi|klima|miljø/i, 'energi'], [/samferdsel/i, 'samferdsel'], [/justis/i, 'justis'], [/utenriks|forsvar|utvikling/i, 'utenriks'],
 ];
-const DEP_TEMA = { 165: 'arbeid', 298: 'familie', 750: 'energi', 216: 'finans', 380: 'utenriks', 421: 'helse', 463: 'justis', 668: 'energi', 504: 'kommunal', 545: 'familie', 586: 'utdanning', 627: 'naering', 709: 'naering', 791: 'samferdsel', 833: 'utenriks' };
-function paTema(k) {
+const DEP_KAT = { 165: 'arbeid', 298: 'familie', 750: 'energi', 216: 'okonomi', 380: 'utenriks', 421: 'helse', 463: 'justis', 668: 'energi', 504: 'kommunal', 545: 'familie', 586: 'utdanning', 627: 'naering', 709: 'naering', 791: 'samferdsel', 833: 'utenriks' };
+function paKategori(k) {
   const d = k.data || {};
-  if (d.komite && KOMITE_TEMA[d.komite]) return KOMITE_TEMA[d.komite];
-  if (d.til) return MINISTER_TEMA.find(([rx]) => rx.test(d.til))?.[1];
-  if (d.dep) return DEP_TEMA[d.dep];
+  if (d.komite && KOMITE_KAT[d.komite]) return KOMITE_KAT[d.komite];
+  if (d.til) return MINISTER_KAT.find(([rx]) => rx.test(d.til))?.[1];
+  if (d.dep) return DEP_KAT[d.dep];
   return undefined;
 }
 if (ALT) for (const k of kandidater) {
-  const t = paTema(k);
+  const kat = paKategori(k);
   const c = cache[k.id];
-  if (!t || !c) continue;
-  c.temaer = [t, ...(c.temaer || []).filter((x) => x !== t && x !== 'annet')].slice(0, 3);
-  c.kategori = kategoriAv[t];
+  if (!c) continue;
   c.relevant = true;
+  // Uten komité, statsråd eller departement og uten treff på nøkkelordene: partier, valg og regjering
+  if (!kat) { if (!taks.kategorier.some((x) => x.id === c.kategori) || c.temaer?.[0] === 'annet') { c.kategori = 'politikk'; c.temaer = ['partier']; } continue; }
+  const egne = (c.temaer || []).filter((t) => kategoriAv[t] === kat);
+  const forst = egne[0] || HOVEDTEMA[kat];
+  c.temaer = [forst, ...(c.temaer || []).filter((x) => x !== forst && x !== 'annet')].slice(0, 3);
+  c.kategori = kat;
 }
 
 // ---------- Bygg dashboard.json ----------
@@ -390,6 +398,12 @@ await writeFile(debattFil, JSON.stringify(debatter));
 }
 
 // ---------- Nyhetsstrøm: helse (Dagens Medisin, Medwatch, HealthTalk, DMP, Sykehusinnkjøp, EMA) og fagmediene for maritim og kritisk ----------
+// WA Public Affairs: bare saker om norsk politikk (se scripts/lib/politisk.mjs). Statsrådene fra forrige kjøring.
+const REGJERING_NAVN = ALT ? ((await lesJson(DATA + 'dashboard.json', {})).hod?.personer || []).map((p) => p.navn) : [];
+const politiskNyhet = ALT ? lagPolitiskFilter(
+  Object.values(personer).filter((p) => p.aktiv).map((p) => p.navn),
+  ['Jonas Gahr Støre', 'Sylvi Listhaug', 'Ine Eriksen Søreide', 'Trygve Slagsvold Vedum', 'Kirsti Bergstø', 'Marie Sneve Martinussen', 'Dag Inge Ulstein', 'Guri Melby', 'Arild Hermstad', 'Jens Stoltenberg', ...REGJERING_NAVN],
+) : null;
 const NYHETSKILDER_AKTIV = ER_HELSE ? NYHETSKILDER : KILDER_PER_SEKTOR[SEKTOR] || [];
 let nyhetStatus = {};
 {
@@ -403,7 +417,8 @@ try {
     klassifiser: (a) => {
       const k = regelKlassifiser({ tittel: a.t, ekstra: a.i, type: 'nyhet' }, regler, kategoriAv);
       // WA Public Affairs: bare saker som handler om politikk (sektorordene); de andre fjernes fra de brede mediene
-      if (ALT && !regler.helse.test(`${a.t} ${a.i || ''}`)) return { kat: k.kategori, tem: ['annet'] };
+      if (ALT && !politiskNyhet(a.t, a.i, a.k)) return { kat: k.kategori, tem: ['annet'] };
+      if (ALT && k.temaer[0] === 'annet') return { kat: 'politikk', tem: ['partier'] };
       const und = k.temaer[0] !== 'annet' ? finnUndertemaer({ tittel: a.t, ekstra: a.i }, k.temaer, regler) : [];
       return { kat: k.kategori, tem: k.temaer, und: und.length ? und : undefined, se: k.storEndring || undefined };
     },
@@ -530,6 +545,11 @@ if (ALT) {
     hod.kilde = 'https://www.regjeringen.no/no/om-regjeringa/noverande/regjeringen-store/id2877247/';
     hod.sistKontrollert = new Date().toISOString().slice(0, 10);
   } catch (e) { logg(`ADVARSEL: regjeringen fra Stortinget feilet (${e.message})`); }
+  try {
+    const depNavn = Object.fromEntries((await lesJson(ROT + 'config/pa/etater.json', { etater: [] })).etater.filter((e) => e.rss).map((e) => [e.rss, e.navn.replace(/\s*\(.*\)\s*/, '').trim()]));
+    const regjering = kandidater.filter((k) => k.type === 'regjering').map((k) => ({ tittel: k.tittel, beskrivelse: k.data.beskrivelse, dep: k.data.dep, dato: k.data.dato }));
+    hod.personer.push(...(await hentStatssekretarer({ regjering, depNavn, logg })).filter((x) => !hod.personer.some((p) => p.navn === x.navn)));
+  } catch (e) { logg(`ADVARSEL: statssekretærer feilet (${e.message})`); }
 }
 if (!ER_HELSE) await hentLedelseBilder(hod, personer, { rot: ROT, logg });
 // Ta bare med bilder som faktisk finnes i public/hod/ (helse) eller public/ledelse/
@@ -537,8 +557,8 @@ for (const p of hod.personer) if (p.bilde && !existsSync(`${ROT}public/${S.bilde
 // ---------- WA Public Affairs: målinger, lokalpolitikk og statsregnskapet ----------
 if (ALT) {
   for (const [fil, fn] of [
-    ['malinger.json', () => hentMalinger({ logg })],
-    ['lokal.json', () => hentLokal({ rot: ROT, logg })],
+    ['malinger.json', async () => hentMalinger({ logg, rot: ROT, gammel: await lesJson(DATA + 'malinger.json', {}) })],
+    ['lokal.json', () => hentLokal({ rot: ROT, logg, data: DATA })],
     ['statsregnskap.json', () => hentStatsregnskap({ logg })],
   ]) {
     try { await writeFile(DATA + fil, JSON.stringify(await fn())); }

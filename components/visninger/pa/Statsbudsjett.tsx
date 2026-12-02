@@ -6,10 +6,12 @@ import { api } from '@/lib/sektor';
 import { useData, Seksjon, ElementListe, Segment, Stat } from '../../felles';
 import { Graf } from '../../Graf';
 import type { GrafSpec } from '@/lib/graf';
-import budsjett from '@/config/pa/statsbudsjett.json';
 
 interface Regnskap { oppdatert: string; kilde: string; tittel?: string; dimensjoner: string[]; rader: Record<string, string | number>[] }
-interface Budsjett { aar: number; navn: string; departementer: { navn: string; utgifter: number; inntekter?: number }[] }
+interface Kapittel { nr: number; navn: string; kat: string; omr: string; b: number; poster: { nr: number; navn: string; b: number; stikkord?: string }[] }
+interface Budsjett { aar: number; navn: string; departementer: { navn: string; utgifter: number; inntekter: number; utgifterUtenLan: number; kapitler: Kapittel[] }[]; omrader: { navn: string; utgifter: number }[] }
+interface BudsjettFil { kilde: string; forklaring?: string; budsjetter: Budsjett[] }
+const mrd = (mill: number) => `${(mill / 1000).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} mrd.`;
 
 const BUDSJETT_RX = /statsbudsjett|nasjonalbudsjett|prop\. 1 s|tilleggsbevilgning|omprioritering|nysaldering|skatter?,? avgifter og toll|rammeområde/i;
 // Budsjettåret slik det vanligvis går. Datoene varierer litt fra år til år.
@@ -31,15 +33,37 @@ export function Statsbudsjett() {
   const sporsmal = useMemo(() => filtrert.filter((e) => ['skriftlig', 'muntlig', 'interpellasjon'].includes(e.type) && /budsjett/i.test(e.tittel)), [filtrert]);
   const [r, setR] = useState<Regnskap | null>(null);
   useEffect(() => { fetch(api('statsregnskap')).then((x) => x.json()).then(setR).catch(() => {}); }, []);
-  const budsjetter = (budsjett.budsjetter || []) as Budsjett[];
-  const [aar, setAar] = useState(String(budsjetter[0]?.aar || ''));
-  const b = budsjetter.find((x) => String(x.aar) === aar);
+  const [fil, setFil] = useState<BudsjettFil | null>(null);
+  useEffect(() => { fetch(api('budsjett')).then((x) => x.json()).then(setFil).catch(() => {}); }, []);
+  const budsjetter = fil?.budsjetter || [];
+  const [aar, setAar] = useState('');
+  const b = budsjetter.find((x) => String(x.aar) === aar) || budsjetter[0];
+  const [utenLan, setUtenLan] = useState(false);
+  const [q, setQ] = useState('');
+  const deper = useMemo(() => (b ? [...b.departementer].filter((x) => x.navn !== 'Ymse').sort((x, y) => (utenLan ? y.utgifterUtenLan - x.utgifterUtenLan : y.utgifter - x.utgifter)) : []), [b, utenLan]);
+  const sumUtg = b ? b.departementer.reduce((a, x) => a + (utenLan ? x.utgifterUtenLan : x.utgifter), 0) : 0;
+  const sumInn = b ? b.departementer.reduce((a, x) => a + x.inntekter, 0) : 0;
 
   const depGraf: GrafSpec | null = useMemo(() => (b ? {
-    id: `pa-budsjett-${b.aar}`, tittel: `${b.navn}: utgifter per departement`, undertittel: 'Millioner kroner', kilde: budsjett.kilde || 'Gul bok', form: 'liggende',
-    kategorier: [...b.departementer].sort((x, y) => y.utgifter - x.utgifter).map((x) => x.navn),
-    serier: [{ navn: 'Utgifter', data: [...b.departementer].sort((x, y) => y.utgifter - x.utgifter).map((x) => x.utgifter), farge: '#2F86B8' }],
-  } : null), [b]);
+    id: `pa-budsjett-${b.aar}-${utenLan}`, tittel: `${b.navn}: utgifter per departement`, undertittel: `Milliarder kroner${utenLan ? ', uten lån, aksjer og fondsoverføringer (post 90–99)' : ''}`, kilde: fil?.kilde || 'Gul bok', form: 'liggende',
+    kategorier: deper.map((x) => x.navn.replace('departementet', 'dep.')),
+    serier: [{ navn: 'Utgifter', data: deper.map((x) => Math.round((utenLan ? x.utgifterUtenLan : x.utgifter) / 100) / 10), farge: '#2F86B8' }],
+  } : null), [b, deper, utenLan, fil]);
+  const omrGraf: GrafSpec | null = useMemo(() => (b?.omrader?.length ? {
+    id: `pa-budsjett-omr-${b.aar}`, tittel: 'Utgifter per programområde', undertittel: 'Milliarder kroner', kilde: fil?.kilde || 'Gul bok', form: 'liggende',
+    kategorier: b.omrader.slice(0, 20).map((x) => x.navn),
+    serier: [{ navn: 'Utgifter', data: b.omrader.slice(0, 20).map((x) => Math.round(x.utgifter / 100) / 10), farge: '#2E9E6E' }],
+  } : null), [b, fil]);
+  const innGraf: GrafSpec | null = useMemo(() => {
+    if (!b) return null;
+    const alle = b.departementer.flatMap((x) => x.kapitler.filter((k) => k.nr >= 3000)).sort((x, y) => y.b - x.b).slice(0, 15);
+    return { id: `pa-budsjett-inn-${b.aar}`, tittel: 'De største inntektene', undertittel: 'Milliarder kroner per kapittel', kilde: fil?.kilde || 'Gul bok', form: 'liggende', kategorier: alle.map((k) => `${k.nr} ${k.navn}`), serier: [{ navn: 'Inntekter', data: alle.map((k) => Math.round(k.b / 100) / 10), farge: '#DDA21A' }] };
+  }, [b, fil]);
+  const treff = useMemo(() => {
+    if (!b || q.trim().length < 3) return [];
+    const ql = q.toLowerCase();
+    return b.departementer.flatMap((dep) => dep.kapitler.flatMap((k) => k.poster.filter((p) => `${k.nr} ${k.navn} ${p.navn} ${k.kat}`.toLowerCase().includes(ql)).map((p) => ({ dep: dep.navn, k, p })))).slice(0, 80);
+  }, [b, q]);
 
   // Statsregnskapet: én serie per kombinasjon av de andre dimensjonene (for eksempel inntekter og utgifter)
   const regnskapGraf: GrafSpec | null = useMemo(() => {
@@ -87,16 +111,55 @@ export function Statsbudsjett() {
           {perKomite.length ? <ul className="enkel-liste">{perKomite.map(([k, n]) => <li key={k}>{k}: <strong>{n}</strong></li>)}</ul> : <p className="dempet">Ingen budsjettsaker til behandling akkurat nå.</p>}
         </div>
       </div>
-      {budsjetter.length > 0 ? (
+      {b ? (
         <>
-          {budsjetter.length > 1 && <div className="lokale-filtre"><Segment etikett="Budsjett" verdi={aar} sett={setAar} valg={budsjetter.map((x) => ({ id: String(x.aar), navn: x.navn }))} /></div>}
-          {depGraf && <Graf spec={depGraf} />}
+          <h2 className="pa-tittel">{b.navn}</h2>
+          <div className="stats kompakt">
+            <Stat tall={mrd(sumUtg)} etikett="utgifter" hint={utenLan ? 'uten lån og fondsoverføringer' : 'alle utgiftskapitler'} />
+            <Stat tall={mrd(sumInn)} etikett="inntekter" hint="inkludert petroleumsinntektene" />
+            <Stat tall={deper[0]?.navn.replace('departementet', 'dep.') || '–'} etikett="største departement" hint={deper[0] ? mrd(utenLan ? deper[0].utgifterUtenLan : deper[0].utgifter) : ''} />
+            <Stat tall={b.departementer.reduce((a, x) => a + x.kapitler.length, 0)} etikett="budsjettkapitler" />
+          </div>
+          <div className="lokale-filtre">
+            {budsjetter.length > 1 && <Segment etikett="Budsjett" verdi={String(b.aar)} sett={setAar} valg={budsjetter.map((x) => ({ id: String(x.aar), navn: x.navn }))} />}
+            <label className="bryter"><input type="checkbox" checked={utenLan} onChange={(x) => setUtenLan(x.target.checked)} /> Uten lån, aksjer og fondsoverføringer</label>
+          </div>
+          <div className="rutenett-2">
+            {depGraf && <Graf spec={depGraf} />}
+            {omrGraf && <Graf spec={omrGraf} />}
+          </div>
+          {innGraf && <Graf spec={innGraf} />}
+          <Seksjon tittel="Departementene">
+            <div className="tabell-rull">
+              <table className="pa-tabell">
+                <thead><tr><th>Departement</th><th style={{ textAlign: 'right' }}>Utgifter</th><th style={{ textAlign: 'right' }}>Uten lån og fond</th><th style={{ textAlign: 'right' }}>Inntekter</th><th style={{ textAlign: 'right' }}>Andel</th></tr></thead>
+                <tbody>
+                  {deper.map((x) => (
+                    <tr key={x.navn}>
+                      <td>{x.navn}</td><td style={{ textAlign: 'right' }}>{mrd(x.utgifter)}</td><td style={{ textAlign: 'right' }}>{mrd(x.utgifterUtenLan)}</td><td style={{ textAlign: 'right' }}>{mrd(x.inntekter)}</td>
+                      <td style={{ textAlign: 'right' }}>{((utenLan ? x.utgifterUtenLan : x.utgifter) / sumUtg * 100).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} %</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="dempet liten-tekst">{fil?.forklaring} Detaljene kapittel for kapittel står på siden til hvert departement under Regjeringen › Departementene.</p>
+          </Seksjon>
+          <Seksjon tittel="Søk i budsjettet">
+            <input className="sokefelt" type="search" placeholder="Søk etter kapittel eller post, for eksempel «politi», «barnetrygd» eller «1352»" value={q} onChange={(x) => setQ(x.target.value)} aria-label="Søk i budsjettet" />
+            {treff.length > 0 && (
+              <div className="tabell-rull">
+                <table className="pa-tabell">
+                  <thead><tr><th>Kap.</th><th>Post</th><th>Navn</th><th>Departement</th><th style={{ textAlign: 'right' }}>Mill. kr</th></tr></thead>
+                  <tbody>{treff.map((t) => <tr key={`${t.k.nr}-${t.p.nr}`}><td>{t.k.nr}</td><td>{t.p.nr}</td><td>{t.k.navn}: {t.p.navn}{t.p.stikkord && <span className="dempet"> ({t.p.stikkord})</span>}</td><td className="dempet">{t.dep}</td><td style={{ textAlign: 'right' }}>{t.p.b.toLocaleString('nb-NO')}</td></tr>)}</tbody>
+                </table>
+              </div>
+            )}
+            {q.trim().length >= 3 && !treff.length && <p className="tomt">Ingen treff.</p>}
+          </Seksjon>
         </>
       ) : (
-        <div className="infoboks">
-          <h3>Bevilgninger per departement</h3>
-          <p>Regjeringen.no og statsbudsjettet.no stenger for automatisk henting, så tallene per departement kan ikke hentes direkte. Legg tallene fra Gul bok («Statsbudsjettet i tall») inn i <code>config/pa/statsbudsjett.json</code>, eller send Excel-filen til teamet som drifter dashbordet, så vises de her.</p>
-        </div>
+        <p className="dempet"><span className="spinner" /> Laster budsjettet …</p>
       )}
       {regnskapGraf && <Graf spec={regnskapGraf} hoyde={360} />}
       <Seksjon tittel={`Budsjettsakene i Stortinget (${saker.length})`}><ElementListe liste={saker} side={15} /></Seksjon>

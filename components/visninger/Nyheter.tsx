@@ -6,7 +6,7 @@ import { useLat } from './Innspill';
 import { datoKort, ukeNokkel } from '@/lib/analyse';
 import type { Nyhet, NyhetData } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
-import { api } from '@/lib/sektor';
+import { api, S } from '@/lib/sektor';
 
 // Faste farger per kilde (samme rekkefølge som sammenligningsfargene)
 const KILDE_FARGE: Record<string, string> = {
@@ -27,11 +27,11 @@ export function NyhetRad({ n, ekstra }: { n: NyhetMedUrl; ekstra?: React.ReactNo
   const { data, temaNavn, undertemaNavn, visTema } = useData();
   const kilde = data.nyhetskilder?.find((k) => k.id === n.k)?.navn || n.k;
   return (
-    <li className={`element${n.se ? ' stor' : ''}`}>
+    <li className={`element${n.se && S().id !== 'pa' ? ' stor' : ''}`}>
       <div className="element-meta">
         <span className="type"><i className="prikk" style={{ background: kildeFarge(n.k, data.nyhetskilder) }} /> {kilde}</span>
         <time>{datoKort(n.d)}</time>
-        {n.se && <span className="flagg">▲ Stor endring</span>}
+        {n.se && S().id !== 'pa' && <span className="flagg">▲ Stor endring</span>}
       </div>
       <div className="element-innhold">
         <p className="element-tittel"><a href={n.url} target="_blank" rel="noreferrer">{n.t}</a>{n.p && <span className="pluss" title="Krever abonnement"> +</span>}</p>
@@ -56,14 +56,18 @@ export function Nyheter() {
   const [periode, setPeriode] = useState<'7' | '30' | '180'>('30');
   const [kunEndring, setKunEndring] = useState(false);
   const [antall, setAntall] = useState(40);
+  const [gruppe, setGruppe] = useState('');
+  const grupper = [...new Set(kilder.map((k) => (k as { gruppe?: string }).gruppe).filter((g): g is string => !!g))];
+  const iGruppe = (id: string) => !gruppe || (kilder.find((k) => k.id === id) as { gruppe?: string } | undefined)?.gruppe === gruppe;
 
   const utvalg = useMemo(() => {
     const fra = new Date(Date.now() - Number(periode) * 86400000).toISOString();
     const q = filtre.sok.trim().toLowerCase();
-    return liste.filter((n) => n.d >= fra && (!valgte.length || valgte.includes(n.k)) &&
+    return liste.filter((n) => n.d >= fra && (!valgte.length || valgte.includes(n.k)) && iGruppe(n.k) &&
       (!filtre.kategorier.length || (n.kat && filtre.kategorier.includes(n.kat))) &&
       (!kunEndring || n.se) && (!q || `${n.t} ${n.i || ''}`.toLowerCase().includes(q)));
-  }, [liste, periode, valgte, filtre, kunEndring]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liste, periode, valgte, filtre, kunEndring, gruppe]);
 
   const perUke: GrafSpec = useMemo(() => {
     const uker = [...new Set(liste.map((n) => ukeNokkel(n.d)))].sort().slice(-26);
@@ -100,17 +104,18 @@ export function Nyheter() {
   return (
     <>
       <div className="lokale-filtre">
-        <Chips valg={kilder.filter((k) => liste.some((n) => n.k === k.id)).map((k) => ({ id: k.id, navn: k.navn }))} valgt={valgte} sett={setValgte} farge={(id) => kildeFarge(id, kilder)} />
+        {grupper.length > 1 && <Segment etikett="Mediegruppe" verdi={gruppe} sett={(v) => { setGruppe(v); setValgte([]); }} valg={[{ id: '', navn: 'Alle' }, ...grupper.map((g) => ({ id: g, navn: g }))]} />}
+        <Chips valg={kilder.filter((k) => iGruppe(k.id) && liste.some((n) => n.k === k.id)).map((k) => ({ id: k.id, navn: k.navn }))} valgt={valgte} sett={setValgte} farge={(id) => kildeFarge(id, kilder)} />
         <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={[{ id: '7', navn: '7 dager' }, { id: '30', navn: '30 dager' }, { id: '180', navn: '6 måneder' }]} />
-        <label className="bryter"><input type="checkbox" checked={kunEndring} onChange={(e) => setKunEndring(e.target.checked)} /> Kun store endringer</label>
+        {S().id !== 'pa' && <label className="bryter"><input type="checkbox" checked={kunEndring} onChange={(e) => setKunEndring(e.target.checked)} /> Kun store endringer</label>}
       </div>
-      <div className="stats">
+      {S().id !== 'pa' && <div className="stats">
         <Stat tall={siste7.length} etikett="saker siste 7 dager" />
         {kilder.filter((k) => k.type === 'medie' && liste.some((n) => n.k === k.id)).map((k) => (
           <Stat key={k.id} tall={siste7.filter((n) => n.k === k.id).length} etikett={`${k.navn} siste 7 dager`} />
         ))}
         <Stat tall={siste7.filter((n) => n.se).length} etikett="store endringer siste 7 dager" />
-      </div>
+      </div>}
       <div className="rutenett-sidepanel">
         <Seksjon tittel={`Saker (${utvalg.length})`}>
           {utvalg.length === 0 && <p className="tomt">Ingen saker i utvalget.</p>}

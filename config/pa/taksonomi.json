@@ -4,86 +4,254 @@
  "kiRelevant": "norsk politikk, Stortinget, regjeringen, partier, statsbudsjettet, lovverk, offentlig forvaltning og lokalpolitikk",
  "kategorier": [
   {
+   "id": "politikk",
+   "navn": "Partier, valg og regjering",
+   "farge": "#0E2841"
+  },
+  {
    "id": "okonomi",
-   "navn": "Økonomi, næring og arbeid",
-   "farge": "#2F86B8"
+   "navn": "Økonomi, skatt og budsjett",
+   "farge": "#2F86B8",
+   "komite": "FINANS"
   },
   {
-   "id": "velferd",
-   "navn": "Velferd og samfunn",
-   "farge": "#2E9E6E"
+   "id": "naering",
+   "navn": "Næring, fiskeri og landbruk",
+   "farge": "#2E9E6E",
+   "komite": "NÆRING"
   },
   {
-   "id": "klima",
-   "navn": "Klima, energi og samferdsel",
-   "farge": "#DDA21A"
+   "id": "arbeid",
+   "navn": "Arbeid, trygd og innvandring",
+   "farge": "#B5651D",
+   "komite": "ARBSOS"
   },
   {
-   "id": "stat",
-   "navn": "Stat, rett og sikkerhet",
-   "farge": "#E5402A"
+   "id": "helse",
+   "navn": "Helse og omsorg",
+   "farge": "#E5402A",
+   "komite": "HELSEOMS"
+  },
+  {
+   "id": "utdanning",
+   "navn": "Utdanning og forskning",
+   "farge": "#8A5AB0",
+   "komite": "UFO"
+  },
+  {
+   "id": "familie",
+   "navn": "Familie, kultur og likestilling",
+   "farge": "#C2185B",
+   "komite": "FAMKULT"
+  },
+  {
+   "id": "kommunal",
+   "navn": "Kommune, distrikt og forvaltning",
+   "farge": "#5D8C3A",
+   "komite": "KOMMFORV"
+  },
+  {
+   "id": "energi",
+   "navn": "Energi, klima og miljø",
+   "farge": "#DDA21A",
+   "komite": "ENERGI"
+  },
+  {
+   "id": "samferdsel",
+   "navn": "Samferdsel og digital infrastruktur",
+   "farge": "#3D99C7",
+   "komite": "SAM"
+  },
+  {
+   "id": "justis",
+   "navn": "Justis og beredskap",
+   "farge": "#685048",
+   "komite": "JUSTIS"
+  },
+  {
+   "id": "utenriks",
+   "navn": "Utenriks og forsvar",
+   "farge": "#1F3A5F",
+   "komite": "UFK"
+  },
+  {
+   "id": "kontroll",
+   "navn": "Kontroll og konstitusjon",
+   "farge": "#7D7A74",
+   "komite": "KONTROLL"
   }
  ],
  "temaer": [
   {
+   "id": "partier",
+   "navn": "Partier, valg og regjeringen",
+   "kategori": "politikk",
+   "ord": [
+    "parti",
+    "*parti",
+    "partileder",
+    "landsmøte",
+    "nominasjon",
+    "valg\\b",
+    "*valg\\b",
+    "valget",
+    "*valget",
+    "måling",
+    "meningsmåling",
+    "regjeringen",
+    "regjeringa",
+    "statsråd",
+    "statsminister",
+    "støre",
+    "listhaug",
+    "koalisjon",
+    "samarbeid",
+    "mistillit",
+    "opposisjon",
+    "budsjettforlik",
+    "budsjettforhandling",
+    "budsjettpartiene",
+    "*budsjettavtal"
+   ]
+  },
+  {
    "id": "finans",
-   "navn": "Finans, skatt og budsjett",
+   "navn": "Statsbudsjett og finanspolitikk",
    "kategori": "okonomi",
-   "komite": "FINANS",
    "ord": [
     "statsbudsjett",
     "*budsjett",
+    "revidert",
+    "nysaldering",
+    "handlingsregel",
+    "finanspolitikk",
+    "oljepengebruk",
+    "oljefond",
+    "pensjonsfond",
+    "rente",
+    "norges bank",
+    "inflasjon",
+    "prisvekst"
+   ],
+   "komite": "FINANS"
+  },
+  {
+   "id": "skatt",
+   "navn": "Skatter og avgifter",
+   "kategori": "okonomi",
+   "ord": [
     "skatt",
     "*skatt",
     "avgift",
     "*avgift",
     "moms",
-    "oljefond",
-    "handlingsregel",
-    "finanspolitikk",
-    "rente",
-    "norges bank",
-    "pensjonsfond",
+    "formuesskatt",
+    "eiendomsskatt",
+    "arbeidsgiveravgift",
+    "grunnrente",
+    "toll",
+    "skatteetaten"
+   ]
+  },
+  {
+   "id": "finansmarked",
+   "navn": "Bank, finans og pensjonsfond",
+   "kategori": "okonomi",
+   "ord": [
     "bank",
-    "finans",
-    "revidert"
+    "*bank",
+    "finanstilsyn",
+    "forsikring",
+    "bolig\\S*lån",
+    "kreditt",
+    "finansmarked",
+    "verdipapir",
+    "børs"
    ]
   },
   {
    "id": "naering",
-   "navn": "Næring, fiskeri og handel",
-   "kategori": "okonomi",
-   "komite": "NÆRING",
+   "navn": "Næringspolitikk og industri",
+   "kategori": "naering",
    "ord": [
     "næring",
     "*næring",
     "industri",
     "bedrift",
+    "konkurranse",
+    "reiseliv",
+    "eksport",
+    "handel",
+    "statlig eierskap",
+    "eierskap",
+    "gründer",
+    "innovasjon norge"
+   ],
+   "komite": "NÆRING"
+  },
+  {
+   "id": "fiskeri",
+   "navn": "Fiskeri, havbruk og sjømat",
+   "kategori": "naering",
+   "ord": [
     "fiskeri",
+    "*fiskeri",
     "havbruk",
     "oppdrett",
     "sjømat",
+    "laks",
+    "kvote",
+    "*kvote",
+    "fiskeflåte",
     "skipsfart",
-    "eksport",
-    "handel",
-    "konkurranse",
-    "reiseliv",
+    "maritim",
+    "rederi",
+    "verft"
+   ]
+  },
+  {
+   "id": "landbruk",
+   "navn": "Landbruk og mat",
+   "kategori": "naering",
+   "ord": [
     "landbruk",
+    "*landbruk",
     "bonde",
     "*bonde",
     "jordbruk",
-    "matpris"
+    "jordbruksoppgjør",
+    "matpris",
+    "*matpris",
+    "mattilsyn",
+    "skogbruk",
+    "reindrift",
+    "dyrevelferd"
    ]
   },
   {
    "id": "arbeid",
-   "navn": "Arbeid, trygd og pensjon",
-   "kategori": "okonomi",
-   "komite": "ARBSOS",
+   "navn": "Arbeidsliv",
+   "kategori": "arbeid",
    "ord": [
     "arbeidsliv",
     "arbeidsmiljø",
     "*arbeidsledig",
+    "sysselsetting",
+    "lønnsoppgjør",
+    "streik",
+    "fagforening",
+    "sosial dumping",
+    "innleie",
+    "arbeidstilsyn",
+    "tariff"
+   ],
+   "komite": "ARBSOS"
+  },
+  {
+   "id": "trygd",
+   "navn": "Nav, trygd og pensjon",
+   "kategori": "arbeid",
+   "ord": [
     "nav\\b",
     "trygd",
     "*trygd",
@@ -91,113 +259,223 @@
     "pensjon",
     "*pensjon",
     "sykelønn",
-    "lønnsoppgjør",
-    "streik",
-    "fagforening",
+    "sykefravær",
+    "sosialhjelp",
+    "dagpenger",
+    "aap\\b",
+    "arbeidsavklaring"
+   ]
+  },
+  {
+   "id": "innvandring",
+   "navn": "Innvandring og integrering",
+   "kategori": "arbeid",
+   "ord": [
     "innvandring",
+    "*innvandring",
     "integrering",
     "asyl",
+    "*asyl",
     "flyktning",
-    "sosialhjelp"
+    "*flyktning",
+    "udi\\b",
+    "utvisning",
+    "statsborgerskap",
+    "introduksjonsprogram"
    ]
   },
   {
    "id": "helse",
-   "navn": "Helse og omsorg",
-   "kategori": "velferd",
-   "komite": "HELSEOMS",
+   "navn": "Sykehus og helsetjenester",
+   "kategori": "helse",
    "ord": [
     "helse",
     "*helse",
     "sykehus",
     "*sykehus",
+    "helseforetak",
     "fastlege",
-    "legemiddel",
-    "eldreomsorg",
-    "sykehjem",
-    "psykisk",
-    "rus",
+    "legevakt",
     "pasient",
     "*pasient",
-    "folkehelse"
+    "ventetid",
+    "legemiddel"
+   ],
+   "komite": "HELSEOMS"
+  },
+  {
+   "id": "omsorg",
+   "navn": "Eldreomsorg og kommunehelse",
+   "kategori": "helse",
+   "ord": [
+    "eldreomsorg",
+    "eldre",
+    "sykehjem",
+    "hjemmetjeneste",
+    "omsorg",
+    "*omsorg",
+    "pleie"
+   ]
+  },
+  {
+   "id": "psykisk",
+   "navn": "Psykisk helse og rus",
+   "kategori": "helse",
+   "ord": [
+    "psykisk",
+    "*psykisk",
+    "rus",
+    "*rus",
+    "narkotika",
+    "avhengighet",
+    "selvmord"
    ]
   },
   {
    "id": "utdanning",
-   "navn": "Utdanning og forskning",
-   "kategori": "velferd",
-   "komite": "UFO",
+   "navn": "Skole og barnehage",
+   "kategori": "utdanning",
    "ord": [
     "skole",
     "*skole",
     "barnehage",
     "*barnehage",
     "lærer",
+    "*lærer",
     "elev",
+    "*elev",
+    "grunnskole",
+    "videregående",
+    "fraværsgrense",
+    "mobbing"
+   ],
+   "komite": "UFO"
+  },
+  {
+   "id": "hoyere",
+   "navn": "Høyere utdanning og forskning",
+   "kategori": "utdanning",
+   "ord": [
     "student",
+    "*student",
     "universitet",
     "høyskole",
     "høgskule",
     "forskning",
     "*forskning",
-    "utdanning",
-    "*utdanning",
-    "fagskole"
+    "fagskole",
+    "studiestøtte",
+    "lånekassen"
    ]
   },
   {
    "id": "familie",
-   "navn": "Familie, kultur og likestilling",
-   "kategori": "velferd",
-   "komite": "FAMKULT",
+   "navn": "Barn, familie og barnevern",
+   "kategori": "familie",
    "ord": [
     "barnevern",
+    "*barnevern",
     "familie",
     "*familie",
+    "barnetrygd",
+    "kontantstøtte",
+    "foreldrepermisjon",
+    "foreldrepenger",
+    "forbruker"
+   ],
+   "komite": "FAMKULT"
+  },
+  {
+   "id": "kultur",
+   "navn": "Kultur, idrett og medier",
+   "kategori": "familie",
+   "ord": [
     "kultur",
     "*kultur",
     "idrett",
     "frivillig",
-    "likestilling",
-    "diskriminering",
     "mediestøtte",
     "nrk\\b",
+    "pressestøtte",
+    "kunstner",
+    "museum",
     "tro og livssyn",
     "kirke",
-    "barnetrygd",
-    "kontantstøtte",
-    "forbruker"
+    "*kirke"
+   ]
+  },
+  {
+   "id": "likestilling",
+   "navn": "Likestilling og diskriminering",
+   "kategori": "familie",
+   "ord": [
+    "likestilling",
+    "*likestilling",
+    "diskriminering",
+    "rasisme",
+    "skeiv",
+    "lhbt",
+    "*lhbt",
+    "kvinne",
+    "abort"
    ]
   },
   {
    "id": "kommunal",
-   "navn": "Kommune, bolig og forvaltning",
-   "kategori": "velferd",
-   "komite": "KOMMFORV",
+   "navn": "Kommuneøkonomi og distrikt",
+   "kategori": "kommunal",
    "ord": [
     "kommune",
     "*kommune",
     "fylkeskommune",
     "distrikt",
     "*distrikt",
+    "inntektssystem",
+    "rammetilskudd",
+    "kommunesammenslåing",
+    "sentralisering"
+   ],
+   "komite": "KOMMFORV"
+  },
+  {
+   "id": "bolig",
+   "navn": "Bolig og plan",
+   "kategori": "kommunal",
+   "ord": [
     "bolig",
     "*bolig",
     "husbanken",
+    "husleie",
     "plan- og bygning",
-    "valgloven",
+    "byggesak",
+    "utbygging",
+    "eiendom"
+   ]
+  },
+  {
+   "id": "forvaltning",
+   "navn": "Statlig forvaltning og digitalisering",
+   "kategori": "kommunal",
+   "ord": [
     "forvaltning",
     "digitalisering",
     "*digitalisering",
     "statlig arbeidsplass",
+    "byråkrati",
+    "statsansatt",
+    "kunstig intelligens",
+    "\\bki\\b",
+    "personvern",
     "sametinget",
-    "samisk"
+    "samisk",
+    "valgloven",
+    "valg\\b"
    ]
   },
   {
    "id": "energi",
-   "navn": "Energi, klima og miljø",
-   "kategori": "klima",
-   "komite": "ENERGI",
+   "navn": "Kraft og strøm",
+   "kategori": "energi",
    "ord": [
     "energi",
     "*energi",
@@ -207,27 +485,54 @@
     "*kraft",
     "vindkraft",
     "havvind",
+    "solkraft",
+    "kraftlinje",
+    "nettleie",
+    "statnett"
+   ],
+   "komite": "ENERGI"
+  },
+  {
+   "id": "petroleum",
+   "navn": "Olje og gass",
+   "kategori": "energi",
+   "ord": [
     "olje",
     "*olje",
     "gass",
+    "*gass",
     "petroleum",
+    "sokkel",
+    "equinor",
+    "oljeskatt",
+    "elektrifisering"
+   ]
+  },
+  {
+   "id": "klima",
+   "navn": "Klima og miljø",
+   "kategori": "energi",
+   "ord": [
     "klima",
     "*klima",
     "utslipp",
+    "*utslipp",
     "miljø",
     "*miljø",
     "natur",
     "*natur",
     "vern",
+    "*vern",
     "ulv",
-    "rovdyr"
+    "rovdyr",
+    "forurensning",
+    "sirkulær"
    ]
   },
   {
    "id": "samferdsel",
-   "navn": "Samferdsel og infrastruktur",
-   "kategori": "klima",
-   "komite": "SAM",
+   "navn": "Vei, bane og kollektiv",
+   "kategori": "samferdsel",
    "ord": [
     "samferdsel",
     "vei",
@@ -237,74 +542,150 @@
     "tog",
     "bane nor",
     "nye veier",
-    "luftfart",
-    "flyplass",
-    "lufthavn",
-    "ferje",
     "kollektiv",
     "bompeng",
     "nasjonal transportplan",
     "ntp\\b",
+    "ferje",
+    "*ferje"
+   ],
+   "komite": "SAM"
+  },
+  {
+   "id": "luftfart",
+   "navn": "Luftfart og post",
+   "kategori": "samferdsel",
+   "ord": [
+    "luftfart",
+    "flyplass",
+    "lufthavn",
+    "avinor",
+    "fly\\b",
     "post",
+    "posten"
+   ]
+  },
+  {
+   "id": "ekom",
+   "navn": "Bredbånd og ekom",
+   "kategori": "samferdsel",
+   "ord": [
     "bredbånd",
-    "ekom"
+    "ekom",
+    "mobilnett",
+    "*mobilnett",
+    "fiber",
+    "nkom",
+    "telenor"
    ]
   },
   {
    "id": "justis",
-   "navn": "Justis og beredskap",
-   "kategori": "stat",
-   "komite": "JUSTIS",
+   "navn": "Politi og kriminalitet",
+   "kategori": "justis",
    "ord": [
     "politi",
     "*politi",
-    "domstol",
+    "kriminalitet",
+    "*kriminalitet",
     "straff",
     "*straff",
     "fengsel",
-    "kriminalitet",
-    "justis",
+    "kriminalomsorg",
+    "vold",
+    "gjeng",
+    "narkotikakriminalitet"
+   ],
+   "komite": "JUSTIS"
+  },
+  {
+   "id": "domstol",
+   "navn": "Domstoler og rettssikkerhet",
+   "kategori": "justis",
+   "ord": [
+    "domstol",
+    "*domstol",
+    "rettssikkerhet",
+    "advokat",
+    "rettshjelp",
+    "påtale",
+    "lagmannsrett",
+    "tingrett"
+   ]
+  },
+  {
+   "id": "beredskap",
+   "navn": "Beredskap og samfunnssikkerhet",
+   "kategori": "justis",
+   "ord": [
     "beredskap",
     "*beredskap",
     "brann",
     "redning",
     "terror",
     "nødnett",
-    "advokat",
-    "rettshjelp"
+    "sivilforsvar",
+    "dsb\\b",
+    "samfunnssikkerhet",
+    "cyber",
+    "digital sikkerhet",
+    "nsm\\b"
    ]
   },
   {
    "id": "utenriks",
-   "navn": "Utenriks og forsvar",
-   "kategori": "stat",
-   "komite": "UFK",
+   "navn": "Utenrikspolitikk og EU/EØS",
+   "kategori": "utenriks",
+   "ord": [
+    "utenriks",
+    "*utenriks",
+    "eu\\b",
+    "eøs",
+    "\\beøs",
+    "ukraina",
+    "russland",
+    "israel",
+    "gaza",
+    "sanksjon",
+    "tollsats",
+    "kina",
+    "usa\\b",
+    "fn\\b"
+   ],
+   "komite": "UFK"
+  },
+  {
+   "id": "forsvar",
+   "navn": "Forsvar og sikkerhet",
+   "kategori": "utenriks",
    "ord": [
     "forsvar",
     "*forsvar",
     "nato",
     "militær",
-    "ukraina",
-    "russland",
-    "israel",
-    "gaza",
-    "eu\\b",
-    "eøs",
+    "totalforsvar",
+    "heimevern",
+    "verneplikt",
+    "langtidsplan"
+   ]
+  },
+  {
+   "id": "bistand",
+   "navn": "Bistand og utvikling",
+   "kategori": "utenriks",
+   "ord": [
     "bistand",
-    "utenriks",
-    "*utenriks",
-    "sanksjon",
-    "tollsats",
-    "kina",
-    "usa\\b",
-    "totalforsvar"
+    "*bistand",
+    "utviklingshjelp",
+    "nødhjelp",
+    "norad",
+    "humanitær"
    ]
   },
   {
    "id": "kontroll",
    "navn": "Kontroll og konstitusjon",
-   "kategori": "stat",
-   "komite": "KONTROLL",
+   "kategori": "kontroll",
    "ord": [
     "riksrevisjon",
     "grunnlov",
@@ -316,8 +697,10 @@
     "sivilombud",
     "stortingets kontroll",
     "habilitet",
-    "mistillit"
-   ]
+    "mistillit",
+    "riksrett"
+   ],
+   "komite": "KONTROLL"
   }
  ],
  "storEndring": {
