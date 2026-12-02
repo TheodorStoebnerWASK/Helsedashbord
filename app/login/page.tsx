@@ -20,7 +20,7 @@ export default function Login() {
             e.preventDefault();
             setJobber(true);
             setFeil('');
-            const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pw }) });
+            const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pw, til }) });
             if (r.ok) location.href = (await r.json()).sti || '/';
             else { setFeil(r.status === 503 ? 'Passordet er ikke satt opp ennå (miljøvariablene i Vercel).' : 'Feil passord.'); setJobber(false); }
           }}
