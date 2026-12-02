@@ -1580,5 +1580,21 @@
   "dato": "2026-11-18T14:00:00.000Z",
   "type": "Rapport",
   "feed": "Dokument"
+ },
+ "3195315": {
+  "tittel": "Høring - endringer i jernbaneloven m.fl. (sikkerhetsbestemmelser)",
+  "beskrivelse": "Samferdselsdepartementet sender med dette på høring et forslag til endringer i jernbaneloven, jernbaneundersøkelsesloven og COTIF-loven. Disse lovendringene skal tilrettelegge for å styrke det forebyggende sikkerhetsarbeidet på jernbanen.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-endringer-i-jernbaneloven-m.fl.-sikkerhetsbestemmelser/id3195315/",
+  "dato": "2026-12-02T09:00:26.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3195457": {
+  "tittel": "Vil styrke jernbanesikkerheten",
+  "beskrivelse": "Samferdselsdepartementet har sendt et forslag på høring om endringer i jernbaneloven, jernbaneundersøkelsesloven og COTIF-loven. Forslaget går særlig ut på å styrke sikkerhetsbestemmelsene i jernbanelovgivningen, i tillegg til å sikre en ryddig prosess rundt fjerning av usikrede planoverganger.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/vil-styrke-jernbanesikkerheten/id3195457/",
+  "dato": "2026-12-02T09:00:25.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
