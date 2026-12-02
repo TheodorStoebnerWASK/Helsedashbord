@@ -43,7 +43,7 @@ export function MarkedSektor({ visning = 'selskaper' }: { visning?: 'selskaper' 
 function Selskaper({ data }: { data: Data }) {
   const { katFarge } = useData();
   const { data: kunder } = useKunder();
-  const [kat, setKat] = useHusk(`${S().id}.marked.kategori`, data.kategorier[0]?.id || '');
+  const [kat, setKat] = useHusk(`${S().id}.marked.kat`, data.kategorier[0]?.id || '');
   const [under, setUnder] = useState('');
   const [sort, setSort] = useHusk<Sort>(`${S().id}.marked.sort`, 'omsetning');
   const [eier, setEier] = useHusk(`${S().id}.marked.eier`, '');

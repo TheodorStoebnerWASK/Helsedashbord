@@ -2,6 +2,29 @@
  "_kommentar": "Selskapene i markedslisten for dette dashbordet. Bare offentlige fakta; vinkler, merknader, status og kontaktpersoner lagres privat. Bare selskaper med norsk organisasjonsnummer (orgnr) er med; tallene hentes fra Brønnøysund. Rediger fritt. Et selskap står bare i én av listene (maritim eller kritisk infrastruktur).",
  "kategorier": [
   {
+   "id": "havbruk-sjomat",
+   "navn": "Havbruk, fiskeri og sjømat",
+   "om": "Lakseoppdrett, landbasert oppdrett, fiskeri, sjømatindustri, fôr og fiskehelse, og organisasjonene rundt.",
+   "vinkler": "Grunnrenteskatt på havbruk; trafikklyssystemet og produksjonsområder; lakselus, rømming og fiskevelferd; areal i kystsonen; kvotesystemet og strukturkvoter; eksport og tollbarrierer.",
+   "under": [
+    {
+     "navn": "Oppdrett og landbasert"
+    },
+    {
+     "navn": "Fiskeri og havfiske"
+    },
+    {
+     "navn": "Sjømatindustri og foredling"
+    },
+    {
+     "navn": "Fôr, avl og fiskehelse"
+    },
+    {
+     "navn": "Organisasjoner og salgslag"
+    }
+   ]
+  },
+  {
    "id": "rederier",
    "navn": "Rederier",
    "under": [
@@ -220,29 +243,6 @@
      "navn": "Klynger og forskning",
      "om": "Næringsklynger og forskningsinstitutter.",
      "vinkler": "Klyngeprogrammet; forskningsfinansiering; havromsatsing og regional næringsutvikling."
-    }
-   ]
-  },
-  {
-   "id": "havbruk-sjomat",
-   "navn": "Havbruk, fiskeri og sjømat",
-   "om": "Lakseoppdrett, landbasert oppdrett, fiskeri, sjømatindustri, fôr og fiskehelse, og organisasjonene rundt.",
-   "vinkler": "Grunnrenteskatt på havbruk; trafikklyssystemet og produksjonsområder; lakselus, rømming og fiskevelferd; areal i kystsonen; kvotesystemet og strukturkvoter; eksport og tollbarrierer.",
-   "under": [
-    {
-     "navn": "Oppdrett og landbasert"
-    },
-    {
-     "navn": "Fiskeri og havfiske"
-    },
-    {
-     "navn": "Sjømatindustri og foredling"
-    },
-    {
-     "navn": "Fôr, avl og fiskehelse"
-    },
-    {
-     "navn": "Organisasjoner og salgslag"
     }
    ]
   }

@@ -7,37 +7,105 @@
    "navn": "Kamzy Gunaratnam",
    "rolle": "Samferdselsminister",
    "parti": "A",
-   "statsraad": true,
-   "departement": "Samferdselsdepartementet"
-  },
-  {
-   "navn": "Terje Aasland",
-   "rolle": "Energiminister",
-   "parti": "A",
-   "statsraad": true,
-   "dep": "https://www.regjeringen.no/no/dep/ed/id750/",
-   "departement": "Energidepartementet"
-  },
-  {
-   "navn": "Astri Aas-Hansen",
-   "rolle": "Justis- og beredskapsminister",
-   "parti": "A",
-   "statsraad": true,
-   "dep": "https://www.regjeringen.no/no/dep/jd/id463/",
-   "departement": "Justis- og beredskapsdepartementet"
+   "departement": "Samferdselsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/sd/org/samferdselsminister-kamzy-gunaratnam/id3172387/",
+   "statsraad": true
   },
   {
    "navn": "Jakob Vorren",
    "rolle": "Statssekretær",
    "parti": "A",
-   "departement": "Samferdselsdepartementet"
+   "departement": "Samferdselsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/sd/org/politisk_ledelse/statssekretar-jakob-vorren/id3145651/"
   },
   {
    "navn": "Marianne Wilhelmsen",
    "rolle": "Statssekretær",
    "parti": "A",
-   "fra": "2026-10-29",
-   "departement": "Samferdselsdepartementet"
+   "departement": "Samferdselsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/sd/org/politisk_ledelse/statssekretar-marianne-wilhelmsen/id3186517/",
+   "fra": "2026-10-29"
+  },
+  {
+   "navn": "Fredrik Tiochta Sørlie",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Samferdselsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/sd/org/politisk_ledelse/politisk-radgiver-fredrik-tiochta-sorlie/id3172411/"
+  },
+  {
+   "navn": "Terje Aasland",
+   "rolle": "Energiminister",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "url": "https://www.regjeringen.no/no/dep/ed/org/energiminister-terje-aasland/id2903197/",
+   "statsraad": true,
+   "dep": "https://www.regjeringen.no/no/dep/ed/id750/"
+  },
+  {
+   "navn": "Snorre Erichsen Skjevrak",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "url": "https://www.regjeringen.no/no/dep/ed/org/politisk_ledelse/statssekretar-snorre-erichsen-skjevrak/id3125184/"
+  },
+  {
+   "navn": "Marte Haabeth Grindaker",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "url": "https://www.regjeringen.no/no/dep/ed/org/politisk_ledelse/statssekretar-marte-haabeth-grindaker/id3125191/"
+  },
+  {
+   "navn": "Emilie Bersaas von Essen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "url": "https://www.regjeringen.no/no/dep/ed/org/politisk_ledelse/politisk-radgiver-emilie-bersaas-von-essen/id3158127/"
+  },
+  {
+   "navn": "Astri Aas-Hansen",
+   "rolle": "Justis- og beredskapsminister",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/jd/org/justis-og-beredskapsminister-astri-aas-hansen/id3086325/",
+   "statsraad": true,
+   "dep": "https://www.regjeringen.no/no/dep/jd/id463/"
+  },
+  {
+   "navn": "Kristine Joy Nordenson Kallset",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-kristine-joy-nordenson-kallset/id3086306/"
+  },
+  {
+   "navn": "Joakim Sevrin Tranvåg Øren",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-sevrin-tranvag-joakim-oren/id3086929/"
+  },
+  {
+   "navn": "Ole Martin Stenberg Slyngstadli",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-ole-martin-stenberg-slyngstadli/id3173383/"
+  },
+  {
+   "navn": "Marte Ingul",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-marte-ingul/id3170989/"
+  },
+  {
+   "navn": "Herman Høgby Robertsen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/politisk-radgiver-herman-hogby-robertsen/id3086526/"
   }
  ]
 }

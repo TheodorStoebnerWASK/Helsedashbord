@@ -7,15 +7,73 @@
    "navn": "Cecilie Myrseth",
    "rolle": "Næringsminister",
    "parti": "A",
-   "statsraad": true,
-   "departement": "Nærings- og fiskeridepartementet"
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/naringsminister-cecilie-myrseth/id3035377/",
+   "statsraad": true
   },
   {
    "navn": "Marianne Sivertsen Næss",
    "rolle": "Fiskeri- og havminister",
    "parti": "A",
-   "statsraad": true,
-   "departement": "Nærings- og fiskeridepartementet"
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/fiskeri-og-havminister-marianne-sivertsen-nass/id3035385/",
+   "statsraad": true
+  },
+  {
+   "navn": "Vegard Grøslie Wennesland",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/statssekretar-vegard-groslie-wennesland/id3035400/",
+   "for": "Næringsminister"
+  },
+  {
+   "navn": "Ragnhild Sjoner Syrstad",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/statssekretar-ragnhild-sjoner-syrstad/id3086101/",
+   "for": "Næringsminister"
+  },
+  {
+   "navn": "Sigrid Hagerup Melhuus",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/statssekretar-sigrid-hagerup-melhuus/id3140481/",
+   "for": "Næringsminister"
+  },
+  {
+   "navn": "Erlend Skaug Ingebrigtsen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/politisk-radgiver-erlend-skaug-ingebrigtsen/id3172011/",
+   "for": "Næringsminister"
+  },
+  {
+   "navn": "Kristina Sigurdsdottir Hansen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-fiskeri-og-havministeren/statssekretar-kristina-sigursdottir-hansen/id2879105/",
+   "for": "Fiskeri- og havminister"
+  },
+  {
+   "navn": "Even Tronstad Sagebakken",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-fiskeri-og-havministeren/statssekretar-even-tronstad-sagebakken/id3014839/",
+   "for": "Fiskeri- og havminister"
+  },
+  {
+   "navn": "Nicklas Simonsen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-fiskeri-og-havministeren/politisk-radgiver-nicklas-simonsen/id3000292/",
+   "for": "Fiskeri- og havminister"
   }
  ]
 }

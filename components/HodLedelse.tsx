@@ -38,8 +38,7 @@ export function HodLedelse() {
         : <div className="portrett portrett-tom" aria-hidden="true">{initialer(p.navn)}</div>}
       <div className="medlem-info">
         <span className="rolle">{p.rolle}</span>
-        <strong>{p.navn}</strong>
-        {p.for && <span className="dempet liten-tekst">For {p.for.toLowerCase()}en</span>}
+        <strong>{p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.navn}</a> : p.navn}</strong>
         <span className="dempet liten-tekst"><PartiMerke parti={p.parti} />{p.fra ? ` Tiltrådte ${datoKort(p.fra)}` : ''}</span>
         <span className="medlem-tall">
           {p.statsraad && <><b>{tall[p.navn]?.besvart}</b> {S().sp} besvart · </>}
@@ -50,6 +49,26 @@ export function HodLedelse() {
   );
   const hoyre = <span className="dempet liten-tekst">Sist kontrollert {datoKort(hod.sistKontrollert)}{hod.kilde && <> · <a href={hod.kilde} target="_blank" rel="noreferrer">regjeringen.no</a></>}</span>;
 
+  // Flere statsråder i samme departement (NFD): hver statsråd med sine statssekretærer og rådgivere
+  const statsrader = hod.personer.filter((p) => p.statsraad);
+  if (!flere && statsrader.length > 1 && hod.personer.some((p) => p.for)) {
+    return (
+      <Seksjon tittel={`Politisk ledelse i ${S().dep}`} hoyre={hoyre}>
+        {statsrader.map((sr) => {
+          const under = hod.personer.filter((p) => !p.statsraad && p.for === sr.rolle);
+          return (
+            <div key={sr.navn} className="ledelse-dep">
+              <h3 className="liten-overskrift">{sr.rolle} <span className="dempet">({under.length + 1})</span></h3>
+              <div className="ledelse">{[sr, ...under].map(kort)}</div>
+            </div>
+          );
+        })}
+        {hod.personer.some((p) => !p.statsraad && !statsrader.some((sr) => sr.rolle === p.for)) && (
+          <div className="ledelse ledelse-andre">{hod.personer.filter((p) => !p.statsraad && !statsrader.some((sr) => sr.rolle === p.for)).map(kort)}</div>
+        )}
+      </Seksjon>
+    );
+  }
   if (!flere) {
     const st = hod.personer.filter((p) => p.statsraad);
     const andre = hod.personer.filter((p) => !p.statsraad);
@@ -61,7 +80,7 @@ export function HodLedelse() {
     );
   }
   return (
-    <Seksjon tittel="Politisk ledelse" hoyre={hoyre}>
+    <Seksjon tittel={`Politisk ledelse (${hod.personer.length})`} hoyre={hoyre}>
       {departementer.map((d) => {
         const p = hod.personer.filter((x) => (x.departement || S().dep) === d);
         return (
