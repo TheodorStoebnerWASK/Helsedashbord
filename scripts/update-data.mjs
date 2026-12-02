@@ -401,6 +401,21 @@ try {
 } catch (e) { logg(`ADVARSEL: selskaper feilet (${e.message})`); }
 }
 
+// ---------- Marked for maritim og kritisk: tall fra Brønnøysund for selskapene i config/<sektor>/selskaper.json ----------
+if (!ER_HELSE) {
+  const markedFil = DATA + 'marked.json';
+  try {
+    const cfg = await lesJson(ROT + 'config/' + SEKTOR + '/selskaper.json', { kategorier: [], selskaper: [] });
+    const gammel = await lesJson(markedFil, { selskaper: [] });
+    const cache = Object.fromEntries((gammel.selskaper || []).map((s) => [s.id, s]));
+    const med = cfg.selskaper.filter((s) => s.orgnr);
+    const hentet = await hentSelskaper({ sektorer: [{ id: '', selskaper: med }] }, cache, { rot: ROT, logg, logoer: false, nokkel: (s) => s.id });
+    const FELT = ['id', 'orgnr', 'offisieltNavn', 'ansatte', 'form', 'bransje', 'kommune', 'stiftet', 'hjemmeside', 'slettet', 'ledelse', 'regnskap', 'omsetningNok'];
+    const selskaper = hentet.map((x) => Object.fromEntries(FELT.filter((f) => x[f] != null).map((f) => [f, x[f]])));
+    await writeFile(markedFil, JSON.stringify({ oppdatert: new Date().toISOString(), selskaper }));
+  } catch (e) { logg(`ADVARSEL: selskaper feilet (${e.message})`); }
+}
+
 // ---------- Anbud (WA Kritisk infrastruktur): kommunikasjon og rådgivning fra offentlige oppdragsgivere ----------
 if (SEKTOR === 'kritisk') {
   try { await writeFile(DATA + 'anbud.json', JSON.stringify(await hentAnbud({ logg }))); }

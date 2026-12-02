@@ -186,32 +186,8 @@
   },
   {
    "id": "samferdsel-sjo-kystfart-og-havner",
-   "navn": "Samferdsel: sjø, kystfart og havner",
+   "navn": "Samferdsel: gods og logistikk",
    "under": [
-    {
-     "navn": "Havner: Østlandet"
-    },
-    {
-     "navn": "Havner: Sørlandet"
-    },
-    {
-     "navn": "Havner: Vestlandet"
-    },
-    {
-     "navn": "Havner: Midt-Norge"
-    },
-    {
-     "navn": "Havner: Nord-Norge og Svalbard"
-    },
-    {
-     "navn": "Havner: forsyningsbaser og terminaloperatører"
-    },
-    {
-     "navn": "Havner: bransjeforening"
-    },
-    {
-     "navn": "Ferjer, hurtigbåt og kystrute"
-    },
     {
      "navn": "Godstransport og logistikk"
     },
@@ -219,7 +195,7 @@
      "navn": "Bransjeorganisasjoner"
     }
    ],
-   "om": "Havner etter landsdel, forsyningsbaser, ferje/hurtigbåt, kystrute, gods",
+   "om": "Godstransport og logistikk. Havner, ferjer og kystrute ligger i WA Maritim.",
    "vinkler": "Ferjeanbud og nullutslipp, havnestruktur, kystruteavtalen, gods fra vei til sjø",
    "myndigheter": "Samferdselsdepartementet, Kystverket (også statlige fiskerihavner), Sjøfartsdirektoratet, fylkeskommunene, havnekommunene"
   },
@@ -278,6 +254,7 @@
  "selskaper": [
   {
    "navn": "Statkraft",
+   "orgnr": "987059699",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Statlig",
@@ -286,6 +263,7 @@
   },
   {
    "navn": "Hafslund",
+   "orgnr": "920596509",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -294,6 +272,7 @@
   },
   {
    "navn": "Eviny",
+   "orgnr": "880309102",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Blandet offentlig/privat",
@@ -302,6 +281,7 @@
   },
   {
    "navn": "Lyse",
+   "orgnr": "980001482",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -310,6 +290,7 @@
   },
   {
    "navn": "Å Energi",
+   "orgnr": "981952324",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -318,6 +299,7 @@
   },
   {
    "navn": "Aneo",
+   "orgnr": "828987712",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Blandet offentlig/privat",
@@ -326,6 +308,7 @@
   },
   {
    "navn": "Eidsiva Energi",
+   "orgnr": "983424082",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -334,6 +317,7 @@
   },
   {
    "navn": "NTE",
+   "orgnr": "897051982",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -342,6 +326,7 @@
   },
   {
    "navn": "Skagerak Energi",
+   "orgnr": "980495302",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Blandet offentlig/privat",
@@ -350,6 +335,7 @@
   },
   {
    "navn": "Norsk Hydro (Hydro Energi/Rein)",
+   "orgnr": "914778271",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Børsnotert",
@@ -358,6 +344,7 @@
   },
   {
    "navn": "Østfold Energi",
+   "orgnr": "879904412",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -366,6 +353,7 @@
   },
   {
    "navn": "Sognekraft",
+   "orgnr": "925904937",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -374,6 +362,7 @@
   },
   {
    "navn": "Nordkraft",
+   "orgnr": "986947884",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -382,6 +371,7 @@
   },
   {
    "navn": "Helgeland Kraft",
+   "orgnr": "917206813",
    "kategori": "energi-kraftproduksjon",
    "under": "Vannkraft og integrerte energikonsern",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -398,6 +388,7 @@
   },
   {
    "navn": "Fred. Olsen Seawind / Renewables",
+   "orgnr": "827459232",
    "kategori": "energi-kraftproduksjon",
    "under": "Vind- og havvind",
    "eierskap": "Privat (norsk)",
@@ -406,6 +397,7 @@
   },
   {
    "navn": "Deep Wind Offshore",
+   "orgnr": "925544590",
    "kategori": "energi-kraftproduksjon",
    "under": "Vind- og havvind",
    "eierskap": "Privat (norsk)",
@@ -414,6 +406,7 @@
   },
   {
    "navn": "Norsk Vind",
+   "orgnr": "987621370",
    "kategori": "energi-kraftproduksjon",
    "under": "Vind- og havvind",
    "eierskap": "Privat (norsk)",
@@ -422,6 +415,7 @@
   },
   {
    "navn": "Zephyr",
+   "orgnr": "989649825",
    "kategori": "energi-kraftproduksjon",
    "under": "Vind- og havvind",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -430,6 +424,7 @@
   },
   {
    "navn": "Norsk Kjernekraft",
+   "orgnr": "929625021",
    "kategori": "energi-kraftproduksjon",
    "under": "Kjernekraft og ny kraftteknologi",
    "eierskap": "Privat (norsk)",
@@ -438,6 +433,7 @@
   },
   {
    "navn": "Institutt for energiteknikk (IFE)",
+   "orgnr": "959432538",
    "kategori": "energi-kraftproduksjon",
    "under": "Kjernekraft og ny kraftteknologi",
    "eierskap": "Organisasjon",
@@ -446,6 +442,7 @@
   },
   {
    "navn": "Hafslund Celsio",
+   "orgnr": "977296919",
    "kategori": "energi-kraftproduksjon",
    "under": "Fjernvarme og termisk energi",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -462,6 +459,7 @@
   },
   {
    "navn": "Kvitebjørn Varme",
+   "orgnr": "979899114",
    "kategori": "energi-kraftproduksjon",
    "under": "Fjernvarme og termisk energi",
    "eierskap": "Privat (norsk)",
@@ -486,6 +484,7 @@
   },
   {
    "navn": "Statnett",
+   "orgnr": "962986633",
    "kategori": "energi-stromnett",
    "under": "Transmisjon, systemdrift og kraftmarked",
    "eierskap": "Statlig",
@@ -494,6 +493,7 @@
   },
   {
    "navn": "Elhub",
+   "orgnr": "915925529",
    "kategori": "energi-stromnett",
    "under": "Transmisjon, systemdrift og kraftmarked",
    "eierskap": "Statlig",
@@ -502,6 +502,7 @@
   },
   {
    "navn": "Nord Pool",
+   "orgnr": "919585099",
    "kategori": "energi-stromnett",
    "under": "Transmisjon, systemdrift og kraftmarked",
    "eierskap": "Privat (utenlandsk)",
@@ -510,6 +511,7 @@
   },
   {
    "navn": "Elvia",
+   "orgnr": "980489698",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -518,6 +520,7 @@
   },
   {
    "navn": "Glitre Nett",
+   "orgnr": "982974011",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -526,6 +529,7 @@
   },
   {
    "navn": "BKK (BKK Nett)",
+   "orgnr": "976944801",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Blandet offentlig/privat",
@@ -534,6 +538,7 @@
   },
   {
    "navn": "Tensio",
+   "orgnr": "922828172",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -542,6 +547,7 @@
   },
   {
    "navn": "Lede",
+   "orgnr": "979422679",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Blandet offentlig/privat",
@@ -550,6 +556,7 @@
   },
   {
    "navn": "Lnett",
+   "orgnr": "980038408",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -566,6 +573,7 @@
   },
   {
    "navn": "Fagne",
+   "orgnr": "915635857",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -582,6 +590,7 @@
   },
   {
    "navn": "Linja",
+   "orgnr": "912631532",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -590,6 +599,7 @@
   },
   {
    "navn": "Arva",
+   "orgnr": "979151950",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -598,6 +608,7 @@
   },
   {
    "navn": "Elmea",
+   "orgnr": "986347801",
    "kategori": "energi-stromnett",
    "under": "Distribusjons- og regionalnett",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -606,6 +617,7 @@
   },
   {
    "navn": "Nexans Norway",
+   "orgnr": "981122607",
    "kategori": "energi-stromnett",
    "under": "Nettentreprenører og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -614,6 +626,7 @@
   },
   {
    "navn": "Hitachi Energy Norge",
+   "orgnr": "921186061",
    "kategori": "energi-stromnett",
    "under": "Nettentreprenører og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -622,6 +635,7 @@
   },
   {
    "navn": "Netel Norge (Nett-Tjenester)",
+   "orgnr": "983096514",
    "kategori": "energi-stromnett",
    "under": "Nettentreprenører og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -630,6 +644,7 @@
   },
   {
    "navn": "Eltel Networks",
+   "orgnr": "912955915",
    "kategori": "energi-stromnett",
    "under": "Nettentreprenører og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -646,6 +661,7 @@
   },
   {
    "navn": "Gassco",
+   "orgnr": "983452841",
    "kategori": "energi-gass-co2-og-hydrogen",
    "under": "Gass- og petroleumsinfrastruktur",
    "eierskap": "Statlig",
@@ -654,6 +670,7 @@
   },
   {
    "navn": "Equinor",
+   "orgnr": "923609016",
    "kategori": "energi-gass-co2-og-hydrogen",
    "under": "Gass- og petroleumsinfrastruktur",
    "eierskap": "Børsnotert",
@@ -662,6 +679,7 @@
   },
   {
    "navn": "Petoro",
+   "orgnr": "983382355",
    "kategori": "energi-gass-co2-og-hydrogen",
    "under": "Gass- og petroleumsinfrastruktur",
    "eierskap": "Statlig",
@@ -670,6 +688,7 @@
   },
   {
    "navn": "Northern Lights",
+   "orgnr": "983535682",
    "kategori": "energi-gass-co2-og-hydrogen",
    "under": "CO₂-håndtering (CCS)",
    "eierskap": "Privat (utenlandsk)",
@@ -678,6 +697,7 @@
   },
   {
    "navn": "Gassnova",
+   "orgnr": "991627626",
    "kategori": "energi-gass-co2-og-hydrogen",
    "under": "CO₂-håndtering (CCS)",
    "eierskap": "Statlig",
@@ -686,6 +706,7 @@
   },
   {
    "navn": "Telenor Norge",
+   "orgnr": "976967631",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Børsnotert",
@@ -694,6 +715,7 @@
   },
   {
    "navn": "Telia Norge",
+   "orgnr": "981929055",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Privat (utenlandsk)",
@@ -702,6 +724,7 @@
   },
   {
    "navn": "Ice",
+   "orgnr": "931929798",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -718,6 +741,7 @@
   },
   {
    "navn": "Altibox",
+   "orgnr": "932212552",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Mobil- og bredbåndsoperatører",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -734,6 +758,7 @@
   },
   {
    "navn": "Globalconnect",
+   "orgnr": "890164072",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Fiber, stamnett og sjøkabler",
    "eierskap": "Privat (utenlandsk)",
@@ -742,6 +767,7 @@
   },
   {
    "navn": "Bulk Infrastructure (fiber)",
+   "orgnr": "922949891",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Fiber, stamnett og sjøkabler",
    "eierskap": "Privat (norsk)",
@@ -750,6 +776,7 @@
   },
   {
    "navn": "Tampnet",
+   "orgnr": "983991742",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Fiber, stamnett og sjøkabler",
    "eierskap": "Privat (norsk)",
@@ -758,6 +785,7 @@
   },
   {
    "navn": "Eidsiva Digital",
+   "orgnr": "880258222",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Fiber, stamnett og sjøkabler",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -766,6 +794,7 @@
   },
   {
    "navn": "Space Norway",
+   "orgnr": "975963233",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Satellitt og rom",
    "eierskap": "Statlig",
@@ -774,6 +803,7 @@
   },
   {
    "navn": "KSAT: Kongsberg Satellite Services",
+   "orgnr": "984079125",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Satellitt og rom",
    "eierskap": "Blandet offentlig/privat",
@@ -782,6 +812,7 @@
   },
   {
    "navn": "Andøya Space",
+   "orgnr": "979122721",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Satellitt og rom",
    "eierskap": "Blandet offentlig/privat",
@@ -790,6 +821,7 @@
   },
   {
    "navn": "Norsk Helsenett",
+   "orgnr": "994598759",
    "kategori": "digital-infrastruktur-nettverk",
    "under": "Sektornett",
    "eierskap": "Statlig",
@@ -806,6 +838,7 @@
   },
   {
    "navn": "Green Mountain",
+   "orgnr": "994989391",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Privat (utenlandsk)",
@@ -814,6 +847,7 @@
   },
   {
    "navn": "Bulk Infrastructure",
+   "orgnr": "922949891",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Privat (norsk)",
@@ -822,6 +856,7 @@
   },
   {
    "navn": "Stack Infrastructure",
+   "orgnr": "932597187",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Privat (utenlandsk)",
@@ -830,6 +865,7 @@
   },
   {
    "navn": "Lefdal Mine Datacenter",
+   "orgnr": "911599252",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Privat (norsk)",
@@ -838,6 +874,7 @@
   },
   {
    "navn": "AQ Compute",
+   "orgnr": "928612449",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Privat (norsk)",
@@ -854,6 +891,7 @@
   },
   {
    "navn": "Skygard",
+   "orgnr": "930086339",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Kommersielle datasenteroperatører (colocation)",
    "eierskap": "Blandet offentlig/privat",
@@ -862,6 +900,7 @@
   },
   {
    "navn": "Stargate Norway",
+   "orgnr": "930477206",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "AI- og hyperscale-prosjekter",
    "eierskap": "Privat (norsk)",
@@ -870,6 +909,7 @@
   },
   {
    "navn": "Microsoft Norge (Azure-regioner)",
+   "orgnr": "957485030",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Hyperscalere og skyleverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -878,6 +918,7 @@
   },
   {
    "navn": "Google Norge",
+   "orgnr": "988588261",
    "kategori": "digital-infrastruktur-datasentre",
    "under": "Hyperscalere og skyleverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -894,6 +935,7 @@
   },
   {
    "navn": "IVAR IKS",
+   "orgnr": "871035032",
    "kategori": "vann-og-avlop",
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
@@ -902,6 +944,7 @@
   },
   {
    "navn": "VEAS",
+   "orgnr": "920171400",
    "kategori": "vann-og-avlop",
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
@@ -918,6 +961,7 @@
   },
   {
    "navn": "Nedre Romerike Avløpsselskap (NRA IKS)",
+   "orgnr": "892110972",
    "kategori": "vann-og-avlop",
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
@@ -926,6 +970,7 @@
   },
   {
    "navn": "Glitrevannverket IKS",
+   "orgnr": "971034637",
    "kategori": "vann-og-avlop",
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
@@ -934,6 +979,7 @@
   },
   {
    "navn": "MOVAR IKS",
+   "orgnr": "959272204",
    "kategori": "vann-og-avlop",
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
@@ -942,6 +988,7 @@
   },
   {
    "navn": "Vestfold Vann IKS",
+   "orgnr": "962351409",
    "kategori": "vann-og-avlop",
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
@@ -950,6 +997,7 @@
   },
   {
    "navn": "Frevar KF",
+   "orgnr": "979952171",
    "kategori": "vann-og-avlop",
    "under": "Interkommunale VA-selskaper",
    "eierskap": "Interkommunalt (IKS/KF)",
@@ -958,6 +1006,7 @@
   },
   {
    "navn": "Oslo kommune: Vann- og avløpsetaten",
+   "orgnr": "971185589",
    "kategori": "vann-og-avlop",
    "under": "Kommunale VA-etater (store byer)",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -974,6 +1023,7 @@
   },
   {
    "navn": "Trondheim kommune: Kommunalteknikk VA",
+   "orgnr": "942110464",
    "kategori": "vann-og-avlop",
    "under": "Kommunale VA-etater (store byer)",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -982,6 +1032,7 @@
   },
   {
    "navn": "Norconsult",
+   "orgnr": "962392687",
    "kategori": "vann-og-avlop",
    "under": "Rådgivere og leverandører",
    "eierskap": "Børsnotert",
@@ -990,6 +1041,7 @@
   },
   {
    "navn": "Sweco Norge",
+   "orgnr": "967032271",
    "kategori": "vann-og-avlop",
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -998,6 +1050,7 @@
   },
   {
    "navn": "COWI Norge",
+   "orgnr": "979364857",
    "kategori": "vann-og-avlop",
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -1006,6 +1059,7 @@
   },
   {
    "navn": "Multiconsult",
+   "orgnr": "918836519",
    "kategori": "vann-og-avlop",
    "under": "Rådgivere og leverandører",
    "eierskap": "Børsnotert",
@@ -1014,6 +1068,7 @@
   },
   {
    "navn": "Asplan Viak",
+   "orgnr": "910209205",
    "kategori": "vann-og-avlop",
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (norsk)",
@@ -1022,6 +1077,7 @@
   },
   {
    "navn": "Pipelife Norge",
+   "orgnr": "980457575",
    "kategori": "vann-og-avlop",
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -1030,6 +1086,7 @@
   },
   {
    "navn": "Xylem Norge",
+   "orgnr": "918088067",
    "kategori": "vann-og-avlop",
    "under": "Rådgivere og leverandører",
    "eierskap": "Privat (utenlandsk)",
@@ -1038,6 +1095,7 @@
   },
   {
    "navn": "Norsk Vann",
+   "orgnr": "986273026",
    "kategori": "vann-og-avlop",
    "under": "Bransjeorganisasjoner",
    "eierskap": "Organisasjon",
@@ -1054,6 +1112,7 @@
   },
   {
    "navn": "Nye Veier",
+   "orgnr": "915488099",
    "kategori": "samferdsel-vei",
    "under": "Utbyggere og drift",
    "eierskap": "Statlig",
@@ -1062,6 +1121,7 @@
   },
   {
    "navn": "Mesta",
+   "orgnr": "992804440",
    "kategori": "samferdsel-vei",
    "under": "Utbyggere og drift",
    "eierskap": "Statlig",
@@ -1070,6 +1130,7 @@
   },
   {
    "navn": "Veidekke",
+   "orgnr": "917103801",
    "kategori": "samferdsel-vei",
    "under": "Entreprenører (anlegg)",
    "eierskap": "Børsnotert",
@@ -1078,6 +1139,7 @@
   },
   {
    "navn": "AF Gruppen",
+   "orgnr": "938333572",
    "kategori": "samferdsel-vei",
    "under": "Entreprenører (anlegg)",
    "eierskap": "Børsnotert",
@@ -1086,6 +1148,7 @@
   },
   {
    "navn": "Skanska Norge",
+   "orgnr": "943049467",
    "kategori": "samferdsel-vei",
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (utenlandsk)",
@@ -1094,6 +1157,7 @@
   },
   {
    "navn": "Implenia Norge",
+   "orgnr": "980332977",
    "kategori": "samferdsel-vei",
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (utenlandsk)",
@@ -1102,6 +1166,7 @@
   },
   {
    "navn": "PEAB Anlegg",
+   "orgnr": "913502566",
    "kategori": "samferdsel-vei",
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (utenlandsk)",
@@ -1110,6 +1175,7 @@
   },
   {
    "navn": "Hæhre Entreprenør",
+   "orgnr": "986420010",
    "kategori": "samferdsel-vei",
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (norsk)",
@@ -1118,6 +1184,7 @@
   },
   {
    "navn": "Leonhard Nilsen & Sønner (LNS)",
+   "orgnr": "937843771",
    "kategori": "samferdsel-vei",
    "under": "Entreprenører (anlegg)",
    "eierskap": "Privat (norsk)",
@@ -1134,6 +1201,7 @@
   },
   {
    "navn": "Fjellinjen",
+   "orgnr": "941856543",
    "kategori": "samferdsel-vei",
    "under": "Bompenge- og betalingsselskaper",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1142,6 +1210,7 @@
   },
   {
    "navn": "Ferde",
+   "orgnr": "918012745",
    "kategori": "samferdsel-vei",
    "under": "Bompenge- og betalingsselskaper",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1150,6 +1219,7 @@
   },
   {
    "navn": "Vegamot",
+   "orgnr": "935162718",
    "kategori": "samferdsel-vei",
    "under": "Bompenge- og betalingsselskaper",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1158,6 +1228,7 @@
   },
   {
    "navn": "Vegfinans",
+   "orgnr": "983149499",
    "kategori": "samferdsel-vei",
    "under": "Bompenge- og betalingsselskaper",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1166,6 +1237,7 @@
   },
   {
    "navn": "Bompengeselskap Nord",
+   "orgnr": "817919472",
    "kategori": "samferdsel-vei",
    "under": "Bompenge- og betalingsselskaper",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1174,6 +1246,7 @@
   },
   {
    "navn": "Skyttel",
+   "orgnr": "925730289",
    "kategori": "samferdsel-vei",
    "under": "Bompenge- og betalingsselskaper",
    "eierskap": "Privat (norsk)",
@@ -1182,6 +1255,7 @@
   },
   {
    "navn": "Mer",
+   "orgnr": "925882127",
    "kategori": "samferdsel-vei",
    "under": "Lade- og energiinfrastruktur for transport",
    "eierskap": "Statlig",
@@ -1190,6 +1264,7 @@
   },
   {
    "navn": "Recharge",
+   "orgnr": "924205709",
    "kategori": "samferdsel-vei",
    "under": "Lade- og energiinfrastruktur for transport",
    "eierskap": "Privat (utenlandsk)",
@@ -1198,6 +1273,7 @@
   },
   {
    "navn": "Circle K Norge",
+   "orgnr": "914766451",
    "kategori": "samferdsel-vei",
    "under": "Lade- og energiinfrastruktur for transport",
    "eierskap": "Privat (utenlandsk)",
@@ -1206,6 +1282,7 @@
   },
   {
    "navn": "MEF: Maskinentreprenørenes Forbund",
+   "orgnr": "980037541",
    "kategori": "samferdsel-vei",
    "under": "Bransjeorganisasjoner",
    "eierskap": "Organisasjon",
@@ -1214,6 +1291,7 @@
   },
   {
    "navn": "EBA: Entreprenørforeningen Bygg og Anlegg",
+   "orgnr": "971031735",
    "kategori": "samferdsel-vei",
    "under": "Bransjeorganisasjoner",
    "eierskap": "Organisasjon",
@@ -1222,6 +1300,7 @@
   },
   {
    "navn": "OFV: Opplysningsrådet for Veitrafikken",
+   "orgnr": "966416734",
    "kategori": "samferdsel-vei",
    "under": "Bransjeorganisasjoner",
    "eierskap": "Organisasjon",
@@ -1230,6 +1309,7 @@
   },
   {
    "navn": "Bane NOR",
+   "orgnr": "917082308",
    "kategori": "samferdsel-jernbane",
    "under": "Infrastruktur og forvaltning",
    "eierskap": "Statlig",
@@ -1246,6 +1326,7 @@
   },
   {
    "navn": "Norske tog",
+   "orgnr": "917445060",
    "kategori": "samferdsel-jernbane",
    "under": "Infrastruktur og forvaltning",
    "eierskap": "Statlig",
@@ -1254,6 +1335,7 @@
   },
   {
    "navn": "Mantena",
+   "orgnr": "984040849",
    "kategori": "samferdsel-jernbane",
    "under": "Infrastruktur og forvaltning",
    "eierskap": "Statlig",
@@ -1262,6 +1344,7 @@
   },
   {
    "navn": "Entur",
+   "orgnr": "917422575",
    "kategori": "samferdsel-jernbane",
    "under": "Infrastruktur og forvaltning",
    "eierskap": "Statlig",
@@ -1270,6 +1353,7 @@
   },
   {
    "navn": "Vy",
+   "orgnr": "921578962",
    "kategori": "samferdsel-jernbane",
    "under": "Togoperatører",
    "eierskap": "Statlig",
@@ -1278,6 +1362,7 @@
   },
   {
    "navn": "Go-Ahead Norge",
+   "orgnr": "917132577",
    "kategori": "samferdsel-jernbane",
    "under": "Togoperatører",
    "eierskap": "Privat (utenlandsk)",
@@ -1286,6 +1371,7 @@
   },
   {
    "navn": "SJ Norge",
+   "orgnr": "917587728",
    "kategori": "samferdsel-jernbane",
    "under": "Togoperatører",
    "eierskap": "Privat (utenlandsk)",
@@ -1294,6 +1380,7 @@
   },
   {
    "navn": "Flytoget",
+   "orgnr": "965694404",
    "kategori": "samferdsel-jernbane",
    "under": "Togoperatører",
    "eierskap": "Statlig",
@@ -1302,6 +1389,7 @@
   },
   {
    "navn": "CargoNet",
+   "orgnr": "983606598",
    "kategori": "samferdsel-jernbane",
    "under": "Togoperatører",
    "eierskap": "Statlig",
@@ -1318,6 +1406,7 @@
   },
   {
    "navn": "Avinor",
+   "orgnr": "985198292",
    "kategori": "samferdsel-luftfart",
    "under": "Lufthavner og flysikring",
    "eierskap": "Statlig",
@@ -1326,6 +1415,7 @@
   },
   {
    "navn": "Avinor Flysikring",
+   "orgnr": "913074270",
    "kategori": "samferdsel-luftfart",
    "under": "Lufthavner og flysikring",
    "eierskap": "Statlig",
@@ -1350,6 +1440,7 @@
   },
   {
    "navn": "Widerøe",
+   "orgnr": "917281629",
    "kategori": "samferdsel-luftfart",
    "under": "Flyselskaper og bakketjenester",
    "eierskap": "Børsnotert",
@@ -1358,6 +1449,7 @@
   },
   {
    "navn": "SAS Norge",
+   "orgnr": "811176702",
    "kategori": "samferdsel-luftfart",
    "under": "Flyselskaper og bakketjenester",
    "eierskap": "Privat (utenlandsk)",
@@ -1366,6 +1458,7 @@
   },
   {
    "navn": "Widerøe Ground Handling (WGH)",
+   "orgnr": "914426537",
    "kategori": "samferdsel-luftfart",
    "under": "Flyselskaper og bakketjenester",
    "eierskap": "Privat (norsk)",
@@ -1381,279 +1474,8 @@
    "id": "nho-luftfart"
   },
   {
-   "navn": "Oslo Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Østlandet",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Norges største containerhavn; også ferje- og cruisetrafikk.",
-   "id": "oslo-havn-kf"
-  },
-  {
-   "navn": "Drammen Havn",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Østlandet",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Stor havn for bilimport og stykkgods.",
-   "id": "drammen-havn"
-  },
-  {
-   "navn": "Borg Havn IKS",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Østlandet",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Havn i Fredrikstad og Sarpsborg; container og bulk.",
-   "id": "borg-havn-iks"
-  },
-  {
-   "navn": "Larvik Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Østlandet",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Gods- og ferjehavn (Danmark-ferjer).",
-   "id": "larvik-havn-kf"
-  },
-  {
-   "navn": "Grenland Havn IKS",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Østlandet",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Industrihavn for Porsgrunn, Skien og Bamble.",
-   "id": "grenland-havn-iks"
-  },
-  {
-   "navn": "Kristiansand Havn",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Sørlandet",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Gods-, ferje- og cruisehavn med forbindelse til kontinentet.",
-   "id": "kristiansand-havn"
-  },
-  {
-   "navn": "Arendal Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Sørlandet",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Arendal; gods og cruise.",
-   "id": "arendal-havn-kf"
-  },
-  {
-   "navn": "Stavangerregionen Havn IKS",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Vestlandet",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Havn for Stavanger-regionen; gods, offshore og cruise.",
-   "id": "stavangerregionen-havn-iks"
-  },
-  {
-   "navn": "Karmsund Havn IKS",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Vestlandet",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Havn for Haugesund, Karmøy m.fl.; industri og gods.",
-   "id": "karmsund-havn-iks"
-  },
-  {
-   "navn": "Bergen Havn",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Vestlandet",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Norges største cruisehavn; flytting av godshavna er aktuell sak.",
-   "id": "bergen-havn"
-  },
-  {
-   "navn": "Florø havn (Kinn kommune)",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Vestlandet",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Florø; forsyningsbase og fiskeri.",
-   "id": "floro-havn-kinn-kommune"
-  },
-  {
-   "navn": "Bremanger Hamn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Vestlandet",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Industrihavn i Bremanger.",
-   "id": "bremanger-hamn-kf"
-  },
-  {
-   "navn": "Ålesundregionens Havnevesen (ÅRH)",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Midt-Norge",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Havn for Ålesund-regionen; fiskeri, gods og cruise.",
-   "id": "alesundregionens-havnevesen-arh"
-  },
-  {
-   "navn": "Molde og Romsdal Havn IKS",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Midt-Norge",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Havn for Molde og Romsdal.",
-   "id": "molde-og-romsdal-havn-iks"
-  },
-  {
-   "navn": "Kristiansund og Nordmøre Havn IKS",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Midt-Norge",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Havn for Kristiansund og Nordmøre; tett knyttet til offshorebasene.",
-   "id": "kristiansund-og-nordmore-havn-iks"
-  },
-  {
-   "navn": "Trondheim Havn (Trondheimsfjorden IKS)",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Midt-Norge",
-   "eierskap": "Interkommunalt (IKS/KF)",
-   "om": "Havn for Trondheimsfjorden, inkl. Orkanger og Trondheim.",
-   "id": "trondheim-havn-trondheimsfjorden-iks"
-  },
-  {
-   "navn": "Brønnøy Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Brønnøysund.",
-   "id": "bronnoy-havn-kf"
-  },
-  {
-   "navn": "Alstahaug Havnevesen KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Sandnessjøen; base for Norskehavet.",
-   "id": "alstahaug-havnevesen-kf"
-  },
-  {
-   "navn": "Mosjøen og Omland Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Industrihavn i Vefsn.",
-   "id": "mosjoen-og-omland-havn-kf"
-  },
-  {
-   "navn": "Mo i Rana Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Industrihavn i Mo i Rana.",
-   "id": "mo-i-rana-havn-kf"
-  },
-  {
-   "navn": "Bodø Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Bodø; gods, ferje og hurtigbåt.",
-   "id": "bodo-havn-kf"
-  },
-  {
-   "navn": "Narvik Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Malm- og godshavn; knutepunkt mot Ofotbanen.",
-   "id": "narvik-havn-kf"
-  },
-  {
-   "navn": "Harstad Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Harstad.",
-   "id": "harstad-havn-kf"
-  },
-  {
-   "navn": "Senja Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn på Senja og Finnsnes (tidl. Lenvik havn).",
-   "id": "senja-havn-kf"
-  },
-  {
-   "navn": "Tromsø Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Tromsø; gods, cruise og ishavsforskning.",
-   "id": "tromso-havn-kf"
-  },
-  {
-   "navn": "Alta Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Alta.",
-   "id": "alta-havn-kf"
-  },
-  {
-   "navn": "Hammerfest Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Hammerfest; nær gassanlegget på Melkøya.",
-   "id": "hammerfest-havn-kf"
-  },
-  {
-   "navn": "Nordkapp Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Cruise- og fiskerihavn i Honningsvåg.",
-   "id": "nordkapp-havn-kf"
-  },
-  {
-   "navn": "Vardø Havn KF",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Vardø; strategisk beliggenhet mot nordøst.",
-   "id": "vardo-havn-kf"
-  },
-  {
-   "navn": "Kirkenes Havn (Sør-Varanger)",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn i Kirkenes nær den russiske grensen.",
-   "id": "kirkenes-havn-sor-varanger"
-  },
-  {
-   "navn": "Port of Longyearbyen",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: Nord-Norge og Svalbard",
-   "eierskap": "Kommunalt/fylkeskommunalt",
-   "om": "Havn for Svalbard; eid av Longyearbyen lokalstyre.",
-   "id": "port-of-longyearbyen"
-  },
-  {
-   "navn": "Yilport Oslo",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: forsyningsbaser og terminaloperatører",
-   "eierskap": "Privat (utenlandsk)",
-   "om": "Driver containerterminalen i Oslo Havn.",
-   "id": "yilport-oslo"
-  },
-  {
-   "navn": "Norske Havner",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Havner: bransjeforening",
-   "eierskap": "Organisasjon",
-   "om": "Bransjeforening for havnene; del av Samfunnsbedriftene.",
-   "id": "norske-havner"
-  },
-  {
-   "navn": "Torghatten Nord",
-   "kategori": "samferdsel-sjo-kystfart-og-havner",
-   "under": "Ferjer, hurtigbåt og kystrute",
-   "eierskap": "Privat (norsk)",
-   "om": "Ferjer og hurtigbåt i Nord-Norge.",
-   "id": "torghatten-nord"
-  },
-  {
    "navn": "Posten Bring",
+   "orgnr": "984661185",
    "kategori": "samferdsel-sjo-kystfart-og-havner",
    "under": "Godstransport og logistikk",
    "eierskap": "Statlig",
@@ -1670,6 +1492,7 @@
   },
   {
    "navn": "Ruter",
+   "orgnr": "991609407",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Kollektivselskaper (administrasjon)",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1686,6 +1509,7 @@
   },
   {
    "navn": "Kolumbus",
+   "orgnr": "914749360",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Kollektivselskaper (administrasjon)",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1694,6 +1518,7 @@
   },
   {
    "navn": "AtB",
+   "orgnr": "994686011",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Kollektivselskaper (administrasjon)",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1718,6 +1543,7 @@
   },
   {
    "navn": "Sporveien",
+   "orgnr": "915070434",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Operatører",
    "eierskap": "Kommunalt/fylkeskommunalt",
@@ -1726,6 +1552,7 @@
   },
   {
    "navn": "Vy Buss",
+   "orgnr": "976948394",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Operatører",
    "eierskap": "Statlig",
@@ -1734,6 +1561,7 @@
   },
   {
    "navn": "Tide",
+   "orgnr": "912423921",
    "kategori": "samferdsel-kollektivtransport",
    "under": "Operatører",
    "eierskap": "Privat (norsk)",
@@ -1766,6 +1594,7 @@
   },
   {
    "navn": "Vipps MobilePay",
+   "orgnr": "918713867",
    "kategori": "finansiell-infrastruktur-forslag",
    "under": "Betaling og identitet",
    "eierskap": "Privat (norsk)",
@@ -1774,6 +1603,7 @@
   },
   {
    "navn": "Stø (BankID/BankAxept)",
+   "orgnr": "927611929",
    "kategori": "finansiell-infrastruktur-forslag",
    "under": "Betaling og identitet",
    "eierskap": "Privat (norsk)",
@@ -1790,6 +1620,7 @@
   },
   {
    "navn": "Bits",
+   "orgnr": "916960190",
    "kategori": "finansiell-infrastruktur-forslag",
    "under": "Betaling og identitet",
    "eierskap": "Organisasjon",
@@ -1798,6 +1629,7 @@
   },
   {
    "navn": "Euronext Oslo Børs",
+   "orgnr": "983268633",
    "kategori": "finansiell-infrastruktur-forslag",
    "under": "Markedsplasser og oppgjør",
    "eierskap": "Privat (utenlandsk)",
@@ -1822,6 +1654,7 @@
   },
   {
    "navn": "mnemonic",
+   "orgnr": "982089549",
    "kategori": "sikkerhet-og-beredskap-forslag",
    "under": "Digital sikkerhet",
    "eierskap": "Privat (norsk)",
@@ -1830,6 +1663,7 @@
   },
   {
    "navn": "Netsecurity",
+   "orgnr": "993856886",
    "kategori": "sikkerhet-og-beredskap-forslag",
    "under": "Digital sikkerhet",
    "eierskap": "Privat (norsk)",
@@ -1838,6 +1672,7 @@
   },
   {
    "navn": "Orange Cyberdefense Norge",
+   "orgnr": "981548280",
    "kategori": "sikkerhet-og-beredskap-forslag",
    "under": "Digital sikkerhet",
    "eierskap": "Privat (utenlandsk)",
@@ -1846,6 +1681,7 @@
   },
   {
    "navn": "Securitas Norge",
+   "orgnr": "920144950",
    "kategori": "sikkerhet-og-beredskap-forslag",
    "under": "Fysisk sikring",
    "eierskap": "Privat (utenlandsk)",
@@ -1854,6 +1690,7 @@
   },
   {
    "navn": "Avarn Security",
+   "orgnr": "943184097",
    "kategori": "sikkerhet-og-beredskap-forslag",
    "under": "Fysisk sikring",
    "eierskap": "Privat (norsk)",

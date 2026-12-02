@@ -774,3 +774,5 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .merke-boks { display: inline-block; font: var(--type-caption); padding: 1px 6px; border: 1px solid var(--border-hairline); color: var(--text-secondary); margin-left: 6px; white-space: nowrap; }
 .anbud-frist.snart { color: var(--wa-red, #E5402A); font-weight: 600; }
 .panel .felt textarea { font: var(--type-body-sm); width: 100%; padding: 8px 10px; border: 1px solid var(--border-hairline); background: var(--surface-card); }
+.tabell .hoyre { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.marked-om { display: block; max-width: 46ch; margin-top: 2px; }

@@ -7,12 +7,12 @@ const P: Record<string, TeamPerson> = {
   nicklas: { id: 'nicklas', navn: 'Nicklas', fullt: 'Nicklas Storeng Smelror', bilde: true },
   sebastian: { id: 'sebastian', navn: 'Sebastian', fullt: 'Sebastian Otterhals', bilde: true },
   theodor: { id: 'theodor', navn: 'Theodor', fullt: 'Theodor Kilen Stoebner', bilde: true },
-  karen: { id: 'karen', navn: 'Karen', fullt: 'Karen' },
-  rune: { id: 'rune', navn: 'Rune', fullt: 'Rune' },
-  victoria: { id: 'victoria', navn: 'Victoria', fullt: 'Victoria' },
-  jenny: { id: 'jenny', navn: 'Jenny', fullt: 'Jenny' },
-  oyvind: { id: 'oyvind', navn: 'Øyvind', fullt: 'Øyvind' },
-  bendik: { id: 'bendik', navn: 'Bendik', fullt: 'Bendik' },
+  karen: { id: 'karen', navn: 'Karen', fullt: 'Karen Geelmuyden', bilde: true },
+  rune: { id: 'rune', navn: 'Rune', fullt: 'Rune Mørck Wergeland', bilde: true },
+  victoria: { id: 'victoria', navn: 'Victoria', fullt: 'Victoria Croff Dreyer', bilde: true },
+  jenny: { id: 'jenny', navn: 'Jenny', fullt: 'Jenny Nygaard', bilde: true },
+  oyvind: { id: 'oyvind', navn: 'Øyvind', fullt: 'Øyvind Normann', bilde: true },
+  bendik: { id: 'bendik', navn: 'Bendik', fullt: 'Bendik Thun', bilde: true },
 };
 export const TEAMS: Record<SektorId, TeamPerson[]> = {
   helse: [P.geiro, P.nicklas, P.sebastian, P.theodor, P.karen],

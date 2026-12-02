@@ -176,8 +176,28 @@
    "navn": "Havner og maritim logistikk",
    "under": [
     {
-     "navn": "Offentlige havner",
-     "om": "Kommunale og interkommunale havner.",
+     "navn": "Havner: Østlandet",
+     "om": "Kommunale og interkommunale havner på Østlandet.",
+     "vinkler": "Nasjonal havnestrategi og NTP; landstrøm; havneloven; arealbruk og byutvikling; sammenslåing av havner."
+    },
+    {
+     "navn": "Havner: Sørlandet",
+     "om": "Kommunale og interkommunale havner på Sørlandet.",
+     "vinkler": "Nasjonal havnestrategi og NTP; landstrøm; havneloven; arealbruk og byutvikling; sammenslåing av havner."
+    },
+    {
+     "navn": "Havner: Vestlandet",
+     "om": "Kommunale og interkommunale havner på Vestlandet.",
+     "vinkler": "Nasjonal havnestrategi og NTP; landstrøm; havneloven; arealbruk og byutvikling; sammenslåing av havner."
+    },
+    {
+     "navn": "Havner: Midt-Norge",
+     "om": "Kommunale og interkommunale havner i Midt-Norge.",
+     "vinkler": "Nasjonal havnestrategi og NTP; landstrøm; havneloven; arealbruk og byutvikling; sammenslåing av havner."
+    },
+    {
+     "navn": "Havner: Nord-Norge og Svalbard",
+     "om": "Kommunale og interkommunale havner i Nord-Norge og Svalbard.",
      "vinkler": "Nasjonal havnestrategi og NTP; landstrøm; havneloven; arealbruk og byutvikling; sammenslåing av havner."
     },
     {
@@ -230,6 +250,7 @@
  "selskaper": [
   {
    "navn": "Solstad Offshore",
+   "orgnr": "945883294",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Skudeneshavn",
@@ -239,6 +260,7 @@
   },
   {
    "navn": "DOF Group",
+   "orgnr": "929998529",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Storebø (Austevoll)",
@@ -248,6 +270,7 @@
   },
   {
    "navn": "Havila Shipping",
+   "orgnr": "882811972",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Fosnavåg",
@@ -257,6 +280,7 @@
   },
   {
    "navn": "Eidesvik Offshore",
+   "orgnr": "986942785",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Langevåg (Bømlo)",
@@ -266,6 +290,7 @@
   },
   {
    "navn": "Østensjø Rederi",
+   "orgnr": "980844072",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Haugesund",
@@ -275,6 +300,7 @@
   },
   {
    "navn": "Simon Møkster Shipping",
+   "orgnr": "987341947",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Stavanger",
@@ -284,6 +310,7 @@
   },
   {
    "navn": "Island Offshore",
+   "orgnr": "984285310",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Ulsteinvik",
@@ -293,6 +320,7 @@
   },
   {
    "navn": "Olympic Subsea",
+   "orgnr": "917772533",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Fosnavåg",
@@ -301,6 +329,7 @@
   },
   {
    "navn": "Golden Energy Offshore",
+   "orgnr": "913011325",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Ålesund",
@@ -310,6 +339,7 @@
   },
   {
    "navn": "Siem Offshore",
+   "orgnr": "933465624",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Kristiansand",
@@ -318,6 +348,7 @@
   },
   {
    "navn": "Akofs Offshore",
+   "orgnr": "920243630",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "om": "Fartøy for brønnintervensjon og subsea.",
@@ -325,6 +356,7 @@
   },
   {
    "navn": "Atlantic Offshore",
+   "orgnr": "816886392",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Ålesund",
@@ -333,6 +365,7 @@
   },
   {
    "navn": "Aurora Offshore",
+   "orgnr": "927818795",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "om": "Ankerhåndteringsfartøy.",
@@ -340,6 +373,7 @@
   },
   {
    "navn": "BOA Offshore",
+   "orgnr": "926265156",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Trondheim",
@@ -348,6 +382,7 @@
   },
   {
    "navn": "Bourbon Offshore Norway",
+   "orgnr": "979751621",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "eierskap": "Utenlandsk eid",
@@ -356,6 +391,7 @@
   },
   {
    "navn": "GC Rieber Shipping",
+   "orgnr": "958558139",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Bergen",
@@ -364,6 +400,7 @@
   },
   {
    "navn": "North Sea Shipping",
+   "orgnr": "980064689",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Bergen",
@@ -372,6 +409,7 @@
   },
   {
    "navn": "Rem Maritime",
+   "orgnr": "817668232",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "hq": "Fosnavåg",
@@ -388,6 +426,7 @@
   },
   {
    "navn": "Tidewater Marine",
+   "orgnr": "930395404",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "eierskap": "Utenlandsk eid",
@@ -396,6 +435,7 @@
   },
   {
    "navn": "Viking Supply Ships",
+   "orgnr": "981240030",
    "kategori": "rederier",
    "under": "Offshorerederier",
    "om": "Ankerhåndteringsfartøy.",
@@ -403,6 +443,7 @@
   },
   {
    "navn": "Frontline",
+   "orgnr": "977503604",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Limassol / Oslo",
@@ -412,6 +453,7 @@
   },
   {
    "navn": "Flex LNG",
+   "orgnr": "920626289",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Oslo",
@@ -421,6 +463,7 @@
   },
   {
    "navn": "Knutsen OAS Shipping",
+   "orgnr": "832529982",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Haugesund",
@@ -439,6 +482,7 @@
   },
   {
    "navn": "Höegh Evi (tidl. Höegh LNG)",
+   "orgnr": "989837877",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Oslo",
@@ -448,6 +492,7 @@
   },
   {
    "navn": "Kristian Gerhard Jebsen Skipsrederi",
+   "orgnr": "914530393",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -457,6 +502,7 @@
   },
   {
    "navn": "Odfjell SE",
+   "orgnr": "930192503",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -466,6 +512,7 @@
   },
   {
    "navn": "Stolt-Nielsen",
+   "orgnr": "935465923",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "London (norsk opphav)",
@@ -475,6 +522,7 @@
   },
   {
    "navn": "Utkilen",
+   "orgnr": "918135650",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -484,6 +532,7 @@
   },
   {
    "navn": "Viken Shipping",
+   "orgnr": "971510153",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -493,6 +542,7 @@
   },
   {
    "navn": "Altera Infrastructure Norway",
+   "orgnr": "939545832",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "om": "Bøyelastere og flytende produksjon.",
@@ -500,6 +550,7 @@
   },
   {
    "navn": "Arriva Shipping",
+   "orgnr": "977286379",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "om": "Tankskip.",
@@ -507,6 +558,7 @@
   },
   {
    "navn": "Bergen Tankers",
+   "orgnr": "993454788",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -515,6 +567,7 @@
   },
   {
    "navn": "Bergshav Management",
+   "orgnr": "991502475",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Grimstad",
@@ -523,6 +576,7 @@
   },
   {
    "navn": "Champion Tankers",
+   "orgnr": "980512738",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -531,6 +585,7 @@
   },
   {
    "navn": "Hansa Tankers",
+   "orgnr": "995513986",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -539,6 +594,7 @@
   },
   {
    "navn": "Larvik Shipping",
+   "orgnr": "948106272",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Larvik",
@@ -547,6 +603,7 @@
   },
   {
    "navn": "Maran Shuttle Tankers Norway",
+   "orgnr": "964111723",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "eierskap": "Utenlandsk eid",
@@ -555,6 +612,7 @@
   },
   {
    "navn": "Rederiet Stenersen",
+   "orgnr": "933954765",
    "kategori": "rederier",
    "under": "Tank, gass og kjemikalier",
    "hq": "Bergen",
@@ -571,6 +629,7 @@
   },
   {
    "navn": "Klaveness Combination Carriers",
+   "orgnr": "920662838",
    "kategori": "rederier",
    "under": "Tørrbulk og kombinasjonsskip",
    "hq": "Oslo",
@@ -580,6 +639,7 @@
   },
   {
    "navn": "Torvald Klaveness",
+   "orgnr": "932578247",
    "kategori": "rederier",
    "under": "Tørrbulk og kombinasjonsskip",
    "hq": "Oslo",
@@ -589,6 +649,7 @@
   },
   {
    "navn": "Belships",
+   "orgnr": "930776793",
    "kategori": "rederier",
    "under": "Tørrbulk og kombinasjonsskip",
    "hq": "Oslo",
@@ -598,6 +659,7 @@
   },
   {
    "navn": "Western Bulk",
+   "orgnr": "932184265",
    "kategori": "rederier",
    "under": "Tørrbulk og kombinasjonsskip",
    "hq": "Oslo",
@@ -607,6 +669,7 @@
   },
   {
    "navn": "Grieg Maritime Group (G2 Ocean)",
+   "orgnr": "826009292",
    "kategori": "rederier",
    "under": "Tørrbulk og kombinasjonsskip",
    "hq": "Bergen",
@@ -625,6 +688,7 @@
   },
   {
    "navn": "Wallenius Wilhelmsen",
+   "orgnr": "995216604",
    "kategori": "rederier",
    "under": "Bil- og rorotransport",
    "hq": "Lysaker",
@@ -634,6 +698,7 @@
   },
   {
    "navn": "Höegh Autoliners",
+   "orgnr": "985459614",
    "kategori": "rederier",
    "under": "Bil- og rorotransport",
    "hq": "Oslo",
@@ -643,6 +708,7 @@
   },
   {
    "navn": "Norwegian Car Carriers",
+   "orgnr": "910411616",
    "kategori": "rederier",
    "under": "Bil- og rorotransport",
    "hq": "Oslo",
@@ -651,6 +717,7 @@
   },
   {
    "navn": "Wilson",
+   "orgnr": "882757692",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Bergen",
@@ -659,6 +726,7 @@
   },
   {
    "navn": "Sea-Cargo",
+   "orgnr": "983266509",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Bergen",
@@ -668,6 +736,7 @@
   },
   {
    "navn": "Samskip (Nor Lines)",
+   "orgnr": "947044834",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Stavanger / Rotterdam",
@@ -677,6 +746,7 @@
   },
   {
    "navn": "North Sea Container Line",
+   "orgnr": "980365891",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Haugesund",
@@ -686,6 +756,7 @@
   },
   {
    "navn": "Egil Ulvan Rederi",
+   "orgnr": "930722367",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Trondheim",
@@ -695,6 +766,7 @@
   },
   {
    "navn": "Eidsvaag",
+   "orgnr": "975972194",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Bergen",
@@ -704,6 +776,7 @@
   },
   {
    "navn": "Seatrans",
+   "orgnr": "979693001",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Bergen",
@@ -713,6 +786,7 @@
   },
   {
    "navn": "Brødrene Klovning Shipping",
+   "orgnr": "977282225",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Haugesund",
@@ -721,6 +795,7 @@
   },
   {
    "navn": "CSL Norway",
+   "orgnr": "996334732",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "eierskap": "Utenlandsk eid",
@@ -729,6 +804,7 @@
   },
   {
    "navn": "DFDS Logistics",
+   "orgnr": "976204034",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "eierskap": "Utenlandsk eid",
@@ -745,6 +821,7 @@
   },
   {
    "navn": "Hagland Shipping",
+   "orgnr": "934734890",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Haugesund",
@@ -753,6 +830,7 @@
   },
   {
    "navn": "Misje Rederi",
+   "orgnr": "931918060",
    "kategori": "rederier",
    "under": "Nærskipsfart og kystgods",
    "hq": "Bergen",
@@ -761,6 +839,7 @@
   },
   {
    "navn": "Fjord1",
+   "orgnr": "983472583",
    "kategori": "rederier",
    "under": "Ferje og hurtigbåt",
    "hq": "Florø",
@@ -769,6 +848,7 @@
   },
   {
    "navn": "Norled",
+   "orgnr": "981940768",
    "kategori": "rederier",
    "under": "Ferje og hurtigbåt",
    "hq": "Stavanger",
@@ -777,6 +857,7 @@
   },
   {
    "navn": "Boreal Sjø",
+   "orgnr": "974208849",
    "kategori": "rederier",
    "under": "Ferje og hurtigbåt",
    "hq": "Stavanger",
@@ -785,6 +866,7 @@
   },
   {
    "navn": "Torghatten",
+   "orgnr": "916819927",
    "kategori": "rederier",
    "under": "Ferje og hurtigbåt",
    "hq": "Brønnøysund",
@@ -803,6 +885,7 @@
   },
   {
    "navn": "Color Line",
+   "orgnr": "970903968",
    "kategori": "rederier",
    "under": "Ferje og hurtigbåt",
    "hq": "Oslo",
@@ -812,6 +895,7 @@
   },
   {
    "navn": "Fjord Line",
+   "orgnr": "910310895",
    "kategori": "rederier",
    "under": "Ferje og hurtigbåt",
    "hq": "Egersund",
@@ -821,6 +905,7 @@
   },
   {
    "navn": "Hurtigruten",
+   "orgnr": "927081946",
    "kategori": "rederier",
    "under": "Cruise og kystruter",
    "om": "Kystruten Bergen-Kirkenes på statlig kontrakt.",
@@ -836,6 +921,7 @@
   },
   {
    "navn": "Havila Kystruten",
+   "orgnr": "927216841",
    "kategori": "rederier",
    "under": "Cruise og kystruter",
    "hq": "Fosnavåg",
@@ -845,6 +931,7 @@
   },
   {
    "navn": "Viking",
+   "orgnr": "933235459",
    "kategori": "rederier",
    "under": "Cruise og kystruter",
    "hq": "Basel / Los Angeles",
@@ -854,6 +941,7 @@
   },
   {
    "navn": "Sølvtrans",
+   "orgnr": "961360560",
    "kategori": "rederier",
    "under": "Havbruksfartøy og brønnbåt",
    "hq": "Ålesund",
@@ -863,6 +951,7 @@
   },
   {
    "navn": "Frøy",
+   "orgnr": "924209569",
    "kategori": "rederier",
    "under": "Havbruksfartøy og brønnbåt",
    "om": "Brønnbåter og servicefartøy for havbruk.",
@@ -870,6 +959,7 @@
   },
   {
    "navn": "Rostein",
+   "orgnr": "976337026",
    "kategori": "rederier",
    "under": "Havbruksfartøy og brønnbåt",
    "hq": "Harøy",
@@ -879,6 +969,7 @@
   },
   {
    "navn": "Buksér og Berging",
+   "orgnr": "964321663",
    "kategori": "rederier",
    "under": "Slep, berging og beredskapsfartøy",
    "hq": "Oslo",
@@ -887,6 +978,7 @@
   },
   {
    "navn": "Esvagt Norge",
+   "orgnr": "987422483",
    "kategori": "rederier",
    "under": "Slep, berging og beredskapsfartøy",
    "eierskap": "Utenlandsk eid",
@@ -902,6 +994,7 @@
   },
   {
    "navn": "Aat Shipinvest (Norbroker)",
+   "orgnr": "913754913",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -909,6 +1002,7 @@
   },
   {
    "navn": "Awilco",
+   "orgnr": "930728209",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Shippingkonsern.",
@@ -916,6 +1010,7 @@
   },
   {
    "navn": "Blystad Group",
+   "orgnr": "929162579",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Shipping- og investeringskonsern.",
@@ -923,6 +1018,7 @@
   },
   {
    "navn": "Caiano Maritime",
+   "orgnr": "931591533",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -930,6 +1026,7 @@
   },
   {
    "navn": "COG Offshore",
+   "orgnr": "995732815",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -937,6 +1034,7 @@
   },
   {
    "navn": "Det Stavangerske Dampskibsselskab (DSD)",
+   "orgnr": "954375722",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Stavanger",
@@ -945,6 +1043,7 @@
   },
   {
    "navn": "EGD Shipholding",
+   "orgnr": "993067520",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -959,6 +1058,7 @@
   },
   {
    "navn": "Gard Shipping",
+   "orgnr": "990158797",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -966,6 +1066,7 @@
   },
   {
    "navn": "Hav Ship Management",
+   "orgnr": "912083659",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -973,6 +1074,7 @@
   },
   {
    "navn": "J.L. Mowinckels Rederi",
+   "orgnr": "922480656",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Bergen",
@@ -980,14 +1082,8 @@
    "id": "j-l-mowinckels-rederi"
   },
   {
-   "navn": "Kristian Jebsen Rederi",
-   "kategori": "rederier",
-   "under": "Andre rederier og shippingselskaper",
-   "om": "Medlem i Rederiforbundet.",
-   "id": "kristian-jebsen-rederi"
-  },
-  {
    "navn": "Lorentzens Skibs",
+   "orgnr": "979496435",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Oslo",
@@ -996,6 +1092,7 @@
   },
   {
    "navn": "Mosvold Farsund",
+   "orgnr": "979358873",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Farsund",
@@ -1004,6 +1101,7 @@
   },
   {
    "navn": "Myklebusthaug Management",
+   "orgnr": "945966149",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Fonnes",
@@ -1012,6 +1110,7 @@
   },
   {
    "navn": "Northshore",
+   "orgnr": "912118940",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -1019,6 +1118,7 @@
   },
   {
    "navn": "O.H. Meling & Co.",
+   "orgnr": "864351352",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Stavanger",
@@ -1027,6 +1127,7 @@
   },
   {
    "navn": "Sigba",
+   "orgnr": "853791032",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -1034,6 +1135,7 @@
   },
   {
    "navn": "Tschudi Shipping Company",
+   "orgnr": "963495749",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Shipping- og logistikkonsern.",
@@ -1041,6 +1143,7 @@
   },
   {
    "navn": "Uglands Rederi",
+   "orgnr": "922495858",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Grimstad",
@@ -1049,6 +1152,7 @@
   },
   {
    "navn": "Uksnøy & Co.",
+   "orgnr": "929493834",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -1056,6 +1160,7 @@
   },
   {
    "navn": "Ulabrand Marine",
+   "orgnr": "919860685",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "om": "Medlem i Rederiforbundet.",
@@ -1063,6 +1168,7 @@
   },
   {
    "navn": "Westfal-Larsen Management",
+   "orgnr": "876962012",
    "kategori": "rederier",
    "under": "Andre rederier og shippingselskaper",
    "hq": "Bergen",
@@ -1071,6 +1177,7 @@
   },
   {
    "navn": "Aker BP",
+   "orgnr": "989795848",
    "kategori": "offshorenaeringen",
    "under": "Operatørselskaper (olje og gass)",
    "hq": "Fornebu",
@@ -1080,6 +1187,7 @@
   },
   {
    "navn": "Vår Energi",
+   "orgnr": "919160675",
    "kategori": "offshorenaeringen",
    "under": "Operatørselskaper (olje og gass)",
    "hq": "Sandnes",
@@ -1089,6 +1197,7 @@
   },
   {
    "navn": "OKEA",
+   "orgnr": "915419062",
    "kategori": "offshorenaeringen",
    "under": "Operatørselskaper (olje og gass)",
    "hq": "Trondheim",
@@ -1098,6 +1207,7 @@
   },
   {
    "navn": "DNO",
+   "orgnr": "921526121",
    "kategori": "offshorenaeringen",
    "under": "Operatørselskaper (olje og gass)",
    "hq": "Oslo",
@@ -1107,6 +1217,7 @@
   },
   {
    "navn": "Harbour Energy Norge",
+   "orgnr": "985224323",
    "kategori": "offshorenaeringen",
    "under": "Operatørselskaper (olje og gass)",
    "hq": "Stavanger",
@@ -1116,6 +1227,7 @@
   },
   {
    "navn": "ConocoPhillips Skandinavia",
+   "orgnr": "918110127",
    "kategori": "offshorenaeringen",
    "under": "Operatørselskaper (olje og gass)",
    "hq": "Tananger",
@@ -1125,6 +1237,7 @@
   },
   {
    "navn": "Odfjell Drilling",
+   "orgnr": "984669151",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "hq": "Bergen",
@@ -1134,6 +1247,7 @@
   },
   {
    "navn": "Transocean Norway",
+   "orgnr": "990687846",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "hq": "Stavanger",
@@ -1143,6 +1257,7 @@
   },
   {
    "navn": "Northern Ocean",
+   "orgnr": "921349750",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "hq": "Oslo",
@@ -1152,6 +1267,7 @@
   },
   {
    "navn": "Archer",
+   "orgnr": "934361156",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "hq": "Stavanger",
@@ -1169,6 +1285,7 @@
   },
   {
    "navn": "Dolphin Drilling",
+   "orgnr": "929255038",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "hq": "Bergen",
@@ -1177,6 +1294,7 @@
   },
   {
    "navn": "Floatel",
+   "orgnr": "928148947",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "eierskap": "Utenlandsk eid",
@@ -1185,6 +1303,7 @@
   },
   {
    "navn": "Island Drilling Company",
+   "orgnr": "918375651",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "om": "Borerigger.",
@@ -1207,6 +1326,7 @@
   },
   {
    "navn": "Noble Drilling Norge",
+   "orgnr": "952603957",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "eierskap": "Utenlandsk eid",
@@ -1215,6 +1335,7 @@
   },
   {
    "navn": "Odfjell Technology",
+   "orgnr": "919580240",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "hq": "Bergen",
@@ -1223,6 +1344,7 @@
   },
   {
    "navn": "Prosafe",
+   "orgnr": "977311225",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "hq": "Stavanger",
@@ -1231,6 +1353,7 @@
   },
   {
    "navn": "Saipem Drilling Norway",
+   "orgnr": "998277418",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "eierskap": "Utenlandsk eid",
@@ -1239,6 +1362,7 @@
   },
   {
    "navn": "Seadrill",
+   "orgnr": "996540812",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "om": "Borerigger.",
@@ -1246,6 +1370,7 @@
   },
   {
    "navn": "Shelf Drilling",
+   "orgnr": "930832421",
    "kategori": "offshorenaeringen",
    "under": "Rigg, flotell og brønnservice",
    "eierskap": "Utenlandsk eid",
@@ -1262,6 +1387,7 @@
   },
   {
    "navn": "Aker Solutions",
+   "orgnr": "929877950",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "hq": "Fornebu",
@@ -1271,6 +1397,7 @@
   },
   {
    "navn": "Aibel",
+   "orgnr": "984735227",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "hq": "Stavanger",
@@ -1289,6 +1416,7 @@
   },
   {
    "navn": "TechnipFMC Norge",
+   "orgnr": "986051678",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "eierskap": "Utenlandsk eid",
@@ -1297,6 +1425,7 @@
   },
   {
    "navn": "DeepOcean",
+   "orgnr": "980722805",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "hq": "Haugesund",
@@ -1306,6 +1435,7 @@
   },
   {
    "navn": "Reach Subsea",
+   "orgnr": "993252263",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "hq": "Haugesund",
@@ -1315,6 +1445,7 @@
   },
   {
    "navn": "Moreld",
+   "orgnr": "932061686",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "hq": "Stavanger",
@@ -1324,6 +1455,7 @@
   },
   {
    "navn": "Oceaneering Norway",
+   "orgnr": "932925753",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "hq": "Stavanger",
@@ -1333,6 +1465,7 @@
   },
   {
    "navn": "Ocean Installer",
+   "orgnr": "996713156",
    "kategori": "offshorenaeringen",
    "under": "Leverandører, EPC og subsea",
    "om": "Subseainstallasjon.",
@@ -1340,6 +1473,7 @@
   },
   {
    "navn": "NorSea",
+   "orgnr": "996306011",
    "kategori": "offshorenaeringen",
    "under": "Forsyningsbaser og offshorelogistikk",
    "hq": "Tananger",
@@ -1349,6 +1483,7 @@
   },
   {
    "navn": "CCB (Coast Center Base)",
+   "orgnr": "980380610",
    "kategori": "offshorenaeringen",
    "under": "Forsyningsbaser og offshorelogistikk",
    "hq": "Ågotnes",
@@ -1357,6 +1492,7 @@
   },
   {
    "navn": "Fjord Base",
+   "orgnr": "927008181",
    "kategori": "offshorenaeringen",
    "under": "Forsyningsbaser og offshorelogistikk",
    "hq": "Florø",
@@ -1365,6 +1501,7 @@
   },
   {
    "navn": "ASCO Norge",
+   "orgnr": "971154667",
    "kategori": "offshorenaeringen",
    "under": "Forsyningsbaser og offshorelogistikk",
    "eierskap": "Utenlandsk eid",
@@ -1373,6 +1510,7 @@
   },
   {
    "navn": "Karmsund Servicebase",
+   "orgnr": "981915429",
    "kategori": "offshorenaeringen",
    "under": "Forsyningsbaser og offshorelogistikk",
    "hq": "Karmøy",
@@ -1390,6 +1528,7 @@
   },
   {
    "navn": "Fred. Olsen Seawind / Windcarrier",
+   "orgnr": "988598976",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "hq": "Oslo",
@@ -1399,6 +1538,7 @@
   },
   {
    "navn": "Odfjell Oceanwind",
+   "orgnr": "922844925",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "hq": "Bergen",
@@ -1408,6 +1548,7 @@
   },
   {
    "navn": "Edda Wind",
+   "orgnr": "923565264",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "hq": "Haugesund",
@@ -1416,6 +1557,7 @@
   },
   {
    "navn": "Adepth Minerals",
+   "orgnr": "925373044",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "eierskap": "Privat",
@@ -1424,6 +1566,7 @@
   },
   {
    "navn": "Green Minerals",
+   "orgnr": "925852481",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "hq": "Oslo",
@@ -1433,6 +1576,7 @@
   },
   {
    "navn": "Havfram",
+   "orgnr": "931693603",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "om": "Installasjonsfartøy for havvind.",
@@ -1440,6 +1584,7 @@
   },
   {
    "navn": "Integrated Wind Solutions (IWS Fleet)",
+   "orgnr": "925558745",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "om": "Servicefartøy for havvind.",
@@ -1447,6 +1592,7 @@
   },
   {
    "navn": "Norwind Offshore",
+   "orgnr": "928882152",
    "kategori": "offshorenaeringen",
    "under": "Havvind og havbunnsmineraler",
    "om": "Servicefartøy for havvind.",
@@ -1454,6 +1600,7 @@
   },
   {
    "navn": "CGG Services (Norway)",
+   "orgnr": "979905483",
    "kategori": "offshorenaeringen",
    "under": "Seismikk og havkartlegging",
    "eierskap": "Utenlandsk eid",
@@ -1462,6 +1609,7 @@
   },
   {
    "navn": "Ocean Infinity (Norway)",
+   "orgnr": "915384838",
    "kategori": "offshorenaeringen",
    "under": "Seismikk og havkartlegging",
    "eierskap": "Utenlandsk eid",
@@ -1470,6 +1618,7 @@
   },
   {
    "navn": "Sanco Holding",
+   "orgnr": "950787244",
    "kategori": "offshorenaeringen",
    "under": "Seismikk og havkartlegging",
    "om": "Seismikkfartøy.",
@@ -1477,6 +1626,7 @@
   },
   {
    "navn": "Shearwater GeoServices",
+   "orgnr": "914633338",
    "kategori": "offshorenaeringen",
    "under": "Seismikk og havkartlegging",
    "hq": "Bergen",
@@ -1485,6 +1635,7 @@
   },
   {
    "navn": "TGS",
+   "orgnr": "976695372",
    "kategori": "offshorenaeringen",
    "under": "Seismikk og havkartlegging",
    "hq": "Oslo",
@@ -1494,6 +1645,7 @@
   },
   {
    "navn": "Vard",
+   "orgnr": "980100820",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Ålesund",
@@ -1503,6 +1655,7 @@
   },
   {
    "navn": "Ulstein Verft",
+   "orgnr": "912447561",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Ulsteinvik",
@@ -1512,6 +1665,7 @@
   },
   {
    "navn": "Myklebust Verft",
+   "orgnr": "983145310",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Gursken",
@@ -1521,6 +1675,7 @@
   },
   {
    "navn": "Fiskerstrand Verft",
+   "orgnr": "997037375",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Fiskarstrand",
@@ -1530,6 +1685,7 @@
   },
   {
    "navn": "Brødrene Aa",
+   "orgnr": "936195512",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Hyen",
@@ -1539,6 +1695,7 @@
   },
   {
    "navn": "Båtbygg",
+   "orgnr": "965651381",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Raudeberg",
@@ -1548,6 +1705,7 @@
   },
   {
    "navn": "Larsnes Mek. Verksted",
+   "orgnr": "929565495",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Larsnes",
@@ -1557,6 +1715,7 @@
   },
   {
    "navn": "Aas Mek. Verksted",
+   "orgnr": "986342478",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Vestnes",
@@ -1566,6 +1725,7 @@
   },
   {
    "navn": "Moen Marin",
+   "orgnr": "912082679",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Kolvereid",
@@ -1583,6 +1743,7 @@
   },
   {
    "navn": "Fitjar Mekaniske Verksted",
+   "orgnr": "911662000",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Fitjar",
@@ -1599,6 +1760,7 @@
   },
   {
    "navn": "GS Marine Produksjon",
+   "orgnr": "990206201",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "om": "Båtproduksjon og maritimt utstyr.",
@@ -1606,6 +1768,7 @@
   },
   {
    "navn": "Havyard Ship Technology",
+   "orgnr": "929585860",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Leirvik i Sogn",
@@ -1614,6 +1777,7 @@
   },
   {
    "navn": "Maritime Partner",
+   "orgnr": "970949763",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Ålesund",
@@ -1630,6 +1794,7 @@
   },
   {
    "navn": "Salthammer Båtbyggeri",
+   "orgnr": "943565732",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Vestnes",
@@ -1638,6 +1803,7 @@
   },
   {
    "navn": "Selfa Arctic",
+   "orgnr": "960799410",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Trondheim",
@@ -1646,6 +1812,7 @@
   },
   {
    "navn": "Simek",
+   "orgnr": "959057478",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Flekkefjord",
@@ -1654,6 +1821,7 @@
   },
   {
    "navn": "Skarsvåg Boat",
+   "orgnr": "915518451",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Skarsvåg",
@@ -1662,6 +1830,7 @@
   },
   {
    "navn": "Sletta Verft",
+   "orgnr": "985862133",
    "kategori": "verft",
    "under": "Nybyggingsverft",
    "hq": "Mjosundet",
@@ -1670,6 +1839,7 @@
   },
   {
    "navn": "Westcon Yards",
+   "orgnr": "930720313",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Ølensvåg",
@@ -1679,6 +1849,7 @@
   },
   {
    "navn": "Fosen Yard",
+   "orgnr": "816224292",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Rissa",
@@ -1688,6 +1859,7 @@
   },
   {
    "navn": "Båt og Motorservice",
+   "orgnr": "948435098",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Nord-Norge",
@@ -1704,6 +1876,7 @@
   },
   {
    "navn": "Hammerfest Industriservice",
+   "orgnr": "981881524",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Hammerfest",
@@ -1712,6 +1885,7 @@
   },
   {
    "navn": "Harstad Mek. Verksted (HAMEK)",
+   "orgnr": "974365022",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Harstad",
@@ -1728,6 +1902,7 @@
   },
   {
    "navn": "LOS Marine",
+   "orgnr": "913771672",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Nøtterøy",
@@ -1736,6 +1911,7 @@
   },
   {
    "navn": "Måløy Verft",
+   "orgnr": "983712169",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Måløy",
@@ -1752,6 +1928,7 @@
   },
   {
    "navn": "Tromsø Mekaniske",
+   "orgnr": "983519520",
    "kategori": "verft",
    "under": "Reparasjon og ombygging",
    "hq": "Tromsø",
@@ -1760,6 +1937,7 @@
   },
   {
    "navn": "Green Yard Group",
+   "orgnr": "925396036",
    "kategori": "verft",
    "under": "Skipsgjenvinning",
    "eierskap": "Privat",
@@ -1768,6 +1946,7 @@
   },
   {
    "navn": "Norscrap West",
+   "orgnr": "984220847",
    "kategori": "verft",
    "under": "Skipsgjenvinning",
    "hq": "Hanøytangen (Askøy)",
@@ -1777,6 +1956,7 @@
   },
   {
    "navn": "Salt Ship Design",
+   "orgnr": "897523752",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Stord",
@@ -1786,6 +1966,7 @@
   },
   {
    "navn": "Skipsteknisk",
+   "orgnr": "966476850",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Ålesund",
@@ -1795,6 +1976,7 @@
   },
   {
    "navn": "Ulstein Design & Solutions",
+   "orgnr": "926738461",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Ulsteinvik",
@@ -1804,6 +1986,7 @@
   },
   {
    "navn": "LMG Marin",
+   "orgnr": "998645964",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Bergen",
@@ -1812,6 +1995,7 @@
   },
   {
    "navn": "NSK Ship Design",
+   "orgnr": "976212142",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Harstad",
@@ -1821,6 +2005,7 @@
   },
   {
    "navn": "Multi Maritime",
+   "orgnr": "943019770",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Førde",
@@ -1830,6 +2015,7 @@
   },
   {
    "navn": "Moss Maritime",
+   "orgnr": "982134242",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Lysaker",
@@ -1855,6 +2041,7 @@
   },
   {
    "navn": "Marin Design",
+   "orgnr": "989301187",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Møre og Romsdal",
@@ -1872,6 +2059,7 @@
   },
   {
    "navn": "Møre Maritime",
+   "orgnr": "985464138",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Møre og Romsdal",
@@ -1896,6 +2084,7 @@
   },
   {
    "navn": "Sea Technology",
+   "orgnr": "922136831",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "om": "Skipsdesign og ingeniørtjenester.",
@@ -1903,6 +2092,7 @@
   },
   {
    "navn": "Sirius Design & Integration",
+   "orgnr": "928415090",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "om": "Design og integrasjon av maritime løsninger.",
@@ -1910,6 +2100,7 @@
   },
   {
    "navn": "Skipskompetanse",
+   "orgnr": "993096504",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Skipsdesign og engineering",
    "hq": "Måløy",
@@ -1918,6 +2109,7 @@
   },
   {
    "navn": "DNV",
+   "orgnr": "945748931",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Finans, forsikring, klasse og megling",
    "hq": "Høvik",
@@ -1936,6 +2128,7 @@
   },
   {
    "navn": "Skuld",
+   "orgnr": "926129201",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Finans, forsikring, klasse og megling",
    "hq": "Oslo",
@@ -1945,6 +2138,7 @@
   },
   {
    "navn": "Norwegian Hull Club",
+   "orgnr": "910508334",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Finans, forsikring, klasse og megling",
    "hq": "Bergen",
@@ -1954,6 +2148,7 @@
   },
   {
    "navn": "Den Norske Krigsforsikring for Skib (DNK)",
+   "orgnr": "938100330",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Finans, forsikring, klasse og megling",
    "hq": "Oslo",
@@ -1963,6 +2158,7 @@
   },
   {
    "navn": "DNB (shipping, offshore og logistikk)",
+   "orgnr": "984851006",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Finans, forsikring, klasse og megling",
    "hq": "Oslo",
@@ -1972,6 +2168,7 @@
   },
   {
    "navn": "Clarksons Platou",
+   "orgnr": "955514262",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Finans, forsikring, klasse og megling",
    "hq": "Oslo",
@@ -1981,6 +2178,7 @@
   },
   {
    "navn": "Fearnleys",
+   "orgnr": "943190410",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Finans, forsikring, klasse og megling",
    "hq": "Oslo",
@@ -1999,6 +2197,7 @@
   },
   {
    "navn": "Wilh. Wilhelmsen Holding",
+   "orgnr": "995277905",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "hq": "Lysaker",
@@ -2024,6 +2223,7 @@
   },
   {
    "navn": "Aramark Norge Offshore",
+   "orgnr": "974677334",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "eierskap": "Utenlandsk eid",
@@ -2032,6 +2232,7 @@
   },
   {
    "navn": "Atlas Cerno (Atlas Professionals)",
+   "orgnr": "997432738",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "om": "Bemanning.",
@@ -2039,6 +2240,7 @@
   },
   {
    "navn": "Bulkship Management",
+   "orgnr": "981115678",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "om": "Skipsdrift.",
@@ -2046,6 +2248,7 @@
   },
   {
    "navn": "ESS Mobile Offshore Units (Compass Group)",
+   "orgnr": "821754852",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "eierskap": "Utenlandsk eid",
@@ -2054,6 +2257,7 @@
   },
   {
    "navn": "Mercator Crewing",
+   "orgnr": "924441496",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "om": "Bemanning.",
@@ -2068,6 +2272,7 @@
   },
   {
    "navn": "Offshorecrew",
+   "orgnr": "912220575",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "om": "Bemanning.",
@@ -2083,6 +2288,7 @@
   },
   {
    "navn": "V.Ships Norway",
+   "orgnr": "932968134",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Shipmanagement, bemanning og forpleining",
    "eierskap": "Utenlandsk eid",
@@ -2091,6 +2297,7 @@
   },
   {
    "navn": "AKVA Group",
+   "orgnr": "931693670",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Bryne",
@@ -2108,6 +2315,7 @@
   },
   {
    "navn": "Egersund Group",
+   "orgnr": "980000621",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Egersund",
@@ -2116,6 +2324,7 @@
   },
   {
    "navn": "Fluctus",
+   "orgnr": "915497586",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Norheimsund",
@@ -2140,6 +2349,7 @@
   },
   {
    "navn": "Imenco Aqua",
+   "orgnr": "992027622",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Haugesund",
@@ -2157,6 +2367,7 @@
   },
   {
    "navn": "Optimar",
+   "orgnr": "985426813",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Ålesund",
@@ -2165,6 +2376,7 @@
   },
   {
    "navn": "Osland Havbruk",
+   "orgnr": "917786585",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Høyanger",
@@ -2173,6 +2385,7 @@
   },
   {
    "navn": "PHARMAQ",
+   "orgnr": "886953402",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Overhalla",
@@ -2182,6 +2395,7 @@
   },
   {
    "navn": "Scanbio Ingredients",
+   "orgnr": "934997530",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "hq": "Ørland",
@@ -2190,6 +2404,7 @@
   },
   {
    "navn": "Yatek",
+   "orgnr": "915025358",
    "kategori": "leverandorindustri-og-maritime-tjenester",
    "under": "Havbruks- og fiskeriteknologi",
    "om": "Tekniske løsninger til havbruk og maritim sektor.",
@@ -2197,6 +2412,7 @@
   },
   {
    "navn": "Kongsberg Maritime",
+   "orgnr": "979750730",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Kongsberg",
@@ -2206,6 +2422,7 @@
   },
   {
    "navn": "Kongsberg Discovery",
+   "orgnr": "930770426",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Horten",
@@ -2215,6 +2432,7 @@
   },
   {
    "navn": "Navtor",
+   "orgnr": "997074327",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Egersund",
@@ -2224,6 +2442,7 @@
   },
   {
    "navn": "Massterly",
+   "orgnr": "921359934",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Lysaker",
@@ -2233,6 +2452,7 @@
   },
   {
    "navn": "Zeabuz",
+   "orgnr": "924571179",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Trondheim",
@@ -2250,6 +2470,7 @@
   },
   {
    "navn": "Los Elektro",
+   "orgnr": "978632378",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Florø",
@@ -2258,6 +2479,7 @@
   },
   {
    "navn": "Marine Technologies",
+   "orgnr": "930151580",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Egersund",
@@ -2266,6 +2488,7 @@
   },
   {
    "navn": "Ulstein Power & Control",
+   "orgnr": "933464822",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Ulsteinvik",
@@ -2275,6 +2498,7 @@
   },
   {
    "navn": "Westcon Power & Automation",
+   "orgnr": "925288217",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Navigasjon, automasjon og digitalisering",
    "hq": "Ølensvåg",
@@ -2284,6 +2508,7 @@
   },
   {
    "navn": "Brunvoll",
+   "orgnr": "995884070",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Molde",
@@ -2293,6 +2518,7 @@
   },
   {
    "navn": "Bergen Engines",
+   "orgnr": "997016238",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Bergen",
@@ -2302,6 +2528,7 @@
   },
   {
    "navn": "Wärtsilä Norway",
+   "orgnr": "940193575",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Rubbestadneset",
@@ -2311,6 +2538,7 @@
   },
   {
    "navn": "MacGregor Norway",
+   "orgnr": "914248965",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Kristiansand",
@@ -2320,6 +2548,7 @@
   },
   {
    "navn": "Norwegian Electric Systems",
+   "orgnr": "994300962",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Bergen",
@@ -2328,6 +2557,7 @@
   },
   {
    "navn": "Siemens Energy (marine)",
+   "orgnr": "915826946",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Trondheim",
@@ -2337,6 +2567,7 @@
   },
   {
    "navn": "Optimarin",
+   "orgnr": "970942327",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "om": "Ballastvannbehandling.",
@@ -2344,6 +2575,7 @@
   },
   {
    "navn": "Bergen Hydraulic",
+   "orgnr": "927625563",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Bergen",
@@ -2352,6 +2584,7 @@
   },
   {
    "navn": "Frydenbø Maritime",
+   "orgnr": "925810444",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Bergen",
@@ -2368,6 +2601,7 @@
   },
   {
    "navn": "Nogva Motorfabrikk",
+   "orgnr": "921599730",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Brattvåg",
@@ -2376,6 +2610,7 @@
   },
   {
    "navn": "Red Rock",
+   "orgnr": "929765079",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Kristiansand",
@@ -2384,6 +2619,7 @@
   },
   {
    "navn": "Servogear",
+   "orgnr": "980414159",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Fremdrift, maskineri og dekksutstyr",
    "hq": "Bømlo",
@@ -2400,6 +2636,7 @@
   },
   {
    "navn": "Corvus Energy",
+   "orgnr": "914888646",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "hq": "Bergen",
@@ -2408,6 +2645,7 @@
   },
   {
    "navn": "Hav Group",
+   "orgnr": "926311581",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "hq": "Fosnavåg",
@@ -2416,6 +2654,7 @@
   },
   {
    "navn": "Yara Clean Ammonia",
+   "orgnr": "928352498",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "hq": "Oslo",
@@ -2425,6 +2664,7 @@
   },
   {
    "navn": "Azane Fuel Solutions",
+   "orgnr": "927610922",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "om": "Bunkringsløsninger for ammoniakk.",
@@ -2432,6 +2672,7 @@
   },
   {
    "navn": "Viridis Bulk Carriers",
+   "orgnr": "821276632",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "om": "Ammoniakkdrevne nærskips bulkskip.",
@@ -2454,6 +2695,7 @@
   },
   {
    "navn": "Evoy",
+   "orgnr": "920430384",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "om": "Elektriske fremdriftssystemer for småbåter og arbeidsbåter.",
@@ -2461,6 +2703,7 @@
   },
   {
    "navn": "Amon Maritime",
+   "orgnr": "923745181",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "om": "Utvikler ammoniakkdrevne skip.",
@@ -2468,6 +2711,7 @@
   },
   {
    "navn": "Otechos",
+   "orgnr": "998495814",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "hq": "Tønsberg",
@@ -2476,6 +2720,7 @@
   },
   {
    "navn": "SEAM",
+   "orgnr": "985947007",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Grønn skipsteknologi og nye drivstoff",
    "hq": "Karmøy",
@@ -2484,6 +2729,7 @@
   },
   {
    "navn": "Kongsberg Defence & Aerospace",
+   "orgnr": "978614582",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Marin forsvarsindustri",
    "hq": "Kongsberg",
@@ -2493,6 +2739,7 @@
   },
   {
    "navn": "Umoe Mandal",
+   "orgnr": "947419501",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Marin forsvarsindustri",
    "hq": "Mandal",
@@ -2502,6 +2749,7 @@
   },
   {
    "navn": "BAE Systems (Norge)",
+   "orgnr": "933547442",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Marin forsvarsindustri",
    "eierskap": "Utenlandsk eid",
@@ -2518,6 +2766,7 @@
   },
   {
    "navn": "Castle Hills",
+   "orgnr": "920498175",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Sotra",
@@ -2526,6 +2775,7 @@
   },
   {
    "navn": "Certex Norge",
+   "orgnr": "935708745",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "om": "Maritim sikkerhet og løfteutstyr.",
@@ -2541,6 +2791,7 @@
   },
   {
    "navn": "INKO",
+   "orgnr": "928731022",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Ålesund",
@@ -2549,6 +2800,7 @@
   },
   {
    "navn": "Jets Vacuum",
+   "orgnr": "857788982",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Hareid",
@@ -2557,6 +2809,7 @@
   },
   {
    "navn": "KIS Maritime",
+   "orgnr": "977485258",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Bergen",
@@ -2565,6 +2818,7 @@
   },
   {
    "navn": "Libra-Plast",
+   "orgnr": "950603739",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Hareid",
@@ -2573,6 +2827,7 @@
   },
   {
    "navn": "Mare Safety",
+   "orgnr": "913812646",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Ulsteinvik",
@@ -2581,6 +2836,7 @@
   },
   {
    "navn": "Marine Aluminium",
+   "orgnr": "988419486",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Haugesund",
@@ -2597,6 +2853,7 @@
   },
   {
    "navn": "Norac",
+   "orgnr": "979376626",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Risør",
@@ -2605,6 +2862,7 @@
   },
   {
    "navn": "NorLense",
+   "orgnr": "967052469",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Andenes",
@@ -2613,6 +2871,7 @@
   },
   {
    "navn": "NorSap",
+   "orgnr": "919405619",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Arendal",
@@ -2621,6 +2880,7 @@
   },
   {
    "navn": "North Sea Maritime",
+   "orgnr": "825598022",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Bergen",
@@ -2653,6 +2913,7 @@
   },
   {
    "navn": "Rapp Bomek",
+   "orgnr": "922047774",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Bodø",
@@ -2669,6 +2930,7 @@
   },
   {
    "navn": "Scanvi-Interyards",
+   "orgnr": "994279696",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Oslo",
@@ -2677,6 +2939,7 @@
   },
   {
    "navn": "SHM Solutions",
+   "orgnr": "812193082",
    "kategori": "skipsteknologi-og-utstyr",
    "under": "Sikkerhet, interiør og øvrig utstyr",
    "hq": "Sande",
@@ -2685,42 +2948,46 @@
   },
   {
    "navn": "Stavangerregionens Havn",
+   "orgnr": "871185212",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Stavanger",
    "eierskap": "IKS",
-   "om": "Havn for Stavanger-regionen.",
+   "om": "Havn for Stavanger-regionen; gods, offshore og cruise.",
    "id": "stavangerregionens-havn"
   },
   {
    "navn": "Trondheimsfjorden interkommunale havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Midt-Norge",
    "hq": "Trondheim",
    "eierskap": "IKS",
-   "om": "Havn for Trondheimsfjorden.",
+   "om": "Havn for Trondheimsfjorden, inkl. Orkanger og Trondheim.",
    "id": "trondheimsfjorden-interkommunale-havn"
   },
   {
    "navn": "Andenes Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Andenes",
    "om": "Offentlig havn.",
-   "id": "andenes-havn"
+   "id": "andenes-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Brevik Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Brevik",
-   "om": "Offentlig havn.",
-   "id": "brevik-havn"
+   "om": "Offentlig havn. Inngår i Grenland Havn IKS.",
+   "id": "brevik-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Båtsfjord Havn KF",
+   "orgnr": "812829572",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Båtsfjord",
    "eierskap": "Kommunalt foretak",
    "om": "Offentlig havn.",
@@ -2729,235 +2996,268 @@
   {
    "navn": "Bømlo Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Bømlo",
    "om": "Offentlig havn.",
-   "id": "bomlo-havn"
+   "id": "bomlo-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Drøbak Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Drøbak",
    "om": "Offentlig havn.",
-   "id": "drobak-havn"
+   "id": "drobak-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Egersund Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Egersund",
    "om": "Offentlig havn.",
-   "id": "egersund-havn"
+   "id": "egersund-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Farsund Havn",
+   "orgnr": "971530073",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Sørlandet",
    "hq": "Farsund",
    "om": "Offentlig havn.",
-   "id": "farsund-havn"
+   "id": "farsund-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Flekkefjord Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Sørlandet",
    "hq": "Flekkefjord",
    "om": "Offentlig havn.",
-   "id": "flekkefjord-havn"
+   "id": "flekkefjord-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Flora Hamn KF",
+   "orgnr": "974761521",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Florø",
    "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
+   "om": "Havn i Florø; forsyningsbase og fiskeri.",
    "id": "flora-hamn-kf"
   },
   {
    "navn": "Fosnavåg Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Midt-Norge",
    "hq": "Fosnavåg",
    "om": "Offentlig havn.",
-   "id": "fosnavag-havn"
+   "id": "fosnavag-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Grimstad Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Sørlandet",
    "hq": "Grimstad",
    "om": "Offentlig havn.",
-   "id": "grimstad-havn"
+   "id": "grimstad-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Halden Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Halden",
    "om": "Offentlig havn.",
-   "id": "halden-havn"
+   "id": "halden-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Hamar Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Hamar",
    "om": "Offentlig havn.",
-   "id": "hamar-havn"
+   "id": "hamar-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Helgeland Havn IKS",
+   "orgnr": "914531748",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "eierskap": "IKS",
    "om": "Offentlig havn.",
    "id": "helgeland-havn-iks"
   },
   {
    "navn": "Horten Havn",
+   "orgnr": "986497625",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Horten",
    "om": "Offentlig havn.",
-   "id": "horten-havn"
+   "id": "horten-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Kopervik Havn",
+   "orgnr": "923275142",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Kopervik",
-   "om": "Offentlig havn.",
-   "id": "kopervik-havn"
+   "om": "Offentlig havn. Inngår i Karmsund Havn IKS.",
+   "id": "kopervik-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Kragerø Havnevesen",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Kragerø",
    "om": "Offentlig havn.",
-   "id": "kragero-havnevesen"
+   "id": "kragero-havnevesen",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Langesund Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Langesund",
-   "om": "Offentlig havn.",
-   "id": "langesund-havn"
+   "om": "Offentlig havn. Inngår i Grenland Havn IKS.",
+   "id": "langesund-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Leirvik Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Leirvik (Stord)",
    "om": "Offentlig havn.",
-   "id": "leirvik-havn"
+   "id": "leirvik-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Levanger Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Midt-Norge",
    "hq": "Levanger",
    "om": "Offentlig havn.",
-   "id": "levanger-havn"
+   "id": "levanger-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Lillesand Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Sørlandet",
    "hq": "Lillesand",
    "om": "Offentlig havn.",
-   "id": "lillesand-havn"
+   "id": "lillesand-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Longyearbyen Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Longyearbyen",
-   "om": "Offentlig havn.",
-   "id": "longyearbyen-havn"
+   "om": "Havn for Svalbard; eid av Longyearbyen lokalstyre.",
+   "id": "longyearbyen-havn",
+   "eierskap": "Kommunalt/fylkeskommunalt"
   },
   {
    "navn": "Mandal Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Sørlandet",
    "hq": "Mandal",
    "om": "Offentlig havn.",
-   "id": "mandal-havn"
+   "id": "mandal-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Melbu Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Melbu",
    "om": "Offentlig havn.",
-   "id": "melbu-havn"
+   "id": "melbu-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Mosjøen Havn KF",
+   "orgnr": "990742715",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Mosjøen",
    "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
+   "om": "Industrihavn i Vefsn.",
    "id": "mosjoen-havn-kf"
   },
   {
    "navn": "Moss Havn",
+   "orgnr": "971033339",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Moss",
    "om": "Offentlig havn.",
-   "id": "moss-havn"
+   "id": "moss-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Nordkappregionen Havn IKS",
+   "orgnr": "992636459",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Honningsvåg",
    "eierskap": "IKS",
-   "om": "Offentlig havn.",
+   "om": "Cruise- og fiskerihavn i Honningsvåg.",
    "id": "nordkappregionen-havn-iks"
   },
   {
    "navn": "Odda Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Odda",
    "om": "Offentlig havn.",
-   "id": "odda-havn"
+   "id": "odda-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Rana Havn KF",
+   "orgnr": "971035684",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Mo i Rana",
    "eierskap": "Kommunalt foretak",
-   "om": "Offentlig havn.",
+   "om": "Industrihavn i Mo i Rana.",
    "id": "rana-havn-kf"
   },
   {
    "navn": "Risør Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Sørlandet",
    "hq": "Risør",
    "om": "Offentlig havn.",
-   "id": "risor-havn"
+   "id": "risor-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Rørvik Havn",
+   "orgnr": "914525861",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Midt-Norge",
    "hq": "Rørvik",
    "om": "Offentlig havn.",
-   "id": "rorvik-havn"
+   "id": "rorvik-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Sandefjord Havn KF",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Sandefjord",
    "eierskap": "Kommunalt foretak",
    "om": "Offentlig havn.",
@@ -2965,64 +3265,73 @@
   },
   {
    "navn": "Sandnes Havn",
+   "orgnr": "871034982",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Sandnes",
-   "om": "Offentlig havn.",
-   "id": "sandnes-havn"
+   "om": "Offentlig havn. Inngår i Stavangerregionens Havn.",
+   "id": "sandnes-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Sandnessjøen Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Sandnessjøen",
-   "om": "Offentlig havn.",
-   "id": "sandnessjoen-havn"
+   "om": "Havn i Sandnessjøen; base for Norskehavet.",
+   "id": "sandnessjoen-havn",
+   "eierskap": "Kommunalt/fylkeskommunalt"
   },
   {
    "navn": "Sarpsborg Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Sarpsborg",
-   "om": "Offentlig havn.",
-   "id": "sarpsborg-havn"
+   "om": "Offentlig havn. Inngår i Borg Havn IKS.",
+   "id": "sarpsborg-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Sauda Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Sauda",
    "om": "Offentlig havn.",
-   "id": "sauda-havn"
+   "id": "sauda-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Sigerfjord Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Sigerfjord",
    "om": "Offentlig havn.",
-   "id": "sigerfjord-havn"
+   "id": "sigerfjord-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Skien Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Skien",
-   "om": "Offentlig havn.",
-   "id": "skien-havn"
+   "om": "Offentlig havn. Inngår i Grenland Havn IKS.",
+   "id": "skien-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Skudeneshavn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Skudeneshavn",
-   "om": "Offentlig havn.",
-   "id": "skudeneshavn"
+   "om": "Offentlig havn. Inngår i Karmsund Havn IKS.",
+   "id": "skudeneshavn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Sortland Havn KF",
+   "orgnr": "985755930",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Sortland",
    "eierskap": "Kommunalt foretak",
    "om": "Offentlig havn.",
@@ -3031,39 +3340,43 @@
   {
    "navn": "Steinkjer Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Midt-Norge",
    "hq": "Steinkjer",
    "om": "Offentlig havn.",
-   "id": "steinkjer-havn"
+   "id": "steinkjer-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Stokmarknes Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Stokmarknes",
    "om": "Offentlig havn.",
-   "id": "stokmarknes-havn"
+   "id": "stokmarknes-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Stord Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Vestlandet",
    "hq": "Stord",
    "om": "Offentlig havn.",
-   "id": "stord-havn"
+   "id": "stord-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Tvedestrand Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Sørlandet",
    "hq": "Tvedestrand",
    "om": "Offentlig havn.",
-   "id": "tvedestrand-havn"
+   "id": "tvedestrand-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Tønsberg Havn KF",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Østlandet",
    "hq": "Tønsberg",
    "eierskap": "Kommunalt foretak",
    "om": "Offentlig havn.",
@@ -3072,21 +3385,24 @@
   {
    "navn": "Vestvågøy Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Leknes",
    "om": "Offentlig havn.",
-   "id": "vestvagoy-havn"
+   "id": "vestvagoy-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Vågan Havn",
    "kategori": "havner-og-maritim-logistikk",
-   "under": "Offentlige havner",
+   "under": "Havner: Nord-Norge og Svalbard",
    "hq": "Svolvær",
    "om": "Offentlig havn.",
-   "id": "vagan-havn"
+   "id": "vagan-havn",
+   "eierskap": "Kommunal"
   },
   {
    "navn": "Yilport (Norge)",
+   "orgnr": "914013100",
    "kategori": "havner-og-maritim-logistikk",
    "under": "Terminaloperatører",
    "hq": "Oslo",
@@ -3132,6 +3448,7 @@
   },
   {
    "navn": "Offshore Norge",
+   "orgnr": "913324420",
    "kategori": "organisasjoner-og-klynger",
    "under": "Interesse- og arbeidstakerorganisasjoner",
    "hq": "Stavanger",
@@ -3186,6 +3503,7 @@
   },
   {
    "navn": "GCE Ocean Technology",
+   "orgnr": "911747669",
    "kategori": "organisasjoner-og-klynger",
    "under": "Klynger og forskning",
    "hq": "Bergen",
@@ -3212,6 +3530,7 @@
   },
   {
    "navn": "Norwegian Offshore Wind",
+   "orgnr": "995285355",
    "kategori": "organisasjoner-og-klynger",
    "under": "Klynger og forskning",
    "hq": "Bergen",
@@ -3221,6 +3540,7 @@
   },
   {
    "navn": "SINTEF Ocean",
+   "orgnr": "937357370",
    "kategori": "organisasjoner-og-klynger",
    "under": "Klynger og forskning",
    "hq": "Trondheim",
@@ -3230,6 +3550,7 @@
   },
   {
    "navn": "REV Ocean",
+   "orgnr": "919318503",
    "kategori": "organisasjoner-og-klynger",
    "under": "Klynger og forskning",
    "eierskap": "Stiftelse",
@@ -3238,6 +3559,7 @@
   },
   {
    "navn": "Mowi",
+   "orgnr": "964118191",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Bergen",
@@ -3247,6 +3569,7 @@
   },
   {
    "navn": "SalMar",
+   "orgnr": "958973306",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Frøya",
@@ -3256,6 +3579,7 @@
   },
   {
    "navn": "Lerøy Seafood Group",
+   "orgnr": "975350940",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Bergen",
@@ -3265,6 +3589,7 @@
   },
   {
    "navn": "Austevoll Seafood",
+   "orgnr": "929975200",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Storebø (Austevoll)",
@@ -3274,6 +3599,7 @@
   },
   {
    "navn": "Cermaq Norway",
+   "orgnr": "961922976",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Steinkjer",
@@ -3283,6 +3609,7 @@
   },
   {
    "navn": "Grieg Seafood",
+   "orgnr": "946598038",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Bergen",
@@ -3292,6 +3619,7 @@
   },
   {
    "navn": "Måsøval",
+   "orgnr": "933792854",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Frøya",
@@ -3301,6 +3629,7 @@
   },
   {
    "navn": "Nova Sea",
+   "orgnr": "937766688",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Lovund",
@@ -3310,6 +3639,7 @@
   },
   {
    "navn": "Bremnes Seashore",
+   "orgnr": "933852873",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Bømlo",
@@ -3319,6 +3649,7 @@
   },
   {
    "navn": "Nordlaks",
+   "orgnr": "919331097",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Stokmarknes",
@@ -3328,6 +3659,7 @@
   },
   {
    "navn": "Kvarøy Arctic",
+   "orgnr": "947672134",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Kvarøy",
@@ -3346,6 +3678,7 @@
   },
   {
    "navn": "Eide Fjordbruk",
+   "orgnr": "866751242",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "eierskap": "Privat (norsk)",
@@ -3354,6 +3687,7 @@
   },
   {
    "navn": "Alsaker Fjordbruk",
+   "orgnr": "979494009",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Tysnes",
@@ -3363,6 +3697,7 @@
   },
   {
    "navn": "Sekkingstad",
+   "orgnr": "963950837",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Sund",
@@ -3372,6 +3707,7 @@
   },
   {
    "navn": "Salmon Evolution",
+   "orgnr": "925344877",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Hustadvika",
@@ -3381,6 +3717,7 @@
   },
   {
    "navn": "Andfjord Salmon",
+   "orgnr": "932201070",
    "kategori": "havbruk-sjomat",
    "under": "Oppdrett og landbasert",
    "hq": "Andøy",
@@ -3390,6 +3727,7 @@
   },
   {
    "navn": "Nergård",
+   "orgnr": "965618910",
    "kategori": "havbruk-sjomat",
    "under": "Fiskeri og havfiske",
    "hq": "Tromsø",
@@ -3399,6 +3737,7 @@
   },
   {
    "navn": "Lerøy Havfisk",
+   "orgnr": "986392858",
    "kategori": "havbruk-sjomat",
    "under": "Fiskeri og havfiske",
    "hq": "Ålesund",
@@ -3408,6 +3747,7 @@
   },
   {
    "navn": "Br. Birkeland",
+   "orgnr": "936889476",
    "kategori": "havbruk-sjomat",
    "under": "Fiskeri og havfiske",
    "hq": "Austevoll",
@@ -3417,6 +3757,7 @@
   },
   {
    "navn": "Aker BioMarine",
+   "orgnr": "937707282",
    "kategori": "havbruk-sjomat",
    "under": "Fiskeri og havfiske",
    "hq": "Fornebu",
@@ -3426,6 +3767,7 @@
   },
   {
    "navn": "Pelagia",
+   "orgnr": "989094823",
    "kategori": "havbruk-sjomat",
    "under": "Sjømatindustri og foredling",
    "hq": "Bergen",
@@ -3435,6 +3777,7 @@
   },
   {
    "navn": "Brødrene Sperre",
+   "orgnr": "916153120",
    "kategori": "havbruk-sjomat",
    "under": "Sjømatindustri og foredling",
    "hq": "Ålesund",
@@ -3444,6 +3787,7 @@
   },
   {
    "navn": "Hofseth International",
+   "orgnr": "993163880",
    "kategori": "havbruk-sjomat",
    "under": "Sjømatindustri og foredling",
    "hq": "Ålesund",
@@ -3453,6 +3797,7 @@
   },
   {
    "navn": "Skretting",
+   "orgnr": "988044113",
    "kategori": "havbruk-sjomat",
    "under": "Fôr, avl og fiskehelse",
    "hq": "Stavanger",
@@ -3471,6 +3816,7 @@
   },
   {
    "navn": "BioMar",
+   "orgnr": "917130809",
    "kategori": "havbruk-sjomat",
    "under": "Fôr, avl og fiskehelse",
    "hq": "Trondheim",
@@ -3480,6 +3826,7 @@
   },
   {
    "navn": "AquaGen",
+   "orgnr": "964367701",
    "kategori": "havbruk-sjomat",
    "under": "Fôr, avl og fiskehelse",
    "hq": "Trondheim",
@@ -3489,6 +3836,7 @@
   },
   {
    "navn": "Benchmark Genetics Norway",
+   "orgnr": "983506925",
    "kategori": "havbruk-sjomat",
    "under": "Fôr, avl og fiskehelse",
    "hq": "Bergen",
@@ -3498,6 +3846,7 @@
   },
   {
    "navn": "Sjømat Norge",
+   "orgnr": "982724775",
    "kategori": "havbruk-sjomat",
    "under": "Organisasjoner og salgslag",
    "hq": "Trondheim",
@@ -3507,6 +3856,7 @@
   },
   {
    "navn": "Sjømatbedriftene",
+   "orgnr": "971455020",
    "kategori": "havbruk-sjomat",
    "under": "Organisasjoner og salgslag",
    "eierskap": "Organisasjon",
@@ -3533,6 +3883,7 @@
   },
   {
    "navn": "Norges sjømatråd",
+   "orgnr": "988597627",
    "kategori": "havbruk-sjomat",
    "under": "Organisasjoner og salgslag",
    "hq": "Tromsø",
@@ -3542,6 +3893,7 @@
   },
   {
    "navn": "Norges Råfisklag",
+   "orgnr": "938469148",
    "kategori": "havbruk-sjomat",
    "under": "Organisasjoner og salgslag",
    "hq": "Tromsø",
@@ -3551,12 +3903,236 @@
   },
   {
    "navn": "Norges Sildesalgslag",
+   "orgnr": "951206091",
    "kategori": "havbruk-sjomat",
    "under": "Organisasjoner og salgslag",
    "hq": "Bergen",
    "eierskap": "Organisasjon",
    "om": "Salgslag for pelagisk fisk.",
    "id": "norges-sildesalgslag"
+  },
+  {
+   "navn": "Oslo Havn KF",
+   "orgnr": "987592567",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Østlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Norges største containerhavn; også ferje- og cruisetrafikk.",
+   "id": "oslo-havn-kf"
+  },
+  {
+   "navn": "Drammen Havn",
+   "orgnr": "931717235",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Østlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Stor havn for bilimport og stykkgods.",
+   "id": "drammen-havn"
+  },
+  {
+   "navn": "Borg Havn IKS",
+   "orgnr": "970937099",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Østlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn i Fredrikstad og Sarpsborg; container og bulk.",
+   "id": "borg-havn-iks"
+  },
+  {
+   "navn": "Larvik Havn KF",
+   "orgnr": "942139241",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Østlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Gods- og ferjehavn (Danmark-ferjer).",
+   "id": "larvik-havn-kf"
+  },
+  {
+   "navn": "Grenland Havn IKS",
+   "orgnr": "970940510",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Østlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Industrihavn for Porsgrunn, Skien og Bamble.",
+   "id": "grenland-havn-iks"
+  },
+  {
+   "navn": "Kristiansand Havn",
+   "orgnr": "926180711",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Sørlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Gods-, ferje- og cruisehavn med forbindelse til kontinentet.",
+   "id": "kristiansand-havn"
+  },
+  {
+   "navn": "Arendal Havn KF",
+   "orgnr": "970541012",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Sørlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Arendal; gods og cruise.",
+   "id": "arendal-havn-kf"
+  },
+  {
+   "navn": "Karmsund Havn IKS",
+   "orgnr": "963706820",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Haugesund, Karmøy m.fl.; industri og gods.",
+   "id": "karmsund-havn-iks"
+  },
+  {
+   "navn": "Bergen Havn",
+   "orgnr": "918404635",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Norges største cruisehavn; flytting av godshavna er aktuell sak.",
+   "id": "bergen-havn"
+  },
+  {
+   "navn": "Bremanger Hamn KF",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Vestlandet",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Industrihavn i Bremanger.",
+   "id": "bremanger-hamn-kf"
+  },
+  {
+   "navn": "Ålesundregionens Havnevesen (ÅRH)",
+   "orgnr": "933239098",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Midt-Norge",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Ålesund-regionen; fiskeri, gods og cruise.",
+   "id": "alesundregionens-havnevesen-arh"
+  },
+  {
+   "navn": "Molde og Romsdal Havn IKS",
+   "orgnr": "989049267",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Midt-Norge",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Molde og Romsdal.",
+   "id": "molde-og-romsdal-havn-iks"
+  },
+  {
+   "navn": "Kristiansund og Nordmøre Havn IKS",
+   "orgnr": "986712720",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Midt-Norge",
+   "eierskap": "Interkommunalt (IKS/KF)",
+   "om": "Havn for Kristiansund og Nordmøre; tett knyttet til offshorebasene.",
+   "id": "kristiansund-og-nordmore-havn-iks"
+  },
+  {
+   "navn": "Brønnøy Havn KF",
+   "orgnr": "986833927",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Brønnøysund.",
+   "id": "bronnoy-havn-kf"
+  },
+  {
+   "navn": "Bodø Havn KF",
+   "orgnr": "970542493",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Bodø; gods, ferje og hurtigbåt.",
+   "id": "bodo-havn-kf"
+  },
+  {
+   "navn": "Narvik Havn KF",
+   "orgnr": "974789019",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Malm- og godshavn; knutepunkt mot Ofotbanen.",
+   "id": "narvik-havn-kf"
+  },
+  {
+   "navn": "Harstad Havn KF",
+   "orgnr": "971035749",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Harstad.",
+   "id": "harstad-havn-kf"
+  },
+  {
+   "navn": "Senja Havn KF",
+   "orgnr": "918465545",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn på Senja og Finnsnes (tidl. Lenvik havn).",
+   "id": "senja-havn-kf"
+  },
+  {
+   "navn": "Tromsø Havn KF",
+   "orgnr": "971035714",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Tromsø; gods, cruise og ishavsforskning.",
+   "id": "tromso-havn-kf"
+  },
+  {
+   "navn": "Alta Havn KF",
+   "orgnr": "974795035",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Alta.",
+   "id": "alta-havn-kf"
+  },
+  {
+   "navn": "Hammerfest Havn KF",
+   "orgnr": "974795027",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Hammerfest; nær gassanlegget på Melkøya.",
+   "id": "hammerfest-havn-kf"
+  },
+  {
+   "navn": "Vardø Havn KF",
+   "orgnr": "976470923",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Vardø; strategisk beliggenhet mot nordøst.",
+   "id": "vardo-havn-kf"
+  },
+  {
+   "navn": "Kirkenes Havn (Sør-Varanger)",
+   "orgnr": "922203083",
+   "kategori": "havner-og-maritim-logistikk",
+   "under": "Havner: Nord-Norge og Svalbard",
+   "eierskap": "Kommunalt/fylkeskommunalt",
+   "om": "Havn i Kirkenes nær den russiske grensen.",
+   "id": "kirkenes-havn-sor-varanger"
+  },
+  {
+   "navn": "Norske Havner",
+   "kategori": "organisasjoner-og-klynger",
+   "under": "Interesse- og arbeidstakerorganisasjoner",
+   "eierskap": "Organisasjon",
+   "om": "Bransjeforening for havnene; del av Samfunnsbedriftene.",
+   "id": "norske-havner"
+  },
+  {
+   "navn": "Torghatten Nord",
+   "orgnr": "993205117",
+   "kategori": "rederier",
+   "under": "Ferje og hurtigbåt",
+   "eierskap": "Privat (norsk)",
+   "om": "Ferjer og hurtigbåt i Nord-Norge.",
+   "id": "torghatten-nord"
   }
  ]
 }
