@@ -911,3 +911,15 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .organ-kort .verv-kort { border: 0; padding: 0; background: none; }
 .organ-kort details summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); }
 .organ-kort details ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; font-size: 13px; display: grid; gap: 2px; }
+
+/* Sammensetning: halvsirkelen midtstilt i høyden mot partitabellen */
+.rutenett-2.sammensetning { align-items: center; }
+.sammensetning-seter { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sammensetning-seter .seter { width: 100%; }
+.sammensetning-seter .seter-legende { justify-content: center; }
+/* Faktabokser: lange etiketter (ADMINISTRASJONSSENTER) brytes i stedet for å flyte inn i neste boks */
+.stat { min-width: 0; }
+.stat-etikett, .stat-tall { overflow-wrap: anywhere; hyphens: auto; }
+.stats.seks .stat-etikett { letter-spacing: 0.06em; }
+.graf-periode { display: flex; justify-content: flex-end; margin: var(--space-5) 0 calc(-1 * var(--space-2)); }
+@media (max-width: 700px) { .graf-periode { justify-content: flex-start; overflow-x: auto; } }

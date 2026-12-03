@@ -550,6 +550,19 @@ if (ALT) {
     const regjering = kandidater.filter((k) => k.type === 'regjering').map((k) => ({ tittel: k.tittel, beskrivelse: k.data.beskrivelse, dep: k.data.dep, dato: k.data.dato }));
     hod.personer.push(...(await hentStatssekretarer({ regjering, depNavn, logg })).filter((x) => !hod.personer.some((p) => p.navn === x.navn)));
   } catch (e) { logg(`ADVARSEL: statssekretærer feilet (${e.message})`); }
+  // Manuelt kontrollert liste over hele den politiske ledelsen (regjeringen.no) går foran det automatiske
+  const kontrollert = SEKTOR === 'pa' ? await lesJson(ROT + 'config/pa/politisk-ledelse.json', null) : null;
+  if (kontrollert?.personer?.length) {
+    const like = (a, b) => a === b || (a.split(' ')[0] === b.split(' ')[0] && a.split(' ').pop() === b.split(' ').pop());
+    const før = hod.personer;
+    hod.personer = kontrollert.personer.map((k, i) => {
+      const f = før.find((x) => like(x.navn, k.navn) || (x.statsraad && k.statsraad && x.rolle === k.rolle));
+      return { ...(f ? { id: f.id, bilde: f.bilde } : {}), ...k, sortering: f?.sortering ?? 100 + i, kilde: 'regjeringen.no' };
+    });
+    hod.kilde = kontrollert.kilde; hod.sistKontrollert = kontrollert.kontrollert;
+    const nye = kontrollert.personer.filter((k) => !før.some((x) => like(x.navn, k.navn))).length;
+    logg(`Politisk ledelse: ${hod.personer.length} fra kontrollert liste (${hod.personer.filter((p) => p.statsraad).length} statsråder), ${nye} manglet i automatisk henting`);
+  }
 }
 if (!ER_HELSE) await hentLedelseBilder(hod, personer, { rot: ROT, logg });
 // Ta bare med bilder som faktisk finnes i public/hod/ (helse) eller public/ledelse/

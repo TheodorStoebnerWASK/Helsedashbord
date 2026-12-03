@@ -104,7 +104,11 @@ const FANER_PA = [
   ] },
   { id: 'budsjett', navn: 'Statsbudsjettet', under: [] },
   { id: 'malinger', navn: 'Målinger', under: [] },
-  { id: 'velgere', navn: 'Velgerne', under: [] },
+  { id: 'velgere', navn: 'Velgerne', under: [
+    { id: 'velg25', navn: 'Stortingsvalget 2025' },
+    { id: 'velg23', navn: 'Lokalvalget 2023' },
+    { id: 'velgtid', navn: 'Over tid' },
+  ] },
   { id: 'lokal', navn: 'Lokalpolitikk', under: [
     { id: 'kommuner', navn: 'Kommunene' },
     { id: 'fylker', navn: 'Fylkene' },
@@ -210,7 +214,9 @@ const introSektor = (): Record<string, string> => {
       komiteer: 'Her finner du alle Stortingets komiteer: medlemmene, sakene og høringene de har til behandling, og spørsmålene på deres område. Velg en komité for detaljene.',
       regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
       etater: 'Her finner du alle departementene. Klikk på et departement for å åpne siden: statsråd og statssekretærer, budsjettet, hva departementet publiserer, spørsmålene til statsråden og omtalen i mediene.',
-      velgere: 'Her ser du hvordan velgerne beveger seg mellom partiene: velgerstrømmer fra 2021 til 2025, netto vinning og tap, partibytte over tid, sakene som avgjorde og lokalvalget 2023. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB.',
+      velg25: 'Stortingsvalget 2025: hvordan velgerne beveget seg mellom partiene fra 2021, hvor hvert partis velgere gikk og kom fra, og sakene som avgjorde. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB.',
+      velg23: 'Kommune- og fylkestingsvalget 2023: viktigste saker, valgdeltakelse, lojalitet, stemmedeling og velgerstrømmene fra 2019.',
+      velgtid: 'Lange linjer: netto vinning og tap ved hvert valg siden 1989, partibytte over tid og sakene som har avgjort valgene siden 2005.',
       pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
       nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Søkefeltet og kategoriene øverst gjelder også her.',
       kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
@@ -474,7 +480,9 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && (sektor === 'pa' ? <Departementer /> : <Etater />)}
           {vis('pastat') && <PaStatistikk />}
-          {vis('velgere') && <PaVelgere />}
+          {vis('velg25') && <PaVelgere del="2025" />}
+          {vis('velg23') && <PaVelgere del="2023" />}
+          {vis('velgtid') && <PaVelgere del="tid" />}
           {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
           {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}

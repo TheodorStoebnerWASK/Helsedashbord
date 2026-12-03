@@ -74,7 +74,7 @@ function Person({ p }: { p: HodPerson }) {
       {p.bilde ? <img src={`/ledelse/${p.bilde}`} alt={p.navn} width={72} height={90} /> : <span className="dep-person-tom">{p.navn.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>}
       <div>
         <span className="eyebrow">{p.rolle}</span>
-        <strong>{p.navn}</strong>
+        <strong>{p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.navn}</a> : p.navn}</strong>
         {p.parti && <span className="dempet liten-tekst"><i className="prikk" style={{ background: partiFarge(p.parti) }} /> {partiKort(p.parti)}</span>}
         {p.fra && <span className="dempet liten-tekst">Fra {p.fra}</span>}
       </div>
@@ -143,11 +143,21 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
         </div>
       </div>
       <Seksjon tittel="Politisk ledelse">
-        <div className="dep-ledelse">
-          {statsrader.map((p) => <Person key={p.navn} p={p} />)}
-          {sekretarer.map((p) => <Person key={p.navn} p={p} />)}
-        </div>
-        {!sekretarer.length && <p className="dempet liten-tekst">Statssekretærene er ikke registrert for dette departementet ennå. De hentes fra Wikidata og fra departementets egne nyheter og pressemeldinger, og kommer med neste oppdatering når de finnes der.</p>}
+        {statsrader.map((sr) => {
+          const egne = sekretarer.filter((p) => (p.under ? p.under === sr.navn : statsrader.length === 1 || sr === statsrader[0]) && (p.departement === sr.departement || !p.under));
+          return (
+            <div key={sr.navn} className="dep-ledelse-gruppe">
+              {statsrader.length > 1 && <h4 className="verv-under">{sr.rolle}</h4>}
+              <div className="dep-ledelse">
+                <Person p={sr} />
+                {egne.filter((p) => !p.radgiver).map((p) => <Person key={p.navn} p={p} />)}
+                {egne.filter((p) => p.radgiver).map((p) => <Person key={p.navn} p={p} />)}
+              </div>
+            </div>
+          );
+        })}
+        {!sekretarer.length && <p className="dempet liten-tekst">Statssekretærene er ikke registrert for dette departementet ennå.</p>}
+        {data.hod?.sistKontrollert && <p className="dempet liten-tekst">Statsråder, statssekretærer og politiske rådgivere slik regjeringen.no viser dem, kontrollert {new Date(data.hod.sistKontrollert).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>}
       </Seksjon>
       <div className="stats kompakt">
         {b && <Stat tall={mrd(b.utgifter)} etikett={`utgifter i ${budsjett!.navn.replace(/ \(.*\)/, '')}`} hint={b.utgifterUtenLan !== b.utgifter ? `${mrd(b.utgifterUtenLan)} uten lån og fond` : undefined} />}

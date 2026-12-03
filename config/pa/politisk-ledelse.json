@@ -1,0 +1,863 @@
+{
+ "_om": "Regjeringens politiske ledelse slik regjeringen.no viser den (kontrollert 3. desember 2026). Overstyrer automatisk henting av statssekretærer.",
+ "kontrollert": "2026-12-03",
+ "kilde": "https://www.regjeringen.no/no/om-regjeringa/noverande/regjeringen-store/id2877247/",
+ "personer": [
+  {
+   "navn": "Lene Vågslid",
+   "rolle": "Barne- og familieminister",
+   "parti": "A",
+   "departement": "Barne- og familiedepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/bfd/org/barne-og-familieminister-lene-vagslid/id3085903/"
+  },
+  {
+   "navn": "Helge Flø Kvamsås",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Barne- og familiedepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/bfd/org/ovrig-politisk-ledelse2/statssekretar-helge-flo-kvamsas/id3086969/",
+   "under": "Lene Vågslid"
+  },
+  {
+   "navn": "Siri Storstein Hytten",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Barne- og familiedepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/bfd/org/ovrig-politisk-ledelse2/statssekretar-siri-storstein-hytten/id3125449/",
+   "under": "Lene Vågslid"
+  },
+  {
+   "navn": "Trine Bilet",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Barne- og familiedepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/bfd/org/ovrig-politisk-ledelse2/politisk-radgiver-trine-bilet/id3170512/",
+   "under": "Lene Vågslid",
+   "radgiver": true
+  },
+  {
+   "navn": "Torgeir Micaelsen",
+   "rolle": "Digitaliserings- og forvaltningsminister",
+   "parti": "A",
+   "departement": "Digitaliserings- og forvaltningsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/dfd/org/digitaliserings-og-forvaltningsminister-torgeir-micaelsen/id3172398/"
+  },
+  {
+   "navn": "Anette Kristine Davidsen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Digitaliserings- og forvaltningsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/dfd/org/ovrig-politisk-ledelse-under-digitalisering-og-forvaltningsministeren/anette-kristine-davidsen/id3000285/",
+   "under": "Torgeir Micaelsen"
+  },
+  {
+   "navn": "Ola Helmich Borchgrevink Pedersen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Digitaliserings- og forvaltningsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/dfd/org/ovrig-politisk-ledelse-under-digitalisering-og-forvaltningsministeren/statssekretar-ola-helmich-borchgrevink-pedersen/id3181449/",
+   "under": "Torgeir Micaelsen"
+  },
+  {
+   "navn": "Christine Knutsen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Digitaliserings- og forvaltningsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/dfd/org/ovrig-politisk-ledelse-under-digitalisering-og-forvaltningsministeren/politisk-radgiver-christine-knutsen/id3193094/",
+   "under": "Torgeir Micaelsen",
+   "radgiver": true
+  },
+  {
+   "navn": "Terje Aasland",
+   "rolle": "Energiminister",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/ed/org/energiminister-terje-aasland/id2903197/"
+  },
+  {
+   "navn": "Snorre Erichsen Skjevrak",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ed/org/politisk_ledelse/statssekretar-snorre-erichsen-skjevrak/id3125184/",
+   "under": "Terje Aasland"
+  },
+  {
+   "navn": "Marte Haabeth Grindaker",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ed/org/politisk_ledelse/statssekretar-marte-haabeth-grindaker/id3125191/",
+   "under": "Terje Aasland"
+  },
+  {
+   "navn": "Emilie Bersaas von Essen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Energidepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ed/org/politisk_ledelse/politisk-radgiver-emilie-bersaas-von-essen/id3158127/",
+   "under": "Terje Aasland",
+   "radgiver": true
+  },
+  {
+   "navn": "Jens Stoltenberg",
+   "rolle": "Finansminister",
+   "parti": "A",
+   "departement": "Finansdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/fin/org/finansminister-jens-stoltenberg/id3086196/"
+  },
+  {
+   "navn": "Sissel Kruse Larsen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Finansdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fin/org/politisk_ledelse/statssekretar-sissel-kruse-larsen/id3086316/",
+   "under": "Jens Stoltenberg"
+  },
+  {
+   "navn": "Ellen Reitan",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Finansdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fin/org/politisk_ledelse/statssekretar-ellen-reitan/id2949681/",
+   "under": "Jens Stoltenberg"
+  },
+  {
+   "navn": "Astrid Scharning Huitfeldt",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Finansdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fin/org/politisk_ledelse/statssekretar-astrid-scharning-huitfeldt/id3086311/",
+   "under": "Jens Stoltenberg"
+  },
+  {
+   "navn": "Bård Flaarønning",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Finansdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fin/org/politisk_ledelse/statssekretar-bard-flaaronning/id3157797/",
+   "under": "Jens Stoltenberg"
+  },
+  {
+   "navn": "Trygve Gudmund Harlem Losnedahl",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Finansdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fin/org/politisk_ledelse/statssekretar-trygve-gudmund-harlem-losnedahl/id3176503/",
+   "under": "Jens Stoltenberg"
+  },
+  {
+   "navn": "Jakob Schram",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Finansdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fin/org/politisk_ledelse/politisk-radgiver-jakob-schram/id3087531/",
+   "under": "Jens Stoltenberg",
+   "radgiver": true
+  },
+  {
+   "navn": "Tore O. Sandvik",
+   "rolle": "Forsvarsminister",
+   "parti": "A",
+   "departement": "Forsvarsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/fd/organisering-og-ledelse/forsvarsminister-tore-o.-sandvik/id3086270/"
+  },
+  {
+   "navn": "Marte Gerhardsen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Forsvarsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fd/organisering-og-ledelse/politisk_ledelse/statssekretar-marte-gerhardsen/id3093412/",
+   "under": "Tore O. Sandvik"
+  },
+  {
+   "navn": "Andreas Flåm",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Forsvarsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fd/organisering-og-ledelse/politisk_ledelse/statssekretar-andreas-flam/id3086276/",
+   "under": "Tore O. Sandvik"
+  },
+  {
+   "navn": "Mathias Solli",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Forsvarsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/fd/organisering-og-ledelse/politisk_ledelse/politisk-radgiver-mathias-solli/id3143388/",
+   "under": "Tore O. Sandvik",
+   "radgiver": true
+  },
+  {
+   "navn": "Jan Christian Vestre",
+   "rolle": "Helse- og omsorgsminister",
+   "parti": "A",
+   "departement": "Helse- og omsorgsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/helse-og-omsorgsminister-jan-christian-vestre/id3035364/"
+  },
+  {
+   "navn": "Karl Kristian Bekeng",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Helse- og omsorgsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/politisk_ledelse_helse-og-omsorgsminister/statssekretar-karl-kristian-bekeng/id2877302/",
+   "under": "Jan Christian Vestre"
+  },
+  {
+   "navn": "Usman Ahmad Mushtaq",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Helse- og omsorgsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/politisk_ledelse_helse-og-omsorgsminister/statssekretar-usman-ahmad-mushtaq/id3049618/",
+   "under": "Jan Christian Vestre"
+  },
+  {
+   "navn": "Ellen Rønning-Arnesen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Helse- og omsorgsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/politisk_ledelse_helse-og-omsorgsminister/statssekretar-ellen-ronning-arnesen/id2889995/",
+   "under": "Jan Christian Vestre"
+  },
+  {
+   "navn": "Renate Tårnes",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Helse- og omsorgsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/politisk_ledelse_helse-og-omsorgsminister/statssekretar-renate-tarnes/id3132130/",
+   "under": "Jan Christian Vestre"
+  },
+  {
+   "navn": "Andreas Skretting Jansen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Helse- og omsorgsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/politisk_ledelse_helse-og-omsorgsminister/politisk-radgiver-andreas-skretting-jansen/id3100505/",
+   "under": "Jan Christian Vestre",
+   "radgiver": true
+  },
+  {
+   "navn": "Astri Aas-Hansen",
+   "rolle": "Justis- og beredskapsminister",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/jd/org/justis-og-beredskapsminister-astri-aas-hansen/id3086325/"
+  },
+  {
+   "navn": "Kristine Joy Nordenson Kallset",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-kristine-joy-nordenson-kallset/id3086306/",
+   "under": "Astri Aas-Hansen"
+  },
+  {
+   "navn": "Joakim Sevrin Tranvåg Øren",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-sevrin-tranvag-joakim-oren/id3086929/",
+   "under": "Astri Aas-Hansen"
+  },
+  {
+   "navn": "Ole Martin Stenberg Slyngstadli",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-ole-martin-stenberg-slyngstadli/id3173383/",
+   "under": "Astri Aas-Hansen"
+  },
+  {
+   "navn": "Marte Ingul",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-marte-ingul/id3170989/",
+   "under": "Astri Aas-Hansen"
+  },
+  {
+   "navn": "Herman Høgby Robertsen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Justis- og beredskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/politisk-radgiver-herman-hogby-robertsen/id3086526/",
+   "under": "Astri Aas-Hansen",
+   "radgiver": true
+  },
+  {
+   "navn": "Sigrun Aasland",
+   "rolle": "Klima- og miljøminister",
+   "parti": "A",
+   "departement": "Klima- og miljødepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/kld/organisasjon/klima-og-miljominister-sigrun-aasland/id3172393/"
+  },
+  {
+   "navn": "Kristoffer André Hansen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Klima- og miljødepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kld/organisasjon/politisk_ledelse/statssekretar-kristoffer-andre-hansen/id3086326/",
+   "under": "Sigrun Aasland"
+  },
+  {
+   "navn": "Astrid Willa Eide Hoem",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Klima- og miljødepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kld/organisasjon/politisk_ledelse/statssekretar-astrid-willa-eide-hoem/id3086339/",
+   "under": "Sigrun Aasland"
+  },
+  {
+   "navn": "Ada Camilla Lassen-Urdahl",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Klima- og miljødepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kld/organisasjon/politisk_ledelse/politisk-radgiver-ada-camilla-lassen-urdahl/id3172432/",
+   "under": "Sigrun Aasland",
+   "radgiver": true
+  },
+  {
+   "navn": "Bjørnar Selnes Skjæran",
+   "rolle": "Kommunal- og distriktsminister",
+   "parti": "A",
+   "departement": "Kommunal- og distriktsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/kdd/org/kommunal-og-distriktsminister-bjornar-selnes-skjaran/id3119065/"
+  },
+  {
+   "navn": "Sigrid Ina Simonsen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kommunal- og distriktsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kdd/org/politisk_ledelse/ovrig-politisk-ledelse-under-kommunal-og-distriktsministeren/statssekretar-sigrid-ina-simonsen/id3151260/",
+   "under": "Bjørnar Selnes Skjæran"
+  },
+  {
+   "navn": "Agnete Masternes Hanssen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kommunal- og distriktsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kdd/org/politisk_ledelse/ovrig-politisk-ledelse-under-kommunal-og-distriktsministeren/statssekretar-agnete-masternes-hanssen/id3086291/",
+   "under": "Bjørnar Selnes Skjæran"
+  },
+  {
+   "navn": "Tarje Iversen Wanvik",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kommunal- og distriktsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kdd/org/politisk_ledelse/ovrig-politisk-ledelse-under-kommunal-og-distriktsministeren/statssekretar-tarje-iversen-wanvik/id3175026/",
+   "under": "Bjørnar Selnes Skjæran"
+  },
+  {
+   "navn": "Marius Meisfjord Jøsevold",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Kommunal- og distriktsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kdd/org/politisk_ledelse/ovrig-politisk-ledelse-under-kommunal-og-distriktsministeren/politisk-radgiver-marius-meisfjord-josevold/id3169717/",
+   "under": "Bjørnar Selnes Skjæran",
+   "radgiver": true
+  },
+  {
+   "navn": "Lubna Jaffery",
+   "rolle": "Kultur- og likestillingsminister",
+   "parti": "A",
+   "departement": "Kultur- og likestillingsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/kud/org/kultur-og-likestillingsminister-lubna-jaffery-lubna-jaffery/id2987187/"
+  },
+  {
+   "navn": "Trude Storheim",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kultur- og likestillingsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kud/org/politisk_ledelse/statssekretar-trude-storheim/id3089986/",
+   "under": "Lubna Jaffery"
+  },
+  {
+   "navn": "Erlend Kaldestad Hanstveit",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kultur- og likestillingsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kud/org/politisk_ledelse/statssekretar-erlend-kaldestad-hanstveit/id2991016/",
+   "under": "Lubna Jaffery"
+  },
+  {
+   "navn": "Emilie Kleiven Græsli",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Kultur- og likestillingsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kud/org/politisk_ledelse/politisk-radgiver-emilie-kleiven-grasli/id3157534/",
+   "under": "Lubna Jaffery",
+   "radgiver": true
+  },
+  {
+   "navn": "Kari Nessa Nordtun",
+   "rolle": "Kunnskapsminister",
+   "parti": "A",
+   "departement": "Kunnskapsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/kd/org/kunnskapsminister-kari-nessa-nordtun/id3000181/"
+  },
+  {
+   "navn": "Synnøve Mjeldheim Skaar",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kunnskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kd/org/politisk_ledelse/statssekretar-synnove-mjeldheim-skaar/id3000182/",
+   "under": "Kari Nessa Nordtun"
+  },
+  {
+   "navn": "Øyvind Jacobsen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kunnskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kd/org/politisk_ledelse/statssekretar-oyvind-jacobsen/id3000185/",
+   "under": "Kari Nessa Nordtun"
+  },
+  {
+   "navn": "Ingrid Tønseth Myhr",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Kunnskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kd/org/politisk_ledelse/politisk-radgiver-ingrid-tonseth-myhr/id3090588/",
+   "under": "Kari Nessa Nordtun",
+   "radgiver": true
+  },
+  {
+   "navn": "Eileen Fugelsnes",
+   "rolle": "Forsknings- og høyere utdanningsminister",
+   "parti": "A",
+   "departement": "Kunnskapsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/kd/org/forsknings-og-hoyere-utdanningsminister-eileen-fugelsnes/id3172386/"
+  },
+  {
+   "navn": "Ida Maria Pinnerød",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Kunnskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kd/org/politisk-ledelse/statssekretar-ida-maria-pinnerod/id3176449/",
+   "under": "Eileen Fugelsnes"
+  },
+  {
+   "navn": "Sofie Rosten Løvdahl",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Kunnskapsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/kd/org/politisk-ledelse/politisk-radgiver-sofie-rosten-lovdahl/id3172407/",
+   "under": "Eileen Fugelsnes",
+   "radgiver": true
+  },
+  {
+   "navn": "Kjersti Stenseng",
+   "rolle": "Arbeids- og inkluderingsminister",
+   "parti": "A",
+   "departement": "Arbeids- og inkluderingsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/aid/om-arbeids-og-inkluderingsdepartementet/arbeids-og-inkluderingsminister-kjersti-stenseng/id3119047/"
+  },
+  {
+   "navn": "Edvin Søvik",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Arbeids- og inkluderingsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/aid/om-arbeids-og-inkluderingsdepartementet/politisk_ledelse/statssekretar-edvin-sovik/id3111716/",
+   "under": "Kjersti Stenseng"
+  },
+  {
+   "navn": "Line Eldring",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Arbeids- og inkluderingsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/aid/om-arbeids-og-inkluderingsdepartementet/politisk_ledelse/statssekretar-line-eldring/id3132150/",
+   "under": "Kjersti Stenseng"
+  },
+  {
+   "navn": "Martin Østtveit-Moe",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Arbeids- og inkluderingsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/aid/om-arbeids-og-inkluderingsdepartementet/politisk_ledelse/statssekretar-martin-osttveit-moe-martin-osttveit-moe/id3171012/",
+   "under": "Kjersti Stenseng"
+  },
+  {
+   "navn": "Petra Brinch",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Arbeids- og inkluderingsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/aid/om-arbeids-og-inkluderingsdepartementet/politisk_ledelse/politisk-radgiver-petra-brinch/id3145942/",
+   "under": "Kjersti Stenseng",
+   "radgiver": true
+  },
+  {
+   "navn": "Jonas Gahr Støre",
+   "rolle": "Statsminister",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/statsminister-jonas-gahr-store/id2877186/"
+  },
+  {
+   "navn": "Halvard Ingebrigtsen",
+   "rolle": "Statssekretær og stabssjef",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-halvard-ingebrigtsen/id3009078/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Wegard Håkon Harsvik",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-wegard-hakon-harsvik/id2877259/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Thomas Boe Hornburg",
+   "rolle": "Statssekretær og nasjonal sikkerhetsrådgiver",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-thomas-boe-hornburg/id2877261/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Halvard Hølleland",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-halvard-holleland/id2949421/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Hannah Gitmark",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-hannah-gitmark/id3086237/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Elisabeth Sæther",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-elisabeth-sather/id3125178/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Bhanuja Rasiah",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-bhanuja-rasiah/id3125173/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Per Anders Torvik Langerød",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/statssekretar-per-anders-torvik-langerod/id3171019/",
+   "under": "Jonas Gahr Støre"
+  },
+  {
+   "navn": "Sunniva Bjerkaas",
+   "rolle": "Politisk rådgiver (i permisjon 25.05.2026–22.01.2027)",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/politisk-radgiver-sunniva-bjerkaas/id3034442/",
+   "under": "Jonas Gahr Støre",
+   "radgiver": true
+  },
+  {
+   "navn": "Signe Ramson Høie",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Statsministerens kontor",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/smk/organisasjonskart/politisk_ledelse/politisk-radgiver-signe-ramson-hoie/id3157650/",
+   "under": "Jonas Gahr Støre",
+   "radgiver": true
+  },
+  {
+   "navn": "Nils Kristen Sandtrøen",
+   "rolle": "Landbruks- og matminister",
+   "parti": "A",
+   "departement": "Landbruks- og matdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/lmd/organisasjon/landbruks-og-matminister-nils-kristen-sandtroen/id3086277/"
+  },
+  {
+   "navn": "Anette Stegegjerdet Norberg",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Landbruks- og matdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/lmd/organisasjon/politisk_ledelse/statssekretar-anette-stegegjerdet-norberg/id3147872/",
+   "under": "Nils Kristen Sandtrøen"
+  },
+  {
+   "navn": "Per Gunnar Skorge",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Landbruks- og matdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/lmd/organisasjon/politisk_ledelse/politisk-radgiver-per-gunnar-skorge/id3171617/",
+   "under": "Nils Kristen Sandtrøen",
+   "radgiver": true
+  },
+  {
+   "navn": "Cecilie Myrseth",
+   "rolle": "Næringsminister",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/naringsminister-cecilie-myrseth/id3035377/"
+  },
+  {
+   "navn": "Vegard Grøslie Wennesland",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/statssekretar-vegard-groslie-wennesland/id3035400/",
+   "under": "Cecilie Myrseth"
+  },
+  {
+   "navn": "Ragnhild Sjoner Syrstad",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/statssekretar-ragnhild-sjoner-syrstad/id3086101/",
+   "under": "Cecilie Myrseth"
+  },
+  {
+   "navn": "Sigrid Hagerup Melhuus",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/statssekretar-sigrid-hagerup-melhuus/id3140481/",
+   "under": "Cecilie Myrseth"
+  },
+  {
+   "navn": "Erlend Skaug Ingebrigtsen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-naringsministeren/politisk-radgiver-erlend-skaug-ingebrigtsen/id3172011/",
+   "under": "Cecilie Myrseth",
+   "radgiver": true
+  },
+  {
+   "navn": "Marianne Sivertsen Næss",
+   "rolle": "Fiskeri- og havminister",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/fiskeri-og-havminister-marianne-sivertsen-nass/id3035385/"
+  },
+  {
+   "navn": "Kristina Sigurdsdottir Hansen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-fiskeri-og-havministeren/statssekretar-kristina-sigursdottir-hansen/id2879105/",
+   "under": "Marianne Sivertsen Næss"
+  },
+  {
+   "navn": "Even Tronstad Sagebakken",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-fiskeri-og-havministeren/statssekretar-even-tronstad-sagebakken/id3014839/",
+   "under": "Marianne Sivertsen Næss"
+  },
+  {
+   "navn": "Nicklas Simonsen",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Nærings- og fiskeridepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/nfd/org/ovrig-politisk-ledelse/under-fiskeri-og-havministeren/politisk-radgiver-nicklas-simonsen/id3000292/",
+   "under": "Marianne Sivertsen Næss",
+   "radgiver": true
+  },
+  {
+   "navn": "Kamzy Gunaratnam",
+   "rolle": "Samferdselsminister",
+   "parti": "A",
+   "departement": "Samferdselsdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/sd/org/samferdselsminister-kamzy-gunaratnam/id3172387/"
+  },
+  {
+   "navn": "Jakob Vorren",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Samferdselsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/sd/org/politisk_ledelse/statssekretar-jakob-vorren/id3145651/",
+   "under": "Kamzy Gunaratnam"
+  },
+  {
+   "navn": "Marianne Wilhelmsen",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Samferdselsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/sd/org/politisk_ledelse/statssekretar-marianne-wilhelmsen/id3186517/",
+   "under": "Kamzy Gunaratnam"
+  },
+  {
+   "navn": "Fredrik Tiochta Sørlie",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Samferdselsdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/sd/org/politisk_ledelse/politisk-radgiver-fredrik-tiochta-sorlie/id3172411/",
+   "under": "Kamzy Gunaratnam",
+   "radgiver": true
+  },
+  {
+   "navn": "Espen Barth Eide",
+   "rolle": "Utenriksminister",
+   "parti": "A",
+   "departement": "Utenriksdepartementet",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/utenriksminister-espen-espen-barth-eide/id3000220/"
+  },
+  {
+   "navn": "Andreas Motzfeldt Kravik",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Utenriksdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/pol_ledelse/umin_ledelse/statssekretar-andreas-motzfeldt-kravik/id2991024/",
+   "under": "Espen Barth Eide"
+  },
+  {
+   "navn": "Astrid Bergmål",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Utenriksdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/pol_ledelse/umin_ledelse/statssekretar-astrid-bergmal/id3125292/",
+   "under": "Espen Barth Eide"
+  },
+  {
+   "navn": "Eivind Vad Petersson",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Utenriksdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/pol_ledelse/umin_ledelse/statssekr_evp/id2877347/",
+   "under": "Espen Barth Eide"
+  },
+  {
+   "navn": "Milla Skaug Ødegaard",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Utenriksdepartementet",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/pol_ledelse/umin_ledelse/politisk-radgiver-milla-skaug-odegaard/id3001245/",
+   "under": "Espen Barth Eide",
+   "radgiver": true
+  },
+  {
+   "navn": "Åsmund Aukrust",
+   "rolle": "Utviklingsminister",
+   "parti": "A",
+   "departement": "Utenriksdepartementet, utviklingssaker",
+   "statsraad": true,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/utviklingsminister-asmund-aukrust/id3086307/"
+  },
+  {
+   "navn": "Stine Renate Håheim",
+   "rolle": "Statssekretær",
+   "parti": "A",
+   "departement": "Utenriksdepartementet, utviklingssaker",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/pol_ledelse/utmin_ledelse/statssekretar-stine-renate-haheim/id3086331/",
+   "under": "Åsmund Aukrust"
+  },
+  {
+   "navn": "Munir Jaber",
+   "rolle": "Politisk rådgiver",
+   "parti": "A",
+   "departement": "Utenriksdepartementet, utviklingssaker",
+   "statsraad": false,
+   "url": "https://www.regjeringen.no/no/dep/ud/org/pol_ledelse/utmin_ledelse/politisk-radgiver-munir-jaber/id3172429/",
+   "under": "Åsmund Aukrust",
+   "radgiver": true
+  }
+ ]
+}

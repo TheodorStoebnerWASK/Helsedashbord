@@ -22,6 +22,7 @@ export interface GrafSpec {
   serier: Serie[];
   enhet?: string;
   skjulLegende?: boolean; // når undertittelen forklarer fargene selv
+  skraEtiketter?: boolean; // datoer på x-aksen skråstilt (tette tidsserier)
 }
 
 export const WA = {
@@ -67,10 +68,10 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
     axisLabel: {
       color: WA.ink2, fontFamily: FONT, fontSize: 12, margin: 10,
       // Korte etiketter (f.eks. måneder) står rett og tynnes ut ved behov; lange skråstilles
-      interval: !liggende && !linje && langeEtiketter === false && spec.kategorier.length > 12 ? ('auto' as const) : 0,
+      interval: spec.skraEtiketter ? ('auto' as const) : !liggende && !linje && langeEtiketter === false && spec.kategorier.length > 12 ? ('auto' as const) : 0,
       width: liggende ? 190 : undefined, overflow: 'truncate' as const,
-      rotate: !liggende && !linje && spec.kategorier.length > 8 && langeEtiketter ? 35 : 0,
-      hideOverlap: linje,
+      rotate: spec.skraEtiketter ? 40 : !liggende && !linje && spec.kategorier.length > 8 && langeEtiketter ? 35 : 0,
+      hideOverlap: linje && !spec.skraEtiketter,
       ...(spec.kategoriBilder || spec.kategoriStil ? {
         formatter: (v: string, i: number) => {
           if (spec.kategoriBilder?.[i]) return `{b${i}|}`;
@@ -93,7 +94,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
     textStyle: { fontFamily: FONT },
     color: spec.serier.map((s) => s.farge || WA.blue),
     // Logoer på aksen måles ikke av ECharts, så de får fast plass til venstre
-    grid: { left: spec.kategoriBilder && liggende ? 64 : 4, right: visVerdier ? 44 : 16, top: flere && !spec.skjulLegende ? 44 : 16, bottom: spec.kategoriBilder && !liggende ? 36 : 4, containLabel: true },
+    grid: { left: spec.kategoriBilder && liggende ? 64 : spec.skraEtiketter ? 28 : 4, right: visVerdier ? 44 : 16, top: flere && !spec.skjulLegende ? 44 : 16, bottom: spec.kategoriBilder && !liggende ? 36 : 4, containLabel: true },
     legend: flere && !spec.skjulLegende ? { top: 0, left: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 18, textStyle: { color: WA.ink2, fontFamily: FONT, fontSize: 12 } } : undefined,
     tooltip: {
       trigger: 'axis',

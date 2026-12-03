@@ -26,6 +26,11 @@ async function fraWikipedia(navn) {
 }
 
 async function fraRegjeringen(p, depUrl) {
+  if (p.url) {
+    const side = await (await fetch(p.url, { headers: UA, signal: AbortSignal.timeout(30000) })).text();
+    const og = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i.exec(side)?.[1] || /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image/i.exec(side)?.[1];
+    if (og) return new URL(og.replace(/&amp;/g, '&'), p.url).href;
+  }
   const html = await (await fetch(depUrl, { headers: UA, signal: AbortSignal.timeout(30000) })).text();
   // Lenken til personens side har navnet som lenketekst
   const etternavn = p.navn.split(' ').pop();

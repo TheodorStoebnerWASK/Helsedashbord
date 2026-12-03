@@ -83,7 +83,7 @@ function Matrisetabell({ m, rader, kolonner, radTekst, kolTekst }: { m: Matrise;
   );
 }
 
-export function PaVelgere() {
+export function PaVelgere({ del = '2025' }: { del?: '2025' | '2023' | 'tid' }) {
   const [parti, setParti] = useState('A');
   const [nettoParti, setNettoParti] = useState('A');
   const [visTabell, setVisTabell] = useState(false);
@@ -151,6 +151,7 @@ export function PaVelgere() {
   const partiValg = PARTI.map((p) => ({ id: p, navn: navn(p) }));
   return (
     <>
+      {del === '2025' && <>
       <div className="stats kompakt">
         <Stat tall={`${b.serier.byttetPartiBareMellomPartier['2025']} %`} etikett="byttet parti 2021-2025" hint="av dem som stemte ved begge valg" />
         <Stat tall={`${b.serier.inklHjemmesittere['2025']} %`} etikett="endret stemmegivning" hint="medregnet inn og ut av hjemmesitting, rekord" />
@@ -176,10 +177,14 @@ export function PaVelgere() {
 
       <Seksjon tittel="Netto vinning og tap" hoyre={<Segment valg={partiValg} verdi={nettoParti} sett={setNettoParti} etikett="Parti" />}>
         <p className="dempet">Netto overganger viser hva partiet sitter igjen med når velgere har gått begge veier. Søyler over null betyr at partiet vant velgere fra motparten, søyler under null at det tapte.</p>
-        <div className="rutenett-2">
-          <Graf spec={netto25} />
-          <Graf spec={nettoHist} />
-        </div>
+        <Graf spec={netto25} />
+      </Seksjon>
+      </>}
+
+      {del === 'tid' && <>
+      <Seksjon tittel="Netto vinning og tap ved valgene 1989-2021" hoyre={<Segment valg={partiValg} verdi={nettoParti} sett={setNettoParti} etikett="Parti" />}>
+        <p className="dempet">Netto overganger per valgperiode: hva partiet satt igjen med i bytte med hvert av de andre partiene.</p>
+        <Graf spec={nettoHist} hoyde={380} />
       </Seksjon>
 
       <Seksjon tittel="Partibytte over tid">
@@ -190,11 +195,14 @@ export function PaVelgere() {
         <Graf spec={gruppeSpec} />
       </Seksjon>
 
-      <Seksjon tittel="Sakene velgerne stemte på">
-        <div className="rutenett-2">
-          <Graf spec={sakerSpec} />
-          <Graf spec={sakerTidSpec} hoyde={420} />
-        </div>
+      <Seksjon tittel="Sakene som har avgjort valgene, 2005-2025">
+        <Graf spec={sakerTidSpec} hoyde={420} />
+      </Seksjon>
+      </>}
+
+      {del === '2025' && <>
+      <Seksjon tittel="Sakene velgerne stemte på i 2025">
+        <Graf spec={sakerSpec} />
         <h3 className="underoverskrift">Viktigste saker etter parti, 2025</h3>
         <div className="tabell-rull">
           <table className="tall-tabell matrise">
@@ -208,7 +216,12 @@ export function PaVelgere() {
         </div>
         <p className="dempet liten-tekst">Prosent av partiets velgere som nevner saken som en av de to viktigste. Kilde: {KILDE25}, tabell 5.4.</p>
       </Seksjon>
+      </>}
 
+      {del === '2023' && <>
+      <div className="stats kompakt">
+        <Stat tall={`${D.lokal2023.stemmedeling.alle.data['Alle som stemte i begge valg']} %`} etikett="stemte ulikt lokalt" hint="kommune og fylke, 2023" />
+      </div>
       <Seksjon tittel="Lokalvalget 2023">
         <div className="rutenett-2">
           <Graf spec={lokSpec} />
@@ -222,6 +235,7 @@ export function PaVelgere() {
         <Matrisetabell m={lok1923.matrise} rader={Object.keys(lok1923.matrise)} kolonner={lok1923.kolonner2023 || []} radTekst="2019" kolTekst="2023" />
         <p className="dempet liten-tekst">Prosent av partiets velgere i 2019 (hele prosent, radene summerer til omtrent 100). Kilde: {KILDE23}, tabell 1.3.</p>
       </Seksjon>
+      </>}
 
       <Seksjon tittel="Viktige funn fra valgforskningen">
         <ul className="funn-liste">

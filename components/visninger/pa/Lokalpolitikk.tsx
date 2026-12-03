@@ -343,7 +343,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
     }), ...(malKol ? [{ navn: `Siste måling (${siste!.b})`, farge: '#4A4843', fargerPerPunkt: hovedpartier.map((p) => fargeId(p)), data: hovedpartier.map((p) => sumParti(malKol.l, p) ?? 0) }] : [])],
   } : null;
   const malGraf: GrafSpec | null = malinger && malinger.malinger.length > 1 ? {
-    id: `lokal-maling-${nr}`, tittel: `Lokale målinger i ${e.navn}`, undertittel: 'Prosent', kilde: 'Poll of polls', form: 'linje', enhet: '%',
+    id: `lokal-maling-${nr}`, tittel: `Lokale målinger i ${e.navn}`, undertittel: 'Prosent', kilde: 'Poll of polls', form: 'linje', enhet: '%', skraEtiketter: true,
     kategorier: malinger.malinger.map((m) => kortDato(m.d)),
     serier: malPartier.map((p) => ({ navn: partiKortNavn(p), farge: farge(p), data: malinger.malinger.map((m) => m.p[p] ?? 0) })),
   } : null;
@@ -427,8 +427,8 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
       </Seksjon>
 
       <Seksjon tittel={`Sammensetningen av ${organ} 2023-2027`}>
-        <div className="rutenett-2">
-          <div>
+        <div className="rutenett-2 sammensetning">
+          <div className="sammensetning-seter">
             <Seter partier={lokal} />
             <p className="dempet liten-tekst">{e.mandater ? `${e.mandater} representanter. ` : ''}Én prikk per representant. Flertall: {Math.floor((e.mandater || 0) / 2) + 1}.</p>
           </div>

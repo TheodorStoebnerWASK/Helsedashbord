@@ -66,21 +66,53 @@ export function Malinger() {
   );
 }
 
+type Periode = 'valg2025' | '24' | '2021' | 'alle';
+const PERIODER: { id: Periode; navn: string }[] = [{ id: 'valg2025', navn: 'Siden valget 2025' }, { id: '24', navn: 'Siste 24 måneder' }, { id: '2021', navn: 'Siden 2021' }, { id: 'alle', navn: 'Siden 2008' }];
+const FRA_MND: Record<Periode, string> = { valg2025: '2025-09', '24': '', '2021': '2021-09', alle: '2008-01' };
+const snittFor = (d: MalingData, periode: Periode) => (periode === '24' ? d.snitt.slice(-24) : d.snitt.filter((s) => s.mnd >= FRA_MND[periode]));
+const fraDatoFor = (d: MalingData, periode: Periode) => (periode === '24' ? `${d.snitt[Math.max(0, d.snitt.length - 24)]?.mnd}-01` : `${FRA_MND[periode]}-01`);
+
+/** Periodevalg som hører til én graf, slik at hver graf kan vise sin egen tidsperiode. */
+function PeriodeVelger({ periode, sett }: { periode: Periode; sett: (p: Periode) => void }) {
+  return <div className="graf-periode"><Segment etikett="Periode" verdi={periode} sett={sett} valg={PERIODER} /></div>;
+}
+
+function SnittGraf({ d, partier }: { d: MalingData; partier: string[] }) {
+  const [periode, setPeriode] = useState<Periode>('valg2025');
+  const spec: GrafSpec = useMemo(() => {
+    const snitt = snittFor(d, periode);
+    return {
+      id: `pa-maling-${periode}`, tittel: 'Partioppslutning, gjennomsnitt per måned', undertittel: 'Prosent. Gjennomsnitt av alle nasjonale målinger publisert i måneden.',
+      kilde: 'Poll of polls', form: 'linje', enhet: '%', skraEtiketter: snitt.length > 14,
+      kategorier: snitt.map((s) => mndNavn(s.mnd)),
+      serier: partier.map((p) => ({ navn: partiKortNavn(p), data: snitt.map((s) => s.p[p] ?? 0), farge: farge(p) })),
+    };
+  }, [d, partier, periode]);
+  return <><PeriodeVelger periode={periode} sett={setPeriode} /><Graf spec={spec} hoyde={420} /></>;
+}
+
+function BlokkGraf({ d, partier }: { d: MalingData; partier: string[] }) {
+  const [periode, setPeriode] = useState<Periode>('valg2025');
+  const spec: GrafSpec = useMemo(() => {
+    const snitt = snittFor(d, periode);
+    return {
+      id: `pa-maling-blokker-${periode}`, tittel: 'Mandater per blokk', undertittel: 'Rødgrønne: R, SV, Ap, Sp og MDG. Borgerlige: KrF, V, H og FrP. 85 gir flertall.', kilde: 'Poll of polls', form: 'linje', skraEtiketter: snitt.length > 14,
+      kategorier: snitt.map((s) => mndNavn(s.mnd)),
+      serier: [
+        { navn: 'Rødgrønne', farge: '#E5402A', data: snitt.map((s) => partier.filter((p) => ROD.includes(partiId(p) || '')).reduce((a, p) => a + (s.m[p] || 0), 0)) },
+        { navn: 'Borgerlige', farge: '#2F86B8', data: snitt.map((s) => partier.filter((p) => BLA.includes(partiId(p) || '')).reduce((a, p) => a + (s.m[p] || 0), 0)) },
+      ],
+    };
+  }, [d, partier, periode]);
+  return <><PeriodeVelger periode={periode} sett={setPeriode} /><Graf spec={spec} hoyde={300} /></>;
+}
+
 function Stortinget({ d }: { d: MalingData }) {
-  const [periode, setPeriode] = useState<'valg2025' | '24' | '2021' | 'alle'>('valg2025');
-  const fraMnd = { valg2025: '2025-09', '24': '', '2021': '2021-09', alle: '2008-01' }[periode];
-  const snitt = useMemo(() => (periode === '24' ? d.snitt.slice(-24) : d.snitt.filter((s) => s.mnd >= fraMnd)), [d, periode, fraMnd]);
   const partier = useMemo(() => d.partier.filter((p) => p !== 'Andre'), [d]);
   const siste = d.snitt[d.snitt.length - 1];
   const forrige = d.snitt[d.snitt.length - 2];
-  const fraDato = periode === '24' ? `${snitt[0]?.mnd}-01` : `${fraMnd}-01`;
+  const [enkeltPeriode, setEnkeltPeriode] = useState<Periode>('valg2025');
 
-  const linje: GrafSpec = useMemo(() => ({
-    id: `pa-maling-${periode}`, tittel: 'Partioppslutning, gjennomsnitt per måned', undertittel: 'Prosent. Gjennomsnitt av alle nasjonale målinger publisert i måneden.',
-    kilde: 'Poll of polls', form: 'linje', enhet: '%',
-    kategorier: snitt.map((s) => mndNavn(s.mnd)),
-    serier: partier.map((p) => ({ navn: partiKortNavn(p), data: snitt.map((s) => s.p[p] ?? 0), farge: farge(p) })),
-  }), [snitt, partier, periode]);
   const motValg: GrafSpec = useMemo(() => ({
     id: 'pa-maling-mot-valg', tittel: `Snittet i ${mndNavn(siste.mnd)} mot valget 2025`, kilde: 'Poll of polls og valgresultat.no', form: 'stolpe', enhet: '%',
     kategorier: partier.map(partiKortNavn),
@@ -94,14 +126,6 @@ function Stortinget({ d }: { d: MalingData }) {
     kategorier: partier.map(partiKortNavn),
     serier: [{ navn: 'Mandater', data: partier.map((p) => siste.m[p] ?? 0), fargerPerPunkt: partier.map(farge) }],
   }), [siste, partier]);
-  const blokker: GrafSpec = useMemo(() => ({
-    id: `pa-maling-blokker-${periode}`, tittel: 'Mandater per blokk', undertittel: 'Rødgrønne: R, SV, Ap, Sp og MDG. Borgerlige: KrF, V, H og FrP. 85 gir flertall.', kilde: 'Poll of polls', form: 'linje',
-    kategorier: snitt.map((s) => mndNavn(s.mnd)),
-    serier: [
-      { navn: 'Rødgrønne', farge: '#E5402A', data: snitt.map((s) => partier.filter((p) => ROD.includes(partiId(p) || '')).reduce((a, p) => a + (s.m[p] || 0), 0)) },
-      { navn: 'Borgerlige', farge: '#2F86B8', data: snitt.map((s) => partier.filter((p) => BLA.includes(partiId(p) || '')).reduce((a, p) => a + (s.m[p] || 0), 0)) },
-    ],
-  }), [snitt, partier, periode]);
   const blokk = (liste: string[]) => partier.filter((p) => liste.includes(partiId(p) || '')).reduce((a, p) => a + (siste.m[p] || 0), 0);
   const storst = [...partier].sort((a, b) => (siste.p[b] || 0) - (siste.p[a] || 0))[0];
   const endring = forrige ? (siste.p[storst] || 0) - (forrige.p[storst] || 0) : 0;
@@ -115,23 +139,20 @@ function Stortinget({ d }: { d: MalingData }) {
         <Stat tall={d.malinger.filter((m) => m.d >= `${siste.mnd}-01`).length} etikett={`målinger i ${mndNavn(siste.mnd)}`} />
         <Stat tall={d.malinger.length.toLocaleString('nb-NO')} etikett="målinger i alt" hint={`siden ${dato(d.malinger[0]?.d || '2008-01-01')}`} />
       </div>
-      <div className="lokale-filtre">
-        <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={[{ id: 'valg2025', navn: 'Siden valget 2025' }, { id: '24', navn: 'Siste 24 måneder' }, { id: '2021', navn: 'Siden 2021' }, { id: 'alle', navn: 'Siden 2008' }]} />
-      </div>
-      <Graf spec={linje} hoyde={420} />
+      <SnittGraf d={d} partier={partier} />
       <div className="rutenett-2">
         <Graf spec={motValg} />
         <Graf spec={mandater} />
       </div>
-      <Graf spec={blokker} hoyde={300} />
-      <Enkeltmalinger malinger={d.malinger.filter((m) => m.d >= fraDato)} partier={partier} tittel="Stortingsvalg" />
+      <BlokkGraf d={d} partier={partier} />
+      <Enkeltmalinger malinger={d.malinger.filter((m) => m.d >= fraDatoFor(d, enkeltPeriode))} partier={partier} tittel="Stortingsvalg" periode={<PeriodeVelger periode={enkeltPeriode} sett={setEnkeltPeriode} />} />
       <MalingTabell malinger={d.malinger} partier={d.partier} valg2025={d.valg?.['2025']} />
     </>
   );
 }
 
 /** Spredningsgraf: hver prikk er én måling, linjen er et glidende snitt av de ti siste. Velg byrå og partier. */
-function Enkeltmalinger({ malinger, partier, tittel }: { malinger: Maling[]; partier: string[]; tittel: string }) {
+function Enkeltmalinger({ malinger, partier, tittel, periode }: { malinger: Maling[]; partier: string[]; tittel: string; periode?: React.ReactNode }) {
   const byraer = useMemo(() => [...new Map(malinger.map((m) => [m.b, malinger.filter((x) => x.b === m.b).length])).entries()].sort((a, b) => b[1] - a[1]), [malinger]);
   const [byra, setByra] = useState('');
   const [valgte, setValgte] = useState<string[]>(partier.slice(0, 4).length ? partier.filter((p) => ['Ap', 'Høyre', 'Frp', 'SV'].includes(p)).slice(0, 4) : partier.slice(0, 4));
@@ -167,6 +188,7 @@ function Enkeltmalinger({ malinger, partier, tittel }: { malinger: Maling[]; par
   }, [utvalg, valgte, partier]);
   return (
     <Seksjon tittel={`Enkeltmålinger: ${tittel}`}>
+      {periode}
       <div className="lokale-filtre">
         <select className="sesjonvelger" value={byra} onChange={(e) => setByra(e.target.value)} aria-label="Byrå">
           <option value="">Alle byråer ({malinger.length})</option>
