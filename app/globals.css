@@ -969,3 +969,8 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
   .forside-moter li { grid-template-columns: 1fr; gap: 4px; }
   .forside-moter .logo { display: none; }
 }
+.mote-import { position: fixed; inset: 0; z-index: 200; background: rgba(10, 34, 64, 0.45); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px; overflow-y: auto; }
+.mote-import-boks { background: var(--surface-page, #f7f5f0); max-width: 760px; width: 100%; padding: var(--space-6, 32px); border-top: 3px solid #3D99C7; }
+.mote-import-boks h2 { margin: 4px 0 var(--space-4); }
+.mote-import-knapper { display: flex; gap: var(--space-3); margin: var(--space-4) 0 var(--space-3); }
+.mote-import .forside-moter li { grid-template-columns: 170px 20px 1fr; }

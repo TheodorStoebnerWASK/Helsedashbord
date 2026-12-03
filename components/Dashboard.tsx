@@ -27,6 +27,7 @@ import { Kontaktinfo, Pitch } from './visninger/KundeKontakter';
 import { Salgsmuligheter } from './visninger/Salgsmuligheter';
 import { KsOversikt, KsSelskaper } from './visninger/KunderOgSalg';
 import { Salgsforside } from './visninger/Salgsforside';
+import { MoteImport } from './visninger/MoteImport';
 import { GlobalSok, type SokSide } from './GlobalSok';
 import { Etater } from './visninger/Etater';
 import { MarkedSektor } from './visninger/MarkedSektor';
@@ -475,6 +476,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           )}
           {INTRO_AKTIV[aktivUnder || hoved] && <p className="visning-intro">{INTRO_AKTIV[aktivUnder || hoved]}</p>}
+          {sektor === 'helse' && <MoteImport />}
           {vis('sammendrag') && (sektor === 'helse' ? <Salgsforside /> : <Oversikt gaTil={byttFane} />)}
           {vis('polsammendrag') && <Oversikt gaTil={byttFane} />}
           {vis('kalender') && <Kalender />}
