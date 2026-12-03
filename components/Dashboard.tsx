@@ -96,7 +96,7 @@ const FANER_PA = [
     { id: 'komiteer', navn: 'Komiteene' },
     { id: 'sporsmal', navn: 'Spørsmål' },
     { id: 'saker', navn: 'Saker og høringer' },
-    { id: 'pastat', navn: 'Statistikk', deler: [{ id: 'pastat', navn: 'Oversikt' }, { id: 'velgere', navn: 'Velgerne' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
+    { id: 'pastat', navn: 'Statistikk', deler: [{ id: 'pastat', navn: 'Oversikt' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
   ] },
   { id: 'regjering', navn: 'Regjeringen', under: [
     { id: 'etater', navn: 'Departementene' },
@@ -104,6 +104,7 @@ const FANER_PA = [
   ] },
   { id: 'budsjett', navn: 'Statsbudsjettet', under: [] },
   { id: 'malinger', navn: 'Målinger', under: [] },
+  { id: 'velgere', navn: 'Velgerne', under: [] },
   { id: 'lokal', navn: 'Lokalpolitikk', under: [
     { id: 'kommuner', navn: 'Kommunene' },
     { id: 'fylker', navn: 'Fylkene' },
