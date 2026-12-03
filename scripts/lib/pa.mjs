@@ -153,18 +153,27 @@ export async function hentMalinger({ fra = '2008-01-01', logg = console.log, rot
 // ordførerne fra Wikidata og kartene (forenklet GeoJSON) fra github.com/robhop/fylker-og-kommuner.
 const VR = 'https://valgresultat.no/api';
 const parti = (p) => ({ k: p.id.partikode, n: p.id.navn, pst: Math.round((p.stemmer?.resultat?.prosent ?? 0) * 10) / 10, man: p.mandater?.resultat?.antall ?? undefined });
+// valgresultat.no har en samlerad «Andre» som også teller med partiene som står på egne rader; den beholdes bare
+// for representanter som ellers ikke er fordelt, slik at mandatene summerer til kommunestyrets størrelse
+function utenDobbeltAndre(partier, mandater) {
+  const andre = partier.find((p) => p.k === 'Andre');
+  if (!andre) return partier;
+  const ovrige = partier.filter((p) => p !== andre);
+  const rest = (mandater || 0) - ovrige.reduce((a, p) => a + (p.man || 0), 0);
+  return rest > 0 ? [...ovrige, { ...andre, man: rest }] : ovrige;
+}
 async function valgPerEnhet(aar, type, logg) {
   const land = await hent(`${VR}/${aar}/${type}`);
   const fylker = land._links.related;
   const ut = { land: land.partier.map(parti).filter((p) => p.pst > 0), landFm: land.frammote?.prosent, fylker: {}, kommuner: {} };
   await parallell(fylker, 3, async (f) => {
     const fj = await hent(`${VR}${f.href}`);
-    ut.fylker[f.nr] = { navn: f.navn, partier: fj.partier.map(parti).filter((p) => p.pst > 0 || p.man), mandater: fj.mandater?.antall, sb: fj.antallsb, fm: fj.frammote?.prosent };
+    ut.fylker[f.nr] = { navn: f.navn, partier: utenDobbeltAndre(fj.partier.map(parti).filter((p) => p.pst > 0 || p.man), fj.mandater?.antall), mandater: fj.mandater?.antall, sb: fj.antallsb, fm: fj.frammote?.prosent };
     if (type === 'fy') return;
     await parallell(fj._links?.related || [], 4, async (k) => {
       try {
         const kj = await hent(`${VR}${k.href}`);
-        ut.kommuner[k.nr] = { navn: k.navn, fylke: f.nr, partier: kj.partier.map(parti).filter((p) => p.pst > 0 || p.man), mandater: kj.mandater?.antall, sb: kj.antallsb, fm: kj.frammote?.prosent };
+        ut.kommuner[k.nr] = { navn: k.navn, fylke: f.nr, partier: utenDobbeltAndre(kj.partier.map(parti).filter((p) => p.pst > 0 || p.man), kj.mandater?.antall), mandater: kj.mandater?.antall, sb: kj.antallsb, fm: kj.frammote?.prosent };
       } catch (e) { logg(`Lokal: ${k.navn} ${aar} feilet (${e.message.slice(0, 50)})`); }
     });
   });

@@ -887,12 +887,15 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .verv-kort { padding: var(--space-3); border: 1px solid var(--border-hairline); background: var(--surface-card); }
 .verv-kort a { color: inherit; }
 .verv-under { margin: var(--space-5) 0 var(--space-3); }
-.seter { display: flex; flex-wrap: wrap; gap: 4px; max-width: 520px; margin-bottom: var(--space-2); }
-.seter i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+.seter { margin: 0 0 var(--space-2); max-width: 460px; }
+.seter svg { width: 100%; height: auto; display: block; }
+.seter-tall { font-size: 22px; font-weight: 300; fill: var(--ink); font-family: var(--font-serif, Georgia, serif); }
+.seter-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: var(--space-2); font-size: 13px; color: var(--ink-2, #4A4843); }
+.seter-legende span { display: inline-flex; align-items: center; gap: 6px; }
 .tall-tabell td:not(:first-child), .tall-tabell th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pop-kommentarer { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
 .pop-kommentar { border-top: 2px solid var(--border-strong); padding-top: var(--space-3); }
 .pop-kommentar h4 { margin: var(--space-1) 0 var(--space-2); }
 .pop-kommentar h4 a { color: inherit; }
 .pop-kommentar p { margin: 0; color: var(--text-secondary); }
-@media (max-width: 640px) { .enhet-velger select { min-width: 0; width: 100%; } .seter i { width: 11px; height: 11px; } }
+@media (max-width: 640px) { .enhet-velger select { min-width: 0; width: 100%; } }

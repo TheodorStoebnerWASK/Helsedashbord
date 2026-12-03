@@ -245,15 +245,43 @@ function Partistolper({ partier, mandater }: { partier?: Parti[]; mandater?: boo
   );
 }
 
-// Én prikk per representant, partiene fra venstre mot høyre
+// Halvsirkel som i en parlamentsfigur: én prikk per representant, partiene fra venstre mot høyre
 function Seter({ partier }: { partier?: Parti[] }) {
   if (!partier?.some((p) => p.man)) return null;
   const rang = (k: string) => { const i = PARTI_REKKEFOLGE.indexOf(partiId(k) || ''); return i < 0 ? 99 : i; };
   const liste = [...partier].filter((p) => p.man).sort((a, b) => rang(a.k) - rang(b.k));
+  const n = liste.reduce((a, p) => a + (p.man || 0), 0);
+  // Antall rader velges slik at avstanden langs buen er omtrent lik avstanden mellom radene; setene fordeles
+  // etter radenes lengde (radius). Innerste rad har radius 40 % av den ytterste.
+  const R = 100, r0 = 40;
+  const rader = Math.max(1, Math.min(10, Math.round(Math.sqrt((n * (R - r0)) / (Math.PI * (R + r0) / 2)))));
+  const radier = Array.from({ length: rader }, (_, i) => (rader === 1 ? (R + r0) / 2 : r0 + ((R - r0) * i) / (rader - 1)));
+  const sum = radier.reduce((a, b) => a + b, 0);
+  const perRad = radier.map((r) => Math.round((n * r) / sum));
+  let diff = n - perRad.reduce((a, b) => a + b, 0);
+  for (let i = rader - 1; diff !== 0; i = (i - 1 + rader) % rader) { perRad[i] += Math.sign(diff); diff -= Math.sign(diff); }
+  const seter: { x: number; y: number; v: number }[] = [];
+  radier.forEach((r, i) => {
+    const m = perRad[i];
+    for (let j = 0; j < m; j++) {
+      const v = m === 1 ? Math.PI / 2 : Math.PI - (Math.PI * j) / (m - 1);
+      seter.push({ x: R + r * Math.cos(v), y: R - r * Math.sin(v), v });
+    }
+  });
+  seter.sort((a, b) => b.v - a.v || a.y - b.y);
+  const prikk = Math.min(((R - r0) / rader) * 0.4, ...radier.map((r, k) => (Math.PI * r) / Math.max(1, perRad[k] - 1) * 0.4));
+  let i = 0;
+  const farget = liste.flatMap((p) => Array.from({ length: p.man || 0 }, () => ({ ...seter[i++], p })));
   return (
-    <div className="seter" aria-label="Representantene etter parti">
-      {liste.flatMap((p) => Array.from({ length: p.man || 0 }, (_, i) => <i key={`${p.k}-${i}`} style={{ background: farge(p.k) }} title={`${p.n || partiKortNavn(p.k)}: ${p.man}`} />))}
-    </div>
+    <figure className="seter" aria-label="Representantene etter parti">
+      <svg viewBox={`${-prikk} ${-prikk} ${2 * R + 2 * prikk} ${R + 2 * prikk}`} role="img">
+        {farget.map((s, k) => <circle key={k} cx={s.x} cy={s.y} r={prikk} fill={farge(s.p.k)}><title>{`${s.p.n || partiKortNavn(s.p.k)}: ${s.p.man}`}</title></circle>)}
+        <text x={R} y={R - 6} textAnchor="middle" className="seter-tall">{n}</text>
+      </svg>
+      <figcaption className="seter-legende">
+        {liste.map((p) => <span key={p.k}><i className="prikk" style={{ background: farge(p.k) }} />{partiKortNavn(p.k)} {p.man}</span>)}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -273,7 +301,9 @@ function PersonKort({ p, tittel }: { p: Person; tittel: string }) {
 }
 
 const VALGNAVN: Record<string, string> = { K2019: 'Kommunestyre 2019', K2023: 'Kommunestyre 2023', F2019: 'Fylkesting 2019', F2023: 'Fylkesting 2023', S2021: 'Storting 2021', S2025: 'Storting 2025' };
-const VALGFARGE: Record<string, string> = { K2019: '#C9C5BB', F2019: '#C9C5BB', K2023: '#8A877F', F2023: '#8A877F', S2021: '#A9BFCB', S2025: '#4A6B7C', maling: '#0A0A0A' };
+// Blander en farge med hvitt (t = 0 gir fargen, t = 1 hvit); beholder sekssifret hex slik at PPT-eksporten fungerer
+const lys = (hex: string, t: number) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, '0')).join('');
+const LYSHET = [0, 0.18, 0.36, 0.52, 0.66];
 const sumParti = (l: { k: string; pst?: number }[] | undefined, id: string) => { if (!l?.length) return undefined; const v = l.filter((p) => partiId(p.k) === id).reduce((a, p) => a + (p.pst || 0), 0); return Math.round(v * 10) / 10; };
 
 function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokalt, fylkeNavn }: {
@@ -289,18 +319,23 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
   const malPartier = (malinger?.partier || []).filter((p) => p !== 'Andre');
   const lokalKode = kommune ? 'K' : 'F';
   // Tidligere valg: lokalvalgene 2019 og 2023, stortingsvalgene 2021 og 2025, og siste lokale måling
-  const kolonner = [
+  const kolonnerUsortert = [
     { id: `${lokalKode}2019`, l: e.hist?.[`${lokalKode}2019`]?.p, fm: e.hist?.[`${lokalKode}2019`]?.fm },
     { id: `${lokalKode}2023`, l: lokal?.filter((p) => p.pst != null).map((p) => ({ k: p.k, pst: p.pst! })), fm: e.fm },
     { id: 'S2021', l: e.hist?.S2021?.p, fm: e.hist?.S2021?.fm },
     { id: 'S2025', l: e.st?.map((p) => ({ k: p.k, pst: p.pst || 0 })), fm: e.stFm },
   ].filter((k) => k.l?.length);
+  const kolonner = [...kolonnerUsortert].sort((a, b) => a.id.slice(1).localeCompare(b.id.slice(1)));
   const malKol = siste ? { id: 'maling', navn: `Måling ${kortDato(siste.d)}`, l: Object.entries(siste.p).map(([k, v]) => ({ k, pst: v ?? 0 })) } : null;
   const hovedpartier = PARTI_REKKEFOLGE.filter((p) => p !== 'PF' && [...kolonner, ...(malKol ? [malKol] : [])].some((k) => (sumParti(k.l, p) || 0) > 0));
   const histGraf: GrafSpec | null = kolonner.length > 1 || malKol ? {
     id: `lokal-hist-${nr}`, tittel: `Valgresultater i ${e.navn}`, undertittel: 'Prosent av stemmene', kilde: 'valgresultat.no og Poll of polls', form: 'stolpe', enhet: '%',
     kategorier: hovedpartier.map((p) => (PARTIER[p].kort === 'A' ? 'Ap' : PARTIER[p].kort)),
-    serier: [...kolonner.map((k) => ({ navn: VALGNAVN[k.id], farge: VALGFARGE[k.id], data: hovedpartier.map((p) => sumParti(k.l, p) ?? 0) })), ...(malKol ? [{ navn: `Siste måling (${siste!.b})`, farge: VALGFARGE.maling, data: hovedpartier.map((p) => sumParti(malKol.l, p) ?? 0) }] : [])],
+    // Partifarger; eldre valg i lysere toner, nyeste valg og siste måling i full farge
+    serier: [...kolonner.map((k, i) => {
+      const t = LYSHET[kolonner.length - 1 - i + (malKol ? 1 : 0)] ?? 0.7;
+      return { navn: VALGNAVN[k.id], farge: lys('#4A4843', t), fargerPerPunkt: hovedpartier.map((p) => lys(fargeId(p), t)), data: hovedpartier.map((p) => sumParti(k.l, p) ?? 0) };
+    }), ...(malKol ? [{ navn: `Siste måling (${siste!.b})`, farge: '#4A4843', fargerPerPunkt: hovedpartier.map((p) => fargeId(p)), data: hovedpartier.map((p) => sumParti(malKol.l, p) ?? 0) }] : [])],
   } : null;
   const malGraf: GrafSpec | null = malinger && malinger.malinger.length > 1 ? {
     id: `lokal-maling-${nr}`, tittel: `Lokale målinger i ${e.navn}`, undertittel: 'Prosent', kilde: 'Poll of polls', form: 'linje', enhet: '%',
@@ -360,11 +395,11 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
         )}
       </Seksjon>
 
-      <Seksjon tittel={`Sammensetningen av ${organ} 2023–2027`}>
+      <Seksjon tittel={`Sammensetningen av ${organ} 2023-2027`}>
         <div className="rutenett-2">
           <div>
             <Seter partier={lokal} />
-            <p className="dempet liten-tekst">{e.mandater ? `${e.mandater} representanter. ` : ''}Én prikk per representant.</p>
+            <p className="dempet liten-tekst">{e.mandater ? `${e.mandater} representanter. ` : ''}Én prikk per representant. Flertall: {Math.floor((e.mandater || 0) / 2) + 1}.</p>
           </div>
           <div>
             <div className="partirad-hode med-mandater"><h4>Valget 2023</h4><span /><span className="tall">Prosent</span><span className="tall mandat">Repr.</span></div>
