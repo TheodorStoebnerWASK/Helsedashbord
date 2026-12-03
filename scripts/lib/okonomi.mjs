@@ -9,7 +9,7 @@ async function json(url) {
     try {
       const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(60000) });
       if (r.status === 429) { await new Promise((res) => setTimeout(res, 10000 * (i + 1))); continue; }
-      if (!r.ok) throw new Error(`${r.status} ${url.slice(0, 120)}`);
+      if (!r.ok) { const t = await r.text().catch(() => ''); throw new Error(`${r.status} ${t.slice(0, 160)} ${url.slice(0, 100)}`); }
       return await r.json();
     } catch (e) { if (i === 2) throw e; await new Promise((res) => setTimeout(res, 3000)); }
   }
@@ -20,22 +20,26 @@ async function ssbSerie(tabell, velg, { antall = 120 } = {}) {
   const base = `https://data.ssb.no/api/pxwebapi/v2/tables/${tabell}`;
   const meta = await json(`${base}/metadata?lang=no&outputFormat=json-stat2`);
   const valgt = {};
-  const par = meta.id.map((d) => {
+  const tidKoder = {};
+  const par = (topp) => meta.id.map((d) => {
     const dim = meta.dimension[d];
     const koder = Object.keys(dim.category.index).sort((a, b) => dim.category.index[a] - dim.category.index[b]);
     const tekst = (k) => dim.category.label?.[k] ?? k;
     let k;
-    if (/tid/i.test(d)) k = koder.slice(-antall);
+    if (/tid/i.test(d)) { tidKoder[d] = koder; return `valueCodes[${encodeURIComponent(d)}]=${topp ? `top(${antall})` : encodeURIComponent(koder.slice(-antall).join(','))}`; }
     else {
       const regel = Object.entries(velg).find(([dn]) => new RegExp(dn, 'i').test(d) || new RegExp(dn, 'i').test(dim.label || ''))?.[1];
-      const treff = regel ? koder.find((x) => regel.test(tekst(x)) || regel.test(x)) : koder.find((x) => /total|i alt|begge kjønn|alle/i.test(tekst(x))) || koder[0];
+      // regel kan være en liste i prioritert rekkefølge
+      const regler = regel ? (Array.isArray(regel) ? regel : [regel]) : [];
+      const treff = regler.length ? regler.map((re) => koder.find((x) => re.test(tekst(x)) || re.test(x))).find(Boolean) : koder.find((x) => /total|i alt|begge kjønn|alle/i.test(tekst(x))) || koder[0];
       if (!treff) throw new Error(`${tabell}: fant ikke ${regel} i ${d} (${koder.slice(0, 8).map(tekst).join(' | ')})`);
       k = [treff];
       valgt[d] = tekst(treff);
     }
     return `valueCodes[${encodeURIComponent(d)}]=${encodeURIComponent(k.join(','))}`;
   }).join('&');
-  const j = await json(`${base}/data?lang=no&outputFormat=json-stat2&${par}`);
+  // top(n) holder URL-en kort; den eksplisitte listen er reserve
+  const j = await json(`${base}/data?lang=no&outputFormat=json-stat2&${par(true)}`).catch(() => json(`${base}/data?lang=no&outputFormat=json-stat2&${par(false)}`));
   const tidDim = j.id.find((d) => /tid/i.test(d));
   const tider = Object.keys(j.dimension[tidDim].category.index).sort((a, b) => j.dimension[tidDim].category.index[a] - j.dimension[tidDim].category.index[b]);
   const serie = tider.map((t, i) => ({ t: normTid(t), v: j.value[i] })).filter((x) => x.v != null);
@@ -68,8 +72,8 @@ export async function hentOkonomi({ logg = console.log, gammel = {} } = {}) {
     kpi: async () => ({ navn: 'Konsumprisindeksen (KPI)', enhet: '% tolvmånedersvekst', ...(await ssbSerie('03013', { Konsumgrp: /^Totalindeks|^KPI totalt|^00$/i, Contents: /12-måneders|tolvmåneders/i }, { antall: 240 })) }),
     kpiJae: async () => ({ navn: 'KPI-JAE (kjerneinflasjon)', enhet: '% tolvmånedersvekst', ...(await ssbSerie('05327', { Konsumgrp: /^KPI-JAE$|KPI-JAE i alt|^KPI-JAE\b(?!.*\b(varer|tjenester)\b)/i, Contents: /12-måneders|tolvmåneders/i }, { antall: 240 })) }),
     bnp: async () => ({ navn: 'BNP Fastlands-Norge', enhet: '% volumvekst fra kvartalet før, sesongjustert', ...(await ssbSerie('09190', { Makrost: /^Bruttonasjonalprodukt Fastlands-Norge/i, Contents: /volum.*sesongjust|sesongjust.*volum/i }, { antall: 60 })) }),
-    ledighet: async () => ({ navn: 'Arbeidsledighet (AKU)', enhet: '% av arbeidsstyrken, sesongjustert', ...(await ssbSerie('13760', { Kjonn: /begge/i, Alder: /15-74/, Justering: /^sesongjustert|trend|glattet/i, Contents: /arbeidsledige.*prosent|ledighet.*prosent|prosent.*arbeidsledig/i }, { antall: 120 })) }),
-    sysselsatte: async () => ({ navn: 'Sysselsatte (AKU)', enhet: '% av befolkningen 15-74 år, sesongjustert', ...(await ssbSerie('13760', { Kjonn: /begge/i, Alder: /15-74/, Justering: /^sesongjustert|trend|glattet/i, Contents: /sysselsatte i prosent|sysselsettingsrate|sysselsatte.*prosent/i }, { antall: 120 })) }),
+    ledighet: async () => ({ navn: 'Arbeidsledighet (AKU)', enhet: '% av arbeidsstyrken, sesongjustert', ...(await ssbSerie('13760', { Kjonn: /begge/i, Alder: /15-74/, Justering: [/^sesongjustert$/i, /^sesongjustert/i, /trend|glattet/i], Contents: /arbeidsledige.*prosent|ledighet.*prosent|prosent.*arbeidsledig/i }, { antall: 120 })) }),
+    sysselsatte: async () => ({ navn: 'Sysselsatte (AKU)', enhet: '% av befolkningen 15-74 år, sesongjustert', ...(await ssbSerie('13760', { Kjonn: /begge/i, Alder: /15-74/, Justering: [/^sesongjustert$/i, /^sesongjustert/i, /trend|glattet/i], Contents: /sysselsatte i prosent|sysselsettingsrate|sysselsatte.*prosent/i }, { antall: 120 })) }),
     styringsrente: async () => {
       const s = await nbSerier('IR', 'B.KPRA.SD.R', '2008-01-01');
       return { navn: 'Styringsrenten', enhet: '%', serie: perMnd(Object.values(s)[0] || []), tabell: 'Norges Bank' };
