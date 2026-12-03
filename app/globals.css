@@ -923,3 +923,18 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .stats.seks .stat-etikett { letter-spacing: 0.06em; }
 .graf-periode { display: flex; justify-content: flex-end; margin: var(--space-5) 0 calc(-1 * var(--space-2)); }
 @media (max-width: 700px) { .graf-periode { justify-content: flex-start; overflow-x: auto; } }
+
+/* Kunder og salg (WA Helse) */
+.kilde-merke { display: inline-block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border: 1px solid var(--border-strong); color: var(--text-secondary); white-space: nowrap; }
+.kilde-merke.auto { border-style: dashed; }
+.behov-liste { list-style: none; margin: 0; padding: 0; }
+.behov-liste li { display: grid; grid-template-columns: 128px 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-hairline); align-items: start; }
+.behov-liste li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.profil-felt { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-3); align-items: flex-end; }
+.profil-kommentar { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; margin-bottom: var(--space-3); }
+.profil-kommentar textarea { width: 100%; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line, #ccc); background: #fff; }
+.tabell.register td { vertical-align: middle; }
+.tabell.register tr.klikkbar { cursor: pointer; }
+.tabell.register tr.klikkbar:hover td { background: var(--bg-subtle, rgba(0,0,0,0.03)); }
+.ansvarlig-celle { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+@media (max-width: 700px) { .behov-liste li { grid-template-columns: 1fr; } }

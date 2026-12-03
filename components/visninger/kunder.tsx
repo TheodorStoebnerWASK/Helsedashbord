@@ -218,3 +218,75 @@ export function Notater({ nokkel }: { nokkel: string }) {
     </>
   );
 }
+
+// ---------- Kunder og salg: felles regler og filtre ----------
+const dagerMellom = (fra: string, til: string) => Math.round((new Date(til + 'T12:00').getTime() - new Date(fra + 'T12:00').getTime()) / 864e5);
+
+/** Er selskapet i en aktiv salgsprosess (eller en kunde vi følger opp)? */
+export const iAktivProsess = (k?: KundeInfo) => !!k && (k.status === 'kunde' || k.status === 'prospekt' || !!k.fase) && k.status !== 'tidligere' && k.fase !== 'ikke-na' && k.fase !== 'vent';
+
+export interface Behov { prio: number; type: 'mote' | 'tilbud' | 'kontakt' | 'ny' | 'ansvarlig' | 'kunde'; tekst: string }
+/**
+ * Hva krever oppfølging for ett selskap, ut fra det teamet har registrert (fase, datoer, ansvarlig og møter).
+ * Lavere prio er viktigere. Returnerer null når ingenting haster.
+ */
+export function oppfolgingsbehov(k: KundeInfo | undefined, idag = iso(new Date())): Behov | null {
+  if (!k || !iAktivProsess(k)) return null;
+  const sisteMote = [...(k.moter || [])].reverse().find((m) => m.dato < idag)?.dato;
+  const sist = [k.sistKontakt, sisteMote].filter(Boolean).sort().pop();
+  const siden = sist ? dagerMellom(sist, idag) : null;
+  if (k.avtaltMote && k.avtaltMote < idag && (!sist || sist < k.avtaltMote) && k.fase !== 'vunnet')
+    return { prio: 1, type: 'mote', tekst: `Møtet ${datoKort(k.avtaltMote)} er passert. Oppdater fase og siste kontakt.` };
+  if (k.fase === 'tilbud' && (siden == null || siden > 14))
+    return { prio: 2, type: 'tilbud', tekst: siden == null ? 'Tilbud sendt, ingen kontakt registrert etterpå.' : `Tilbud sendt, ingen kontakt på ${siden} dager.` };
+  const kommende = (k.moter || []).some((m) => m.dato >= idag) || (k.avtaltMote && k.avtaltMote >= idag);
+  if (kommende) return null;
+  if (k.fase === 'aktuell') return { prio: 3, type: 'ny', tekst: 'Skal kontaktes.' };
+  if (k.status === 'kunde' && siden != null && siden > 90) return { prio: 4, type: 'kunde', tekst: `Kunde uten kontakt på ${siden} dager.` };
+  if (k.status !== 'kunde' && (siden == null ? !!k.fase : siden > 60)) return { prio: 4, type: 'kontakt', tekst: siden == null ? 'Ingen kontakt registrert.' : `Ingen kontakt på ${siden} dager.` };
+  if (!k.ansvarlig) return { prio: 5, type: 'ansvarlig', tekst: 'Mangler ansvarlig rådgiver hos WA.' };
+  return null;
+}
+
+export type StatusFilter = '' | 'kunde' | 'prospekt' | 'tidligere' | 'folger' | 'uten';
+export const STATUS_FILTER: { id: StatusFilter; navn: string }[] = [
+  { id: '', navn: 'Alle' }, { id: 'folger', navn: 'Kunder og prospekter' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }, { id: 'tidligere', navn: 'Tidligere kunder' }, { id: 'uten', navn: 'Uten status' },
+];
+export const statusPasser = (f: StatusFilter, k?: KundeInfo) =>
+  !f || (f === 'folger' ? k?.status === 'kunde' || k?.status === 'prospekt' : f === 'uten' ? !k?.status : k?.status === f);
+
+/** Sektor- og statusfilteret følger med mellom underfanene i Kunder og salg (som «Hvem hos WA»). */
+function useHusket<T extends string>(nokkel: string, start: T) {
+  const [v, setV] = useState<T>(start);
+  useEffect(() => { try { const x = localStorage.getItem(nokkel); if (x !== null) setV(x as T); } catch { /* ok */ } }, [nokkel]);
+  return [v, (x: T) => { setV(x); try { localStorage.setItem(nokkel, x); } catch { /* ok */ } }] as const;
+}
+export const useSektorFilter = () => useHusket<string>('wa-helse-ks-sektor', '');
+export const useStatusFilter = () => useHusket<StatusFilter>('wa-helse-ks-status', '');
+
+export function SektorVelger({ verdi, sett, sektorer }: { verdi: string; sett: (v: string) => void; sektorer: { id: string; navn: string }[] }) {
+  return (
+    <label className="velger">
+      <span className="eyebrow">Sektor</span>
+      <select value={verdi} onChange={(e) => sett(e.target.value)}>
+        <option value="">Alle sektorer</option>
+        {sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}
+      </select>
+    </label>
+  );
+}
+export function StatusVelger({ verdi, sett }: { verdi: StatusFilter; sett: (v: StatusFilter) => void }) {
+  return (
+    <label className="velger">
+      <span className="eyebrow">Kundestatus</span>
+      <select value={verdi} onChange={(e) => sett(e.target.value as StatusFilter)}>
+        {STATUS_FILTER.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}
+      </select>
+    </label>
+  );
+}
+
+/** Merke som skiller automatisk innhentet markedsinformasjon fra det teamet har registrert selv. */
+export function KildeMerke({ auto }: { auto?: boolean }) {
+  return <span className={`kilde-merke${auto ? ' auto' : ''}`}>{auto ? 'Automatisk innhentet' : 'Registrert av teamet'}</span>;
+}

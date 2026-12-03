@@ -1,5 +1,5 @@
 'use client';
-import { api } from '@/lib/sektor';
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
 import { NyttMote } from './NyttSelskap';
@@ -7,7 +7,7 @@ import { useLat } from './Innspill';
 import { sendTil } from '../GlobalSok';
 import {
   useKunder, STATUS_NAVN, STATUS_FARGE, alleMoter, periodeGrenser, waPersoner, gjelder, ukeStart, ukenummer, iso, ukedag,
-  MoteDager, IkkeAktivert, type Periode,
+  MoteDager, IkkeAktivert, type Periode, useSektorFilter, useStatusFilter, SektorVelger, StatusVelger, statusPasser,
 } from './kunder';
 import { datoKort } from '@/lib/analyse';
 import { rxAv, kommendeSakslister, kundeSignaler } from '@/lib/kundesignal';
@@ -19,6 +19,13 @@ export function apneKundekort(nokkel: string) {
   sendTil('kunde-valgt', nokkel);
   location.hash = 'marked/kundekort';
 }
+/** Åpner selskapets profil i Kunder og salg › Selskaper (WA Helse). */
+export function apneSelskap(nokkel: string) {
+  sendTil('crm-valgt', nokkel);
+  location.hash = 'kunder/kontakter';
+}
+/** Inne i Kunder og salg går et klikk på selskapsnavnet til profilen der; ellers til markedsprofilen. */
+const iKunderOgSalg = () => S().id === 'helse' && typeof location !== 'undefined' && location.hash.startsWith('#kunder');
 /** Åpner selskapsradaren (analysen) for et selskap. */
 export function apneProfil(nokkel: string) {
   sendTil('kunde-valgt', nokkel);
@@ -29,7 +36,7 @@ export function SelskapNavn({ s, status, liten }: { s: Selskap; status?: KundeSt
   return (
     <span className={`selskap-navn firmanavn${liten ? ' liten' : ''}`}>
       {s.logo ? <img className="logo" src={s.logo} alt="" width={liten ? 18 : 28} height={liten ? 18 : 28} /> : <span className="logo tom">{s.navn.slice(0, 2)}</span>}
-      {s.nokkel.startsWith('egen-') ? <span>{s.navn}</span> : <button className="navnlenke" onClick={() => apneKundekort(s.nokkel)}>{s.navn}</button>}
+      {s.nokkel.startsWith('egen-') && !iKunderOgSalg() ? <span>{s.navn}</span> : <button className="navnlenke" onClick={() => (iKunderOgSalg() ? apneSelskap(s.nokkel) : apneKundekort(s.nokkel))}>{s.navn}</button>}
       {status && <span className="status-merke" style={{ ['--sf' as string]: STATUS_FARGE[status] }}>{STATUS_NAVN[status]}</span>}
     </span>
   );
@@ -104,7 +111,7 @@ interface BeslGruppe { id: string; tittel: string; lenke?: { href: string; tekst
  * Aktuelt: det som skjer med kundenes saker. Siste beslutninger i Nye metoder, kommende sakslister,
  * blå resept hos DMP og nytt fra EMA, med en smal stripe over ukens møter øverst.
  */
-export function KundeOversikt() {
+export function KundeOversikt({ utenMoter = false }: { utenMoter?: boolean } = {}) {
   const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: acc } = useLat<AccessData>('/api/access');
   const { data: kunder } = useKunder();
@@ -204,7 +211,7 @@ export function KundeOversikt() {
         {harKunder && <Segment etikett="Vis saker for" verdi={modus} sett={setUtvalg} valg={[{ id: 'mine', navn: 'Kunder og prospekter' }, { id: 'alle', navn: 'Alle selskaper' }]} />}
       </div>
 
-      {kunder?.aktivert && (
+      {kunder?.aktivert && !utenMoter && (
         <div className="motestripe">
           <div className="motestripe-hode">
             <b>{ukensMoter.length === 0 ? `Ingen møter ${helg() ? 'neste uke' : 'resten av uken'}` : `${ukensMoter.length} ${ukensMoter.length === 1 ? 'møte' : 'møter'} ${helg() ? 'neste uke' : 'denne uken'}`}</b>
@@ -315,11 +322,17 @@ export function KundeMoter() {
   const [person, setPerson] = usePerson();
   const [periode, setPeriode] = useState<Periode>(() => (helg() ? 'nesteuke' : 'uke'));
   const [nyttMote, setNyttMote] = useState(false);
-  const moter = useMemo(() => alleMoter(kunder), [kunder]);
+  const [sektor, setSektor] = useSektorFilter();
+  const [status, setStatus] = useStatusFilter();
+  const ks = S().id === 'helse';
+  const selskapAv = useMemo(() => new Map([
+    ...(marked?.selskaper || []).map((s) => [s.nokkel, s] as const),
+    ...Object.entries(kunder?.kunder || {}).filter(([n]) => n.startsWith('egen-')).map(([nokkel, k]) => [nokkel, { nokkel, navn: k.navn || nokkel.slice(5), sektor: 'egen' } as Selskap] as const),
+  ]), [marked, kunder]);
+  const moter = useMemo(() => alleMoter(kunder).filter((m) => !ks || ((!sektor || selskapAv.get(m.nokkel)?.sektor === sektor) && statusPasser(status, kunder?.kunder[m.nokkel]))), [kunder, ks, sektor, status, selskapAv]);
 
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
   if (!kunder.aktivert) return <IkkeAktivert />;
-  const selskapAv = new Map(marked.selskaper.map((s) => [s.nokkel, s]));
   const [fra, til] = periodeGrenser(periode);
   const iPeriode = moter.filter((m) => m.dato >= fra && m.dato <= til && gjelder(person, m.deltakere, m.ansvarlig));
   const antall = (p: Periode) => { const [f, t] = periodeGrenser(p); return moter.filter((m) => m.dato >= f && m.dato <= t && gjelder(person, m.deltakere, m.ansvarlig)).length; };
@@ -329,7 +342,11 @@ export function KundeMoter() {
 
   return (
     <>
-      <div className="lokale-filtre"><PersonVelger person={person} sett={setPerson} kunder={kunder} /></div>
+      <div className="lokale-filtre">
+        <PersonVelger person={person} sett={setPerson} kunder={kunder} />
+        {ks && <SektorVelger verdi={sektor} sett={setSektor} sektorer={[...marked.sektorer, { id: 'egen', navn: 'Egne selskaper og organisasjoner' }]} />}
+        {ks && <StatusVelger verdi={status} sett={setStatus} />}
+      </div>
       <div className="stats kompakt">
         <Stat tall={antall('uke')} etikett="møter denne uken" hint={`uke ${ukenummer(ukeStart())}`} />
         <Stat tall={antall('nesteuke')} etikett="møter neste uke" />
@@ -348,6 +365,7 @@ export function KundeMoter() {
           slett={(m) => lagre(m.nokkel!, { slettMote: m.id })}
           tomt={`Ingen møter ${PERIODER.find((p) => p.id === periode)!.navn.toLowerCase()}${person ? ` for ${person}` : ''}. Legg inn møter med «Nytt møte».`}
         />
+        {ks && <p className="dempet liten-tekst">Hvert møte hører til ett selskap og vises også i selskapsprofilen under Selskaper. Et nytt møte oppdaterer Salgsoppfølging: selskapet blir prospekt hvis det ikke har status, fasen blir «Møte avtalt» (eller «Møte avholdt» for møter som alt er holdt), og datoen og ansvarlig fylles inn.</p>}
       </Seksjon>
     </>
   );

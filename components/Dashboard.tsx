@@ -25,6 +25,7 @@ import { KundeOversikt, KundeMoter } from './visninger/KundeOversikt';
 import { Kundekort } from './visninger/Kundekort';
 import { Kontaktinfo, Pitch } from './visninger/KundeKontakter';
 import { Salgsmuligheter } from './visninger/Salgsmuligheter';
+import { KsOversikt, KsSelskaper } from './visninger/KunderOgSalg';
 import { GlobalSok, type SokSide } from './GlobalSok';
 import { Etater } from './visninger/Etater';
 import { MarkedSektor } from './visninger/MarkedSektor';
@@ -67,10 +68,10 @@ const FANER = [
     { id: 'beslutning', navn: 'Nye metoder', deler: [{ id: 'beslutning', navn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum' }, { id: 'metode', navn: 'Finn metode' }] },
     { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
   ] },
-  { id: 'kunder', navn: 'Kunder', under: [
-    { id: 'kundeoversikt', navn: 'Aktuelt' },
-    { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'lister', navn: 'Egne søkelister' }] },
-    { id: 'kontakter', navn: 'Kontaktinfo' }, { id: 'pitch', navn: 'Pitch' }, { id: 'moter', navn: 'Møter' },
+  { id: 'kunder', navn: 'Kunder og salg', under: [
+    { id: 'kundeoversikt', navn: 'Oversikt' },
+    { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'regulatorisk', navn: 'Regulatoriske saker' }, { id: 'lister', navn: 'Egne søkelister' }] },
+    { id: 'kontakter', navn: 'Selskaper' }, { id: 'pitch', navn: 'Salgsoppfølging' }, { id: 'moter', navn: 'Møter' },
   ] },
 ] as const;
 // WA Maritim og WA Kritisk infrastruktur: samme politikkvisninger, eget marked, egen pitch og (for kritisk infrastruktur) anbud
@@ -171,13 +172,14 @@ const INTRO: Record<string, string> = {
   selskaper: 'Her kan du se de største helseselskapene i Norge per sektor, med ansatte, omsetning og resultat. Klikk på et selskap for regnskap, EMA-saker, studier og omtale.',
   nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
-  kundeoversikt: 'Her ser du hva som skjer med kundenes saker: siste beslutninger i Nye metoder, kommende sakslister, blå resept hos DMP og nytt fra EMA. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.',
-  moter: 'Her ser du kundemøtene denne uken, neste uke og måneden. Legg inn nye møter her.',
-  kontakter: 'Her finner du kontaktinfo for alle selskapene, gruppert etter sektor: navn, rolle, e-post og mobil. Daglig leder og styreleder hentes automatisk fra Brønnøysundregistrene.',
-  pitch: 'Her ser dere hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Klikk på et hode for å sette ansvarlig, og på × for å fjerne et selskap. Alt lagres med en gang og deles med teamet.',
-  salg: 'Her ser du selskaper som har en konkret grunn til å trenge hjelp akkurat nå: legemidler på sakslisten, ikke innført, klokkestopp eller avslag hos DMP, nye godkjenninger i EU og saker som venter på beslutning. De sterkeste og ferskeste grunnene står øverst.',
+  kundeoversikt: 'Startsiden for kunde- og salgsarbeidet. Her ser du ukens møter, hva som krever oppfølging nå, nytt hos kundene og prospektene, og nye salgsmuligheter. Det viktigste står øverst. Filtrer på rådgiver, sektor og kundestatus; filtrene følger med til de andre fanene. Klikk på et selskap for å åpne profilen.',
+  moter: 'Alle kundemøter, kommende og gjennomførte. Filtrer på rådgiver, sektor og kundestatus, og legg inn nye møter. Hvert møte knyttes til selskapet og vises i selskapsprofilen og i Salgsoppfølging.',
+  kontakter: 'Registeret over alle selskapene: kunder, prospekter og øvrige selskaper. Søk og filtrer, og klikk på et selskap for profilen med kontaktpersoner, ansvarlig rådgiver, kundestatus, saker, salgsmuligheter, møtehistorikk og notater. Under «Kontaktinfo» finner du alle kontaktpersonene samlet, og kan laste dem ned som CSV.',
+  pitch: 'Verktøyet for det aktive salgsarbeidet. Her ser du hvem som skal kontaktes, hvilke tilbud som er sendt og hvilke prospekter som trenger oppfølging. Sett ansvarlig rådgiver, fase, siste kontakt, avtalt møte og neste steg direkte i tabellen. Alt lagres med en gang og deles med teamet.',
+  salg: 'Selskaper med en konkret grunn til å trenge rådgivning nå: legemidler på sakslisten, ikke innført, klokkestopp eller avslag hos DMP, nye godkjenninger i EU og saker som venter på beslutning. De sterkeste og ferskeste grunnene står øverst. Gjør et selskap til prospekt med ett klikk, så havner det i Salgsoppfølging. Alt her er hentet automatisk.',
   kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, terapiområder, ledelse og kontaktpersoner, hva som er aktuelt i Nye metoder og hos DMP, og teamets notater.',
-  lister: 'Her kan du sette opp egne søkelister, for eksempel for en kunde eller et produkt, og se alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
+  lister: 'Egne søkelister, for eksempel for en kunde eller et produkt. Du ser alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
+  regulatorisk: 'Detaljert oversikt over de regulatoriske prosessene for kundene og prospektene: siste beslutninger i Nye metoder, kommende sakslister, blå resept hos DMP og nytt fra EMA. Velg «Alle selskaper» for å se hele markedet. Alt her er hentet automatisk.',
 };
 
 // Forklaringene for WA Maritim og WA Kritisk infrastruktur, med fagfeltets egne ord
@@ -493,10 +495,11 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
-          {vis('kundeoversikt') && (sektor === 'helse' ? <KundeOversikt /> : <SektorAktuelt />)}
+          {vis('kundeoversikt') && (sektor === 'helse' ? <KsOversikt /> : <SektorAktuelt />)}
+          {vis('regulatorisk') && <KundeOversikt utenMoter />}
           {vis('moter') && <KundeMoter />}
-          {vis('kontakter') && <Kontaktinfo />}
-          {vis('pitch') && <Pitch />}
+          {vis('kontakter') && (sektor === 'helse' ? <KsSelskaper /> : <Kontaktinfo />)}
+          {vis('pitch') && <Pitch salg={sektor === 'helse'} />}
           {vis('salg') && (sektor === 'helse' ? <Salgsmuligheter /> : <SektorSalg />)}
           {vis('kundekort') && (sektor === 'helse' ? <Kundekort /> : <SektorProfil />)}
           {vis('radar') && <Selskapsradar />}

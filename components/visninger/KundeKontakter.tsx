@@ -9,7 +9,7 @@ import { NyttSelskap, useAlleSelskaper } from './NyttSelskap';
 export { useAlleSelskaper };
 import { finnSelskap } from '@/lib/newbiz';
 export { Avatar };
-import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder } from './kunder';
+import { useKunder, STATUS_NAVN, iso, IkkeAktivert, Navnefelt, gjelder, oppfolgingsbehov, useStatusFilter, StatusVelger, statusPasser, KildeMerke } from './kunder';
 import { SelskapNavn, usePerson, PersonVelger } from './KundeOversikt';
 import { datoKort } from '@/lib/analyse';
 import { team, finnTeam } from '@/lib/team';
@@ -162,7 +162,7 @@ const FASER = Object.keys(FASE_NAVN) as PitchFase[];
 const dagerSiden = (d?: string) => (d ? Math.floor((Date.now() - new Date(d + 'T12:00').getTime()) / 864e5) : null);
 
 /** Datofelt som lagrer først når datoen er hel (år fra 2000). Tomt felt vises som en diskret knapp, ikke «dd.mm.åååå». */
-function DatoFelt({ verdi, lagre }: { verdi?: string; lagre: (v: string) => void }) {
+export function DatoFelt({ verdi, lagre }: { verdi?: string; lagre: (v: string) => void }) {
   const [lokal, setLokal] = useState(verdi || '');
   const [apen, setApen] = useState(false);
   const tid = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -181,8 +181,9 @@ function DatoFelt({ verdi, lagre }: { verdi?: string; lagre: (v: string) => void
   );
 }
 
-function PitchRad({ s, k, neste, tilListen }: { s: Selskap & { egenSektor?: string }; k: KundeInfo; neste?: string; tilListen?: () => void }) {
+function PitchRad({ s, k, neste, tilListen, visBehov }: { s: Selskap & { egenSektor?: string }; k: KundeInfo; neste?: string; tilListen?: () => void; visBehov?: boolean }) {
   const { lagre } = useKunder();
+  const behov = visBehov ? oppfolgingsbehov(k) : null;
   const [kommentar, setKommentar] = useState('');
   useEffect(() => { setKommentar(k.kommentar || ''); }, [k.kommentar]);
   const sett = (felt: Parameters<typeof lagre>[1]['felt']) => lagre(s.nokkel, { felt });
@@ -192,6 +193,7 @@ function PitchRad({ s, k, neste, tilListen }: { s: Selskap & { egenSektor?: stri
       <td>
         <SelskapNavn s={s} liten />
         {s.egenSektor && <div className="dempet liten-tekst">{s.egenSektor}</div>}
+        {behov && <div className={`signal ${behov.prio <= 2 ? 'oransje' : 'bla'} liten-tekst`}>{behov.tekst}</div>}
         {tilListen && <button type="button" className="lenkeknapp liten-tekst" onClick={tilListen}>Legg i markedslisten</button>}
       </td>
       <td>
@@ -282,12 +284,15 @@ function PitchlisteImport({ selskaper }: { selskaper: Selskap[] }) {
 }
 
 /** Kunder → Pitch: hvem hos WA følger opp hvilket selskap, og hvor langt det har kommet. */
-export function Pitch() {
+type PitchFilter = 'selskaper' | 'aktive' | 'alle' | KundeStatus | 'kontaktes' | 'tilbud' | 'oppfolging';
+/** Kunder → Pitch (maritim og kritisk). I WA Helse er dette «Salgsoppfølging» (salg): bare selskapene i aktivt salgsarbeid som standard. */
+export function Pitch({ salg = false }: { salg?: boolean } = {}) {
   const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre, feil } = useKunder();
   const [person, setPerson] = usePerson();
-  const [filter, setFilter] = useState<'selskaper' | 'aktive' | 'alle' | KundeStatus>('selskaper');
+  const [filter, setFilter] = useState<PitchFilter>(salg ? 'aktive' : 'selskaper');
   const [sektor, setSektor] = useState('');
+  const [status, setStatus] = useStatusFilter();
   const [sorter, setSorter] = useState<'fase' | 'kontakt' | 'navn'>('fase');
   const [nytt, setNytt] = useState('');
   const [panel, setPanel] = useState<{ navn: string; fra?: string } | null>(null);
@@ -301,7 +306,14 @@ export function Pitch() {
   const erAktiv = (k: KundeInfo) => k.status !== 'tidligere' && k.fase !== 'ikke-na' && k.fase !== 'vent';
   const grunnlag = filter === 'selskaper' ? alle.map((s) => ({ s, k: kunder.kunder[s.nokkel] || ({} as KundeInfo) })) : iListen;
   const sektorer = [...marked.sektorer, { id: 'egen', navn: 'Egne selskaper og organisasjoner' }];
-  const rader = grunnlag.filter(({ s, k }) => (filter === 'selskaper' || filter === 'alle' || (filter === 'aktive' ? erAktiv(k) : k.status === filter))
+  const behovType = (k: KundeInfo) => oppfolgingsbehov(k, idag)?.type;
+  const passerFilter = (k: KundeInfo) => filter === 'selskaper' || filter === 'alle' ? true
+    : filter === 'aktive' ? erAktiv(k)
+    : filter === 'kontaktes' ? erAktiv(k) && (k.fase === 'aktuell' || behovType(k) === 'ny' || behovType(k) === 'kontakt')
+    : filter === 'tilbud' ? k.fase === 'tilbud'
+    : filter === 'oppfolging' ? !!oppfolgingsbehov(k, idag)
+    : k.status === filter;
+  const rader = grunnlag.filter(({ s, k }) => passerFilter(k) && (!salg || statusPasser(status, k))
       && gjelder(person, k.ansvarlig) && (!sektor || s.sektor === sektor))
     .sort((a, b) => sorter === 'navn' ? a.s.navn.localeCompare(b.s.navn, 'nb')
       : sorter === 'kontakt' ? (a.k.sistKontakt || '0').localeCompare(b.k.sistKontakt || '0')
@@ -326,7 +338,16 @@ export function Pitch() {
     <>
       <div className="lokale-filtre">
         <PersonVelger person={person} sett={setPerson} kunder={kunder} />
-        <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[{ id: 'selskaper', navn: 'Alle selskaper' }, { id: 'alle', navn: 'I pitch' }, { id: 'aktive', navn: 'Aktive' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }]} />
+        {salg ? (
+          <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[
+            { id: 'aktive', navn: `Aktive (${iListen.filter(({ k }) => erAktiv(k) && gjelder(person, k.ansvarlig)).length})` },
+            { id: 'oppfolging', navn: `Trenger oppfølging (${iListen.filter(({ k }) => oppfolgingsbehov(k, idag) && gjelder(person, k.ansvarlig)).length})` },
+            { id: 'kontaktes', navn: 'Skal kontaktes' },
+            { id: 'tilbud', navn: `Tilbud sendt (${iListen.filter(({ k }) => k.fase === 'tilbud' && gjelder(person, k.ansvarlig)).length})` },
+            { id: 'alle', navn: 'Alle i oppfølging' }, { id: 'selskaper', navn: 'Alle selskaper' },
+          ]} />
+        ) : <Segment etikett="Vis" verdi={filter} sett={setFilter} valg={[{ id: 'selskaper', navn: 'Alle selskaper' }, { id: 'alle', navn: 'I pitch' }, { id: 'aktive', navn: 'Aktive' }, { id: 'kunde', navn: 'Kunder' }, { id: 'prospekt', navn: 'Prospekter' }]} />}
+        {salg && <StatusVelger verdi={status} sett={setStatus} />}
         <label className="velger">
           <span className="eyebrow">Sektor</span>
           <select value={sektor} onChange={(e) => setSektor(e.target.value)}>
@@ -337,10 +358,11 @@ export function Pitch() {
         <Segment etikett="Sorter" verdi={sorter} sett={setSorter} valg={[{ id: 'fase', navn: 'Fase' }, { id: 'kontakt', navn: 'Lengst siden kontakt' }, { id: 'navn', navn: 'Selskap' }]} />
       </div>
       <div className="stats kompakt">
-        <Stat tall={aktive.length} etikett="aktive pitcher" />
+        <Stat tall={aktive.length} etikett={salg ? 'i aktiv oppfølging' : 'aktive pitcher'} />
         <Stat tall={aktive.filter(({ k }) => k.fase === 'mote' || k.fase === 'avholdt' || k.fase === 'tilbud' || (k.avtaltMote && k.avtaltMote >= idag) || neste(k)).length} etikett="med møte eller tilbud" />
         <Stat tall={aktive.filter(({ k }) => !k.sistKontakt || (dagerSiden(k.sistKontakt) ?? 0) > 60).length} etikett="ikke kontaktet siste 60 dager" />
         <Stat tall={aktive.filter(({ k }) => !k.ansvarlig).length} etikett="uten ansvarlig" />
+        {salg && <Stat tall={aktive.filter(({ k }) => k.fase === 'tilbud').length} etikett="tilbud sendt" hint={`${aktive.filter(({ k }) => oppfolgingsbehov(k, idag)?.type === 'tilbud').length} uten kontakt siste 14 dager`} />}
       </div>
       <div className="team-oversikt">
         {perPerson.map(({ p, antall }) => (
@@ -350,7 +372,7 @@ export function Pitch() {
           </button>
         ))}
       </div>
-      <Seksjon tittel={`${filter === 'selskaper' ? 'Alle selskaper' : 'Pitch'} (${rader.length})`}>
+      <Seksjon tittel={`${filter === 'selskaper' ? 'Alle selskaper' : salg ? 'Salgsoppfølging' : 'Pitch'} (${rader.length})`} hoyre={salg ? <KildeMerke /> : undefined}>
         <div className="pitch-verktoy">
           <div className="pitch-legg-til">
             <form className="legg-til-rad" onSubmit={(e) => { e.preventDefault(); leggTil(); }}>
@@ -386,14 +408,14 @@ export function Pitch() {
                 return i.length > 0 && (
                   <tbody key={sek.id}>
                     <tr className="pitch-gruppe"><th colSpan={8}>{sek.navn} <span className="dempet">({i.length})</span></th></tr>
-                    {i.map(({ s, k }) => <PitchRad key={s.nokkel} s={s} k={k} neste={neste(k)} tilListen={s.sektor === 'egen' ? () => setPanel({ navn: s.navn, fra: s.nokkel }) : undefined} />)}
+                    {i.map(({ s, k }) => <PitchRad key={s.nokkel} s={s} k={k} neste={neste(k)} visBehov={salg} tilListen={s.sektor === 'egen' ? () => setPanel({ navn: s.navn, fra: s.nokkel }) : undefined} />)}
                   </tbody>
                 );
               })}
             </table>
           </div>
         )}
-        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. {S().id === 'helse' ? 'Selskaper som ikke står i markedslisten finner du i Brønnøysund med «Nytt selskap», og de legges da inn i markedslisten for hele teamet.' : 'Selskaper som ikke står i markedslisten legges inn som egne selskaper når du skriver navnet og trykker «Legg til».'} Møter med tid og sted legges inn under «Møter».</p>
+        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. {S().id === 'helse' ? 'Selskaper som ikke står i markedslisten finner du i Brønnøysund med «Nytt selskap», og de legges da inn i markedslisten for hele teamet.' : 'Selskaper som ikke står i markedslisten legges inn som egne selskaper når du skriver navnet og trykker «Legg til».'} Møter med tid og sted legges inn under «Møter»{salg ? ', og de vises her og i selskapsprofilen' : ''}.</p>
       </Seksjon>
     </>
   );

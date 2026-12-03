@@ -12,12 +12,12 @@ interface Treff { gruppe: string; tittel: string; under?: string; gjor: () => vo
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
 
 /** Sender søkeord videre til en visning som allerede kan være åpen (Finn metode, Selskapsradar, Kundekort). */
-export function sendTil(nokkel: 'metode-sok' | 'kunde-valgt', verdi: string) {
+export function sendTil(nokkel: 'metode-sok' | 'kunde-valgt' | 'crm-valgt', verdi: string) {
   try { sessionStorage.setItem(nokkel, verdi); } catch { /* ok */ }
   window.dispatchEvent(new Event('wa-sok'));
 }
 /** Leser en verdi sendt med sendTil, nå og ved senere søk. */
-export function useSendt(nokkel: 'metode-sok' | 'kunde-valgt', sett: (v: string) => void) {
+export function useSendt(nokkel: 'metode-sok' | 'kunde-valgt' | 'crm-valgt', sett: (v: string) => void) {
   useEffect(() => {
     const les = () => { try { const v = sessionStorage.getItem(nokkel); if (v) { sett(v); sessionStorage.removeItem(nokkel); } } catch { /* ok */ } };
     les();
