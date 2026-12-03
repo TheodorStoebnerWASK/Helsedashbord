@@ -295,8 +295,8 @@ async function vervFraNettsider({ kommuner, fylker, data, logg }) {
   for (const { nr, e } of enheter) { const b = c.bilder[nr]; if (b?.bilde && b.navn === e.ordforer?.navn && !e.ordforer.bilde) { e.ordforer.bilde = b.bilde; e.ordforer.bildeKilde = b.side; brukt++; } }
   logg(`Verv: ${trenger.length} kommuner/fylker sjekket for ordførerbilde, ${brukt} bilder fra egne nettsider`);
   for (const [nr, nett] of Object.entries(FYLKESIDER)) {
-    if (!(c.organer[nr] && naa - Date.parse(c.organer[nr].sjekket) < 7 * dag)) {
-      try { c.organer[nr] = { organer: await fylkesorganer(nett, logg), sjekket: new Date().toISOString() }; }
+    if (!(c.organer[nr]?.v === 2 && naa - Date.parse(c.organer[nr].sjekket) < 7 * dag)) {
+      try { c.organer[nr] = { v: 2, organer: await fylkesorganer(nett, logg), sjekket: new Date().toISOString() }; }
       catch (e) { logg(`Verv: organer for ${nett} feilet (${e.message.slice(0, 60)})`); }
     }
     if (fylker[nr] && c.organer[nr]?.organer?.length) fylker[nr].organer = c.organer[nr].organer;

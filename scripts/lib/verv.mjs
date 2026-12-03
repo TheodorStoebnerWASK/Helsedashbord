@@ -71,7 +71,8 @@ export function lesPersoner(html) {
   const funn = [];
   const PREFIKS = /^((?:(?:Fylkesrådsleder|Fylkesrådsleiar|Nestleder|Nestleiar|Leder|Leiar|Medlemmer|Medlem|Varamedlemmer|Varamedlem|Varamedlemar|Medlemar|Utvalgsmedlem|Utvalsmedlem|Utvalgsleder|Utvalsleiar|Fylkesordfører|Fylkesordførar)\s+)+)/u;
   for (const m of t.matchAll(rx)) {
-    let navn = m[1].trim();
+    // Tabelloverskrifter som har klistret seg foran navnet («Navn Parti Rolle Kari Nordmann»)
+    let navn = m[1].trim().replace(/^(?:(?:Navn|Namn|Parti|Funksjon|Rolle|Verv|Representant)\s+)+/u, '');
     // Rolleord som har klistret seg foran navnet («Leder Kari Nordmann»)
     const pm = PREFIKS.exec(navn + ' ');
     const prefiks = pm ? pm[1].trim().split(/\s+/).pop() : undefined;
