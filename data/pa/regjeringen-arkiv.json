@@ -26406,7 +26406,7 @@
  "3195535": {
   "dep": 586,
   "tittel": "Statsråden møtte studenter fra hele landet",
-  "beskrivelse": "Det ble gode samtaler med studentledere om kunstig intelligens og tilstedeværelse på campus da forsknings - og høyere utdanningsminister Eileen Fugelsnes inviterte til Studentpolitiske toppmøte.",
+  "beskrivelse": "Det ble gode samtaler med studentledere om kunstig intelligens og tilstedeværelse på campus da forsknings - og høyere utdanningsminister Eileen Fugelsnes inviterte til Studentpolitisk toppmøte.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/statsraden-motte-studenter-fra-hele-landet/id3195535/",
   "dato": "2026-12-02T11:09:03.000Z",
   "type": "Nyhet",
@@ -26418,6 +26418,33 @@
   "beskrivelse": "Russiske angrep har rammet Ukrainas energi- og vannforsyning hardt før vinteren. Norge gir nå 1,4 milliarder kroner gjennom Nansen-programmet til humanitær hjelp i Ukraina og Moldova. Pengene skal blant annet gå til varme, husly, vann, mat, helsehjelp og beskyttelse.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/norge-gir-14-milliarder-kroner-i-humanitar-stotte-til-ukraina/id3195580/",
   "dato": "2026-12-02T11:57:36.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195590": {
+  "dep": 627,
+  "tittel": "Høring – forslag til endringer i gjødselregelverket – fosforbalansegjødsling",
+  "beskrivelse": "Landbruks- og matdepartementet, Klima- og miljødepartementet og Helse- og omsorgsdepartementet sender med dette forslag til endringer i forskrift 29. januar 2025 nr. 115 om lagring og bruk av gjødsel mv. (gjødselbrukforskriften) på høring.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-gjodselregelverket-fosforbalansegjodsling/id3195590/",
+  "dato": "2026-12-03T09:15:08.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3195638": {
+  "dep": 463,
+  "tittel": "Høyring - om forskriftsreglar om visitasjon og undersøkingar i asylregistreringa",
+  "beskrivelse": "Justis- og beredskapsdepartementet sender med dette på høyring forslag til endringar i utlendingsforskrifta.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/hoyring-om-forskriftsreglar-om-visitasjon-og-undersokingar-i-asylregistreringa/id3195638/",
+  "dato": "2026-12-03T08:59:45.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3195665": {
+  "dep": 216,
+  "tittel": "Slår fast at norsk økonomi har et godt utgangspunkt",
+  "beskrivelse": "I ferske rapporter vurderer Det internasjonale valutafondet (IMF) norsk økonomi som motstandsdyktig i møte med en urolig verden, og at det finansielle systemet i Norge er robust.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/slar-fast-at-norsk-okonomi-har-et-godt-utgangspunkt/id3195665/",
+  "dato": "2026-12-03T09:44:41.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
