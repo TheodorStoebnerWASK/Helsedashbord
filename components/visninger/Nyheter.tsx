@@ -49,8 +49,9 @@ export function NyhetRad({ n, ekstra }: { n: NyhetMedUrl; ekstra?: React.ReactNo
 }
 
 export function Nyheter() {
-  const { data, filtre } = useData();
+  const { data } = useData();
   const { liste, lastet, feil } = useNyheter();
+  const [sok, setSok] = useState('');
   const kilder = data.nyhetskilder || [];
   const [valgte, setValgte] = useState<string[]>([]);
   const [periode, setPeriode] = useState<'7' | '30' | '180'>('30');
@@ -62,12 +63,11 @@ export function Nyheter() {
 
   const utvalg = useMemo(() => {
     const fra = new Date(Date.now() - Number(periode) * 86400000).toISOString();
-    const q = filtre.sok.trim().toLowerCase();
+    const q = sok.trim().toLowerCase();
     return liste.filter((n) => n.d >= fra && (!valgte.length || valgte.includes(n.k)) && iGruppe(n.k) &&
-      (!filtre.kategorier.length || (n.kat && filtre.kategorier.includes(n.kat))) &&
       (!kunEndring || n.se) && (!q || `${n.t} ${n.i || ''}`.toLowerCase().includes(q)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, periode, valgte, filtre, kunEndring, gruppe]);
+  }, [liste, periode, valgte, sok, kunEndring, gruppe]);
 
   const perUke: GrafSpec = useMemo(() => {
     const uker = [...new Set(liste.map((n) => ukeNokkel(n.d)))].sort().slice(-26);
@@ -108,6 +108,7 @@ export function Nyheter() {
         <Chips valg={kilder.filter((k) => iGruppe(k.id) && liste.some((n) => n.k === k.id)).map((k) => ({ id: k.id, navn: k.navn }))} valgt={valgte} sett={setValgte} farge={(id) => kildeFarge(id, kilder)} />
         <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={[{ id: '7', navn: '7 dager' }, { id: '30', navn: '30 dager' }, { id: '180', navn: '6 måneder' }]} />
         {S().id !== 'pa' && <label className="bryter"><input type="checkbox" checked={kunEndring} onChange={(e) => setKunEndring(e.target.checked)} /> Kun store endringer</label>}
+        <input className="sokefelt nyhetssok" type="search" placeholder="Søk i nyhetene" value={sok} onChange={(e) => setSok(e.target.value)} />
       </div>
       {S().id !== 'pa' && <div className="stats">
         <Stat tall={siste7.length} etikett="saker siste 7 dager" />

@@ -59,6 +59,14 @@ const FANER = [
     { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'regulatorisk', navn: 'Regulatoriske saker' }, { id: 'lister', navn: 'Egne søkelister' }] },
     { id: 'kontakter', navn: 'Selskaper' }, { id: 'pitch', navn: 'Salgsoppfølging' }, { id: 'moter', navn: 'Møter' },
   ] },
+  { id: 'marked', navn: 'Marked', under: [
+    { id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
+    { id: 'kundekort', navn: 'Selskapsprofil', deler: [{ id: 'kundekort', navn: 'Profil' }, { id: 'radar', navn: 'Analyse' }] },
+    { id: 'kommer', navn: 'Legemidler på vei', deler: [{ id: 'kommer', navn: 'Kommer til Norge' }, { id: 'pipeline', navn: 'Pipeline (fase 3)' }] },
+    { id: 'lopet', navn: 'Tilgangsløpet' },
+    { id: 'beslutning', navn: 'Nye metoder', deler: [{ id: 'beslutning', navn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum' }, { id: 'metode', navn: 'Finn metode' }] },
+    { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
+  ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'politikk', navn: 'Politikk', under: [
     { id: 'polsammendrag', navn: 'Oversikt' },
@@ -71,20 +79,10 @@ const FANER = [
     { id: 'etater', navn: 'Etater' },
     { id: 'spstat', navn: 'Statistikk', deler: [{ id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'debstat', navn: 'Debatter' }, { id: 'voteringer', navn: 'Voteringer' }] },
   ] },
-  { id: 'marked', navn: 'Marked', under: [
-    { id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
-    { id: 'kundekort', navn: 'Selskapsprofil', deler: [{ id: 'kundekort', navn: 'Profil' }, { id: 'radar', navn: 'Analyse' }] },
-    { id: 'kommer', navn: 'Legemidler på vei', deler: [{ id: 'kommer', navn: 'Kommer til Norge' }, { id: 'pipeline', navn: 'Pipeline (fase 3)' }] },
-  ] },
-  { id: 'access', navn: 'Access', under: [
-    { id: 'lopet', navn: 'Tilgangsløpet' },
-    { id: 'beslutning', navn: 'Nye metoder', deler: [{ id: 'beslutning', navn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum' }, { id: 'metode', navn: 'Finn metode' }] },
-    { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
-  ] },
 ] as const;
 // WA Maritim og WA Kritisk infrastruktur: samme politikkvisninger, eget marked, egen pitch og (for kritisk infrastruktur) anbud
 // Maritim og kritisk har politikkoversikten på forsiden, så de får ikke den egne «Oversikt»-underfanen
-const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[3].under.filter((u) => !['polsammendrag', 'kalender', 'temaer'].includes(u.id)) } as const;
+const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[4].under.filter((u) => !['polsammendrag', 'kalender', 'temaer'].includes(u.id)) } as const;
 const FANER_MARITIM = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
   politikk,
@@ -156,7 +154,7 @@ const KART = {
   pa: lagKart(FANER_PA as unknown as readonly Fane[]),
 };
 // Faner der de globale filtrene (periode, kategori, søk) gir mening
-const MED_FILTER = new Set<string>(['oversikt', 'politikk', 'nyheter', 'kunder', 'stortinget', 'regjering']);
+const MED_FILTER = new Set<string>(['oversikt', 'politikk', 'kunder', 'stortinget', 'regjering']);
 
 // Kort forklaring øverst i hver visning
 const INTRO: Record<string, string> = {
@@ -180,7 +178,7 @@ const INTRO: Record<string, string> = {
   metode: 'Her kan du søke opp et legemiddel, et selskap eller en metode og se hele løpet fra EMA og bestilling til beslutning.',
   blaresept: 'Her kan du følge det politiske løpet for legemidler på blå resept, og hva som skjer på Stortinget og hos etatene.',
   selskaper: 'Her kan du se de største helseselskapene i Norge per sektor, med ansatte, omsetning og resultat. Klikk på et selskap for regnskap, EMA-saker, studier og omtale.',
-  nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
+  nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Velg kilder og tidsrom, eller søk i nyhetene.',
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
   kundeoversikt: 'Startsiden for kunde- og salgsarbeidet. Her ser du ukens møter, hva som krever oppfølging nå, nytt hos kundene og prospektene, og nye salgsmuligheter. Det viktigste står øverst. Filtrer på rådgiver, sektor og kundestatus; filtrene følger med til de andre fanene. Klikk på et selskap for å åpne profilen.',
   moter: 'Alle kundemøter, kommende og gjennomførte. Filtrer på rådgiver, sektor og kundestatus, og legg inn nye møter. Hvert møte knyttes til selskapet og vises i selskapsprofilen og i Salgsoppfølging.',
@@ -217,7 +215,7 @@ const introSektor = (): Record<string, string> => {
     pitch: 'Her ser dere hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Pitchlisten fra Excel kan importeres nederst. Alt lagres med en gang og deles med teamet.',
     moter: 'Her ser du møtene denne uken, neste uke og måneden. Legg inn nye møter her.',
     kontakter: 'Her finner du kontaktinfo for selskapene, gruppert etter kategori: navn, rolle, e-post og mobil.',
-    nyheter: 'Her kan du lese siste nytt fra fagmediene, sortert etter tema. Søkefeltet og kategoriene øverst gjelder også her.',
+    nyheter: 'Her kan du lese siste nytt fra fagmediene, sortert etter tema. Velg kilder og tidsrom, eller søk i nyhetene.',
     kundeoversikt: `Her ser du hva som skjer med kundene og prospektene: saker i fagmediene, omtale i Stortinget og fra departementet, høringsinnspill${s.id === 'kritisk' ? ' og anbud' : ''}. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.`,
     salg: `Her ser du selskaper som ikke er kunder ennå, rangert etter hvor mye som skjer rundt dem: høringsinnspill, omtale i politikken${s.id === 'kritisk' ? ', anbud' : ''}, saker i fagmediene og store endringer i regnskapet.`,
     kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, regnskap, ledelse og kontaktpersoner, hva som er aktuelt i mediene og politikken, og teamets notater.',
@@ -234,7 +232,7 @@ const introSektor = (): Record<string, string> => {
       velg23: 'Kommune- og fylkestingsvalget 2023: viktigste saker, valgdeltakelse, lojalitet, stemmedeling og velgerstrømmene fra 2019.',
       velgtid: 'Lange linjer: netto vinning og tap ved hvert valg siden 1989, partibytte over tid og sakene som har avgjort valgene siden 2005.',
       pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
-      nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Søkefeltet og kategoriene øverst gjelder også her.',
+      nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Velg kilder og tidsrom, eller søk i nyhetene.',
       kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
       nokkeltall: 'Nøkkeltall for norsk økonomi: prisvekst, styringsrenten, BNP, arbeidsledighet, sysselsetting og kronekursen. Tallene hentes fra SSB og Norges Bank ved hver oppdatering.',
       budsjett: 'Her kan du følge statsbudsjettet: budsjettsakene i Stortinget og hvor de står i behandlingen, budsjettkalenderen, bevilgningene per departement og statens inntekter og utgifter måned for måned.',
@@ -285,7 +283,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor === 'helse' ? 'polsammendrag' : 'sporsmal', access: 'lopet', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor === 'helse' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
   const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -504,7 +502,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('velgtid') && <PaVelgere del="tid" />}
           {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
-          {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
+          {(hoved === 'marked' && ['lopet', 'beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
           {vis('kundeoversikt') && (sektor === 'helse' ? <KsOversikt /> : <SektorAktuelt />)}

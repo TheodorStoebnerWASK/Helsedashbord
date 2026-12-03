@@ -201,7 +201,7 @@ export function KundeOversikt({ utenMoter = false }: { utenMoter?: boolean } = {
     { id: 'ema', navn: `EMA (${antall('ema')})` }, { id: 'bla', navn: `Blå resept (${antall('bla')})` },
   ];
   const tomTekst: Record<Kilde, string> = { bsf: 'beslutninger i Beslutningsforum', bf: 'saker i Bestillerforum', ema: 'nytt fra EMA', bla: 'avgjorte blåreseptsaker hos DMP' };
-  const fullside: Record<Kilde, [string, string]> = { bsf: ['#access/beslutning', 'Access › Nye metoder'], bf: ['#access/bestilling', 'Access › Nye metoder'], ema: ['#access/ema', 'Access › EMA'], bla: ['#access/blaresept', 'Access › Blå resept'] };
+  const fullside: Record<Kilde, [string, string]> = { bsf: ['#marked/beslutning', 'Marked › Nye metoder'], bf: ['#marked/bestilling', 'Marked › Nye metoder'], ema: ['#marked/ema', 'Marked › EMA'], bla: ['#marked/blaresept', 'Marked › Blå resept'] };
 
   return (
     <>
@@ -284,7 +284,7 @@ export function KundeOversikt({ utenMoter = false }: { utenMoter?: boolean } = {
                 );
               })}</ul>
             )}
-            {!bare && aapneBla.length > 15 && <p className="dempet liten-tekst">Viser 15 av {aapneBla.length}. Alle under <a href="#access/blaresept">Access › Blå resept</a>.</p>}
+            {!bare && aapneBla.length > 15 && <p className="dempet liten-tekst">Viser 15 av {aapneBla.length}. Alle under <a href="#marked/blaresept">Marked › Blå resept</a>.</p>}
             {acc.blaresept && <p className="dempet liten-tekst">Klokkestopp betyr at DMP venter på svar fra firmaet. Kilde: <a href={acc.blaresept.kilde} target="_blank" rel="noreferrer">DMP</a>. Avgjorte saker ligger under «Blå resept» i Siste beslutninger.</p>}
           </Seksjon>
           <Seksjon tittel="Kommende sakslister">
