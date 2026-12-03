@@ -25,3 +25,21 @@ export function TeamVelger({ verdi, sett }: { verdi?: string; sett: (v: string) 
   );
 }
 
+
+/** Flere fra teamet (hvem som var med på møtet). Lagres som navn skilt med komma. */
+export function TeamFlervalg({ verdi, sett }: { verdi: string[]; sett: (v: string[]) => void }) {
+  return (
+    <div className="teamvelger" role="group" aria-label="Med fra WA">
+      {team().map((p) => {
+        const paa = verdi.includes(p.navn);
+        return (
+          <button key={p.id} type="button" aria-pressed={paa} className={paa ? 'valgt' : ''} title={p.fullt}
+            onClick={() => sett(paa ? verdi.filter((x) => x !== p.navn) : [...verdi, p.navn])}>
+            {p.bilde ? <img src={`/team/${p.id}.jpg`} alt="" width={28} height={28} /> : <span className="avatar tom" style={{ width: 28, height: 28, fontSize: 11 }}>{p.navn.slice(0, 2)}</span>}
+          </button>
+        );
+      })}
+      <span className="teamvelger-navn">{verdi.length ? <b>{verdi.join(', ')}</b> : <span className="dempet">Ingen valgt</span>}</span>
+    </div>
+  );
+}

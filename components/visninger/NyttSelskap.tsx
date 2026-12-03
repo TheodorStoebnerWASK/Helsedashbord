@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLat, oppdaterLat } from './Innspill';
 import { useKunder, mittNavn, iso } from './kunder';
-import { TeamVelger } from './Team';
+import { TeamVelger, TeamFlervalg } from './Team';
 import { egenNokkel, finnSelskap } from '@/lib/newbiz';
 import type { KundeData, MarkedData, Selskap } from '@/lib/types';
 
@@ -107,6 +107,7 @@ export function NyttMote({ nokkel, ferdig }: { nokkel?: string; ferdig?: () => v
   const [dato, setDato] = useState(iso(new Date()));
   const [ansvarlig, setAnsvarlig] = useState('');
   const [kommentar, setKommentar] = useState('');
+  const [med, setMed] = useState<string[]>([]);
   const [lagrer, setLagrer] = useState(false);
   const [finn, setFinn] = useState(false);
   const [ok, setOk] = useState('');
@@ -123,9 +124,11 @@ export function NyttMote({ nokkel, ferdig }: { nokkel?: string; ferdig?: () => v
       e.preventDefault();
       if (!valgt || !dato) return;
       setLagrer(true);
-      const lagret = await lagre(valgt, { mote: { dato, tema: kommentar.trim() || 'Møte', deltakere: ansvarlig || undefined, ansvarlig: ansvarlig || undefined, kommentar: kommentar.trim() || undefined } });
+      const deltakere = [...new Set([ansvarlig, ...med].filter(Boolean))].join(', ');
+      const lagret = await lagre(valgt, { mote: { dato, tema: kommentar.trim() || 'Møte', deltakere: deltakere || undefined, ansvarlig: ansvarlig || undefined, kommentar: kommentar.trim() || undefined } });
       setLagrer(false);
-      if (lagret) { setOk(`Møtet med ${s?.navn} er lagt inn, og Pitch er oppdatert.`); setTekst(''); setValgt(''); setKommentar(''); setAnsvarlig(''); ferdig?.(); }
+      // Dato, ansvarlig og hvem som var med beholdes, så det går raskt å legge inn flere møter etter hverandre
+      if (lagret) { setOk(`Møtet med ${s?.navn} ${dato < iso(new Date()) ? 'er lagt inn som avholdt' : 'er lagt inn'}, og salgsoppfølgingen er oppdatert.`); setTekst(''); setValgt(nokkel || ''); setKommentar(''); ferdig?.(); }
     }}>
       {!nokkel && (
         <label className="velger liten bred">
@@ -138,8 +141,9 @@ export function NyttMote({ nokkel, ferdig }: { nokkel?: string; ferdig?: () => v
         </label>
       )}
       <label className="velger liten"><span className="eyebrow">Dato for møtet</span><input type="date" value={dato} onChange={(e) => setDato(e.target.value)} required /></label>
-      <div className="velger liten"><span className="eyebrow">Ansvarlig hos WA</span><TeamVelger verdi={ansvarlig} sett={setAnsvarlig} /></div>
-      <label className="velger liten bred"><span className="eyebrow">Kommentar</span><input value={kommentar} onChange={(e) => setKommentar(e.target.value)} placeholder="Valgfritt" /></label>
+      <div className="velger liten"><span className="eyebrow">Ansvarlig hos WA</span><TeamVelger verdi={ansvarlig} sett={(v) => { setAnsvarlig(v); if (v && !med.includes(v)) setMed([...med, v]); }} /></div>
+      <div className="velger liten"><span className="eyebrow">Med fra WA</span><TeamFlervalg verdi={med} sett={setMed} /></div>
+      <label className="velger liten bred"><span className="eyebrow">Tema eller kommentar</span><input value={kommentar} onChange={(e) => setKommentar(e.target.value)} placeholder="Valgfritt" /></label>
       <button className="knapp" disabled={lagrer || !valgt || !dato}>{lagrer ? 'Lagrer …' : 'Legg inn møte'}</button>
       {finn && <div className="mote-finn"><NyttSelskap start={tekst.trim()} sektorer={marked.sektorer} tilPitch={false} lukk={() => setFinn(false)} ferdig={(n) => { setValgt(n); setTekst(''); }} /></div>}
       {feil && <p className="feilmelding">{feil}</p>}

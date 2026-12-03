@@ -68,9 +68,11 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
       if (tidlig) k.fase = dato >= idag ? 'mote' : k.fase === 'mote' && k.avtaltMote && k.avtaltMote >= idag ? 'mote' : 'avholdt';
       if (dato >= idag) { if (!k.avtaltMote || k.avtaltMote < idag || dato < k.avtaltMote) k.avtaltMote = dato; }
       else if (!k.sistKontakt || dato > k.sistKontakt) k.sistKontakt = dato;
-      if (ansvarlig) k.ansvarlig = finnTeam(ansvarlig)?.navn || ansvarlig;
+      // Et møte som legges inn i etterkant overskriver ikke ansvarlig eller kommentar som allerede er satt
+      const fremtidig = dato >= idag;
+      if (ansvarlig && (fremtidig || !k.ansvarlig)) k.ansvarlig = finnTeam(ansvarlig)?.navn || ansvarlig;
       const kommentar = tekst(m.kommentar, 1000);
-      if (kommentar) k.kommentar = kommentar;
+      if (kommentar && (fremtidig || !k.kommentar)) k.kommentar = kommentar;
     }
   }
   if (b.slettMote) k.moter = (k.moter || []).filter((x) => x.id !== b.slettMote);
