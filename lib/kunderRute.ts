@@ -6,6 +6,10 @@ import type { KundeInfo, KundeData } from '@/lib/types';
 import { finnTeam } from '@/lib/team';
 import { endreKunder, flyttKunde, kunderAktivert as aktivert, lesKunder, PITCHFELT, type KundeSektor } from '@/lib/kundeLager';
 import { ryddDubletter } from '@/lib/rydd';
+import { dagligKopi } from '@/lib/sikkerhetskopi';
+
+/** Dagens sikkerhetskopi tas før noe leses eller lagres. Feil her skal ikke stoppe arbeidet, men logges. */
+const kopi = () => dagligKopi().catch((e) => console.error('Sikkerhetskopi feilet:', (e as Error).message));
 
 
 const STATUSER = ['kunde', 'prospekt', 'tidligere', ''];
@@ -83,6 +87,7 @@ export function lagKunderRute(sektor: KundeSektor) {
   async function GET() {
   if (!aktivert()) return NextResponse.json({ aktivert: false, kunder: {} } satisfies KundeData);
   try {
+    await kopi();
     if (sektor === 'helse') await ryddDubletter().catch((e) => console.error('Opprydding feilet:', e));
     return NextResponse.json({ aktivert: true, kunder: await lesKunder(sektor) } satisfies KundeData);
   }
@@ -97,6 +102,7 @@ async function POST(req: Request) {
   const importer = Array.isArray(b?.import) ? (b.import as Record<string, any>[]).slice(0, 500) : null;
   const nokkel = tekst(b?.nokkel, 60);
   if (!importer && (!nokkel || !NOKKEL.test(nokkel))) return NextResponse.json({ feil: 'Ugyldig selskap' }, { status: 400 });
+  await kopi();
   // Les, endre og skriv tilbake. ifMatch hindrer at to samtidige lagringer overskriver hverandre.
   try { return await skriv(b, av, nokkel, importer, sektor); }
   catch (e) { return NextResponse.json({ feil: forklar(e) }, { status: 500 }); }
