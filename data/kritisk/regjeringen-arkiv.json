@@ -4481,5 +4481,14 @@
   "dato": "2026-12-02T09:00:25.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3195638": {
+  "dep": 463,
+  "tittel": "Høyring - om forskriftsreglar om visitasjon og undersøkingar i asylregistreringa",
+  "beskrivelse": "Justis- og beredskapsdepartementet sender med dette på høyring forslag til endringar i utlendingsforskrifta.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/hoyring-om-forskriftsreglar-om-visitasjon-og-undersokingar-i-asylregistreringa/id3195638/",
+  "dato": "2026-12-03T08:59:45.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
  }
 }
