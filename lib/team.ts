@@ -15,7 +15,7 @@ const P: Record<string, TeamPerson> = {
   bendik: { id: 'bendik', navn: 'Bendik', fullt: 'Bendik Thun', bilde: true },
 };
 export const TEAMS: Record<SektorId, TeamPerson[]> = {
-  helse: [P.geiro, P.nicklas, P.sebastian, P.theodor, P.karen],
+  helse: [P.geiro, P.nicklas, P.sebastian, P.theodor, P.karen, P.bendik],
   maritim: [P.rune, P.victoria, P.oyvind, P.sebastian],
   kritisk: [P.oyvind, P.sebastian, P.bendik, P.rune],
   pa: [P.sebastian, P.oyvind, P.bendik, P.theodor],

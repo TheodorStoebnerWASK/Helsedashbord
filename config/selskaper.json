@@ -394,6 +394,12 @@
      "navn": "Signum Life Science",
      "domene": "signum.no",
      "match": "signum life ?sci"
+    },
+    {
+     "orgnr": "994297422",
+     "navn": "Thor Medical",
+     "domene": "thormedical.no",
+     "match": "thor medical"
     }
    ]
   },
