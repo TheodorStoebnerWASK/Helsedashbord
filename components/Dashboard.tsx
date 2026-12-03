@@ -34,6 +34,7 @@ import { SektorAktuelt, SektorSalg, SektorProfil } from './visninger/KunderSekto
 import { S, settSektor, type SektorId } from '@/lib/sektor';
 import { Komiteer } from './visninger/pa/Komiteer';
 import { Statsbudsjett } from './visninger/pa/Statsbudsjett';
+import { Okonomi } from './visninger/pa/Okonomi';
 import { Malinger } from './visninger/pa/Malinger';
 import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
 import { PaStatistikk } from './visninger/pa/Statistikk';
@@ -102,7 +103,10 @@ const FANER_PA = [
     { id: 'etater', navn: 'Departementene' },
     { id: 'regjeringen', navn: 'Statsrådene og publisert' },
   ] },
-  { id: 'budsjett', navn: 'Statsbudsjettet', under: [] },
+  { id: 'okonomi', navn: 'Økonomi', under: [
+    { id: 'budsjett', navn: 'Statsbudsjettet' },
+    { id: 'nokkeltall', navn: 'Nøkkeltall' },
+  ] },
   { id: 'malinger', navn: 'Målinger', under: [] },
   { id: 'velgere', navn: 'Velgerne', under: [
     { id: 'velg25', navn: 'Stortingsvalget 2025' },
@@ -220,6 +224,7 @@ const introSektor = (): Record<string, string> => {
       pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
       nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Søkefeltet og kategoriene øverst gjelder også her.',
       kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
+      nokkeltall: 'Nøkkeltall for norsk økonomi: prisvekst, styringsrenten, BNP, arbeidsledighet, sysselsetting og kronekursen. Tallene hentes fra SSB og Norges Bank ved hver oppdatering.',
       budsjett: 'Her kan du følge statsbudsjettet: budsjettsakene i Stortinget og hvor de står i behandlingen, budsjettkalenderen, bevilgningene per departement og statens inntekter og utgifter måned for måned.',
       malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Lag grafer av gjennomsnittet, av enkeltmålinger eller av ett byrå. Dataene oppdateres hver dag.',
       kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, de valgte representantene og lokale målinger.',
@@ -497,7 +502,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('radar') && <Selskapsradar />}
           {vis('lister') && <Overvaking />}
           {vis('komiteer') && <Komiteer />}
-          {hoved === 'budsjett' && <Statsbudsjett />}
+          {vis('budsjett') && <Statsbudsjett />}
+          {vis('nokkeltall') && <Okonomi />}
           {hoved === 'malinger' && <Malinger />}
           {(vis('kommuner') || vis('fylker')) && <Lokalpolitikk key={aktivUnder} niva={aktivUnder === 'fylker' ? 'fylker' : 'kommuner'} />}
         </main>
