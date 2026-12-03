@@ -37,6 +37,7 @@ import { Statsbudsjett } from './visninger/pa/Statsbudsjett';
 import { Malinger } from './visninger/pa/Malinger';
 import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
 import { PaStatistikk } from './visninger/pa/Statistikk';
+import { PaVelgere } from './visninger/pa/Velgere';
 import { Departementer } from './visninger/pa/Departementer';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
@@ -95,7 +96,7 @@ const FANER_PA = [
     { id: 'komiteer', navn: 'Komiteene' },
     { id: 'sporsmal', navn: 'Spørsmål' },
     { id: 'saker', navn: 'Saker og høringer' },
-    { id: 'pastat', navn: 'Statistikk', deler: [{ id: 'pastat', navn: 'Oversikt' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
+    { id: 'pastat', navn: 'Statistikk', deler: [{ id: 'pastat', navn: 'Oversikt' }, { id: 'velgere', navn: 'Velgerne' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
   ] },
   { id: 'regjering', navn: 'Regjeringen', under: [
     { id: 'etater', navn: 'Departementene' },
@@ -208,6 +209,7 @@ const introSektor = (): Record<string, string> => {
       komiteer: 'Her finner du alle Stortingets komiteer: medlemmene, sakene og høringene de har til behandling, og spørsmålene på deres område. Velg en komité for detaljene.',
       regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
       etater: 'Her finner du alle departementene. Klikk på et departement for å åpne siden: statsråd og statssekretærer, budsjettet, hva departementet publiserer, spørsmålene til statsråden og omtalen i mediene.',
+      velgere: 'Her ser du hvordan velgerne beveger seg mellom partiene: velgerstrømmer fra 2021 til 2025, netto vinning og tap, partibytte over tid, sakene som avgjorde og lokalvalget 2023. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB.',
       pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
       nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Søkefeltet og kategoriene øverst gjelder også her.',
       kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
@@ -471,6 +473,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && (sektor === 'pa' ? <Departementer /> : <Etater />)}
           {vis('pastat') && <PaStatistikk />}
+          {vis('velgere') && <PaVelgere />}
           {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
           {hoved === 'access' && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}

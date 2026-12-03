@@ -1,0 +1,3297 @@
+{
+ "_om": {
+  "beskrivelse": "Strukturerte data fra norsk valgforskning til dashbord. 'side' = sidenummer i PDF-filen (1-basert); 'trykktSide' = sidetall trykt i boka der det avviker.",
+  "partikoder": {
+   "A": "Arbeiderpartiet",
+   "H": "Høyre",
+   "FrP": "Fremskrittspartiet",
+   "SV": "SV",
+   "Sp": "Senterpartiet",
+   "KrF": "KrF",
+   "V": "Venstre",
+   "MDG": "MDG",
+   "R": "Rødt",
+   "INP": "Industri- og Næringspartiet",
+   "FNB": "Folkeaksjonen Nei til mer bompenger / Folkets parti",
+   "Andre": "Andre partier/lister",
+   "Stemte ikke": "Stemte ikke / hjemmesittere"
+  },
+  "kilder": {
+   "Konflikt og mobilisering (2025)": "Bergh & Haugsgjerd (red.) (2026): Konflikt og mobilisering. En studie av stortingsvalget 2025. Cappelen Damm Akademisk. PDF-side = trykt side + 1.",
+   "Lokalvalgene 2023": "Saglie, Segaard & Christensen (red.) (2025): Lokalvalgene 2023: maktforskyvning og normalisering. Cappelen Damm Forskning. PDF-side = trykt side + 1.",
+   "Lokalvalgundersøkelsen 2023 (SSB)": "Statistisk sentralbyrå, Notater 2024/39: Lokalvalgundersøkelsen 2023 (dokumentasjonsrapport).",
+   "Nettovandringer 1989-2021 (Valgforskningsprogrammet)": "Faktablad fra Valgforskningsprogrammet (ISF/SSB): Nettovandringer mellom partiene 1989-2021. Ett stolpediagram per parti (side 2-10).",
+   "Velgerundersøkelsen 2021 (SSB Rapporter 2024/27)": "Kleven & Bergseteren (2024): Velgerundersøkelsen 2021. Tabellrapport inkludert kjernemodul og CSES-modul. SSB Rapporter 2024/27."
+  }
+ },
+ "overganger2025": {
+  "tittel": "Hvor gikk velgerne fra i 2021? Stemmegivning 2025 etter stemmegivning 2021 (Tabell 6.1)",
+  "kilde": "Konflikt og mobilisering (2025)",
+  "side": 160,
+  "trykktSide": 159,
+  "tabell": "6.1",
+  "enhet": "prosent",
+  "orientering": "rader = parti 2021, kolonner = parti 2025; hver rad (2021-parti) summerer til ca. 100",
+  "rader2021": [
+   "Stemte ikke",
+   "R",
+   "SV",
+   "A",
+   "Sp",
+   "MDG",
+   "KrF",
+   "V",
+   "H",
+   "FrP",
+   "Andre"
+  ],
+  "kolonner2025": [
+   "Stemte ikke",
+   "R",
+   "SV",
+   "A",
+   "Sp",
+   "MDG",
+   "KrF",
+   "V",
+   "H",
+   "FrP",
+   "Andre"
+  ],
+  "matrise": {
+   "Stemte ikke": {
+    "Stemte ikke": null,
+    "R": 7.3,
+    "SV": 5.1,
+    "A": 24.8,
+    "Sp": 3.4,
+    "MDG": 2.9,
+    "KrF": 3.4,
+    "V": 3.8,
+    "H": 12.1,
+    "FrP": 32.9,
+    "Andre": 4.4
+   },
+   "R": {
+    "Stemte ikke": 9.9,
+    "R": 52.5,
+    "SV": 9.9,
+    "A": 13.9,
+    "Sp": 0.9,
+    "MDG": 7.2,
+    "KrF": 0.0,
+    "V": 0.4,
+    "H": 0.9,
+    "FrP": 1.8,
+    "Andre": 2.7
+   },
+   "SV": {
+    "Stemte ikke": 8.7,
+    "R": 9.3,
+    "SV": 38.1,
+    "A": 25.9,
+    "Sp": 0.8,
+    "MDG": 13.2,
+    "KrF": 0.3,
+    "V": 0.8,
+    "H": 1.9,
+    "FrP": 0.5,
+    "Andre": 0.5
+   },
+   "A": {
+    "Stemte ikke": 14.0,
+    "R": 2.4,
+    "SV": 1.9,
+    "A": 69.2,
+    "Sp": 1.7,
+    "MDG": 2.2,
+    "KrF": 0.5,
+    "V": 1.4,
+    "H": 2.3,
+    "FrP": 2.9,
+    "Andre": 1.5
+   },
+   "Sp": {
+    "Stemte ikke": 10.2,
+    "R": 5.2,
+    "SV": 1.0,
+    "A": 23.6,
+    "Sp": 30.3,
+    "MDG": 1.5,
+    "KrF": 4.2,
+    "V": 1.2,
+    "H": 4.0,
+    "FrP": 14.7,
+    "Andre": 4.0
+   },
+   "MDG": {
+    "Stemte ikke": 6.1,
+    "R": 5.0,
+    "SV": 7.2,
+    "A": 16.6,
+    "Sp": 1.1,
+    "MDG": 54.7,
+    "KrF": 0.0,
+    "V": 6.6,
+    "H": 1.1,
+    "FrP": 1.7,
+    "Andre": 0.0
+   },
+   "KrF": {
+    "Stemte ikke": 14.6,
+    "R": 0.0,
+    "SV": 0.7,
+    "A": 5.3,
+    "Sp": 1.3,
+    "MDG": 0.7,
+    "KrF": 60.9,
+    "V": 0.0,
+    "H": 6.0,
+    "FrP": 6.0,
+    "Andre": 4.0
+   },
+   "V": {
+    "Stemte ikke": 2.6,
+    "R": 2.6,
+    "SV": 1.5,
+    "A": 14.9,
+    "Sp": 1.5,
+    "MDG": 8.7,
+    "KrF": 1.0,
+    "V": 45.1,
+    "H": 16.9,
+    "FrP": 2.6,
+    "Andre": 1.5
+   },
+   "H": {
+    "Stemte ikke": 9.4,
+    "R": 0.3,
+    "SV": 0.1,
+    "A": 8.1,
+    "Sp": 0.8,
+    "MDG": 0.3,
+    "KrF": 1.4,
+    "V": 5.7,
+    "H": 53.7,
+    "FrP": 19.6,
+    "Andre": 0.7
+   },
+   "FrP": {
+    "Stemte ikke": 14.7,
+    "R": 0.3,
+    "SV": 0.0,
+    "A": 2.3,
+    "Sp": 0.3,
+    "MDG": 0.3,
+    "KrF": 3.7,
+    "V": 1.0,
+    "H": 5.4,
+    "FrP": 68.6,
+    "Andre": 3.7
+   },
+   "Andre": {
+    "Stemte ikke": 11.5,
+    "R": 4.2,
+    "SV": 1.0,
+    "A": 10.4,
+    "Sp": 1.0,
+    "MDG": 3.1,
+    "KrF": 3.1,
+    "V": 1.0,
+    "H": 3.1,
+    "FrP": 28.1,
+    "Andre": 32.3
+   }
+  },
+  "N_per2021parti": {
+   "Stemte ikke": 710,
+   "R": 246,
+   "SV": 417,
+   "A": 1060,
+   "Sp": 444,
+   "MDG": 201,
+   "KrF": 155,
+   "V": 227,
+   "H": 839,
+   "FrP": 315,
+   "Andre": 103
+  },
+  "radsummer": {
+   "Stemte ikke": 100.1,
+   "R": 100.1,
+   "SV": 100.0,
+   "A": 100.0,
+   "Sp": 99.9,
+   "MDG": 100.1,
+   "KrF": 99.5,
+   "V": 98.9,
+   "H": 100.1,
+   "FrP": 100.3,
+   "Andre": 98.8
+  },
+  "raderSummererTil100": "Ja, innenfor avrunding (98,8-100,3 som trykt; tabellen oppgir 100 for hver kolonne).",
+  "merknad": "Panel (4 645 velgere intervjuet etter begge valg, SSB/ISF), utvalg = alle som stemte i minst ett av valgene. 'Stemte ikke'->'Stemte ikke' er ikke med (null). Ingen egen 'Ny velger'-kategori; INP/Blank er inkludert i 'Andre'. I kilden er tabellen trykt med 2021 i kolonnene; her transponert. Verifisert mot PDF-sidebilde.",
+  "andreMatriser": {
+   "hvorKomVelgerneFra2025": {
+    "tittel": "Hvor kom velgerne fra i 2025? (Tabell 6.2) - samme panel, prosentuert etter 2025-parti",
+    "kilde": "Konflikt og mobilisering (2025)",
+    "side": 161,
+    "trykktSide": 160,
+    "tabell": "6.2",
+    "orientering": "rader = parti 2025, kolonner = parti 2021; hver rad (2025-parti) summerer til ca. 100",
+    "matrise": {
+     "Stemte ikke": {
+      "Stemte ikke": null,
+      "R": 5.5,
+      "SV": 8.2,
+      "A": 35.5,
+      "Sp": 10.2,
+      "MDG": 2.7,
+      "KrF": 5.5,
+      "V": 1.2,
+      "H": 17.9,
+      "FrP": 10.9,
+      "Andre": 2.7
+     },
+     "R": {
+      "Stemte ikke": 19.6,
+      "R": 43.3,
+      "SV": 13.0,
+      "A": 8.9,
+      "Sp": 7.8,
+      "MDG": 3.3,
+      "KrF": 0.0,
+      "V": 1.9,
+      "H": 0.7,
+      "FrP": 0.4,
+      "Andre": 1.5
+     },
+     "SV": {
+      "Stemte ikke": 15.1,
+      "R": 9.0,
+      "SV": 58.8,
+      "A": 7.8,
+      "Sp": 1.6,
+      "MDG": 5.3,
+      "KrF": 0.4,
+      "V": 1.2,
+      "H": 0.4,
+      "FrP": 0.0,
+      "Andre": 0.4
+     },
+     "A": {
+      "Stemte ikke": 14.4,
+      "R": 2.5,
+      "SV": 7.8,
+      "A": 56.1,
+      "Sp": 7.6,
+      "MDG": 2.4,
+      "KrF": 0.6,
+      "V": 2.3,
+      "H": 4.9,
+      "FrP": 0.6,
+      "Andre": 0.8
+     },
+     "Sp": {
+      "Stemte ikke": 13.6,
+      "R": 1.1,
+      "SV": 1.6,
+      "A": 9.2,
+      "Sp": 66.3,
+      "MDG": 1.1,
+      "KrF": 1.1,
+      "V": 1.6,
+      "H": 3.3,
+      "FrP": 0.5,
+      "Andre": 0.5
+     },
+     "MDG": {
+      "Stemte ikke": 8.8,
+      "R": 6.7,
+      "SV": 20.9,
+      "A": 9.2,
+      "Sp": 2.5,
+      "MDG": 41.4,
+      "KrF": 0.4,
+      "V": 7.1,
+      "H": 0.8,
+      "FrP": 0.4,
+      "Andre": 1.3
+     },
+     "KrF": {
+      "Stemte ikke": 14.9,
+      "R": 0.0,
+      "SV": 0.6,
+      "A": 3.0,
+      "Sp": 10.1,
+      "MDG": 0.0,
+      "KrF": 54.8,
+      "V": 1.2,
+      "H": 6.5,
+      "FrP": 6.5,
+      "Andre": 1.8
+     },
+     "V": {
+      "Stemte ikke": 14.1,
+      "R": 0.5,
+      "SV": 1.5,
+      "A": 7.0,
+      "Sp": 2.5,
+      "MDG": 6.0,
+      "KrF": 0.0,
+      "V": 44.2,
+      "H": 22.1,
+      "FrP": 1.5,
+      "Andre": 0.5
+     },
+     "H": {
+      "Stemte ikke": 14.4,
+      "R": 0.3,
+      "SV": 1.1,
+      "A": 3.8,
+      "Sp": 2.6,
+      "MDG": 0.3,
+      "KrF": 1.5,
+      "V": 5.4,
+      "H": 67.3,
+      "FrP": 2.6,
+      "Andre": 0.5
+     },
+     "FrP": {
+      "Stemte ikke": 32.7,
+      "R": 0.5,
+      "SV": 0.3,
+      "A": 4.1,
+      "Sp": 8.0,
+      "MDG": 0.4,
+      "KrF": 1.2,
+      "V": 0.7,
+      "H": 20.4,
+      "FrP": 27.9,
+      "Andre": 3.7
+     },
+     "Andre": {
+      "Stemte ikke": 25.2,
+      "R": 4.7,
+      "SV": 1.6,
+      "A": 11.8,
+      "Sp": 12.6,
+      "MDG": 0.0,
+      "KrF": 4.7,
+      "V": 2.4,
+      "H": 3.9,
+      "FrP": 8.7,
+      "Andre": 24.4
+     }
+    },
+    "N_per2025parti": {
+     "Stemte ikke": 251,
+     "R": 297,
+     "SV": 274,
+     "A": 1399,
+     "Sp": 206,
+     "MDG": 269,
+     "KrF": 186,
+     "V": 225,
+     "H": 681,
+     "FrP": 790,
+     "Andre": 139
+    },
+    "radsummer": {
+     "Stemte ikke": 100.3,
+     "R": 100.4,
+     "SV": 100.0,
+     "A": 100.0,
+     "Sp": 99.9,
+     "MDG": 99.5,
+     "KrF": 99.4,
+     "V": 99.9,
+     "H": 99.8,
+     "FrP": 99.9,
+     "Andre": 100.0
+    },
+    "merknad": "Rad 'Stemte ikke' = de som stemte i 2021 men ikke i 2025 (fordelt på 2021-parti). Transponert fra trykt tabell. Verifisert mot PDF-sidebilde."
+   },
+   "innvandrerbakgrunnIkkeVestlig2021til2025": {
+    "tittel": "Overgangsmatrise blant velgere med innvandrerbakgrunn fra ikke-vestlige land, 2021 til 2025 (Tabell 14.3)",
+    "kilde": "Konflikt og mobilisering (2025)",
+    "side": 338,
+    "trykktSide": 337,
+    "tabell": "14.3",
+    "orientering": "rader = parti 2021, kolonner = parti 2025; hver rad summerer til 100",
+    "matrise": {
+     "Stemte ikke": {
+      "Stemte ikke": null,
+      "R": 11.6,
+      "SV": 17.6,
+      "A": 33.6,
+      "Sp": 1.8,
+      "MDG": 4.1,
+      "KrF": 1.8,
+      "V": 1.0,
+      "H": 9.8,
+      "FrP": 15.5,
+      "Andre": 3.1
+     },
+     "R": {
+      "Stemte ikke": 11.3,
+      "R": 47.2,
+      "SV": 13.2,
+      "A": 13.2,
+      "Sp": 0.0,
+      "MDG": 3.8,
+      "KrF": 0.0,
+      "V": 0.0,
+      "H": 1.9,
+      "FrP": 3.8,
+      "Andre": 5.7
+     },
+     "SV": {
+      "Stemte ikke": 10.9,
+      "R": 10.9,
+      "SV": 46.5,
+      "A": 16.3,
+      "Sp": 0.0,
+      "MDG": 9.3,
+      "KrF": 0.0,
+      "V": 0.0,
+      "H": 1.6,
+      "FrP": 2.3,
+      "Andre": 2.3
+     },
+     "A": {
+      "Stemte ikke": 12.4,
+      "R": 8.5,
+      "SV": 6.8,
+      "A": 52.1,
+      "Sp": 1.3,
+      "MDG": 4.3,
+      "KrF": 1.7,
+      "V": 3.0,
+      "H": 4.7,
+      "FrP": 3.4,
+      "Andre": 1.7
+     },
+     "Sp": {
+      "Stemte ikke": 11.8,
+      "R": 29.4,
+      "SV": 11.8,
+      "A": 17.6,
+      "Sp": 0.0,
+      "MDG": 5.9,
+      "KrF": 0.0,
+      "V": 0.0,
+      "H": 5.9,
+      "FrP": 17.6,
+      "Andre": 0.0
+     },
+     "MDG": {
+      "Stemte ikke": 3.4,
+      "R": 3.4,
+      "SV": 6.9,
+      "A": 13.8,
+      "Sp": 0.0,
+      "MDG": 62.1,
+      "KrF": 0.0,
+      "V": 10.3,
+      "H": 0.0,
+      "FrP": 0.0,
+      "Andre": 0.0
+     },
+     "KrF": {
+      "Stemte ikke": 40.0,
+      "R": 10.0,
+      "SV": 0.0,
+      "A": 0.0,
+      "Sp": 0.0,
+      "MDG": 0.0,
+      "KrF": 20.0,
+      "V": 0.0,
+      "H": 10.0,
+      "FrP": 0.0,
+      "Andre": 20.0
+     },
+     "V": {
+      "Stemte ikke": 3.1,
+      "R": 6.3,
+      "SV": 12.5,
+      "A": 28.1,
+      "Sp": 0.0,
+      "MDG": 9.4,
+      "KrF": 0.0,
+      "V": 21.9,
+      "H": 9.4,
+      "FrP": 6.3,
+      "Andre": 3.1
+     },
+     "H": {
+      "Stemte ikke": 14.8,
+      "R": 1.6,
+      "SV": 1.6,
+      "A": 18.0,
+      "Sp": 1.6,
+      "MDG": 0.0,
+      "KrF": 0.0,
+      "V": 3.3,
+      "H": 41.0,
+      "FrP": 18.0,
+      "Andre": 0.0
+     },
+     "FrP": {
+      "Stemte ikke": 13.8,
+      "R": 3.4,
+      "SV": 0.0,
+      "A": 6.9,
+      "Sp": 3.4,
+      "MDG": 0.0,
+      "KrF": 0.0,
+      "V": 0.0,
+      "H": 10.3,
+      "FrP": 62.1,
+      "Andre": 0.0
+     },
+     "Andre": {
+      "Stemte ikke": 23.1,
+      "R": 7.7,
+      "SV": 23.1,
+      "A": 0.0,
+      "Sp": 0.0,
+      "MDG": 7.7,
+      "KrF": 0.0,
+      "V": 0.0,
+      "H": 0.0,
+      "FrP": 0.0,
+      "Andre": 38.5
+     }
+    },
+    "n_uveid_per2021parti": {
+     "Stemte ikke": 387,
+     "R": 53,
+     "SV": 129,
+     "A": 234,
+     "Sp": 17,
+     "MDG": 29,
+     "KrF": 10,
+     "V": 32,
+     "H": 61,
+     "FrP": 29,
+     "Andre": 13
+    },
+    "radsummer": {
+     "Stemte ikke": 99.9,
+     "R": 100.1,
+     "SV": 100.1,
+     "A": 99.9,
+     "Sp": 100.0,
+     "MDG": 99.9,
+     "KrF": 100.0,
+     "V": 100.1,
+     "H": 99.9,
+     "FrP": 99.9,
+     "Andre": 100.1
+    },
+    "merknad": "n = 994 (uveid). Få observasjoner for KrF (10) og Sp (17). Kilde i tabellen: Velgerundersøkelsen, SSB. Verifisert mot PDF-sidebilde."
+   },
+   "lokalvalg2019til2023kommunestyre": {
+    "tittel": "Brutto velgervandringer: stemmegivning ved kommunestyrevalget 2023 etter stemmegivning 2019 (Tabell 1.3)",
+    "kilde": "Lokalvalgene 2023",
+    "side": 22,
+    "trykktSide": 21,
+    "tabell": "1.3",
+    "orientering": "rader = parti 2019, kolonner = parti 2023; hver rad (2019-parti) summerer til ca. 100 (100-103 pga. avrunding til hele prosent)",
+    "kolonner2023": [
+     "Stemte ikke",
+     "R",
+     "SV",
+     "A",
+     "Sp",
+     "MDG",
+     "KrF",
+     "V",
+     "H",
+     "FrP",
+     "FNB",
+     "INP",
+     "Andre"
+    ],
+    "matrise": {
+     "Stemte ikke": {
+      "Stemte ikke": null,
+      "R": 4.0,
+      "SV": 7.0,
+      "A": 19.0,
+      "Sp": 6.0,
+      "MDG": 2.0,
+      "KrF": 4.0,
+      "V": 5.0,
+      "H": 29.0,
+      "FrP": 14.0,
+      "FNB": 1.0,
+      "INP": 5.0,
+      "Andre": 5.0
+     },
+     "R": {
+      "Stemte ikke": 16.0,
+      "R": 41.0,
+      "SV": 16.0,
+      "A": 15.0,
+      "Sp": 1.0,
+      "MDG": 2.0,
+      "KrF": 0.0,
+      "V": 1.0,
+      "H": 5.0,
+      "FrP": 0.0,
+      "FNB": 1.0,
+      "INP": 1.0,
+      "Andre": 3.0
+     },
+     "SV": {
+      "Stemte ikke": 20.0,
+      "R": 5.0,
+      "SV": 42.0,
+      "A": 15.0,
+      "Sp": 3.0,
+      "MDG": 5.0,
+      "KrF": 0.0,
+      "V": 3.0,
+      "H": 4.0,
+      "FrP": 0.0,
+      "FNB": 0.0,
+      "INP": 1.0,
+      "Andre": 3.0
+     },
+     "A": {
+      "Stemte ikke": 15.0,
+      "R": 2.0,
+      "SV": 4.0,
+      "A": 56.0,
+      "Sp": 5.0,
+      "MDG": 2.0,
+      "KrF": 1.0,
+      "V": 2.0,
+      "H": 7.0,
+      "FrP": 2.0,
+      "FNB": 0.0,
+      "INP": 2.0,
+      "Andre": 3.0
+     },
+     "Sp": {
+      "Stemte ikke": 17.0,
+      "R": 1.0,
+      "SV": 4.0,
+      "A": 10.0,
+      "Sp": 40.0,
+      "MDG": 1.0,
+      "KrF": 2.0,
+      "V": 1.0,
+      "H": 9.0,
+      "FrP": 7.0,
+      "FNB": 0.0,
+      "INP": 4.0,
+      "Andre": 5.0
+     },
+     "MDG": {
+      "Stemte ikke": 19.0,
+      "R": 4.0,
+      "SV": 15.0,
+      "A": 15.0,
+      "Sp": 1.0,
+      "MDG": 26.0,
+      "KrF": 1.0,
+      "V": 11.0,
+      "H": 5.0,
+      "FrP": 1.0,
+      "FNB": 0.0,
+      "INP": 2.0,
+      "Andre": 3.0
+     },
+     "KrF": {
+      "Stemte ikke": 6.0,
+      "R": 0.0,
+      "SV": 0.0,
+      "A": 2.0,
+      "Sp": 6.0,
+      "MDG": 2.0,
+      "KrF": 62.0,
+      "V": 3.0,
+      "H": 9.0,
+      "FrP": 1.0,
+      "FNB": 0.0,
+      "INP": 1.0,
+      "Andre": 8.0
+     },
+     "V": {
+      "Stemte ikke": 16.0,
+      "R": 1.0,
+      "SV": 2.0,
+      "A": 8.0,
+      "Sp": 2.0,
+      "MDG": 8.0,
+      "KrF": 0.0,
+      "V": 40.0,
+      "H": 18.0,
+      "FrP": 0.0,
+      "FNB": 0.0,
+      "INP": 1.0,
+      "Andre": 4.0
+     },
+     "H": {
+      "Stemte ikke": 15.0,
+      "R": 0.0,
+      "SV": 1.0,
+      "A": 3.0,
+      "Sp": 2.0,
+      "MDG": 1.0,
+      "KrF": 2.0,
+      "V": 4.0,
+      "H": 63.0,
+      "FrP": 8.0,
+      "FNB": 0.0,
+      "INP": 3.0,
+      "Andre": 1.0
+     },
+     "FrP": {
+      "Stemte ikke": 22.0,
+      "R": 1.0,
+      "SV": 0.0,
+      "A": 1.0,
+      "Sp": 1.0,
+      "MDG": 0.0,
+      "KrF": 0.0,
+      "V": 0.0,
+      "H": 16.0,
+      "FrP": 49.0,
+      "FNB": 0.0,
+      "INP": 6.0,
+      "Andre": 5.0
+     },
+     "FNB": {
+      "Stemte ikke": 44.0,
+      "R": 0.0,
+      "SV": 0.0,
+      "A": 10.0,
+      "Sp": 0.0,
+      "MDG": 0.0,
+      "KrF": 0.0,
+      "V": 2.0,
+      "H": 16.0,
+      "FrP": 11.0,
+      "FNB": 0.0,
+      "INP": 14.0,
+      "Andre": 4.0
+     },
+     "Andre": {
+      "Stemte ikke": 15.0,
+      "R": 1.0,
+      "SV": 5.0,
+      "A": 8.0,
+      "Sp": 5.0,
+      "MDG": 0.0,
+      "KrF": 0.0,
+      "V": 1.0,
+      "H": 13.0,
+      "FrP": 16.0,
+      "FNB": 0.0,
+      "INP": 2.0,
+      "Andre": 34.0
+     }
+    },
+    "N_per2019parti": {
+     "Stemte ikke": 524,
+     "R": 104,
+     "SV": 191,
+     "A": 549,
+     "Sp": 419,
+     "MDG": 161,
+     "KrF": 102,
+     "V": 94,
+     "H": 462,
+     "FrP": 153,
+     "FNB": 38,
+     "Andre": 75
+    },
+    "radsummer": {
+     "Stemte ikke": 101.0,
+     "R": 102.0,
+     "SV": 101.0,
+     "A": 101.0,
+     "Sp": 101.0,
+     "MDG": 103.0,
+     "KrF": 100.0,
+     "V": 100.0,
+     "H": 103.0,
+     "FrP": 101.0,
+     "FNB": 101.0,
+     "Andre": 100.0
+    },
+    "merknad": "Lokalvalgundersøkelsens panel kombinert med SSBs velgerpanel (Kleven 2024, s. 11). De uten stemmerett i 2019 er ikke med. Trykt med 2019 i kolonnene; her transponert. Verifisert mot PDF-sidebilde."
+   }
+  },
+  "nettoOverganger2021til2025": {
+   "tittel": "Netto velgeroverganger 2021-2025 (Figur 6.3 A-J, venstre paneler), prosentpoeng av stemmeberettigede som deltok i minst ett valg",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": "164-166",
+   "trykktSide": "163-165",
+   "figur": "6.3",
+   "fortegn": "positiv = partiet (nøkkel) vant netto fra motparten",
+   "data": {
+    "R": {
+     "Stemte ikke": 0.7,
+     "SV": 0.3,
+     "A": -0.2,
+     "Sp": 0.4,
+     "MDG": -0.2,
+     "KrF": 0.0,
+     "V": 0.1,
+     "H": 0.0,
+     "FrP": -0.1,
+     "Andre": 0.0
+    },
+    "SV": {
+     "Stemte ikke": 0.1,
+     "R": -0.3,
+     "A": -1.8,
+     "Sp": 0.0,
+     "MDG": -0.8,
+     "KrF": 0.0,
+     "V": 0.0,
+     "H": -0.1,
+     "FrP": 0.0,
+     "Andre": 0.0
+    },
+    "A": {
+     "Stemte ikke": 0.9,
+     "R": 0.2,
+     "SV": 1.8,
+     "Sp": 1.8,
+     "MDG": 0.2,
+     "KrF": 0.1,
+     "V": 0.3,
+     "H": 0.9,
+     "FrP": -0.5,
+     "Andre": -0.1
+    },
+    "Sp": {
+     "Stemte ikke": -0.3,
+     "R": -0.4,
+     "SV": 0.0,
+     "A": -1.8,
+     "MDG": -0.1,
+     "KrF": -0.3,
+     "V": 0.0,
+     "H": -0.2,
+     "FrP": -1.3,
+     "Andre": -0.3
+    },
+    "MDG": {
+     "Stemte ikke": 0.2,
+     "R": 0.2,
+     "SV": 0.8,
+     "A": -0.2,
+     "Sp": 0.1,
+     "KrF": 0.0,
+     "V": 0.1,
+     "H": 0.0,
+     "FrP": 0.0,
+     "Andre": 0.1
+    },
+    "KrF": {
+     "Stemte ikke": 0.1,
+     "R": 0.0,
+     "SV": 0.0,
+     "A": -0.1,
+     "Sp": 0.3,
+     "MDG": 0.0,
+     "V": 0.0,
+     "H": 0.0,
+     "FrP": 0.0,
+     "Andre": -0.1
+    },
+    "V": {
+     "Stemte ikke": 0.5,
+     "R": -0.1,
+     "SV": 0.0,
+     "A": -0.3,
+     "Sp": 0.0,
+     "MDG": -0.1,
+     "KrF": 0.0,
+     "H": 0.2,
+     "FrP": 0.0,
+     "Andre": 0.0
+    },
+    "H": {
+     "Stemte ikke": 0.4,
+     "R": 0.0,
+     "SV": 0.1,
+     "A": -0.9,
+     "Sp": 0.2,
+     "MDG": 0.0,
+     "KrF": 0.0,
+     "V": -0.2,
+     "FrP": -3.0,
+     "Andre": 0.0
+    },
+    "FrP": {
+     "Stemte ikke": 4.4,
+     "R": 0.1,
+     "SV": 0.0,
+     "A": 0.5,
+     "Sp": 1.3,
+     "MDG": 0.0,
+     "KrF": 0.0,
+     "V": 0.0,
+     "H": 3.0,
+     "Andre": 0.4
+    }
+   },
+   "merknad": "Verdiene er trykte datamerker i figuren. Høyre-panelet viser '0,-2' for Venstre, tolket som -0,2 (samsvarer med +0,2 i Venstre-panelet)."
+  },
+  "nettoOverganger_valgkampen2025": {
+   "tittel": "Netto overganger i valgkampen 2025, juni-preferanse til stemmegivning i september (Figur 6.3 A-J, høyre paneler), prosentpoeng",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": "164-166",
+   "trykktSide": "163-165",
+   "figur": "6.3",
+   "fortegn": "positiv = partiet (nøkkel) vant netto fra motparten",
+   "data": {
+    "R": {
+     "Stemte ikke": 0.1,
+     "SV": 0.6,
+     "A": 0.5,
+     "Sp": 0,
+     "MDG": -0.2,
+     "KrF": 0,
+     "V": 0,
+     "H": 0.1,
+     "FrP": -0.2,
+     "Andre": -0.1,
+     "Vet ikke": 0.1
+    },
+    "SV": {
+     "Stemte ikke": -0.1,
+     "R": -0.6,
+     "A": 0.2,
+     "Sp": 0.1,
+     "MDG": -0.9,
+     "KrF": 0.1,
+     "V": 0,
+     "H": -0.1,
+     "FrP": 0,
+     "Andre": 0,
+     "Vet ikke": 0.1
+    },
+    "A": {
+     "Stemte ikke": -0.5,
+     "R": -0.5,
+     "SV": -0.2,
+     "Sp": -0.2,
+     "MDG": -1.3,
+     "KrF": 0.1,
+     "V": 0.2,
+     "H": 0.5,
+     "FrP": 0.2,
+     "Andre": -0.1,
+     "Vet ikke": 1.6
+    },
+    "Sp": {
+     "Stemte ikke": 0,
+     "R": 0,
+     "SV": -0.1,
+     "A": 0.2,
+     "MDG": 0,
+     "KrF": 0.1,
+     "V": -0.1,
+     "H": 0.1,
+     "FrP": 0,
+     "Andre": 0.1,
+     "Vet ikke": 0.3
+    },
+    "MDG": {
+     "Stemte ikke": 0,
+     "R": 0.2,
+     "SV": 0.9,
+     "A": 1.3,
+     "Sp": 0,
+     "KrF": 0.1,
+     "V": 0.7,
+     "H": 0,
+     "FrP": 0.1,
+     "Andre": 0.1,
+     "Vet ikke": 0.1
+    },
+    "KrF": {
+     "Stemte ikke": 0,
+     "R": 0,
+     "SV": -0.1,
+     "A": -0.1,
+     "Sp": -0.1,
+     "MDG": -0.1,
+     "V": 0,
+     "H": 0.5,
+     "FrP": 0.4,
+     "Andre": 0.2,
+     "Vet ikke": -0.1
+    },
+    "V": {
+     "Stemte ikke": -0.1,
+     "R": 0,
+     "SV": 0,
+     "A": -0.2,
+     "Sp": 0.1,
+     "MDG": -0.7,
+     "KrF": 0,
+     "H": 0.7,
+     "FrP": 0.1,
+     "Andre": -0.1,
+     "Vet ikke": 0.3
+    },
+    "H": {
+     "Stemte ikke": -0.1,
+     "R": -0.1,
+     "SV": 0.1,
+     "A": -0.5,
+     "Sp": -0.1,
+     "MDG": 0,
+     "KrF": -0.5,
+     "V": -0.7,
+     "FrP": -0.3,
+     "Andre": -0.1,
+     "Vet ikke": 0.1
+    },
+    "FrP": {
+     "Stemte ikke": 0,
+     "R": 0.2,
+     "SV": 0,
+     "A": -0.2,
+     "Sp": 0,
+     "MDG": -0.1,
+     "KrF": -0.4,
+     "V": -0.1,
+     "H": 0.3,
+     "Andre": 0.2,
+     "Vet ikke": 0.1
+    }
+   },
+   "merknad": "'Stemte ikke' = 'Ikke stemme' i figuren. FrP-panelet viser datamerket '0,1' på en negativ søyle for Venstre; tolket som -0,1 (samsvarer med +0,1 i Venstre-panelet)."
+  }
+ },
+ "byttetParti": {
+  "tittel": "Andelen som skifter parti og bestemmer seg under valgkampen, stortingsvalg 1965-2025 (Figur 6.1)",
+  "kilde": "Konflikt og mobilisering (2025)",
+  "side": 157,
+  "trykktSide": 156,
+  "figur": "6.1",
+  "enhet": "prosent",
+  "merknad": "År = valget det skiftes til (f.eks. 2025 = endring 2021->2025). Verdiene er trykte datamerker i figuren (lest fra PDF-sidebilde). Fotnote: nivået mellom 2001 og 2005 var statistisk det samme, 40 prosent. 2025-tallet (39 %) gjelder de som stemte ved begge valg; 55 % inkl. bevegelser inn/ut av hjemmesittergruppen. Panelbasert (ikke erindring).",
+  "serier": {
+   "byttetPartiBareMellomPartier": {
+    "1969": 18,
+    "1973": 25,
+    "1977": 24,
+    "1981": 19,
+    "1985": 20,
+    "1989": 30,
+    "1993": 32,
+    "1997": 33,
+    "2001": 37,
+    "2005": 40,
+    "2009": 31,
+    "2013": 33,
+    "2017": 33,
+    "2021": 37,
+    "2025": 39
+   },
+   "inklHjemmesittere": {
+    "1969": 21,
+    "1973": 32,
+    "1977": 31,
+    "1981": 31,
+    "1985": 29,
+    "1989": 38,
+    "1993": 44,
+    "1997": 43,
+    "2001": 44,
+    "2005": 47,
+    "2009": 39,
+    "2013": 39,
+    "2017": 39,
+    "2021": 51,
+    "2025": 55
+   },
+   "bestemteSegUnderValgkampen": {
+    "1965": 15,
+    "1969": 14,
+    "1973": 24,
+    "1977": 20,
+    "1981": 22,
+    "1985": 21,
+    "1989": 42,
+    "1993": 42,
+    "1997": 51,
+    "2001": 47,
+    "2005": 56,
+    "2009": 48,
+    "2013": 46,
+    "2017": 52,
+    "2021": 52,
+    "2025": 52
+   }
+  },
+  "fordeling2025": {
+   "innadIBlokk": 24,
+   "overBlokkgrensen": 11,
+   "innUtAvAndreGruppen": 4,
+   "totalt": 39,
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 158,
+   "trykktSide": 157,
+   "merknad": "Prosent av alle som stemte både i 2021 og 2025."
+  },
+  "etterGruppe2025": {
+   "tittel": "Prosentandel som skifter parti i ulike grupper (Tabell 6.3)",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 167,
+   "trykktSide": 166,
+   "tabell": "6.3",
+   "kolonner": [
+    "alle",
+    "blokkoverskridende",
+    "innUtAvAndreGruppen"
+   ],
+   "data": {
+    "Totalt": [
+     39,
+     11,
+     4
+    ],
+    "Menn": [
+     40,
+     11,
+     4
+    ],
+    "Kvinner": [
+     39,
+     10,
+     3
+    ],
+    "22-29 år": [
+     55,
+     16,
+     2
+    ],
+    "30-44 år": [
+     44,
+     12,
+     5
+    ],
+    "45-59 år": [
+     40,
+     11,
+     4
+    ],
+    "60 år eller eldre": [
+     34,
+     9,
+     3
+    ],
+    "Menn under 30 år": [
+     46,
+     12,
+     2
+    ],
+    "Kvinner under 30 år": [
+     62,
+     18,
+     2
+    ],
+    "Grunnskole": [
+     40,
+     12,
+     5
+    ],
+    "Videregående skole": [
+     40,
+     11,
+     4
+    ],
+    "Høyere utdanning, bachelor e.l.": [
+     39,
+     11,
+     3
+    ],
+    "Høyere utdanning, master e.l.": [
+     39,
+     10,
+     2
+    ]
+   }
+  },
+  "partilojalitet2025": {
+   "A": 69.2,
+   "FrP": 68.6,
+   "Sp": 30.3,
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 160,
+   "trykktSide": 159,
+   "merknad": "Andel av partiets 2021-velgere som stemte samme parti i 2025 (diagonalen i Tabell 6.1)."
+  },
+  "taktiskStemmegivning2025": {
+   "tittel": "Grad av taktisk stemmegivning etter parti (Figur 6.4)",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 169,
+   "trykktSide": 168,
+   "figur": "6.4",
+   "enhet": "prosent av partiets velgere",
+   "data": {
+    "R": 1,
+    "SV": 7,
+    "A": 10,
+    "MDG": 16,
+    "Sp": 11,
+    "KrF": 15,
+    "V": 14,
+    "H": 10,
+    "FrP": 8,
+    "Alle": 10
+   }
+  },
+  "nettovandringerKommunestyrevalg": {
+   "tittel": "Netto velgervandringer (Pedersens indeks) mellom kommunestyrevalgene 1991-2023 (Figur 1.1)",
+   "kilde": "Lokalvalgene 2023",
+   "side": 20,
+   "trykktSide": 19,
+   "figur": "1.1",
+   "enhet": "prosentpoeng",
+   "data": {
+    "1991-1995": 7.7,
+    "1995-1999": 6.4,
+    "1999-2003": 9.5,
+    "2003-2007": 6.9,
+    "2007-2011": 11.7,
+    "2011-2015": 7.6,
+    "2015-2019": 15.9,
+    "2019-2023": 14.6
+   },
+   "merknad": "Netto (aggregert) mål basert på valgresultat, ikke individuelle partiskifter."
+  },
+  "naarBestemteVelgerne2025": {
+   "tittel": "Andelen som har bestemt seg for parti og andelen som endret preferanse (Figur 6.2)",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 158,
+   "trykktSide": 157,
+   "figur": "6.2",
+   "data": {
+    "Før valgkampen": {
+     "bestemtSeg": 49,
+     "endretPreferanseTilValget": 23
+    },
+    "Tidlig i valgkampen": {
+     "bestemtSeg": 71,
+     "endretPreferanseTilValget": 18
+    },
+    "Sent i valgkampen": {
+     "bestemtSeg": 81,
+     "endretPreferanseTilValget": 9
+    }
+   }
+  }
+ },
+ "viktigsteSaker2025": {
+  "sporsmal": "«Kan du oppgi en eller to saker som var viktig for din egen stemmegivning?» Åpent spørsmål, kodet. Prosent som oppgir saken som en av de to viktigste (summerer til mer enn 100).",
+  "alle2025": {
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 137,
+   "trykktSide": 136,
+   "tabell": "5.1",
+   "N": 1458,
+   "data": {
+    "Skatter og avgifter": 25,
+    "Helse": 18,
+    "Utenriks- og forsvarspolitikk": 15,
+    "Økonomi, industri og sysselsetting": 15,
+    "Miljø og klima": 13,
+    "Innvandring": 11,
+    "Skole og utdanning": 10,
+    "Sosial utjevning og fattigdom": 8,
+    "Barne- og familiepolitikk": 8,
+    "Eldreomsorg og pensjon": 7,
+    "Offentlig/privat": 5,
+    "Distriktspolitikk": 5,
+    "Energipolitikk": 4,
+    "EU": 3,
+    "Velferd": 3,
+    "Kriminalpolitikk": 3,
+    "Samferdsel": 2,
+    "Andre moralske spørsmål": 2
+   }
+  },
+  "tidsserie2005_2025": {
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 137,
+   "trykktSide": 136,
+   "tabell": "5.1",
+   "tittel": "Velgernes viktigste saker ved stortingsvalgene 2005-2025",
+   "N": {
+    "2005": 1774,
+    "2009": 1573,
+    "2013": 1788,
+    "2017": 1628,
+    "2021": 1356,
+    "2025": 1458
+   },
+   "data": {
+    "Skatter og avgifter": {
+     "2005": 17,
+     "2009": 15,
+     "2013": 14,
+     "2017": 17,
+     "2021": 18,
+     "2025": 25
+    },
+    "Helse": {
+     "2005": 15,
+     "2009": 19,
+     "2013": 23,
+     "2017": 12,
+     "2021": 15,
+     "2025": 18
+    },
+    "Utenriks- og forsvarspolitikk": {
+     "2005": 3,
+     "2009": 1,
+     "2013": 1,
+     "2017": 4,
+     "2021": 1,
+     "2025": 15
+    },
+    "Økonomi, industri og sysselsetting": {
+     "2005": 13,
+     "2009": 12,
+     "2013": 8,
+     "2017": 13,
+     "2021": 12,
+     "2025": 15
+    },
+    "Miljø og klima": {
+     "2005": 8,
+     "2009": 20,
+     "2013": 14,
+     "2017": 19,
+     "2021": 30,
+     "2025": 13
+    },
+    "Innvandring": {
+     "2005": 6,
+     "2009": 16,
+     "2013": 12,
+     "2017": 23,
+     "2021": 7,
+     "2025": 11
+    },
+    "Skole og utdanning": {
+     "2005": 32,
+     "2009": 29,
+     "2013": 22,
+     "2017": 17,
+     "2021": 11,
+     "2025": 10
+    },
+    "Sosial utjevning og fattigdom": {
+     "2005": 6,
+     "2009": 3,
+     "2013": 3,
+     "2017": 4,
+     "2021": 16,
+     "2025": 8
+    },
+    "Barne- og familiepolitikk": {
+     "2005": 13,
+     "2009": 6,
+     "2013": 8,
+     "2017": 5,
+     "2021": 6,
+     "2025": 8
+    },
+    "Eldreomsorg og pensjon": {
+     "2005": 23,
+     "2009": 17,
+     "2013": 13,
+     "2017": 12,
+     "2021": 7,
+     "2025": 7
+    },
+    "Offentlig/privat": {
+     "2005": 4,
+     "2009": 3,
+     "2013": 5,
+     "2017": 4,
+     "2021": 2,
+     "2025": 5
+    },
+    "Distriktspolitikk": {
+     "2005": 9,
+     "2009": 5,
+     "2013": 7,
+     "2017": 12,
+     "2021": 14,
+     "2025": 5
+    },
+    "Energipolitikk": {
+     "2005": 0,
+     "2009": 0,
+     "2013": 0,
+     "2017": 0,
+     "2021": 3,
+     "2025": 4
+    },
+    "EU": {
+     "2005": 3,
+     "2009": 1,
+     "2013": 0,
+     "2017": 1,
+     "2021": 1,
+     "2025": 3
+    },
+    "Velferd": {
+     "2005": 1,
+     "2009": 2,
+     "2013": 2,
+     "2017": 2,
+     "2021": 3,
+     "2025": 3
+    },
+    "Kriminalpolitikk": {
+     "2005": 2,
+     "2009": 3,
+     "2013": 2,
+     "2017": 0,
+     "2021": 2,
+     "2025": 3
+    },
+    "Samferdsel": {
+     "2005": 3,
+     "2009": 8,
+     "2013": 15,
+     "2017": 8,
+     "2021": 3,
+     "2025": 2
+    },
+    "Andre moralske spørsmål": {
+     "2005": 2,
+     "2009": 3,
+     "2013": 2,
+     "2017": 4,
+     "2021": 3,
+     "2025": 2
+    }
+   },
+   "merknad": "Energipolitikk inkluderer ikke oljepolitikk. 'Andre moralske spørsmål' = moralske, religiøse og verdimessige spørsmål, f.eks. aktiv dødshjelp. Verifisert mot PDF-sidebilde."
+  },
+  "etterParti": {
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 142,
+   "trykktSide": 141,
+   "tabell": "5.4",
+   "N": {
+    "R": 72,
+    "SV": 80,
+    "A": 313,
+    "Sp": 68,
+    "MDG": 78,
+    "KrF": 57,
+    "V": 52,
+    "H": 175,
+    "FrP": 235,
+    "Alle": 1171
+   },
+   "data": {
+    "R": {
+     "Skatter og avgifter": 13,
+     "Helse": 27,
+     "Utenriks- og forsvarspolitikk": 21,
+     "Økonomi, industri og sysselsetting": 6,
+     "Miljø og klima": 22,
+     "Innvandring": 1,
+     "Skole og utdanning": 5,
+     "Sosial utjevning og fattigdom": 25,
+     "Barne- og familiepolitikk": 3,
+     "Eldreomsorg og pensjon": 10,
+     "Offentlig/privat": 5,
+     "Distriktspolitikk": 0
+    },
+    "SV": {
+     "Skatter og avgifter": 17,
+     "Helse": 16,
+     "Utenriks- og forsvarspolitikk": 24,
+     "Økonomi, industri og sysselsetting": 8,
+     "Miljø og klima": 40,
+     "Innvandring": 2,
+     "Skole og utdanning": 13,
+     "Sosial utjevning og fattigdom": 34,
+     "Barne- og familiepolitikk": 6,
+     "Eldreomsorg og pensjon": 4,
+     "Offentlig/privat": 1,
+     "Distriktspolitikk": 1
+    },
+    "A": {
+     "Skatter og avgifter": 13,
+     "Helse": 26,
+     "Utenriks- og forsvarspolitikk": 25,
+     "Økonomi, industri og sysselsetting": 13,
+     "Miljø og klima": 8,
+     "Innvandring": 3,
+     "Skole og utdanning": 12,
+     "Sosial utjevning og fattigdom": 15,
+     "Barne- og familiepolitikk": 8,
+     "Eldreomsorg og pensjon": 4,
+     "Offentlig/privat": 4,
+     "Distriktspolitikk": 2
+    },
+    "Sp": {
+     "Skatter og avgifter": 10,
+     "Helse": 8,
+     "Utenriks- og forsvarspolitikk": 10,
+     "Økonomi, industri og sysselsetting": 3,
+     "Miljø og klima": 6,
+     "Innvandring": 2,
+     "Skole og utdanning": 6,
+     "Sosial utjevning og fattigdom": 0,
+     "Barne- og familiepolitikk": 14,
+     "Eldreomsorg og pensjon": 13,
+     "Offentlig/privat": 1,
+     "Distriktspolitikk": 52
+    },
+    "MDG": {
+     "Skatter og avgifter": 6,
+     "Helse": 12,
+     "Utenriks- og forsvarspolitikk": 20,
+     "Økonomi, industri og sysselsetting": 5,
+     "Miljø og klima": 76,
+     "Innvandring": 1,
+     "Skole og utdanning": 2,
+     "Sosial utjevning og fattigdom": 20,
+     "Barne- og familiepolitikk": 7,
+     "Eldreomsorg og pensjon": 3,
+     "Offentlig/privat": 1,
+     "Distriktspolitikk": 1
+    },
+    "KrF": {
+     "Skatter og avgifter": 19,
+     "Helse": 6,
+     "Utenriks- og forsvarspolitikk": 5,
+     "Økonomi, industri og sysselsetting": 14,
+     "Miljø og klima": 3,
+     "Innvandring": 9,
+     "Skole og utdanning": 18,
+     "Sosial utjevning og fattigdom": 0,
+     "Barne- og familiepolitikk": 50,
+     "Eldreomsorg og pensjon": 2,
+     "Offentlig/privat": 9,
+     "Distriktspolitikk": 0
+    },
+    "V": {
+     "Skatter og avgifter": 19,
+     "Helse": 9,
+     "Utenriks- og forsvarspolitikk": 23,
+     "Økonomi, industri og sysselsetting": 17,
+     "Miljø og klima": 26,
+     "Innvandring": 2,
+     "Skole og utdanning": 30,
+     "Sosial utjevning og fattigdom": 3,
+     "Barne- og familiepolitikk": 0,
+     "Eldreomsorg og pensjon": 10,
+     "Offentlig/privat": 7,
+     "Distriktspolitikk": 0
+    },
+    "H": {
+     "Skatter og avgifter": 53,
+     "Helse": 14,
+     "Utenriks- og forsvarspolitikk": 17,
+     "Økonomi, industri og sysselsetting": 30,
+     "Miljø og klima": 4,
+     "Innvandring": 4,
+     "Skole og utdanning": 13,
+     "Sosial utjevning og fattigdom": 0,
+     "Barne- og familiepolitikk": 2,
+     "Eldreomsorg og pensjon": 4,
+     "Offentlig/privat": 10,
+     "Distriktspolitikk": 1
+    },
+    "FrP": {
+     "Skatter og avgifter": 43,
+     "Helse": 11,
+     "Utenriks- og forsvarspolitikk": 6,
+     "Økonomi, industri og sysselsetting": 18,
+     "Miljø og klima": 3,
+     "Innvandring": 35,
+     "Skole og utdanning": 3,
+     "Sosial utjevning og fattigdom": 0,
+     "Barne- og familiepolitikk": 4,
+     "Eldreomsorg og pensjon": 11,
+     "Offentlig/privat": 6,
+     "Distriktspolitikk": 3
+    },
+    "Alle": {
+     "Skatter og avgifter": 26,
+     "Helse": 17,
+     "Utenriks- og forsvarspolitikk": 17,
+     "Økonomi, industri og sysselsetting": 15,
+     "Miljø og klima": 13,
+     "Innvandring": 10,
+     "Skole og utdanning": 10,
+     "Sosial utjevning og fattigdom": 9,
+     "Barne- og familiepolitikk": 8,
+     "Eldreomsorg og pensjon": 7,
+     "Offentlig/privat": 6,
+     "Distriktspolitikk": 5
+    }
+   },
+   "topp3": {
+    "R": [
+     {
+      "sak": "Helse",
+      "prosent": 27
+     },
+     {
+      "sak": "Sosial utjevning og fattigdom",
+      "prosent": 25
+     },
+     {
+      "sak": "Miljø og klima",
+      "prosent": 22
+     }
+    ],
+    "SV": [
+     {
+      "sak": "Miljø og klima",
+      "prosent": 40
+     },
+     {
+      "sak": "Sosial utjevning og fattigdom",
+      "prosent": 34
+     },
+     {
+      "sak": "Utenriks- og forsvarspolitikk",
+      "prosent": 24
+     }
+    ],
+    "A": [
+     {
+      "sak": "Helse",
+      "prosent": 26
+     },
+     {
+      "sak": "Utenriks- og forsvarspolitikk",
+      "prosent": 25
+     },
+     {
+      "sak": "Sosial utjevning og fattigdom",
+      "prosent": 15
+     }
+    ],
+    "Sp": [
+     {
+      "sak": "Distriktspolitikk",
+      "prosent": 52
+     },
+     {
+      "sak": "Barne- og familiepolitikk",
+      "prosent": 14
+     },
+     {
+      "sak": "Eldreomsorg og pensjon",
+      "prosent": 13
+     }
+    ],
+    "MDG": [
+     {
+      "sak": "Miljø og klima",
+      "prosent": 76
+     },
+     {
+      "sak": "Utenriks- og forsvarspolitikk",
+      "prosent": 20
+     },
+     {
+      "sak": "Sosial utjevning og fattigdom",
+      "prosent": 20
+     }
+    ],
+    "KrF": [
+     {
+      "sak": "Barne- og familiepolitikk",
+      "prosent": 50
+     },
+     {
+      "sak": "Skatter og avgifter",
+      "prosent": 19
+     },
+     {
+      "sak": "Skole og utdanning",
+      "prosent": 18
+     }
+    ],
+    "V": [
+     {
+      "sak": "Skole og utdanning",
+      "prosent": 30
+     },
+     {
+      "sak": "Miljø og klima",
+      "prosent": 26
+     },
+     {
+      "sak": "Utenriks- og forsvarspolitikk",
+      "prosent": 23
+     }
+    ],
+    "H": [
+     {
+      "sak": "Skatter og avgifter",
+      "prosent": 53
+     },
+     {
+      "sak": "Økonomi, industri og sysselsetting",
+      "prosent": 30
+     },
+     {
+      "sak": "Utenriks- og forsvarspolitikk",
+      "prosent": 17
+     }
+    ],
+    "FrP": [
+     {
+      "sak": "Skatter og avgifter",
+      "prosent": 43
+     },
+     {
+      "sak": "Innvandring",
+      "prosent": 35
+     },
+     {
+      "sak": "Økonomi, industri og sysselsetting",
+      "prosent": 18
+     }
+    ],
+    "Alle": [
+     {
+      "sak": "Skatter og avgifter",
+      "prosent": 26
+     },
+     {
+      "sak": "Helse",
+      "prosent": 17
+     },
+     {
+      "sak": "Utenriks- og forsvarspolitikk",
+      "prosent": 17
+     }
+    ]
+   },
+   "merknad": "Tabell 5.4 viser 12 saker (ikke energi, EU, velferd, kriminal, samferdsel, moral). 'Alle' her (N=1171) avviker litt fra Tabell 5.1 (N=1458). KrF: moralske/verdimessige spørsmål nevnt av 20 % (tekst, ikke i tabellen). Verifisert mot PDF-sidebilde."
+  },
+  "etterKjonn": {
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 140,
+   "trykktSide": 139,
+   "tabell": "5.2",
+   "enhet": "prosent (endring fra 2021 i prosentpoeng)",
+   "data": {
+    "Skatter og avgifter": {
+     "menn": 33,
+     "menn_endring": 11,
+     "kvinner": 16,
+     "kvinner_endring": 1
+    },
+    "Helse": {
+     "menn": 12,
+     "menn_endring": 2,
+     "kvinner": 23,
+     "kvinner_endring": 2
+    },
+    "Utenriks- og forsvarspolitikk": {
+     "menn": 16,
+     "menn_endring": 14,
+     "kvinner": 13,
+     "kvinner_endring": 12
+    },
+    "Økonomi, industri og sysselsetting": {
+     "menn": 18,
+     "menn_endring": 1,
+     "kvinner": 11,
+     "kvinner_endring": 3
+    },
+    "Miljø og klima": {
+     "menn": 10,
+     "menn_endring": -17,
+     "kvinner": 16,
+     "kvinner_endring": -16
+    },
+    "Innvandring": {
+     "menn": 14,
+     "menn_endring": 6,
+     "kvinner": 9,
+     "kvinner_endring": 2
+    },
+    "Skole og utdanning": {
+     "menn": 6,
+     "menn_endring": -1,
+     "kvinner": 14,
+     "kvinner_endring": 0
+    },
+    "Sosial utjevning og fattigdom": {
+     "menn": 7,
+     "menn_endring": -9,
+     "kvinner": 9,
+     "kvinner_endring": -6
+    },
+    "Barne- og familiepolitikk": {
+     "menn": 4,
+     "menn_endring": 1,
+     "kvinner": 12,
+     "kvinner_endring": 4
+    },
+    "Eldreomsorg og pensjon": {
+     "menn": 5,
+     "menn_endring": 1,
+     "kvinner": 10,
+     "kvinner_endring": -1
+    },
+    "Offentlig/privat": {
+     "menn": 7,
+     "menn_endring": 4,
+     "kvinner": 3,
+     "kvinner_endring": 1
+    },
+    "Distriktspolitikk": {
+     "menn": 4,
+     "menn_endring": -11,
+     "kvinner": 5,
+     "kvinner_endring": -7
+    }
+   },
+   "N": {
+    "menn": 721,
+    "kvinner": 737
+   }
+  },
+  "etterKjonnOgAlder": {
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 141,
+   "trykktSide": 140,
+   "tabell": "5.3",
+   "kolonner": [
+    "Menn 18-30",
+    "Menn 31-50",
+    "Menn 51+",
+    "Kvinner 18-30",
+    "Kvinner 31-50",
+    "Kvinner 51+"
+   ],
+   "data": {
+    "Skatter og avgifter": [
+     38,
+     35,
+     30,
+     18,
+     13,
+     17
+    ],
+    "Helse": [
+     11,
+     12,
+     13,
+     23,
+     28,
+     21
+    ],
+    "Utenriks- og forsvarspolitikk": [
+     13,
+     15,
+     18,
+     16,
+     12,
+     13
+    ],
+    "Økonomi, industri og sysselsetting": [
+     20,
+     20,
+     16,
+     10,
+     13,
+     10
+    ],
+    "Miljø og klima": [
+     8,
+     11,
+     9,
+     19,
+     17,
+     14
+    ],
+    "Innvandring": [
+     24,
+     17,
+     10,
+     14,
+     7,
+     7
+    ],
+    "Skole og utdanning": [
+     7,
+     6,
+     5,
+     17,
+     20,
+     10
+    ],
+    "Sosial utjevning og fattigdom": [
+     3,
+     7,
+     8,
+     9,
+     8,
+     10
+    ],
+    "Barne- og familiepolitikk": [
+     4,
+     8,
+     3,
+     13,
+     22,
+     6
+    ],
+    "Eldreomsorg og pensjon": [
+     2,
+     3,
+     7,
+     3,
+     6,
+     15
+    ],
+    "Offentlig/privat": [
+     6,
+     10,
+     6,
+     3,
+     3,
+     3
+    ],
+    "Distriktspolitikk": [
+     4,
+     3,
+     5,
+     4,
+     4,
+     5
+    ]
+   },
+   "N": [
+    140,
+    236,
+    345,
+    151,
+    232,
+    354
+   ]
+  },
+  "gjennomValgkampen2025": {
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 139,
+   "trykktSide": 138,
+   "figur": "5.1",
+   "tittel": "Velgernes viktigste saker gjennom valgkampen 2025 (valgkampstudiens panel)",
+   "data": {
+    "Helse": {
+     "Før valgkampen": 23,
+     "Tidlig i valgkampen": 24,
+     "Sent i valgkampen": 27
+    },
+    "Økonomi": {
+     "Før valgkampen": 21,
+     "Tidlig i valgkampen": 22,
+     "Sent i valgkampen": 22
+    },
+    "Skatt": {
+     "Før valgkampen": 17,
+     "Tidlig i valgkampen": 20,
+     "Sent i valgkampen": 19
+    },
+    "Klima og miljø": {
+     "Før valgkampen": 14,
+     "Tidlig i valgkampen": 13,
+     "Sent i valgkampen": 14
+    },
+    "Skole": {
+     "Før valgkampen": 12,
+     "Tidlig i valgkampen": 12,
+     "Sent i valgkampen": 12
+    }
+   },
+   "merknad": "Annet utvalg og litt annen spørsmålsformulering enn Tabell 5.1; nivåene er derfor ikke direkte sammenlignbare. Trykte datamerker, lest fra PDF-sidebilde."
+  },
+  "merknad": "Israel-Palestina-konflikten nevnes av 5 % og inngår i de 15 % for utenriks- og forsvarspolitikk (s. 138, trykt 137)."
+ },
+ "viktigsteSaker2023lokal": {
+  "kommune": {
+   "sporsmal": "«Kan du nevne den saken som var viktigst for din stemmegivning ved kommunevalget i år?» Én sak, åpent spørsmål. Fordeling summerer til 100.",
+   "kilde": "Lokalvalgene 2023",
+   "side": 41,
+   "trykktSide": 40,
+   "tabell": "2.1",
+   "data2023": {
+    "Eldre": 9,
+    "Skole": 8,
+    "Helse og sosial": 8,
+    "Miljø og klima": 7,
+    "Økonomi, skatter, bompenger": 7,
+    "Generell tillit": 7,
+    "Samferdsel": 5,
+    "Eiendomsskatt": 5,
+    "Sysselsetting, næring, arbeidsplasser": 4,
+    "Distriktspolitikk inkl. kommunestruktur": 3,
+    "Barn, familie, ungdom": 3,
+    "Lokal arealplanlegging": 2,
+    "Skifte / status quo": 2,
+    "Privatisering": 2,
+    "Ordfører": 2,
+    "Personer på listen": 2,
+    "Innvandring": 1,
+    "Andre saker": 24
+   },
+   "tidsserie1999_2023": {
+    "Eldre": {
+     "1999": 11,
+     "2003": 12,
+     "2007": 11,
+     "2011": 7,
+     "2015": 6,
+     "2019": 4,
+     "2023": 9
+    },
+    "Skole": {
+     "1999": 21,
+     "2003": 20,
+     "2007": 17,
+     "2011": 18,
+     "2015": 12,
+     "2019": 9,
+     "2023": 8
+    },
+    "Helse og sosial": {
+     "1999": 9,
+     "2003": 7,
+     "2007": 7,
+     "2011": 4,
+     "2015": 6,
+     "2019": 6,
+     "2023": 8
+    },
+    "Miljø og klima": {
+     "1999": 2,
+     "2003": 1,
+     "2007": 7,
+     "2011": 5,
+     "2015": 8,
+     "2019": 15,
+     "2023": 7
+    },
+    "Økonomi, skatter, bompenger": {
+     "1999": 2,
+     "2003": 3,
+     "2007": 5,
+     "2011": 7,
+     "2015": 5,
+     "2019": 10,
+     "2023": 7
+    },
+    "Generell tillit": {
+     "1999": 9,
+     "2003": 6,
+     "2007": 3,
+     "2011": 1,
+     "2015": 7,
+     "2019": 7,
+     "2023": 7
+    },
+    "Samferdsel": {
+     "1999": 5,
+     "2003": 11,
+     "2007": 7,
+     "2011": 6,
+     "2015": 6,
+     "2019": 8,
+     "2023": 5
+    },
+    "Eiendomsskatt": {
+     "1999": null,
+     "2003": 2,
+     "2007": 6,
+     "2011": 6,
+     "2015": 5,
+     "2019": 4,
+     "2023": 5
+    },
+    "Sysselsetting, næring, arbeidsplasser": {
+     "1999": 2,
+     "2003": 4,
+     "2007": 2,
+     "2011": 3,
+     "2015": 2,
+     "2019": 5,
+     "2023": 4
+    },
+    "Distriktspolitikk inkl. kommunestruktur": {
+     "1999": 1,
+     "2003": 2,
+     "2007": 1,
+     "2011": 4,
+     "2015": 8,
+     "2019": 7,
+     "2023": 3
+    },
+    "Barn, familie, ungdom": {
+     "1999": 5,
+     "2003": 4,
+     "2007": 4,
+     "2011": 7,
+     "2015": 3,
+     "2019": 3,
+     "2023": 3
+    },
+    "Lokal arealplanlegging": {
+     "1999": null,
+     "2003": null,
+     "2007": 3,
+     "2011": 7,
+     "2015": 5,
+     "2019": 3,
+     "2023": 2
+    },
+    "Skifte / status quo": {
+     "1999": 2,
+     "2003": 2,
+     "2007": 3,
+     "2011": 8,
+     "2015": 2,
+     "2019": 3,
+     "2023": 2
+    },
+    "Privatisering": {
+     "1999": null,
+     "2003": 4,
+     "2007": null,
+     "2011": 2,
+     "2015": 1,
+     "2019": 2,
+     "2023": 2
+    },
+    "Ordfører": {
+     "1999": 6,
+     "2003": 3,
+     "2007": 3,
+     "2011": 2,
+     "2015": 2,
+     "2019": 2,
+     "2023": 2
+    },
+    "Personer på listen": {
+     "1999": 4,
+     "2003": 2,
+     "2007": 1,
+     "2011": 2,
+     "2015": 2,
+     "2019": 1,
+     "2023": 2
+    },
+    "Innvandring": {
+     "1999": 4,
+     "2003": 4,
+     "2007": 3,
+     "2011": 2,
+     "2015": 4,
+     "2019": 2,
+     "2023": 1
+    },
+    "Andre saker": {
+     "1999": 17,
+     "2003": 13,
+     "2007": 17,
+     "2011": 9,
+     "2015": 19,
+     "2019": 9,
+     "2023": 24
+    }
+   },
+   "merknad": "null = strek i tabellen (kategori ikke brukt). 'Andre saker' 2023 inkluderer bl.a. generell lokalpolitikk (10 %), økonomisk ulikhet og sosial utjevning (6 %), vindkraft (2 %) og strøm og energi (1 %). Veide tall; 1999-2019 fra Saglie et al. (2021, s. 40). Verifisert mot PDF-sidebilde."
+  },
+  "fireSaksfelterViktighet2023": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 42,
+   "trykktSide": 41,
+   "figur": "2.2",
+   "tittel": "Velgernes oppfatning av viktigheten av fire saksfelter ved kommunevalget 2023 (prosent)",
+   "data": {
+    "Kommunale skatter og avgifter": {
+     "Svært viktig": 32,
+     "Nokså viktig": 41,
+     "Mindre viktig": 22,
+     "Ikke viktig": 5
+    },
+    "Bompenger": {
+     "Svært viktig": 13,
+     "Nokså viktig": 22,
+     "Mindre viktig": 33,
+     "Ikke viktig": 33
+    },
+    "Klima og miljø": {
+     "Svært viktig": 26,
+     "Nokså viktig": 43,
+     "Mindre viktig": 23,
+     "Ikke viktig": 8
+    },
+    "Vindmøller": {
+     "Svært viktig": 17,
+     "Nokså viktig": 22,
+     "Mindre viktig": 34,
+     "Ikke viktig": 27
+    }
+   },
+   "N": {
+    "Kommunale skatter og avgifter": 2069,
+    "Bompenger": 2071,
+    "Klima og miljø": 2066,
+    "Vindmøller": 2059
+   },
+   "merknad": "Trykte datamerker i stablet søylediagram, lest fra PDF-sidebilde. Andelen 'svært viktig' sank fra 2019 med 3 (bompenger) og 5 (klima/miljø) prosentpoeng (s. 42, trykt 41)."
+  },
+  "grunnlagForPartivalgKommuneVsFylke": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 110,
+   "trykktSide": 109,
+   "tabell": "4.7",
+   "tittel": "Hva hadde størst betydning for ditt valg av parti eller liste til kommune- og fylkestingsvalget? (prosent)",
+   "data": {
+    "Lokale/fylkeskommunale saker": {
+     "kommune": 47,
+     "fylke": 25
+    },
+    "Personer på listen": {
+     "kommune": 14,
+     "fylke": 13
+    },
+    "Rikspolitiske saker": {
+     "kommune": 13,
+     "fylke": 18
+    },
+    "Allmenn tillit til partiet": {
+     "kommune": 27,
+     "fylke": 44
+    }
+   }
+  },
+  "fylkesdelingSomSak": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 110,
+   "trykktSide": 109,
+   "tabell": "4.8",
+   "tittel": "Betydning av saken om oppdeling av fylker for stemmegivning i fylkestingsvalget (prosent)",
+   "kolonner": [
+    "Ikke berørt",
+    "Sammenslått",
+    "Oppdelt",
+    "Alle"
+   ],
+   "data": {
+    "Svært viktig": [
+     9,
+     7,
+     15,
+     11
+    ],
+    "Nokså viktig": [
+     23,
+     14,
+     26,
+     22
+    ],
+    "Mindre viktig": [
+     36,
+     36,
+     30,
+     33
+    ],
+    "Ikke viktig": [
+     32,
+     43,
+     29,
+     34
+    ]
+   }
+  },
+  "ikkeFunnet": "Ingen egen tabell over viktigste sak ved fylkestingsvalget, og ingen fordeling av viktigste sak etter parti for 2023, i kildene."
+ },
+ "nettovandringer": {
+  "_meta": {
+   "kilde": "Nettovandringer 1989-2021 (Valgforskningsprogrammet)",
+   "side": "2-10",
+   "enhet": "prosent av alle respondenter i panelet (grandtotal), netto",
+   "fortegn": "positiv = partiet (ytre nøkkel) vant netto velgere fra motparten (indre nøkkel); negativ = netto tap",
+   "perioder": [
+    "1989-93",
+    "1993-97",
+    "1997-01",
+    "2001-05",
+    "2005-09",
+    "2009-13",
+    "2013-17",
+    "2017-21"
+   ],
+   "merknad": "Tallene står bare som søyler (ingen datamerker). Verdiene er hentet fra søylehøydene i PDF-ens vektorgrafikk og kalibrert mot y-aksen, avrundet til nærmeste 0,1 (alle søyler ligger på hele tideler). Manglende periode = ingen søyle tegnet (0 eller ikke målt); ikke fylt inn. Parvise verdier er ikke alltid speilvendte mellom diagrammene (f.eks. SV mot Rødt 1989-93 = -3,0 i SV-diagrammet, men ingen søyle i Ap/Rødt-diagram for samme periode). MDG har bare 2009-21 og Rødt bare 2013-21 som eget diagram. 1 % tilsvarer ca. 36 000 velgere (2021). Panel, ikke erindringsdata."
+  },
+  "_sider": {
+   "SV": 2,
+   "A": 3,
+   "V": 4,
+   "KrF": 5,
+   "Sp": 6,
+   "H": 7,
+   "FrP": 8,
+   "MDG": 9,
+   "R": 10
+  },
+  "SV": {
+   "R": {
+    "1989-93": -3.0,
+    "1993-97": -0.3,
+    "2001-05": 0.4,
+    "2005-09": 0.5,
+    "2013-17": 0.5,
+    "2017-21": 0.3
+   },
+   "A": {
+    "1989-93": -3.0,
+    "1993-97": -0.8,
+    "1997-01": 2.0,
+    "2001-05": -3.8,
+    "2005-09": -0.9,
+    "2009-13": -0.9,
+    "2013-17": 0.5,
+    "2017-21": 0.4
+   },
+   "KrF": {
+    "1989-93": 0.1,
+    "1993-97": -0.5,
+    "1997-01": 0.4,
+    "2001-05": 0.3
+   },
+   "Sp": {
+    "1989-93": -2.0,
+    "1993-97": 0.1,
+    "1997-01": 0.9,
+    "2001-05": -1.0,
+    "2005-09": -0.6,
+    "2017-21": 0.3
+   },
+   "H": {
+    "1989-93": 0.1,
+    "1997-01": -0.2,
+    "2001-05": 0.1,
+    "2005-09": -0.5,
+    "2009-13": -0.2,
+    "2013-17": 0.1,
+    "2017-21": 0.1
+   },
+   "FrP": {
+    "1989-93": 0.2,
+    "1993-97": -0.4,
+    "1997-01": 0.1,
+    "2001-05": -0.3,
+    "2005-09": 0.2,
+    "2009-13": -0.6,
+    "2017-21": 0.1
+   },
+   "V": {
+    "1993-97": -0.2,
+    "1997-01": 0.5,
+    "2001-05": 0.5,
+    "2005-09": -0.2,
+    "2009-13": -0.3
+   },
+   "MDG": {
+    "2009-13": -0.5,
+    "2013-17": 0.3
+   }
+  },
+  "A": {
+   "SV": {
+    "1989-93": 3.0,
+    "1993-97": 0.8,
+    "1997-01": -2.0,
+    "2001-05": 3.8,
+    "2005-09": 0.9,
+    "2009-13": 0.9,
+    "2013-17": -1.2,
+    "2017-21": -0.3
+   },
+   "V": {
+    "1989-93": 0.4,
+    "1993-97": -0.5,
+    "1997-01": -3.0,
+    "2001-05": 0.3,
+    "2005-09": 0.4,
+    "2009-13": -1.4,
+    "2013-17": 1.0,
+    "2017-21": 0.1
+   },
+   "KrF": {
+    "1989-93": 0.2,
+    "1993-97": -1.5,
+    "1997-01": -0.6,
+    "2001-05": 1.5,
+    "2009-13": -0.6,
+    "2013-17": 0.1,
+    "2017-21": 0.1
+   },
+   "Sp": {
+    "1989-93": -3.1,
+    "1993-97": 1.3,
+    "1997-01": -0.2,
+    "2001-05": -0.1,
+    "2005-09": 1.0,
+    "2009-13": -0.8,
+    "2013-17": -1.8,
+    "2017-21": -0.4
+   },
+   "H": {
+    "1989-93": 3.1,
+    "1993-97": -0.2,
+    "1997-01": -2.8,
+    "2001-05": 2.4,
+    "2005-09": -0.6,
+    "2009-13": -1.1,
+    "2013-17": -0.7,
+    "2017-21": 0.9
+   },
+   "FrP": {
+    "1989-93": 1.4,
+    "1993-97": -0.6,
+    "1997-01": -0.2,
+    "2001-05": 0.8,
+    "2005-09": -0.3,
+    "2009-13": -0.1,
+    "2013-17": -0.4,
+    "2017-21": 0.1
+   },
+   "R": {
+    "2005-09": 0.3,
+    "2013-17": -0.5,
+    "2017-21": -0.4
+   },
+   "MDG": {
+    "2009-13": -0.3,
+    "2013-17": -0.5,
+    "2017-21": -0.1
+   }
+  },
+  "V": {
+   "A": {
+    "1989-93": -0.4,
+    "1993-97": 0.5,
+    "1997-01": 0.3,
+    "2001-05": -0.3,
+    "2005-09": -0.4,
+    "2009-13": 1.4,
+    "2013-17": -1.0,
+    "2017-21": -0.1
+   },
+   "KrF": {
+    "1989-93": 0.1,
+    "1993-97": -0.5,
+    "1997-01": 0.2,
+    "2001-05": 0.7,
+    "2009-13": -0.3,
+    "2013-17": 0.1,
+    "2017-21": 0.1
+   },
+   "Sp": {
+    "1989-93": -0.5,
+    "1993-97": 0.5,
+    "1997-01": -0.1,
+    "2005-09": 0.1,
+    "2009-13": 0.3,
+    "2013-17": -0.7,
+    "2017-21": -0.1
+   },
+   "H": {
+    "1989-93": 0.9,
+    "1993-97": 0.8,
+    "1997-01": -0.1,
+    "2001-05": 1.9,
+    "2005-09": -1.6,
+    "2009-13": 0.3,
+    "2013-17": 0.8,
+    "2017-21": 0.1
+   },
+   "FrP": {
+    "1989-93": 0.1,
+    "2001-05": 0.1,
+    "2009-13": -0.2,
+    "2013-17": 0.1
+   },
+   "SV": {
+    "1993-97": 0.2,
+    "1997-01": -0.5,
+    "2001-05": -0.5,
+    "2005-09": 0.2,
+    "2009-13": 0.3,
+    "2013-17": -0.5,
+    "2017-21": -0.1
+   },
+   "MDG": {
+    "2009-13": -0.2,
+    "2013-17": -0.8,
+    "2017-21": -0.2
+   }
+  },
+  "KrF": {
+   "SV": {
+    "1989-93": -0.1,
+    "1993-97": 0.5,
+    "1997-01": -0.4,
+    "2001-05": -0.3
+   },
+   "A": {
+    "1989-93": -0.2,
+    "1993-97": 1.5,
+    "1997-01": 0.6,
+    "2001-05": -1.5,
+    "2009-13": 0.6,
+    "2013-17": -0.1,
+    "2017-21": -0.1
+   },
+   "V": {
+    "1989-93": -0.1,
+    "1993-97": 0.4,
+    "1997-01": -0.1,
+    "2001-05": -0.7,
+    "2009-13": 0.3,
+    "2013-17": -0.1,
+    "2017-21": -0.1
+   },
+   "Sp": {
+    "1989-93": -0.6,
+    "1993-97": 2.8,
+    "1997-01": 0.5,
+    "2001-05": -1.0,
+    "2005-09": 0.1,
+    "2013-17": -0.5,
+    "2017-21": -0.2
+   },
+   "H": {
+    "1989-93": 0.2,
+    "1993-97": 1.2,
+    "1997-01": -0.6,
+    "2005-09": -0.6,
+    "2013-17": -0.1,
+    "2017-21": 0.4
+   },
+   "FrP": {
+    "1989-93": 0.1,
+    "1993-97": -0.1,
+    "1997-01": -0.9,
+    "2001-05": -1.5,
+    "2005-09": -0.1,
+    "2009-13": 0.3,
+    "2013-17": -0.4
+   }
+  },
+  "Sp": {
+   "SV": {
+    "1989-93": 2.0,
+    "1993-97": -0.1,
+    "1997-01": -0.9,
+    "2001-05": 1.0,
+    "2005-09": 0.8,
+    "2013-17": 0.1,
+    "2017-21": -0.1
+   },
+   "A": {
+    "1989-93": 3.1,
+    "1993-97": -1.3,
+    "1997-01": 0.2,
+    "2001-05": 0.1,
+    "2005-09": -1.0,
+    "2009-13": 0.8,
+    "2013-17": 1.8,
+    "2017-21": 0.4
+   },
+   "V": {
+    "1989-93": 0.5,
+    "1993-97": -0.5,
+    "1997-01": 0.1,
+    "2005-09": -0.1,
+    "2009-13": -0.3,
+    "2013-17": 0.7,
+    "2017-21": 0.1
+   },
+   "KrF": {
+    "1989-93": 0.6,
+    "1993-97": -2.8,
+    "1997-01": -0.5,
+    "2001-05": 1.0,
+    "2005-09": -0.1,
+    "2013-17": 0.5,
+    "2017-21": 0.2
+   },
+   "H": {
+    "1989-93": 1.9,
+    "1993-97": -0.7,
+    "1997-01": -0.4,
+    "2001-05": 0.1,
+    "2009-13": -0.1,
+    "2013-17": 0.9,
+    "2017-21": 1.1
+   },
+   "FrP": {
+    "1989-93": 1.1,
+    "1993-97": -0.9,
+    "1997-01": -0.4,
+    "2001-05": -0.2,
+    "2005-09": -0.2,
+    "2013-17": 0.3,
+    "2017-21": 1.1
+   },
+   "R": {
+    "2001-05": 0.1,
+    "2005-09": -0.1,
+    "2017-21": -0.3
+   },
+   "MDG": {
+    "2009-13": -0.2,
+    "2013-17": 0.3,
+    "2017-21": 0.1
+   }
+  },
+  "H": {
+   "SV": {
+    "1989-93": -0.1,
+    "1997-01": 0.2,
+    "2001-05": -0.1,
+    "2005-09": 0.5,
+    "2009-13": 0.2,
+    "2013-17": -0.3,
+    "2017-21": -0.1
+   },
+   "A": {
+    "1989-93": -0.1,
+    "1993-97": 0.2,
+    "1997-01": 2.8,
+    "2001-05": -2.4,
+    "2005-09": 0.6,
+    "2009-13": 1.1,
+    "2013-17": 0.7,
+    "2017-21": -0.9
+   },
+   "V": {
+    "1989-93": -0.9,
+    "1993-97": -0.8,
+    "1997-01": 0.1,
+    "2001-05": -1.9,
+    "2005-09": 1.6,
+    "2009-13": -0.3,
+    "2013-17": -0.8,
+    "2017-21": -0.1
+   },
+   "KrF": {
+    "1989-93": -0.2,
+    "1993-97": -1.2,
+    "1997-01": 0.6,
+    "2005-09": 0.6,
+    "2013-17": 0.1,
+    "2017-21": -0.4
+   },
+   "Sp": {
+    "1989-93": -1.9,
+    "1993-97": 0.7,
+    "1997-01": 0.4,
+    "2001-05": -0.1,
+    "2009-13": 0.1,
+    "2013-17": -0.9,
+    "2017-21": -1.1
+   },
+   "FrP": {
+    "1989-93": 0.6,
+    "1993-97": -1.2,
+    "1997-01": 2.5,
+    "2001-05": -3.1,
+    "2005-09": 1.1,
+    "2009-13": 4.4,
+    "2013-17": -0.3,
+    "2017-21": -0.8
+   },
+   "R": {
+    "2013-17": -0.1,
+    "2017-21": -0.1
+   },
+   "MDG": {
+    "2013-17": -0.2,
+    "2017-21": 0.1
+   }
+  },
+  "FrP": {
+   "SV": {
+    "1989-93": -0.2,
+    "1993-97": 0.4,
+    "1997-01": -0.1,
+    "2001-05": 0.3,
+    "2005-09": -0.2,
+    "2009-13": 0.6,
+    "2013-17": -0.1
+   },
+   "A": {
+    "1989-93": -1.4,
+    "1993-97": 0.6,
+    "1997-01": 0.2,
+    "2001-05": -0.8,
+    "2005-09": 0.3,
+    "2009-13": 0.1,
+    "2013-17": 0.4,
+    "2017-21": -0.1
+   },
+   "V": {
+    "1989-93": -0.1,
+    "2001-05": -0.1,
+    "2009-13": 0.2,
+    "2013-17": -0.1
+   },
+   "KrF": {
+    "1989-93": -0.1,
+    "1993-97": 0.1,
+    "1997-01": 0.9,
+    "2001-05": 1.5,
+    "2005-09": 0.1,
+    "2009-13": -0.3,
+    "2013-17": 0.4
+   },
+   "Sp": {
+    "1989-93": -1.1,
+    "1993-97": 0.9,
+    "1997-01": 0.4,
+    "2001-05": 0.2,
+    "2005-09": 0.2,
+    "2013-17": -0.3,
+    "2017-21": -1.1
+   },
+   "H": {
+    "1989-93": -0.6,
+    "1993-97": 1.2,
+    "1997-01": -2.5,
+    "2001-05": 3.1,
+    "2005-09": -1.1,
+    "2009-13": -4.4,
+    "2013-17": 0.3,
+    "2017-21": 0.8
+   },
+   "R": {
+    "2005-09": -0.1,
+    "2017-21": -0.1
+   }
+  },
+  "MDG": {
+   "R": {
+    "2009-13": 0.3,
+    "2013-17": -0.3
+   },
+   "SV": {
+    "2009-13": 0.5,
+    "2013-17": -0.1,
+    "2017-21": -0.1
+   },
+   "A": {
+    "2009-13": 0.3,
+    "2013-17": 0.5,
+    "2017-21": 0.1
+   },
+   "V": {
+    "2009-13": 0.2,
+    "2013-17": 0.8,
+    "2017-21": 0.2
+   },
+   "Sp": {
+    "2009-13": 0.2,
+    "2013-17": -0.3,
+    "2017-21": -0.1
+   },
+   "H": {
+    "2013-17": 0.2,
+    "2017-21": -0.1
+   }
+  },
+  "R": {
+   "SV": {
+    "2013-17": 0.5,
+    "2017-21": 0.3
+   },
+   "A": {
+    "2013-17": 0.5,
+    "2017-21": 0.4
+   },
+   "H": {
+    "2013-17": 0.1,
+    "2017-21": 0.1
+   },
+   "MDG": {
+    "2013-17": 0.3
+   },
+   "Sp": {
+    "2017-21": 0.3
+   },
+   "FrP": {
+    "2017-21": 0.1
+   }
+  }
+ },
+ "lokal2023": {
+  "valgresultatKommunestyre": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 17,
+   "trykktSide": 16,
+   "tabell": "1.1",
+   "enhet": "prosent",
+   "data": {
+    "R": {
+     "2019": 3.8,
+     "2023": 3.5
+    },
+    "SV": {
+     "2019": 6.1,
+     "2023": 6.9
+    },
+    "A": {
+     "2019": 24.8,
+     "2023": 21.6
+    },
+    "Sp": {
+     "2019": 14.4,
+     "2023": 8.2
+    },
+    "MDG": {
+     "2019": 6.8,
+     "2023": 4.2
+    },
+    "KrF": {
+     "2019": 4.0,
+     "2023": 4.0
+    },
+    "V": {
+     "2019": 3.9,
+     "2023": 5.0
+    },
+    "H": {
+     "2019": 20.1,
+     "2023": 25.9
+    },
+    "FrP": {
+     "2019": 8.2,
+     "2023": 11.3
+    },
+    "Lokale lister": {
+     "2019": 2.9,
+     "2023": 2.9
+    },
+    "Andre (inkl. felleslister)": {
+     "2019": 5.0,
+     "2023": 6.6
+    }
+   },
+   "valgdeltakelse": {
+    "2003": 59.0,
+    "2007": 61.2,
+    "2011": 64.2,
+    "2015": 60.0,
+    "2019": 64.7,
+    "2023": 62.4
+   },
+   "andelForhandsstemmer": {
+    "2007": 16.7,
+    "2011": 22.2,
+    "2015": 24.3,
+    "2019": 33.7,
+    "2023": 49.1
+   },
+   "andelPersonstemmer": {
+    "2003": 37.0,
+    "2007": 40.1,
+    "2011": 42.0,
+    "2015": 47.1,
+    "2019": 46.4,
+    "2023": 45.3
+   }
+  },
+  "valgresultatFylkesting": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 17,
+   "trykktSide": 16,
+   "tabell": "1.2",
+   "enhet": "prosent",
+   "data": {
+    "R": {
+     "2019": 3.9,
+     "2021_storting": 4.7,
+     "2023": 3.8
+    },
+    "SV": {
+     "2019": 6.0,
+     "2021_storting": 7.6,
+     "2023": 6.8
+    },
+    "A": {
+     "2019": 24.2,
+     "2021_storting": 26.3,
+     "2023": 21.3
+    },
+    "Sp": {
+     "2019": 14.5,
+     "2021_storting": 13.5,
+     "2023": 7.5
+    },
+    "MDG": {
+     "2019": 7.6,
+     "2021_storting": 3.9,
+     "2023": 4.6
+    },
+    "KrF": {
+     "2019": 4.1,
+     "2021_storting": 3.8,
+     "2023": 4.1
+    },
+    "V": {
+     "2019": 3.5,
+     "2021_storting": 4.6,
+     "2023": 4.7
+    },
+    "H": {
+     "2019": 20.3,
+     "2021_storting": 20.4,
+     "2023": 26.6
+    },
+    "FrP": {
+     "2019": 8.6,
+     "2021_storting": 11.6,
+     "2023": 11.5
+    },
+    "Andre": {
+     "2019": 7.3,
+     "2021_storting": 3.6,
+     "2023": 9.1
+    }
+   },
+   "valgdeltakelse": {
+    "2011": 59.9,
+    "2015": 55.9,
+    "2019": 60.5,
+    "2023": 57.5
+   },
+   "merknad": "Inkludert Oslo."
+  },
+  "stemmedeling": {
+   "alle": {
+    "kilde": "Lokalvalgene 2023",
+    "side": 108,
+    "trykktSide": 107,
+    "tabell": "4.5",
+    "data": {
+     "Alle som stemte i begge valg": 21,
+     "Kunne stemme på foretrukket kommuneparti i fylkestingsvalget": 20,
+     "Kunne stemme på foretrukket fylkesparti i kommunevalget": 20,
+     "Kunne stemme på foretrukket parti i begge valg": 18
+    },
+    "merknad": "Andel som stemte på ulike partier i kommune- og fylkestingsvalget 2023 (prosent). Til sammenligning 22 % i 2007."
+   },
+   "etterParti": {
+    "kilde": "Lokalvalgene 2023",
+    "side": 109,
+    "trykktSide": 108,
+    "tabell": "4.6",
+    "data": {
+     "R": 25,
+     "SV": 22,
+     "A": 14,
+     "Sp": 22,
+     "MDG": 38,
+     "KrF": 22,
+     "V": 37,
+     "H": 11,
+     "FrP": 24
+    },
+    "merknad": "Andel av partiets kommunevelgere som stemte på et annet parti i fylkestingsvalget (prosent)."
+   }
+  },
+  "partilojalitet2019til2023": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 22,
+   "trykktSide": 21,
+   "tabell": "1.3",
+   "data": {
+    "H": 63,
+    "KrF": 62,
+    "A": 56,
+    "FrP": 49,
+    "SV": 42,
+    "R": 41,
+    "Sp": 40,
+    "V": 40,
+    "Andre": 34,
+    "MDG": 26
+   },
+   "merknad": "Diagonalen i Tabell 1.3: andel av partiets 2019-velgere som stemte samme parti i 2023. 29 % av 2019-hjemmesitterne som stemte i 2023 stemte H, 19 % A og 14 % FrP."
+  },
+  "valgdeltakelseOverTid": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 73,
+   "trykktSide": 72,
+   "figur": "3.1",
+   "enhet": "prosent",
+   "kommunestyrevalg": {
+    "1975": 71,
+    "1979": 73,
+    "1983": 72,
+    "1987": 69,
+    "1991": 66,
+    "1995": 63,
+    "1999": 60,
+    "2003": 59,
+    "2007": 61,
+    "2011": 64,
+    "2015": 60,
+    "2019": 65,
+    "2023": 62
+   },
+   "fylkestingsvalg": {
+    "1975": 70,
+    "1979": 71,
+    "1983": 70,
+    "1987": 66,
+    "1991": 64,
+    "1995": 60,
+    "1999": 57,
+    "2003": 56,
+    "2007": 58,
+    "2011": 59,
+    "2015": 56,
+    "2019": 61,
+    "2023": 58
+   },
+   "merknad": "Trykte datamerker (avrundet). Fylkestingsvalg inkluderer Oslo."
+  },
+  "valgdeltakelseEtterUtdanning": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 75,
+   "trykktSide": 74,
+   "figur": "3.2",
+   "enhet": "prosent (kommunestyrevalg)",
+   "Grunnskolenivå": {
+    "2007": 55,
+    "2011": 51,
+    "2015": 45,
+    "2019": 51,
+    "2023": 46
+   },
+   "Videregående skolenivå": {
+    "2007": 56,
+    "2011": 66,
+    "2015": 61,
+    "2019": 67,
+    "2023": 63
+   },
+   "Universitets- og høgskolenivå": {
+    "2007": 73,
+    "2011": 79,
+    "2015": 75,
+    "2019": 79,
+    "2023": 75
+   }
+  },
+  "valgdeltakelseEtterKjonn": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 76,
+   "trykktSide": 75,
+   "figur": "3.3",
+   "enhet": "prosent (kommunestyrevalg)",
+   "Kvinner": {
+    "1975": 70,
+    "1979": 73,
+    "1983": 73,
+    "1987": 71,
+    "1995": 65,
+    "1999": 62,
+    "2003": 60,
+    "2007": 63,
+    "2011": 67,
+    "2015": 62,
+    "2019": 65,
+    "2023": 65
+   },
+   "Menn": {
+    "1975": 72,
+    "1979": 75,
+    "1983": 73,
+    "1987": 71,
+    "1995": 63,
+    "1999": 61,
+    "2003": 58,
+    "2007": 61,
+    "2011": 63,
+    "2015": 57,
+    "2019": 62,
+    "2023": 60
+   },
+   "merknad": "Datamerker lest fra figuren; 1991 har ikke datamerker. Kjønn tilordnet etter teksten (kvinner stemmer mer enn menn i nyere tid, menn mer i 1970-årene)."
+  },
+  "forstegangsvelgere2023": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 76,
+   "trykktSide": 75,
+   "jenter18": 64,
+   "gutter18": 54,
+   "merknad": "Valgdeltakelse blant 18-åringer ved kommunestyrevalget 2023 (registerdata)."
+  },
+  "innvandrereDeltakelse": {
+   "kilde": "Lokalvalgene 2023",
+   "side": 74,
+   "trykktSide": 73,
+   "data": {
+    "Innvandrere med norsk statsborgerskap": {
+     "2019": 46,
+     "2023": 38
+    },
+    "Utenlandske statsborgere": {
+     "2019": 31,
+     "2023": 25
+    },
+    "Norske borgere uten innvandrerbakgrunn": {
+     "2019": 70,
+     "2023": 69
+    }
+   },
+   "merknad": "Fotnote 4, kommunestyrevalg (Kleven & Risberg 2023)."
+  },
+  "undersokelsen": {
+   "kilde": "Lokalvalgundersøkelsen 2023 (SSB)",
+   "side": 6,
+   "trykktSide": 6,
+   "tabell": "1.1",
+   "bruttoutvalg": 3983,
+   "nettoutvalg": 2610,
+   "svarprosent": 65.5,
+   "svarprosentGammeltPanel": 74.2,
+   "svarprosentNyttPanel": 58.5,
+   "feltperiode": "12. sep-5. nov 2023",
+   "stemmeberettigede2023": 4308506,
+   "merknad": "Svarprosent paneler fra s. 4; antall stemmeberettigede fra s. 7."
+  }
+ },
+ "fakta": [
+  {
+   "tekst": "39 prosent av dem som stemte ved både 2021- og 2025-valget, skiftet parti, blant de høyeste nivåene målt på 60 år.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 157
+  },
+  {
+   "tekst": "Regner man med bevegelser inn og ut av hjemmesittergruppen, endret 55 prosent stemmegivningen fra 2021 til 2025, en rekord.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 157
+  },
+  {
+   "tekst": "Hele 62 prosent av kvinner under 30 år skiftet parti mellom 2021 og 2025, mot 46 prosent av unge menn.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 167
+  },
+  {
+   "tekst": "Ap og FrP hadde de mest lojale velgerne: 69 prosent av deres 2021-velgere stemte på samme parti i 2025, mot bare 30 prosent for Sp.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 160
+  },
+  {
+   "tekst": "FrP hentet hver tredje 2025-velger (33 prosent) fra dem som ikke stemte i 2021, og 20 prosent fra tidligere Høyre-velgere.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 161
+  },
+  {
+   "tekst": "FrP gikk fram 12,2 prosentpoeng til 23,8 prosent, mens Høyre falt 5,8 poeng til 14,6 prosent og Sp falt 7,9 poeng til 5,6 prosent.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 16
+  },
+  {
+   "tekst": "Ap steg cirka 10 prosentpoeng på målingene i løpet av to måneder etter regjeringsbruddet med Sp og Stoltenbergs comeback i februar 2025.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 19
+  },
+  {
+   "tekst": "Ap vant netto velgere fra både SV og Sp (1,8 prosentpoeng fra hver), i overkant av 60 000 velgere fra hvert parti.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 162
+  },
+  {
+   "tekst": "Valgdeltakelsen i 2025 ble 80,0 prosent, opp 2,8 prosentpoeng og den høyeste siden 1989.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 61
+  },
+  {
+   "tekst": "Valgdeltakelsen blant 20-24-åringer steg med 9,9 prosentpoeng til 75,3 prosent, og blant menn 22-25 år med hele 11,6 prosentpoeng.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 62
+  },
+  {
+   "tekst": "63 prosent forhåndsstemte i 2025, mot 58 prosent i 2021, da flertallet for første gang stemte før valgdagen.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 20
+  },
+  {
+   "tekst": "Omtrent halvparten hadde bestemt seg for parti før valgkampen, 71 prosent tidlig i valgkampen og 81 prosent sent i valgkampen.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 158
+  },
+  {
+   "tekst": "Skatter og avgifter var viktigste sak i 2025 (25 prosent), mens utenriks- og forsvarspolitikk økte fra 1 til 15 prosent og klima falt fra 30 til 13 prosent.",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 137
+  },
+  {
+   "tekst": "Hver tiende velger stemte taktisk i 2025, og MDG fikk flest taktiske stemmer (16 prosent av partiets velgere).",
+   "kilde": "Konflikt og mobilisering (2025)",
+   "side": 169
+  },
+  {
+   "tekst": "Ved kommunestyrevalget 2023 stemte 21 prosent av velgerne på ulike partier i kommune- og fylkestingsvalget.",
+   "kilde": "Lokalvalgene 2023",
+   "side": 108
+  },
+  {
+   "tekst": "Høyre holdt på 63 prosent av sine 2019-velgere i 2023 og hentet 29 prosent av tidligere hjemmesittere som stemte, mens MDG bare beholdt 26 prosent.",
+   "kilde": "Lokalvalgene 2023",
+   "side": 22
+  },
+  {
+   "tekst": "Valgdeltakelsen ved kommunestyrevalget 2023 var 62,4 prosent, ned 2,3 poeng, og 49,1 prosent forhåndsstemte.",
+   "kilde": "Lokalvalgene 2023",
+   "side": 17
+  },
+  {
+   "tekst": "Ingen sak dominerte lokalvalget 2023: eldreomsorg (9 prosent) var mest nevnt, og andelen som nevnte miljø og klima ble halvert fra 15 til 7 prosent.",
+   "kilde": "Lokalvalgene 2023",
+   "side": 41
+  },
+  {
+   "tekst": "Ved fylkestingsvalget 2023 var allmenn tillit til partiet viktigst for partivalget (44 prosent), mot 27 prosent ved kommunevalget.",
+   "kilde": "Lokalvalgene 2023",
+   "side": 110
+  },
+  {
+   "tekst": "I 2021 oppga 42 prosent av velgerne at de følte seg knyttet til et spesielt parti, men bare 33 prosent av dem under 35 år.",
+   "kilde": "Velgerundersøkelsen 2021 (SSB Rapporter 2024/27)",
+   "side": 61
+  }
+ ]
+}
