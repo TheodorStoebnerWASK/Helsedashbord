@@ -129,7 +129,7 @@ export function SektorAktuelt() {
           {liste.length === 0 ? <p className="tomt">Ingen treff for {hvem} de siste 90 dagene.{bare ? ' Velg «Alle selskaper» for å se hele markedet.' : ''}</p> : (
             <ul className="besl-liste">{liste.slice(0, antall).map((x, i) => <TreffRad key={i} t={x.t} s={x.s} status={statusAv(x.s)} />)}</ul>
           )}
-          {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 50)}>Vis flere ({liste.length - antall} igjen)</button>}
+          {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 50)}>Vis flere ({liste.length - antall} igjen)</button>}{antall > 30 && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(30)}>Vis færre</button>}
         </Seksjon>
         <Seksjon tittel="Mest aktivitet">
           {mestOmtalt.length === 0 ? <p className="tomt">Ingen aktivitet ennå.</p> : (
@@ -185,7 +185,7 @@ export function SektorSalg() {
           {liste.length === 0 ? <p className="tomt">Ingen selskaper med aktivitet i utvalget.</p> : (
             <ul className="salg-liste">{liste.slice(0, antall).map((x, i) => <SalgRad key={x.s.nokkel} x={x} nr={i + 1} />)}</ul>
           )}
-          {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 25)}>Vis flere ({liste.length - antall} igjen)</button>}
+          {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 25)}>Vis flere ({liste.length - antall} igjen)</button>}{antall > 30 && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(30)}>Vis færre</button>}
         </Seksjon>
         <Seksjon tittel="Største selskaper uten kontakt">
           <ul className="kortliste">{storeUten.map((s) => (

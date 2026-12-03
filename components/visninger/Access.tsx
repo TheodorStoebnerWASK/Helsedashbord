@@ -220,7 +220,7 @@ function MoteListe({ moter, kart, status, metoder, norsk, fokus }: { moter: Foru
           </ul>
         </div>
       ))}
-      {antall < vis.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 10)}>Vis flere møter ({vis.length - antall} igjen)</button>}
+      {antall < vis.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 10)}>Vis flere møter ({vis.length - antall} igjen)</button>}{antall > 6 && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(6)}>Vis færre</button>}
     </>
   );
 }
@@ -414,7 +414,7 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
               </li>
             ))}
           </ul>
-          {emaAntall < emaVis.length && <button className="knapp knapp-lys vis-flere" onClick={() => setEmaAntall(emaAntall + 80)}>Vis flere ({emaVis.length - emaAntall} igjen)</button>}
+          {emaAntall < emaVis.length && <button className="knapp knapp-lys vis-flere" onClick={() => setEmaAntall(emaAntall + 80)}>Vis flere ({emaVis.length - emaAntall} igjen)</button>}{emaAntall > 40 && <button className="knapp knapp-lys vis-flere" onClick={() => setEmaAntall(40)}>Vis færre</button>}
           <p className="dempet liten-tekst">Kilde: EMAs åpne legemiddeldata. Etter positiv opinion fra CHMP fatter EU-kommisjonen vedtak om markedsføringstillatelse, normalt innen 67 dager. Deretter kan legemidlet bestilles inn i Nye metoder.</p>
         </Seksjon>
       )}

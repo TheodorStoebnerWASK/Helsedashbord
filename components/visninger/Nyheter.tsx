@@ -120,7 +120,7 @@ export function Nyheter() {
         <Seksjon tittel={`Saker (${utvalg.length})`}>
           {utvalg.length === 0 && <p className="tomt">Ingen saker i utvalget.</p>}
           <ul className="elementer">{utvalg.slice(0, antall).map((n) => <NyhetRad key={n.url} n={n} />)}</ul>
-          {antall < utvalg.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 80)}>Vis flere ({utvalg.length - antall} igjen)</button>}
+          {antall < utvalg.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 80)}>Vis flere ({utvalg.length - antall} igjen)</button>}{antall > 40 && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(40)}>Vis færre</button>}
         </Seksjon>
         <aside>
           <Graf spec={temaSpec} />

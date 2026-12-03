@@ -228,6 +228,7 @@ export function ElementListe({ liste, tom = 'Ingen treff.', side = 25 }: { liste
           Vis flere ({liste.length - antall} igjen)
         </button>
       )}
+      {antall > side && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(side)}>Vis færre</button>}
     </>
   );
 }

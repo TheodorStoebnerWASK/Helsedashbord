@@ -196,7 +196,7 @@ function KommerTilNorge({ marked, acc, k }: { marked: MarkedData; acc: AccessDat
           })}
         </tbody>
       </table>
-      {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 100)}>Vis flere ({liste.length - antall} igjen)</button>}
+      {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 100)}>Vis flere ({liste.length - antall} igjen)</button>}{antall > 50 && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(50)}>Vis færre</button>}
       <p className="dempet liten-tekst">
         Kilde: EMAs åpne legemiddeldata og protokoller fra Nye metoder. Legemidler som skal på blå resept vurderes av DMP og dukker ikke opp i Nye metoder, så «ikke i Nye metoder» betyr ikke nødvendigvis at ingen prosess er startet.
         Generika og biotilsvarende legemidler er utelatt. «Norsk selskap» kobles på navnet til innehaveren hos EMA.
@@ -291,7 +291,7 @@ function Pipeline({ marked, acc }: { marked: MarkedData; acc: AccessData | null 
               </tr>
             ))}</tbody>
           </table>
-          {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 100)}>Vis flere ({liste.length - antall} igjen)</button>}
+          {antall < liste.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 100)}>Vis flere ({liste.length - antall} igjen)</button>}{antall > 50 && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(50)}>Vis færre</button>}
         </Seksjon>
         <aside><Graf spec={spec} hoyde={520} /></aside>
       </div>

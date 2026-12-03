@@ -976,3 +976,8 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .mote-import .forside-moter li { grid-template-columns: 170px 20px 1fr; }
 .moterangering .tall small { display: block; font-family: var(--font-sans, inherit); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted, #8a877f); }
 .moterangering li { grid-template-columns: 28px 56px minmax(180px, 300px) 1fr 64px; }
+.flere-faerre { display: flex; gap: var(--space-4); margin-top: var(--space-2); }
+/* Salgsforsiden: blå tall, og alle tallene på samme høyde også når boksen er en knapp */
+.salg-stats .stat { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; }
+.salg-stats .stat-tall { color: #3D99C7; }
+.salg-stats .stat.klikkbar:hover .stat-tall { color: var(--wa-blue-deep); }

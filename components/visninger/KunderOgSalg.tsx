@@ -265,7 +265,7 @@ export function KsSelskaper() {
               </table>
             </div>
           )}
-          {liste.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 100)}>Vis flere ({liste.length - antall} til)</button>}
+          {liste.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 100)}>Vis flere ({liste.length - antall} til)</button>}{antall > 60 && <button className="knapp knapp--stille" onClick={() => setAntall(60)}>Vis færre</button>}
           <p className="dempet liten-tekst">Klikk på et selskap for profilen: kontaktpersoner, ansvarlig, status, saker, salgsmuligheter, møter og notater. Selskapene kommer fra markedslisten (Brønnøysund) og fra det teamet har lagt inn selv.</p>
         </Seksjon>
       )}

@@ -232,7 +232,7 @@ function MalingTabell({ malinger, partier, valg2025, valgEtikett = 'Valget 2025'
           </tbody>
         </table>
       </div>
-      {antall < sortert.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 100)}>Vis flere ({sortert.length - antall} igjen)</button>}
+      {antall < sortert.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + 100)}>Vis flere ({sortert.length - antall} igjen)</button>}{antall > 25 && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(25)}>Vis færre</button>}
     </Seksjon>
   );
 }

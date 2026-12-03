@@ -28,6 +28,7 @@ export function PopKommentarer({ kommentarer, tittel = 'Kommentarer og analyser 
         ))}
       </div>
       {vis < kommentarer.length && <button className="knapp knapp-lys vis-flere" onClick={() => setVis(vis + 12)}>Vis flere</button>}
+      {vis > antall && <button className="knapp knapp-lys vis-flere" onClick={() => setVis(antall)}>Vis færre</button>}
     </Seksjon>
   );
 }

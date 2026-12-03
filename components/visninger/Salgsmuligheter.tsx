@@ -104,7 +104,7 @@ export function Salgsmuligheter() {
             })}
           </ol>
         )}
-        {rader.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 25)}>Vis flere</button>}
+        {rader.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 25)}>Vis flere</button>}{antall > 25 && <button className="knapp knapp--stille" onClick={() => setAntall(25)}>Vis færre</button>}
         <p className="dempet liten-tekst">Rangert etter hvor sterke og ferske grunnene er: sakslister først, deretter klokkestopp hos DMP, ikke innført og avslag, nye EU-godkjenninger uten metode i Nye metoder, og saker som venter på beslutning. Laget automatisk fra Nye metoder, DMP, EMA og ClinicalTrials.gov. Sjekk detaljene før du tar kontakt.</p>
       </Seksjon>
     </>

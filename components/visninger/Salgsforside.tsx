@@ -87,7 +87,7 @@ export function Salgsforside() {
 
   return (
     <>
-      <div className="stats">
+      <div className="stats salg-stats">
         <Stat tall={denneUken.length} etikett="møter denne uken" hint={`uke ${ukenummer(new Date())}, ${denneUken.filter((m) => m.dato >= idag).length} gjenstår`} onClick={() => { location.hash = 'kunder/moter'; }} />
         <Stat tall={kommende.length} etikett="møter booket fremover" onClick={() => { location.hash = 'kunder/moter'; }} />
         <Stat tall={avholdte.filter((m) => m.dato >= fra30).length} etikett="avholdte møter siste 30 dager" />
@@ -98,11 +98,11 @@ export function Salgsforside() {
       <div className="rutenett-2 oversikt-rad">
         <Seksjon tittel={`Møter fremover (${kommende.length})`} hoyre={<a className="lenkeknapp" href="#kunder/moter">Alle møter →</a>}>
           <MoteListe liste={kommende.slice(0, visKommende)} tomt="Ingen møter booket fremover. Legg inn møter under Kunder og salg › Møter." />
-          {kommende.length > visKommende && <button className="lenkeknapp" onClick={() => setVisKommende((n) => n + 10)}>Vis flere ({kommende.length - visKommende} til)</button>}
+          <FlereFaerre antall={kommende.length} vist={visKommende} sett={setVisKommende} />
         </Seksjon>
         <Seksjon tittel={`Avholdte møter (${avholdte.length})`} hoyre={<span className="dempet liten-tekst">Nyeste først</span>}>
           <MoteListe liste={avholdte.slice(0, visAvholdte)} tomt="Ingen avholdte møter registrert ennå." />
-          {avholdte.length > visAvholdte && <button className="lenkeknapp" onClick={() => setVisAvholdte((n) => n + 10)}>Vis flere ({avholdte.length - visAvholdte} til)</button>}
+          <FlereFaerre antall={avholdte.length} vist={visAvholdte} sett={setVisAvholdte} />
         </Seksjon>
       </div>
 
@@ -143,5 +143,16 @@ export function Salgsforside() {
         )}
       </Seksjon>
     </>
+  );
+}
+
+/** «Vis flere» og «Vis færre» under en liste som starter med 8 rader. */
+function FlereFaerre({ antall, vist, sett }: { antall: number; vist: number; sett: (n: number) => void }) {
+  if (antall <= 8) return null;
+  return (
+    <div className="flere-faerre">
+      {antall > vist && <button className="lenkeknapp" onClick={() => sett(vist + 10)}>Vis flere ({antall - vist} til)</button>}
+      {vist > 8 && <button className="lenkeknapp" onClick={() => sett(8)}>Vis færre</button>}
+    </div>
   );
 }
