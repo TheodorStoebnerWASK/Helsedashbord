@@ -159,7 +159,7 @@ async function valgPerEnhet(aar, type, logg) {
   return ut;
 }
 
-const rensO = (o) => Object.fromEntries(Object.entries({ navn: o.navn, parti: o.parti, vara: o.vara, varaParti: o.varaParti, wiki: o.wiki, varaWiki: o.varaWiki, tidligere: o.tidligere }).filter(([, v]) => v && (!Array.isArray(v) || v.length)));
+const rensO = (o) => Object.fromEntries(Object.entries({ navn: o.navn, flertall: o.flertall, parti: o.parti, vara: o.vara, varaParti: o.varaParti, wiki: o.wiki, varaWiki: o.varaWiki, tidligere: o.tidligere }).filter(([, v]) => v && (!Array.isArray(v) || v.length)));
 // Wikipedia-lenker og -maler til ren tekst: [[A|B]] → B, [[A]] → A, <small>…</small> og referanser bort
 const wikiTekst = (s) => (s || '').replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, '').replace(/<small>[\s\S]*?<\/small>/g, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '').replace(/\{\{[^}]*\}\}/g, '').replace(/<[^>]+>/g, '').trim();
 // En celle kan ha flere personer etter hverandre («A (til 2024)<br>B (fra 2024)»). Den siste er den som sitter nå.
