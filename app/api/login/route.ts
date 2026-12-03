@@ -5,12 +5,7 @@ import { STI, TILGANGER, cookieFor, lagToken, passord, type Tilgang } from '@/li
 // og sendes til det man kom fra («til»). Tidligere innlogginger beholdes, så man kan bytte mellom dashbordene.
 export async function POST(req: Request) {
   if (!TILGANGER.some((s) => passord(s))) return NextResponse.json({ ok: false, mangler: true }, { status: 503 });
-  const body = await req.json().catch(() => ({ pw: '', til: '' }));
-  const til = body.til;
-  // Passordet kan også komme i en Authorization-header (brukes av Claude-økter, der passordet ligger som en sikker hemmelighet
-  // i miljøet og aldri i koden eller chatten). Samme kontroll og samme forsinkelse ved feil som skjemaet.
-  const header = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') || '';
-  const pw = typeof body.pw === 'string' && body.pw ? body.pw : header;
+  const { pw, til } = await req.json().catch(() => ({ pw: '', til: '' }));
   const treff = typeof pw === 'string' && pw ? TILGANGER.filter((x) => passord(x) && pw === passord(x)) : [];
   if (!treff.length) {
     await new Promise((r) => setTimeout(r, 600)); // bremser gjetting
