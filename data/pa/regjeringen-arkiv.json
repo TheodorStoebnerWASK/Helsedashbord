@@ -26510,5 +26510,14 @@
   "dato": "2026-12-03T11:42:17.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3195675": {
+  "dep": 216,
+  "tittel": "Finanstilsynet skal utrede nye regler om betalingstjenester",
+  "beskrivelse": "Finansdepartementet har i dag gitt Finanstilsynet i oppdrag å utrede hvordan kommende EØS-regelverk om betalingstjenester bør gjennomføres i Norge. Regelverkene omfatter forordninger om straksbetalinger i euro og tilbud av digitale eurotjenester, samt en revisjon av EUs betalingstjenesteregelverk (PSD3/PSR-regelverket). Utredningen skal være ferdig innen 1. oktober 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/finanstilsynet-skal-utrede-nye-regler-om-betalingstjenester/id3195675/",
+  "dato": "2026-12-03T12:47:09.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
