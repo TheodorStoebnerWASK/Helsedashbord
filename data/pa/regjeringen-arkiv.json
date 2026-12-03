@@ -26448,6 +26448,15 @@
   "type": "Høring",
   "feed": "Dokument"
  },
+ "3195622": {
+  "dep": 791,
+  "tittel": "Høring - forslag om endringer i jernbaneloven",
+  "beskrivelse": "Samferdselsdepartementet sender med dette på høring et forslag til endringer i jernbaneloven. Disse lovendringene skal tilrettelegge innføring av ny forordning om fordeling av kapasitet på jernbanen og hjemmel for etablering av en jernbaneklagenemnd.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-om-endringer-i-jernbaneloven/id3195622/",
+  "dato": "2026-12-03T13:00:31.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
  "3195628": {
   "dep": 586,
   "tittel": "Utdanningsdirektoratet skal vurdere tilsynssaker ved skoler knyttet til Menigheten Samfundet og Det Almindelige Samfund på nytt",
@@ -26517,6 +26526,33 @@
   "beskrivelse": "Finansdepartementet har i dag gitt Finanstilsynet i oppdrag å utrede hvordan kommende EØS-regelverk om betalingstjenester bør gjennomføres i Norge. Regelverkene omfatter forordninger om straksbetalinger i euro og tilbud av digitale eurotjenester, samt en revisjon av EUs betalingstjenesteregelverk (PSD3/PSR-regelverket). Utredningen skal være ferdig innen 1. oktober 2027.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/finanstilsynet-skal-utrede-nye-regler-om-betalingstjenester/id3195675/",
   "dato": "2026-12-03T12:47:09.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195685": {
+  "dep": 791,
+  "tittel": "Høring: Togskinnene skal brukes bedre",
+  "beskrivelse": "Samferdselsdepartementet foreslår endringer i jernbaneloven. Målet er å utnytte kapasiteten på togskinnene optimalt. I tillegg blir koordineringen av grensekryssende jernbanetrafikk bedre.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/horing-togskinnene-skal-brukes-bedre/id3195685/",
+  "dato": "2026-12-03T13:00:32.000Z",
+  "type": "Høring",
+  "feed": "Nyhet"
+ },
+ "3195690": {
+  "dep": 833,
+  "tittel": "Norsk garanti skal utløse investeringer i fornybar energi",
+  "beskrivelse": "Norge stiller en garanti på opptil 50 millioner dollar for å øke private investeringer i fornybar energi og energiinfrastruktur i lav- og mellominntektsland. Garantien skal bidra til å lette finansieringen av prosjekter i markeder der det er vanskelig å få langsiktig finansiering.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norsk-garanti-skal-utlose-investeringer-i-fornybar-energi/id3195690/",
+  "dato": "2026-12-03T12:52:52.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195694": {
+  "dep": 463,
+  "tittel": "Norge vil ha strengere visumregler for russiske borgere",
+  "beskrivelse": "Justis- og beredskapsminister Astri Aas-Hansen deltok denne uka på EUs justis- og innenriksrådsmøte i Brussel. På møtet tok Norge til orde for en strengere og mer samordnet visumpolitikk overfor Russland.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-vil-ha-strengere-visumregler-for-russiske-borgere/id3195694/",
+  "dato": "2026-12-03T13:07:11.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
