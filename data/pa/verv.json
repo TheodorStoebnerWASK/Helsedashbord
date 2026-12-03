@@ -699,10 +699,694 @@
    "bilde": "https://www.ototen.no/handlers/bv.ashx/i022ba863-9944-4020-bf4a-e6982c91e2a3/w1200/q1155/kf46011afca17/bror-helgestad.jpg",
    "side": "https://www.ototen.no/politikk-og-organisasjon/politikk/ordforerens-side/",
    "sjekket": "2026-12-03T11:23:47.830Z"
+  },
+  "3443": {
+   "navn": "Tonje Bergum Jahr",
+   "bilde": "https://vestre-toten.kommune.no/handlers/bv.ashx/i153eedb5-4734-4c13-b1a2-b619e203ca4c/w1200/q266/k693b6dbb7084/tonje-bergum-jahr_vtk2023.jpg",
+   "side": "https://vestre-toten.kommune.no/politikk-innsyn-planverk-og-samfunn/ordforer-og-varaordforer/",
+   "sjekket": "2026-12-03T11:44:16.781Z"
+  },
+  "3446": {
+   "navn": "Gunn Elisabeth Alm Thoresen",
+   "sjekket": "2026-12-03T11:44:15.792Z"
+  },
+  "3447": {
+   "navn": "Roger Fløttum",
+   "bilde": "https://www.sondre-land.kommune.no/globalassets/01-bilder/roger-flottum-640.jpeg",
+   "side": "https://www.sondre-land.kommune.no/publisert-innhold/politikk-og-organisasjon/ordforerens-side/",
+   "sjekket": "2026-12-03T11:44:17.263Z"
+  },
+  "3448": {
+   "navn": "Ola Tore Dokken",
+   "sjekket": "2026-12-03T11:44:16.165Z"
+  },
+  "3449": {
+   "navn": "Marit Hougsrud",
+   "sjekket": "2026-12-03T11:44:15.568Z"
+  },
+  "3450": {
+   "navn": "Linda M Robøle",
+   "sjekket": "2026-12-03T11:44:16.045Z"
+  },
+  "3451": {
+   "navn": "Knut Arne Fjelltun",
+   "sjekket": "2026-12-03T11:44:16.610Z"
+  },
+  "3452": {
+   "navn": "Haldor Ødegård",
+   "sjekket": "2026-12-03T11:44:16.501Z"
+  },
+  "3453": {
+   "navn": "Bjarne Budal",
+   "sjekket": "2026-12-03T11:44:16.812Z"
+  },
+  "3901": {
+   "navn": "Christina Maria Bratli",
+   "bilde": "https://www.horten.kommune.no/handlers/bv.ashx/i3d58a95d-8d58-484e-90a5-d7eedb7b9244/w1200/q12204/k69e8ec84be5a/ordforer-christina-bratli_ordforerkjede_rundt.png",
+   "side": "https://www.horten.kommune.no/politikk-og-medvirkning/ordforerens-side/",
+   "sjekket": "2026-12-03T11:44:17.767Z"
+  },
+  "3905": {
+   "navn": "Frank Pedersen",
+   "bilde": "https://www.tonsberg.kommune.no/handlers/bv.ashx/i6f8a6958-95fe-4f1a-944e-05a1f6337bc5/w1200/q20641/kf8d736249280/frank-pedersen-hoyre_rund.png",
+   "side": "https://www.tonsberg.kommune.no/",
+   "sjekket": "2026-12-03T11:44:17.554Z"
+  },
+  "3909": {
+   "navn": "Birgitte Gulla Løken",
+   "sjekket": "2026-12-03T11:44:17.488Z"
+  },
+  "3911": {
+   "navn": "Tom Mello",
+   "bilde": "https://faerder.kommune.no/handlers/bv.ashx/i74a12baa-1165-4188-a712-496fa9338262/w2048/q10129/k8d86134c70fc/tom-mello-h-ordforer-i-farder-kommune-1.jpg",
+   "side": "https://faerder.kommune.no/politikk-og-samfunn/politikk/ordforerens-side/",
+   "sjekket": "2026-12-03T11:44:19.961Z"
+  },
+  "4001": {
+   "navn": "Janicke Andreassen",
+   "sjekket": "2026-12-03T11:44:18.833Z"
+  },
+  "4003": {
+   "navn": "Marius Roheim Aarvold",
+   "bilde": "https://www.skien.kommune.no/media/aytgmwvy/img_0225-sv.jpg?rmode=min&width=720&format=webp&quality=80&autoorient=true&v=1db9f1526856e90",
+   "side": "https://www.skien.kommune.no/politikk/politisk-organisering-og-kontaktinformasjon/ordfoerer/",
+   "sjekket": "2026-12-03T11:44:18.509Z"
+  },
+  "4005": {
+   "navn": "Gry Fuglestveit",
+   "sjekket": "2026-12-03T11:44:18.288Z"
+  },
+  "4010": {
+   "navn": "Elisabeth Hammer",
+   "sjekket": "2026-12-03T11:44:20.717Z"
+  },
+  "4016": {
+   "navn": "Stina Anlaug Sætre",
+   "sjekket": "2026-12-03T11:44:27.827Z"
+  },
+  "4018": {
+   "navn": "Linda Therese Thorstensen",
+   "sjekket": "2026-12-03T11:44:19.666Z"
+  },
+  "4020": {
+   "navn": "Siri Blichfeldt Dyrland",
+   "sjekket": "2026-12-03T11:44:20.651Z"
+  },
+  "4024": {
+   "navn": "Bengt Halvard Odden",
+   "sjekket": "2026-12-03T11:44:19.906Z"
+  },
+  "4026": {
+   "navn": "Kathrine Haatvedt",
+   "sjekket": "2026-12-03T11:44:20.239Z"
+  },
+  "4028": {
+   "navn": "Tarjei Draugedal",
+   "sjekket": "2026-12-03T11:44:20.818Z"
+  },
+  "4030": {
+   "navn": "Ian Parry-Jones",
+   "sjekket": "2026-12-03T11:44:20.893Z"
+  },
+  "4034": {
+   "navn": "Jarand Felland",
+   "sjekket": "2026-12-03T11:44:21.346Z"
+  },
+  "4036": {
+   "navn": "Jon Rikard Kleven",
+   "sjekket": "2026-12-03T11:44:21.404Z"
+  },
+  "4201": {
+   "navn": "Kai Magne Strat",
+   "sjekket": "2026-12-03T11:44:27.948Z"
+  },
+  "4202": {
+   "navn": "Beate Skretting",
+   "sjekket": "2026-12-03T11:44:32.055Z"
+  },
+  "4203": {
+   "navn": "Robert C. Nordli",
+   "bilde": "https://www.arendal.kommune.no/handlers/bv.ashx/i691d1d86-0414-49d0-8128-f9ba50acdc73/w800/q7332/ke94b77dc8923/robert-cornels-nordli_hires_foto-mona-hauglid-1590.jpg",
+   "side": "https://www.arendal.kommune.no/politikk-og-medvirkning/",
+   "sjekket": "2026-12-03T11:44:32.042Z"
+  },
+  "4204": {
+   "navn": "Mathias Bernander",
+   "sjekket": "2026-12-03T11:44:23.742Z"
+  },
+  "4205": {
+   "navn": "Paal Pedersen",
+   "sjekket": "2026-12-03T11:44:31.238Z"
+  },
+  "4206": {
+   "navn": "Ingrid Merethe Williamsen",
+   "sjekket": "2026-12-03T11:44:29.383Z"
+  },
+  "4207": {
+   "navn": "Torbjørn Klungland",
+   "sjekket": "2026-12-03T11:44:31.959Z"
+  },
+  "4211": {
+   "navn": "Steinar Pedersen",
+   "sjekket": "2026-12-03T11:44:32.344Z"
+  },
+  "4212": {
+   "navn": "Kje",
+   "sjekket": "2026-12-03T11:44:31.438Z"
+  },
+  "4213": {
+   "navn": "Marianne Landaas",
+   "sjekket": "2026-12-03T11:44:32.341Z"
+  },
+  "4214": {
+   "navn": "Inger-Lene Håland",
+   "sjekket": "2026-12-03T11:44:32.429Z"
+  },
+  "4215": {
+   "navn": "Einar Holmer-Hoven",
+   "sjekket": "2026-12-03T11:44:32.737Z"
+  },
+  "4216": {
+   "navn": "Arild Windsland",
+   "sjekket": "2026-12-03T11:44:35.680Z"
+  },
+  "4217": {
+   "navn": "Hans Fredrik Tangen",
+   "sjekket": "2026-12-03T11:44:34.805Z"
+  },
+  "4218": {
+   "navn": "Jan André Myhren",
+   "bilde": "https://www.iveland.kommune.no/handlers/bv.ashx/ic5f87f51-752d-4a12-bd42-bd860037a6cb/w1200/q317/ka4ea8f14cf0d/ordforer-jan-andre-myhren-1_1400x1550.jpg",
+   "side": "https://www.iveland.kommune.no/politikk-og-innsyn/ordforer/",
+   "sjekket": "2026-12-03T11:44:34.716Z"
+  },
+  "4219": {
+   "navn": "Morten Haraldstad",
+   "sjekket": "2026-12-03T11:44:34.108Z"
+  },
+  "4220": {
+   "navn": "Runar Granheim",
+   "sjekket": "2026-12-03T11:44:33.622Z"
+  },
+  "4221": {
+   "navn": "Lars Tarald Myrum",
+   "sjekket": "2026-12-03T11:44:33.886Z"
+  },
+  "4222": {
+   "navn": "Hans Blattmann",
+   "sjekket": "2026-12-03T11:44:35.034Z"
+  },
+  "4223": {
+   "navn": "Nils Olav Larsen",
+   "sjekket": "2026-12-03T11:44:36.022Z"
+  },
+  "4224": {
+   "navn": "Inger Lise Lund Stulien",
+   "bilde": "https://www.aseral.kommune.no/handlers/bv.ashx/ie89c96a9-9220-48b3-9492-3e1211ec31c6/w1200/q62/kc72151f47c07/ordforar-inger-lise-med-ordforarkjede.jpg",
+   "side": "https://www.aseral.kommune.no/tenester/politikk-innsyn-og-planar/politikk/ordforar/",
+   "sjekket": "2026-12-03T11:44:37.523Z"
+  },
+  "4225": {
+   "navn": "Unni Nilsen Husøy",
+   "sjekket": "2026-12-03T11:44:36.381Z"
+  },
+  "4226": {
+   "navn": "Jan Petter Gysland",
+   "sjekket": "2026-12-03T11:44:37.526Z"
+  },
+  "4228": {
+   "navn": "Jonny Liland",
+   "sjekket": "2026-12-03T11:44:36.021Z"
+  },
+  "4602": {
+   "navn": "Bengt Solheim-Olsen",
+   "bilde": "https://www.kinn.kommune.no/handlers/bv.ashx/ib98deef6-30dd-4b64-96fb-e7a724371779/w1200/q5784/k9d01619ffa91/bengt-solheim-olsen-1.jpg",
+   "side": "https://www.kinn.kommune.no/politikk/ordforar-og-varaordforar/",
+   "sjekket": "2026-12-03T11:44:38.935Z"
+  },
+  "4611": {
+   "navn": "Mette Heidi Bergsvåg Ekrheim",
+   "bilde": "https://www.etne.kommune.no/handlers/bv.ashx/i0269dd01-47d3-447c-80c0-df366d7f7471/w1200/q1876/k5befaf6a837b/mette-heidi-bergsvag-ekrheim_2024.jpg",
+   "side": "https://www.etne.kommune.no/politikk/ordforar/",
+   "sjekket": "2026-12-03T11:44:38.255Z"
+  },
+  "4612": {
+   "navn": "André Mundal Haukås",
+   "sjekket": "2026-12-03T11:44:36.877Z"
+  },
+  "4613": {
+   "navn": "Morten Helland",
+   "sjekket": "2026-12-03T11:44:38.538Z"
+  },
+  "4614": {
+   "navn": "Sigbjørn Framnes",
+   "sjekket": "2026-12-03T11:44:37.819Z"
+  },
+  "4615": {
+   "navn": "Wenche Tislevoll",
+   "sjekket": "2026-12-03T11:44:38.732Z"
+  },
+  "4617": {
+   "navn": "Vegard Bjørnevik",
+   "sjekket": "2026-12-03T11:44:38.325Z"
+  },
+  "4618": {
+   "navn": "Roald Aga Haug",
+   "sjekket": "2026-12-03T11:44:39.065Z"
+  },
+  "4619": {
+   "navn": "Timo Knoch",
+   "bilde": "https://www.eidfjord.kommune.no/handlers/bv.ashx/i653973ee-d85d-40e2-94ed-ba073fd2fb93/w2048/k2be30da7433d/timo-knoch.jpg",
+   "side": "https://www.eidfjord.kommune.no/politikk-og-administrasjon/politikk/ordforar-og-varaordforar/",
+   "sjekket": "2026-12-03T11:44:40.344Z"
+  },
+  "4620": {
+   "navn": "Jens Olav Holven",
+   "sjekket": "2026-12-03T11:44:39.727Z"
+  },
+  "4622": {
+   "navn": "Torgeir Næss",
+   "bilde": "https://www.kvam.no/handlers/bv.ashx/i0f620cb3-a977-4293-b7c6-3521d22603a0/w1200/q8851/kece133913d2a/ordforar-torgeir-nass.JPG",
+   "side": "https://www.kvam.no/politikk/ordforar/",
+   "sjekket": "2026-12-03T11:44:40.029Z"
+  },
+  "4623": {
+   "navn": "Karl Bård Kollbotn",
+   "sjekket": "2026-12-03T11:44:39.308Z"
+  },
+  "4625": {
+   "navn": "Bente Kari Sletten Taranger",
+   "sjekket": "2026-12-03T11:44:39.654Z"
+  },
+  "4626": {
+   "navn": "Tom Georg Indrevik",
+   "sjekket": "2026-12-03T11:44:41.031Z"
+  },
+  "4627": {
+   "navn": "Yngve Magnus Fosse",
+   "sjekket": "2026-12-03T11:44:41.907Z"
+  },
+  "4628": {
+   "navn": "Hege Eide Vik",
+   "sjekket": "2026-12-03T11:44:40.246Z"
+  },
+  "4629": {
+   "navn": "Linda Neset",
+   "sjekket": "2026-12-03T11:44:40.465Z"
+  },
+  "4630": {
+   "navn": "Lars Fjeldstad",
+   "sjekket": "2026-12-03T11:44:40.761Z"
+  },
+  "4632": {
+   "navn": "Morten Sognnes",
+   "sjekket": "2026-12-03T11:44:40.834Z"
+  },
+  "4633": {
+   "navn": "Stian Herøy",
+   "sjekket": "2026-12-03T11:44:41.799Z"
+  },
+  "4634": {
+   "navn": "Erlend Kvamsdal",
+   "sjekket": "2026-12-03T11:44:41.206Z"
+  },
+  "4635": {
+   "navn": "May-Lynn Osland",
+   "sjekket": "2026-12-03T11:44:41.492Z"
+  },
+  "4636": {
+   "navn": "Gunn Åmdal Mongstad",
+   "sjekket": "2026-12-03T11:44:43.154Z"
+  },
+  "4637": {
+   "navn": "Kjell Eide",
+   "sjekket": "2026-12-03T11:44:43.383Z"
+  },
+  "4638": {
+   "navn": "Petter Sortland",
+   "bilde": "https://www.hoyanger.kommune.no/handlers/bv.ashx/i8daa5d8c-d9dd-4e07-aa2e-a4da378efc54/w1200/q512/k7c4fef6a9665/ordforar-petter-sortland.jpg",
+   "side": "https://www.hoyanger.kommune.no/politikk-og-administrasjon/politikk/politisk-styring/",
+   "sjekket": "2026-12-03T11:44:43.738Z"
+  },
+  "4639": {
+   "navn": "Roy Egil Stadheim",
+   "sjekket": "2026-12-03T11:44:43.059Z"
+  },
+  "4640": {
+   "navn": "Stig Ove Ølmheim",
+   "bilde": "https://www.sogndal.kommune.no/images/18.2fcdbf4419e637b2f5e5cbe/1780909817456/Fj%C3%A6rland%20Flatbrehytta%20FrodeOlmheimSmal.jpg",
+   "side": "https://www.sogndal.kommune.no/",
+   "sjekket": "2026-12-03T11:44:42.886Z"
+  },
+  "4641": {
+   "navn": "Kjell Bøe Bjørgum",
+   "sjekket": "2026-12-03T11:44:42.722Z"
+  },
+  "4642": {
+   "navn": "Audun Mo",
+   "sjekket": "2026-12-03T11:44:44.561Z"
+  },
+  "4643": {
+   "navn": "Christian Sønstlien",
+   "bilde": "https://www.ardal.kommune.no/handlers/bv.ashx/ide70536c-a400-439c-84b4-4c5a1042fe7c/w1200/q3304/kd8ec0211f949/christian-sonstlien-med-ordforarkjede.jpg",
+   "side": "https://www.ardal.kommune.no/tenester/politikk/ordforar-og-varaordforar/",
+   "sjekket": "2026-12-03T11:44:45.277Z"
+  },
+  "4644": {
+   "navn": "Andreas Wollnick Wiese",
+   "sjekket": "2026-12-03T11:44:44.472Z"
+  },
+  "4645": {
+   "navn": "Ole André Klausen",
+   "bilde": "https://www.askvoll.kommune.no/handlers/bv.ashx/ie4efcb2f-42b7-4edd-a705-1063883dfd04/w1000/h1000/q2177/kbf6677724618/stor_e4efcb2f-42b7-4edd-a705-1063883dfd04.jpg",
+   "side": "https://www.askvoll.kommune.no/politikk-og-administrasjon/politikk/ordforar-og-kommunestyret/",
+   "sjekket": "2026-12-03T11:44:45.316Z"
+  },
+  "4646": {
+   "navn": "Leif Jarle Espedal",
+   "sjekket": "2026-12-03T11:44:44.990Z"
+  },
+  "4648": {
+   "navn": "Anne Kristin Førde",
+   "sjekket": "2026-12-03T11:44:47.209Z"
+  },
+  "4649": {
+   "navn": "Sigurd Erlend Reksnes",
+   "sjekket": "2026-12-03T11:44:48.147Z"
+  },
+  "4650": {
+   "navn": "Arnar Kvernevik",
+   "sjekket": "2026-12-03T11:44:47.544Z"
+  },
+  "4651": {
+   "navn": "Per Atle Kjøllesdal",
+   "sjekket": "2026-12-03T11:44:47.559Z"
+  },
+  "5006": {
+   "navn": "Gunnar Thorsen",
+   "bilde": "https://www.steinkjer.kommune.no/handlers/bv.ashx/i6d48212f-d74b-45a5-9b6b-3b8b7036858f/w1200/q2625/k95afd14ee65d/gunnar-thorsen.JPG",
+   "side": "https://www.steinkjer.kommune.no/politikk/ordforer-og-varaordforer/",
+   "sjekket": "2026-12-03T11:44:47.084Z"
+  },
+  "5007": {
+   "navn": "Amund Lein",
+   "sjekket": "2026-12-03T11:44:46.704Z"
+  },
+  "5014": {
+   "navn": "Kristin Furunes Strømskag",
+   "sjekket": "2026-12-03T11:44:48.365Z"
+  },
+  "5020": {
+   "navn": "Håvard Strand",
+   "sjekket": "2026-12-03T11:44:49.342Z"
+  },
+  "5021": {
+   "navn": "Elisabeth Hals",
+   "sjekket": "2026-12-03T11:44:48.634Z"
+  },
+  "5022": {
+   "navn": "Per Arne Lium",
+   "sjekket": "2026-12-03T11:44:48.429Z"
+  },
+  "5025": {
+   "navn": "Sadmira Buljubasic",
+   "sjekket": "2026-12-03T11:44:50.649Z"
+  },
+  "5026": {
+   "navn": "Dag Knudsen",
+   "sjekket": "2026-12-03T11:44:50.961Z"
+  },
+  "5027": {
+   "navn": "Trude Heggdal",
+   "bilde": "https://www.mgk.no/sites/default/files/inline-images/Trude.jpg",
+   "side": "https://www.mgk.no/politikk/ordforer",
+   "sjekket": "2026-12-03T11:44:50.727Z"
+  },
+  "5028": {
+   "navn": "Einar Gimse-Syrstad",
+   "sjekket": "2026-12-03T11:44:49.649Z"
+  },
+  "5029": {
+   "navn": "Per Gunnar Lofgren",
+   "sjekket": "2026-12-03T11:44:49.515Z"
+  },
+  "5031": {
+   "navn": "Eugen Gravningen Sørmo",
+   "sjekket": "2026-12-03T11:44:50.074Z"
+  },
+  "5032": {
+   "navn": "Lars Sletne",
+   "sjekket": "2026-12-03T11:44:52.098Z"
+  },
+  "5034": {
+   "navn": "Gjøran Sandvik",
+   "sjekket": "2026-12-03T11:44:51.964Z"
+  },
+  "5035": {
+   "navn": "Siv Sætran",
+   "sjekket": "2026-12-03T11:44:52.432Z"
+  },
+  "5037": {
+   "navn": "Anita Ravlo Sand",
+   "bilde": "https://www.levanger.kommune.no/handlers/bv.ashx/ibe4af5dd-eda8-44fc-a116-d54ca279391d/w1200/q130/k76777f3b42bd/sand_anita_ravlo.jpg",
+   "side": "https://www.levanger.kommune.no/politikk/ordforers-time/",
+   "sjekket": "2026-12-03T11:44:52.230Z"
+  },
+  "5038": {
+   "navn": "Knut Snorre Sandnes",
+   "sjekket": "2026-12-03T11:44:52.228Z"
+  },
+  "5041": {
+   "navn": "Arnt Einar Bardal",
+   "sjekket": "2026-12-03T11:44:52.220Z"
+  },
+  "5042": {
+   "navn": "Tor Erling Inderdal",
+   "sjekket": "2026-12-03T11:44:52.657Z"
+  },
+  "5043": {
+   "navn": "Kennet Tømmermo Reitan",
+   "sjekket": "2026-12-03T11:44:53.193Z"
+  },
+  "5044": {
+   "navn": "Elisabeth Vollmo Bjørhusdal",
+   "sjekket": "2026-12-03T11:44:53.331Z"
+  },
+  "5045": {
+   "navn": "Ann Jeanett Klinkenberg",
+   "sjekket": "2026-12-03T11:44:53.476Z"
+  },
+  "5046": {
+   "navn": "Ole Joar Flaat",
+   "bilde": "https://www.hoylandet.kommune.no/handlers/bv.ashx/i9cb7223b-d645-400f-a6b9-ae01582b34bd/w1200/q11711/kc2b2d6d3938e/ole-joar-flaat.jpg",
+   "side": "https://www.hoylandet.kommune.no/tjenester/politikk/ordforer-ole-joar/",
+   "sjekket": "2026-12-03T11:44:53.733Z"
+  },
+  "5052": {
+   "navn": "Svein Pettersen",
+   "sjekket": "2026-12-03T11:44:54.548Z"
+  },
+  "5053": {
+   "navn": "Unn-Elisabeth Tronstad Kristiansen",
+   "bilde": "https://www.inderoy.kommune.no/handlers/bv.ashx/id4d50a16-eb68-4367-9a38-9e601fdc969a/w1200/q549/kc69a400e3df8/unn-elisabeth-tronstad-kristiansen-nett.jpg",
+   "side": "https://www.inderoy.kommune.no/politikk-planer-og-organisasjon/politikk/ordforer-og-varaordforer/",
+   "sjekket": "2026-12-03T11:44:54.264Z"
+  },
+  "5054": {
+   "navn": "Oskar Småvik",
+   "sjekket": "2026-12-03T11:44:54.925Z"
+  },
+  "5055": {
+   "navn": "Marit Liabø Sandvik",
+   "sjekket": "2026-12-03T11:44:54.251Z"
+  },
+  "5056": {
+   "navn": "John Lernes",
+   "sjekket": "2026-12-03T11:44:57.883Z"
+  },
+  "5058": {
+   "navn": "Erling Iversen",
+   "sjekket": "2026-12-03T11:44:55.501Z"
+  },
+  "5059": {
+   "navn": "Hanne Nyhus",
+   "sjekket": "2026-12-03T11:44:55.236Z"
+  },
+  "5060": {
+   "navn": "Amund Hellesø",
+   "sjekket": "2026-12-03T11:44:56.471Z"
+  },
+  "5061": {
+   "navn": "Mildrid Kattem Aune",
+   "bilde": "https://www.rindal.kommune.no/handlers/bv.ashx/i455a1d02-2251-4790-8056-8ded688a7c1c/w1200/q3026/k528c536368d6/rb10336.jpg",
+   "side": "https://www.rindal.kommune.no/politikk/ordforer/",
+   "sjekket": "2026-12-03T11:44:56.589Z"
+  },
+  "5510": {
+   "navn": "Birger Holand",
+   "sjekket": "2026-12-03T11:44:55.991Z"
+  },
+  "5512": {
+   "navn": "Robin Ridderseth",
+   "sjekket": "2026-12-03T11:44:56.019Z"
+  },
+  "5516": {
+   "navn": "Anita Karlsen",
+   "sjekket": "2026-12-03T11:44:57.064Z"
+  },
+  "5518": {
+   "navn": "Hege Beate Myrseth Rollmoen",
+   "sjekket": "2026-12-03T11:44:56.921Z"
+  },
+  "5520": {
+   "navn": "Toralf Heimdal",
+   "sjekket": "2026-12-03T11:44:59.162Z"
+  },
+  "5522": {
+   "navn": "Simon Løvhaug",
+   "sjekket": "2026-12-03T11:44:57.172Z"
+  },
+  "5524": {
+   "navn": "Martin Nymo",
+   "sjekket": "2026-12-03T11:44:58.030Z"
+  },
+  "5526": {
+   "navn": "Jan-Eirik Nordahl",
+   "bilde": "https://www.sorreisa.kommune.no/images/200.6ca3585b19980e967c03d7a9/1759309382281/Ordf%C3%B8rer%20Nordahl%20med%20kjede.jpg",
+   "side": "https://www.sorreisa.kommune.no/politikk/ordforerens-side",
+   "sjekket": "2026-12-03T11:44:58.222Z"
+  },
+  "5528": {
+   "navn": "Kjell-Sverre Myrvoll",
+   "sjekket": "2026-12-03T11:44:57.912Z"
+  },
+  "5532": {
+   "navn": "Laila Monica Johannessen",
+   "sjekket": "2026-12-03T11:44:58.519Z"
+  },
+  "5534": {
+   "navn": "Mona Benjaminsen",
+   "sjekket": "2026-12-03T11:44:59.012Z"
+  },
+  "5538": {
+   "navn": "Geir Varvik",
+   "sjekket": "2026-12-03T11:44:58.974Z"
+  },
+  "5540": {
+   "navn": "Bernt Eirik Isaksen Lyngstad",
+   "sjekket": "2026-12-03T11:44:59.076Z"
+  },
+  "5542": {
+   "navn": "Ørjan Albrigtsen",
+   "sjekket": "2026-12-03T11:44:59.216Z"
+  },
+  "5546": {
+   "navn": "Kai Petter Johansen",
+   "sjekket": "2026-12-03T11:44:59.338Z"
+  },
+  "5601": {
+   "navn": "Monica Nielsen",
+   "sjekket": "2026-12-03T11:44:59.923Z"
+  },
+  "5603": {
+   "navn": "Terje Rogde",
+   "sjekket": "2026-12-03T11:45:01.532Z"
+  },
+  "5607": {
+   "navn": "Wenche Pedersen",
+   "sjekket": "2026-12-03T11:45:09.268Z"
+  },
+  "5610": {
+   "navn": "Kjell Olav Guttorm",
+   "sjekket": "2026-12-03T11:45:02.055Z"
+  },
+  "5612": {
+   "navn": "Anders S. Buljo",
+   "sjekket": "2026-12-03T11:45:01.149Z"
+  },
+  "5614": {
+   "navn": "Cato Kristiansen",
+   "sjekket": "2026-12-03T11:45:02.964Z"
+  },
+  "5616": {
+   "navn": "Lars Hustad",
+   "sjekket": "2026-12-03T11:45:00.860Z"
+  },
+  "5618": {
+   "navn": "Ingrid Majala",
+   "sjekket": "2026-12-03T11:45:02.821Z"
+  },
+  "5620": {
+   "navn": "Jan Morten Hansen",
+   "sjekket": "2026-12-03T11:45:03.830Z"
+  },
+  "5622": {
+   "navn": "Jo Inge Hesjevik",
+   "sjekket": "2026-12-03T11:45:02.293Z"
+  },
+  "5624": {
+   "navn": "Kristin Johnsen",
+   "sjekket": "2026-12-03T11:45:02.864Z"
+  },
+  "5628": {
+   "navn": "Jon Erland Balto",
+   "sjekket": "2026-12-03T11:45:03.237Z"
+  },
+  "5630": {
+   "navn": "Rolf Laupstad",
+   "sjekket": "2026-12-03T11:45:04.141Z"
+  },
+  "5632": {
+   "navn": "Øyvind Hauken",
+   "sjekket": "2026-12-03T11:45:03.811Z"
+  },
+  "5634": {
+   "navn": "Tor Erik Labahå",
+   "sjekket": "2026-12-03T11:45:03.988Z"
+  },
+  "5636": {
+   "navn": "Berit Ranveig Nilssen",
+   "sjekket": "2026-12-03T11:45:04.304Z"
+  },
+  "R:https://www.bergen.kommune.no/politikk/byradet/byrader/chris-jorgen-knudsen-rodland-h": {
+   "navn": "Chris Jørgen Knudsen Rødland",
+   "bilde": "https://www.bergen.kommune.no/api/rest/bilder/V70961124?scaleWidth=1400",
+   "sjekket": "2026-12-03T11:45:11.400Z"
+  },
+  "R:https://www.bergen.kommune.no/politikk/byradet/byrader/christian-haugen-frp": {
+   "navn": "Christian Haugen",
+   "bilde": "https://www.bergen.kommune.no/api/rest/bilder/V70961121?scaleWidth=1400",
+   "sjekket": "2026-12-03T11:45:12.751Z"
+  },
+  "R:https://www.bergen.kommune.no/politikk/byradet/byrader/reidar-digranes-sp": {
+   "navn": "Reidar Digranes",
+   "bilde": "https://www.bergen.kommune.no/api/rest/bilder/V27076572?scaleWidth=1400",
+   "sjekket": "2026-12-03T11:45:13.912Z"
+  },
+  "R:https://www.bergen.kommune.no/politikk/byradet/byrader/hayley-anita-henriksen-frp": {
+   "navn": "Hayley Anita Henriksen",
+   "bilde": null,
+   "sjekket": "2026-12-03T11:45:15.357Z"
+  },
+  "R:https://www.bergen.kommune.no/politikk/byradet/byrader/lise-may-sale-h": {
+   "navn": "Lise-May Sæle",
+   "bilde": null,
+   "sjekket": "2026-12-03T11:45:16.783Z"
+  },
+  "R:https://www.bergen.kommune.no/politikk/byradet/byrader/caroline-sandven-taule-h": {
+   "navn": "Caroline Sandven Taule",
+   "bilde": "https://www.bergen.kommune.no/api/rest/bilder/V70961094?scaleWidth=1400",
+   "sjekket": "2026-12-03T11:45:18.229Z"
+  },
+  "R:https://www.bergen.kommune.no/politikk/byradet/byrader/eivind-navdal-bolstad-h": {
+   "navn": "Eivind Nævdal-Bolstad",
+   "bilde": "https://www.bergen.kommune.no/api/rest/bilder/V27076602?scaleWidth=1400",
+   "sjekket": "2026-12-03T11:45:19.855Z"
   }
  },
  "organer": {
   "11": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesutvalget",
@@ -909,13 +1593,80 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:23:51.050Z"
+   "sjekket": "2026-12-03T11:45:23.438Z"
   },
   "15": {
-   "organer": [],
-   "sjekket": "2026-12-03T11:23:52.470Z"
+   "v": 3,
+   "organer": [
+    {
+     "navn": "Fylkesutvalet",
+     "url": "https://mrfylke.no/politikk/utvalssider/fylkesutvalet.33265.aspx",
+     "personer": [
+      {
+       "navn": "Kristiansund Norsk Maritimt Kompetansesenter",
+       "parti": "NMK",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Kompetanse- og næringsutvalet",
+     "url": "https://mrfylke.no/politikk/utvalssider/kompetanse-og-naringsutvalet.23867.aspx",
+     "personer": [
+      {
+       "navn": "Medlemer Geir Asle Stenseth",
+       "parti": "FrP",
+       "rolle": "Leiar",
+       "type": "leder",
+       "bilde": "https://mrfylke.no/handlers/bv.ashx/iec13b3a5-f481-48da-8a60-fa6422233718/w1200/q534/k8e34d798ef07/geir-asle-stenseth-frp.jpg"
+      },
+      {
+       "navn": "Kristiansund Norsk Maritimt Kompetansesenter",
+       "parti": "NMK",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Kultur- og folkehelseutvalet",
+     "url": "https://mrfylke.no/politikk/utvalssider/kultur-og-folkehelseutvalet.23870.aspx",
+     "personer": [
+      {
+       "navn": "Medlemer Leif Bjarne Ersnes",
+       "parti": "H",
+       "rolle": "Leiar",
+       "type": "leder"
+      },
+      {
+       "navn": "Kristiansund Norsk Maritimt Kompetansesenter",
+       "parti": "NMK",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Samferdselsutvalet",
+     "url": "https://mrfylke.no/politikk/utvalssider/samferdselsutvalet.23871.aspx",
+     "personer": [
+      {
+       "navn": "Medlemer Hans Olav Myklebust",
+       "parti": "FrP",
+       "rolle": "Leiar",
+       "type": "leder",
+       "bilde": "https://mrfylke.no/handlers/bv.ashx/i9113ca71-4820-4e9b-a5d5-297bb75b46f3/w1200/q535/k75cd867a8edf/hans-olav-myklebust.jpg"
+      },
+      {
+       "navn": "Kristiansund Norsk Maritimt Kompetansesenter",
+       "parti": "NMK",
+       "type": "medlem"
+      }
+     ]
+    }
+   ],
+   "sjekket": "2026-12-03T11:45:25.373Z"
   },
   "18": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesråd",
@@ -931,9 +1682,10 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:23:54.087Z"
+   "sjekket": "2026-12-03T11:45:27.549Z"
   },
   "31": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesutvalget",
@@ -1195,9 +1947,10 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:23:58.416Z"
+   "sjekket": "2026-12-03T11:45:31.619Z"
   },
   "32": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesrådslederen leder fylkesrådet",
@@ -1879,9 +2632,10 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:24:05.596Z"
+   "sjekket": "2026-12-03T11:45:39.927Z"
   },
   "33": {
+   "v": 2,
    "organer": [
     {
      "navn": "Hovedutvalg for kultur, idrett og folkehelse",
@@ -1948,9 +2702,10 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:24:09.500Z"
+   "sjekket": "2026-12-03T11:45:43.820Z"
   },
   "34": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesutvalget",
@@ -2616,17 +3371,659 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:24:13.748Z"
+   "sjekket": "2026-12-03T11:45:46.937Z"
   },
   "39": {
-   "organer": [],
-   "sjekket": "2026-12-03T11:24:19.417Z"
+   "v": 3,
+   "organer": [
+    {
+     "navn": "Fylkesutvalget",
+     "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/fylkesutvalget/",
+     "personer": [
+      {
+       "navn": "Høyre Anne Strømøy",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Johanne W. Kirsebom",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Jan Birger Løken",
+       "parti": "H",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Venstre Dag N. Kristoffersen",
+       "parti": "V",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Fremskrittspartiet Ellen Eriksen",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Knut Anvik",
+       "parti": "FrP",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Kristelig Folkeparti Bror-Lennart Mentzoni",
+       "parti": "KrF",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Arbeiderpartiet Arild Theimann",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Mette Kalve",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Sosialistisk Venstreparti Lisa Agathe Winther",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Senterpartiet Per-Asbjørn Andvik",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "De Grønne Harald Kjær Moskvil",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Rødt André Heggheim",
+       "parti": "R",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for inkludering, idrett og kultur",
+     "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-inkludering-idrett-og-kultur/",
+     "personer": [
+      {
+       "navn": "Jan Birger Løken",
+       "parti": "H",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Petter Berg",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Odin Thune",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tom Andreas Bøen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Nicolai Bratsberg",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Mette Kalve",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Katharina Halvorsen Nygaard",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ellen Eriksen",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Benedichte Lyngås",
+       "parti": "KrF",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ketil Teigen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Marie Hernes Rød",
+       "parti": "MDG",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for næring, klima og miljø",
+     "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-naring-og-reiseliv/",
+     "personer": [
+      {
+       "navn": "Dag N. Kristoffersen",
+       "parti": "V",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Anna Pedersen",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Stig Arild Nilsen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Arild Theimann",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Heidi Ørnlo",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Elisabeth Irgens Hokstad",
+       "parti": "SP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ingar Eikbråten",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Mari Pran",
+       "parti": "H",
+       "rolle": "Nestleder",
+       "type": "nestleder"
+      },
+      {
+       "navn": "Tine Ramberg",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Rune Høiseth",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Lisa Agathe Winther",
+       "parti": "SV",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for samferdsel",
+     "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-samferdsel/",
+     "personer": [
+      {
+       "navn": "Knut Anvik",
+       "parti": "FrP",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Suzy Christina Haugan",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Liv Karto",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Stian Hauenschild",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Fabian Wahl Sandvold",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Per-Asbjørn Andvik",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Silje Iren Klemetvold",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bror-Lennart Mentzoni",
+       "parti": "KrF",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Pål Ese",
+       "parti": "Uavhengig",
+       "type": "medlem"
+      },
+      {
+       "navn": "Liselotte Aune Lee",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Harald Kjær Moskvil",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tonje Granmo",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Rune Berg",
+       "parti": "Frp",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for utdanning",
+     "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-utdanning-og-kompetanse/",
+     "personer": [
+      {
+       "navn": "Lasse Berntzen",
+       "parti": "H",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Mats Flåtten",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ola Buvik Skedsmo",
+       "parti": "FrP",
+       "rolle": "Nestleder",
+       "type": "nestleder"
+      },
+      {
+       "navn": "Atle Bonstad",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "André Heggheim",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ole Henrik Olsen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Johanne W. Kirsebom",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Camilla Bilstad Johannessen",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Elin Agdestein Gran",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Pernille R. Grung",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Jørgen Elstad",
+       "parti": "Frp",
+       "type": "medlem"
+      }
+     ]
+    }
+   ],
+   "sjekket": "2026-12-03T11:45:52.317Z"
   },
   "40": {
-   "organer": [],
-   "sjekket": "2026-12-03T11:24:24.617Z"
+   "v": 3,
+   "organer": [
+    {
+     "navn": "Fylkesutvalget",
+     "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/fylkesutvalget/",
+     "personer": [
+      {
+       "navn": "Arbeiderpartiet Sven Tore Løkslid",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Martine Tinderholt Øverland",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Hilde Alice Vågslid",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Senterpartiet Terje Riis-Johansen",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Anne-Nora Oma Dahle",
+       "parti": "Sp",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Høyre Gunn Marit Helgesen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Veslemøy Wåle Gjestrud",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Fremskrittspartiet Thorleif Fluer Vikre",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Celina Hristov",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Sosialistisk Venstreparti Baiba Sheine",
+       "parti": "SV",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Rødt Pål Berby",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Kristelig Folkeparti Anders Rambekk",
+       "parti": "KrF",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tommy Hans Andersen",
+       "parti": "INP",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for kultur, reiseliv og frivillighet",
+     "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-kultur-folkehelse-tannhelse-og-idrett/",
+     "personer": [
+      {
+       "navn": "Hilde Alice Vågslid",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Torgeir Bakken",
+       "parti": "AP",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Gunn Marit Helgesen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bent Frode Bystrøm",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bjørn Magne Langkås",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Jan Egil Weiseth",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Unni Wærstad",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Heidi Therese Herum",
+       "parti": "SP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Henriette Fluer Vikre",
+       "parti": "FRP",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for samferdsel",
+     "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-samferdsel/",
+     "personer": [
+      {
+       "navn": "Anne-Nora Oma Dahle",
+       "parti": "Sp",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Birger Hovden",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Benedikte Nes",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Petter Ellefsen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Kim Kise",
+       "parti": "Uavhengig",
+       "type": "medlem"
+      },
+      {
+       "navn": "Torgeir Fossli",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Martine Tinderholt Øverland",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Sigvald Oppebøen Hansen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Gro Helga Lilleland",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Anders Rambekk",
+       "parti": "Krf",
+       "type": "medlem"
+      },
+      {
+       "navn": "Veslemøy Wåle Gjestrud",
+       "parti": "H",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for næring, industri og klima",
+     "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-naring-og-reiseliv/",
+     "personer": [
+      {
+       "navn": "Baiba Sheine",
+       "parti": "SV",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Ada Josefine Romsdalen",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Marius Schulze",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tonje Harbek Brokke",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Thorleif Fluer Vikre",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bjørn Rudborg",
+       "parti": "AP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Silje Laland Tinnesand Moe",
+       "parti": "AP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Nikolai Boye",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Celina Hristov",
+       "parti": "Frp",
+       "type": "medlem"
+      }
+     ]
+    },
+    {
+     "navn": "Hovedutvalg for utdanning, folkehelse og tannhelse",
+     "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-utdanning-og-kompetanse/",
+     "personer": [
+      {
+       "navn": "Stig Kolbjørnsen",
+       "parti": "Ap",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Veslemøy Wåle Gjestrud",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Nhan Kien Nguyen Huynh",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Anders Rambekk",
+       "parti": "KrF",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ewin Salih",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Torunn Hauen Aks",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Knut Jarle Sørdalen",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Fredrik Halsen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Stine Margrethe Knutsdatter Stamland",
+       "parti": "FRP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Lise Larsen",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Peder Vigerust Søvde",
+       "parti": "Ap",
+       "type": "medlem"
+      }
+     ]
+    }
+   ],
+   "sjekket": "2026-12-03T11:45:53.851Z"
   },
   "42": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesutvalget",
@@ -2705,12 +4102,6 @@
       {
        "navn": "Andreas Arff",
        "parti": "FrP",
-       "type": "medlem"
-      },
-      {
-       "navn": "Navn Parti Funksjon Arne Thomassen",
-       "parti": "H",
-       "rolle": "Utvalgsmedlem",
        "type": "medlem"
       },
       {
@@ -2870,12 +4261,6 @@
        "type": "medlem"
       },
       {
-       "navn": "Parti Funksjon Steinar Bergstøl Andersen",
-       "parti": "FrP",
-       "rolle": "Leder i utvalg",
-       "type": "leder"
-      },
-      {
        "navn": "Vivi Bente Bergshaven",
        "parti": "FrP",
        "rolle": "Nestleder i utvalg",
@@ -2961,12 +4346,6 @@
        "type": "medlem"
       },
       {
-       "navn": "Navn Parti Funksjon Torunn Høyum-Eriksen",
-       "parti": "H",
-       "rolle": "Leder i utvalg",
-       "type": "leder"
-      },
-      {
        "navn": "Hannah Teigland",
        "parti": "H",
        "rolle": "Utvalgsmedlem",
@@ -2993,9 +4372,10 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:24:27.929Z"
+   "sjekket": "2026-12-03T11:45:57.470Z"
   },
   "46": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesordførar, fylkesvaraordførar og hovudutvalsleiarar",
@@ -3014,20 +4394,48 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:24:30.079Z"
+   "sjekket": "2026-12-03T11:46:00.229Z"
   },
   "50": {
-   "organer": [],
-   "sjekket": "2026-12-03T11:24:36.744Z"
+   "v": 3,
+   "organer": [
+    {
+     "navn": "Fylkesutvalget",
+     "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/fylkesutvalg/",
+     "personer": []
+    },
+    {
+     "navn": "Hovedutvalg for beredskap, klima og natur",
+     "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-beredskap-klima-og-natur/",
+     "personer": []
+    },
+    {
+     "navn": "Hovedutvalg for kultur",
+     "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-kultur/",
+     "personer": []
+    },
+    {
+     "navn": "Hovedutvalg for næring og industri",
+     "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-naring/",
+     "personer": []
+    },
+    {
+     "navn": "Hovedutvalg for utdanning",
+     "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-utdanning/",
+     "personer": []
+    }
+   ],
+   "sjekket": "2026-12-03T11:46:06.473Z"
   },
   "55": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesutvalget",
      "url": "https://www.tromsfylke.no/politikk/fylkesutvalget/",
      "personer": [
       {
-       "navn": "Navn Parti Rolle Benjamin Furuly",
+       "navn": "Benjamin Furuly",
        "parti": "H",
        "rolle": "Leder",
        "type": "leder"
@@ -3087,7 +4495,7 @@
      "url": "https://www.tromsfylke.no/politikk/hovedutvalg/hovedutvalg-for-kultur-og-helse/",
      "personer": [
       {
-       "navn": "Navn Parti Rolle Magnar Nilssen",
+       "navn": "Magnar Nilssen",
        "parti": "A",
        "rolle": "Leder",
        "type": "leder"
@@ -3135,7 +4543,7 @@
      "url": "https://www.tromsfylke.no/politikk/hovedutvalg/hovedutvalg-for-kompetanse/",
      "personer": [
       {
-       "navn": "Navn Parti Rolle Cecilie Mathisen",
+       "navn": "Cecilie Mathisen",
        "parti": "H",
        "rolle": "Leder",
        "type": "leder"
@@ -3183,7 +4591,7 @@
      "url": "https://www.tromsfylke.no/politikk/hovedutvalg/hovedutvalg-for-samferdsel/",
      "personer": [
       {
-       "navn": "Navn Parti Rolle Mari Siljebråten",
+       "navn": "Mari Siljebråten",
        "parti": "Ap",
        "type": "medlem"
       },
@@ -3224,7 +4632,7 @@
      "url": "https://www.tromsfylke.no/politikk/hovedutvalg/hovedutvalg-for-naring-klima-og-miljo/",
      "personer": [
       {
-       "navn": "Navn Parti Rolle Håkon Vahl",
+       "navn": "Håkon Vahl",
        "parti": "H",
        "rolle": "Leder",
        "type": "leder"
@@ -3268,9 +4676,10 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:24:41.540Z"
+   "sjekket": "2026-12-03T11:46:12.453Z"
   },
   "56": {
+   "v": 2,
    "organer": [
     {
      "navn": "Fylkesutvalget",
@@ -3353,7 +4762,7 @@
      "url": "https://www.ffk.no/politikk/rad-og-utvalg/hovedutvalget-for-kompetanse/",
      "personer": [
       {
-       "navn": "Navn Parti Rolle Raymond Robertsen",
+       "navn": "Raymond Robertsen",
        "parti": "H",
        "rolle": "Leder i utvalg",
        "type": "leder"
@@ -3418,7 +4827,7 @@
      "url": "https://www.ffk.no/politikk/rad-og-utvalg/hovedutvalget-for-samferdsel/",
      "personer": [
       {
-       "navn": "Navn Parti Rolle Terje Hansen",
+       "navn": "Terje Hansen",
        "parti": "FrP",
        "rolle": "Leder i utvalg",
        "type": "leder"
@@ -3479,7 +4888,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-03T11:24:44.213Z"
+   "sjekket": "2026-12-03T11:46:15.484Z"
   }
  }
 }
