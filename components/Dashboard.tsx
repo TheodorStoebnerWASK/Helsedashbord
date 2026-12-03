@@ -81,10 +81,10 @@ const FANER = [
   ] },
 ] as const;
 // WA Maritim og WA Kritisk infrastruktur: samme politikkvisninger, eget marked, egen pitch og (for kritisk infrastruktur) anbud
-// Maritim og kritisk har politikkoversikten på forsiden, så de får ikke den egne «Oversikt»-underfanen
-const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[4].under.filter((u) => !['polsammendrag', 'kalender', 'temaer'].includes(u.id)) } as const;
+// Maritim og kritisk har salgsforsiden på Oversikt, som WA Helse, og politikkoversikten under Politikk
+const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[4].under } as const;
 const FANER_MARITIM = [
-  { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
+  { id: 'oversikt', navn: 'Oversikt', under: [{ id: 'sammendrag', navn: 'Sammendrag' }] },
   politikk,
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'marked', navn: 'Marked', under: [
@@ -194,6 +194,7 @@ const INTRO: Record<string, string> = {
 const introSektor = (): Record<string, string> => {
   const s = S();
   return {
+    polsammendrag: `${s.politikken} i korte trekk: spørsmål og saker på Stortinget, høringer på gang, det siste fra departementet og i mediene, og de store endringene. Detaljene ligger i fanene til høyre.`,
     kalender: 'Her kan du se hva som skjer de neste månedene: høringer, høringsfrister, frister for komiteens innstilling, debatter i salen og viktige datoer i budsjettåret.',
     temaer: `Her kan du utforske ${s.politikken.toLowerCase()} tema for tema. Klikk på et tema for utvikling over tid og alle saker.`,
     endringer: 'Her kan du se saker som kan bety omfattende endringer: nye lover og forskrifter, reformer, nye ordninger og nedleggelser. Sakene flagges automatisk ut fra nøkkelord, og grunnen står under hver sak.',
@@ -283,7 +284,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor === 'helse' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
   const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -402,7 +403,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
         {hoved === 'oversikt' && aktivUnder === 'sammendrag' && (
           <div className="hero">
             <div className="innhold hero-indre"><div className="hero-tekstdel">
-              <p className="eyebrow">{sektor === 'helse' ? 'WA Helse · Salg og kunder' : `${S().komite} · Stortingsperioden ${data.meta.periode.replace('-', '–')}`}</p>
+              <p className="eyebrow">{sektor !== 'pa' ? `${S().navn} · Salg og kunder` : `${S().komite} · Stortingsperioden ${data.meta.periode.replace('-', '–')}`}</p>
               <h1>{S().slagord[0]}<em>{S().slagord[1]}</em></h1>
               <p className="hero-tekst">
                 {sektor === 'helse' ? <>
@@ -415,7 +416,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}
-                {sektor !== 'helse' && ' Bruk det til å se hva som skjer, finne riktig tidspunkt å påvirke og forberede møter med kunder og politikere.'}
+                {sektor === 'pa' && ' Bruk det til å se hva som skjer, finne riktig tidspunkt å påvirke og forberede møter med kunder og politikere.'}
+                {(sektor === 'maritim' || sektor === 'kritisk') && ' Øverst ser du møtene fremover og de som er avholdt, hvem som har booket flest møter, og de aktive kundene. Politikken finner du under Politikk.'}
               </p>
               <p className="hero-meta">Oppdatert {datoTid(data.meta.oppdatert)}</p>
             </div>
@@ -436,7 +438,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           </div>
         )}
-        {MED_FILTER.has(hoved) && !(hoved === 'kunder' && aktivUnder !== 'lister') && !(sektor === 'helse' && aktivUnder === 'sammendrag') && <div className="filterlinje">
+        {MED_FILTER.has(hoved) && !(hoved === 'kunder' && aktivUnder !== 'lister') && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && <div className="filterlinje">
           <button className="filterknapp innhold" aria-expanded={visFiltre} onClick={() => setVisFiltre(!visFiltre)}>
             Filtre og søk{((filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)) > 0 ? ` (${(filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)} aktive)` : ''} <span aria-hidden>{visFiltre ? '▴' : '▾'}</span>
           </button>
@@ -480,7 +482,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           )}
           {INTRO_AKTIV[aktivUnder || hoved] && <p className="visning-intro">{INTRO_AKTIV[aktivUnder || hoved]}</p>}
           {sektor === 'helse' && <MoteImport />}
-          {vis('sammendrag') && (sektor === 'helse' ? <Salgsforside /> : <Oversikt gaTil={byttFane} />)}
+          {vis('sammendrag') && (sektor !== 'pa' ? <Salgsforside /> : <Oversikt gaTil={byttFane} />)}
           {vis('polsammendrag') && <Oversikt gaTil={byttFane} />}
           {vis('kalender') && <Kalender />}
           {vis('temaer') && <Temaer valgt={tema} setValgt={setTema} />}

@@ -1,12 +1,16 @@
 'use client';
-// WA Helse › Oversikt: forsiden er en salgsforside. Møter fremover og avholdte møter, hvem i teamet som har booket
+// Oversikt (WA Helse, Maritim og Kritisk infrastruktur): forsiden er en salgsforside. Møter fremover og avholdte møter, hvem i teamet som har booket
 // flest møter, og de aktive kundene med logo. Alt leses fra de samme kundedataene som «Kunder og salg» (ingen kopi).
 import { useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../felles';
 import { useLat } from './Innspill';
 import { useAlleSelskaper } from './NyttSelskap';
 import { Logo } from './Marked';
-import { apneSelskap } from './KundeOversikt';
+import { apneSelskap as apneCrm, apneKundekort } from './KundeOversikt';
+import { S, api } from '@/lib/sektor';
+
+// WA Helse har selskapsprofil under Kunder og salg; de andre dashbordene åpner markedsprofilen
+const apneSelskap = (n: string) => (S().id === 'helse' ? apneCrm(n) : apneKundekort(n));
 import { useKunder, iso, ukedag, ukenummer, periodeGrenser, oppfolgingsbehov, iAktivProsess, IkkeAktivert, KildeMerke, STATUS_NAVN, STATUS_FARGE } from './kunder';
 import { FASE_NAVN } from './KundeKontakter';
 import { datoKort } from '@/lib/analyse';
@@ -22,7 +26,7 @@ type Mote = KundeMote & { nokkel: string };
 const ord = (t?: string) => (t || '').toLowerCase();
 
 export function Salgsforside() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [periode, setPeriode] = useState<Periode>('kvartal');
