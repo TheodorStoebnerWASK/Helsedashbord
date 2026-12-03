@@ -1,0 +1,145 @@
+'use client';
+// WA Helse › Oversikt: forsiden er en salgsforside. Møter fremover og avholdte møter, hvem i teamet som har booket
+// flest møter, og de aktive kundene med logo. Alt leses fra de samme kundedataene som «Kunder og salg» (ingen kopi).
+import { useMemo, useState } from 'react';
+import { Seksjon, Segment, Stat } from '../felles';
+import { useLat } from './Innspill';
+import { useAlleSelskaper } from './NyttSelskap';
+import { Logo } from './Marked';
+import { apneSelskap } from './KundeOversikt';
+import { useKunder, iso, ukedag, ukenummer, periodeGrenser, oppfolgingsbehov, iAktivProsess, IkkeAktivert, KildeMerke, STATUS_NAVN, STATUS_FARGE } from './kunder';
+import { FASE_NAVN } from './KundeKontakter';
+import { datoKort } from '@/lib/analyse';
+import { team } from '@/lib/team';
+import type { KundeMote, MarkedData, Selskap } from '@/lib/types';
+
+type Periode = 'mnd' | 'kvartal' | 'aar' | 'alle';
+const PERIODER: { id: Periode; navn: string }[] = [{ id: 'mnd', navn: 'Denne måneden' }, { id: 'kvartal', navn: 'Dette kvartalet' }, { id: 'aar', navn: 'I år' }, { id: 'alle', navn: 'Alle' }];
+const periodeStart = (p: Periode, d = new Date()) =>
+  p === 'mnd' ? iso(new Date(d.getFullYear(), d.getMonth(), 1)) : p === 'kvartal' ? iso(new Date(d.getFullYear(), Math.floor(d.getMonth() / 3) * 3, 1)) : p === 'aar' ? `${d.getFullYear()}-01-01` : '0000';
+
+type Mote = KundeMote & { nokkel: string };
+const ord = (t?: string) => (t || '').toLowerCase();
+
+export function Salgsforside() {
+  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: kunder } = useKunder();
+  const alle = useAlleSelskaper(marked, kunder);
+  const [periode, setPeriode] = useState<Periode>('kvartal');
+  const [visAvholdte, setVisAvholdte] = useState(8);
+  const [visKommende, setVisKommende] = useState(8);
+  const idag = iso(new Date());
+
+  const moter: Mote[] = useMemo(() => Object.entries(kunder?.kunder || {})
+    .flatMap(([nokkel, k]) => (k.moter || []).map((m) => ({ ...m, nokkel })))
+    .sort((a, b) => (a.dato + (a.tid || '')).localeCompare(b.dato + (b.tid || ''))), [kunder]);
+
+  // Hvem har booket møtet: personene som står som deltakere eller ansvarlig på møtet, ellers den som la det inn
+  const personerPaa = (m: Mote) => {
+    const t = team();
+    const i = t.filter((p) => [m.deltakere, m.ansvarlig].some((f) => ord(f).includes(p.navn.toLowerCase()) || ord(f).includes(p.fullt.toLowerCase())));
+    return i.length ? i : t.filter((p) => ord(m.av).includes(p.navn.toLowerCase()));
+  };
+
+  if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
+  if (!kunder.aktivert) return <IkkeAktivert />;
+  const selskapAv = new Map<string, Selskap>(alle.map((s) => [s.nokkel, s]));
+  const k = (n: string) => kunder.kunder[n];
+
+  const [ukeFra, ukeTil] = periodeGrenser('uke');
+  const kommende = moter.filter((m) => m.dato >= idag);
+  const avholdte = moter.filter((m) => m.dato < idag).reverse();
+  const denneUken = moter.filter((m) => m.dato >= ukeFra && m.dato <= ukeTil);
+  const fra30 = iso(new Date(Date.now() - 30 * 86400000));
+  const aktiveKunder = alle.filter((s) => k(s.nokkel)?.status === 'kunde')
+    .sort((a, b) => (k(b.nokkel)?.sistKontakt || '').localeCompare(k(a.nokkel)?.sistKontakt || '') || a.navn.localeCompare(b.navn, 'nb'));
+  const prospekter = alle.filter((s) => k(s.nokkel)?.status === 'prospekt' && iAktivProsess(k(s.nokkel)));
+  const behov = alle.filter((s) => oppfolgingsbehov(k(s.nokkel), idag));
+  const nesteMote = (n: string) => k(n)?.moter?.filter((m) => m.dato >= idag).sort((a, b) => a.dato.localeCompare(b.dato))[0];
+
+  // Rangering
+  const start = periodeStart(periode);
+  const rangering = team().map((p) => {
+    const mine = moter.filter((m) => m.dato >= start && personerPaa(m).some((x) => x.id === p.id));
+    return { p, totalt: mine.length, kommende: mine.filter((m) => m.dato >= idag).length, avholdt: mine.filter((m) => m.dato < idag).length, selskaper: new Set(mine.map((m) => m.nokkel)).size };
+  }).sort((a, b) => b.totalt - a.totalt || b.kommende - a.kommende || a.p.navn.localeCompare(b.p.navn, 'nb'));
+  const topp = Math.max(1, ...rangering.map((r) => r.totalt));
+
+  const MoteListe = ({ liste, tomt }: { liste: Mote[]; tomt: string }) => liste.length === 0 ? <p className="tomt">{tomt}</p> : (
+    <ul className="forside-moter">
+      {liste.map((m) => {
+        const s = selskapAv.get(m.nokkel);
+        return (
+          <li key={m.nokkel + m.id}>
+            <span className="mote-tid">{ukedag(m.dato)} {datoKort(m.dato).replace(/ \d{4}$/, '')}{m.dato.slice(0, 4) !== String(new Date().getFullYear()) ? ` ${m.dato.slice(0, 4)}` : ''}{m.tid ? `, kl. ${m.tid}` : ''}</span>
+            {s && <Logo s={s} str={28} />}
+            <span className="forside-mote-tekst">
+              <button className="navnlenke" onClick={() => apneSelskap(m.nokkel)}><b>{s?.navn || k(m.nokkel)?.navn || m.nokkel}</b></button>
+              <span className="dempet liten-tekst">{[m.tema, m.sted, m.deltakere].filter(Boolean).join(' · ')}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <>
+      <div className="stats">
+        <Stat tall={denneUken.length} etikett="møter denne uken" hint={`uke ${ukenummer(new Date())}, ${denneUken.filter((m) => m.dato >= idag).length} gjenstår`} onClick={() => { location.hash = 'kunder/moter'; }} />
+        <Stat tall={kommende.length} etikett="møter booket fremover" onClick={() => { location.hash = 'kunder/moter'; }} />
+        <Stat tall={avholdte.filter((m) => m.dato >= fra30).length} etikett="avholdte møter siste 30 dager" />
+        <Stat tall={aktiveKunder.length} etikett="aktive kunder" onClick={() => { location.hash = 'kunder/kontakter'; }} />
+        <Stat tall={prospekter.length} etikett="prospekter i oppfølging" hint={`${behov.length} selskaper trenger oppfølging`} onClick={() => { location.hash = 'kunder/pitch'; }} />
+      </div>
+
+      <div className="rutenett-2 oversikt-rad">
+        <Seksjon tittel={`Møter fremover (${kommende.length})`} hoyre={<a className="lenkeknapp" href="#kunder/moter">Alle møter →</a>}>
+          <MoteListe liste={kommende.slice(0, visKommende)} tomt="Ingen møter booket fremover. Legg inn møter under Kunder og salg › Møter." />
+          {kommende.length > visKommende && <button className="lenkeknapp" onClick={() => setVisKommende((n) => n + 10)}>Vis flere ({kommende.length - visKommende} til)</button>}
+        </Seksjon>
+        <Seksjon tittel={`Avholdte møter (${avholdte.length})`} hoyre={<span className="dempet liten-tekst">Nyeste først</span>}>
+          <MoteListe liste={avholdte.slice(0, visAvholdte)} tomt="Ingen avholdte møter registrert ennå." />
+          {avholdte.length > visAvholdte && <button className="lenkeknapp" onClick={() => setVisAvholdte((n) => n + 10)}>Vis flere ({avholdte.length - visAvholdte} til)</button>}
+        </Seksjon>
+      </div>
+
+      <Seksjon tittel="Flest møter booket" hoyre={<Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={PERIODER} />}>
+        <ol className="moterangering">
+          {rangering.map((r, i) => (
+            <li key={r.p.id} className={i === 0 && r.totalt > 0 ? 'forst' : ''}>
+              <span className="plass">{i + 1}</span>
+              <img src={`/team/${r.p.id}.jpg`} alt="" width={56} height={56} />
+              <span className="rangering-navn"><b>{r.p.fullt}</b><span className="dempet liten-tekst">{r.kommende} fremover · {r.avholdt} avholdt · {r.selskaper} {r.selskaper === 1 ? 'selskap' : 'selskaper'}</span></span>
+              <span className="rangering-stolpe"><span style={{ width: `${(r.totalt / topp) * 100}%` }} /></span>
+              <span className="tall">{r.totalt}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="dempet liten-tekst">Teller møtene i perioden der personen står som deltaker eller ansvarlig på møtet (ellers den som la det inn). Et møte med to fra WA teller for begge.</p>
+      </Seksjon>
+
+      <Seksjon tittel={`Aktive kunder (${aktiveKunder.length})`} hoyre={<KildeMerke />}>
+        {aktiveKunder.length === 0 ? <p className="tomt">Ingen selskaper er markert som kunde ennå. Sett kundestatus i selskapsprofilen.</p> : (
+          <div className="kunde-rutenett">
+            {aktiveKunder.map((s) => {
+              const ki = k(s.nokkel)!;
+              const neste = nesteMote(s.nokkel);
+              return (
+                <button key={s.nokkel} className="kunde-flis" onClick={() => apneSelskap(s.nokkel)}>
+                  <Logo s={s} str={48} />
+                  <span className="kunde-flis-tekst">
+                    <b>{s.navn}</b>
+                    <span className="dempet liten-tekst">{ki.ansvarlig ? `Ansvarlig: ${ki.ansvarlig}` : 'Mangler ansvarlig'}</span>
+                    <span className="dempet liten-tekst">{neste ? `Neste møte ${datoKort(neste.dato)}` : ki.sistKontakt ? `Sist kontakt ${datoKort(ki.sistKontakt)}` : ki.fase ? FASE_NAVN[ki.fase] : STATUS_NAVN.kunde}</span>
+                  </span>
+                  <span className="kunde-flis-merke" style={{ background: STATUS_FARGE.kunde }} />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </Seksjon>
+    </>
+  );
+}

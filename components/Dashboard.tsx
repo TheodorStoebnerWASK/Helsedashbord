@@ -26,6 +26,7 @@ import { Kundekort } from './visninger/Kundekort';
 import { Kontaktinfo, Pitch } from './visninger/KundeKontakter';
 import { Salgsmuligheter } from './visninger/Salgsmuligheter';
 import { KsOversikt, KsSelskaper } from './visninger/KunderOgSalg';
+import { Salgsforside } from './visninger/Salgsforside';
 import { GlobalSok, type SokSide } from './GlobalSok';
 import { Etater } from './visninger/Etater';
 import { MarkedSektor } from './visninger/MarkedSektor';
@@ -49,8 +50,14 @@ const FANER = [
     { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' },
     { id: 'temaer', navn: 'Temaer og store endringer', deler: [{ id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' }] },
   ] },
+  { id: 'kunder', navn: 'Kunder og salg', under: [
+    { id: 'kundeoversikt', navn: 'Oversikt' },
+    { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'regulatorisk', navn: 'Regulatoriske saker' }, { id: 'lister', navn: 'Egne søkelister' }] },
+    { id: 'kontakter', navn: 'Selskaper' }, { id: 'pitch', navn: 'Salgsoppfølging' }, { id: 'moter', navn: 'Møter' },
+  ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'politikk', navn: 'Politikk', under: [
+    { id: 'polsammendrag', navn: 'Oversikt' },
     { id: 'sporsmal', navn: 'Spørsmål' },
     { id: 'saker', navn: 'Saker og høringer', deler: [{ id: 'saker', navn: 'Saker og høringer' }, { id: 'innspill', navn: 'Høringsinnspill' }] },
     { id: 'debatter', navn: 'Debatter' },
@@ -68,14 +75,10 @@ const FANER = [
     { id: 'beslutning', navn: 'Nye metoder', deler: [{ id: 'beslutning', navn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum' }, { id: 'metode', navn: 'Finn metode' }] },
     { id: 'ema', navn: 'EMA' }, { id: 'blaresept', navn: 'Blå resept' },
   ] },
-  { id: 'kunder', navn: 'Kunder og salg', under: [
-    { id: 'kundeoversikt', navn: 'Oversikt' },
-    { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'regulatorisk', navn: 'Regulatoriske saker' }, { id: 'lister', navn: 'Egne søkelister' }] },
-    { id: 'kontakter', navn: 'Selskaper' }, { id: 'pitch', navn: 'Salgsoppfølging' }, { id: 'moter', navn: 'Møter' },
-  ] },
 ] as const;
 // WA Maritim og WA Kritisk infrastruktur: samme politikkvisninger, eget marked, egen pitch og (for kritisk infrastruktur) anbud
-const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[2].under } as const;
+// Maritim og kritisk har politikkoversikten på forsiden, så de får ikke den egne «Oversikt»-underfanen
+const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[3].under.filter((u) => u.id !== 'polsammendrag') } as const;
 const FANER_MARITIM = [
   { id: 'oversikt', navn: 'Oversikt', under: FANER[0].under },
   politikk,
@@ -154,6 +157,7 @@ const INTRO: Record<string, string> = {
   kalender: 'Her kan du se hva som skjer de neste månedene: høringer, høringsfrister, frister for komiteens innstilling, debatter i salen og viktige datoer i budsjettåret.',
   temaer: 'Her kan du utforske helsepolitikken tema for tema, fra kreft og legemiddeltilgang til psykisk helse og digitalisering. Klikk på et tema for undertemaer, utvikling over tid og alle saker.',
   endringer: 'Her kan du se saker som kan bety omfattende endringer: nye lover og forskrifter, reformer, endret finansiering og nedleggelser. Sakene flagges automatisk ut fra nøkkelord, og grunnen står under hver sak.',
+  polsammendrag: 'Helsepolitikken i korte trekk: spørsmål og saker på Stortinget, høringer på gang, det siste fra departementet og i mediene, og de store endringene. Detaljene ligger i fanene til høyre.',
   sporsmal: 'Her kan du lese alle helsespørsmål fra stortingsrepresentantene: skriftlige spørsmål, spørretimen og interpellasjoner. Grafer og sammenligninger ligger under Statistikk.',
   spstat: 'Her kan du sammenligne helsespørsmålene etter parti, representant og tema, og se utviklingen over tid.',
   sakstat: 'Her kan du se sakene i Stortinget fordelt på dokumenttype, og hvilke partier som står bak representantforslagene.',
@@ -275,7 +279,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: 'sporsmal', access: 'lopet', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor === 'helse' ? 'polsammendrag' : 'sporsmal', access: 'lopet', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
   const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -398,8 +402,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
               <h1>{S().slagord[0]}<em>{S().slagord[1]}</em></h1>
               <p className="hero-tekst">
                 {sektor === 'helse' ? <>
-                  WA Helse samler helsepolitikken, tilgangsløpet for nye legemidler og helsemarkedet på ett sted.
-                  Her følger du saker, spørsmål og debatter på Stortinget, beslutninger i Nye metoder, nye legemidler fra EMA og de største selskapene i Norge.
+                  WA Helse er salgsplattformen for helseteamet: møtene, kundene og salgsarbeidet øverst, med helsepolitikken, tilgangsløpet for nye legemidler og helsemarkedet som grunnlag.
+                  Her ser du møtene fremover og de som er avholdt, hvem som har booket flest møter, og de aktive kundene. Politikken finner du under Politikk.
                 </> : sektor === 'maritim' ? <>
                   WA Maritim samler den maritime politikken og markedet på ett sted: {S().komite.toLowerCase()}, {S().ministeren} og {S().dep}, etatene, og rederiene, verftene, leverandørene, havnene og havbruks- og sjømatselskapene.
                 </> : sektor === 'pa' ? <>
@@ -407,7 +411,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}
-                {' '}Bruk det til å se hva som skjer, finne riktig tidspunkt å påvirke og forberede møter med kunder og politikere.
+                {sektor !== 'helse' && ' Bruk det til å se hva som skjer, finne riktig tidspunkt å påvirke og forberede møter med kunder og politikere.'}
               </p>
               <p className="hero-meta">Oppdatert {datoTid(data.meta.oppdatert)}</p>
             </div>
@@ -428,7 +432,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           </div>
         )}
-        {MED_FILTER.has(hoved) && !(hoved === 'kunder' && aktivUnder !== 'lister') && <div className="filterlinje">
+        {MED_FILTER.has(hoved) && !(hoved === 'kunder' && aktivUnder !== 'lister') && !(sektor === 'helse' && aktivUnder === 'sammendrag') && <div className="filterlinje">
           <button className="filterknapp innhold" aria-expanded={visFiltre} onClick={() => setVisFiltre(!visFiltre)}>
             Filtre og søk{((filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)) > 0 ? ` (${(filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)} aktive)` : ''} <span aria-hidden>{visFiltre ? '▴' : '▾'}</span>
           </button>
@@ -471,7 +475,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           )}
           {INTRO_AKTIV[aktivUnder || hoved] && <p className="visning-intro">{INTRO_AKTIV[aktivUnder || hoved]}</p>}
-          {vis('sammendrag') && <Oversikt gaTil={byttFane} />}
+          {vis('sammendrag') && (sektor === 'helse' ? <Salgsforside /> : <Oversikt gaTil={byttFane} />)}
+          {vis('polsammendrag') && <Oversikt gaTil={byttFane} />}
           {vis('kalender') && <Kalender />}
           {vis('temaer') && <Temaer valgt={tema} setValgt={setTema} />}
           {vis('endringer') && <StoreEndringer />}

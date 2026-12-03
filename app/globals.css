@@ -938,3 +938,34 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .tabell.register tr.klikkbar:hover td { background: var(--bg-subtle, rgba(0,0,0,0.03)); }
 .ansvarlig-celle { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 @media (max-width: 700px) { .behov-liste li { grid-template-columns: 1fr; } }
+
+/* WA Helse: salgsforsiden */
+.forside-moter { list-style: none; margin: 0; padding: 0; }
+.forside-moter li { display: grid; grid-template-columns: 170px 28px 1fr; gap: var(--space-3); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
+.forside-moter .logo { width: 28px; height: 28px; }
+.forside-mote-tekst { display: flex; flex-direction: column; min-width: 0; }
+.forside-moter .mote-tid { font-size: 13px; line-height: 1.35; }
+.forside-mote-tekst .navnlenke { align-self: flex-start; text-align: left; }
+.moterangering { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.moterangering li { display: grid; grid-template-columns: 28px 56px minmax(180px, 280px) 1fr 48px; gap: var(--space-4); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
+.moterangering img { border-radius: 50%; object-fit: cover; }
+.moterangering .plass { font-family: var(--font-serif, serif); font-size: 22px; color: var(--text-muted, #8a877f); }
+.moterangering li.forst .plass { color: #3D99C7; }
+.moterangering li.forst img { box-shadow: 0 0 0 3px #3D99C7; }
+.rangering-navn { display: flex; flex-direction: column; min-width: 0; }
+.rangering-stolpe { height: 10px; background: var(--border-hairline); position: relative; }
+.rangering-stolpe > span { position: absolute; inset: 0 auto 0 0; background: #0A2240; }
+.moterangering li.forst .rangering-stolpe > span { background: #3D99C7; }
+.moterangering .tall { font-family: var(--font-serif, serif); font-size: 26px; text-align: right; }
+.kunde-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.kunde-flis { position: relative; display: flex; gap: var(--space-3); align-items: center; padding: 14px; border: 1px solid var(--border-hairline); background: var(--surface-card, #fff); cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.kunde-flis:hover { border-color: #3D99C7; }
+.kunde-flis-tekst { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.kunde-flis-merke { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
+@media (max-width: 700px) {
+  .moterangering li { grid-template-columns: 22px 44px 1fr 36px; }
+  .moterangering img { width: 44px; height: 44px; }
+  .rangering-stolpe { display: none; }
+  .forside-moter li { grid-template-columns: 1fr; gap: 4px; }
+  .forside-moter .logo { display: none; }
+}
