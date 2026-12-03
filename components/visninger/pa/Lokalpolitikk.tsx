@@ -20,9 +20,10 @@ interface Person { navn: string; parti?: string; rolle?: string; wiki?: string; 
 interface Ordforer { navn?: string; parti?: string; vara?: string; varaParti?: string; wiki?: string; varaWiki?: string; bilde?: string; varaBilde?: string; tidligere?: string[]; flertall?: string }
 interface Fakta { senter?: string; vapen?: string; nett?: string; innb?: number; areal?: number; landareal?: number }
 interface Hist { p: { k: string; pst: number }[]; fm?: number }
+interface Organ { navn: string; url: string; personer: { navn: string; parti?: string; rolle?: string; type: string; bilde?: string }[] }
 interface Enhet {
   navn: string; fylke?: string; ko?: Parti[]; fy?: Parti[]; st?: Parti[]; mandater?: number; sb?: number; fm?: number; stFm?: number; kunMandater?: boolean; bystyre?: boolean;
-  ordforer?: Ordforer; fakta?: Fakta; hist?: Record<string, Hist>; raad?: { organ: string; kilde: string; medlemmer: Person[] };
+  ordforer?: Ordforer; fakta?: Fakta; hist?: Record<string, Hist>; raad?: { organ: string; kilde: string; medlemmer: Person[] }; organer?: Organ[];
 }
 interface LokalMaling { d: string; b: string; o?: string; p: Record<string, number | null>; m: Record<string, number | null> }
 interface Lokalt { kommuner: Record<string, { navn: string; partier: string[]; malinger: LokalMaling[] }>; fylker: Record<string, { navn: string; partier: string[]; malinger: LokalMaling[] }> }
@@ -315,6 +316,10 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
   const lokal = kommune ? e.ko : e.fy;
   const organ = kommune ? (e.navn === 'Oslo' ? 'bystyret' : 'kommunestyret') : e.bystyre ? 'bystyret' : 'fylkestinget';
   const f = e.fakta || {};
+  // Fylkesrådet fra fylkeskommunens egen side når Wikipedia ikke har det (f.eks. Akershus)
+  const raadOrgan = !e.raad ? e.organer?.find((o) => /fylkesråd/i.test(o.navn) && o.personer.filter((x) => x.type === 'raad' || x.type === 'leder').length >= 3) : undefined;
+  const raad = e.raad || (raadOrgan ? { organ: 'Fylkesrådet', kilde: raadOrgan.url, medlemmer: raadOrgan.personer.filter((x) => x.type === 'raad' || x.type === 'leder').map((x) => ({ navn: x.navn, parti: x.parti, bilde: x.bilde, rolle: x.type === 'leder' ? 'fylkesrådsleder' : x.rolle?.toLowerCase() } as Person)) } : undefined);
+  const utvalg = (e.organer || []).filter((o) => o !== raadOrgan && !(raad && /fylkesråd/i.test(o.navn)) && o.personer.length);
   const siste = sisteMaling(malinger);
   const malPartier = (malinger?.partier || []).filter((p) => p !== 'Andre');
   const lokalKode = kommune ? 'K' : 'F';
@@ -382,16 +387,41 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
             {ord?.tidligere?.length ? <span className="dempet">Tidligere i perioden: {ord.tidligere.join(', ')}.</span> : null}
           </p>
         )}
-        {e.raad?.medlemmer.length ? (
+        {raad?.medlemmer.length ? (
           <>
-            <h4 className="verv-under">{e.raad.organ} ({e.raad.medlemmer.length} medlemmer)</h4>
+            <h4 className="verv-under">{raad.organ} ({raad.medlemmer.length} medlemmer)</h4>
             <div className="verv-rutenett">
-              {e.raad.medlemmer.map((m) => <PersonKort key={m.navn} p={m} tittel={`${(m.rolle || "medlem")[0].toUpperCase()}${(m.rolle || "medlem").slice(1)}${m.nestleder ? ' (nestleder)' : ''}`} />)}
+              {raad.medlemmer.map((m) => <PersonKort key={m.navn} p={m} tittel={`${(m.rolle || "medlem")[0].toUpperCase()}${(m.rolle || "medlem").slice(1)}${m.nestleder ? ' (nestleder)' : ''}`} />)}
             </div>
-            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}. Kilde: Wikipedia («{e.raad.kilde}»).</p>
+            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}. Kilde: {raad.kilde.startsWith('http') ? <a href={raad.kilde} target="_blank" rel="noreferrer">fylkeskommunens nettside</a> : <>Wikipedia («{raad.kilde}»)</>}.</p>
           </>
         ) : (
           <p className="dempet liten-tekst">{e.navn} styres etter formannskapsmodellen: {organ} velger {kommune ? 'formannskap og ordfører' : 'fylkesutvalg og fylkesordfører'}, og administrasjonen ledes av {kommune ? 'kommunedirektøren' : 'fylkeskommunedirektøren'}.</p>
+        )}
+        {utvalg.length > 0 && (
+          <>
+            <h4 className="verv-under">Utvalg og ledere</h4>
+            <div className="organ-rutenett">
+              {utvalg.map((o) => {
+                const ledere = o.personer.filter((x) => x.type === 'leder' || x.type === 'nestleder');
+                const andre = o.personer.filter((x) => x.type !== 'leder' && x.type !== 'nestleder');
+                const etterParti = Object.entries(andre.reduce<Record<string, number>>((a, x) => { const k = x.parti || '?'; a[k] = (a[k] || 0) + 1; return a; }, {}));
+                return (
+                  <div key={o.url} className="organ-kort">
+                    <h5><a href={o.url} target="_blank" rel="noreferrer">{o.navn}</a></h5>
+                    {ledere.map((x) => <PersonKort key={x.navn} p={{ navn: x.navn, parti: x.parti, bilde: x.bilde }} tittel={x.type === 'leder' ? 'Leder' : 'Nestleder'} />)}
+                    {andre.length > 0 && (
+                      <details>
+                        <summary>{andre.length} {andre.length === 1 ? 'medlem' : 'medlemmer'} til: {etterParti.map(([k, n]) => `${partiKortNavn(k)} ${n}`).join(', ')}</summary>
+                        <ul>{andre.map((x) => <li key={x.navn}><i className="prikk" style={{ background: farge(x.parti) }} /> {x.navn} <span className="dempet">({x.parti ? partiKortNavn(x.parti) : 'parti ukjent'})</span></li>)}</ul>
+                      </details>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <p className="dempet liten-tekst">Hentet automatisk fra {e.navn.split(' - ')[0]}s nettsider. Klikk på utvalget for fullstendig oversikt.</p>
+          </>
         )}
       </Seksjon>
 

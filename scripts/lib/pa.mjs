@@ -1,6 +1,7 @@
 // WA Public Affairs: meningsmålinger (Poll of polls), lokalpolitikk (valgresultat.no og Wikidata), kart (GeoJSON),
 // statsregnskapet (SSB) og regjeringen (Stortingets oversikt over statsrådene).
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
+import { ordforerBilde, fylkesorganer } from './verv.mjs';
 
 const UA = { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' };
 async function hent(url, { tekst = false, forsøk = 3, kode, headers = {} } = {}) {
@@ -268,6 +269,33 @@ async function hentRaad(logg) {
   return ut;
 }
 
+// Ordførerbilder og fylkeskommunenes organer fra egne nettsider. Mellomlagres i verv.json: bilder sjekkes på nytt etter
+// 30 dager (eller når ordføreren er byttet), organene etter 7 dager. Høyst 150 nye kommuner per kjøring.
+const FYLKESIDER = { '11': 'https://www.rogfk.no', '15': 'https://mrfylke.no', '18': 'https://www.nfk.no', '31': 'https://www.ofk.no', '32': 'https://www.afk.no', '33': 'https://bfk.no', '34': 'https://innlandetfylke.no', '39': 'https://www.vestfoldfylke.no', '40': 'https://www.telemarkfylke.no', '42': 'https://agderfk.no', '46': 'https://www.vestlandfylke.no', '50': 'https://www.trondelagfylke.no', '55': 'https://www.tromsfylke.no', '56': 'https://www.ffk.no' };
+async function vervFraNettsider({ kommuner, fylker, data, logg }) {
+  const fil = `${data}verv.json`;
+  let c = { bilder: {}, organer: {} };
+  try { c = { bilder: {}, organer: {}, ...JSON.parse(await readFile(fil, 'utf8')) }; } catch { /* første gang */ }
+  const naa = Date.now(), dag = 864e5;
+  const enheter = [...Object.entries(kommuner).map(([nr, e]) => ({ nr, e, nett: e.fakta?.nett })), ...Object.entries(fylker).filter(([nr]) => FYLKESIDER[nr]).map(([nr, e]) => ({ nr: `F${nr}`, e, nett: FYLKESIDER[nr] }))];
+  const trenger = enheter.filter(({ nr, e, nett }) => nett && e.ordforer?.navn && !e.ordforer.bilde && !(c.bilder[nr]?.navn === e.ordforer.navn && naa - Date.parse(c.bilder[nr].sjekket) < 30 * dag)).slice(0, 150);
+  await parallell(trenger, 6, async ({ nr, e, nett }) => {
+    const b = await ordforerBilde(nett, e.ordforer.navn).catch(() => null);
+    c.bilder[nr] = { navn: e.ordforer.navn, bilde: b?.bilde, side: b?.side, sjekket: new Date().toISOString() };
+  });
+  let brukt = 0;
+  for (const { nr, e } of enheter) { const b = c.bilder[nr]; if (b?.bilde && b.navn === e.ordforer?.navn && !e.ordforer.bilde) { e.ordforer.bilde = b.bilde; e.ordforer.bildeKilde = b.side; brukt++; } }
+  logg(`Verv: ${trenger.length} kommuner/fylker sjekket for ordførerbilde, ${brukt} bilder fra egne nettsider`);
+  for (const [nr, nett] of Object.entries(FYLKESIDER)) {
+    if (!(c.organer[nr] && naa - Date.parse(c.organer[nr].sjekket) < 7 * dag)) {
+      try { c.organer[nr] = { organer: await fylkesorganer(nett, logg), sjekket: new Date().toISOString() }; }
+      catch (e) { logg(`Verv: organer for ${nett} feilet (${e.message.slice(0, 60)})`); }
+    }
+    if (fylker[nr] && c.organer[nr]?.organer?.length) fylker[nr].organer = c.organer[nr].organer;
+  }
+  await writeFile(fil, JSON.stringify(c, null, 1));
+}
+
 // Portretter fra Wikipedia (sidebildet til artikkelen om personen), 50 titler per kall
 async function wikiBilder(titler, logg) {
   const ut = {};
@@ -454,6 +482,7 @@ export async function hentLokal({ rot, logg = console.log, data = `${rot}data/pa
     }
     if (arvet) logg(`Lokal: ${arvet} byråd/portretter beholdt fra forrige kjøring`);
   }
+  await vervFraNettsider({ kommuner, fylker, data, logg });
   const lokal = {
     oppdatert: new Date().toISOString(), land: { ko: ko.land, fy: fy.land, st: st.land, fm: { ko: ko.landFm, fy: fy.landFm, st: st.landFm } },
     landHist: Object.fromEntries(Object.entries(hist).map(([n, h]) => [n, { p: h.land, fm: h.landFm }])), ssbAar: fakta.ssbAar, kommuner, fylker,

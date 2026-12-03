@@ -905,3 +905,9 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .funn-liste { margin: 0 0 var(--space-4); padding-left: 1.2em; display: grid; gap: var(--space-2); max-width: 880px; }
 .tall-tabell.matrise th, .tall-tabell.matrise td { padding: 6px 8px; white-space: nowrap; }
 .tall-tabell.matrise th .prikk { margin-right: 4px; }
+.organ-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-3); }
+.organ-kort { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
+.organ-kort h5 { font: var(--type-subhead); margin: 0; }
+.organ-kort .verv-kort { border: 0; padding: 0; background: none; }
+.organ-kort details summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); }
+.organ-kort details ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; font-size: 13px; display: grid; gap: 2px; }
