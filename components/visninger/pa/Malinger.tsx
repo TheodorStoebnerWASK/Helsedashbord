@@ -10,6 +10,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { api } from '@/lib/sektor';
 import { Seksjon, Segment, Stat, Chips } from '../../felles';
 import { Graf } from '../../Graf';
+import { PopKommentarer, type PopKommentar } from './PopKommentarer';
 import type { GrafSpec } from '@/lib/graf';
 import { FONT, WA } from '@/lib/graf';
 import { farge, partiKortNavn, partiId } from '@/lib/paParti';
@@ -22,6 +23,7 @@ interface UkeSnitt { uke: string; p: Record<string, number | null>; m: Record<st
 interface MalingData {
   oppdatert: string; kilde: string; partier: string[]; malinger: Maling[];
   snitt: { mnd: string; p: Record<string, number | null>; m: Record<string, number | null> }[]; valg: Record<string, Record<string, number>>;
+  kommentarer?: PopKommentar[];
   lokalt?: { oppdatert: string; kommuner: Record<string, Lokal>; fylker: Record<string, Lokal>; land: Record<string, { partier: string[]; malinger: Maling[] }>; snitt: Record<string, UkeSnitt[]> };
 }
 
@@ -58,6 +60,7 @@ export function Malinger() {
         ]} />
       </div>
       {valg === 'st' ? <Stortinget d={d} /> : <LokaleMalinger d={d} type={valg === 'fy' ? 'fylke' : 'kommune'} />}
+      <PopKommentarer kommentarer={d.kommentarer} />
       <p className="dempet liten-tekst">Kilde: <a href="https://www.pollofpolls.no/" target="_blank" rel="noreferrer">pollofpolls.no</a>. Hentes hver dag. Sist oppdatert {dato(d.oppdatert.slice(0, 10))}.</p>
     </>
   );
@@ -263,6 +266,7 @@ function LokaleMalinger({ d, type }: { d: MalingData; type: 'fylke' | 'kommune' 
               {enhetGraf ? <Graf spec={enhetGraf} /> : <div className="infoboks"><p className="dempet">Bare én måling i {e.navn} siden 2019.</p></div>}
             </div>
             <MalingTabell malinger={e.malinger} partier={e.partier} />
+            <p className="liten-tekst"><a href={`#lokal/${type === 'fylke' ? 'fylker' : 'kommuner'}/${valgt}`}>Åpne {type === 'fylke' ? 'fylkessiden' : 'kommunesiden'} for {e.navn} →</a> (verv, fakta og tidligere valg)</p>
           </>
         ) : (
           <div className="tabell-rull">

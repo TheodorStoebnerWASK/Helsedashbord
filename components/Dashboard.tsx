@@ -290,7 +290,10 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     if (v !== h) setUnder((x) => ({ ...x, [h]: v }));
     window.scrollTo({ top: 0 });
   }, [FORELDER]);
+  // Første gang leses fanen fra adressen; ikke overskriv adressen (med undersiden) før den er lest
+  const hashLest = useRef(false);
   useEffect(() => {
+    if (!hashLest.current) { hashLest.current = true; if (location.hash.length > 1) return; }
     const u = under[hoved];
     const har = (FANER_AKTIV.find((f) => f.id === hoved)?.under.length || 0) > 0;
     const ny = `#${hoved}${har && u ? '/' + u : ''}`;

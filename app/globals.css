@@ -874,3 +874,25 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .pa-tabell.kryss td, .pa-tabell.kryss th { text-align: center; white-space: nowrap; }
 .pa-tabell.kryss td:first-child, .pa-tabell.kryss th:first-child { text-align: left; }
 @media (max-width: 600px) { .dep-rutenett { grid-template-columns: 1fr; } .partirad.med-mandater, .partirad-hode.med-mandater { grid-template-columns: 80px 1fr 52px 32px; } }
+
+/* Lokalpolitikk: kommune- og fylkessider */
+.enhet-velger { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); padding: var(--space-3) var(--space-4); background: var(--surface-card); border: 1px solid var(--border-hairline); }
+.enhet-velger select { min-width: 260px; max-width: 100%; }
+.enhet-hode { display: flex; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-5); }
+.enhet-vapen { object-fit: contain; flex: none; }
+.enhet-tittel { flex: 1; min-width: 0; }
+.enhet-tittel h2 { margin: 0 0 var(--space-1); font: var(--type-display-3); font-size: clamp(30px, 3vw, 44px); }
+.enhet-tittel p { margin: 0; }
+.verv-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-3); }
+.verv-kort { padding: var(--space-3); border: 1px solid var(--border-hairline); background: var(--surface-card); }
+.verv-kort a { color: inherit; }
+.verv-under { margin: var(--space-5) 0 var(--space-3); }
+.seter { display: flex; flex-wrap: wrap; gap: 4px; max-width: 520px; margin-bottom: var(--space-2); }
+.seter i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+.tall-tabell td:not(:first-child), .tall-tabell th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pop-kommentarer { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
+.pop-kommentar { border-top: 2px solid var(--border-strong); padding-top: var(--space-3); }
+.pop-kommentar h4 { margin: var(--space-1) 0 var(--space-2); }
+.pop-kommentar h4 a { color: inherit; }
+.pop-kommentar p { margin: 0; color: var(--text-secondary); }
+@media (max-width: 640px) { .enhet-velger select { min-width: 0; width: 100%; } .seter i { width: 11px; height: 11px; } }

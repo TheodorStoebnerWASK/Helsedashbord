@@ -11,15 +11,23 @@ import { Graf } from '../../Graf';
 import type { GrafSpec } from '@/lib/graf';
 import { farge, partiId, partiKortNavn } from '@/lib/paParti';
 import { PARTIER, PARTI_REKKEFOLGE } from '@/lib/parti';
+import { kommentarerOm, PopKommentarer, type PopKommentar } from './PopKommentarer';
 
 echarts.use([MapChart, TooltipComponent, VisualMapComponent, CanvasRenderer]);
 
 interface Parti { k: string; n?: string; pst?: number; man?: number }
-interface Enhet { navn: string; fylke?: string; ko?: Parti[]; fy?: Parti[]; st?: Parti[]; mandater?: number; sb?: number; kunMandater?: boolean; bystyre?: boolean; ordforer?: { navn?: string; parti?: string; vara?: string; varaParti?: string } }
+interface Person { navn: string; parti?: string; rolle?: string; wiki?: string; bilde?: string; nestleder?: boolean }
+interface Ordforer { navn?: string; parti?: string; vara?: string; varaParti?: string; wiki?: string; varaWiki?: string; bilde?: string; varaBilde?: string; tidligere?: string[]; flertall?: string }
+interface Fakta { senter?: string; vapen?: string; nett?: string; innb?: number; areal?: number; landareal?: number }
+interface Hist { p: { k: string; pst: number }[]; fm?: number }
+interface Enhet {
+  navn: string; fylke?: string; ko?: Parti[]; fy?: Parti[]; st?: Parti[]; mandater?: number; sb?: number; fm?: number; stFm?: number; kunMandater?: boolean; bystyre?: boolean;
+  ordforer?: Ordforer; fakta?: Fakta; hist?: Record<string, Hist>; raad?: { organ: string; kilde: string; medlemmer: Person[] };
+}
 interface LokalMaling { d: string; b: string; o?: string; p: Record<string, number | null>; m: Record<string, number | null> }
 interface Lokalt { kommuner: Record<string, { navn: string; partier: string[]; malinger: LokalMaling[] }>; fylker: Record<string, { navn: string; partier: string[]; malinger: LokalMaling[] }> }
 interface Valgte { kommuner: Record<string, [string, string][]>; fylker: Record<string, [string, string][]> }
-interface LokalData { oppdatert: string; land: { ko: Parti[]; fy: Parti[]; st: Parti[] }; kommuner: Record<string, Enhet>; fylker: Record<string, Enhet> }
+interface LokalData { oppdatert: string; land: { ko: Parti[]; fy: Parti[]; st: Parti[]; fm?: { ko?: number; fy?: number; st?: number } }; landHist?: Record<string, Hist>; ssbAar?: string; kommuner: Record<string, Enhet>; fylker: Record<string, Enhet> }
 type Modus = 'storst' | 'ordforer' | 'st' | 'parti';
 
 // Størst etter prosent, eller etter mandater der bare mandatene er kjent
@@ -39,6 +47,7 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
   const [parti, setParti] = useState('A');
   const [valgt, setValgt] = useUnderside();
   const [lokalt, setLokalt] = useState<Lokalt | null>(null);
+  const [kommentarer, setKommentarer] = useState<PopKommentar[]>([]);
   const [valgte, setValgte] = useState<Valgte | null>(null);
   const [q, setQ] = useState('');
   const [visAntall, setVisAntall] = useState(40);
@@ -46,7 +55,7 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
   const inst = useRef<echarts.ECharts | null>(null);
 
   useEffect(() => { fetch(api('lokal')).then((r) => r.json()).then(setD).catch(() => setFeil('Kunne ikke laste lokalpolitikken.')); }, []);
-  useEffect(() => { fetch(api('malinger')).then((r) => r.json()).then((j) => setLokalt(j.lokalt || null)).catch(() => {}); }, []);
+  useEffect(() => { fetch(api('malinger')).then((r) => r.json()).then((j) => { setLokalt(j.lokalt || null); setKommentarer(j.kommentarer || []); }).catch(() => {}); }, []);
   useEffect(() => { fetch(api('lokalvalgte')).then((r) => r.json()).then(setValgte).catch(() => {}); }, []);
   useEffect(() => {
     if (geo[niva]) return;
@@ -118,67 +127,102 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
   const forklaring = modus === 'ordforer'
     ? ordforerTall.map(([p, n]) => ({ f: fargeId(p), t: `${PARTIER[p].kort === 'A' ? 'Ap' : PARTIER[p].kort} (${n})` }))
     : modus === 'parti' ? [] : PARTI_REKKEFOLGE.map((p) => ({ f: fargeId(p), t: PARTIER[p].kort === 'A' ? 'Ap' : PARTIER[p].kort })).concat({ f: '#8A877F', t: 'Lokale lister og andre' });
+  const fylkeNavn = (nr?: string) => (nr ? d.fylker[nr]?.navn : undefined);
+  const sortertAlfa = Object.entries(enheter).sort((a, b) => a[1].navn.localeCompare(b[1].navn, 'nb'));
 
   return (
     <>
-      <div className="stats kompakt">
-        <Stat tall={Object.keys(enheter).length} etikett={niva === 'kommuner' ? 'kommuner' : 'fylker'} />
-        {landet?.length ? <Stat tall={partiKortNavn(storst(landet)!.k)} etikett={`største parti ved ${niva === 'kommuner' ? 'kommunestyrevalget' : 'fylkestingsvalget'} 2023`} hint={`${fmt(storst(landet)!.pst)} % på landsbasis`} /> : null}
-        {ordforerTall[0] && <Stat tall={ordforerTall[0][1]} etikett={`${niva === 'kommuner' ? 'ordførere' : 'fylkesordførere'} fra ${PARTIER[ordforerTall[0][0]].navn}`} />}
-        {lokalt && <Stat tall={Object.keys((niva === 'kommuner' ? lokalt.kommuner : lokalt.fylker) || {}).length} etikett={`${niva === 'kommuner' ? 'kommuner' : 'fylker'} med lokale målinger`} hint="Poll of polls" />}
+      <div className="enhet-velger">
+        <label className="dempet liten-tekst" htmlFor="enhet-velger">{niva === 'kommuner' ? 'Gå til kommune' : 'Gå til fylke'}</label>
+        <select id="enhet-velger" className="sesjonvelger" value={valgt && enheter[valgt] ? valgt : ''} onChange={(x) => setValgt(x.target.value)}>
+          <option value="">{niva === 'kommuner' ? `Velg blant ${Object.keys(enheter).length} kommuner` : 'Velg fylke'}</option>
+          {niva === 'kommuner'
+            ? Object.entries(d.fylker).sort((a, b) => a[1].navn.localeCompare(b[1].navn, 'nb')).map(([fnr, f]) => (
+              <optgroup key={fnr} label={f.navn}>
+                {sortertAlfa.filter(([, x]) => x.fylke === fnr).map(([nr, x]) => <option key={nr} value={nr}>{x.navn}</option>)}
+              </optgroup>
+            ))
+            : sortertAlfa.map(([nr, x]) => <option key={nr} value={nr}>{x.navn}</option>)}
+        </select>
+        {e && <button className="knapp knapp-lys" onClick={() => setValgt('')}>← Tilbake til kartet</button>}
       </div>
-      <div className="lokale-filtre">
-        <Segment etikett="Farg kartet etter" verdi={modus} sett={setModus} valg={[
-          { id: 'storst', navn: niva === 'kommuner' ? 'Største parti i kommunestyret' : 'Største parti i fylkestinget' },
-          { id: 'ordforer', navn: niva === 'kommuner' ? 'Ordførerens parti' : 'Fylkesordførerens parti' },
-          { id: 'st', navn: 'Stortingsvalget 2025' },
-          { id: 'parti', navn: 'Oppslutning for ett parti' },
-        ]} />
-        {modus === 'parti' && (
-          <select className="sesjonvelger" value={parti} onChange={(x) => setParti(x.target.value)} aria-label="Velg parti">
-            {PARTI_REKKEFOLGE.filter((p) => p !== 'PF').map((p) => <option key={p} value={p}>{PARTIER[p].navn}</option>)}
-          </select>
-        )}
-        <div className="sok-med-treff">
-          <input className="sokefelt" type="search" placeholder={niva === 'kommuner' ? 'Finn kommune' : 'Finn fylke'} value={q} onChange={(x) => setQ(x.target.value)} aria-label="Finn" />
-          {sokTreff.length > 0 && <div className="sok-treffliste">{sokTreff.map(([nr, x]) => <button key={nr} onClick={() => { setValgt(nr); setQ(''); }}>{x.navn}</button>)}</div>}
+      {e && valgt && <Enhetsside nr={valgt} e={e} niva={niva} d={d} lukk={() => setValgt('')} malinger={lokaleMalinger} valgte={valgteHer} kommentarer={kommentarer} lokalt={lokalt} fylkeNavn={fylkeNavn(e.fylke)} />}
+      <div style={e ? { display: 'none' } : undefined}>
+        <div className="stats kompakt">
+          <Stat tall={Object.keys(enheter).length} etikett={niva === 'kommuner' ? 'kommuner' : 'fylker'} />
+          {landet?.length ? <Stat tall={partiKortNavn(storst(landet)!.k)} etikett={`største parti ved ${niva === 'kommuner' ? 'kommunestyrevalget' : 'fylkestingsvalget'} 2023`} hint={`${fmt(storst(landet)!.pst)} % på landsbasis`} /> : null}
+          {ordforerTall[0] && <Stat tall={ordforerTall[0][1]} etikett={`${niva === 'kommuner' ? 'ordførere' : 'fylkesordførere'} fra ${PARTIER[ordforerTall[0][0]].navn}`} />}
+          {d.land.fm?.[niva === 'kommuner' ? 'ko' : 'fy'] ? <Stat tall={`${fmt(d.land.fm[niva === 'kommuner' ? 'ko' : 'fy'])} %`} etikett="valgdeltakelse i 2023" /> : null}
+          {lokalt && <Stat tall={Object.keys((niva === 'kommuner' ? lokalt.kommuner : lokalt.fylker) || {}).length} etikett={`${niva === 'kommuner' ? 'kommuner' : 'fylker'} med lokale målinger`} hint="Poll of polls" />}
         </div>
-      </div>
-      {forklaring.length > 0 && <div className="kart-forklaring">{forklaring.map((x) => <span key={x.t}><i style={{ background: x.f }} />{x.t}</span>)}</div>}
-      <div className="kart-ramme">
-        <div ref={ref} className="kart-flate" role="img" aria-label={`Kart over ${niva}`} />
-        <div className="kart-detalj">
-          {e ? <Detalj e={e} niva={niva} lukk={() => setValgt('')} malinger={lokaleMalinger} valgte={valgteHer} /> : (
-            <>
-              <h3>{niva === 'kommuner' ? 'Kommunevalget 2023' : 'Fylkestingsvalget 2023'}</h3>
-              <p className="dempet liten-tekst">Klikk på {niva === 'kommuner' ? 'en kommune' : 'et fylke'} i kartet for detaljer. Dra og scroll for å zoome.</p>
-              <Partistolper partier={landet} />
-            </>
+        <div className="lokale-filtre">
+          <Segment etikett="Farg kartet etter" verdi={modus} sett={setModus} valg={[
+            { id: 'storst', navn: niva === 'kommuner' ? 'Største parti i kommunestyret' : 'Største parti i fylkestinget' },
+            { id: 'ordforer', navn: niva === 'kommuner' ? 'Ordførerens parti' : 'Fylkesordførerens parti' },
+            { id: 'st', navn: 'Stortingsvalget 2025' },
+            { id: 'parti', navn: 'Oppslutning for ett parti' },
+          ]} />
+          {modus === 'parti' && (
+            <select className="sesjonvelger" value={parti} onChange={(x) => setParti(x.target.value)} aria-label="Velg parti">
+              {PARTI_REKKEFOLGE.filter((p) => p !== 'PF').map((p) => <option key={p} value={p}>{PARTIER[p].navn}</option>)}
+            </select>
           )}
+          <div className="sok-med-treff">
+            <input className="sokefelt" type="search" placeholder={niva === 'kommuner' ? 'Finn kommune' : 'Finn fylke'} value={q} onChange={(x) => setQ(x.target.value)} aria-label="Finn" />
+            {sokTreff.length > 0 && <div className="sok-treffliste">{sokTreff.map(([nr, x]) => <button key={nr} onClick={() => { setValgt(nr); setQ(''); }}>{x.navn}</button>)}</div>}
+          </div>
         </div>
+        {forklaring.length > 0 && <div className="kart-forklaring">{forklaring.map((x) => <span key={x.t}><i style={{ background: x.f }} />{x.t}</span>)}</div>}
+        <div className="kart-ramme">
+          <div ref={ref} className="kart-flate" role="img" aria-label={`Kart over ${niva}`} />
+          <div className="kart-detalj">
+            <h3>{niva === 'kommuner' ? 'Kommunevalget 2023' : 'Fylkestingsvalget 2023'}</h3>
+            <p className="dempet liten-tekst">Klikk på {niva === 'kommuner' ? 'en kommune' : 'et fylke'} i kartet, eller velg i listen over, for å åpne siden med verv, fakta, tidligere valg og målinger. Dra og scroll for å zoome.</p>
+            <Partistolper partier={landet} />
+          </div>
+        </div>
+        <Seksjon tittel={niva === 'kommuner' ? `Kommunene etter folketall (${Object.keys(enheter).length})` : 'Alle fylkene'}>
+          <Oversiktstabell enheter={enheter} niva={niva} valgt={valgt} velg={setValgt} antall={niva === 'kommuner' ? visAntall : 30} lokalt={lokalt} />
+          {niva === 'kommuner' && visAntall < Object.keys(enheter).length && <button className="knapp knapp-lys vis-flere" onClick={() => setVisAntall(400)}>Vis alle {Object.keys(enheter).length} kommunene</button>}
+          <Kilder />
+        </Seksjon>
       </div>
-      <Seksjon tittel={niva === 'kommuner' ? `Kommunene etter størrelse (${Object.keys(enheter).length})` : 'Alle fylkene'}>
-        <div className="tabell-rull">
-          <table className="pa-tabell">
-            <thead><tr><th>{niva === 'kommuner' ? 'Kommune' : 'Fylke'}</th><th>{niva === 'kommuner' ? 'Ordfører' : 'Fylkesordfører'}</th><th>Største parti</th><th>Representanter</th>{niva === 'kommuner' && <th>Stemmeberettigede</th>}</tr></thead>
-            <tbody>
-              {Object.entries(enheter).sort((a, b) => (niva === 'kommuner' ? (b[1].sb || 0) - (a[1].sb || 0) : a[1].navn.localeCompare(b[1].navn, 'nb'))).slice(0, niva === 'kommuner' ? visAntall : 20).map(([nr, x]) => {
-                const s = storst(lokale(x));
-                return (
-                  <tr key={nr} className={`klikkbar${nr === valgt ? ' valgt' : ''}`} onClick={() => setValgt(nr)}>
-                    <td>{x.navn}</td><td>{x.ordforer?.navn ? `${x.ordforer.navn} (${x.ordforer.parti ? partiKortNavn(ordforerKode(x.ordforer.parti) || '') : '?'})` : '–'}</td>
-                    <td><i className="prikk" style={{ background: farge(s?.k) }} /> {storstTekst(s)}</td>
-                    <td>{x.mandater ?? '–'}</td>{niva === 'kommuner' && <td>{x.sb?.toLocaleString('nb-NO') ?? '–'}</td>}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        {niva === 'kommuner' && visAntall < Object.keys(enheter).length && <button className="knapp knapp-lys vis-flere" onClick={() => setVisAntall(400)}>Vis alle {Object.keys(enheter).length} kommunene</button>}
-        <p className="dempet liten-tekst">Kilder: valgresultat.no og Valgdirektoratets lister over valgte kandidater (med forbehold om senere endringer), ordførere fra Wikipedias liste over ordførere 2023–2027, lokale målinger fra Poll of polls, kart fra Kartverket via github.com/robhop/fylker-og-kommuner. Kommunene er slått sammen til dagens inndeling.</p>
-      </Seksjon>
     </>
+  );
+}
+
+const Kilder = () => <p className="dempet liten-tekst">Kilder: valgresultat.no og Valgdirektoratets lister over valgte kandidater (med forbehold om senere endringer), ordførere, byråd og fylkesråd fra Wikipedia, folketall og areal fra SSB (tabell 11342), administrasjonssenter og våpen fra Wikidata, lokale målinger og kommentarer fra Poll of polls, kart fra Kartverket via github.com/robhop/fylker-og-kommuner. Kommunene er slått sammen til dagens inndeling.</p>;
+const tusen = (v?: number) => (v == null ? '–' : Math.round(v).toLocaleString('nb-NO'));
+const sisteMaling = (l?: { malinger: LokalMaling[] }) => l?.malinger[l.malinger.length - 1];
+const kortDato = (d: string) => `${Number(d.slice(8, 10))}.${Number(d.slice(5, 7))}.${d.slice(0, 4)}`;
+
+function Oversiktstabell({ enheter, niva, valgt, velg, antall, lokalt }: { enheter: Record<string, Enhet>; niva: 'kommuner' | 'fylker'; valgt?: string; velg: (nr: string) => void; antall: number; lokalt: Lokalt | null }) {
+  const lokale = (e: Enhet) => (niva === 'kommuner' ? e.ko : e.fy);
+  const rader = Object.entries(enheter).sort((a, b) => (b[1].fakta?.innb || b[1].sb || 0) - (a[1].fakta?.innb || a[1].sb || 0)).slice(0, antall);
+  return (
+    <div className="tabell-rull">
+      <table className="pa-tabell">
+        <thead><tr><th>{niva === 'kommuner' ? 'Kommune' : 'Fylke'}</th><th>Innbyggere</th><th>{niva === 'kommuner' ? 'Ordfører' : 'Fylkesordfører'}</th><th>Største parti 2023</th><th>Repr.</th><th>Valgdeltakelse</th><th>Siste lokale måling</th></tr></thead>
+        <tbody>
+          {rader.map(([nr, x]) => {
+            const s = storst(lokale(x));
+            const m = sisteMaling((niva === 'kommuner' ? lokalt?.kommuner : lokalt?.fylker)?.[nr]);
+            const mStorst = m ? Object.entries(m.p).filter(([k]) => k !== 'Andre').sort((a, b) => (b[1] || 0) - (a[1] || 0))[0] : undefined;
+            return (
+              <tr key={nr} className={`klikkbar${nr === valgt ? ' valgt' : ''}`} onClick={() => velg(nr)}>
+                <td><strong>{x.navn}</strong></td>
+                <td>{tusen(x.fakta?.innb)}</td>
+                <td>{x.ordforer?.navn ? `${x.ordforer.navn} (${x.ordforer.parti ? partiKortNavn(ordforerKode(x.ordforer.parti) || '') : '?'})` : '–'}</td>
+                <td><i className="prikk" style={{ background: farge(s?.k) }} /> {storstTekst(s)}</td>
+                <td>{x.mandater ?? '–'}</td>
+                <td>{x.fm != null ? `${fmt(x.fm)} %` : '–'}</td>
+                <td>{m && mStorst ? <><i className="prikk" style={{ background: farge(mStorst[0]) }} /> {partiKortNavn(mStorst[0])} {fmt(mStorst[1])} % <span className="dempet liten-tekst">({kortDato(m.d)})</span></> : <span className="dempet">–</span>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -201,43 +245,192 @@ function Partistolper({ partier, mandater }: { partier?: Parti[]; mandater?: boo
   );
 }
 
-function Detalj({ e, niva, lukk, malinger, valgte }: { e: Enhet; niva: 'kommuner' | 'fylker'; lukk: () => void; malinger?: { partier: string[]; malinger: LokalMaling[] }; valgte?: [string, string][] }) {
-  const lokal = niva === 'kommuner' ? e.ko : e.fy;
-  const [visValgte, setVisValgte] = useState(false);
-  const organ = niva === 'kommuner' ? (e.navn === 'Oslo' ? 'bystyret' : 'kommunestyret') : e.bystyre ? 'bystyret' : 'fylkestinget';
-  const siste = malinger?.malinger[malinger.malinger.length - 1];
-  const partier = (malinger?.partier || []).filter((p) => p !== 'Andre');
-  const malGraf: GrafSpec | null = malinger && malinger.malinger.length > 1 ? {
-    id: `lokal-maling-${e.navn}`, tittel: `Lokale målinger i ${e.navn}`, undertittel: 'Prosent', kilde: 'Poll of polls', form: 'linje', enhet: '%',
-    kategorier: malinger.malinger.map((m) => `${m.d.slice(8, 10)}.${m.d.slice(5, 7)}.${m.d.slice(2, 4)}`),
-    serier: partier.map((p) => ({ navn: partiKortNavn(p), farge: farge(p), data: malinger.malinger.map((m) => m.p[p] ?? 0) })),
-  } : null;
+// Én prikk per representant, partiene fra venstre mot høyre
+function Seter({ partier }: { partier?: Parti[] }) {
+  if (!partier?.some((p) => p.man)) return null;
+  const rang = (k: string) => { const i = PARTI_REKKEFOLGE.indexOf(partiId(k) || ''); return i < 0 ? 99 : i; };
+  const liste = [...partier].filter((p) => p.man).sort((a, b) => rang(a.k) - rang(b.k));
   return (
-    <>
-      <div className="detalj-hode">
-        <h3>{e.navn}</h3>
+    <div className="seter" aria-label="Representantene etter parti">
+      {liste.flatMap((p) => Array.from({ length: p.man || 0 }, (_, i) => <i key={`${p.k}-${i}`} style={{ background: farge(p.k) }} title={`${p.n || partiKortNavn(p.k)}: ${p.man}`} />))}
+    </div>
+  );
+}
+
+const wikiLenke = (t?: string) => (t ? `https://no.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}` : undefined);
+function PersonKort({ p, tittel }: { p: Person; tittel: string }) {
+  const lenke = wikiLenke(p.wiki);
+  return (
+    <div className="dep-person verv-kort">
+      {p.bilde ? <img src={p.bilde} alt={p.navn} width={72} height={90} loading="lazy" referrerPolicy="no-referrer" /> : <span className="dep-person-tom">{p.navn.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>}
+      <div>
+        <span className="dempet liten-tekst">{tittel}</span>
+        <strong>{lenke ? <a href={lenke} target="_blank" rel="noreferrer">{p.navn}</a> : p.navn}</strong>
+        {p.parti && <span className="liten-tekst"><i className="prikk" style={{ background: farge(ordforerKode(p.parti)) }} /> {PARTIER[ordforerKode(p.parti) || '']?.navn || p.parti}</span>}
+      </div>
+    </div>
+  );
+}
+
+const VALGNAVN: Record<string, string> = { K2019: 'Kommunestyre 2019', K2023: 'Kommunestyre 2023', F2019: 'Fylkesting 2019', F2023: 'Fylkesting 2023', S2021: 'Storting 2021', S2025: 'Storting 2025' };
+const VALGFARGE: Record<string, string> = { K2019: '#C9C5BB', F2019: '#C9C5BB', K2023: '#8A877F', F2023: '#8A877F', S2021: '#A9BFCB', S2025: '#4A6B7C', maling: '#0A0A0A' };
+const sumParti = (l: { k: string; pst?: number }[] | undefined, id: string) => { if (!l?.length) return undefined; const v = l.filter((p) => partiId(p.k) === id).reduce((a, p) => a + (p.pst || 0), 0); return Math.round(v * 10) / 10; };
+
+function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokalt, fylkeNavn }: {
+  nr: string; e: Enhet; niva: 'kommuner' | 'fylker'; d: LokalData; lukk: () => void; malinger?: { partier: string[]; malinger: LokalMaling[] }; valgte?: [string, string][];
+  kommentarer: PopKommentar[]; lokalt: Lokalt | null; fylkeNavn?: string;
+}) {
+  const [visValgte, setVisValgte] = useState(false);
+  const kommune = niva === 'kommuner';
+  const lokal = kommune ? e.ko : e.fy;
+  const organ = kommune ? (e.navn === 'Oslo' ? 'bystyret' : 'kommunestyret') : e.bystyre ? 'bystyret' : 'fylkestinget';
+  const f = e.fakta || {};
+  const siste = sisteMaling(malinger);
+  const malPartier = (malinger?.partier || []).filter((p) => p !== 'Andre');
+  const lokalKode = kommune ? 'K' : 'F';
+  // Tidligere valg: lokalvalgene 2019 og 2023, stortingsvalgene 2021 og 2025, og siste lokale måling
+  const kolonner = [
+    { id: `${lokalKode}2019`, l: e.hist?.[`${lokalKode}2019`]?.p, fm: e.hist?.[`${lokalKode}2019`]?.fm },
+    { id: `${lokalKode}2023`, l: lokal?.filter((p) => p.pst != null).map((p) => ({ k: p.k, pst: p.pst! })), fm: e.fm },
+    { id: 'S2021', l: e.hist?.S2021?.p, fm: e.hist?.S2021?.fm },
+    { id: 'S2025', l: e.st?.map((p) => ({ k: p.k, pst: p.pst || 0 })), fm: e.stFm },
+  ].filter((k) => k.l?.length);
+  const malKol = siste ? { id: 'maling', navn: `Måling ${kortDato(siste.d)}`, l: Object.entries(siste.p).map(([k, v]) => ({ k, pst: v ?? 0 })) } : null;
+  const hovedpartier = PARTI_REKKEFOLGE.filter((p) => p !== 'PF' && [...kolonner, ...(malKol ? [malKol] : [])].some((k) => (sumParti(k.l, p) || 0) > 0));
+  const histGraf: GrafSpec | null = kolonner.length > 1 || malKol ? {
+    id: `lokal-hist-${nr}`, tittel: `Valgresultater i ${e.navn}`, undertittel: 'Prosent av stemmene', kilde: 'valgresultat.no og Poll of polls', form: 'stolpe', enhet: '%',
+    kategorier: hovedpartier.map((p) => (PARTIER[p].kort === 'A' ? 'Ap' : PARTIER[p].kort)),
+    serier: [...kolonner.map((k) => ({ navn: VALGNAVN[k.id], farge: VALGFARGE[k.id], data: hovedpartier.map((p) => sumParti(k.l, p) ?? 0) })), ...(malKol ? [{ navn: `Siste måling (${siste!.b})`, farge: VALGFARGE.maling, data: hovedpartier.map((p) => sumParti(malKol.l, p) ?? 0) }] : [])],
+  } : null;
+  const malGraf: GrafSpec | null = malinger && malinger.malinger.length > 1 ? {
+    id: `lokal-maling-${nr}`, tittel: `Lokale målinger i ${e.navn}`, undertittel: 'Prosent', kilde: 'Poll of polls', form: 'linje', enhet: '%',
+    kategorier: malinger.malinger.map((m) => kortDato(m.d)),
+    serier: malPartier.map((p) => ({ navn: partiKortNavn(p), farge: farge(p), data: malinger.malinger.map((m) => m.p[p] ?? 0) })),
+  } : null;
+  const omtalt = kommentarerOm(kommentarer, [e.navn.split(' - ')[0]]);
+  const kommunerHer = !kommune ? Object.entries(d.kommuner).filter(([, k]) => k.fylke === nr || (nr === '03' && k.fylke === '03')) : [];
+  const ord = e.ordforer;
+  const tittelOrd = kommune ? 'Ordfører' : e.bystyre ? 'Ordfører' : 'Fylkesordfører';
+
+  return (
+    <div className="enhetsside">
+      <div className="enhet-hode">
+        {f.vapen && <img src={`${f.vapen}?width=120`} alt={`Våpenet til ${e.navn}`} width={64} height={76} className="enhet-vapen" referrerPolicy="no-referrer" />}
+        <div className="enhet-tittel">
+          <h2>{e.navn}</h2>
+          <p className="dempet">
+            {kommune ? <>Kommune i {e.fylke ? <a href={`#lokal/fylker/${e.fylke}`}>{fylkeNavn || 'fylket'}</a> : 'Norge'}</> : nr === '03' ? 'Oslo er både kommune og fylke' : 'Fylkeskommune'}
+            {f.nett && <> · <a href={f.nett} target="_blank" rel="noreferrer">{f.nett.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></>}
+            {kommune && <> · <a href={`https://www.pollofpolls.no/?cmd=Kommunestyre&kommune=${Number(nr)}`} target="_blank" rel="noreferrer">Poll of polls</a></>}
+          </p>
+        </div>
         <button className="lukk-knapp" onClick={lukk} aria-label="Lukk" title="Lukk">×</button>
       </div>
-      {e.ordforer?.navn
-        ? <p><strong>{niva === 'kommuner' ? 'Ordfører' : 'Fylkesordfører'}:</strong> {e.ordforer.navn}{e.ordforer.parti ? ` (${partiKortNavn(e.ordforer.parti)})` : ''}{e.ordforer.vara && <><br /><span className="dempet liten-tekst">Varaordfører: {e.ordforer.vara}{e.ordforer.varaParti ? ` (${partiKortNavn(e.ordforer.varaParti)})` : ''}</span></>}</p>
-        : <p className="dempet liten-tekst">{niva === 'kommuner' ? 'Ordfører' : 'Fylkesordfører'} er ikke registrert.</p>}
-      <p className="dempet liten-tekst">{e.mandater ? `${e.mandater} representanter i ${organ}` : ''}{e.sb ? ` · ${e.sb.toLocaleString('nb-NO')} stemmeberettigede` : ''}</p>
-      <div className="partirad-hode med-mandater"><h4>Valget 2023</h4><span /><span className="tall">Prosent</span><span className="tall mandat">Repr.</span></div>
-      <Partistolper partier={lokal} mandater />
-      {e.kunMandater && <p className="dempet liten-tekst">Prosentene mangler hos valgresultat.no; mandatene er fra Valgdirektoratets liste over valgte.</p>}
-      {siste && (
-        <>
-          <h4>Siste lokale måling: {siste.b}{siste.o ? ` / ${siste.o}` : ''}, {Number(siste.d.slice(8, 10))}.{Number(siste.d.slice(5, 7))}.{siste.d.slice(0, 4)}</h4>
-          <Partistolper partier={partier.map((p) => ({ k: p, pst: siste.p[p] ?? 0, man: siste.m[p] ?? undefined }))} mandater />
-          {malGraf && <Graf spec={malGraf} hoyde={260} />}
-          <p className="dempet liten-tekst">{malinger!.malinger.length} lokale målinger siden 2019 hos Poll of polls.</p>
-        </>
+
+      <div className="stats kompakt">
+        <Stat tall={tusen(f.innb)} etikett="innbyggere" hint={d.ssbAar ? `SSB, 1. januar ${d.ssbAar}` : 'SSB'} />
+        <Stat tall={f.areal != null ? `${tusen(f.areal)} km²` : '–'} etikett="areal" hint={f.innb && f.landareal ? `${fmt(f.innb / f.landareal)} innbyggere per km² land` : undefined} />
+        <Stat tall={f.senter || (kommune ? e.navn : '–')} etikett={kommune ? 'administrasjonssenter' : 'fylkeshovedstad'} hint={kommune ? 'sete for kommunestyret' : 'sete for fylkestinget'} />
+        <Stat tall={tusen(e.sb)} etikett="stemmeberettigede" hint={`${kommune ? 'kommunestyrevalget' : 'fylkestingsvalget'} 2023`} />
+        <Stat tall={e.fm != null ? `${fmt(e.fm)} %` : '–'} etikett="valgdeltakelse 2023" hint={d.land.fm?.[kommune ? 'ko' : 'fy'] != null ? `landet: ${fmt(d.land.fm[kommune ? 'ko' : 'fy'])} %` : undefined} />
+        <Stat tall={e.mandater ?? '–'} etikett={`representanter i ${organ}`} />
+      </div>
+
+      <Seksjon tittel="Hvem styrer">
+        <div className="verv-rutenett">
+          {ord?.navn ? <PersonKort tittel={tittelOrd} p={{ navn: ord.navn, parti: ord.parti, wiki: ord.wiki, bilde: ord.bilde }} /> : <p className="dempet">{tittelOrd} er ikke registrert.</p>}
+          {ord?.vara && <PersonKort tittel={kommune || e.bystyre ? 'Varaordfører' : 'Fylkesvaraordfører'} p={{ navn: ord.vara, parti: ord.varaParti, wiki: ord.varaWiki, bilde: ord.varaBilde }} />}
+        </div>
+        {(ord?.flertall || ord?.tidligere?.length) && (
+          <p className="liten-tekst">
+            {ord?.flertall && <>Flertallet bak {kommune ? 'ordføreren' : 'fylkesordføreren'}: <strong>{ord.flertall}</strong>. </>}
+            {ord?.tidligere?.length ? <span className="dempet">Tidligere i perioden: {ord.tidligere.join(', ')}.</span> : null}
+          </p>
+        )}
+        {e.raad?.medlemmer.length ? (
+          <>
+            <h4 className="verv-under">{e.raad.organ} ({e.raad.medlemmer.length} medlemmer)</h4>
+            <div className="verv-rutenett">
+              {e.raad.medlemmer.map((m) => <PersonKort key={m.navn} p={m} tittel={`${(m.rolle || "medlem")[0].toUpperCase()}${(m.rolle || "medlem").slice(1)}${m.nestleder ? ' (nestleder)' : ''}`} />)}
+            </div>
+            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}. Kilde: Wikipedia («{e.raad.kilde}»).</p>
+          </>
+        ) : (
+          <p className="dempet liten-tekst">{e.navn} styres etter formannskapsmodellen: {organ} velger {kommune ? 'formannskap og ordfører' : 'fylkesutvalg og fylkesordfører'}, og administrasjonen ledes av {kommune ? 'kommunedirektøren' : 'fylkeskommunedirektøren'}.</p>
+        )}
+      </Seksjon>
+
+      <Seksjon tittel={`Sammensetningen av ${organ} 2023–2027`}>
+        <div className="rutenett-2">
+          <div>
+            <Seter partier={lokal} />
+            <p className="dempet liten-tekst">{e.mandater ? `${e.mandater} representanter. ` : ''}Én prikk per representant.</p>
+          </div>
+          <div>
+            <div className="partirad-hode med-mandater"><h4>Valget 2023</h4><span /><span className="tall">Prosent</span><span className="tall mandat">Repr.</span></div>
+            <Partistolper partier={lokal} mandater />
+            {e.kunMandater && <p className="dempet liten-tekst">Prosentene mangler hos valgresultat.no; mandatene er fra Valgdirektoratets liste over valgte.</p>}
+          </div>
+        </div>
+      </Seksjon>
+
+      {kolonner.length > 0 && (
+        <Seksjon tittel="Tidligere valg">
+          {histGraf && <Graf spec={histGraf} hoyde={340} />}
+          <div className="tabell-rull">
+            <table className="pa-tabell tall-tabell">
+              <thead><tr><th>Parti</th>{kolonner.map((k) => <th key={k.id}>{VALGNAVN[k.id]}</th>)}{malKol && <th>{malKol.navn}</th>}</tr></thead>
+              <tbody>
+                {hovedpartier.map((p) => (
+                  <tr key={p}>
+                    <td><i className="prikk" style={{ background: fargeId(p) }} /> {PARTIER[p].navn}</td>
+                    {kolonner.map((k) => <td key={k.id}>{fmt(sumParti(k.l, p))}</td>)}
+                    {malKol && <td><strong>{fmt(sumParti(malKol.l, p))}</strong></td>}
+                  </tr>
+                ))}
+                <tr className="dempet"><td>Valgdeltakelse</td>{kolonner.map((k) => <td key={k.id}>{k.fm != null ? `${fmt(k.fm)} %` : '–'}</td>)}{malKol && <td />}</tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="dempet liten-tekst">Prosent av godkjente stemmer i {kommune ? 'kommunen' : 'fylket'}. {kommune ? 'Kommuner som er slått sammen eller delt etter 2019 vises med resultatet for kommunen med samme navn den gang.' : 'Fylker som er delt eller slått sammen etter 2019 har ikke tall fra 2019.'}</p>
+        </Seksjon>
       )}
-      {e.st?.length ? <><h4>Stortingsvalget 2025</h4><Partistolper partier={e.st} /></> : null}
+
+      {siste && (
+        <Seksjon tittel={`Lokale målinger (${malinger!.malinger.length})`}>
+          <div className="rutenett-2">
+            <div>
+              <h4>Siste måling: {siste.b}{siste.o ? ` for ${siste.o}` : ''}, {kortDato(siste.d)}</h4>
+              <div className="partirad-hode med-mandater"><span /><span /><span className="tall">Prosent</span><span className="tall mandat">Repr.</span></div>
+              <Partistolper partier={malPartier.map((p) => ({ k: p, pst: siste.p[p] ?? 0, man: siste.m[p] ?? undefined }))} mandater />
+            </div>
+            {malGraf ? <Graf spec={malGraf} hoyde={300} /> : <div className="infoboks"><p className="dempet">Bare én lokal måling siden 2019.</p></div>}
+          </div>
+          <div className="tabell-rull">
+            <table className="pa-tabell tall-tabell">
+              <thead><tr><th>Dato</th><th style={{ textAlign: "left" }}>Byrå</th>{malPartier.map((p) => <th key={p}>{partiKortNavn(p)}</th>)}</tr></thead>
+              <tbody>
+                {[...malinger!.malinger].reverse().map((m, i) => (
+                  <tr key={i}><td>{kortDato(m.d)}</td><td style={{ textAlign: "left" }}>{m.b}{m.o ? <span className="dempet liten-tekst"> / {m.o}</span> : null}</td>{malPartier.map((p) => <td key={p}>{fmt(m.p[p])}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Seksjon>
+      )}
+      {!siste && <p className="dempet liten-tekst">Poll of polls har ingen lokale målinger for {e.navn} siden valget i 2019.</p>}
+
+      <PopKommentarer kommentarer={omtalt} tittel={`Poll of polls om ${e.navn}`} antall={4} />
+
+      {!kommune && kommunerHer.length > 0 && (
+        <Seksjon tittel={`Kommunene i ${e.navn} (${kommunerHer.length})`}>
+          <Oversiktstabell enheter={Object.fromEntries(kommunerHer)} niva="kommuner" velg={(k) => { location.hash = `#lokal/kommuner/${k}`; }} antall={400} lokalt={lokalt} />
+        </Seksjon>
+      )}
+
       {valgte?.length ? (
-        <>
-          <button className="lenkeknapp" onClick={() => setVisValgte(!visValgte)}>{visValgte ? '− Skjul' : '+ Vis'} de {valgte.length} valgte representantene</button>
-          {visValgte && (
+        <Seksjon tittel={`De valgte representantene (${valgte.length})`} hoyre={<button className="lenkeknapp" onClick={() => setVisValgte(!visValgte)}>{visValgte ? '− Skjul' : '+ Vis alle'}</button>}>
+          {visValgte ? (
             <div className="valgte-liste">
               {[...new Set(valgte.map(([, p]) => p))].map((p) => (
                 <div key={p}>
@@ -245,11 +438,12 @@ function Detalj({ e, niva, lukk, malinger, valgte }: { e: Enhet; niva: 'kommuner
                   <p className="liten-tekst">{valgte.filter(([, x]) => x === p).map(([n]) => n).join(', ')}</p>
                 </div>
               ))}
-              <p className="dempet liten-tekst">Valgt i 2023, med forbehold om senere endringer (fritak, opprykk av vara).</p>
             </div>
-          )}
-        </>
+          ) : <p className="dempet liten-tekst">Alle som ble valgt til {organ} i 2023, gruppert etter parti.</p>}
+          <p className="dempet liten-tekst">Valgt i 2023, med forbehold om senere endringer (fritak, opprykk av vara).</p>
+        </Seksjon>
       ) : null}
-    </>
+      <Kilder />
+    </div>
   );
 }
