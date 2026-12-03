@@ -167,7 +167,9 @@ export async function hentSelskaper(cfg, cache, { rot, logg = console.log, logoe
     if (logoer) {
     // LMI-logo først, deretter tidligere lagret logo, til slutt ikon fra selskapets nettsted
     const lmiFil = ['svg', 'png', 'webp', 'jpg'].map((e) => `/logo/${s.nokkel}-lmi.${e}`).find((f) => existsSync(`${rot}public${f}`));
-    x.logo = lmi.get(s.nokkel) || lmiFil || (gammel.logo && existsSync(`${rot}public${gammel.logo}`) ? gammel.logo : await hentLogo({ ...s, domene: s.domene || domeneFra(x.hjemmeside) }, logoDir, null));
+    // Logoer lagt inn for hånd (public/logo/manuell/<orgnr>.png) går foran alt annet
+    const manuell = ['png', 'svg', 'jpg'].map((e) => `/logo/manuell/${s.nokkel}.${e}`).find((f) => existsSync(`${rot}public${f}`));
+    x.logo = manuell || lmi.get(s.nokkel) || lmiFil || (gammel.logo && existsSync(`${rot}public${gammel.logo}`) ? gammel.logo : await hentLogo({ ...s, domene: s.domene || domeneFra(x.hjemmeside) }, logoDir, null));
     }
     if (s.sponsor) {
       try { const st = await hentStudier(s.sponsor); x.fase3 = st.totalt; x.studier = st.studier; }

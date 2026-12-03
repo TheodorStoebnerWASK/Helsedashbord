@@ -932,6 +932,12 @@
      "navn": "Abel Health",
      "domene": "abelhealth.no",
      "match": "abel health|\\babel\\b"
+    },
+    {
+     "orgnr": "983603912",
+     "navn": "AS3",
+     "domene": "as3.no",
+     "match": "\\bas3\\b"
     }
    ]
   },

@@ -46,11 +46,14 @@ import { Departementer } from './visninger/pa/Departementer';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
 // Adressen er #hovedfane/visning.
+// Oversikt for de andre dashbordene: sammendrag, kalender og temaer
+const OVERSIKT_UNDER = [
+  { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' },
+  { id: 'temaer', navn: 'Temaer og store endringer', deler: [{ id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' }] },
+] as const;
 const FANER = [
-  { id: 'oversikt', navn: 'Oversikt', under: [
-    { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' },
-    { id: 'temaer', navn: 'Temaer og store endringer', deler: [{ id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' }] },
-  ] },
+  // WA Helse: Oversikt er salgsforsiden alene (én skjult underfane). Kalender og temaer ligger under Politikk.
+  { id: 'oversikt', navn: 'Oversikt', under: [{ id: 'sammendrag', navn: 'Sammendrag' }] },
   { id: 'kunder', navn: 'Kunder og salg', under: [
     { id: 'kundeoversikt', navn: 'Oversikt' },
     { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'regulatorisk', navn: 'Regulatoriske saker' }, { id: 'lister', navn: 'Egne søkelister' }] },
@@ -59,6 +62,8 @@ const FANER = [
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'politikk', navn: 'Politikk', under: [
     { id: 'polsammendrag', navn: 'Oversikt' },
+    { id: 'kalender', navn: 'Kalender' },
+    { id: 'temaer', navn: 'Temaer og store endringer', deler: [{ id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' }] },
     { id: 'sporsmal', navn: 'Spørsmål' },
     { id: 'saker', navn: 'Saker og høringer', deler: [{ id: 'saker', navn: 'Saker og høringer' }, { id: 'innspill', navn: 'Høringsinnspill' }] },
     { id: 'debatter', navn: 'Debatter' },
@@ -79,9 +84,9 @@ const FANER = [
 ] as const;
 // WA Maritim og WA Kritisk infrastruktur: samme politikkvisninger, eget marked, egen pitch og (for kritisk infrastruktur) anbud
 // Maritim og kritisk har politikkoversikten på forsiden, så de får ikke den egne «Oversikt»-underfanen
-const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[3].under.filter((u) => u.id !== 'polsammendrag') } as const;
+const politikk = { id: 'politikk', navn: 'Politikk', under: FANER[3].under.filter((u) => !['polsammendrag', 'kalender', 'temaer'].includes(u.id)) } as const;
 const FANER_MARITIM = [
-  { id: 'oversikt', navn: 'Oversikt', under: FANER[0].under },
+  { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
   politikk,
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'marked', navn: 'Marked', under: [
@@ -96,7 +101,7 @@ const FANER_MARITIM = [
 const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], FANER_MARITIM[3], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[4]] as const;
 // WA Public Affairs: hele norsk politikk, uten kunder og marked
 const FANER_PA = [
-  { id: 'oversikt', navn: 'Oversikt', under: FANER[0].under },
+  { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [
     { id: 'komiteer', navn: 'Komiteene' },
@@ -384,7 +389,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
               ))}
             </div>
           </nav>
-          {aktivFane.under.length > 0 && (
+          {aktivFane.under.length > 0 && !(hoved === 'oversikt' && aktivFane.under.length === 1) && (
             <nav className="underfaner" aria-label={`Visninger i ${aktivFane.navn}`}>
               <div className="underfaner-indre">
                 {aktivFane.under.map((u) => (
@@ -399,7 +404,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
         {hoved === 'oversikt' && aktivUnder === 'sammendrag' && (
           <div className="hero">
             <div className="innhold hero-indre"><div className="hero-tekstdel">
-              <p className="eyebrow">{S().komite} · Stortingsperioden {data.meta.periode.replace('-', '–')}</p>
+              <p className="eyebrow">{sektor === 'helse' ? 'WA Helse · Salg og kunder' : `${S().komite} · Stortingsperioden ${data.meta.periode.replace('-', '–')}`}</p>
               <h1>{S().slagord[0]}<em>{S().slagord[1]}</em></h1>
               <p className="hero-tekst">
                 {sektor === 'helse' ? <>
