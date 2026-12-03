@@ -252,9 +252,17 @@ function lesRaad(wt) {
     if (medlemmer.length < 3) continue;
     // Startåret i hver overskrift («Valgperioden 2019–2023» → 2019); «Nåværende …» går foran alt
     const aar = /nåværende/i.test(s.tittel) ? 9999 : Math.max(0, ...s.tittel.split(' › ').map((d) => Number((/(?:19|20)\d\d/.exec(d) || [0])[0])));
+    // Avsluttede råd («Valhammers to byråd (2019–2022)») er historikk, ikke dagens råd
+    const avsluttet = !/nåværende/i.test(s.tittel) && /(?:19|20)\d\d\s*[–-]\s*(?:19|20)\d\d/.test(s.tittel.split(' › ').pop());
+    if (avsluttet) continue;
     if (!best || aar >= best.aar) best = { aar, tittel: s.tittel, medlemmer };
   }
-  return best;
+  if (best) return best;
+  // Ingen gjeldende liste: ta med lederen fra faktaboksen
+  const leder = /\|\s*leder\s*=\s*(\[\[[^\]]+\]\])/.exec(wt)?.[1];
+  const tittel = /\|\s*ledertittel\s*=\s*([^\n|]+)/.exec(wt)?.[1]?.trim();
+  const parti = /\|\s*Parti\s*\[\[([^\]|]+)/.exec(wt)?.[1];
+  return leder ? { aar: 0, tittel: 'faktaboksen', bareLeder: true, medlemmer: [{ navn: wikiTekst(leder), wiki: lenkeMaal(leder), rolle: (tittel || 'leder').toLowerCase(), parti: PARTIKODE[parti] || parti }] } : null;
 }
 async function hentRaad(logg) {
   const W = 'https://no.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=';
@@ -262,7 +270,7 @@ async function hentRaad(logg) {
   for (const r of RAAD) {
     try {
       const b = lesRaad((await wiki(W + encodeURIComponent(r.side))).parse.wikitext);
-      if (b) { ut.push({ ...r, seksjon: b.tittel, medlemmer: b.medlemmer }); logg(`Lokal: ${r.side}: ${b.medlemmer.length} medlemmer fra «${b.tittel}» (${b.medlemmer.map((m) => `${m.navn} (${m.parti})`).join(', ')})`); }
+      if (b) { ut.push({ ...r, seksjon: b.tittel, bareLeder: b.bareLeder, medlemmer: b.medlemmer }); logg(`Lokal: ${r.side}: ${b.medlemmer.length} medlemmer fra «${b.tittel}» (${b.medlemmer.map((m) => `${m.navn} (${m.parti})`).join(', ')})`); }
       else logg(`ADVARSEL: fant ikke medlemmene på «${r.side}»`);
     } catch (e) { logg(`ADVARSEL: ${r.side} feilet (${e.message.slice(0, 60)})`); }
   }
@@ -454,7 +462,7 @@ export async function hentLokal({ rot, logg = console.log, data = `${rot}data/pa
       if (f && x.p?.length) (f.hist ||= {})[nokkel] = tilHist(x);
     }
   }
-  for (const r of raad) { const e = (r.niva === 'kommuner' ? kommuner : fylker)[r.nr]; if (e) e.raad = { organ: r.organ, kilde: r.side, medlemmer: r.medlemmer }; }
+  for (const r of raad) { const e = (r.niva === 'kommuner' ? kommuner : fylker)[r.nr]; if (e) e.raad = { organ: r.organ, kilde: r.side, bareLeder: r.bareLeder, medlemmer: r.medlemmer }; }
   const titler = [];
   for (const e of [...Object.values(kommuner), ...Object.values(fylker)]) { titler.push(e.ordforer?.wiki, e.ordforer?.varaWiki); for (const m of e.raad?.medlemmer || []) titler.push(m.wiki); }
   const bilder = await wikiBilder(titler, logg);

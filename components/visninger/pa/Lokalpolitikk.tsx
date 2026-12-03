@@ -23,7 +23,7 @@ interface Hist { p: { k: string; pst: number }[]; fm?: number }
 interface Organ { navn: string; url: string; personer: { navn: string; parti?: string; rolle?: string; type: string; bilde?: string }[] }
 interface Enhet {
   navn: string; fylke?: string; ko?: Parti[]; fy?: Parti[]; st?: Parti[]; mandater?: number; sb?: number; fm?: number; stFm?: number; kunMandater?: boolean; bystyre?: boolean;
-  ordforer?: Ordforer; fakta?: Fakta; hist?: Record<string, Hist>; raad?: { organ: string; kilde: string; medlemmer: Person[] }; organer?: Organ[];
+  ordforer?: Ordforer; fakta?: Fakta; hist?: Record<string, Hist>; raad?: { organ: string; kilde: string; medlemmer: Person[]; bareLeder?: boolean }; organer?: Organ[];
 }
 interface LokalMaling { d: string; b: string; o?: string; p: Record<string, number | null>; m: Record<string, number | null> }
 interface Lokalt { kommuner: Record<string, { navn: string; partier: string[]; malinger: LokalMaling[] }>; fylker: Record<string, { navn: string; partier: string[]; malinger: LokalMaling[] }> }
@@ -389,11 +389,11 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
         )}
         {raad?.medlemmer.length ? (
           <>
-            <h4 className="verv-under">{raad.organ} ({raad.medlemmer.length} medlemmer)</h4>
+            <h4 className="verv-under">{raad.organ}{raad.bareLeder ? '' : ` (${raad.medlemmer.length} medlemmer)`}</h4>
             <div className="verv-rutenett">
               {raad.medlemmer.map((m) => <PersonKort key={m.navn} p={m} tittel={`${(m.rolle || "medlem")[0].toUpperCase()}${(m.rolle || "medlem").slice(1)}${m.nestleder ? ' (nestleder)' : ''}`} />)}
             </div>
-            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}. Kilde: {raad.kilde.startsWith('http') ? <a href={raad.kilde} target="_blank" rel="noreferrer">fylkeskommunens nettside</a> : <>Wikipedia («{raad.kilde}»)</>}.</p>
+            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}.{'bareLeder' in raad && raad.bareLeder ? ' Wikipedia har ennå ikke oppdatert listen over de øvrige medlemmene, så bare lederen vises.' : ''} Kilde: {raad.kilde.startsWith('http') ? <a href={raad.kilde} target="_blank" rel="noreferrer">fylkeskommunens nettside</a> : <>Wikipedia («{raad.kilde}»)</>}.</p>
           </>
         ) : (
           <p className="dempet liten-tekst">{e.navn} styres etter formannskapsmodellen: {organ} velger {kommune ? 'formannskap og ordfører' : 'fylkesutvalg og fylkesordfører'}, og administrasjonen ledes av {kommune ? 'kommunedirektøren' : 'fylkeskommunedirektøren'}.</p>
