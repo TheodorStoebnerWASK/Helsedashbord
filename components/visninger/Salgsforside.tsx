@@ -34,12 +34,12 @@ export function Salgsforside() {
     .flatMap(([nokkel, k]) => (k.moter || []).map((m) => ({ ...m, nokkel })))
     .sort((a, b) => (a.dato + (a.tid || '')).localeCompare(b.dato + (b.tid || ''))), [kunder]);
 
-  // Hvem har booket møtet: personene som står som deltakere eller ansvarlig på møtet, ellers den som la det inn
-  const personerPaa = (m: Mote) => {
-    const t = team();
-    const i = t.filter((p) => [m.deltakere, m.ansvarlig].some((f) => ord(f).includes(p.navn.toLowerCase()) || ord(f).includes(p.fullt.toLowerCase())));
-    return i.length ? i : t.filter((p) => ord(m.av).includes(p.navn.toLowerCase()));
-  };
+  // Den som booket møtet er den som står som ansvarlig på møtet (ellers den som la det inn).
+  // Deltakelse telles for seg: alle fra WA som var med, også den som booket.
+  const t = team();
+  const treff = (p: (typeof t)[number], f?: string) => ord(f).includes(p.navn.toLowerCase()) || ord(f).includes(p.fullt.toLowerCase());
+  const booketAv = (m: Mote) => t.find((p) => treff(p, m.ansvarlig)) || (!m.ansvarlig ? t.find((p) => treff(p, m.av)) : undefined);
+  const deltok = (m: Mote, p: (typeof t)[number]) => treff(p, m.deltakere) || treff(p, m.ansvarlig);
 
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
   if (!kunder.aktivert) return <IkkeAktivert />;
@@ -59,10 +59,12 @@ export function Salgsforside() {
 
   // Rangering
   const start = periodeStart(periode);
-  const rangering = team().map((p) => {
-    const mine = moter.filter((m) => m.dato >= start && personerPaa(m).some((x) => x.id === p.id));
-    return { p, totalt: mine.length, kommende: mine.filter((m) => m.dato >= idag).length, avholdt: mine.filter((m) => m.dato < idag).length, selskaper: new Set(mine.map((m) => m.nokkel)).size };
-  }).sort((a, b) => b.totalt - a.totalt || b.kommende - a.kommende || a.p.navn.localeCompare(b.p.navn, 'nb'));
+  const iPerioden = moter.filter((m) => m.dato >= start);
+  const rangering = t.map((p) => {
+    const booket = iPerioden.filter((m) => booketAv(m)?.id === p.id);
+    const deltatt = iPerioden.filter((m) => m.dato < idag && deltok(m, p)).length;
+    return { p, totalt: booket.length, kommende: booket.filter((m) => m.dato >= idag).length, avholdt: booket.filter((m) => m.dato < idag).length, deltatt };
+  }).sort((a, b) => b.totalt - a.totalt || b.kommende - a.kommende || b.deltatt - a.deltatt || a.p.navn.localeCompare(b.p.navn, 'nb'));
   const topp = Math.max(1, ...rangering.map((r) => r.totalt));
 
   const MoteListe = ({ liste, tomt }: { liste: Mote[]; tomt: string }) => liste.length === 0 ? <p className="tomt">{tomt}</p> : (
@@ -110,13 +112,13 @@ export function Salgsforside() {
             <li key={r.p.id} className={i === 0 && r.totalt > 0 ? 'forst' : ''}>
               <span className="plass">{i + 1}</span>
               <img src={`/team/${r.p.id}.jpg`} alt="" width={56} height={56} />
-              <span className="rangering-navn"><b>{r.p.fullt}</b><span className="dempet liten-tekst">{r.kommende} fremover · {r.avholdt} avholdt · {r.selskaper} {r.selskaper === 1 ? 'selskap' : 'selskaper'}</span></span>
+              <span className="rangering-navn"><b>{r.p.fullt}</b><span className="dempet liten-tekst">{r.kommende} fremover · {r.avholdt} avholdt · deltatt i {r.deltatt}</span></span>
               <span className="rangering-stolpe"><span style={{ width: `${(r.totalt / topp) * 100}%` }} /></span>
-              <span className="tall">{r.totalt}</span>
+              <span className="tall">{r.totalt}<small>booket</small></span>
             </li>
           ))}
         </ol>
-        <p className="dempet liten-tekst">Teller møtene i perioden der personen står som deltaker eller ansvarlig på møtet (ellers den som la det inn). Et møte med to fra WA teller for begge.</p>
+        <p className="dempet liten-tekst">Tallet er møtene personen har booket, det vil si står som ansvarlig for. «Deltatt i» er avholdte møter personen var med på, også andres.</p>
       </Seksjon>
 
       <Seksjon tittel={`Aktive kunder (${aktiveKunder.length})`} hoyre={<KildeMerke />}>
