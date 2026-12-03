@@ -1382,6 +1382,22 @@
    "navn": "Eivind Nævdal-Bolstad",
    "bilde": "https://www.bergen.kommune.no/api/rest/bilder/V27076602?scaleWidth=1400",
    "sjekket": "2026-12-03T11:45:19.855Z"
+  },
+  "F18": {
+   "navn": "Eivind Holst",
+   "sjekket": "2026-12-03T12:08:15.819Z"
+  },
+  "F15": {
+   "navn": "Anders Riise",
+   "sjekket": "2026-12-03T12:08:15.959Z"
+  },
+  "F56": {
+   "navn": "Hans-Jacob Bønå",
+   "sjekket": "2026-12-03T12:08:16.486Z"
+  },
+  "F32": {
+   "navn": "Thomas Sjøvold",
+   "sjekket": "2026-12-03T12:08:17.259Z"
   }
  },
  "organer": {

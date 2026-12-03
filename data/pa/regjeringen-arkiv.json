@@ -12664,7 +12664,7 @@
   "feed": "Nyhet"
  },
  "3160207": {
-  "dep": 463,
+  "dep": 165,
   "tittel": "Utenlandske arbeidstakere i fare for utnytting",
   "beskrivelse": "En ny rapport anslår at 100 000 arbeidsforhold kan være i gråsonen for arbeidsutnytting. Kunnskapen kommer som en del av regjeringens arbeid med å bekjempe sosial dumping og arbeidslivskriminalitet.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/utenlandske-arbeidstakere-i-fare-for-utnytting/id3160207/",
@@ -26491,6 +26491,24 @@
   "lenke": "https://www.regjeringen.no/no/aktuelt/ein-strategi-som-er-lettare-a-lese/id3195669/",
   "dato": "2026-12-03T10:20:16.000Z",
   "type": "Strategi/plan",
+  "feed": "Nyhet"
+ },
+ "3195670": {
+  "dep": 463,
+  "tittel": "Ny rapport om Norges implementering av Istanbulkonvensjonen",
+  "beskrivelse": "Overvåkningskomiteen GREVIO har for andre gang gjennomført en evaluering av Norges implementering av Istanbulkonvensjonen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-rapport-om-norges-implementering-av-istanbulkonvensjonen/id3195670/",
+  "dato": "2026-12-03T11:42:43.000Z",
+  "type": "Rapport",
+  "feed": "Nyhet"
+ },
+ "3195672": {
+  "dep": 833,
+  "tittel": "Vinterstøtte til vanskeligstilte i Moldova",
+  "beskrivelse": "Norge gir 70 millioner kroner for å hjelpe husstander i Moldova som sliter med å få betalt sine kraftig økte energiregninger i vinter.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/vinterstotte-til-vanskeligstilte-i-moldova/id3195672/",
+  "dato": "2026-12-03T11:42:17.000Z",
+  "type": "Nyhet",
   "feed": "Nyhet"
  }
 }
