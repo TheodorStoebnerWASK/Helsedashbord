@@ -1,7 +1,7 @@
 // WA Public Affairs: meningsmålinger (Poll of polls), lokalpolitikk (valgresultat.no og Wikidata), kart (GeoJSON),
 // statsregnskapet (SSB) og regjeringen (Stortingets oversikt over statsrådene).
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
-import { ordforerBilde, fylkesorganer } from './verv.mjs';
+import { ordforerBilde, fylkesorganer, bildeFraSide } from './verv.mjs';
 
 const UA = { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' };
 async function hent(url, { tekst = false, forsøk = 3, kode, headers = {} } = {}) {
@@ -294,9 +294,26 @@ async function vervFraNettsider({ kommuner, fylker, data, logg }) {
   let brukt = 0;
   for (const { nr, e } of enheter) { const b = c.bilder[nr]; if (b?.bilde && b.navn === e.ordforer?.navn && !e.ordforer.bilde) { e.ordforer.bilde = b.bilde; e.ordforer.bildeKilde = b.side; brukt++; } }
   logg(`Verv: ${trenger.length} kommuner/fylker sjekket for ordførerbilde, ${brukt} bilder fra egne nettsider`);
+  // Manuelt kartlagte verv (config/pa/lokale-verv.json)
+  let manuelt = { raad: {}, fylkesorganer: {} };
+  try { manuelt = { ...manuelt, ...JSON.parse(await readFile(new URL('../../config/pa/lokale-verv.json', import.meta.url), 'utf8')) }; } catch { /* ingen fil */ }
+  for (const [nr, r] of Object.entries(manuelt.raad || {})) {
+    const e = kommuner[nr] || fylker[nr];
+    if (!e || (e.raad && !e.raad.bareLeder)) continue;
+    const medlemmer = [];
+    for (const m of r.medlemmer) {
+      const k = `R:${m.side}`;
+      if (m.side && !(c.bilder[k]?.navn === m.navn && naa - Date.parse(c.bilder[k].sjekket) < 30 * dag)) c.bilder[k] = { navn: m.navn, bilde: await bildeFraSide(m.side, m.navn).catch(() => undefined), sjekket: new Date().toISOString() };
+      const { side: _s, ...p } = m;
+      medlemmer.push({ ...p, bilde: c.bilder[k]?.bilde || (e.raad?.medlemmer || []).find((x) => x.navn.split(' ').pop() === m.navn.split(' ').pop())?.bilde });
+    }
+    e.raad = { organ: r.organ, kilde: r.kilde, medlemmer };
+    logg(`Verv: ${r.organ}: ${medlemmer.length} medlemmer fra manuell kartlegging, ${medlemmer.filter((m) => m.bilde).length} med bilde`);
+  }
   for (const [nr, nett] of Object.entries(FYLKESIDER)) {
-    if (!(c.organer[nr]?.v === 2 && naa - Date.parse(c.organer[nr].sjekket) < 7 * dag)) {
-      try { c.organer[nr] = { v: 2, organer: await fylkesorganer(nett, logg), sjekket: new Date().toISOString() }; }
+    const kjente = manuelt.fylkesorganer?.[nr];
+    if (!(c.organer[nr]?.v === (kjente ? 3 : 2) && naa - Date.parse(c.organer[nr].sjekket) < 7 * dag)) {
+      try { c.organer[nr] = { v: kjente ? 3 : 2, organer: await fylkesorganer(nett, logg, kjente), sjekket: new Date().toISOString() }; }
       catch (e) { logg(`Verv: organer for ${nett} feilet (${e.message.slice(0, 60)})`); }
     }
     if (fylker[nr] && c.organer[nr]?.organer?.length) fylker[nr].organer = c.organer[nr].organer;

@@ -15,6 +15,12 @@ const lenker = (html, base) => [...html.matchAll(/<a\b[^>]*href="([^"#][^"]*)"[^
 const ascii = (s) => s.toLowerCase().replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/å/g, 'a').replace(/[éè]/g, 'e');
 
 /** Første bilde på siden som tydelig er av personen: navnet i alt-teksten, eller etternavn (og fornavn) i filnavnet. */
+/** Portrett fra en personside (f.eks. byrådens egen side hos kommunen). */
+export async function bildeFraSide(url, navn) {
+  const s = await side(url).catch(() => null);
+  return s?.html ? bildeFor(s.html, s.url, navn) : undefined;
+}
+
 export function bildeFor(html, base, navn) {
   const deler = navn.split(' ');
   const etter = ascii(deler[deler.length - 1]); const forn = ascii(deler[0]);
@@ -108,9 +114,11 @@ const ORGAN_RX = /hovud?utval|hovedutvalg|fylkesutval|fylkesråd(et)?$|^fylkesr�
 const IKKE_ORGAN = /kalender|calendar|ungdom|eldre|funksjon|kontroll|klagenemnd|valgstyre|administrasjonsutval|partssammensatt|forhandling|reglement|innstilling|trafikksikk|trafikktrygg|flerkulturell|medvirkning|kontor|nemnd|ombud|leders kontor/i;
 
 /** Fylkeskommunens politiske organer med folk: følger «Politikk» og undersider om utvalg fra forsiden. */
-export async function fylkesorganer(nett, logg = () => {}) {
+export async function fylkesorganer(nett, logg = () => {}, kjente) {
+  let host; try { host = new URL(nett).hostname.replace(/^www\./, ''); } catch { return []; }
+  if (kjente?.length) return lesOrganer(new Map(kjente.map((o) => [o.url, o.navn])), host, logg, true);
   const h = await side(nett);
-  let host; try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch { return []; }
+  try { host = new URL(h.url).hostname.replace(/^www\./, ''); } catch { return []; }
   const egne = (l) => l.filter((x) => { try { return new URL(x.href).hostname.replace(/^www\./, '') === host; } catch { return false; } });
   const pol = egne(lenker(h.html, h.url)).filter((x) => /^politikk|politisk organisering|politisk ledelse/i.test(x.t)).slice(0, 2);
   const organer = new Map();
@@ -125,15 +133,20 @@ export async function fylkesorganer(nett, logg = () => {}) {
       if (s2) samle(lenker(s2.html, s2.url));
     }
   }
+  return lesOrganer(organer, host, logg);
+}
+
+/** Leser personene på hver organside. Kjente sider (manuelt kartlagt) beholdes også uten personer, som lenke. */
+async function lesOrganer(organer, host, logg, beholdTomme = false) {
   const ut = [];
   for (const [url, navn] of [...organer].slice(0, 12)) {
     const s = await side(url).catch(() => null);
-    if (!s?.html) continue;
+    if (!s?.html) { if (beholdTomme) ut.push({ navn, url, personer: [] }); continue; }
     const personer = lesPersoner(s.html).slice(0, 25);
-    if (!personer.length) continue;
+    if (!personer.length) { if (beholdTomme) ut.push({ navn, url, personer: [] }); continue; }
     for (const p of personer.filter((x) => x.type !== 'medlem').slice(0, 12)) { const b = bildeFor(s.html, s.url, p.navn); if (b) p.bilde = b; }
     ut.push({ navn: navn.replace(/\s+/g, ' '), url, personer });
   }
-  logg(`Verv: ${host}: ${ut.length} organer (${ut.map((o) => `${o.navn}: ${o.personer.find((p) => p.type === 'leder')?.navn || '?'}`).join('; ')})`);
+  logg(`Verv: ${host}${beholdTomme ? ' (kjente sider)' : ''}: ${ut.length} organer (${ut.map((o) => `${o.navn}: ${o.personer.find((p) => p.type === 'leder')?.navn || '?'}`).join('; ')})`);
   return ut;
 }

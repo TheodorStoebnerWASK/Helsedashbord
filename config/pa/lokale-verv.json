@@ -1,0 +1,47 @@
+{
+  "_om": "Manuelt kartlagte verv der automatisk henting ikke strekker til. raad overstyrer Wikipedia når den bare har lederen; fylkesorganer er faste utvalgssider per fylke.",
+  "raad": {
+    "4601": {
+      "organ": "Byrådet i Bergen",
+      "kilde": "https://www.bergen.kommune.no/politikk/byradet/byrader",
+      "medlemmer": [
+        { "navn": "Chris Jørgen Knudsen Rødland", "parti": "H", "rolle": "byrådsleder", "side": "https://www.bergen.kommune.no/politikk/byradet/byrader/chris-jorgen-knudsen-rodland-h" },
+        { "navn": "Christian Haugen", "parti": "FrP", "rolle": "byråd for barnehage og skole", "nestleder": true, "side": "https://www.bergen.kommune.no/politikk/byradet/byrader/christian-haugen-frp" },
+        { "navn": "Reidar Digranes", "parti": "Sp", "rolle": "byråd for næring, kultur og idrett", "side": "https://www.bergen.kommune.no/politikk/byradet/byrader/reidar-digranes-sp" },
+        { "navn": "Hayley Anita Henriksen", "parti": "FrP", "rolle": "byråd for eldre, helse og omsorg", "side": "https://www.bergen.kommune.no/politikk/byradet/byrader/hayley-anita-henriksen-frp" },
+        { "navn": "Lise-May Sæle", "parti": "H", "rolle": "byråd for finans", "side": "https://www.bergen.kommune.no/politikk/byradet/byrader/lise-may-sale-h" },
+        { "navn": "Caroline Sandven Taule", "parti": "H", "rolle": "byråd for barnevern, sosiale tjenester og mangfold", "side": "https://www.bergen.kommune.no/politikk/byradet/byrader/caroline-sandven-taule-h" },
+        { "navn": "Eivind Nævdal-Bolstad", "parti": "H", "rolle": "byråd for byutvikling", "side": "https://www.bergen.kommune.no/politikk/byradet/byrader/eivind-navdal-bolstad-h" }
+      ]
+    }
+  },
+  "fylkesorganer": {
+    "15": [
+      { "navn": "Fylkesutvalet", "url": "https://mrfylke.no/politikk/utvalssider/fylkesutvalet.33265.aspx" },
+      { "navn": "Kompetanse- og næringsutvalet", "url": "https://mrfylke.no/politikk/utvalssider/kompetanse-og-naringsutvalet.23867.aspx" },
+      { "navn": "Kultur- og folkehelseutvalet", "url": "https://mrfylke.no/politikk/utvalssider/kultur-og-folkehelseutvalet.23870.aspx" },
+      { "navn": "Samferdselsutvalet", "url": "https://mrfylke.no/politikk/utvalssider/samferdselsutvalet.23871.aspx" }
+    ],
+    "39": [
+      { "navn": "Fylkesutvalget", "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/fylkesutvalget/" },
+      { "navn": "Hovedutvalg for inkludering, idrett og kultur", "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-inkludering-idrett-og-kultur/" },
+      { "navn": "Hovedutvalg for næring, klima og miljø", "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-naring-og-reiseliv/" },
+      { "navn": "Hovedutvalg for samferdsel", "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-samferdsel/" },
+      { "navn": "Hovedutvalg for utdanning", "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-utdanning-og-kompetanse/" }
+    ],
+    "40": [
+      { "navn": "Fylkesutvalget", "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/fylkesutvalget/" },
+      { "navn": "Hovedutvalg for kultur, reiseliv og frivillighet", "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-kultur-folkehelse-tannhelse-og-idrett/" },
+      { "navn": "Hovedutvalg for samferdsel", "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-samferdsel/" },
+      { "navn": "Hovedutvalg for næring, industri og klima", "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-naring-og-reiseliv/" },
+      { "navn": "Hovedutvalg for utdanning, folkehelse og tannhelse", "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-utdanning-og-kompetanse/" }
+    ],
+    "50": [
+      { "navn": "Fylkesutvalget", "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/fylkesutvalg/" },
+      { "navn": "Hovedutvalg for beredskap, klima og natur", "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-beredskap-klima-og-natur/" },
+      { "navn": "Hovedutvalg for kultur", "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-kultur/" },
+      { "navn": "Hovedutvalg for næring og industri", "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-naring/" },
+      { "navn": "Hovedutvalg for utdanning", "url": "https://www.trondelagfylke.no/politikk/politisk-organisering/hovedutvalg-for-utdanning/" }
+    ]
+  }
+}

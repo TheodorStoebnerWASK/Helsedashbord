@@ -319,7 +319,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
   // Fylkesrådet fra fylkeskommunens egen side når Wikipedia ikke har det (f.eks. Akershus)
   const raadOrgan = !e.raad ? e.organer?.find((o) => /fylkesråd/i.test(o.navn) && o.personer.filter((x) => x.type === 'raad' || x.type === 'leder').length >= 3) : undefined;
   const raad = e.raad || (raadOrgan ? { organ: 'Fylkesrådet', kilde: raadOrgan.url, medlemmer: raadOrgan.personer.filter((x) => x.type === 'raad' || x.type === 'leder').map((x) => ({ navn: x.navn, parti: x.parti, bilde: x.bilde, rolle: x.type === 'leder' ? 'fylkesrådsleder' : x.rolle?.toLowerCase() } as Person)) } : undefined);
-  const utvalg = (e.organer || []).filter((o) => o !== raadOrgan && !(raad && /fylkesråd/i.test(o.navn)) && o.personer.length);
+  const utvalg = (e.organer || []).filter((o) => o !== raadOrgan && !(raad && /fylkesråd/i.test(o.navn)));
   const siste = sisteMaling(malinger);
   const malPartier = (malinger?.partier || []).filter((p) => p !== 'Andre');
   const lokalKode = kommune ? 'K' : 'F';
@@ -393,7 +393,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
             <div className="verv-rutenett">
               {raad.medlemmer.map((m) => <PersonKort key={m.navn} p={m} tittel={`${(m.rolle || "medlem")[0].toUpperCase()}${(m.rolle || "medlem").slice(1)}${m.nestleder ? ' (nestleder)' : ''}`} />)}
             </div>
-            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}.{'bareLeder' in raad && raad.bareLeder ? ' Wikipedia har ennå ikke oppdatert listen over de øvrige medlemmene, så bare lederen vises.' : ''} Kilde: {raad.kilde.startsWith('http') ? <a href={raad.kilde} target="_blank" rel="noreferrer">fylkeskommunens nettside</a> : <>Wikipedia («{raad.kilde}»)</>}.</p>
+            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}.{'bareLeder' in raad && raad.bareLeder ? ' Wikipedia har ennå ikke oppdatert listen over de øvrige medlemmene, så bare lederen vises.' : ''} Kilde: {raad.kilde.startsWith('http') ? <a href={raad.kilde} target="_blank" rel="noreferrer">{kommune ? 'kommunens' : 'fylkeskommunens'} nettside</a> : <>Wikipedia («{raad.kilde}»)</>}.</p>
           </>
         ) : (
           <p className="dempet liten-tekst">{e.navn} styres etter formannskapsmodellen: {organ} velger {kommune ? 'formannskap og ordfører' : 'fylkesutvalg og fylkesordfører'}, og administrasjonen ledes av {kommune ? 'kommunedirektøren' : 'fylkeskommunedirektøren'}.</p>
@@ -410,6 +410,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
                   <div key={o.url} className="organ-kort">
                     <h5><a href={o.url} target="_blank" rel="noreferrer">{o.navn}</a></h5>
                     {ledere.map((x) => <PersonKort key={x.navn} p={{ navn: x.navn, parti: x.parti, bilde: x.bilde }} tittel={x.type === 'leder' ? 'Leder' : 'Nestleder'} />)}
+                    {!o.personer.length && <p className="dempet liten-tekst">Medlemmene står på <a href={o.url} target="_blank" rel="noreferrer">fylkeskommunens side</a>.</p>}
                     {andre.length > 0 && (
                       <details>
                         <summary>{andre.length} {andre.length === 1 ? 'medlem' : 'medlemmer'} til: {etterParti.map(([k, n]) => `${partiKortNavn(k)} ${n}`).join(', ')}</summary>
