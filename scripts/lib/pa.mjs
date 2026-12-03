@@ -89,6 +89,23 @@ async function hentLokaleMalinger({ kommuner, fylker, gammel, logg }) {
   return ut;
 }
 
+// Poll of polls sine kommentarer (RSS). Samles opp over tid, siden strømmen bare har de siste.
+const ent = (s) => (s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'");
+async function hentKommentarer(gammel = [], logg) {
+  try {
+    const xml = await hent(`${POP}rss_kommentar.php`, { tekst: true });
+    const felt = (x, t) => ent((x.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`)) || [])[1]).trim();
+    const nye = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, x]) => {
+      const d = new Date(felt(x, 'pubDate'));
+      return { t: felt(x, 'title'), l: felt(x, 'link').replace('http://', 'https://'), d: Number.isNaN(+d) ? '' : d.toISOString(), x: felt(x, 'description').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 700) };
+    }).filter((k) => k.t && k.l);
+    const alle = new Map(gammel.map((k) => [k.l, k]));
+    for (const k of nye) alle.set(k.l, k);
+    logg(`Målinger: ${nye.length} kommentarer fra Poll of polls (${alle.size} lagret)`);
+    return [...alle.values()].sort((a, b) => b.d.localeCompare(a.d)).slice(0, 300);
+  } catch (e) { logg(`ADVARSEL: kommentarer fra Poll of polls feilet (${e.message.slice(0, 60)})`); return gammel; }
+}
+
 export async function hentMalinger({ fra = '2008-01-01', logg = console.log, rot = '', gammel } = {}) {
   const til = new Date().toISOString().slice(0, 10);
   const { partier, malinger } = lesGallupCsv(await hent(csvUrl('riks', 0, fra, til), { kode: 'windows-1252' }));
@@ -115,7 +132,8 @@ export async function hentMalinger({ fra = '2008-01-01', logg = console.log, rot
     const kart = async (fil, felt, navnFelt) => JSON.parse(await (await import('node:fs/promises')).readFile(`${rot}public/kart/${fil}.json`, 'utf8')).features.map((f) => ({ nr: String(f.properties[felt] || f.properties.id), navn: f.properties[navnFelt] || f.properties.name }));
     lokalt = await hentLokaleMalinger({ kommuner: await kart('kommuner', 'kommunenummer', 'kommunenavn'), fylker: await kart('fylker', 'fylkesnummer', 'fylkesnavn'), gammel: gammel?.lokalt, logg });
   } catch (e) { logg(`ADVARSEL: lokale målinger feilet (${e.message.slice(0, 80)})`); }
-  return { oppdatert: new Date().toISOString(), kilde: 'pollofpolls.no', partier, malinger, snitt, valg, lokalt };
+  const kommentarer = await hentKommentarer(gammel?.kommentarer, logg);
+  return { oppdatert: new Date().toISOString(), kilde: 'pollofpolls.no', partier, malinger, snitt, valg, lokalt, kommentarer };
 }
 
 // ---------- Lokalpolitikk ----------
@@ -126,24 +144,30 @@ const parti = (p) => ({ k: p.id.partikode, n: p.id.navn, pst: Math.round((p.stem
 async function valgPerEnhet(aar, type, logg) {
   const land = await hent(`${VR}/${aar}/${type}`);
   const fylker = land._links.related;
-  const ut = { land: land.partier.map(parti).filter((p) => p.pst > 0), fylker: {}, kommuner: {} };
+  const ut = { land: land.partier.map(parti).filter((p) => p.pst > 0), landFm: land.frammote?.prosent, fylker: {}, kommuner: {} };
   await parallell(fylker, 3, async (f) => {
     const fj = await hent(`${VR}${f.href}`);
-    ut.fylker[f.nr] = { navn: f.navn, partier: fj.partier.map(parti).filter((p) => p.pst > 0 || p.man), mandater: fj.mandater?.antall };
+    ut.fylker[f.nr] = { navn: f.navn, partier: fj.partier.map(parti).filter((p) => p.pst > 0 || p.man), mandater: fj.mandater?.antall, sb: fj.antallsb, fm: fj.frammote?.prosent };
     if (type === 'fy') return;
     await parallell(fj._links?.related || [], 4, async (k) => {
       try {
         const kj = await hent(`${VR}${k.href}`);
-        ut.kommuner[k.nr] = { navn: k.navn, fylke: f.nr, partier: kj.partier.map(parti).filter((p) => p.pst > 0 || p.man), mandater: kj.mandater?.antall, sb: kj.antallsb };
+        ut.kommuner[k.nr] = { navn: k.navn, fylke: f.nr, partier: kj.partier.map(parti).filter((p) => p.pst > 0 || p.man), mandater: kj.mandater?.antall, sb: kj.antallsb, fm: kj.frammote?.prosent };
       } catch (e) { logg(`Lokal: ${k.navn} ${aar} feilet (${e.message.slice(0, 50)})`); }
     });
   });
   return ut;
 }
 
-const rensO = (o) => Object.fromEntries(Object.entries({ navn: o.navn, parti: o.parti, vara: o.vara, varaParti: o.varaParti }).filter(([, v]) => v));
+const rensO = (o) => Object.fromEntries(Object.entries({ navn: o.navn, parti: o.parti, vara: o.vara, varaParti: o.varaParti, wiki: o.wiki, varaWiki: o.varaWiki, tidligere: o.tidligere }).filter(([, v]) => v && (!Array.isArray(v) || v.length)));
 // Wikipedia-lenker og -maler til ren tekst: [[A|B]] → B, [[A]] → A, <small>…</small> og referanser bort
 const wikiTekst = (s) => (s || '').replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, '').replace(/<small>[\s\S]*?<\/small>/g, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '').replace(/\{\{[^}]*\}\}/g, '').replace(/<[^>]+>/g, '').trim();
+// En celle kan ha flere personer etter hverandre («A (til 2024)<br>B (fra 2024)»). Den siste er den som sitter nå.
+const deler = (celle) => (celle || '').replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, '').split(/<br\s*\/?>|\n/i).map((x) => x.trim()).filter((x) => wikiTekst(x));
+const rensPerson = (s) => wikiTekst(s).replace(/\(\s*$/, '').replace(/\s*\(?\s*(fra|til)\s[^)]*\)?\s*$/i, '').replace(/\s+/g, ' ').trim();
+const lenkeMaal = (s) => { const m = /\[\[([^\]|#]+)/.exec(s || ''); return m ? m[1].trim() : undefined; };
+const sistePerson = (celle) => { const d = deler(celle); const s = d[d.length - 1]; return { navn: rensPerson(s), wiki: lenkeMaal(s), tidligere: d.slice(0, -1).map(rensPerson).filter(Boolean) }; };
+const sisteParti = (celle) => { const d = deler(celle); return rensPerson(d[d.length - 1]).replace(/\s*\(.*$/, ''); };
 /** Ordførerne (2023–2027) fra Wikipedia-listen med kommunenummer, og fylkesordførerne fra listen over fylkesordførere. */
 async function ordforereWiki(logg) {
   const W = 'https://no.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&page=';
@@ -153,19 +177,140 @@ async function ordforereWiki(logg) {
   for (const rad of ko.split(/\n\|-/)) {
     const linje = rad.split('\n').find((l) => /^\|\s*\d{4}\s*\|\|/.test(l));
     if (!linje) continue;
-    const c = linje.replace(/^\|/, '').split('||').map(wikiTekst);
+    const c = linje.replace(/^\|/, '').split('||');
     // Nr. || Kommune || Fylke || Partiflertall || Ordfører || Parti || Liste || Varaordfører || Parti || Detaljer
-    ut.kommuner[c[0]] = { kommune: c[1], flertall: c[3], navn: c[4], parti: c[5], vara: c[7], varaParti: c[8] };
+    const o = sistePerson(c[4]); const v = sistePerson(c[7]);
+    ut.kommuner[wikiTekst(c[0])] = { kommune: wikiTekst(c[1]), flertall: wikiTekst(c[3]), navn: o.navn, wiki: o.wiki, tidligere: o.tidligere, parti: sisteParti(c[5]), vara: v.navn, varaWiki: v.wiki, varaParti: sisteParti(c[8]) };
   }
   const fy = await wt('Liste over Norges fylkesordførere');
   const forste = fy.slice(fy.indexOf('{|'), fy.indexOf('|}'));
   for (const rad of forste.split(/\n\|-/).slice(1)) {
-    const c = rad.split('\n').filter((l) => l.startsWith('|') && !l.startsWith('|+')).map((l) => wikiTekst(l.slice(1)));
-    if (c.length >= 3 && c[0]) ut.fylker[c[0]] = { navn: c[1], parti: c[2], vara: c[3], varaParti: c[4] };
+    // Én celle per linje; linjer uten «|» foran hører til cellen over (flere personer i samme celle)
+    const celler = [];
+    for (const l of rad.split('\n')) {
+      if (l.startsWith('|+') || l.startsWith('!')) continue;
+      if (l.startsWith('|')) celler.push(l.slice(1)); else if (celler.length && l.trim()) celler[celler.length - 1] += '<br>' + l;
+    }
+    if (celler.length < 3) continue;
+    const navn = wikiTekst(celler[0]); if (!navn) continue;
+    const o = sistePerson(celler[1]); const v = sistePerson(celler[3]);
+    ut.fylker[navn] = { navn: o.navn, wiki: o.wiki, tidligere: o.tidligere, parti: sisteParti(celler[2]), vara: v.navn, varaWiki: v.wiki, varaParti: sisteParti(celler[4]) };
   }
   if (Object.keys(ut.kommuner).length < 300) throw new Error(`bare ${Object.keys(ut.kommuner).length} ordførere i listen`);
-  logg(`Lokal: ${Object.keys(ut.kommuner).length} ordførere og ${Object.keys(ut.fylker).length} fylkesordførere fra Wikipedia`);
+  logg(`Lokal: ${Object.keys(ut.kommuner).length} ordførere og ${Object.keys(ut.fylker).length} fylkesordførere fra Wikipedia (Stavanger: ${ut.kommuner['1103']?.navn}, Agder vara: ${ut.fylker.Agder?.vara})`);
   return ut;
+}
+
+// Byråd og fylkesråd (parlamentarisk styre). Wikipedia-sidene har dagens råd som punktliste under en overskrift
+// («Nåværende fylkesråd», «Byrådets sammensetning 2023–», «Rødlands byråd (2026–)»). Velger seksjonen med nyest startår.
+const RAAD = [
+  { niva: 'kommuner', nr: '0301', side: 'Oslo byråd', organ: 'Byrådet' },
+  { niva: 'kommuner', nr: '4601', side: 'Bergens byråd', organ: 'Byrådet' },
+  { niva: 'fylker', nr: '18', side: 'Fylkesrådet i Nordland', organ: 'Fylkesrådet' },
+];
+function lesRaad(wt) {
+  const seksjoner = [];
+  const sti = [];
+  let gjeldende = null;
+  for (const l of wt.split('\n')) {
+    const h = /^(=+)\s*(.+?)\s*\1\s*$/.exec(l);
+    if (h) {
+      sti.length = h[1].length - 1; sti[h[1].length - 2] = wikiTekst(h[2]);
+      gjeldende = { tittel: sti.filter(Boolean).join(' › '), linjer: [] }; seksjoner.push(gjeldende); continue;
+    }
+    if (gjeldende && /^\*[^*]/.test(l)) gjeldende.linjer.push(l.slice(1));
+  }
+  let best = null;
+  for (const s of seksjoner) {
+    const medlemmer = s.linjer.map((l) => {
+      const t = wikiTekst(l).replace(/\s+/g, ' ');
+      const m = /^(.+?)\s*\(([^()]{1,14})\),?\s*(.+)$/.exec(t) || /^(.+?),\s*([A-Za-zÆØÅæøå]{1,6}),\s*(.+)$/.exec(t);
+      return m && /råd|leder/i.test(m[3]) ? { navn: m[1].trim(), parti: m[2].trim(), rolle: m[3].replace(/\s*\(nestleder\)/i, '').trim(), nestleder: /nestleder/i.test(m[3]) || undefined, wiki: lenkeMaal(l) } : null;
+    }).filter(Boolean);
+    if (medlemmer.length < 3) continue;
+    // Startåret i hver overskrift («Valgperioden 2019–2023» → 2019); «Nåværende …» går foran alt
+    const aar = /nåværende/i.test(s.tittel) ? 9999 : Math.max(0, ...s.tittel.split(' › ').map((d) => Number((/(?:19|20)\d\d/.exec(d) || [0])[0])));
+    if (!best || aar >= best.aar) best = { aar, tittel: s.tittel, medlemmer };
+  }
+  return best;
+}
+async function hentRaad(logg) {
+  const W = 'https://no.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=';
+  const ut = [];
+  for (const r of RAAD) {
+    try {
+      const b = lesRaad((await hent(W + encodeURIComponent(r.side))).parse.wikitext);
+      if (b) { ut.push({ ...r, seksjon: b.tittel, medlemmer: b.medlemmer }); logg(`Lokal: ${r.side}: ${b.medlemmer.length} medlemmer fra «${b.tittel}» (${b.medlemmer.map((m) => `${m.navn} (${m.parti})`).join(', ')})`); }
+      else logg(`ADVARSEL: fant ikke medlemmene på «${r.side}»`);
+    } catch (e) { logg(`ADVARSEL: ${r.side} feilet (${e.message.slice(0, 60)})`); }
+  }
+  return ut;
+}
+
+// Portretter fra Wikipedia (sidebildet til artikkelen om personen), 50 titler per kall
+async function wikiBilder(titler, logg) {
+  const ut = {};
+  const liste = [...new Set(titler.filter(Boolean))];
+  for (let i = 0; i < liste.length; i += 50) {
+    const del = liste.slice(i, i + 50);
+    try {
+      const j = await hent(`https://no.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=pageimages&piprop=thumbnail&pithumbsize=160&redirects=1&titles=${encodeURIComponent(del.join('|'))}`);
+      const tilbake = {};
+      for (const x of [...(j.query?.normalized || []), ...(j.query?.redirects || [])]) tilbake[x.to] = [...(tilbake[x.to] || []), x.from, ...(tilbake[x.from] || [])];
+      for (const side of j.query?.pages || []) {
+        const src = side.thumbnail?.source?.replace(/\?utm_.*$/, '');
+        if (!src) continue;
+        for (const t of [side.title, ...(tilbake[side.title] || [])]) ut[t] = src;
+      }
+    } catch (e) { logg(`Lokal: bilder feilet (${e.message.slice(0, 50)})`); }
+  }
+  logg(`Lokal: portretter for ${Object.keys(ut).length} av ${liste.length} personer med Wikipedia-artikkel`);
+  return ut;
+}
+
+// Fakta om kommunene og fylkene: administrasjonssenter, våpen og nettside (Wikidata), folketall og areal (SSB 11342)
+async function hentFakta(logg) {
+  const wd = async (q) => (await hent(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { headers: { Accept: 'application/sparql-results+json' } })).results.bindings;
+  const ut = { kommuner: {}, fylker: {}, ssb: {} };
+  const rad = (b) => ({ senter: /^Q\d+$/.test(b.senterLabel?.value || '') ? undefined : b.senterLabel?.value, vapen: b.vapen?.value?.replace('http://', 'https://'), nett: b.nett?.value });
+  try {
+    for (const b of await wd('SELECT ?nr ?senterLabel ?vapen ?nett WHERE { ?k wdt:P31 wd:Q755707; wdt:P2504 ?nr. FILTER NOT EXISTS { ?k wdt:P576 ?slutt } OPTIONAL{?k wdt:P36 ?senter} OPTIONAL{?k wdt:P94 ?vapen} OPTIONAL{?k wdt:P856 ?nett} SERVICE wikibase:label { bd:serviceParam wikibase:language "nb,nn". } }')) {
+      const nr = b.nr?.value; if (nr && !ut.kommuner[nr]) ut.kommuner[nr] = rad(b);
+    }
+    for (const b of await wd('SELECT ?kLabel ?senterLabel ?vapen ?nett WHERE { ?k wdt:P31 wd:Q192299. FILTER NOT EXISTS { ?k wdt:P576 ?slutt } OPTIONAL{?k wdt:P36 ?senter} OPTIONAL{?k wdt:P94 ?vapen} OPTIONAL{?k wdt:P856 ?nett} SERVICE wikibase:label { bd:serviceParam wikibase:language "nb". } }')) {
+      const n = b.kLabel?.value; if (n && !ut.fylker[n]) ut.fylker[n] = rad(b);
+    }
+  } catch (e) { logg(`ADVARSEL: fakta fra Wikidata feilet (${e.message.slice(0, 60)})`); }
+  try {
+    const r = await fetch('https://data.ssb.no/api/v0/no/table/11342', { method: 'POST', headers: { ...UA, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(60000), body: JSON.stringify({ query: [{ code: 'Region', selection: { filter: 'all', values: ['*'] } }, { code: 'ContentsCode', selection: { filter: 'item', values: ['Folkemengde', 'ArealKm2', 'LandArealKm2'] } }, { code: 'Tid', selection: { filter: 'top', values: ['1'] } }], response: { format: 'json-stat2' } }) });
+    const j = await r.json();
+    const idx = j.dimension.Region.category.index; const n = j.size[1];
+    ut.ssbAar = Object.keys(j.dimension.Tid.category.index)[0];
+    for (const [kode, i] of Object.entries(idx)) { const v = j.value.slice(i * n, i * n + n); if (v[0] != null) ut.ssb[kode] = { innb: v[0], areal: v[1], landareal: v[2] }; }
+  } catch (e) { logg(`ADVARSEL: folketall fra SSB feilet (${e.message.slice(0, 60)})`); }
+  logg(`Lokal: fakta for ${Object.keys(ut.kommuner).length} kommuner og ${Object.keys(ut.fylker).length} fylker fra Wikidata, folketall ${ut.ssbAar || '?'} for ${Object.keys(ut.ssb).length} regioner fra SSB`);
+  return ut;
+}
+
+// Tidligere valg (kommunestyre og fylkesting 2019, stortingsvalget 2021). Endres ikke, så de hentes én gang og lagres.
+async function valghistorikk(data, logg) {
+  const { readFile } = await import('node:fs/promises');
+  const fil = `${data}valghistorikk.json`;
+  let h = {};
+  try { h = JSON.parse(await readFile(fil, 'utf8')); } catch { /* første gang */ }
+  const kort = (x) => ({ navn: x.navn, fylke: x.fylke, p: x.partier.filter((p) => p.pst > 0).map(({ k, pst }) => ({ k, pst })), fm: x.fm, sb: x.sb });
+  let endret = false;
+  for (const [nokkel, aar, type] of [['K2019', '2019', 'ko'], ['F2019', '2019', 'fy'], ['S2021', '2021', 'st']]) {
+    if (h[nokkel]?.fylker && Object.keys(h[nokkel].fylker).length) continue;
+    try {
+      const v = await valgPerEnhet(aar, type, logg);
+      h[nokkel] = { land: v.land.map(({ k, pst }) => ({ k, pst })), landFm: v.landFm, fylker: Object.fromEntries(Object.entries(v.fylker).map(([nr, x]) => [nr, kort(x)])), kommuner: Object.fromEntries(Object.entries(v.kommuner).map(([nr, x]) => [nr, kort(x)])) };
+      endret = true;
+      logg(`Lokal: historikk ${nokkel}: ${Object.keys(h[nokkel].kommuner).length} kommuner, ${Object.keys(h[nokkel].fylker).length} fylker`);
+    } catch (e) { logg(`Lokal: historikk ${nokkel} feilet (${e.message.slice(0, 60)})`); }
+  }
+  if (endret) await writeFile(fil, JSON.stringify(h));
+  return h;
 }
 
 async function ordforere(logg) {
@@ -238,9 +383,41 @@ export async function hentLokal({ rot, logg = console.log, data = `${rot}data/pa
   for (const f of fylkeNr) {
     const valgt = fy.fylker[f.nr] || Object.values(fy.fylker).find((x) => likeNavn(x.navn, f.navn));
     const o = Object.entries(ord.fylker).find(([n]) => likeNavn(n, f.navn))?.[1];
-    fylker[f.nr] = { navn: f.navn, fy: valgt?.partier, mandater: valgt?.mandater, st: st.fylker[f.nr]?.partier?.map(({ k, pst }) => ({ k, pst })), ordforer: o ? rensO(o) : undefined };
+    fylker[f.nr] = { navn: f.navn, fy: valgt?.partier, mandater: valgt?.mandater, sb: valgt?.sb, fm: valgt?.fm, st: st.fylker[f.nr]?.partier?.map(({ k, pst }) => ({ k, pst })), stFm: st.fylker[f.nr]?.fm, ordforer: o ? rensO(o) : undefined };
   }
-  const lokal = { oppdatert: new Date().toISOString(), land: { ko: ko.land, fy: fy.land, st: st.land }, kommuner, fylker };
+  // Frammøte, fakta (senter, våpen, folketall, areal), tidligere valg, byråd/fylkesråd og portretter
+  for (const [nr, x] of Object.entries(ko.kommuner)) { const ny = tilNytt(nr, x.navn); if (ny && kommuner[ny]) kommuner[ny].fm = x.fm; }
+  for (const [nr, x] of Object.entries(st.kommuner)) { const ny = kommuner[nr] && likeNavn(kommuner[nr].navn, x.navn) ? nr : tilNytt(nr, x.navn); if (ny && kommuner[ny]) kommuner[ny].stFm = x.fm; }
+  const fakta = await hentFakta(logg);
+  const hist = await valghistorikk(data, logg);
+  const raad = await hentRaad(logg);
+  const rensF = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
+  for (const [nr, k] of Object.entries(kommuner)) k.fakta = rensF({ ...(fakta.kommuner[nr] || {}), ...(fakta.ssb[nr] || {}) });
+  for (const [nr, f] of Object.entries(fylker)) f.fakta = rensF({ ...(Object.entries(fakta.fylker).find(([n]) => likeNavn(n, f.navn))?.[1] || {}), ...(fakta.ssb[nr] || {}) });
+  const tilHist = (x) => ({ p: x.p, fm: x.fm });
+  for (const [nokkel, h] of Object.entries(hist)) {
+    for (const [nr, x] of Object.entries(h.kommuner || {})) {
+      const ny = kommuner[nr] && likeNavn(kommuner[nr].navn, x.navn) ? nr : tilNytt(nr, x.navn);
+      if (ny && kommuner[ny] && x.p?.length) (kommuner[ny].hist ||= {})[nokkel] = tilHist(x);
+    }
+    for (const x of Object.values(h.fylker || {})) {
+      const f = Object.values(fylker).find((y) => likeNavn(y.navn, x.navn));
+      if (f && x.p?.length) (f.hist ||= {})[nokkel] = tilHist(x);
+    }
+  }
+  for (const r of raad) { const e = (r.niva === 'kommuner' ? kommuner : fylker)[r.nr]; if (e) e.raad = { organ: r.organ, kilde: r.side, medlemmer: r.medlemmer }; }
+  const titler = [];
+  for (const e of [...Object.values(kommuner), ...Object.values(fylker)]) { titler.push(e.ordforer?.wiki, e.ordforer?.varaWiki); for (const m of e.raad?.medlemmer || []) titler.push(m.wiki); }
+  const bilder = await wikiBilder(titler, logg);
+  for (const e of [...Object.values(kommuner), ...Object.values(fylker)]) {
+    if (e.ordforer?.wiki && bilder[e.ordforer.wiki]) e.ordforer.bilde = bilder[e.ordforer.wiki];
+    if (e.ordforer?.varaWiki && bilder[e.ordforer.varaWiki]) e.ordforer.varaBilde = bilder[e.ordforer.varaWiki];
+    for (const m of e.raad?.medlemmer || []) if (m.wiki && bilder[m.wiki]) m.bilde = bilder[m.wiki];
+  }
+  const lokal = {
+    oppdatert: new Date().toISOString(), land: { ko: ko.land, fy: fy.land, st: st.land, fm: { ko: ko.landFm, fy: fy.landFm, st: st.landFm } },
+    landHist: Object.fromEntries(Object.entries(hist).map(([n, h]) => [n, { p: h.land, fm: h.landFm }])), ssbAar: fakta.ssbAar, kommuner, fylker,
+  };
   try { await ferdigstillLokal(lokal, { rot, data }); } catch (e) { logg(`ADVARSEL: valgte representanter: ${e.message.slice(0, 80)}`); }
   logg(`Lokal: ${Object.keys(kommuner).length} kommuner i kartet, ${koblet} koblet til valget 2023, ${Object.values(kommuner).filter((k) => k.ordforer).length} med ordfører, ${Object.values(fylker).filter((f) => f.fy).length} fylker med fylkestingsvalg`);
   return lokal;
@@ -323,7 +500,8 @@ export async function ferdigstillLokal(lokal, { rot, data }) {
   }
   // Oslo: bystyret er også fylkestinget
   if (lokal.fylker['03'] && lokal.kommuner['0301']) {
-    Object.assign(lokal.fylker['03'], { fy: lokal.kommuner['0301'].ko, mandater: lokal.kommuner['0301'].mandater, bystyre: true });
+    const oslo = lokal.kommuner['0301'];
+    Object.assign(lokal.fylker['03'], { fy: oslo.ko, mandater: oslo.mandater, bystyre: true, sb: lokal.fylker['03'].sb || oslo.sb, fm: lokal.fylker['03'].fm || oslo.fm, raad: oslo.raad, hist: { ...(oslo.hist || {}), ...(lokal.fylker['03'].hist || {}) } });
     if (!lokal.fylker['03'].ordforer) lokal.fylker['03'].ordforer = lokal.kommuner['0301'].ordforer;
     valgte.fylker['03'] = valgte.kommuner['0301'];
   }
