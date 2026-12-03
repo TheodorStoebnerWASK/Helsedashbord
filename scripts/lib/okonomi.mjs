@@ -49,19 +49,30 @@ async function ssbSerie(tabell, velg, { antall = 120 } = {}) {
 /** Som ssbSerie, men hvis tabellen er avsluttet (SSB legger av og til om tabeller, som KPI fra januar 2026),
  *  søkes katalogen etter den nyeste tabellen med samme innhold, og den brukes i stedet. */
 async function ferskSerie(tabell, velg, { sok, tittel, antall, logg = console.log } = {}) {
-  const grense = `${new Date().getFullYear() - 1}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
-  const fersk = (r) => (r.serie.at(-1)?.t || '') >= grense.slice(0, 4);
+  // Fersk: siste måned er høyst fire måneder gammel
+  const g = new Date(); g.setMonth(g.getMonth() - 4);
+  const grense = `${g.getFullYear()}-${String(g.getMonth() + 1).padStart(2, '0')}`;
+  const fersk = (r) => (r.serie.at(-1)?.t || '') >= grense;
   let forste;
   try { forste = await ssbSerie(tabell, velg, { antall }); if (fersk(forste)) return forste; } catch (e) { logg(`Økonomi: tabell ${tabell} feilet (${e.message.slice(0, 120)}), søker etter ny tabell`); }
   const kat = await json(`https://data.ssb.no/api/pxwebapi/v2/tables?query=${encodeURIComponent(sok)}&lang=no&pageSize=100`);
+  logg(`Økonomi: tabell ${tabell} slutter ${forste?.serie.at(-1)?.t || '?'}, søker etter nyere tabell («${sok}»)`);
   const kandidater = (kat.tables || []).filter((t) => t.id !== tabell && tittel.test(t.label || '') && /M\d\d$/.test(t.lastPeriod || ''))
     .sort((a, b) => (b.lastPeriod || '').localeCompare(a.lastPeriod || '')).slice(0, 6);
   for (const t of kandidater) {
     try {
       const r = await ssbSerie(t.id, velg, { antall });
-      if (fersk(r)) { logg(`Økonomi: bruker tabell ${t.id} (${t.label.slice(0, 80)}) i stedet for ${tabell}`); return r; }
-    } catch { /* prøv neste */ }
+      if (fersk(r)) {
+        logg(`Økonomi: bruker tabell ${t.id} (${t.label.slice(0, 80)}) i stedet for ${tabell}`);
+        // Skjøt på historikken fra den gamle tabellen hvis den nye starter senere
+        const start = r.serie[0]?.t || '';
+        if (forste) r.serie = [...forste.serie.filter((x) => x.t < start), ...r.serie];
+        r.tabell = forste ? `SSB tabell ${t.id} og ${tabell}` : r.tabell;
+        return r;
+      }
+    } catch (e) { logg(`Økonomi: tabell ${t.id} passet ikke (${e.message.slice(0, 100)})`); }
   }
+  logg(`Økonomi: fant ingen fersk tabell; kandidater: ${(kat.tables || []).slice(0, 12).map((t) => `${t.id} ${t.lastPeriod} ${(t.label || '').slice(0, 50)}`).join(' | ')}`);
   if (forste) return forste;
   throw new Error(`fant ingen fersk tabell for «${sok}» (${kandidater.map((t) => t.id).join(', ')})`);
 }
