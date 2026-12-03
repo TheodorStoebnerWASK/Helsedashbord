@@ -48,11 +48,12 @@ async function ssbSerie(tabell, velg, { antall = 120 } = {}) {
 
 /** Som ssbSerie, men hvis tabellen er avsluttet (SSB legger av og til om tabeller, som KPI fra januar 2026),
  *  søkes katalogen etter den nyeste tabellen med samme innhold, og den brukes i stedet. */
-async function ferskSerie(tabell, velg, { sok, tittel, antall, logg = console.log } = {}) {
+async function ferskSerie(tabell, velg, { sok, tittel, antall, krev, logg = console.log } = {}) {
+  const godtatt = (r) => !krev || Object.values(r.valgt || {}).some((v) => krev.test(v));
   // Fersk: siste måned er høyst fire måneder gammel
   const g = new Date(); g.setMonth(g.getMonth() - 4);
   const grense = `${g.getFullYear()}-${String(g.getMonth() + 1).padStart(2, '0')}`;
-  const fersk = (r) => (r.serie.at(-1)?.t || '') >= grense;
+  const fersk = (r) => (r.serie.at(-1)?.t || '') >= grense && godtatt(r);
   let forste;
   try { forste = await ssbSerie(tabell, velg, { antall }); if (fersk(forste)) return forste; } catch (e) { logg(`Økonomi: tabell ${tabell} feilet (${e.message.slice(0, 120)}), søker etter ny tabell`); }
   const kat = await json(`https://data.ssb.no/api/pxwebapi/v2/tables?query=${encodeURIComponent(sok)}&lang=no&pageSize=100`);
@@ -100,8 +101,8 @@ const perMnd = (serie) => { const m = new Map(); for (const x of serie) m.set(x.
 export async function hentOkonomi({ logg = console.log, gammel = {} } = {}) {
   const ut = { oppdatert: new Date().toISOString(), serier: { ...(gammel.serier || {}) } };
   const jobber = {
-    kpi: async () => ({ navn: 'Konsumprisindeksen (KPI)', enhet: '% tolvmånedersvekst', ...(await ferskSerie('03013', { Konsumgrp: [/^Totalindeks|^KPI totalt|^KPI i alt|^00$/i, /total|i alt/i], Contents: /12-måneders|tolvmåneders|12 måneder/i }, { antall: 240, sok: 'konsumprisindeksen', tittel: /konsumprisindeks(?!.*(JAE|JA\b|JE\b|undergrupp|import|leverand))/i, logg })) }),
-    kpiJae: async () => ({ navn: 'KPI-JAE (kjerneinflasjon)', enhet: '% tolvmånedersvekst', ...(await ferskSerie('05327', { Konsumgrp: [/^KPI-JAE$|KPI-JAE i alt|KPI-JAE totalt/i, /^KPI-JAE\b(?!.*\b(varer|tjenester)\b)/i], Contents: /12-måneders|tolvmåneders|12 måneder/i }, { antall: 240, sok: 'KPI-JAE', tittel: /KPI-JAE|justert for avgiftsendringer og uten energi/i, logg })) }),
+    kpi: async () => ({ navn: 'Konsumprisindeksen (KPI)', enhet: '% tolvmånedersvekst', ...(await ferskSerie('03013', { 'Konsumgrp|VareTjeneste|KPIavledet': [/^Totalindeks|^KPI totalt|^Konsumprisindeksen totalt|^KPI i alt|^I alt$|^00$/i, /total|i alt/i], Contents: /12-måneders|tolvmåneders|12 måneder/i }, { antall: 240, sok: 'konsumprisindeksen', tittel: /^(?!.*harmonisert)(?=.*konsumprisindeks)(?!.*(JAE|JA\b|JE\b|avledede|undergrupp|import|leverand))/i, logg })) }),
+    kpiJae: async () => ({ navn: 'KPI-JAE (kjerneinflasjon)', enhet: '% tolvmånedersvekst', ...(await ferskSerie('05327', { 'Konsumgrp|KPIavledet|Serie': [/^KPI-JAE$|KPI-JAE i alt|KPI-JAE totalt/i, /^KPI-JAE\b(?!.*\b(varer|tjenester)\b)/i, /KPI-JAE(?!.*\b(varer|tjenester)\b)/i], Contents: /12-måneders|tolvmåneders|12 måneder/i }, { antall: 240, sok: 'KPI-JAE', tittel: /^(?!.*harmonisert).*(KPI-JAE|justert for avgiftsendringer og uten energi)/i, krev: /JAE/i, logg })) }),
     bnp: async () => ({ navn: 'BNP Fastlands-Norge', enhet: '% volumvekst fra kvartalet før, sesongjustert', ...(await ssbSerie('09190', { Makrost: /^Bruttonasjonalprodukt Fastlands-Norge/i, Contents: /volum.*sesongjust|sesongjust.*volum/i }, { antall: 60 })) }),
     ledighet: async () => ({ navn: 'Arbeidsledighet (AKU)', enhet: '% av arbeidsstyrken, sesongjustert', ...(await ssbSerie('13760', { Kjonn: /begge/i, Alder: /15-74/, Justering: [/^sesongjustert$/i, /^sesongjustert/i, /trend|glattet/i], Contents: /arbeidsledige.*prosent|ledighet.*prosent|prosent.*arbeidsledig/i }, { antall: 120 })) }),
     sysselsatte: async () => ({ navn: 'Sysselsatte (AKU)', enhet: '% av befolkningen 15-74 år, sesongjustert', ...(await ssbSerie('13760', { Kjonn: /begge/i, Alder: /15-74/, Justering: [/^sesongjustert$/i, /^sesongjustert/i, /trend|glattet/i], Contents: /sysselsatte i prosent|sysselsettingsrate|sysselsatte.*prosent/i }, { antall: 120 })) }),
