@@ -26323,6 +26323,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3195408": {
+  "dep": 545,
+  "tittel": "Lettlest strategi for likestilling av personer med funksjonsnedsettelser (2026-2032)",
+  "beskrivelse": "Dette er en lettlest versjon av Strategi for likestilling av personer med funksjonsnedsettelse (2026–2032). Strategien er en plan for hva Arbeiderparti-regjeringen vil gjøre for å nå målet om et samfunn der alle kan være med. Den lettleste versjonen er kortere og har et enklere språk. Du trenger ikke å lese den lange versjonen for å forstå hva strategien handler om.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/lettlest-strategi-for-likestilling-av-personer-med-funksjonsnedsettelser/id3195408/",
+  "dato": "2026-12-03T10:14:29.000Z",
+  "type": "Strategi/plan",
+  "feed": "Dokument"
+ },
  "3195432": {
   "dep": 709,
   "tittel": "Regjeringen vil doble drivstofflagrene",
@@ -26439,6 +26448,15 @@
   "type": "Høring",
   "feed": "Dokument"
  },
+ "3195637": {
+  "dep": 586,
+  "tittel": "Tildelingsbrev til universiteter og høyskoler 2027",
+  "beskrivelse": "Tildelingsbrevet er et av departementets sentrale styringsverktøy overfor underliggende virksomheter. Etter at Stortinget har behandlet statsbudsjettet, stiller departementet bevilgningene til disposisjon for den enkelte underliggende virksomhet gjennom tildelingsbrev.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/tildelingsbrev-til-universiteter-og-hoyskoler-2027/id3195637/",
+  "dato": "2026-12-03T10:15:15.000Z",
+  "type": "Dokument",
+  "feed": "Dokument"
+ },
  "3195638": {
   "dep": 463,
   "tittel": "Høyring - om forskriftsreglar om visitasjon og undersøkingar i asylregistreringa",
@@ -26455,6 +26473,15 @@
   "lenke": "https://www.regjeringen.no/no/aktuelt/slar-fast-at-norsk-okonomi-har-et-godt-utgangspunkt/id3195665/",
   "dato": "2026-12-03T09:44:41.000Z",
   "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195669": {
+  "dep": 545,
+  "tittel": "Ein strategi som er lettare å lese",
+  "beskrivelse": "Regjeringa har laga ein kortare og enklare versjon av strategien for likestilling av personar med funksjonsnedsetting. Den lettlesne versjonen blei lansert 3. desember.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ein-strategi-som-er-lettare-a-lese/id3195669/",
+  "dato": "2026-12-03T10:20:16.000Z",
+  "type": "Strategi/plan",
   "feed": "Nyhet"
  }
 }
