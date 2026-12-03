@@ -1,12 +1,17 @@
 // WA Public Affairs: meningsmålinger (Poll of polls), lokalpolitikk (valgresultat.no og Wikidata), kart (GeoJSON),
 // statsregnskapet (SSB) og regjeringen (Stortingets oversikt over statsrådene).
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
 
 const UA = { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' };
 async function hent(url, { tekst = false, forsøk = 3, kode, headers = {} } = {}) {
   for (let i = 0; i < forsøk; i++) {
     try {
       const r = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(60000) });
+      if (r.status === 429 && i < forsøk - 1) {
+        // For mange forespørsler: vent det tjenesten ber om (maks ett minutt), ellers stadig lenger
+        await new Promise((res) => setTimeout(res, Math.min(60, Number(r.headers.get('retry-after')) || 10 * 2 ** i) * 1000));
+        continue;
+      }
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       if (kode) return new TextDecoder(kode).decode(await r.arrayBuffer());
       return tekst ? await r.text() : await r.json();
@@ -15,6 +20,13 @@ async function hent(url, { tekst = false, forsøk = 3, kode, headers = {} } = {}
       await new Promise((res) => setTimeout(res, 1500 * 2 ** i));
     }
   }
+}
+// Wikipedia: ett kall om gangen med pause mellom, og flere forsøk ved 429
+let wikiSist = 0;
+async function wiki(url) {
+  const vent = wikiSist + 1500 - Date.now();
+  if (vent > 0) await new Promise((res) => setTimeout(res, vent));
+  try { return await hent(url, { forsøk: 5 }); } finally { wikiSist = Date.now(); }
 }
 async function parallell(liste, n, fn) {
   const ut = new Array(liste.length);
@@ -171,7 +183,7 @@ const sisteParti = (celle) => { const d = deler(celle); return rensPerson(d[d.le
 /** Ordførerne (2023–2027) fra Wikipedia-listen med kommunenummer, og fylkesordførerne fra listen over fylkesordførere. */
 async function ordforereWiki(logg) {
   const W = 'https://no.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&page=';
-  const wt = async (side) => (await hent(W + encodeURIComponent(side))).parse.wikitext;
+  const wt = async (side) => (await wiki(W + encodeURIComponent(side))).parse.wikitext;
   const ut = { kommuner: {}, fylker: {} };
   const ko = await wt('Liste over ordførere i Norge 2023–2027');
   for (const rad of ko.split(/\n\|-/)) {
@@ -239,7 +251,7 @@ async function hentRaad(logg) {
   const ut = [];
   for (const r of RAAD) {
     try {
-      const b = lesRaad((await hent(W + encodeURIComponent(r.side))).parse.wikitext);
+      const b = lesRaad((await wiki(W + encodeURIComponent(r.side))).parse.wikitext);
       if (b) { ut.push({ ...r, seksjon: b.tittel, medlemmer: b.medlemmer }); logg(`Lokal: ${r.side}: ${b.medlemmer.length} medlemmer fra «${b.tittel}» (${b.medlemmer.map((m) => `${m.navn} (${m.parti})`).join(', ')})`); }
       else logg(`ADVARSEL: fant ikke medlemmene på «${r.side}»`);
     } catch (e) { logg(`ADVARSEL: ${r.side} feilet (${e.message.slice(0, 60)})`); }
@@ -254,7 +266,7 @@ async function wikiBilder(titler, logg) {
   for (let i = 0; i < liste.length; i += 50) {
     const del = liste.slice(i, i + 50);
     try {
-      const j = await hent(`https://no.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=pageimages&piprop=thumbnail&pithumbsize=160&redirects=1&titles=${encodeURIComponent(del.join('|'))}`);
+      const j = await wiki(`https://no.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=pageimages&piprop=thumbnail&pithumbsize=160&redirects=1&titles=${encodeURIComponent(del.join('|'))}`);
       const tilbake = {};
       for (const x of [...(j.query?.normalized || []), ...(j.query?.redirects || [])]) tilbake[x.to] = [...(tilbake[x.to] || []), x.from, ...(tilbake[x.from] || [])];
       for (const side of j.query?.pages || []) {
@@ -413,6 +425,25 @@ export async function hentLokal({ rot, logg = console.log, data = `${rot}data/pa
     if (e.ordforer?.wiki && bilder[e.ordforer.wiki]) e.ordforer.bilde = bilder[e.ordforer.wiki];
     if (e.ordforer?.varaWiki && bilder[e.ordforer.varaWiki]) e.ordforer.varaBilde = bilder[e.ordforer.varaWiki];
     for (const m of e.raad?.medlemmer || []) if (m.wiki && bilder[m.wiki]) m.bilde = bilder[m.wiki];
+  }
+  // Feilet Wikipedia denne gangen, beholdes byrådet og portrettene fra forrige kjøring
+  let forrige = null;
+  try { forrige = JSON.parse(await readFile(`${data}lokal.json`, 'utf8')); } catch { /* første kjøring */ }
+  if (forrige) {
+    let arvet = 0;
+    for (const [niva, ny] of [['kommuner', kommuner], ['fylker', fylker]]) {
+      for (const [nr, e] of Object.entries(ny)) {
+        const g = forrige[niva]?.[nr];
+        if (!g) continue;
+        if (!e.raad && g.raad) { e.raad = g.raad; arvet++; }
+        if (e.ordforer && g.ordforer) {
+          if (!e.ordforer.wiki && g.ordforer.wiki && g.ordforer.navn === e.ordforer.navn) { e.ordforer.wiki = g.ordforer.wiki; }
+          if (!e.ordforer.bilde && g.ordforer.bilde && g.ordforer.navn === e.ordforer.navn) { e.ordforer.bilde = g.ordforer.bilde; arvet++; }
+          if (!e.ordforer.varaBilde && g.ordforer.varaBilde && g.ordforer.vara === e.ordforer.vara) e.ordforer.varaBilde = g.ordforer.varaBilde;
+        }
+      }
+    }
+    if (arvet) logg(`Lokal: ${arvet} byråd/portretter beholdt fra forrige kjøring`);
   }
   const lokal = {
     oppdatert: new Date().toISOString(), land: { ko: ko.land, fy: fy.land, st: st.land, fm: { ko: ko.landFm, fy: fy.landFm, st: st.landFm } },
