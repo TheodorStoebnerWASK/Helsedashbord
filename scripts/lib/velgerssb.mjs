@@ -147,7 +147,8 @@ export async function hentVelgerSsb({ logg = console.log, gammel = {} } = {}) {
   for (const [tabell, id, type] of HELE) {
     try {
       const m = await meta(tabell);
-      const velg = Object.fromEntries(m.id.map((d) => [d, '*']));
+      // Bare hele landet der tabellen også har kommuner og fylker
+      const velg = Object.fromEntries(m.id.map((d) => [d, d === 'Region' && m.dimension[d].category.index['0'] != null && Object.keys(m.dimension[d].category.index).length > 100 ? '0' : '*']));
       const k = tilKube(await ssb(dataUrl(tabell, velg)));
       ut.kuber[id] = { tabell, tittel: m.label.replace(/^\d+:\s*/, ''), type, ...k };
       ut.tabeller[tabell] = m.label;
