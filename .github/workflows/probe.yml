@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/verktoy/${{ inputs.skript }} "${{ inputs.arg }}" | tee utdata.txt
+        env:
+          LENGDE: 6000
       - uses: actions/upload-artifact@v4
         with:
           name: utdata
