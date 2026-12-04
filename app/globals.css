@@ -1064,3 +1064,46 @@ tr.rad-uthevet td { background: color-mix(in srgb, #3D99C7 14%, transparent); fo
 .parti-merke { display: inline-flex; align-items: center; gap: 4px; margin-right: var(--space-3); white-space: nowrap; }
 .infoboks h4 { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--text-secondary); margin: var(--space-3) 0 var(--space-1); }
 @media (max-width: 640px) { .lokal-kart { height: 420px !important; } }
+
+/* Salgsmuligheter: enkel filterlinje og kort per selskap */
+.salg-filtre { display: grid; gap: var(--space-3); margin: var(--space-4) 0 var(--space-5); }
+.salg-filtre-rad { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+.salg-filtre-rad .bryter { align-self: center; }
+.salg-sok { flex: 1 1 260px; }
+.salg-sok input { width: 100%; }
+.salgskort { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.salgskort-kort { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: var(--space-4); }
+.salgskort-hode { display: flex; gap: 12px; align-items: center; }
+.salgskort-hode .logo { width: 36px; height: 36px; object-fit: contain; background: #fff; flex: none; }
+.salgskort-nr { font: var(--type-label); color: var(--text-secondary); min-width: 1.6em; }
+.salgskort-navn { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0; }
+.salgskort-navn .navnlenke b { font-size: 17px; }
+.salgskort-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 13px; color: var(--text-secondary); }
+.status-merke.tom { background: transparent; color: var(--text-secondary); border: 1px solid var(--border-hairline); }
+.tidsmerke { flex: none; font: var(--type-label); font-size: 11px; letter-spacing: var(--tracking-wide); text-transform: uppercase; padding: 4px 10px; border: 1px solid currentColor; white-space: nowrap; }
+.tid-haster { color: #fff; background: #C2362A; border-color: #C2362A; }
+.tid-snart { color: #A0520F; }
+.tid-fersk { color: #2E7D57; }
+.tid-aktuelt { color: #2F6F99; }
+.tid-lengre { color: var(--text-secondary); }
+.salgskort-hvorfor { margin: var(--space-3) 0 0; border-left: 3px solid var(--af); padding: 8px 0 8px 14px; background: color-mix(in srgb, var(--af) 6%, transparent); }
+.salgskort-hvorfor .eyebrow { color: var(--af); }
+.salgskort-hvorfor p { margin: 4px 0 0; }
+.salgskort-flere { margin-top: var(--space-2); font-size: 13.5px; }
+.salgskort-flere summary { cursor: pointer; color: var(--text-secondary); }
+.salgskort-flere .anledninger { margin-top: 8px; }
+.salgskort-steg { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-hairline); display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.salgskort-steg > div:first-child { flex: 1 1 320px; }
+.salgskort-steg .knapp { text-decoration: none; }
+.steg-merke { display: inline-block; font: var(--type-label); font-size: 11px; letter-spacing: var(--tracking-wide); text-transform: uppercase; padding: 3px 8px; margin-right: 6px; color: #fff; background: var(--wa-blue-deep, #1F4E79); }
+.steg-kunde { background: #2E9E6E; }
+.steg-prospekt { background: #2F86B8; }
+.steg-oppfolging { background: #B5651D; }
+.steg-eierskap { background: #8A5AB0; }
+.steg-folg { background: #8A877F; }
+@media (max-width: 640px) {
+  .salgskort-kort { padding: var(--space-3); }
+  .salgskort-hode { flex-wrap: wrap; }
+  .salgskort-nr { display: none; }
+  .tidsmerke { order: 3; }
+}
