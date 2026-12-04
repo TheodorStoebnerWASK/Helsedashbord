@@ -1052,3 +1052,15 @@ tr.rad-uthevet td { background: color-mix(in srgb, #3D99C7 14%, transparent); fo
   .begrep-boble { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; }
 }
 .okonomi-sok { width: 100%; max-width: 640px; display: block; }
+
+/* ---------- Målinger (WA Public Affairs) ---------- */
+.filter-periode { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.filter-periode input[type=date] { font: var(--type-body-sm); padding: 4px 6px; border: 1px solid var(--border-hairline); background: var(--surface-card); }
+.kart-rad { align-items: start; }
+.lokal-kart { background: var(--surface-card); border: 1px solid var(--border-hairline); }
+.enhet-maling { position: relative; }
+.enhet-maling .lukk-knapp { position: absolute; right: 8px; top: 8px; }
+.advarsel { background: #FFF4E5; border-left: 3px solid #C9A227; padding: var(--space-2) var(--space-3); font: var(--type-body-sm); margin: 0 0 var(--space-3); }
+.parti-merke { display: inline-flex; align-items: center; gap: 4px; margin-right: var(--space-3); white-space: nowrap; }
+.infoboks h4 { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--text-secondary); margin: var(--space-3) 0 var(--space-1); }
+@media (max-width: 640px) { .lokal-kart { height: 420px !important; } }

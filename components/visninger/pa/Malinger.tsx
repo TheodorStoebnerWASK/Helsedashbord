@@ -176,7 +176,7 @@ function Stortinget({ d }: { d: MalingData }) {
 }
 
 /** Spredningsgraf: hver prikk er én måling, linjen er et glidende snitt av de ti siste. Velg byrå og partier. */
-function Enkeltmalinger({ malinger, partier, tittel, periode }: { malinger: Maling[]; partier: string[]; tittel: string; periode?: React.ReactNode }) {
+export function Enkeltmalinger({ malinger, partier, tittel, periode }: { malinger: Maling[]; partier: string[]; tittel: string; periode?: React.ReactNode }) {
   const byraer = useMemo(() => [...new Map(malinger.map((m) => [m.b, malinger.filter((x) => x.b === m.b).length])).entries()].sort((a, b) => b[1] - a[1]), [malinger]);
   const [byra, setByra] = useState('');
   const [valgte, setValgte] = useState<string[]>(partier.slice(0, 4).length ? partier.filter((p) => ['Ap', 'Høyre', 'Frp', 'SV'].includes(p)).slice(0, 4) : partier.slice(0, 4));
@@ -226,7 +226,7 @@ function Enkeltmalinger({ malinger, partier, tittel, periode }: { malinger: Mali
   );
 }
 
-function MalingTabell({ malinger, partier, valg2025, valgEtikett = 'Valget 2025' }: { malinger: Maling[]; partier: string[]; valg2025?: Record<string, number>; valgEtikett?: string }) {
+export function MalingTabell({ malinger, partier, valg2025, valgEtikett = 'Valget 2025' }: { malinger: Maling[]; partier: string[]; valg2025?: Record<string, number>; valgEtikett?: string }) {
   const [antall, setAntall] = useState(25);
   const [valgt, setValgt] = useState<Maling | null>(null);
   const sortert = useMemo(() => [...malinger].reverse(), [malinger]);
@@ -261,7 +261,7 @@ function MalingTabell({ malinger, partier, valg2025, valgEtikett = 'Valget 2025'
   );
 }
 
-function LokaleMalinger({ d, type }: { d: MalingData; type: 'fylke' | 'kommune' }) {
+export function LokaleMalinger({ d, type }: { d: MalingData; type: 'fylke' | 'kommune' }) {
   const lokalt = d.lokalt;
   const enheter = (type === 'fylke' ? lokalt?.fylker : lokalt?.kommuner) || {};
   const liste = useMemo(() => Object.entries(enheter).sort((a, b) => (b[1].malinger[b[1].malinger.length - 1]?.d || '').localeCompare(a[1].malinger[a[1].malinger.length - 1]?.d || '')), [enheter]);

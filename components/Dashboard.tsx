@@ -45,7 +45,12 @@ import { Skatt } from './visninger/pa/okonomi/Skatt';
 import { Naering } from './visninger/pa/okonomi/Naering';
 import { Nokkeltall } from './visninger/pa/okonomi/Nokkeltall';
 import { Begreper } from './visninger/pa/okonomi/Begreper';
-import { Malinger } from './visninger/pa/Malinger';
+import { MalingSammendrag } from './visninger/pa/malinger/Sammendrag';
+import { Partiutvikling } from './visninger/pa/malinger/Partiutvikling';
+import { Mandater } from './visninger/pa/malinger/Mandater';
+import { Historisk } from './visninger/pa/malinger/Historisk';
+import { Lokale } from './visninger/pa/malinger/Lokale';
+import { Arkiv } from './visninger/pa/malinger/Arkiv';
 import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
 import { PaStatistikk } from './visninger/pa/Statistikk';
 import { Velgerne } from './visninger/pa/velgere/Seksjoner';
@@ -127,7 +132,14 @@ const FANER_PA = [
     { id: 'nokkeltall', navn: 'Nøkkeltall', deler: [{ id: 'nokkeltall', navn: 'Pris, rente og vekst' }, { id: 'noff', navn: 'Offentlige finanser' }, { id: 'nhus', navn: 'Husholdninger' }, { id: 'narbeid', navn: 'Arbeidsmarkedet' }, { id: 'nnaering', navn: 'Næringslivet' }, { id: 'nlang', navn: 'Langsiktig' }, { id: 'nint', navn: 'Internasjonalt' }, { id: 'nprognose', navn: 'Prognoser' }] },
     { id: 'begreper', navn: 'Begreper' },
   ] },
-  { id: 'malinger', navn: 'Målinger', under: [] },
+  { id: 'malinger', navn: 'Målinger', under: [
+    { id: 'msammendrag', navn: 'Sammendrag' },
+    { id: 'mparti', navn: 'Partiutvikling' },
+    { id: 'mmandat', navn: 'Mandater og flertall' },
+    { id: 'mhistorisk', navn: 'Historiske analyser' },
+    { id: 'mlokal', navn: 'Lokale målinger' },
+    { id: 'markiv', navn: 'Målingsarkiv' },
+  ] },
   { id: 'velgere', navn: 'Velgerne', under: [
     { id: 'vsammendrag', navn: 'Sammendrag' },
     { id: 'vvandring', navn: 'Velgervandringer' },
@@ -271,6 +283,12 @@ const introSektor = (): Record<string, string> => {
       nprognose: 'SSBs prognoser for norsk økonomi, holdt adskilt fra de observerte tallene.',
       begreper: 'Forklaringer på begrepene og mekanismene i norsk økonomisk politikk: hva det er, hvordan det virker og hvorfor det er relevant, med graf og lenker til offisielle kilder. Begreper som er understreket i grafene, lenker hit.',
       malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Nå viser snittet, endringene og mandatene i dag; Over tid viser utviklingen med valg, regjeringsskifter og andre hendelser, blokkene og valgkampene; Byråer viser forskjellene mellom byråene og hvor godt målingene traff valgresultatet. Dataene oppdateres hver dag.',
+      msammendrag: 'En rask oversikt over hvor partiene står nå: snittet de siste 30 dagene, største parti, størst fremgang og tilbakegang, flertall, partiene rundt sperregrensen og de siste målingene. Alle tall er fra Poll of polls og oppdateres hver dag.',
+      mparti: 'Partienes oppslutning over tid med felles filtre: periode, månedssnitt, glidende snitt eller enkeltmålinger, partier, institutt og oppdragsgiver, og en valgfri politisk tidslinje. Under finner du endringer, ett partis samlede historikk, sammenligning av to partier og forskjellene mellom instituttene.',
+      mmandat: 'Mandatfordelingen etter Poll of polls sin siste beregning, en flertallskalkulator for selvvalgte partier, hva sperregrensen betyr for mandatene og utviklingen i mandater per parti og blokk. Etablerte samarbeid er skilt fra kombinasjoner som bare er matematisk mulige.',
+      mhistorisk: 'Hele målingshistorikken siden 2008: partiene på samme tidspunkt i hver stortingsperiode, regjeringspartienes utvikling fra tiltredelse, valgkampene med felles tidsakse, målingene mot valgresultatene, instituttenes treffsikkerhet og partienes rekorder.',
+      mlokal: 'Kommunestyre- og fylkestingsmålinger i kart: største parti, endring fra lokalvalget 2023 og hvor gammel siste måling er. Klikk en kommune eller et fylke for siste måling, valgresultat, historikk og mulige flertall. Kommuner uten ferske målinger er grå.',
+      markiv: 'Alle enkeltmålinger for storting, kommunestyre og fylkesting. Filtrer etter dato, institutt, oppdragsgiver, kommune og fylke, sorter etter parti, lag graf av utvalget eller huk av flere målinger for å sammenligne dem.',
       kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, de valgte representantene og lokale målinger.',
       fylker: 'Her ser du fylkestingene etter valget i 2023: største parti, fylkesordfører og fordelingen av representantene. Klikk på et fylke for detaljene, de valgte representantene og lokale målinger.',
     } : {}),
@@ -567,7 +585,12 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('naering') && <Naering />}
           {(['noff', 'nhus', 'narbeid', 'nnaering', 'nlang', 'nint', 'nprognose'] as const).map((t) => vis(t) && <Nokkeltall key={t} tema={t} />)}
           {vis('begreper') && <Begreper />}
-          {hoved === 'malinger' && <Malinger />}
+          {vis('msammendrag') && <MalingSammendrag />}
+          {vis('mparti') && <Partiutvikling />}
+          {vis('mmandat') && <Mandater />}
+          {vis('mhistorisk') && <Historisk />}
+          {vis('mlokal') && <Lokale />}
+          {vis('markiv') && <Arkiv />}
           {(vis('kommuner') || vis('fylker')) && <Lokalpolitikk key={aktivUnder} niva={aktivUnder === 'fylker' ? 'fylker' : 'kommuner'} />}
         </main>
         <footer className="bunn">

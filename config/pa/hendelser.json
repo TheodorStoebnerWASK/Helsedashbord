@@ -1,35 +1,201 @@
 {
   "_om": "Politiske hendelser som kan vises langs tidsaksen i Målinger. Bare kontrollerte datoer. Legg gjerne til flere (type: valg, regjering, partileder, annet). Dato som ÅÅÅÅ-MM-DD (eller ÅÅÅÅ-MM når dagen ikke er kjent). Hendelsene vises bare som tidspunkter; de sier ingenting om årsak.",
   "regjeringer": [
-    { "fra": "2005-10-17", "til": "2013-10-16", "navn": "Stoltenberg II", "partier": ["A", "SV", "Sp"] },
-    { "fra": "2013-10-16", "til": "2018-01-17", "navn": "Solberg (H, FrP)", "partier": ["H", "FrP"] },
-    { "fra": "2018-01-17", "til": "2019-01-22", "navn": "Solberg (H, FrP, V)", "partier": ["H", "FrP", "V"] },
-    { "fra": "2019-01-22", "til": "2020-01-24", "navn": "Solberg (H, FrP, V, KrF)", "partier": ["H", "FrP", "V", "KrF"] },
-    { "fra": "2020-01-24", "til": "2021-10-14", "navn": "Solberg (H, V, KrF)", "partier": ["H", "V", "KrF"] },
-    { "fra": "2021-10-14", "til": "2025-02-04", "navn": "Støre (Ap, Sp)", "partier": ["A", "Sp"] },
-    { "fra": "2025-02-04", "til": null, "navn": "Støre (Ap)", "partier": ["A"] }
+    {
+      "fra": "2005-10-17",
+      "til": "2013-10-16",
+      "navn": "Stoltenberg II",
+      "partier": [
+        "A",
+        "SV",
+        "Sp"
+      ]
+    },
+    {
+      "fra": "2013-10-16",
+      "til": "2018-01-17",
+      "navn": "Solberg (H, FrP)",
+      "partier": [
+        "H",
+        "FrP"
+      ]
+    },
+    {
+      "fra": "2018-01-17",
+      "til": "2019-01-22",
+      "navn": "Solberg (H, FrP, V)",
+      "partier": [
+        "H",
+        "FrP",
+        "V"
+      ]
+    },
+    {
+      "fra": "2019-01-22",
+      "til": "2020-01-24",
+      "navn": "Solberg (H, FrP, V, KrF)",
+      "partier": [
+        "H",
+        "FrP",
+        "V",
+        "KrF"
+      ]
+    },
+    {
+      "fra": "2020-01-24",
+      "til": "2021-10-14",
+      "navn": "Solberg (H, V, KrF)",
+      "partier": [
+        "H",
+        "V",
+        "KrF"
+      ]
+    },
+    {
+      "fra": "2021-10-14",
+      "til": "2025-02-04",
+      "navn": "Støre (Ap, Sp)",
+      "partier": [
+        "A",
+        "Sp"
+      ]
+    },
+    {
+      "fra": "2025-02-04",
+      "til": null,
+      "navn": "Støre (Ap)",
+      "partier": [
+        "A"
+      ]
+    }
   ],
   "hendelser": [
-    { "dato": "2009-09-14", "type": "valg", "tekst": "Stortingsvalg 2009" },
-    { "dato": "2011-07-22", "type": "annet", "tekst": "22. juli-terroren" },
-    { "dato": "2011-09-12", "type": "valg", "tekst": "Lokalvalg 2011" },
-    { "dato": "2013-09-09", "type": "valg", "tekst": "Stortingsvalg 2013" },
-    { "dato": "2013-10-16", "type": "regjering", "tekst": "Solberg-regjeringen tiltrer" },
-    { "dato": "2014-06", "type": "partileder", "tekst": "Støre ny Ap-leder" },
-    { "dato": "2015-09-14", "type": "valg", "tekst": "Lokalvalg 2015" },
-    { "dato": "2017-09-11", "type": "valg", "tekst": "Stortingsvalg 2017" },
-    { "dato": "2018-01-17", "type": "regjering", "tekst": "V inn i regjering" },
-    { "dato": "2019-01-22", "type": "regjering", "tekst": "KrF inn i regjering" },
-    { "dato": "2019-09-09", "type": "valg", "tekst": "Lokalvalg 2019" },
-    { "dato": "2020-01-24", "type": "regjering", "tekst": "FrP ut av regjering" },
-    { "dato": "2020-03-12", "type": "annet", "tekst": "Koronanedstengning" },
-    { "dato": "2021-05", "type": "partileder", "tekst": "Listhaug ny FrP-leder" },
-    { "dato": "2021-09-13", "type": "valg", "tekst": "Stortingsvalg 2021" },
-    { "dato": "2021-10-14", "type": "regjering", "tekst": "Støre-regjeringen tiltrer" },
-    { "dato": "2022-02-24", "type": "annet", "tekst": "Russland invaderer Ukraina" },
-    { "dato": "2023-09-11", "type": "valg", "tekst": "Lokalvalg 2023" },
-    { "dato": "2025-02-04", "type": "regjering", "tekst": "Sp ut av regjering" },
-    { "dato": "2025-09-08", "type": "valg", "tekst": "Stortingsvalg 2025" }
+    {
+      "dato": "2009-09-14",
+      "type": "valg",
+      "tekst": "Stortingsvalg 2009"
+    },
+    {
+      "dato": "2011-07-22",
+      "type": "annet",
+      "tekst": "22. juli-terroren"
+    },
+    {
+      "dato": "2011-09-12",
+      "type": "valg",
+      "tekst": "Lokalvalg 2011"
+    },
+    {
+      "dato": "2012-03",
+      "type": "partileder",
+      "tekst": "Lysbakken ny SV-leder"
+    },
+    {
+      "dato": "2013-09-09",
+      "type": "valg",
+      "tekst": "Stortingsvalg 2013"
+    },
+    {
+      "dato": "2013-10-16",
+      "type": "regjering",
+      "tekst": "Solberg-regjeringen tiltrer"
+    },
+    {
+      "dato": "2014-04",
+      "type": "partileder",
+      "tekst": "Vedum ny Sp-leder"
+    },
+    {
+      "dato": "2014-06",
+      "type": "partileder",
+      "tekst": "Støre ny Ap-leder"
+    },
+    {
+      "dato": "2015-09-14",
+      "type": "valg",
+      "tekst": "Lokalvalg 2015"
+    },
+    {
+      "dato": "2017-09-11",
+      "type": "valg",
+      "tekst": "Stortingsvalg 2017"
+    },
+    {
+      "dato": "2018-01-17",
+      "type": "regjering",
+      "tekst": "V inn i regjering"
+    },
+    {
+      "dato": "2019-01-22",
+      "type": "regjering",
+      "tekst": "KrF inn i regjering"
+    },
+    {
+      "dato": "2019-09-09",
+      "type": "valg",
+      "tekst": "Lokalvalg 2019"
+    },
+    {
+      "dato": "2020-01-24",
+      "type": "regjering",
+      "tekst": "FrP ut av regjering"
+    },
+    {
+      "dato": "2020-03-12",
+      "type": "annet",
+      "tekst": "Koronanedstengning"
+    },
+    {
+      "dato": "2020-09",
+      "type": "partileder",
+      "tekst": "Melby ny V-leder"
+    },
+    {
+      "dato": "2021-05",
+      "type": "partileder",
+      "tekst": "Listhaug ny FrP-leder"
+    },
+    {
+      "dato": "2021-09-13",
+      "type": "valg",
+      "tekst": "Stortingsvalg 2021"
+    },
+    {
+      "dato": "2021-10-14",
+      "type": "regjering",
+      "tekst": "Støre-regjeringen tiltrer"
+    },
+    {
+      "dato": "2022-02-24",
+      "type": "annet",
+      "tekst": "Russland invaderer Ukraina"
+    },
+    {
+      "dato": "2023-03",
+      "type": "partileder",
+      "tekst": "Bergstø ny SV-leder"
+    },
+    {
+      "dato": "2023-09-11",
+      "type": "valg",
+      "tekst": "Lokalvalg 2023"
+    },
+    {
+      "dato": "2025-02-04",
+      "type": "regjering",
+      "tekst": "Sp ut av regjering"
+    },
+    {
+      "dato": "2025-09-08",
+      "type": "valg",
+      "tekst": "Stortingsvalg 2025"
+    }
   ],
-  "valgdager": { "2009": "2009-09-14", "2013": "2013-09-09", "2017": "2017-09-11", "2021": "2021-09-13", "2025": "2025-09-08" }
+  "valgdager": {
+    "2009": "2009-09-14",
+    "2013": "2013-09-09",
+    "2017": "2017-09-11",
+    "2021": "2021-09-13",
+    "2025": "2025-09-08"
+  }
 }
