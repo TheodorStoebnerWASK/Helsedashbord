@@ -1,0 +1,511 @@
+{
+ "kilde": "Finansdepartementet, Nasjonalbudsjettet (Meld. St. 1) 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026. Lange tidsserier fra Nasjonalbudsjettet 2026, tabell 1.3 og 3.15.",
+ "enhet": {
+  "oljekorrigert": "mill. kroner",
+  "strukturelt": "mill. kroner",
+  "pstBnp": "prosent av trend-BNP for Fastlands-Norge",
+  "indikator": "prosentenheter av trend-BNP, positiv = ekspansiv",
+  "fond": "mrd. kroner ved inngangen til året",
+  "tre": "mrd. kroner (3 prosent av fondet)",
+  "treFast": "mrd. 2026-kroner (3 prosent av fondet)",
+  "struktureltFast": "mrd. 2026-kroner",
+  "avvik": "mrd. 2026-kroner, avvik fra 3-prosentbanen",
+  "pstFond": "prosent av fondskapitalen"
+ },
+ "vintage": 2026,
+ "serie": {
+  "2000": {
+   "oljekorrigert": 7943,
+   "strukturelt": 14071,
+   "pstBnp": 1.2,
+   "indikator": -0.5,
+   "fond": null,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": null,
+   "avvik": null,
+   "pstFond": null
+  },
+  "2001": {
+   "oljekorrigert": 1640,
+   "strukturelt": 15473,
+   "pstBnp": 1.3,
+   "indikator": 0,
+   "fond": 386.6,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 36.9,
+   "avvik": null,
+   "pstFond": 4
+  },
+  "2002": {
+   "oljekorrigert": 62392,
+   "strukturelt": 30325,
+   "pstBnp": 2.4,
+   "indikator": 1.1,
+   "fond": 619.3,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 69.2,
+   "avvik": null,
+   "pstFond": 4.9
+  },
+  "2003": {
+   "oljekorrigert": 66150,
+   "strukturelt": 33692,
+   "pstBnp": 2.5,
+   "indikator": 0.1,
+   "fond": 604.6,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 73.9,
+   "avvik": null,
+   "pstFond": 5.6
+  },
+  "2004": {
+   "oljekorrigert": 79246,
+   "strukturelt": 39197,
+   "pstBnp": 2.7,
+   "indikator": 0.2,
+   "fond": 847.1,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 83.6,
+   "avvik": null,
+   "pstFond": 4.6
+  },
+  "2005": {
+   "oljekorrigert": 64763,
+   "strukturelt": 42812,
+   "pstBnp": 2.8,
+   "indikator": 0.1,
+   "fond": 1011.5,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 88.5,
+   "avvik": null,
+   "pstFond": 4.2
+  },
+  "2006": {
+   "oljekorrigert": 44002,
+   "strukturelt": 42424,
+   "pstBnp": 2.6,
+   "indikator": -0.2,
+   "fond": 1390.1,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 84.7,
+   "avvik": null,
+   "pstFond": 3.1
+  },
+  "2007": {
+   "oljekorrigert": 1342,
+   "strukturelt": 42978,
+   "pstBnp": 2.5,
+   "indikator": -0.1,
+   "fond": 1782.8,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 81.9,
+   "avvik": null,
+   "pstFond": 2.4
+  },
+  "2008": {
+   "oljekorrigert": 11797,
+   "strukturelt": 52641,
+   "pstBnp": 2.9,
+   "indikator": 0.4,
+   "fond": 2018.5,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 94.7,
+   "avvik": null,
+   "pstFond": 2.6
+  },
+  "2009": {
+   "oljekorrigert": 96561,
+   "strukturelt": 86972,
+   "pstBnp": 4.5,
+   "indikator": 1.6,
+   "fond": 2279.6,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 150.8,
+   "avvik": null,
+   "pstFond": 3.8
+  },
+  "2010": {
+   "oljekorrigert": 104070,
+   "strukturelt": 97586,
+   "pstBnp": 4.7,
+   "indikator": 0.3,
+   "fond": 2642,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 163.3,
+   "avvik": null,
+   "pstFond": 3.7
+  },
+  "2011": {
+   "oljekorrigert": 79399,
+   "strukturelt": 92674,
+   "pstBnp": 4.3,
+   "indikator": -0.5,
+   "fond": 3080.9,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 149.7,
+   "avvik": null,
+   "pstFond": 3
+  },
+  "2012": {
+   "oljekorrigert": 100898,
+   "strukturelt": 112267,
+   "pstBnp": 4.9,
+   "indikator": 0.7,
+   "fond": 3307.9,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 175.8,
+   "avvik": null,
+   "pstFond": 3.4
+  },
+  "2013": {
+   "oljekorrigert": 116454,
+   "strukturelt": 126586,
+   "pstBnp": 5.3,
+   "indikator": 0.4,
+   "fond": 3824.5,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 191.9,
+   "avvik": null,
+   "pstFond": 3.3
+  },
+  "2014": {
+   "oljekorrigert": 160008,
+   "strukturelt": 149496,
+   "pstBnp": 6,
+   "indikator": 0.7,
+   "fond": 5032.4,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 220,
+   "avvik": null,
+   "pstFond": 3
+  },
+  "2015": {
+   "oljekorrigert": 185312,
+   "strukturelt": 171725,
+   "pstBnp": 6.6,
+   "indikator": 0.6,
+   "fond": 6430.6,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 246.9,
+   "avvik": null,
+   "pstFond": 2.7
+  },
+  "2016": {
+   "oljekorrigert": 208388,
+   "strukturelt": 202929,
+   "pstBnp": 7.5,
+   "indikator": 0.9,
+   "fond": 7460.8,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 285.2,
+   "avvik": null,
+   "pstFond": 2.7
+  },
+  "2017": {
+   "oljekorrigert": 222826,
+   "strukturelt": 214982,
+   "pstBnp": 7.6,
+   "indikator": 0.1,
+   "fond": 7509.9,
+   "tre": null,
+   "treFast": null,
+   "struktureltFast": 296.2,
+   "avvik": null,
+   "pstFond": 2.9
+  },
+  "2018": {
+   "oljekorrigert": 218513,
+   "strukturelt": 204763,
+   "pstBnp": 6.9,
+   "indikator": -0.7,
+   "fond": 8484.1,
+   "tre": 254.5,
+   "treFast": 341.1,
+   "struktureltFast": 274.4,
+   "avvik": -66.7,
+   "pstFond": 2.4
+  },
+  "2019": {
+   "oljekorrigert": 227623,
+   "strukturelt": 231076,
+   "pstBnp": 7.5,
+   "indikator": 0.5,
+   "fond": 8243.4,
+   "tre": 247.3,
+   "treFast": 321.8,
+   "struktureltFast": 300.7,
+   "avvik": -21.1,
+   "pstFond": 2.8
+  },
+  "2020": {
+   "oljekorrigert": 370525,
+   "strukturelt": 359720,
+   "pstBnp": 11.1,
+   "indikator": 3.6,
+   "fond": 10086.2,
+   "tre": 302.6,
+   "treFast": 387.5,
+   "struktureltFast": 460.7,
+   "avvik": 73.2,
+   "pstFond": 3.6
+  },
+  "2021": {
+   "oljekorrigert": 368969,
+   "strukturelt": 341061,
+   "pstBnp": 10,
+   "indikator": -1.1,
+   "fond": 10907.1,
+   "tre": 327.2,
+   "treFast": 403.2,
+   "struktureltFast": 420.3,
+   "avvik": 17.1,
+   "pstFond": 3.1
+  },
+  "2022": {
+   "oljekorrigert": 282742,
+   "strukturelt": 322142,
+   "pstBnp": 8.9,
+   "indikator": -1,
+   "fond": 12355.2,
+   "tre": 370.7,
+   "treFast": 433.9,
+   "struktureltFast": 377.1,
+   "avvik": -56.8,
+   "pstFond": 2.6
+  },
+  "2023": {
+   "oljekorrigert": 290463,
+   "strukturelt": 355970,
+   "pstBnp": 9.3,
+   "indikator": 0.4,
+   "fond": 12413.5,
+   "tre": 372.4,
+   "treFast": 415,
+   "struktureltFast": 396.7,
+   "avvik": -18.3,
+   "pstFond": 2.9
+  },
+  "2024": {
+   "oljekorrigert": 331702,
+   "strukturelt": 410259,
+   "pstBnp": 10.2,
+   "indikator": 0.9,
+   "fond": 15760.8,
+   "tre": 472.8,
+   "treFast": 504.8,
+   "struktureltFast": 438,
+   "avvik": -66.8,
+   "pstFond": 2.6
+  },
+  "2025": {
+   "oljekorrigert": 487581,
+   "strukturelt": 534191,
+   "pstBnp": 12.6,
+   "indikator": 2.4,
+   "fond": 19735.1,
+   "tre": 592.1,
+   "treFast": 610.3,
+   "struktureltFast": 550.6,
+   "avvik": -59.6,
+   "pstFond": 2.7
+  },
+  "2026": {
+   "oljekorrigert": 452220,
+   "strukturelt": 579358,
+   "pstBnp": 13.1,
+   "indikator": 0.4,
+   "fond": 20500,
+   "tre": 615,
+   "treFast": 615,
+   "struktureltFast": 579.4,
+   "avvik": -35.6,
+   "pstFond": 2.8
+  }
+ },
+ "anslag": {
+  "2010": {
+   "nb": 7.8,
+   "rnb": 6.8
+  },
+  "2011": {
+   "nb": 6.3,
+   "rnb": 5.5
+  },
+  "2012": {
+   "nb": 5.6,
+   "rnb": 5.2
+  },
+  "2013": {
+   "nb": 5.3,
+   "rnb": 5.3
+  },
+  "2014": {
+   "nb": 5.5,
+   "rnb": 5.8
+  },
+  "2015": {
+   "nb": 6.4,
+   "rnb": 6.4
+  },
+  "2016": {
+   "nb": 7.1,
+   "rnb": 7.5
+  },
+  "2017": {
+   "nb": 7.9,
+   "rnb": 7.7
+  },
+  "2018": {
+   "nb": 7.7,
+   "rnb": 7.6
+  },
+  "2019": {
+   "nb": 7.5,
+   "rnb": 7.7
+  },
+  "2020": {
+   "nb": 7.6,
+   "rnb": 13.1
+  },
+  "2021": {
+   "nb": 9.4,
+   "rnb": 12.3
+  },
+  "2022": {
+   "nb": 9.5,
+   "rnb": 10.3
+  },
+  "2023": {
+   "nb": 8.8,
+   "rnb": 10
+  },
+  "2024": {
+   "nb": 10.3,
+   "rnb": 10.4
+  },
+  "2025": {
+   "nb": 10.9,
+   "rnb": 12.9
+  },
+  "2026": {
+   "nb": 13.1
+  }
+ },
+ "perDok": {
+  "2013": {
+   "dokument": "Meld. St. 1 (2012–2013) Nasjonalbudsjettet 2013",
+   "oljekorrigert": 123.7,
+   "spuVerdi": 4281,
+   "totaleUtgifter": 1064.9,
+   "utgifterUtenomPetro": 1036.9
+  },
+  "2014": {
+   "dokument": "Meld. St. 1 (2013–2014) Nasjonalbudsjettet 2014",
+   "oljekorrigert": 133.1,
+   "spuVerdi": 5203,
+   "totaleUtgifter": 1114,
+   "utgifterUtenomPetro": 1084
+  },
+  "2015": {
+   "dokument": "Meld. St. 1 (2014–2015) Nasjonalbudsjettet 2015",
+   "oljekorrigert": 174.2,
+   "spuVerdi": 6015,
+   "totaleUtgifter": 1199.2,
+   "utgifterUtenomPetro": null
+  },
+  "2016": {
+   "dokument": "Meld. St. 1 (2015–2016) Nasjonalbudsjettet 2016",
+   "oljekorrigert": 207.8,
+   "spuVerdi": 7449,
+   "totaleUtgifter": null,
+   "utgifterUtenomPetro": null
+  },
+  "2017": {
+   "dokument": "Meld. St. 1 (2016–2017) Nasjonalbudsjettet 2017",
+   "oljekorrigert": 259.5,
+   "spuVerdi": 7671,
+   "totaleUtgifter": 1301.1,
+   "utgifterUtenomPetro": 1275.6
+  },
+  "2018": {
+   "dokument": "Meld. St. 1 (2017–2018) Nasjonalbudsjettet 2018",
+   "oljekorrigert": 255.4,
+   "spuVerdi": 8224,
+   "totaleUtgifter": 1325.2,
+   "utgifterUtenomPetro": 1300.2
+  },
+  "2019": {
+   "dokument": "Meld. St. 1 (2018–2019) Nasjonalbudsjettet 2019",
+   "oljekorrigert": 232.5,
+   "spuVerdi": 9195,
+   "totaleUtgifter": 1377.1,
+   "utgifterUtenomPetro": 1350.1
+  },
+  "2020": {
+   "dokument": "Meld. St. 1 (2019–2020) Nasjonalbudsjettet 2020",
+   "oljekorrigert": 241.1,
+   "spuVerdi": 9500,
+   "totaleUtgifter": 1442.6,
+   "utgifterUtenomPetro": 1414.6
+  },
+  "2021": {
+   "dokument": "Meld. St. 1 (2020–2021) Nasjonalbudsjettet 2021",
+   "oljekorrigert": 371.2,
+   "spuVerdi": 10300,
+   "totaleUtgifter": 1514.8,
+   "utgifterUtenomPetro": 1491
+  },
+  "2022": {
+   "dokument": "Meld. St. 1 (2021–2022) Nasjonalbudsjettet 2022",
+   "oljekorrigert": 300.3,
+   "spuVerdi": 12250,
+   "totaleUtgifter": 1576.5,
+   "utgifterUtenomPetro": 1550
+  },
+  "2023": {
+   "dokument": "Meld. St. 1 (2022–2023) Nasjonalbudsjettet 2023",
+   "oljekorrigert": 257,
+   "spuVerdi": 12500,
+   "totaleUtgifter": 1747.8,
+   "utgifterUtenomPetro": 1719.5
+  },
+  "2024": {
+   "dokument": "Meld. St. 1 (2023–2024) Nasjonalbudsjettet 2024",
+   "oljekorrigert": 336.5,
+   "spuVerdi": 15300,
+   "totaleUtgifter": 1882.6,
+   "utgifterUtenomPetro": 1856.6
+  },
+  "2025": {
+   "dokument": "Meld. St. 1 (2024–2025) Nasjonalbudsjettet 2025",
+   "oljekorrigert": 413.6,
+   "spuVerdi": 18500,
+   "totaleUtgifter": 2020.8,
+   "utgifterUtenomPetro": 1991.2
+  },
+  "2026": {
+   "dokument": "Meld. St. 1 (2025–2026) Nasjonalbudsjettet 2026",
+   "oljekorrigert": 452.2,
+   "spuVerdi": 20500,
+   "totaleUtgifter": 2200.6,
+   "utgifterUtenomPetro": 2164.5
+  }
+ }
+}

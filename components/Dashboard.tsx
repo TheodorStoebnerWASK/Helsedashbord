@@ -41,6 +41,8 @@ import { Okonomi } from './visninger/pa/Okonomi';
 import { Sammendrag as OkSammendrag } from './visninger/pa/okonomi/Sammendrag';
 import { BudsjettEndringer, BudsjettPoster, BudsjettProsess } from './visninger/pa/okonomi/Budsjett';
 import { Prioriteringer } from './visninger/pa/okonomi/Prioriteringer';
+import { Regjeringer as BudsjettRegjeringer } from './visninger/pa/okonomi/Regjeringer';
+import { Finanspolitikk } from './visninger/pa/okonomi/Finanspolitikk';
 import { Skatt } from './visninger/pa/okonomi/Skatt';
 import { Naering } from './visninger/pa/okonomi/Naering';
 import { Nokkeltall } from './visninger/pa/okonomi/Nokkeltall';
@@ -137,7 +139,8 @@ const FANER_PA = [
   { id: 'okonomi', navn: 'Økonomi', under: [
     { id: 'osammendrag', navn: 'Sammendrag' },
     { id: 'budsjett', navn: 'Statsbudsjettet', deler: [{ id: 'budsjett', navn: 'Regjeringens forslag' }, { id: 'bendring', navn: 'Endringer og historikk' }, { id: 'bpost', navn: 'Søk i poster' }, { id: 'bprosess', navn: 'Prosess og kalender' }] },
-    { id: 'prioriteringer', navn: 'Politiske prioriteringer' },
+    { id: 'prioriteringer', navn: 'Politiske prioriteringer', deler: [{ id: 'pregjering', navn: 'Regjeringenes budsjetter' }, { id: 'prioriteringer', navn: 'Per politikkområde' }] },
+    { id: 'finanspolitikk', navn: 'Finanspolitikk' },
     { id: 'skatt', navn: 'Skatt og avgift' },
     { id: 'naering', navn: 'Næringsliv' },
     { id: 'nokkeltall', navn: 'Nøkkeltall', deler: [{ id: 'nokkeltall', navn: 'Pris, rente og vekst' }, { id: 'noff', navn: 'Offentlige finanser' }, { id: 'nhus', navn: 'Husholdninger' }, { id: 'narbeid', navn: 'Arbeidsmarkedet' }, { id: 'nnaering', navn: 'Næringslivet' }, { id: 'nlang', navn: 'Langsiktig' }, { id: 'nint', navn: 'Internasjonalt' }, { id: 'nprognose', navn: 'Prognoser' }] },
@@ -288,9 +291,11 @@ const introSektor = (): Record<string, string> => {
       nokkeltall: 'Nøkkeltall for norsk økonomi: prisvekst, styringsrenten, BNP, arbeidsledighet, sysselsetting og kronekursen. Tallene hentes fra SSB og Norges Bank ved hver oppdatering. Velg tema øverst for offentlige finanser, husholdninger, arbeidsmarkedet, næringslivet, langsiktige utviklingstrekk, internasjonale sammenligninger og prognoser.',
       budsjett: 'Regjeringens budsjettforslag per departement fra Gul bok, budsjettsakene i Stortinget og statens inntekter og utgifter måned for måned. Under de andre valgene øverst finner du endringer mellom år og versjoner, søk i alle poster og budsjettprosessen.',
       osammendrag: 'En oversikt over det viktigste som skjer i norsk økonomi og økonomisk politikk akkurat nå, med forklaring på hvordan seksjonen kan brukes før kundemøter, i rådgivning og i salg. Hvert punkt har kilde og en kort begrunnelse for hvorfor det er relevant.',
-      bendring: 'Økninger og kutt i statsbudsjettet per departement, programområde og post, nye og avviklede poster og utviklingen over tid fra 2014. Sammenlign forslag, saldert budsjett, revidert budsjett, nysaldert budsjett og regnskap, nominelt eller i faste priser. Tekniske omlegginger er markert.',
+      bendring: 'Økninger og kutt i statsbudsjettet per departement, programområde og post, nye og avviklede poster og utviklingen over tid fra 2013. Sammenlign forslag, saldert budsjett, revidert budsjett, nysaldert budsjett og regnskap, nominelt eller i faste priser. Tekniske omlegginger er markert.',
       bpost: 'Søk i alle kapitler og poster i statsbudsjettet etter nummer, navn, departement, programområde eller virksomhet. Velg en post for å se hele historikken fra forslag til regnskap og vedtakene som endret den.',
       bprosess: 'Hvor budsjettet står i behandlingen akkurat nå, de neste fristene i Stortinget, budsjettsakene per komité og vedtakene som har endret årets budsjett. Her står også hva som finnes om partienes alternative budsjetter.',
+      pregjering: 'Hva har regjeringene prioritert siden 2013, og hvordan har de begrunnet det? Hvert budsjettforslag med hovedbudskap, satsinger og kutt i regjeringens egne ord (ordrette sitater fra Gul bok og Nasjonalbudsjettet), de største endringene fra forslag til forslag og nye og avviklede tilskuddsordninger. Sammenlign temaer over tid, søk etter en satsing eller se hvordan departementene har endret seg. Nyttig før møter med departement og storting.',
+      finanspolitikk: 'Hvor mye oljepenger regjeringene har brukt siden 2006 og hvorfor: oljepengebruken mot handlingsregelen (4 prosent til 2016, 3 prosent fra 2017), budsjettimpulsen, anslag mot utfall og fondets verdi, med regjeringene markert. Finanspolitikken setter rammen for alle andre prioriteringer. Når den strammes inn, blir kampen om nye tiltak hardere.',
       prioriteringer: 'Hvordan pengene er fordelt mellom politikkområdene over tid: kroner, faste priser, vekst og andel av budsjettet, med regjeringsperiodene markert. Tekniske omlegginger tilskrives ikke regjeringen.',
       skatt: 'Skatte- og avgiftssatsene slik Stortinget har vedtatt dem hvert år: selskapsskatt, personskatt, formuesskatt, arbeidsgiveravgift, merverdiavgift, grunnrenteskatt og CO2-avgift. Se endringene fra året før, historikken og hvilke saker som gjelder skatt.',
       naering: 'Bransjeprofiler med verdiskaping, vekst, sysselsetting, investeringer og konkurser, de relevante budsjettpostene og skattesatsene, ansvarlige departementer og komiteer, saker og nyheter. Kunde- og selskapsdata ligger i sektordashbordene.',
@@ -608,6 +613,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('bpost') && <BudsjettPoster />}
           {vis('bprosess') && <BudsjettProsess />}
           {vis('prioriteringer') && <Prioriteringer />}
+          {vis('pregjering') && <BudsjettRegjeringer />}
+          {vis('finanspolitikk') && <Finanspolitikk />}
           {vis('skatt') && <Skatt />}
           {vis('naering') && <Naering />}
           {(['noff', 'nhus', 'narbeid', 'nnaering', 'nlang', 'nint', 'nprognose'] as const).map((t) => vis(t) && <Nokkeltall key={t} tema={t} />)}

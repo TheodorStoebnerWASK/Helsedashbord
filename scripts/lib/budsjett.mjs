@@ -122,6 +122,7 @@ export async function hentBudsjett({ logg = console.log, gulbok = null } = {}) {
       }
       if (Object.keys(v).length) ut[id] = { k: x.k, n: x.n, kn: x.kn, d: x.d, omr: x.omr, kat: x.kat, v, ...(utenfor(id, x.omr) ? { x: 1 } : {}) };
     }
+    forslagAar = [...new Set([...flettHistorikk(ut, gulbok?.historikk).map(Number), ...forslagAar])].sort((a, b) => a - b);
     const sisteRegnskap = Math.max(...Object.values(ut).flatMap((x) => Object.entries(x.v).filter(([, r]) => r[4] != null).map(([a]) => +a)));
     const props = Object.fromEntries(Object.entries(vedtak).map(([a, o]) => [a, Object.entries(o).map(([t, y]) => ({ ...propTekst(t), dato: y.dato, sum: tusen(y.sum), antall: y.antall })).sort((p, q) => (p.dato || '').localeCompare(q.dato || ''))]));
     // Programområder der det siste navnet er en omorganiseringsrest
@@ -133,7 +134,7 @@ export async function hentBudsjett({ logg = console.log, gulbok = null } = {}) {
       enhet: '1000 kroner',
       avgrensning: 'Sammenlignbare utgifter: utgiftskapitler (under 3000) uten lånetransaksjoner (post 90-99), Statens pensjonsfond utland (programområde 34), statsgjeld (programområde 24) og Statens direkte økonomiske engasjement i petroleumsvirksomheten (kap. 2440). Dette er vår tilnærming til Finansdepartementets «utgifter utenom petroleumsvirksomhet, lånetransaksjoner og SPU», ikke departementets egne tall.',
       kolonner: ['Regjeringens forslag (Prop. 1 S)', 'Saldert budsjett', 'Bevilgning per 30. juni', 'Endelig bevilgning', 'Regnskap', 'Overført fra året før'],
-      forslagAar, sisteRegnskap, regnskapDelvis: String(new Date().getFullYear()),
+      forslagAar, gulbok: gulbokOversikt(gulbok?.historikk), sisteRegnskap, regnskapDelvis: String(new Date().getFullYear()),
       navn, props, poster: ut, virksomheter: virk,
     };
   } finally { rmSync(mappe, { recursive: true, force: true }); }
@@ -157,6 +158,43 @@ export function propTekst(t) {
   return { t: prop ? `${prop}, ${innst}` : innst, raa: t, lenke };
 }
 
-export function lesGulbok(sti = 'config/pa/statsbudsjett.json') {
-  try { return JSON.parse(readFileSync(sti, 'utf8')); } catch { return null; }
+export function lesGulbok(sti = 'config/pa/statsbudsjett.json', historikk = 'config/pa/gulbok-historikk.json') {
+  let g = null; let h = null;
+  try { g = JSON.parse(readFileSync(sti, 'utf8')); } catch { /* mangler */ }
+  try { h = JSON.parse(readFileSync(historikk, 'utf8')); } catch { /* mangler */ }
+  return g || h ? { ...(g || {}), historikk: h } : null;
+}
+
+/**
+ * Fyller kolonnen «Regjeringens forslag» for årene i Gul bok-historikken (se scripts/verktoy/gulbok-historikk.mjs).
+ * Poster som ikke finnes hos DFØ (typisk 2013 og poster som er lagt ned) legges til med departement og
+ * programområde fra andre poster i samme kapittel. Returnerer årene som ble fylt.
+ */
+export function flettHistorikk(ut, h) {
+  if (!h?.aar) return [];
+  const perKap = {};
+  for (const x of Object.values(ut)) if (x.omr && !perKap[x.k]) perKap[x.k] = { d: x.d, omr: x.omr, kat: x.kat };
+  for (const [aar, y] of Object.entries(h.aar)) {
+    for (const [id, [b]] of Object.entries(y.p)) {
+      let x = ut[id];
+      if (!x) {
+        const [kn, n] = h.navn[id] || [];
+        x = ut[id] = { k: id.slice(0, 4), n, kn, ...(perKap[id.slice(0, 4)] || {}), v: {} };
+        if (utenfor(id, x.omr)) x.x = 1;
+      }
+      (x.v[aar] ||= [null, null, null, null, null, null])[0] = b;
+    }
+  }
+  return Object.keys(h.aar);
+}
+
+/** Dokument, totaler og departementsstruktur per år slik Gul bok viste dem (millioner kroner). */
+export function gulbokOversikt(h) {
+  if (!h?.aar) return undefined;
+  return Object.fromEntries(Object.entries(h.aar).map(([aar, y]) => {
+    const dep = {};
+    // Samme avgrensning som sammenlignbare utgifter: uten lånetransaksjoner (post 90-99), statsgjeld (kap. 1650-1651) og SDØE (kap. 2440)
+    for (const [id, [b, di]] of Object.entries(y.p)) { const k = +id.slice(0, 4); if (k < 3000 && +id.slice(4) < 90 && k !== 1650 && k !== 1651 && k !== 2440 && di >= 0) dep[y.dep[di]] = (dep[y.dep[di]] || 0) + b; }
+    return [aar, { dok: y.dok, merknad: y.merknad, utgifter: y.utgifter, inntekter: y.inntekter, dep: Object.fromEntries(Object.entries(dep).map(([n, b]) => [n, Math.round(b / 1000)]).sort((a, b) => b[1] - a[1])) }];
+  }));
 }

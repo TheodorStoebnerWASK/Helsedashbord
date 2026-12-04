@@ -92,7 +92,7 @@ function Innhold({ f, idx }: { f: BFil; idx: Record<string, number> | null }) {
       <Chips valg={OMRADER.map((o) => ({ id: o.id, navn: o.navn }))} valgt={valgte} sett={setValgte} farge={(id) => FARGER[valgte.indexOf(id) % FARGER.length] || "#7D7A74"} />
       <div className="lokale-filtre">
         <Segment etikett="Vis" verdi={maal} sett={setMaal} valg={MAAL} />
-        <Segment etikett="Versjon" verdi={versjon} sett={setVersjon} valg={[{ id: 'saldert', navn: 'Saldert' }, { id: 'endelig', navn: 'Endelig' }, { id: 'regnskap', navn: 'Regnskap' }]} />
+        <Segment etikett="Versjon" verdi={versjon} sett={setVersjon} valg={[{ id: 'forslag', navn: 'Forslag' }, { id: 'saldert', navn: 'Saldert' }, { id: 'endelig', navn: 'Endelig' }, { id: 'regnskap', navn: 'Regnskap' }]} />
       </div>
       {valgte.length ? <Graf spec={graf} hoyde={420} /> : <p className="tomt">Velg minst ett politikkområde.</p>}
       <BegrepLinje ider={['programomrade', 'realvekst', 'sammenlignbar', 'omlegging', 'saldert']} />
