@@ -69,3 +69,24 @@ if (med('annet')) {
   await sjekk('https://lovdata.no/dokument/STV/forskrift/2025-12-12-2601', { vis: 200 });
   await sjekk('https://api.lovdata.no/v1/publicData/list', { vis: 1200 });
 }
+if (med('dfo')) {
+  await sjekk('https://statsregnskapet.dfo.no/last-ned', { lenker: /./ });
+  // Siden er en React-app: let etter API-kall i skriptene
+  try {
+    const html = await (await fetch('https://statsregnskapet.dfo.no/last-ned', { headers: UA })).text();
+    const skript = [...html.matchAll(/src="([^"]+\.js)"/g)].map((m) => m[1]);
+    for (const s of skript.slice(0, 6)) {
+      const u = s.startsWith('http') ? s : 'https://statsregnskapet.dfo.no' + s;
+      const t = await (await fetch(u, { headers: UA })).text();
+      const treff = [...new Set([...t.matchAll(/["'`]((?:https?:\/\/[^"'`\s]*)?\/(?:api|data|download|last-ned|files|eksport)[^"'`\s]{0,120})["'`]/gi)].map((m) => m[1]))];
+      console.log(`\n## skript ${u} ${t.length} tegn:`, treff.slice(0, 60).join('\n    '));
+      const fil = [...new Set([...t.matchAll(/[\w\-/.]+\.(?:csv|xlsx|zip|json)\b/g)].map((m) => m[0]))];
+      console.log('  filer:', fil.slice(0, 40).join(' '));
+    }
+  } catch (e) { console.log('skriptfeil', e.message); }
+  for (const id of ['66f4c82a-6692-3207-8958-9d563db1c137', '9eb93365-70e2-3049-9dea-de99268f524b', '260ac6dd-b392-310d-b606-7ec7c4ccd65c', '349766ba-b5fd-3a04-8d82-77ec8928d6f2', 'f22fcb84-be00-39f3-bf34-2b1585ded227']) {
+    await sjekk(`https://search.api.fellesdatakatalog.digdir.no/datasets/${id}`, { vis: 2500 });
+  }
+  await sjekk('https://data.enova.no/', { vis: 600 });
+  await sjekk('https://www.skatteetaten.no/satser/', { lenker: /satser\/[a-z]/ });
+}
