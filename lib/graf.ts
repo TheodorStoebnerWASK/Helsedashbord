@@ -29,6 +29,8 @@ export interface GrafSpec {
   merknad?: string;
   /** Vis tall med én desimal (f.eks. 26,3 %) */
   desimaler?: number;
+  /** Trekk linjen forbi manglende tall (f.eks. når seriene har ulike år). Punktene vises da alltid. */
+  kobleHull?: boolean;
   /** Loddrette markeringer på kategoriaksen (hendelser), bare i linjegrafer */
   markeringer?: { kategori: string; tekst: string }[];
   /** Vannrette referanselinjer (f.eks. sperregrensen eller flertall) */
@@ -174,7 +176,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
       if (linje) {
         const farge = /^#[0-9a-f]{6}$/i.test(s.farge || '') ? s.farge! : WA.blue;
         return {
-          type: 'line', name: s.navn, data: s.data, connectNulls: false, smooth: 0.15, symbol: 'circle', symbolSize: 8, showSymbol: s.data.length <= 14,
+          type: 'line', name: s.navn, data: s.data, connectNulls: !!spec.kobleHull, smooth: 0.15, symbol: 'circle', symbolSize: 8, showSymbol: spec.kobleHull || s.data.length <= 14,
           lineStyle: { width: 2, color: farge }, itemStyle: { color: farge, borderColor: '#fff', borderWidth: 2 },
           // Én serie: svak fyll under linjen
           areaStyle: flere ? undefined : { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: farge + '33' }, { offset: 1, color: farge + '00' }] } },

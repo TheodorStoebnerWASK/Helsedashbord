@@ -82,22 +82,32 @@ export function KubeGraf(p: KubeValg) {
   const skjul = (kode: string) => p.skjulKoder?.includes(kode);
   const xKoder = kodeMedData(k, x, aktivtValg, serie ? [serie] : []).filter((v) => iAar(v.id, x) && partiOk(v.id, x) && !skjul(v.id));
   const alleSerier = serie ? kodeMedData(k, serie, aktivtValg, [x]).filter((v) => iAar(v.id, serie) && partiOk(v.id, serie) && !skjul(v.id)) : [];
+  // Partier i dashbordets faste rekkefølge (R til FrP, Andre sist)
+  const rekke = (dim: string) => (a: { id: string }, b: { id: string }) => {
+    if (!erPartiDim(dim)) return 0;
+    const i = (id: string) => { const j = PARTI_REKKE.indexOf(ssbParti(id) || ''); return j < 0 ? 99 : j; };
+    return i(a.id) - i(b.id);
+  };
+  xKoder.sort(rekke(x));
+  if (serie) alleSerier.sort(rekke(serie));
   const mange = alleSerier.length > 6;
   const valgteSerier = serie ? (serieValg ?? (p.startSerier?.length && !byttet ? p.startSerier : alleSerier.slice(0, mange ? 5 : 99).map((v) => v.id))).filter((s) => alleSerier.some((v) => v.id === s)) : [];
   const navn = (dim: string, kode: string) => (erPartiDim(dim) || /^PolitParti/.test(dim) ? partiNavn(ssbParti(kode) || dimNavn(k, dim, kode)) : dimNavn(k, dim, kode).replace(/ \(prosent\)$/, ''));
   const farge = (dim: string, kode: string, i: number) => (erPartiDim(dim) || /^PolitParti/.test(dim) ? partiFargeV(ssbParti(kode) || '') : FARGER[i % FARGER.length]);
   const linje = x === 'Tid' && xKoder.length > 2;
+  // Hull i tidsserien (f.eks. ulike valgår per valgtype): trekk linjen forbi
+  const harHull = linje && !!serie;
   const enkelSerieParti = !serie && erPartiDim(x);
   const spec: GrafSpec = {
     id: `vk-${p.id}-${x}-${serie || ''}-${Object.values(aktivtValg).join('.')}-${valgteSerier.join('.')}-${f.fra}${f.til}${f.partier.join('')}`,
     tittel: p.tittel, undertittel: [p.undertittel, ...filterDims.filter((d) => d.verdier.length > 1 && !/^ContentsCode$/.test(d.kode) || (d.kode === 'ContentsCode' && d.verdier.length > 1)).map((d) => navn(d.kode, aktivtValg[d.kode]))].filter(Boolean).join('. '),
-    kilde: ssbKilde(k), datatype: k.type, enhet: p.enhet ?? '%', form: p.form || (linje ? 'linje' : xKoder.length > 9 && !enkelSerieParti ? 'liggende' : 'stolpe'),
+    kilde: ssbKilde(k), datatype: k.type, enhet: p.enhet ?? '%', form: p.form || (linje ? 'linje' : (xKoder.length > 9 || xKoder.some((v) => navn(x, v.id).length > 16)) && !enkelSerieParti ? 'liggende' : 'stolpe'),
     skraEtiketter: linje && xKoder.length > 14,
     kategorier: xKoder.map((v) => navn(x, v.id)),
     serier: serie
       ? valgteSerier.map((s, i) => ({ navn: navn(serie, s), farge: farge(serie, s, i), data: xKoder.map((v) => kubeVerdi(k, { ...aktivtValg, [x]: v.id, [serie]: s })) }))
       : [{ navn: p.tittel, data: xKoder.map((v) => kubeVerdi(k, { ...aktivtValg, [x]: v.id })), ...(enkelSerieParti ? { fargerPerPunkt: xKoder.map((v, i) => farge(x, v.id, i)) } : { farge: '#3D99C7' }) }],
-    merknad: p.merknad,
+    merknad: p.merknad, kobleHull: harHull,
     desimaler: k.v.some((v) => v != null && !Number.isInteger(v)) ? 1 : undefined,
   };
   const kontroller = (
@@ -120,12 +130,12 @@ export function KubeGraf(p: KubeValg) {
 }
 
 // ---------- Graf av en rapporttabell ----------
-export function RapportGraf({ t, hoyde, startRad, startKolonne, startVisning }: { t?: RapportTabell; hoyde?: number; startRad?: string; startKolonne?: string; startVisning?: 'rad' | 'kolonne' }) {
+export function RapportGraf({ t, hoyde, startRad, startKolonne, startVisning, startRader }: { t?: RapportTabell; hoyde?: number; startRad?: string; startKolonne?: string; startVisning?: 'rad' | 'kolonne'; startRader?: string[] }) {
   const [rad, setRad] = useState(startRad || '');
   const [kolonne, setKolonne] = useState(startKolonne || '');
   const [visning, setVisning] = useState<'rad' | 'kolonne'>(startVisning || 'rad');
-  const [rader, setRader] = useState<string[]>([]);
-  const [kolonner, setKolonner] = useState<string[]>([]);
+  const [rader, setRader] = useState<string[]>(startRader || []);
+  const [kolonner, setKolonner] = useState<string[]>(startKolonne ? [startKolonne] : []);
   if (!t) return null;
   const tekst = t.data.flat().some((v) => typeof v === 'string');
   if (tekst) return null;
@@ -133,12 +143,12 @@ export function RapportGraf({ t, hoyde, startRad, startKolonne, startVisning }: 
   const partiKol = t.kolonner.filter(erParti).length >= 3;
   // Tidsserier: de fem største radene ved siste måling vises først
   const sisteKol = tid ? t.kolonner.map((k, i) => [k, i] as const).filter(([k]) => /^(1[89]|20)\d\d$/.test(String(k))).pop()?.[1] : undefined;
-  const startRader = tid && sisteKol != null && t.rader.length > 6
+  const forvalgRader = tid && sisteKol != null && t.rader.length > 6
     ? t.rader.map((r, i) => [r, t.data[i][sisteKol]] as const).filter(([, v]) => typeof v === 'number').sort((a, b) => (b[1] as number) - (a[1] as number)).slice(0, 5).map(([r]) => r)
     : t.rader.slice(0, 8);
-  const spec = tabellSpec(t, { rad, kolonne, visning, rader: rader.length ? rader : startRader, kolonner });
+  const spec = tabellSpec(t, { rad, kolonne, visning, rader: rader.length ? rader : forvalgRader, kolonner });
   const kontroller = tid ? (
-    t.rader.length > 1 ? <Chips valg={t.rader.map((r) => ({ id: r, navn: erParti(r) ? partiNavn(r) : r }))} valgt={rader.length ? rader : startRader} sett={setRader} farge={(id) => (erParti(id) ? partiFargeV(id) : '#7D7A74')} /> : null
+    t.rader.length > 1 ? <Chips valg={t.rader.map((r) => ({ id: r, navn: erParti(r) ? partiNavn(r) : r }))} valgt={rader.length ? rader : forvalgRader} sett={setRader} farge={(id) => (erParti(id) ? partiFargeV(id) : '#7D7A74')} /> : null
   ) : partiKol ? (
     <>
       {t.rader.length > 1 && <Segment etikett="Vis" verdi={visning} sett={setVisning} valg={[{ id: 'rad', navn: 'Hva gruppen stemmer' }, { id: 'kolonne', navn: 'Partiet i gruppene' }]} />}
@@ -148,7 +158,7 @@ export function RapportGraf({ t, hoyde, startRad, startKolonne, startVisning }: 
   ) : t.kolonner.length > 1 ? (
     t.rader.filter(erParti).length >= 3
       ? <label className="velger-etikett">Vis<select className="sesjonvelger" value={kolonner[0] || t.kolonner[0]} onChange={(e) => setKolonner([e.target.value])}>{t.kolonner.map((k) => <option key={k}>{k}</option>)}</select></label>
-      : <Chips valg={t.kolonner.map((k) => ({ id: k, navn: erParti(k) ? partiNavn(k) : k }))} valgt={kolonner.length ? kolonner : t.kolonner.slice(0, 4)} sett={setKolonner} />
+      : <Chips valg={t.kolonner.map((k) => ({ id: k, navn: erParti(k) ? partiNavn(k) : k }))} valgt={kolonner.length ? kolonner : spec.serier.map((x) => t.kolonner.find((k) => k === x.navn || partiNavn(k) === x.navn) || x.navn)} sett={setKolonner} />
   ) : null;
   return (
     <div>
@@ -167,7 +177,7 @@ export function RapportGraf({ t, hoyde, startRad, startKolonne, startVisning }: 
 }
 
 /** Velg blant flere rapporttabeller med en nedtrekksliste (i stedet for mange nesten like grafer). */
-export function TabellVelger({ tabeller, etikett = 'Velg tabell', start }: { tabeller: RapportTabell[]; etikett?: string; start?: string }) {
+export function TabellVelger({ tabeller, etikett = 'Velg tabell', start, startRad }: { tabeller: RapportTabell[]; etikett?: string; start?: string; startRad?: (t: RapportTabell) => string | undefined }) {
   const brukbare = useMemo(() => tabeller.filter((t) => !t.data.flat().some((v) => typeof v === 'string') && t.data.flat().some((v) => typeof v === 'number')), [tabeller]);
   // Tabellene lastes etter første visning, så startvalget avgjøres når de finnes
   const [id, setId] = useState<string>();
@@ -183,7 +193,7 @@ export function TabellVelger({ tabeller, etikett = 'Velg tabell', start }: { tab
           </select>
         </label>
       </div>
-      <RapportGraf key={t.id} t={t} />
+      <RapportGraf key={t.id} t={t} startRad={startRad?.(t)} />
     </div>
   );
 }

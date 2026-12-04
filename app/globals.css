@@ -1009,3 +1009,7 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 tr.rad-uthevet td { background: color-mix(in srgb, #3D99C7 14%, transparent); font-weight: 500; }
 .malingvisning { margin: 0 0 var(--space-4); }
 .funn-liste .datatype { margin: 0 6px 0 0; vertical-align: middle; }
+.rutenett-2 > * { min-width: 0; }
+.velger-bred { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+.velger-bred select { width: 100%; max-width: 560px; min-width: 0; }
+.velger-etikett { max-width: 100%; min-width: 0; } .velger-etikett select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }

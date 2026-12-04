@@ -110,7 +110,9 @@ export function tabellSpec(t: RapportTabell, valg: { rad?: string; kolonne?: str
   }
   // Partier i radene: stolper per parti for én kolonne, ellers liggende med flere kolonner
   const partiRad = t.rader.filter(erParti).length >= 3;
-  const kolonner = (valg.kolonner?.length ? valg.kolonner : t.kolonner.slice(0, partiRad ? 1 : 4)).filter((k) => t.kolonner.includes(k));
+  // Holdningstabeller med opinionsbalanse: vis balansen (enig minus uenig) som standard, ikke svarfordelingen
+  const balanse = t.kolonner.filter((k) => /^Opinionsbalanse/.test(k));
+  const kolonner = (valg.kolonner?.length ? valg.kolonner : balanse.length ? balanse : t.kolonner.filter((k) => !/^(Sum|N|Standardavvik)$/.test(k)).slice(0, partiRad ? 1 : 4)).filter((k) => t.kolonner.includes(k));
   if (partiRad && kolonner.length === 1) {
     const ki = t.kolonner.indexOf(kolonner[0]);
     return {

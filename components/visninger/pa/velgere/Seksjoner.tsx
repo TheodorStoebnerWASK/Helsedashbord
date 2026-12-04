@@ -50,7 +50,9 @@ function fyLandAndeler(s?: VelgerSsb) {
   const tid = k.dims.find((d) => d.kode === 'Tid');
   const inn = k.dims.find((d) => d.kode === 'ContentsCode');
   if (!par || !tid || !inn) return null;
+  // Tabell 14377 har stemmer med og uten Oslo; bruk tallene med Oslo (bystyrevalget regnes med for hele landet)
   const pros = inn.verdier.find(([kode]) => /prosent/i.test(kode))?.[0];
+  const stemmeKode = inn.verdier.find(([kode]) => kode === 'StemmerInklOslo')?.[0] || inn.verdier[0][0];
   const ut: Record<string, Record<string, number>> = {};
   const idx = (pi: number, ii: number, ti: number) => {
     const valg: Record<string, number> = { PolitParti: pi, ContentsCode: ii, Tid: ti };
@@ -59,7 +61,7 @@ function fyLandAndeler(s?: VelgerSsb) {
   tid.verdier.forEach(([a], ti) => {
     const stemmer: Record<string, number> = {};
     par.verdier.forEach(([pk], pi) => {
-      const ii = inn.verdier.findIndex(([kode]) => kode === (pros || inn.verdier[0][0]));
+      const ii = inn.verdier.findIndex(([kode]) => kode === (pros || stemmeKode));
       const v = k.v[idx(pi, ii, ti)];
       if (v != null && !/^(00|0|Total|I alt)$/i.test(pk)) stemmer[pk] = v;
     });
@@ -73,6 +75,12 @@ function resultatSerie(s: VelgerSsb | undefined, type: 'st' | 'ko' | 'fy') {
   const v: ValgSum | undefined = s.valg[type];
   return Object.fromEntries(Object.entries(v?.aar || {}).map(([a, x]) => [a, andeler(x.land) || {}]).filter(([, x]) => Object.keys(x).length));
 }
+// Sakene i spørsmålet om sakseierskap (tabell 5.5) og kategoriene i spørsmålet om viktigste sak (tabell 5.1)
+const SAK_KOBLING: Record<string, string> = {
+  Skatt: 'Skatter og avgifter', Helse: 'Helse', Forsvar: 'Utenriks- og forsvarspolitikk', Miljø: 'Miljø og klima', Innvandring: 'Innvandring',
+  Skole: 'Skole og utdanning', Fordeling: 'Sosial utjevning og fattigdom', Familie: 'Barne- og familiepolitikk', Eldre: 'Eldreomsorg og pensjon',
+  Distrikt: 'Distriktspolitikk', Samferdsel: 'Samferdsel',
+};
 const VALGNAVN = { st: 'Stortingsvalg', ko: 'Kommunestyrevalg', fy: 'Fylkestingsvalg' };
 
 // ---------- Sammendrag ----------
@@ -95,7 +103,7 @@ function Sammendrag({ t, s }: P) {
       </div>
       <PaVelgere deler={['nokkeltall']} />
       <div className="rutenett-2">
-        <KubeGraf id="sam-bytte" kube={s?.kuber.partibytte} x="Tid" serie="ContentsCode" tittel="Velgere som skifter parti fra valg til valg" undertittel="Prosent av velgerne, stortingsvalg" merknad="Valgundersøkelsene. Andelen bygger på svar om stemmegivning ved forrige valg; fra 2021-2025 er tallene fra panelet." />
+        <KubeGraf id="sam-bytte" kube={s?.kuber.partibytte} x="Tid" serie="ContentsCode" tittel="Velgere som skifter parti fra valg til valg" undertittel="Prosent av velgerne, stortingsvalg" merknad="Valgundersøkelsene (ISF og SSB). Andel av dem som stemte ved begge valg (mellom partiene) og medregnet dem som gikk inn i eller ut av hjemmesittergruppen." />
         {saker ? <RapportGraf t={saker} startVisning="rad" /> : <KubeGraf id="sam-saker" kube={s?.kuber['viktigste-saker']} x="Tid" serie="ViktigsteSak" tittel="Viktigste saker for velgerne" />}
       </div>
       <div className="rutenett-2">
@@ -212,9 +220,9 @@ function Saker({ t, s }: P) {
     const i25 = t51.kolonner.indexOf('2025');
     const i21 = t51.kolonner.indexOf('2021');
     return t55.kolonner.map((sak, ki) => {
-      const rad = t51.rader.find((r) => r.toLowerCase().startsWith(sak.toLowerCase().slice(0, 5)) || nokkel[r] === nokkel[sak] && nokkel[sak]);
+      const rad = t51.rader.find((r) => r === SAK_KOBLING[sak]) || t51.rader.find((r) => r.toLowerCase().startsWith(sak.toLowerCase()));
       const ri = rad ? t51.rader.indexOf(rad) : -1;
-      const eiere = t55.rader.map((p, pi) => [p, t55.data[pi][ki]] as const).filter(([, v]) => typeof v === 'number').sort((a, b) => (b[1] as number) - (a[1] as number));
+      const eiere = t55.rader.map((p, pi) => [p, t55.data[pi][ki]] as const).filter(([p, v]) => typeof v === 'number' && PARTI_REKKE.includes(p)).sort((a, b) => (b[1] as number) - (a[1] as number));
       const [eier, andel] = eiere[0] || ['', null];
       const ei = t55e ? t55e.rader.indexOf(eier) : -1;
       const endring = ei >= 0 ? t55e!.data[ei][t55e!.kolonner.indexOf(sak)] : null;
@@ -244,10 +252,10 @@ function Saker({ t, s }: P) {
       {o && <p className="ingress-liten">Viser tallene for <strong>{o.navn.toLowerCase()}</strong>: hvor viktig saken er for velgerne, hvilke partier som eier den, og hva velgerne mener.</p>}
       <Seksjon tittel="Velgernes viktigste saker over tid">
         <div className="rutenett-2">
-          {t51 && <RapportGraf key={`51${f.omrade}`} t={t51} startVisning="rad" />}
+          {t51 && <RapportGraf key={`51${f.omrade}`} t={t51} startVisning="rad" startRader={f.omrade && radIOmr(t51).length ? radIOmr(t51) : undefined} />}
           <KubeGraf key={`ssb${f.omrade}`} id="sak-ssb" kube={s?.kuber['viktigste-saker']} x="Tid" serie="ViktigsteSak" startSerier={ssbSaker || ['01', '07', '04', '05', '09']} tittel="Viktigste saker 1997-2025 (SSB)" undertittel="Prosent som nevner saken" merknad="Valgundersøkelsen. Velgerne kan nevne flere saker, så summen er over 100." />
         </div>
-        <TabellVelger key={`sak${f.omrade}`} etikett="Viktigste sak etter parti og valg" tabeller={medTema(t, 'saker').filter((x) => !f.omrade || x.politikkomrader.includes(f.omrade))} start="km25-t5.4" />
+        <TabellVelger key={`sak${f.omrade}`} etikett="Viktigste sak etter parti og valg" tabeller={medTema(t, 'saker').filter((x) => !f.omrade || x.politikkomrader.includes(f.omrade))} start="km25-t5.4" startRad={(x) => (f.omrade ? radIOmr(x)[0] : undefined)} />
       </Seksjon>
       <PaVelgere deler={['saker25']} />
       <Seksjon tittel="Sakseierskap: hvilket parti har best politikk på saken?">
@@ -273,7 +281,7 @@ function Saker({ t, s }: P) {
               </tbody>
             </table>
           </div>
-          <p className="dempet liten-tekst">Viktighet: prosent som nevner saken blant de viktigste (tabell 5.1). Eierskap: prosent som mener partiet har best politikk (tabell 5.5 og endringen i 5.5). Sakene er koblet på navn, og kategoriene i de to spørsmålene er ikke helt like. Kilde: {KILDEKORT.KM2025}.</p>
+          <p className="dempet liten-tekst">Viktighet: prosent som nevner saken blant de viktigste (tabell 5.1). Eierskap: prosent som mener partiet har best politikk (tabell 5.5 og endringen i 5.5). Kategoriene i de to spørsmålene er ikke helt like; navnet i parentes er kategorien i spørsmålet om viktigste sak. Forsvar sammenlignes med utenriks- og forsvarspolitikk samlet. «Ingen/vet ikke» er holdt utenfor eierskapet. Kilde: {KILDEKORT.KM2025}.</p>
         </>}
         <TabellVelger etikett="Flere tabeller om sakseierskap" tabeller={medTema(t, 'sakseierskap').filter((x) => !['km25-t5.5', 'km25-t5.5-endring'].includes(x.id))} />
       </Seksjon>
@@ -281,9 +289,9 @@ function Saker({ t, s }: P) {
         <p className="dempet">Hva mediene skrev om i valgkampen, sammenlignet med hva velgerne sa var viktig. Medieanalysen måler andel setninger om temaet, ikke hvor viktig temaet var for valget.</p>
         <div className="rutenett-2">
           <RapportGraf t={finn(t, 'km25-t4.1')} />
-          <RangTabell t={finn(t, 'km25-t13.1')} omrade={f.omrade} nokkel={nokkel} />
+          <TabellVelger etikett="Flere tabeller om mediedagsorden" tabeller={medTema(t, 'mediedagsorden').filter((x) => !['km25-t4.1', 'km25-t13.1'].includes(x.id))} />
         </div>
-        <TabellVelger etikett="Flere tabeller om mediedagsorden" tabeller={medTema(t, 'mediedagsorden').filter((x) => !['km25-t4.1', 'km25-t13.1'].includes(x.id))} />
+        <RangTabell t={finn(t, 'km25-t13.1')} omrade={f.omrade} nokkel={nokkel} />
       </Seksjon>
       {holdSpec && <Seksjon tittel={`Hva mener velgerne om ${o?.navn.toLowerCase()}?`}><Graf spec={holdSpec} hoyde={Math.max(220, holdSpec.kategorier.length * 44 + 60)} /></Seksjon>}
       {relevante.length > 0 && <Seksjon tittel={`Alle tabeller om ${o?.navn.toLowerCase()}`}><TabellVelger key={f.omrade} etikett="Tabell" tabeller={relevante} /></Seksjon>}
@@ -391,6 +399,7 @@ function Historikk({ t, s }: P) {
       { navn: 'Kommunestyrevalg', farge: '#E5402A', data: typeAar.map((a) => ko[a]?.[sammenParti] ?? null) },
     ],
     merknad: 'Stortingsvalg og lokalvalg holdes annethvert år, så linjene har punkter i ulike år.',
+    kobleHull: true,
   };
   const ingenData = !s || !Object.keys(res).length;
   return (
