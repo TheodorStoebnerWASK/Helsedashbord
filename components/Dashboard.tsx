@@ -38,6 +38,13 @@ import { S, settSektor, type SektorId } from '@/lib/sektor';
 import { Komiteer } from './visninger/pa/Komiteer';
 import { Statsbudsjett } from './visninger/pa/Statsbudsjett';
 import { Okonomi } from './visninger/pa/Okonomi';
+import { Sammendrag as OkSammendrag } from './visninger/pa/okonomi/Sammendrag';
+import { BudsjettEndringer, BudsjettPoster, BudsjettProsess } from './visninger/pa/okonomi/Budsjett';
+import { Prioriteringer } from './visninger/pa/okonomi/Prioriteringer';
+import { Skatt } from './visninger/pa/okonomi/Skatt';
+import { Naering } from './visninger/pa/okonomi/Naering';
+import { Nokkeltall } from './visninger/pa/okonomi/Nokkeltall';
+import { Begreper } from './visninger/pa/okonomi/Begreper';
 import { Malinger } from './visninger/pa/Malinger';
 import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
 import { PaStatistikk } from './visninger/pa/Statistikk';
@@ -112,8 +119,13 @@ const FANER_PA = [
     { id: 'regjeringen', navn: 'Statsrådene og publisert' },
   ] },
   { id: 'okonomi', navn: 'Økonomi', under: [
-    { id: 'budsjett', navn: 'Statsbudsjettet' },
-    { id: 'nokkeltall', navn: 'Nøkkeltall' },
+    { id: 'osammendrag', navn: 'Sammendrag' },
+    { id: 'budsjett', navn: 'Statsbudsjettet', deler: [{ id: 'budsjett', navn: 'Regjeringens forslag' }, { id: 'bendring', navn: 'Endringer og historikk' }, { id: 'bpost', navn: 'Søk i poster' }, { id: 'bprosess', navn: 'Prosess og kalender' }] },
+    { id: 'prioriteringer', navn: 'Politiske prioriteringer' },
+    { id: 'skatt', navn: 'Skatt og avgift' },
+    { id: 'naering', navn: 'Næringsliv' },
+    { id: 'nokkeltall', navn: 'Nøkkeltall', deler: [{ id: 'nokkeltall', navn: 'Pris, rente og vekst' }, { id: 'noff', navn: 'Offentlige finanser' }, { id: 'nhus', navn: 'Husholdninger' }, { id: 'narbeid', navn: 'Arbeidsmarkedet' }, { id: 'nnaering', navn: 'Næringslivet' }, { id: 'nlang', navn: 'Langsiktig' }, { id: 'nint', navn: 'Internasjonalt' }, { id: 'nprognose', navn: 'Prognoser' }] },
+    { id: 'begreper', navn: 'Begreper' },
   ] },
   { id: 'malinger', navn: 'Målinger', under: [] },
   { id: 'velgere', navn: 'Velgerne', under: [
@@ -241,8 +253,23 @@ const introSektor = (): Record<string, string> => {
       pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
       nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Velg kilder og tidsrom, eller søk i nyhetene.',
       kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
-      nokkeltall: 'Nøkkeltall for norsk økonomi: prisvekst, styringsrenten, BNP, arbeidsledighet, sysselsetting og kronekursen. Tallene hentes fra SSB og Norges Bank ved hver oppdatering.',
-      budsjett: 'Her kan du følge statsbudsjettet: budsjettsakene i Stortinget og hvor de står i behandlingen, budsjettkalenderen, bevilgningene per departement og statens inntekter og utgifter måned for måned.',
+      nokkeltall: 'Nøkkeltall for norsk økonomi: prisvekst, styringsrenten, BNP, arbeidsledighet, sysselsetting og kronekursen. Tallene hentes fra SSB og Norges Bank ved hver oppdatering. Velg tema øverst for offentlige finanser, husholdninger, arbeidsmarkedet, næringslivet, langsiktige utviklingstrekk, internasjonale sammenligninger og prognoser.',
+      budsjett: 'Regjeringens budsjettforslag per departement fra Gul bok, budsjettsakene i Stortinget og statens inntekter og utgifter måned for måned. Under de andre valgene øverst finner du endringer mellom år og versjoner, søk i alle poster og budsjettprosessen.',
+      osammendrag: 'En oversikt over det viktigste som skjer i norsk økonomi og økonomisk politikk akkurat nå, med forklaring på hvordan seksjonen kan brukes før kundemøter, i rådgivning og i salg. Hvert punkt har kilde og en kort begrunnelse for hvorfor det er relevant.',
+      bendring: 'Økninger og kutt i statsbudsjettet per departement, programområde og post, nye og avviklede poster og utviklingen over tid fra 2014. Sammenlign forslag, saldert budsjett, revidert budsjett, nysaldert budsjett og regnskap, nominelt eller i faste priser. Tekniske omlegginger er markert.',
+      bpost: 'Søk i alle kapitler og poster i statsbudsjettet etter nummer, navn, departement, programområde eller virksomhet. Velg en post for å se hele historikken fra forslag til regnskap og vedtakene som endret den.',
+      bprosess: 'Hvor budsjettet står i behandlingen akkurat nå, de neste fristene i Stortinget, budsjettsakene per komité og vedtakene som har endret årets budsjett. Her står også hva som finnes om partienes alternative budsjetter.',
+      prioriteringer: 'Hvordan pengene er fordelt mellom politikkområdene over tid: kroner, faste priser, vekst og andel av budsjettet, med regjeringsperiodene markert. Tekniske omlegginger tilskrives ikke regjeringen.',
+      skatt: 'Skatte- og avgiftssatsene slik Stortinget har vedtatt dem hvert år: selskapsskatt, personskatt, formuesskatt, arbeidsgiveravgift, merverdiavgift, grunnrenteskatt og CO2-avgift. Se endringene fra året før, historikken og hvilke saker som gjelder skatt.',
+      naering: 'Bransjeprofiler med verdiskaping, vekst, sysselsetting, investeringer og konkurser, de relevante budsjettpostene og skattesatsene, ansvarlige departementer og komiteer, saker og nyheter. Kunde- og selskapsdata ligger i sektordashbordene.',
+      noff: 'Offentlig forvaltnings inntekter, utgifter og overskudd og statens inntekter fra petroleumsvirksomheten.',
+      nhus: 'Husholdningenes økonomi: reallønn, boligpriser, gjeld og konsum.',
+      narbeid: 'Arbeidsmarkedet: ledighet, sysselsetting, ledige stillinger, sykefravær og uføretrygd.',
+      nnaering: 'Næringslivet: konkurser per bransje, produktivitet og verdiskaping per næring.',
+      nlang: 'Langsiktige utviklingstrekk: forsørgerbrøken, produktivitetsveksten og BNP over tid.',
+      nint: 'Norge sammenlignet med Sverige, Danmark, Finland og EU: ledighet, prisvekst, offentlige utgifter og vekst.',
+      nprognose: 'SSBs prognoser for norsk økonomi, holdt adskilt fra de observerte tallene.',
+      begreper: 'Forklaringer på begrepene og mekanismene i norsk økonomisk politikk: hva det er, hvordan det virker og hvorfor det er relevant, med graf og lenker til offisielle kilder. Begreper som er understreket i grafene, lenker hit.',
       malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Nå viser snittet, endringene og mandatene i dag; Over tid viser utviklingen med valg, regjeringsskifter og andre hendelser, blokkene og valgkampene; Byråer viser forskjellene mellom byråene og hvor godt målingene traff valgresultatet. Dataene oppdateres hver dag.',
       kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, de valgte representantene og lokale målinger.',
       fylker: 'Her ser du fylkestingene etter valget i 2023: største parti, fylkesordfører og fordelingen av representantene. Klikk på et fylke for detaljene, de valgte representantene og lokale målinger.',
@@ -531,6 +558,15 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('komiteer') && <Komiteer />}
           {vis('budsjett') && <Statsbudsjett />}
           {vis('nokkeltall') && <Okonomi />}
+          {vis('osammendrag') && <OkSammendrag />}
+          {vis('bendring') && <BudsjettEndringer />}
+          {vis('bpost') && <BudsjettPoster />}
+          {vis('bprosess') && <BudsjettProsess />}
+          {vis('prioriteringer') && <Prioriteringer />}
+          {vis('skatt') && <Skatt />}
+          {vis('naering') && <Naering />}
+          {(['noff', 'nhus', 'narbeid', 'nnaering', 'nlang', 'nint', 'nprognose'] as const).map((t) => vis(t) && <Nokkeltall key={t} tema={t} />)}
+          {vis('begreper') && <Begreper />}
           {hoved === 'malinger' && <Malinger />}
           {(vis('kommuner') || vis('fylker')) && <Lokalpolitikk key={aktivUnder} niva={aktivUnder === 'fylker' ? 'fylker' : 'kommuner'} />}
         </main>

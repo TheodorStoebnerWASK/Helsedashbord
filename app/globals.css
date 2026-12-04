@@ -1013,3 +1013,42 @@ tr.rad-uthevet td { background: color-mix(in srgb, #3D99C7 14%, transparent); fo
 .velger-bred { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
 .velger-bred select { width: 100%; max-width: 560px; min-width: 0; }
 .velger-etikett { max-width: 100%; min-width: 0; } .velger-etikett select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+
+/* ---------- Økonomi (WA Public Affairs) ---------- */
+.okonomi-ingress { margin-bottom: var(--space-5); }
+.okonomi-ingress ul { margin: 0; }
+.okonomi-kort-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+.okonomi-kort { background: var(--surface-card); border: 1px solid var(--border-hairline); padding: var(--space-4) var(--space-5); font: var(--type-body-sm); min-width: 0; }
+.okonomi-kort p { margin: var(--space-2) 0 0; overflow-wrap: anywhere; }
+.okonomi-kort-tittel { font: var(--type-label); color: var(--text-secondary); text-transform: uppercase; letter-spacing: var(--tracking-wide); }
+.okonomi-kort-tall { font-family: var(--font-serif); font-size: 2rem; line-height: 1.2; color: var(--wa-blue-deep); margin-top: var(--space-2); }
+.okonomi-kort-endring { color: var(--text-secondary); }
+.okonomi-graf { margin-bottom: var(--space-5); }
+.begrep { position: relative; display: inline-block; }
+.begrep-knapp { background: none; border: 0; padding: 0; font: inherit; color: var(--wa-blue-deep); text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.begrep-knapp:hover, .begrep-knapp:focus-visible { color: var(--wa-blue); }
+.begrep-boble { position: absolute; z-index: 30; left: 0; top: calc(100% + 6px); width: min(320px, 80vw); display: flex; flex-direction: column; gap: var(--space-2); background: var(--surface-card); border: 1px solid var(--border-strong); box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: var(--space-3) var(--space-4); font: var(--type-body-sm); color: var(--text-primary); text-align: left; white-space: normal; }
+.begrep-linje { font: var(--type-body-sm); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: var(--space-2) 0 0; }
+.begrep-temaer { display: grid; gap: var(--space-3); margin: var(--space-4) 0 var(--space-6); }
+.begrep-tema { border: 1px solid var(--border-hairline); background: var(--surface-card); scroll-margin-top: 120px; }
+.begrep-tema.apen { border-color: var(--wa-blue-deep); }
+.begrep-tema-hode { width: 100%; text-align: left; background: none; border: 0; padding: var(--space-4) var(--space-5); cursor: pointer; display: flex; flex-direction: column; gap: var(--space-1); font: var(--type-body-sm); color: var(--text-secondary); }
+.begrep-tema-hode h3 { font: var(--type-subhead); color: var(--text-primary); margin: 0; }
+.begrep-tema-innhold { padding: 0 var(--space-5) var(--space-5); font: var(--type-body-sm); }
+.begrep-tema-innhold h4 { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--text-secondary); margin: var(--space-4) 0 var(--space-1); }
+.begrep-tema-innhold p { margin: 0 0 var(--space-2); max-width: 75ch; }
+.ordliste { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-3) var(--space-5); margin: 0; font: var(--type-body-sm); }
+.ordliste > div { scroll-margin-top: 120px; padding: var(--space-2); }
+.ordliste > div.markert { background: var(--surface-page); outline: 2px solid var(--wa-blue); }
+.ordliste dt { font-weight: 600; }
+.ordliste dd { margin: 0; color: var(--text-secondary); }
+.budsjett-faser { list-style: none; padding: 0; margin: 0 0 var(--space-3); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-2); }
+.budsjett-faser li { border-top: 3px solid var(--border-hairline); padding: var(--space-2) var(--space-1) 0; display: flex; flex-direction: column; gap: var(--space-1); font: var(--type-body-sm); }
+.budsjett-faser li.aktiv { border-top-color: var(--wa-blue-deep); background: var(--surface-card); }
+.budsjett-faser li.aktiv strong { color: var(--wa-blue-deep); }
+.prognose-kol { background: rgba(0, 0, 0, .035); font-style: italic; }
+@media (max-width: 640px) {
+  .okonomi-kort-tall { font-size: 1.6rem; }
+  .begrep-boble { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; }
+}
+.okonomi-sok { width: 100%; max-width: 640px; display: block; }

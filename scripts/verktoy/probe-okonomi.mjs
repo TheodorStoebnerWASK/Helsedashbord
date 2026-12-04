@@ -18,6 +18,8 @@ async function sjekk(url, { vis = 400, lenker } = {}) {
 }
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const del = (process.argv[2] || 'alle').split(',');
+// «url:https://a|https://b» sjekker bare de oppgitte adressene
+if (del[0].startsWith('url:')) { for (const u of process.argv[2].slice(4).split('|')) await sjekk(u, { vis: 1500 }); process.exit(0); }
 const med = (x) => del.includes('alle') || del.includes(x);
 
 if (med('budsjett')) {
