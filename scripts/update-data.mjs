@@ -15,6 +15,8 @@ import { hentEma, hentNyeMetoder, byggMetoder, hentMoteplan, hentBlaresept } fro
 import { hentSelskaper } from './lib/selskaper.mjs';
 import { hentLedelseBilder } from './lib/ledelseBilder.mjs';
 import { hentEtater } from './lib/etater.mjs';
+import { hentStatsforvaltning } from './lib/statsforvaltning.mjs';
+import { hentForvaltningsdatabasen } from './lib/forvaltningsdatabasen.mjs';
 import { SEKTORER } from './lib/sektorer.mjs';
 import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
 import { lagPolitiskFilter } from './lib/politisk.mjs';
@@ -209,18 +211,23 @@ const DOKTYPER = [
   [/strategi|handlingsplan|opptrappingsplan|\bplan\b/i, 'Strategi/plan'], [/forskrift/i, 'Forskrift'], [/rapport|evaluering|utredning/i, 'Rapport'],
   [/^presseinvitasjon/i, 'Presseinvitasjon'],
 ];
-for (const dep of DEP_EIERE) for (const [feed, standardType] of [['aktuelt/nyheter', 'Nyhet'], ['dokumenter', 'Dokument']]) {
+// WA Public Affairs henter i tillegg én strøm per dokumenttype og departement. Hver strøm viser de siste ~100,
+// så dette gir historikk langt tilbake for NOU-er, meldinger, proposisjoner, høringer, rapporter og planer.
+const TYPESTROMMER = ALT ? [['dokumenter/nouer', 'NOU'], ['dokumenter/h%C3%B8ringer', 'Høring'], ['dokumenter/meldinger', 'Stortingsmelding'], ['dokumenter/proposisjoner', 'Proposisjon'], ['dokumenter/rapporter', 'Rapport'], ['dokumenter/planer', 'Strategi/plan']] : [];
+for (const dep of DEP_EIERE) for (const [feed, standardType] of [['aktuelt/nyheter', 'Nyhet'], ['dokumenter', 'Dokument'], ...TYPESTROMMER]) {
   try {
     const tekst = await hent(`https://www.regjeringen.no/no/rss/Rss/2581966/?documentType=${feed}&owner=${dep.id}`, { json: false });
     let items = xml.parse(tekst.replace(/^﻿/, '')).rss?.channel?.item || [];
     if (!Array.isArray(items)) items = [items];
     for (const it of items) {
       const tittel = String(it.title || '').trim();
-      const type = DOKTYPER.find(([rx]) => rx.test(tittel))?.[1] || standardType;
+      // Typestrømmene vet hva dokumentet er; ellers avgjør tittelen
+      const fraType = TYPESTROMMER.some(([f]) => f === feed); const tidligere = arkiv[String(it.guid)];
+      const type = fraType ? standardType : tidligere?.fast ? tidligere.type : DOKTYPER.find(([rx]) => rx.test(tittel))?.[1] || standardType;
       if (dep.filtrer && !regler.helse.test(`${tittel} ${it.description || ''}`)) continue;
       arkiv[String(it.guid)] = rens({ dep: dep.id,
         tittel, beskrivelse: String(it.description || '').trim().slice(0, 400), lenke: String(it.link || '').replace(/\?utm_.*$/, ''),
-        dato: new Date(it.pubDate).toISOString(), type, feed: standardType,
+        dato: new Date(it.pubDate).toISOString(), type, feed: fraType ? 'Dokument' : tidligere?.feed || standardType, fast: fraType || tidligere?.fast || undefined,
       });
     }
     logg(`Regjeringen ${dep.id} ${feed}: ${items.length} elementer`);
@@ -407,6 +414,23 @@ await writeFile(debattFil, JSON.stringify(debatter));
   const etatFil = DATA + 'etater.json';
   try { await writeFile(etatFil, JSON.stringify(await hentEtater(etatCfg.etater, { rot: ROT, logg, gammel: await lesJson(etatFil, {}) }))); }
   catch (e) { logg(`ADVARSEL: etater feilet (${e.message})`); }
+  // WA Public Affairs: hele statsforvaltningen (Enhetsregisteret) og organisasjonskartene (Forvaltningsdatabasen).
+  // Endres sjelden, så de hentes på nytt når filen er eldre enn en uke.
+  if (ALT) {
+    const gammel = async (f) => { const j = await lesJson(f, null); return !j?.oppdatert || Date.now() - new Date(j.oppdatert).getTime() > 6.5 * 86400000; };
+    const sfFil = DATA + 'statsforvaltning.json';
+    if (await gammel(sfFil)) {
+      try { await writeFile(sfFil, JSON.stringify(await hentStatsforvaltning({ logg, departementer: etatCfg.etater, eiere: await lesJson(ROT + 'config/pa/statseierskap.json', {}) }))); }
+      catch (e) { logg(`ADVARSEL: statsforvaltningen feilet (${e.message})`); }
+    }
+    const fdbFil = DATA + 'forvaltningsdatabasen.json';
+    if (await gammel(fdbFil)) {
+      try {
+        const r = await hentForvaltningsdatabasen({ departementer: etatCfg.etater, tidligere: await lesJson(fdbFil, {}), logg });
+        if (Object.keys(r.departementer).length) await writeFile(fdbFil, JSON.stringify(r));
+      } catch (e) { logg(`ADVARSEL: Forvaltningsdatabasen feilet (${e.message})`); }
+    }
+  }
 }
 
 // ---------- Nyhetsstrøm: helse (Dagens Medisin, Medwatch, HealthTalk, DMP, Sykehusinnkjøp, EMA) og fagmediene for maritim og kritisk ----------
@@ -602,6 +626,7 @@ if (ALT) {
     const st = await hentStortinget({
       sth, logg, personer, alleSesjoner: sesjonData.sesjoner_liste.map((x) => x.id), innevaerende,
       katFor: (d) => paKategori({ data: d }), gammel: await lesJson(DATA + 'stortinget.json', {}),
+      ekstra: hod.personer.filter((p) => p.statsraad && p.id).map((p) => p.id),
     });
     await writeFile(DATA + 'stortinget.json', JSON.stringify(st));
   } catch (e) { logg(`ADVARSEL: stortinget.json feilet (${e.message})`); }

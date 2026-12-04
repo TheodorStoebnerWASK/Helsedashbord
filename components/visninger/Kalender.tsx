@@ -2,18 +2,20 @@
 import { useMemo, useState } from 'react';
 import { S } from '@/lib/sektor';
 import { useData, Seksjon, Chips, Segment } from '../felles';
+import { horingsfrist, depAvRss } from './pa/regjering/felles';
 
-type Type = 'horing' | 'horingsfrist' | 'innstilling' | 'salen' | 'budsjett';
+type Type = 'horing' | 'horingsfrist' | 'regfrist' | 'innstilling' | 'salen' | 'budsjett';
 interface Hendelse { dato: string; type: Type; tittel: string; url?: string; detalj?: string; komite?: string; omtrentlig?: boolean }
 
 const TYPER: { id: Type; navn: string }[] = [
   { id: 'horing', navn: 'Høringer' },
   { id: 'horingsfrist', navn: 'Høringsfrister' },
+  ...(S().id === 'pa' ? [{ id: 'regfrist' as Type, navn: 'Departementenes høringsfrister' }] : []),
   { id: 'innstilling', navn: 'Frist for innstilling' },
   { id: 'salen', navn: 'Debatt i salen' },
   { id: 'budsjett', navn: 'Budsjettåret' },
 ];
-const TYPE_NAVN: Record<Type, string> = { horing: 'Høring', horingsfrist: 'Høringsfrist', innstilling: 'Frist for innstilling', salen: 'Debatt i salen', budsjett: 'Budsjettåret' };
+const TYPE_NAVN: Record<Type, string> = { horing: 'Høring', horingsfrist: 'Høringsfrist', regfrist: 'Høringsfrist i departementet', innstilling: 'Frist for innstilling', salen: 'Debatt i salen', budsjett: 'Budsjettåret' };
 
 // Budsjettåret slik det er beskrevet i WA Helses Access-modell. Datoene er omtrentlige og varierer noe fra år til år.
 function budsjettaret(aar: number): Hendelse[] {
@@ -52,6 +54,12 @@ export function Kalender() {
           ut.push({ dato: e.frister.horingsfrist, type: 'horingsfrist', tittel: e.tittel, url: e.url, detalj: 'Høringsfrist', komite: e.komite });
         }
       }
+    }
+    // WA Public Affairs: departementenes høringsfrister, når fristen står i regjeringen.no-strømmen
+    if (S().id === 'pa') for (const e of data.elementer) {
+      if (e.type !== 'regjering' || e.dokType !== 'Høring' || !e.dato) continue;
+      const frist = horingsfrist({ beskrivelse: e.beskrivelse, dato: e.dato });
+      if (frist && !ut.some((h) => h.type === 'regfrist' && h.tittel === e.tittel)) ut.push({ dato: frist, type: 'regfrist', tittel: e.tittel, url: e.url, detalj: depAvRss(e.dep)?.rent });
     }
     for (const s of data.kalender?.salen || []) {
       if (omfang === 'komite' && s.komite && s.komite !== data.komite.id) continue;

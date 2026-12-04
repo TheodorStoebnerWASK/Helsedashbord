@@ -1,0 +1,14 @@
+{
+ "_kommentar": "Eierdepartement for statlige foretak og selskaper som ikke har overordnet enhet i Enhetsregisteret. Bare forhold som er fastsatt i lov eller i regjeringens eierskapsoversikt (Meld. St. 6 (2022–2023) Et grønnere og mer aktivt statlig eierskap, vedlegg om selskapene). Legg til flere når de er kontrollert.",
+ "kilde": "Helseforetaksloven; Meld. St. 6 (2022–2023), statens direkte eierskap",
+ "regler": { "helseforetak": { "dep": "Helse- og omsorgsdepartementet", "merknad": "Eid av staten gjennom de regionale helseforetakene (helseforetaksloven)" } },
+ "enheter": {
+  "917082308": { "dep": "Samferdselsdepartementet", "merknad": "Statsforetak, eierdepartement" },
+  "983609155": { "dep": "Klima- og miljødepartementet", "merknad": "Statsforetak, eierdepartement" },
+  "991627626": { "dep": "Energidepartementet", "merknad": "Statsforetak, eierdepartement" },
+  "994598759": { "dep": "Helse- og omsorgsdepartementet", "merknad": "Statsforetak, eierdepartement" },
+  "966703032": { "dep": "Nærings- og fiskeridepartementet", "merknad": "Statsforetak, eierdepartement" },
+  "962986277": { "dep": "Nærings- og fiskeridepartementet", "merknad": "Statsforetak, eierdepartement" },
+  "962986633": { "dep": "Energidepartementet", "merknad": "Statsforetak, eierdepartement" }
+ }
+}

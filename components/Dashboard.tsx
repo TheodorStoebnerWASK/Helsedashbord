@@ -64,6 +64,12 @@ import { Partier } from './visninger/pa/stortinget/Partier';
 import { SakerVedtak } from './visninger/pa/stortinget/SakerVedtak';
 import { Horinger } from './visninger/pa/stortinget/Horinger';
 import { PolitiskAnalyse } from './visninger/pa/stortinget/Analyse';
+import { RegSammendrag } from './visninger/pa/regjering/Sammendrag';
+import { Ledelse } from './visninger/pa/regjering/Ledelse';
+import { Statsforvaltning } from './visninger/pa/regjering/Statsforvaltning';
+import { RegHoringer } from './visninger/pa/regjering/Horinger';
+import { Utredninger } from './visninger/pa/regjering/Utredninger';
+import { Publiseringer } from './visninger/pa/regjering/Publiseringer';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
 // Adressen er #hovedfane/visning.
@@ -133,8 +139,13 @@ const FANER_PA = [
     { id: 'adagsorden', navn: 'Politisk analyse', deler: [{ id: 'adagsorden', navn: 'Politisk dagsorden' }, { id: 'aaktivitet', navn: 'Parlamentarisk aktivitet' }, { id: 'avoteringer', navn: 'Voteringer og samarbeid' }, { id: 'ahoringer', navn: 'Høringer og deltakelse' }, { id: 'aregjering', navn: 'Regjeringen og Stortinget' }] },
   ] },
   { id: 'regjering', navn: 'Regjeringen', under: [
+    { id: 'rsammendrag', navn: 'Sammendrag' },
     { id: 'etater', navn: 'Departementene' },
-    { id: 'regjeringen', navn: 'Statsrådene og publisert' },
+    { id: 'rledelse', navn: 'Politisk ledelse' },
+    { id: 'rforvaltning', navn: 'Statsforvaltningen' },
+    { id: 'rhoringer', navn: 'Høringer' },
+    { id: 'rutredninger', navn: 'Utredninger og strategier' },
+    { id: 'rpubliseringer', navn: 'Publiseringer' },
   ] },
   { id: 'okonomi', navn: 'Økonomi', under: [
     { id: 'osammendrag', navn: 'Sammendrag' },
@@ -278,7 +289,13 @@ const introSektor = (): Record<string, string> => {
       voteringer: 'Her kan du se hvordan partiene har stemt i sakene i Stortinget, og hvor ofte de stemmer likt med hverandre.',
       komiteer: 'Alle Stortingets komiteer. Velg en komité for ansvarsområdet, ledelsen og medlemmene, sakene og høringene den har til behandling, tidligere innstillinger og aktiviteten over tid.',
       regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
-      etater: 'Her finner du alle departementene. Klikk på et departement for å åpne siden: statsråd og statssekretærer, budsjettet, hva departementet publiserer, spørsmålene til statsråden og omtalen i mediene.',
+      etater: 'Alle departementene. Åpne et departement for profilen: ansvarsområder og aktuelle saker, politisk ledelse, embetsverket, underliggende virksomheter i et organisasjonskart, pågående politiske prosesser, budsjettet over tid og styringsdokumentene.',
+      rsammendrag: 'Hva skjer i regjeringen og statsforvaltningen nå: vesentlige forslag, høringsfrister, lov- og forskriftsforslag, nye utredninger og strategier, Stortingets vedtak i regjeringens saker, lederskifter og kommende milepæler. Hvert punkt er begrunnet ut fra kilden.',
+      rledelse: 'Statsministeren, statsrådene, statssekretærene og de politiske rådgiverne. Søk og filtrer på departement, rolle og parti, og åpne en person for bakgrunn, ansvarsområder, uttalelser, taler og spørsmål fra Stortinget. Under historikk finner du regjeringene og departementsstrukturen over tid.',
+      rforvaltning: 'Hvordan staten er organisert: direktorater, tilsyn, etater, statsforetak, helseforetak, statsaksjeselskaper, nemnder og andre statlige virksomheter. Se organisasjonskartet per departement, finn hvem som har ansvar på et politikkområde, og åpne en virksomhet for styring, budsjett, tildelingsbrev og publiseringer.',
+      rhoringer: 'Departementenes offentlige høringer: åpne høringer etter frist, nylig sendte og avsluttede, med høringskalender og kobling til senere saker. Stortingets komitéhøringer finner du under Stortinget.',
+      rutredninger: 'Tidlig politikkutvikling og langsiktige prioriteringer: offentlige utvalg, NOU-er, andre utredninger, stortingsmeldinger, strategier og handlingsplaner. Tidslinjen viser dokumenterte steg videre: høring, proposisjon og Stortingets behandling.',
+      rpubliseringer: 'Alt departementene publiserer på regjeringen.no: nyheter og pressemeldinger, taler, høringer, proposisjoner, forskrifter, meldinger, NOU-er, strategier og rapporter. Publiseringer om samme sak er slått sammen, og vesentlige endringer er begrunnet. Statistikken ligger nederst.',
       vsammendrag: 'De viktigste tallene om velgerne: partibytte, lojalitet, valgdeltakelse, sakene som avgjorde og utviklingen over tid. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB, SSBs statistikkbank og valgresultatene.',
       vvandring: 'Hvordan velgerne beveget seg mellom partiene: velgerstrømmer, hvor hvert partis velgere kom fra og gikk, netto vinning og tap siden 1989, lojalitet, mobilisering av hjemmesittere, når velgerne bestemte seg og taktisk stemmegivning. Velg stortingsvalg eller lokalvalg.',
       vprofil: 'Hvem stemmer hva: partivalg etter kjønn, alder, utdanning, inntekt, arbeid, sektor, yrke og innvandringsbakgrunn. Se hva en gruppe stemmer, et partis oppslutning over tid eller sammenlign to valg.',
@@ -360,7 +377,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner' });
   const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -374,7 +391,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     const lesHash = () => {
       // Gamle adresser til Velgerne (før den tematiske inndelingen) peker til de nye underfanene
       // Gamle adresser til Statistikk i Public Affairs peker til Politisk analyse
-      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer' };
+      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer' };
       const [a, b0] = location.hash.slice(1).split('/');
       const b = b0 && !FORELDER[b0] && GAMMEL[b0] && FORELDER[GAMMEL[b0]] ? GAMMEL[b0] : b0;
       const h = FORELDER[b || a] || FORELDER[a];
@@ -519,7 +536,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           </div>
         )}
-        {MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && hoved === 'stortinget') && <div className="filterlinje">
+        {MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && (hoved === 'stortinget' || hoved === 'regjering')) && <div className="filterlinje">
           <button className="filterknapp innhold" aria-expanded={visFiltre} onClick={() => setVisFiltre(!visFiltre)}>
             Filtre og søk{((filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)) > 0 ? ` (${(filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)} aktive)` : ''} <span aria-hidden>{visFiltre ? '▴' : '▾'}</span>
           </button>
@@ -579,6 +596,12 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('komite') && <Komite />}
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && (sektor === 'pa' ? <Departementer /> : <Etater />)}
+          {vis('rsammendrag') && <RegSammendrag />}
+          {vis('rledelse') && <Ledelse />}
+          {vis('rforvaltning') && <Statsforvaltning />}
+          {vis('rhoringer') && <RegHoringer />}
+          {vis('rutredninger') && <Utredninger />}
+          {vis('rpubliseringer') && <Publiseringer />}
           {vis('pastat') && <PaStatistikk />}
           {vis('vsammendrag') && <Velgerne fane="sammendrag" />}
           {vis('vvandring') && <Velgerne fane="vandring" />}

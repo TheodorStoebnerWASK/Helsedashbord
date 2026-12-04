@@ -80,11 +80,12 @@ async function sesjonTall(sesjon, { sth, katFor }) {
   return t;
 }
 
-export async function hentStortinget({ sth, logg, personer, alleSesjoner, innevaerende, katFor, gammel = {} }) {
+export async function hentStortinget({ sth, logg, personer, alleSesjoner, innevaerende, katFor, gammel = {}, ekstra = [] }) {
   const ut = { oppdatert: new Date().toISOString(), bio: { ...(gammel.bio || {}) }, historikk: { ...(gammel.historikk || {}) }, seter: { ...(gammel.seter || {}) }, feil: [] };
 
   // Biografier: nye representanter hentes med en gang, de andre fornyes etter 14 dager
-  const ids = Object.entries(personer).filter(([, p]) => p.aktiv || !p.vara).map(([id]) => id);
+  // ekstra: statsrådene (Stortingets person-id), som ofte har permisjon og ikke er blant de aktive representantene
+  const ids = [...new Set([...Object.entries(personer).filter(([, p]) => p.aktiv || !p.vara).map(([id]) => id), ...ekstra])];
   let n = 0;
   for (const id of ids) {
     const g = ut.bio[id];
@@ -92,7 +93,7 @@ export async function hentStortinget({ sth, logg, personer, alleSesjoner, inneva
     try { ut.bio[id] = { ...biografi(await sth(`kodetbiografi?personid=${encodeURIComponent(id)}`)), hentet: new Date().toISOString() }; n++; }
     catch (e) { ut.feil.push(`biografi ${id}: ${e.message.slice(0, 80)}`); }
   }
-  for (const id of Object.keys(ut.bio)) if (!personer[id]) delete ut.bio[id];
+  for (const id of Object.keys(ut.bio)) if (!personer[id] && !ekstra.includes(id)) delete ut.bio[id];
   logg(`Stortinget: ${n} biografier hentet, ${Object.keys(ut.bio).length} totalt`);
 
   // Seter per parti i hver stortingsperiode (faste representanter)

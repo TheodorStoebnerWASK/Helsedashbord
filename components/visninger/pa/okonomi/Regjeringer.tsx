@@ -188,7 +188,7 @@ function Sok({ p, f }: { p: PrioAar[]; f: BFil }) {
 }
 
 // ---------- Departementsstrukturen ----------
-function Struktur({ f }: { f: BFil }) {
+export function Struktur({ f }: { f: BFil }) {
   const gb = (f as BFil & { gulbok?: Record<string, { dok: string; dep: Record<string, number> }> }).gulbok;
   if (!gb) return <p className="tomt">Gul bok-historikken mangler.</p>;
   const aar = Object.keys(gb).sort();
