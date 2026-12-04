@@ -19,6 +19,7 @@ import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
 import { lagPolitiskFilter } from './lib/politisk.mjs';
 import { hentMalinger, hentLokal, hentStatsregnskap, hentRegjeringen, hentStatssekretarer } from './lib/pa.mjs';
 import { hentOkonomi } from './lib/okonomi.mjs';
+import { hentVelgerSsb } from './lib/velgerssb.mjs';
 
 const ROT = new URL('..', import.meta.url).pathname;
 // --sektor=maritim eller --sektor=kritisk henter for de andre dashbordene (standard: helse)
@@ -575,6 +576,7 @@ if (ALT) {
     ['lokal.json', () => hentLokal({ rot: ROT, logg, data: DATA })],
     ['statsregnskap.json', () => hentStatsregnskap({ logg })],
     ['okonomi.json', async () => hentOkonomi({ logg, gammel: await lesJson(DATA + 'okonomi.json', {}) })],
+    ['velgerssb.json', async () => hentVelgerSsb({ logg, gammel: await lesJson(DATA + 'velgerssb.json', {}) })],
   ]) {
     try { await writeFile(DATA + fil, JSON.stringify(await fn())); }
     catch (e) { logg(`ADVARSEL: ${fil} feilet (${e.message})`); }
