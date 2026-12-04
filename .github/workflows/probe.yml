@@ -1,0 +1,31 @@
+name: Sjekk kilder
+
+on:
+  workflow_dispatch:
+    inputs:
+      skript:
+        description: 'Skript i scripts/verktoy som skal kjøres'
+        required: true
+        default: 'probe-valg.mjs'
+      arg:
+        description: 'Argument til skriptet'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  sjekk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/verktoy/${{ inputs.skript }} "${{ inputs.arg }}" | tee utdata.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: utdata
+          path: utdata.txt
