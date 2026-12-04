@@ -2,9 +2,10 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { S } from '@/lib/sektor';
 import type { Data, Element } from '@/lib/types';
-import { TYPE_NAVN } from '@/lib/types';
+import { TYPE_NAVN, SPORSMAL_TYPER } from '@/lib/types';
 import { PARTIER, bildeUrl, partiFarge, partiKort, partiLogo } from '@/lib/parti';
 import { datoKort } from '@/lib/analyse';
+import { SporsmalSvar } from './visninger/pa/stortinget/SporsmalSvar';
 
 // ---------- Kontekst: data + globale filtre ----------
 export interface Filtre {
@@ -174,6 +175,11 @@ function Forslagstillere({ ider }: { ider: string[] }) {
 export function ElementRad({ e }: { e: Element }) {
   const { data, temaNavn, undertemaNavn, visTema } = useData();
   const [apen, setApen] = useState(false);
+  const [svarApen, setSvarApen] = useState(false);
+  const erPa = S().id === 'pa';
+  const erSp = SPORSMAL_TYPER.includes(e.type);
+  // «Partier, valg og regjeringen» ble satt på nesten alle spørsmål fordi de nevner regjeringen eller statsråden
+  const temaer = erPa && e.kategori !== 'politikk' ? e.temaer.filter((t) => t !== 'partier') : e.temaer;
   const lang = (e.tittel || '').length > 220;
   const tid = e.type === 'horing' && e.tider?.length ? e.tider[0].tid : e.dato;
   return (
@@ -188,6 +194,13 @@ export function ElementRad({ e }: { e: Element }) {
           {e.url ? <a href={e.url} target="_blank" rel="noreferrer">{e.tittel}</a> : e.tittel}
         </p>
         {lang && <button className="lenkeknapp liten" onClick={() => setApen(!apen)}>{apen ? 'Vis mindre' : 'Vis hele'}</button>}
+        {erPa && (erSp || e.type === 'sak') && (
+          <p className="element-handlinger">
+            {erSp && <button className="lenkeknapp" aria-expanded={svarApen} onClick={() => setSvarApen(!svarApen)}>{svarApen ? 'Skjul spørsmål og svar' : e.besvartDato ? 'Vis spørsmål og svar' : 'Vis spørsmålet'}</button>}
+            {e.type === 'sak' && <a className="lenkeknapp" href={`#stortinget/saker/${e.id}`}>Åpne saken: saksgang, dokumenter og voteringer</a>}
+          </p>
+        )}
+        {svarApen && <SporsmalSvar e={e} />}
         {e.begrunnelse && <p className="begrunnelse">{e.begrunnelse}</p>}
         {e.beskrivelse && e.type === 'regjering' && <p className="dempet liten-tekst">{e.beskrivelse}</p>}
         <div className="element-detaljer">
@@ -202,7 +215,7 @@ export function ElementRad({ e }: { e: Element }) {
         </div>
         <div className="element-merker">
           <KategoriMerke id={e.kategori} />
-          {e.temaer.filter((t) => t !== 'annet').map((t) => (
+          {temaer.filter((t) => t !== 'annet').map((t) => (
             <button key={t} className="tema-merke" onClick={() => visTema(t)}>{temaNavn(t)}</button>
           ))}
           {e.undertemaer?.map((u) => (

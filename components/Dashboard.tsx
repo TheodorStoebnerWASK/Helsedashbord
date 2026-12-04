@@ -55,6 +55,13 @@ import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
 import { PaStatistikk } from './visninger/pa/Statistikk';
 import { Velgerne } from './visninger/pa/velgere/Seksjoner';
 import { Departementer } from './visninger/pa/Departementer';
+import { LokaltFilter } from './visninger/pa/stortinget/felles';
+import { StortingSammendrag } from './visninger/pa/stortinget/Sammendrag';
+import { Representanter } from './visninger/pa/stortinget/Representanter';
+import { Partier } from './visninger/pa/stortinget/Partier';
+import { SakerVedtak } from './visninger/pa/stortinget/SakerVedtak';
+import { Horinger } from './visninger/pa/stortinget/Horinger';
+import { PolitiskAnalyse } from './visninger/pa/stortinget/Analyse';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
 // Adressen er #hovedfane/visning.
@@ -114,10 +121,14 @@ const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [
+    { id: 'ssammendrag', navn: 'Sammendrag' },
     { id: 'komiteer', navn: 'Komiteene' },
+    { id: 'representanter', navn: 'Representantene' },
+    { id: 'partier', navn: 'Partiene' },
+    { id: 'saker', navn: 'Saker og vedtak' },
+    { id: 'horinger', navn: 'Høringer' },
     { id: 'sporsmal', navn: 'Spørsmål' },
-    { id: 'saker', navn: 'Saker og høringer' },
-    { id: 'pastat', navn: 'Statistikk', deler: [{ id: 'pastat', navn: 'Oversikt' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' }, { id: 'voteringer', navn: 'Voteringer' }] },
+    { id: 'adagsorden', navn: 'Politisk analyse', deler: [{ id: 'adagsorden', navn: 'Politisk dagsorden' }, { id: 'aaktivitet', navn: 'Parlamentarisk aktivitet' }, { id: 'avoteringer', navn: 'Voteringer og samarbeid' }, { id: 'ahoringer', navn: 'Høringer og deltakelse' }, { id: 'aregjering', navn: 'Regjeringen og Stortinget' }] },
   ] },
   { id: 'regjering', navn: 'Regjeringen', under: [
     { id: 'etater', navn: 'Departementene' },
@@ -249,11 +260,20 @@ const introSektor = (): Record<string, string> => {
     kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, regnskap, ledelse og kontaktpersoner, hva som er aktuelt i mediene og politikken, og teamets notater.',
     ...(s.id === 'pa' ? {
       temaer: 'Her kan du utforske norsk politikk område for område. Områdene følger Stortingets fagkomiteer: saker får området til komiteen de ligger i, spørsmål området til statsråden de stilles til. Klikk på et område for utvikling over tid og alle saker.',
-      sporsmal: 'Her kan du lese alle spørsmål fra stortingsrepresentantene til regjeringen: skriftlige spørsmål, spørretimen og interpellasjoner. Velg område eller statsråd for å snevre inn. Grafer og sammenligninger ligger under Statistikk.',
+      sporsmal: 'Alle spørsmål fra stortingsrepresentantene til regjeringen: skriftlige spørsmål, spørretimen og interpellasjoner. Filtrer på representant, parti, statsråd, område, besvart og tidsrom. Åpne et spørsmål for å lese spørsmål og svar, og finn lignende spørsmål med ett klikk.',
+      ssammendrag: 'Det viktigste som skjer på Stortinget nå: hva som kommer opp i salen, saker med frist for innstilling, høringer og innspillsfrister, nye forslag, siste vedtak og hvor aktiviteten øker. Sammensetningen står øverst.',
+      representanter: 'Alle stortingsrepresentantene. Søk og filtrer på parti, komité, valgdistrikt og verv, sammenlign aktiviteten på et område, eller åpne en profil med verv, bakgrunn, spørsmål, forslag, saksordførerskap og debattinnlegg. Antall er aktivitet, ikke innflytelse.',
+      partier: 'Partiene på Stortinget: seter, ledelse, komitéfordeling, forslag, spørsmål og hvordan de stemmer. Sammenlign partiene på et område. Program, uttalelser, forslag og voteringer holdes adskilt.',
+      horinger: 'Høringene i Stortingets komiteer: åpne innspillsfrister, kommende muntlige høringer, gjennomførte høringer og innspillene. Søk på en organisasjon for å se hvor den har deltatt. Regjeringens høringer ligger under Regjeringen.',
+      adagsorden: 'Hvilke politikkområder som får oppmerksomhet på Stortinget, nå og over tid fra 2009, i antall og som andel av alt.',
+      aaktivitet: 'Hvor mye Stortinget og partiene gjør: saker, forslag, saksordførerskap, spørsmål og behandlingstid, i antall og per representant.',
+      avoteringer: 'Hvordan partiene stemmer, hvem de stemmer med og hvor ofte forslag blir vedtatt eller forkastet.',
+      ahoringer: 'Hvor mange høringer komiteene holder, på hvilke områder, og hvilke organisasjoner som deltar mest.',
+      aregjering: 'Forholdet mellom regjeringen og Stortinget: hvem som spør hvilke statsråder, svartider og utviklingen over tid.',
       spstat: 'Her kan du sammenligne spørsmålene etter parti, representant og område, og se utviklingen over tid.',
-      saker: 'Her kan du følge alle sakene Stortinget behandler og høringene i komiteene, med status, saksordfører og frister.',
+      saker: 'Alle sakene Stortinget behandler, med filtre for komité, sakstype, status, saksordfører og dato. Åpne en sak for saksgangen, innstillingen, vedtaket og voteringene. Her finner du også siste vedtak og anmodningsvedtakene.',
       voteringer: 'Her kan du se hvordan partiene har stemt i sakene i Stortinget, og hvor ofte de stemmer likt med hverandre.',
-      komiteer: 'Her finner du alle Stortingets komiteer: medlemmene, sakene og høringene de har til behandling, og spørsmålene på deres område. Velg en komité for detaljene.',
+      komiteer: 'Alle Stortingets komiteer. Velg en komité for ansvarsområdet, ledelsen og medlemmene, sakene og høringene den har til behandling, tidligere innstillinger og aktiviteten over tid.',
       regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
       etater: 'Her finner du alle departementene. Klikk på et departement for å åpne siden: statsråd og statssekretærer, budsjettet, hva departementet publiserer, spørsmålene til statsråden og omtalen i mediene.',
       vsammendrag: 'De viktigste tallene om velgerne: partibytte, lojalitet, valgdeltakelse, sakene som avgjorde og utviklingen over tid. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB, SSBs statistikkbank og valgresultatene.',
@@ -335,7 +355,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'etater' : 'regjeringen', lokal: 'kommuner' });
   const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -348,9 +368,10 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       .catch((e) => e.message !== '401' && setFeil('Kunne ikke laste data.'));
     const lesHash = () => {
       // Gamle adresser til Velgerne (før den tematiske inndelingen) peker til de nye underfanene
-      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring' };
+      // Gamle adresser til Statistikk i Public Affairs peker til Politisk analyse
+      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer' };
       const [a, b0] = location.hash.slice(1).split('/');
-      const b = b0 && GAMMEL[b0] ? GAMMEL[b0] : b0;
+      const b = b0 && !FORELDER[b0] && GAMMEL[b0] && FORELDER[GAMMEL[b0]] ? GAMMEL[b0] : b0;
       const h = FORELDER[b || a] || FORELDER[a];
       if (h) { setHoved(h); const u = b || (a !== h ? a : ''); if (u && FORELDER[u] === h && u !== h) setUnder((x) => ({ ...x, [h]: u })); }
     };
@@ -415,6 +436,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const aktivFane = FANER_AKTIV.find((f) => f.id === hoved) || FANER_AKTIV[0];
   const aktivUnder: string = aktivFane.under.length ? under[hoved] || aktivFane.under[0].id : '';
   const vis = (id: string) => (aktivFane.under.length ? aktivUnder === id : hoved === id);
+  const pa = sektor === 'pa' && hoved === 'stortinget';
   if (feil) return <div className="laster">{feil}</div>;
   if (!data || !ctx) return <div className="laster"><span className="spinner" /> Laster {S().navn} …</div>;
 
@@ -492,7 +514,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           </div>
         )}
-        {MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && <div className="filterlinje">
+        {MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && hoved === 'stortinget') && <div className="filterlinje">
           <button className="filterknapp innhold" aria-expanded={visFiltre} onClick={() => setVisFiltre(!visFiltre)}>
             Filtre og søk{((filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)) > 0 ? ` (${(filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)} aktive)` : ''} <span aria-hidden>{visFiltre ? '▴' : '▾'}</span>
           </button>
@@ -541,9 +563,9 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('kalender') && <Kalender />}
           {vis('temaer') && <Temaer valgt={tema} setValgt={setTema} />}
           {vis('endringer') && <StoreEndringer />}
-          {vis('sporsmal') && <Sporsmal />}
+          {vis('sporsmal') && (pa ? <LokaltFilter id="sporsmal"><Sporsmal /></LokaltFilter> : <Sporsmal />)}
           {vis('spstat') && <Sporsmal statistikk />}
-          {vis('saker') && <Saker />}
+          {vis('saker') && (pa ? <LokaltFilter id="saker"><SakerVedtak /></LokaltFilter> : <Saker />)}
           {vis('sakstat') && <Saker statistikk />}
           {vis('innspill') && <Innspill />}
           {vis('debatter') && <Debatter />}
@@ -573,7 +595,12 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('kundekort') && (sektor === 'helse' ? <Kundekort /> : <SektorProfil />)}
           {vis('radar') && <Selskapsradar />}
           {vis('lister') && <Overvaking />}
-          {vis('komiteer') && <Komiteer />}
+          {vis('komiteer') && (pa ? <LokaltFilter id="komiteer"><Komiteer /></LokaltFilter> : <Komiteer />)}
+          {vis('ssammendrag') && <LokaltFilter id="ssammendrag"><StortingSammendrag /></LokaltFilter>}
+          {vis('representanter') && <LokaltFilter id="representanter"><Representanter /></LokaltFilter>}
+          {vis('partier') && <LokaltFilter id="partier"><Partier /></LokaltFilter>}
+          {vis('horinger') && <LokaltFilter id="horinger"><Horinger /></LokaltFilter>}
+          {(['adagsorden', 'aaktivitet', 'avoteringer', 'ahoringer', 'aregjering'] as const).map((d) => vis(d) && <LokaltFilter key={d} id="analyse"><PolitiskAnalyse del={d} /></LokaltFilter>)}
           {vis('budsjett') && <Statsbudsjett />}
           {vis('nokkeltall') && <Okonomi />}
           {vis('osammendrag') && <OkSammendrag />}

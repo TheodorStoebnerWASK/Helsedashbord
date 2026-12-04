@@ -46,8 +46,10 @@ export async function hentDebatter(sesjoner, cache, { sth, hent, logg, erHelse, 
           const innlegg = innleggI(m[1], maks);
           const alt = tekstAv(m[1]);
           if (!innlegg.length || !(ministerRx.test(alt) || erHelse(innlegg[0].tekst))) continue;
-          const sporsmal = /«([^»]{10,400})»/.exec(innlegg[0].tekst)?.[1];
-          deler.push({ type: 'spørretime', tittel: sporsmal || innlegg[0].tekst.slice(0, 200), innlegg });
+          // Uten tekst i innleggene (maks = 0) hentes spørsmålet fra hele utsnittet
+          const kilde = maks >= 400 ? innlegg[0].tekst : alt;
+          const sporsmal = /«([^»]{10,400})»/.exec(kilde)?.[1];
+          deler.push({ type: 'spørretime', tittel: sporsmal || kilde.slice(0, 200), innlegg });
         }
         cache[ref.id] = { sesjon, dato: dato ? new Date(Number(dato)).toISOString() : undefined, tittel: ref.tittel, komplett, deler };
         nye++;

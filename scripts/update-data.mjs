@@ -9,6 +9,7 @@ import { lagRegler, regelKlassifiser, kiKlassifiser, hashTekst, finnUndertemaer 
 import { hentVoteringer } from './lib/voteringer.mjs';
 import { hentInnspill } from './lib/innspill.mjs';
 import { hentDebatter } from './lib/debatter.mjs';
+import { hentStortinget } from './lib/stortinget.mjs';
 import { hentNyheter, KILDER as NYHETSKILDER, KILDER_PER_SEKTOR } from './lib/nyheter.mjs';
 import { hentEma, hentNyeMetoder, byggMetoder, hentMoteplan, hentBlaresept } from './lib/access.mjs';
 import { hentSelskaper } from './lib/selskaper.mjs';
@@ -311,7 +312,9 @@ if (ALT) for (const k of kandidater) {
   if (!kat) { if (!taks.kategorier.some((x) => x.id === c.kategori) || c.temaer?.[0] === 'annet') { c.kategori = 'politikk'; c.temaer = ['partier']; } continue; }
   const egne = (c.temaer || []).filter((t) => kategoriAv[t] === kat);
   const forst = egne[0] || HOVEDTEMA[kat];
-  c.temaer = [forst, ...(c.temaer || []).filter((x) => x !== forst && x !== 'annet')].slice(0, 3);
+  // «Partier, valg og regjeringen» slår til på ord som «regjeringen» og «statsråden» i nesten alle spørsmål og saker,
+  // så det brukes ikke som ekstra tema når elementet allerede har et eget politikkområde
+  c.temaer = [forst, ...(c.temaer || []).filter((x) => x !== forst && x !== 'annet' && x !== 'partier')].slice(0, 3);
   c.kategori = kat;
 }
 
@@ -352,16 +355,17 @@ for (const [sakId, { v }] of Object.entries(voteringCache)) {
   const sak = alleSaker.get(sakId);
   if (!sak || !v?.length) continue;
   const h = helseSakId.get(sakId);
-  voteringSaker[sakId] = rens({ tittel: sak.tittel, sesjon: sak.sesjon, komite: sak.komite, helse: h ? true : undefined, kategori: h?.kategori, temaer: h?.temaer });
-  for (const x of v) voteringer.push(rens({ s: Number(sakId), id: x.id, t: x.tid, ty: x.type, tema: x.tema, p: x.p }));
+  voteringSaker[sakId] = rens({ tittel: sak.tittel, sesjon: sak.sesjon, komite: sak.komite, helse: h ? true : undefined, kategori: h?.kategori || (ALT ? paKategori({ data: { komite: sak.komite } }) : undefined), temaer: h?.temaer });
+  for (const x of v) voteringer.push(rens({ s: Number(sakId), id: x.id, t: x.tid, ty: x.type, tema: x.tema, p: x.p, v: x.vedtatt ? 1 : 0 }));
 }
 logg(`Voteringer: ${voteringer.length} personlige voteringer i ${Object.keys(voteringSaker).length} saker (${Object.values(voteringSaker).filter((s) => s.helse).length} helsesaker)`);
 
 // ---------- Høringsinnspill og muntlige deltakere ----------
 const innspillFil = DATA + 'innspill.json';
 const innspill = await lesJson(innspillFil, {});
-if (!ALT) try {
-  const n = await hentInnspill(elementer.filter((e) => e.type === 'horing'), innspill, { sth: sthRask, logg });
+// WA Public Affairs tar med alle høringer, men bare et kort utdrag av hvert innspill (filen blir ellers for stor)
+try {
+  const n = await hentInnspill(elementer.filter((e) => e.type === 'horing'), innspill, { sth: sthRask, logg, utdrag: ALT ? 240 : 900 });
   logg(`Innspill: ${n} høringer oppdatert, ${Object.values(innspill).reduce((a, h) => a + h.innspill.length, 0)} skriftlige innspill totalt`);
 } catch (e) {
   logg(`ADVARSEL: innspill feilet (${e.message})`);
@@ -371,8 +375,11 @@ await writeFile(innspillFil, JSON.stringify(innspill));
 // ---------- Debatter i salen (referater) ----------
 const debattFil = DATA + 'debatter.json';
 const debatter = await lesJson(debattFil, {});
-if (!ALT) try {
-  const n = await hentDebatter(sesjoner, debatter, {
+// WA Public Affairs: alle debatter, men uten tekst (bare hvem, når, type og lengde), for aktiviteten per representant
+try {
+  const n = await hentDebatter(sesjoner, debatter, ALT ? {
+    sth, hent, logg, erHelse: () => true, erHelseSak: () => true, ministerRx: /./, maks: 0,
+  } : {
     sth, hent, logg,
     erHelse: (tekst) => regler.helse.test(tekst || ''),
     erHelseSak: (id) => !!id && helseSakId.has(String(id)),
@@ -589,6 +596,15 @@ if (ALT) {
     try { await writeFile(DATA + fil, JSON.stringify(await fn())); }
     catch (e) { logg(`ADVARSEL: ${fil} feilet (${e.message})`); }
   }
+}
+if (ALT) {
+  try {
+    const st = await hentStortinget({
+      sth, logg, personer, alleSesjoner: sesjonData.sesjoner_liste.map((x) => x.id), innevaerende,
+      katFor: (d) => paKategori({ data: d }), gammel: await lesJson(DATA + 'stortinget.json', {}),
+    });
+    await writeFile(DATA + 'stortinget.json', JSON.stringify(st));
+  } catch (e) { logg(`ADVARSEL: stortinget.json feilet (${e.message})`); }
 }
 const ut = {
   meta: {

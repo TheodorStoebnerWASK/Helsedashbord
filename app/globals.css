@@ -1107,3 +1107,67 @@ tr.rad-uthevet td { background: color-mix(in srgb, #3D99C7 14%, transparent); fo
   .salgskort-nr { display: none; }
   .tidsmerke { order: 3; }
 }
+
+/* ---------- Stortinget (WA Public Affairs): lokale filtre, profiler, saker ---------- */
+.st-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-4); padding: var(--space-3) 0 var(--space-4); border-bottom: 1px solid var(--border-hairline); margin-bottom: var(--space-4); }
+.st-filter .velger { display: flex; flex-direction: column; gap: 4px; }
+.st-filter select, .st-filter input { font: var(--type-body-sm); padding: 7px 10px; border: 1px solid var(--border-hairline); background: var(--surface-card, #fff); color: inherit; max-width: 100%; }
+.st-sok { flex: 1 1 260px; }
+.st-sok input { width: 100%; }
+.st-filter-flere { border-bottom: none; padding-top: 0; margin-top: calc(-1 * var(--space-2)); background: transparent; }
+.knapp.aktiv { border-color: var(--text-primary, #0A0A0A); color: var(--text-primary, #0A0A0A); }
+.st-aktive { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: calc(-1 * var(--space-2)) 0 var(--space-4); }
+.st-aktive .eyebrow { margin-right: 4px; }
+.st-chip { font: var(--type-body-sm); font-size: 12px; padding: 3px 10px; border: 1px solid var(--border-strong); background: var(--surface-card, #fff); border-radius: 999px; cursor: pointer; color: inherit; }
+.st-chip:hover { background: var(--surface-page); }
+.element-handlinger { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 6px 0 0; font-size: 13px; }
+.sp-svar { margin: var(--space-3) 0 0; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--border-strong); background: var(--surface-page); font: var(--type-body-sm); }
+.sp-svar h4 { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: 11px; margin: var(--space-3) 0 4px; color: var(--text-secondary); }
+.sp-svar h4:first-child { margin-top: 0; }
+.sp-svar p { margin: 0 0 8px; white-space: pre-line; }
+.sp-snarveier { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-3) 0 0; }
+.rep-tabell td { vertical-align: top; }
+.rep-tabell td:first-child { width: 28px; }
+.komite-verv { display: inline-block; font-size: 12px; margin: 0 8px 2px 0; color: var(--text-secondary); }
+.rep-hode { display: flex; gap: var(--space-5); align-items: flex-start; margin: var(--space-4) 0 var(--space-5); }
+.rep-hode img { width: 120px; height: auto; flex: none; object-fit: cover; }
+.rep-hode h2 { margin: 0 0 6px; }
+.rep-hode p { margin: 0 0 6px; }
+.medlemsliste.ledelse li { gap: var(--space-3); }
+.rolle-etikett { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: 10px; color: var(--text-secondary); min-width: 110px; }
+.parti-rutenett { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.parti-kort { border-top: 4px solid var(--pf); }
+.parti-kort-hode { display: flex; align-items: center; gap: var(--space-2); }
+.parti-kort-tall { font: var(--type-display-3, 600 28px/1.1 "Source Serif 4", serif); }
+.parti-kort-tall small { font: var(--type-body-sm); color: var(--text-muted); }
+.sak-tidslinje { list-style: none; margin: 0; padding: 0 0 0 var(--space-4); border-left: 2px solid var(--border-strong); }
+.sak-tidslinje li { position: relative; padding: 6px 0; font: var(--type-body-sm); }
+.sak-tidslinje li::before { content: ''; position: absolute; left: calc(-1 * var(--space-4) - 6px); top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-primary, #0A0A0A); }
+.sak-tidslinje li.fremtid { color: var(--text-muted); }
+.sak-tidslinje li.fremtid::before { background: var(--surface-card, #fff); border: 2px solid var(--border-strong); width: 6px; height: 6px; }
+.sak-tidslinje time { display: inline-block; min-width: 96px; color: var(--text-secondary); }
+.sak-fakta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: baseline; font: var(--type-body-sm); margin: 0 0 var(--space-4); }
+.merke-anmodning { font: var(--type-label); font-size: 11px; text-transform: uppercase; letter-spacing: var(--tracking-wide); background: #FFF3D6; color: #7A5A00; padding: 2px 8px; }
+.sak-tekst { white-space: pre-line; font: var(--type-body); max-width: 75ch; }
+.vedtak-liste { list-style: none; margin: 0; padding: 0; }
+.vedtak-liste > li { padding: var(--space-3) 0; border-bottom: 1px solid var(--border-hairline); }
+.vedtak-liste p { margin: 0 0 6px; }
+.vot-tabell td, .vot-tabell th { font-size: 12px; }
+.vot-for { color: #2F7A45; font-weight: 600; }
+.vot-mot { color: #B4321F; font-weight: 600; }
+time.haster { color: #B4321F; font-weight: 600; }
+.laster.liten { padding: var(--space-3) 0; min-height: 0; font-size: 13px; justify-content: flex-start; }
+.st-sammensetning { position: relative; display: flex; height: 28px; gap: 1px; margin: var(--space-2) 0; }
+.st-sammensetning .partistolpe { font-size: 11px; line-height: 28px; text-align: center; white-space: nowrap; overflow: hidden; }
+.flertall-linje { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text-primary, #0A0A0A); }
+.salen-dag h4 { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: 11px; margin: var(--space-3) 0 4px; }
+.salen-dag:first-child h4 { margin-top: 0; }
+.opp { color: #2F7A45; font-weight: 600; }
+.ned { color: #B4321F; font-weight: 600; }
+@media (max-width: 640px) {
+  .st-filter .velger { flex: 1 1 100%; }
+  .st-filter select { width: 100%; }
+  .rep-hode { flex-direction: column; }
+  .rep-tabell { display: block; overflow-x: auto; }
+  .rolle-etikett { min-width: 0; }
+}

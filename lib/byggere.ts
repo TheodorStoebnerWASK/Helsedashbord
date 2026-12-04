@@ -45,7 +45,8 @@ export function perRepresentant(liste: Element[], c: Ctx, o: { tittel: string; u
 }
 
 export function perTema(liste: Element[], c: Ctx, o: { tittel: string; undertittel?: string; id: string; topp?: number; kunHovedtema?: boolean }): GrafSpec {
-  const m = telle(liste, (e) => (o.kunHovedtema ? e.temaer[0] : e.temaer));
+  // «Partier, valg og regjeringer» ble tidligere satt som sidetema på nesten alle spørsmål; tell det bare der det er hovedområdet
+  const m = telle(liste, (e) => (o.kunHovedtema ? e.temaer[0] : e.temaer.filter((t) => t !== 'partier' || e.kategori === 'politikk')));
   m.delete('annet');
   const topp = [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, o.topp ?? 15);
   const temaKat = Object.fromEntries(c.data.taksonomi.temaer.map((t) => [t.id, t.kategori]));

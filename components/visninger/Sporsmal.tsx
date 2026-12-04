@@ -1,7 +1,7 @@
 'use client';
 import { useHusk } from '../husk';
 import { S } from '@/lib/sektor';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useData, Seksjon, ElementListe, Chips, Segment } from '../felles';
 import { Graf } from '../Graf';
 import { perParti, perRepresentant, perTema, sammenlignOverTid, sammenlignPerSesjon, type Enhet } from '@/lib/byggere';
@@ -28,14 +28,33 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
   const komiteKat = (data.taksonomi.kategorier as { id: string; navn: string; komite?: string }[]).filter((k) => k.komite);
   const [komite, setKomite] = useHusk('sp.komite', '');
   const [sortering, setSortering] = useState<'dato' | 'komite'>('dato');
+  // WA Public Affairs: flere filtre (representant, statsråd, besvart, tidsrom og tema)
+  const [rep, setRep] = useState('');
+  const [statsrad, setStatsrad] = useState('');
+  const [besvart, setBesvart] = useState<'' | 'ja' | 'nei'>('');
+  const [fraDato, setFraDato] = useState('');
+  const [tilDato, setTilDato] = useState('');
+  const [tema, setTema] = useState('');
+  useEffect(() => {
+    // «Flere fra samme representant» og «samme tema» fra spørsmålsvisningen
+    const f = (ev: Event) => { const d = (ev as CustomEvent<{ fra?: string; tema?: string }>).detail; if (d.fra) setRep(d.fra); if (d.tema) setTema(d.tema); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    window.addEventListener('sp-filter', f);
+    return () => window.removeEventListener('sp-filter', f);
+  }, []);
 
   const liste = useMemo(() => filtrert.filter((e) =>
     SPORSMAL_TYPER.includes(e.type) && typer.includes(e.type) &&
     (andre || e.direkte) &&
     (!kunKomite || (e.fra && data.komite.medlemmer.includes(e.fra))) &&
     (!partier.length || (e.fra && partier.includes(data.personer[e.fra]?.parti || ''))) &&
-    (!komite || e.kategori === komite)
-  ), [filtrert, typer, kunKomite, andre, partier, data, komite]);
+    (!komite || e.kategori === komite) &&
+    (!rep || e.fra === rep) && (!statsrad || e.til === statsrad) && (!besvart || (besvart === 'ja') === !!e.besvartDato) &&
+    (!fraDato || (e.dato || '') >= fraDato) && (!tilDato || (e.dato || '').slice(0, 10) <= tilDato) && (!tema || e.temaer.includes(tema))
+  ), [filtrert, typer, kunKomite, andre, partier, data, komite, rep, statsrad, besvart, fraDato, tilDato, tema]);
+  const spAlle = useMemo(() => filtrert.filter((e) => SPORSMAL_TYPER.includes(e.type)), [filtrert]);
+  const repValg = useMemo(() => [...new Set(spAlle.map((e) => e.fra).filter(Boolean) as string[])].sort((a, b) => (data.personer[a]?.navn || '').localeCompare(data.personer[b]?.navn || '', 'nb')), [spAlle, data]);
+  const statsradValg = useMemo(() => [...new Set(spAlle.map((e) => e.til).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'nb')), [spAlle]);
+  const ekstra = [rep, statsrad, besvart, fraDato, tilDato, tema].filter(Boolean).length;
 
   const utvalg = [
     typer.length < 3 ? typer.map((t) => TYPE_NAVN[t]).join(', ') : 'Skriftlige spørsmål, spørretimen og interpellasjoner',
@@ -67,6 +86,23 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
         {erPa && !statistikk && <Segment etikett="Sorter" verdi={sortering} sett={setSortering} valg={[{ id: 'dato', navn: 'Nyeste først' }, { id: 'komite', navn: 'Etter komité' }]} />}
         <div className="chips-med-etikett"><span className="eyebrow">Parti</span><Chips valg={PARTI_REKKEFOLGE.map((p) => ({ id: p, navn: partiKort(p) }))} valgt={partier} sett={setPartier} farge={partiFarge} /></div>
       </div>
+      {erPa && (
+        <div className="st-filter">
+          <label className="velger"><span className="eyebrow">Representant</span>
+            <select value={rep} onChange={(e) => setRep(e.target.value)}><option value="">Alle</option>{repValg.map((id) => <option key={id} value={id}>{data.personer[id]?.navn} ({partiKort(data.personer[id]?.parti)})</option>)}</select>
+          </label>
+          <label className="velger"><span className="eyebrow">Statsråd</span>
+            <select value={statsrad} onChange={(e) => setStatsrad(e.target.value)}><option value="">Alle</option>{statsradValg.map((t) => <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>)}</select>
+          </label>
+          <label className="velger"><span className="eyebrow">Besvart</span>
+            <select value={besvart} onChange={(e) => setBesvart(e.target.value as '' | 'ja' | 'nei')}><option value="">Alle</option><option value="ja">Besvart</option><option value="nei">Ubesvart</option></select>
+          </label>
+          <label className="velger"><span className="eyebrow">Stilt fra</span><input type="date" value={fraDato} onChange={(e) => setFraDato(e.target.value)} /></label>
+          <label className="velger"><span className="eyebrow">til</span><input type="date" value={tilDato} onChange={(e) => setTilDato(e.target.value)} /></label>
+          {tema && <button className="st-chip" onClick={() => setTema('')}>Tema: {c.temaNavn(tema)} ×</button>}
+          {ekstra > 0 && <button className="knapp knapp--stille" onClick={() => { setRep(''); setStatsrad(''); setBesvart(''); setFraDato(''); setTilDato(''); setTema(''); }}>Nullstill ({ekstra})</button>}
+        </div>
+      )}
       <p className="dempet liten-tekst">{liste.length} spørsmål i utvalget</p>
 
       {statistikk ? <>

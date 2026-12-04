@@ -15,7 +15,10 @@ const dager = (a?: string, b?: string) => (a && b ? (new Date(b).getTime() - new
 const kortKomite = (n: string) => n.replace(/^(Stortingets )?/, '').replace(/komiteen$/, '').replace(/-$/, '');
 const statsrad = (til?: string) => (til || '').replace(/^(statsråd|statsminister)\s*/i, (m) => m).trim();
 
-export function PaStatistikk() {
+export type StatDel = 'alle' | 'dagsorden' | 'aktivitet' | 'regjering';
+
+export function PaStatistikk({ del = 'alle' }: { del?: StatDel } = {}) {
+  const vis = (...d: StatDel[]) => del === 'alle' || d.includes(del);
   const c = useData();
   const { data, filtrert } = c;
   const [type, setType] = useState<'skriftlig' | 'alle'>('skriftlig');
@@ -110,19 +113,19 @@ export function PaStatistikk() {
       <div className="lokale-filtre">
         <Segment etikett="Spørsmål" verdi={type} sett={setType} valg={[{ id: 'skriftlig', navn: 'Skriftlige spørsmål' }, { id: 'alle', navn: 'Alle spørsmål' }]} />
       </div>
-      <div className="stats kompakt">
+      {vis('regjering', 'aktivitet') && <div className="stats kompakt">
         <Stat tall={sp.length.toLocaleString('nb-NO')} etikett={etikett.toLowerCase()} hint="i valgt periode" />
         <Stat tall={snittSvar ? `${snittSvar.toLocaleString('nb-NO', { maximumFractionDigits: 1 })} d` : '–'} etikett="gjennomsnittlig svartid" hint="skriftlige spørsmål" />
         <Stat tall={ubesvart} etikett="skriftlige spørsmål venter på svar" />
         <Stat tall={saker.length} etikett="saker i Stortinget" hint={`${saker.filter((e) => e.status === 'Til behandling').length} til behandling`} />
         <Stat tall={horinger.length} etikett="høringer i komiteene" />
-      </div>
-      <Graf spec={perMnd} hoyde={340} />
-      <div className="rutenett-2">
+      </div>}
+      {vis('dagsorden') && <Graf spec={perMnd} hoyde={340} />}
+      {vis('aktivitet') && <div className="rutenett-2">
         <Graf spec={regOpp} />
         <Graf spec={perPartiSete} />
-      </div>
-      <Seksjon tittel={`${etikett} etter parti og komitéområde`}>
+      </div>}
+      {vis('dagsorden') && <Seksjon tittel={`${etikett} etter parti og komitéområde`}>
         <div className="tabell-rull">
           <table className="pa-tabell kryss">
             <thead><tr><th>Parti</th>{komiteKat.map((k) => <th key={k.id} title={data.komiteNavn[k.komite!]}>{kortKomite(data.komiteNavn[k.komite!] || k.navn)}</th>)}<th>Sum</th></tr></thead>
@@ -138,19 +141,19 @@ export function PaStatistikk() {
           </table>
         </div>
         <p className="dempet liten-tekst">Mørkere farge betyr flere spørsmål. Spørsmålene får området til statsråden de er stilt til.</p>
-      </Seksjon>
-      <div className="rutenett-2">
+      </Seksjon>}
+      {vis('regjering') && <div className="rutenett-2">
         <Graf spec={tilStatsrad} />
         <Graf spec={svarPerStatsrad} />
-      </div>
-      <div className="rutenett-2">
+      </div>}
+      {vis('aktivitet') && <div className="rutenett-2">
         <Graf spec={mestAktive} />
         <Graf spec={representanterPerParti} />
-      </div>
-      <div className="rutenett-2">
+      </div>}
+      {vis('aktivitet') && <div className="rutenett-2">
         <Graf spec={sakerPerKomite} />
         <Graf spec={sakstyper} />
-      </div>
+      </div>}
     </>
   );
 }
