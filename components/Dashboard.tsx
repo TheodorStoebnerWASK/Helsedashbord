@@ -41,7 +41,7 @@ import { Okonomi } from './visninger/pa/Okonomi';
 import { Malinger } from './visninger/pa/Malinger';
 import { Lokalpolitikk } from './visninger/pa/Lokalpolitikk';
 import { PaStatistikk } from './visninger/pa/Statistikk';
-import { PaVelgere } from './visninger/pa/Velgere';
+import { Velgerne } from './visninger/pa/velgere/Seksjoner';
 import { Departementer } from './visninger/pa/Departementer';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
@@ -117,9 +117,12 @@ const FANER_PA = [
   ] },
   { id: 'malinger', navn: 'Målinger', under: [] },
   { id: 'velgere', navn: 'Velgerne', under: [
-    { id: 'velg25', navn: 'Stortingsvalget 2025' },
-    { id: 'velg23', navn: 'Lokalvalget 2023' },
-    { id: 'velgtid', navn: 'Over tid' },
+    { id: 'vsammendrag', navn: 'Sammendrag' },
+    { id: 'vvandring', navn: 'Velgervandringer' },
+    { id: 'vprofil', navn: 'Velgerprofiler' },
+    { id: 'vsaker', navn: 'Saker og sakseierskap' },
+    { id: 'vholdning', navn: 'Holdninger og tillit' },
+    { id: 'vhistorikk', navn: 'Valghistorikk' },
   ] },
   { id: 'lokal', navn: 'Lokalpolitikk', under: [
     { id: 'kommuner', navn: 'Kommunene' },
@@ -229,15 +232,18 @@ const introSektor = (): Record<string, string> => {
       komiteer: 'Her finner du alle Stortingets komiteer: medlemmene, sakene og høringene de har til behandling, og spørsmålene på deres område. Velg en komité for detaljene.',
       regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
       etater: 'Her finner du alle departementene. Klikk på et departement for å åpne siden: statsråd og statssekretærer, budsjettet, hva departementet publiserer, spørsmålene til statsråden og omtalen i mediene.',
-      velg25: 'Stortingsvalget 2025: hvordan velgerne beveget seg mellom partiene fra 2021, hvor hvert partis velgere gikk og kom fra, og sakene som avgjorde. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB.',
-      velg23: 'Kommune- og fylkestingsvalget 2023: viktigste saker, valgdeltakelse, lojalitet, stemmedeling og velgerstrømmene fra 2019.',
-      velgtid: 'Lange linjer: netto vinning og tap ved hvert valg siden 1989, partibytte over tid og sakene som har avgjort valgene siden 2005.',
+      vsammendrag: 'De viktigste tallene om velgerne: partibytte, lojalitet, valgdeltakelse, sakene som avgjorde og utviklingen over tid. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB, SSBs statistikkbank og valgresultatene.',
+      vvandring: 'Hvordan velgerne beveget seg mellom partiene: velgerstrømmer, hvor hvert partis velgere kom fra og gikk, netto vinning og tap siden 1989, lojalitet, mobilisering av hjemmesittere, når velgerne bestemte seg og taktisk stemmegivning. Velg stortingsvalg eller lokalvalg.',
+      vprofil: 'Hvem stemmer hva: partivalg etter kjønn, alder, utdanning, inntekt, arbeid, sektor, yrke og innvandringsbakgrunn. Se hva en gruppe stemmer, et partis oppslutning over tid eller sammenlign to valg.',
+      vsaker: 'Sakene velgerne stemmer på og partiene som eier dem. Velg et politikkområde for å se viktighet over tid, viktighet etter parti, sakseierskap, medienes dagsorden og hva velgerne mener på området.',
+      vholdning: 'Velgernes holdninger og tillit: venstre-høyre, skillelinjer og polarisering, tillit til Stortinget, regjeringen, partiene og politikerne, regjeringspreferanser, politisk interesse og mediebruk.',
+      vhistorikk: 'Valgresultater fra 1945: oppslutning, mandater og blokker, valgdeltakelse, resultater per fylke og forskjellen mellom storting, fylke og kommune. Velg valgtype, periode og partier.',
       pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
       nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Velg kilder og tidsrom, eller søk i nyhetene.',
       kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
       nokkeltall: 'Nøkkeltall for norsk økonomi: prisvekst, styringsrenten, BNP, arbeidsledighet, sysselsetting og kronekursen. Tallene hentes fra SSB og Norges Bank ved hver oppdatering.',
       budsjett: 'Her kan du følge statsbudsjettet: budsjettsakene i Stortinget og hvor de står i behandlingen, budsjettkalenderen, bevilgningene per departement og statens inntekter og utgifter måned for måned.',
-      malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Lag grafer av gjennomsnittet, av enkeltmålinger eller av ett byrå. Dataene oppdateres hver dag.',
+      malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Nå viser snittet, endringene og mandatene i dag; Over tid viser utviklingen med valg, regjeringsskifter og andre hendelser, blokkene og valgkampene; Byråer viser forskjellene mellom byråene og hvor godt målingene traff valgresultatet. Dataene oppdateres hver dag.',
       kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, de valgte representantene og lokale målinger.',
       fylker: 'Her ser du fylkestingene etter valget i 2023: største parti, fylkesordfører og fordelingen av representantene. Klikk på et fylke for detaljene, de valgte representantene og lokale målinger.',
     } : {}),
@@ -296,7 +302,10 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       .then(setData)
       .catch((e) => e.message !== '401' && setFeil('Kunne ikke laste data.'));
     const lesHash = () => {
-      const [a, b] = location.hash.slice(1).split('/');
+      // Gamle adresser til Velgerne (før den tematiske inndelingen) peker til de nye underfanene
+      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring' };
+      const [a, b0] = location.hash.slice(1).split('/');
+      const b = b0 && GAMMEL[b0] ? GAMMEL[b0] : b0;
       const h = FORELDER[b || a] || FORELDER[a];
       if (h) { setHoved(h); const u = b || (a !== h ? a : ''); if (u && FORELDER[u] === h && u !== h) setUnder((x) => ({ ...x, [h]: u })); }
     };
@@ -499,9 +508,12 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && (sektor === 'pa' ? <Departementer /> : <Etater />)}
           {vis('pastat') && <PaStatistikk />}
-          {vis('velg25') && <PaVelgere del="2025" />}
-          {vis('velg23') && <PaVelgere del="2023" />}
-          {vis('velgtid') && <PaVelgere del="tid" />}
+          {vis('vsammendrag') && <Velgerne fane="sammendrag" />}
+          {vis('vvandring') && <Velgerne fane="vandring" />}
+          {vis('vprofil') && <Velgerne fane="profil" />}
+          {vis('vsaker') && <Velgerne fane="saker" />}
+          {vis('vholdning') && <Velgerne fane="holdning" />}
+          {vis('vhistorikk') && <Velgerne fane="historikk" />}
           {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
           {(hoved === 'marked' && ['lopet', 'beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}

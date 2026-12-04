@@ -2,12 +2,12 @@
 import { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
 import { BarChart, LineChart } from 'echarts/charts';
-import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components';
+import { GridComponent, TooltipComponent, LegendComponent, MarkLineComponent, MarkAreaComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { lagEchartsOpsjon, kopierBilde, lastNed, lagPowerPoint, lagPresentasjonsPng, filnavn, DATATYPE_NAVN, type GrafSpec } from '@/lib/graf';
 import { useSamling } from './Samling';
 
-echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer]);
+echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, MarkLineComponent, MarkAreaComponent, CanvasRenderer]);
 
 export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: number; kontroller?: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);

@@ -991,3 +991,21 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .datatype-egen { color: #B5651D; }
 .datatype-registerdata, .datatype-medieanalyse { color: #7D7A74; }
 .graf-fot { display: block; margin-top: var(--space-2); font: var(--type-body-sm); font-size: 12px; color: var(--text-muted, #7D7A74); line-height: 1.5; }
+
+/* Velgerne og Målinger: filtre, metodebokser og oversiktstabell */
+.datatype-registerdata { color: #7D7A74; }
+.datatype-medieanalyse { color: #C2185B; }
+.velger-filter { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: center; margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); background: var(--surface-card); border: 1px solid var(--border-hairline); }
+.velger-etikett { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font: var(--type-body-sm); font-size: 13px; color: var(--text-secondary); }
+.velger-bred select { max-width: min(560px, 100%); }
+.graf-kontroller { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+.metodeboks { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4); border: 1px solid var(--border-hairline); background: var(--surface-card); font: var(--type-body-sm); }
+.metodeboks summary { cursor: pointer; font-weight: 500; }
+.metodeboks p, .metodeboks ul { margin: var(--space-2) 0 0; }
+.metodeboks.liten { margin-top: calc(-1 * var(--space-4)); border-top: 0; font-size: 12.5px; }
+.ingress-liten { font: var(--type-body-sm); color: var(--text-secondary); margin: 0 0 var(--space-4); }
+.partioversikt td.opp { color: #2E9E6E; } .partioversikt td.ned { color: #E5402A; }
+.tall-tabell td.opp { color: #2E9E6E; } .tall-tabell td.ned { color: #E5402A; }
+tr.rad-uthevet td { background: color-mix(in srgb, #3D99C7 14%, transparent); font-weight: 500; }
+.malingvisning { margin: 0 0 var(--space-4); }
+.funn-liste .datatype { margin: 0 6px 0 0; vertical-align: middle; }

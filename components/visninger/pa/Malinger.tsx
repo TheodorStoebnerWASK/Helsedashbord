@@ -14,13 +14,14 @@ import { PopKommentarer, type PopKommentar } from './PopKommentarer';
 import type { GrafSpec } from '@/lib/graf';
 import { FONT, WA } from '@/lib/graf';
 import { farge, partiKortNavn, partiId } from '@/lib/paParti';
+import { Partioversikt, SnittMedHendelser, BlokkerOgRegjering, Sperregrensen, MandatMetode, Byraer, Valgkamper, MalingMotResultat } from './MalingAnalyse';
 
 echarts.use([ScatterChart, LineChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, CanvasRenderer]);
 
-interface Maling { d: string; b: string; o?: string; p: Record<string, number | null>; m: Record<string, number | null> }
+export interface Maling { d: string; b: string; o?: string; p: Record<string, number | null>; m: Record<string, number | null> }
 interface Lokal { navn: string; partier: string[]; malinger: Maling[] }
 interface UkeSnitt { uke: string; p: Record<string, number | null>; m: Record<string, number | null> }
-interface MalingData {
+export interface MalingData {
   oppdatert: string; kilde: string; partier: string[]; malinger: Maling[];
   snitt: { mnd: string; p: Record<string, number | null>; m: Record<string, number | null> }[]; valg: Record<string, Record<string, number>>;
   kommentarer?: PopKommentar[];
@@ -130,6 +131,7 @@ function Stortinget({ d }: { d: MalingData }) {
   const storst = [...partier].sort((a, b) => (siste.p[b] || 0) - (siste.p[a] || 0))[0];
   const endring = forrige ? (siste.p[storst] || 0) - (forrige.p[storst] || 0) : 0;
 
+  const [visning, setVisning] = useState<'oversikt' | 'tid' | 'byra' | 'alle'>('oversikt');
   return (
     <>
       <div className="stats kompakt">
@@ -139,14 +141,36 @@ function Stortinget({ d }: { d: MalingData }) {
         <Stat tall={d.malinger.filter((m) => m.d >= `${siste.mnd}-01`).length} etikett={`målinger i ${mndNavn(siste.mnd)}`} />
         <Stat tall={d.malinger.length.toLocaleString('nb-NO')} etikett="målinger i alt" hint={`siden ${dato(d.malinger[0]?.d || '2008-01-01')}`} />
       </div>
-      <SnittGraf d={d} partier={partier} />
-      <div className="rutenett-2">
-        <Graf spec={motValg} />
-        <Graf spec={mandater} />
+      <div className="lokale-filtre malingvisning">
+        <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[
+          { id: 'oversikt', navn: 'Nå' }, { id: 'tid', navn: 'Over tid' }, { id: 'byra', navn: 'Byråer og treffsikkerhet' }, { id: 'alle', navn: 'Alle målinger' },
+        ]} />
       </div>
-      <BlokkGraf d={d} partier={partier} />
-      <Enkeltmalinger malinger={d.malinger.filter((m) => m.d >= fraDatoFor(d, enkeltPeriode))} partier={partier} tittel="Stortingsvalg" periode={<PeriodeVelger periode={enkeltPeriode} sett={setEnkeltPeriode} />} />
-      <MalingTabell malinger={d.malinger} partier={d.partier} valg2025={d.valg?.['2025']} />
+      {visning === 'oversikt' && <>
+        <p className="dempet ingress-liten">Siste månedssnitt, endringer og mandater. Månedssnittet er gjennomsnittet av alle nasjonale stortingsmålinger publisert i måneden.</p>
+        <Partioversikt d={d} partier={partier} />
+        <SnittGraf d={d} partier={partier} />
+        <div className="rutenett-2">
+          <Graf spec={motValg} />
+          <Graf spec={mandater} />
+        </div>
+        <MandatMetode />
+        <BlokkGraf d={d} partier={partier} />
+      </>}
+      {visning === 'tid' && <>
+        <p className="dempet ingress-liten">Utviklingen siden 2008 med valg, regjeringsskifter og andre hendelser langs tidsaksen, blokkene og regjeringspartiene, partiene rundt sperregrensen og valgkampene lagt oppå hverandre.</p>
+        <SnittMedHendelser d={d} partier={partier} />
+        <BlokkerOgRegjering d={d} partier={partier} />
+        <Sperregrensen d={d} partier={partier} />
+        <Valgkamper d={d} partier={partier} />
+      </>}
+      {visning === 'byra' && <>
+        <p className="dempet ingress-liten">Enkeltmålinger fra hvert byrå, hvor mye byråene avviker fra snittet, og hvor godt de siste målingene traff valgresultatet.</p>
+        <Enkeltmalinger malinger={d.malinger.filter((m) => m.d >= fraDatoFor(d, enkeltPeriode))} partier={partier} tittel="Stortingsvalg" periode={<PeriodeVelger periode={enkeltPeriode} sett={setEnkeltPeriode} />} />
+        <Byraer d={d} partier={partier} />
+        <MalingMotResultat d={d} partier={partier} />
+      </>}
+      {visning === 'alle' && <MalingTabell malinger={d.malinger} partier={d.partier} valg2025={d.valg?.['2025']} />}
     </>
   );
 }

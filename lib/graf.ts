@@ -29,6 +29,12 @@ export interface GrafSpec {
   merknad?: string;
   /** Vis tall med én desimal (f.eks. 26,3 %) */
   desimaler?: number;
+  /** Loddrette markeringer på kategoriaksen (hendelser), bare i linjegrafer */
+  markeringer?: { kategori: string; tekst: string }[];
+  /** Vannrette referanselinjer (f.eks. sperregrensen eller flertall) */
+  referanselinjer?: { verdi: number; tekst: string }[];
+  /** Skyggelagte perioder på kategoriaksen (f.eks. regjeringsperioder) */
+  omrader?: { fra: string; til: string; tekst: string; farge?: string }[];
 }
 
 export type Datatype = 'valgresultat' | 'maling' | 'valgundersokelse' | 'panel' | 'registerdata' | 'medieanalyse' | 'egen';
@@ -135,6 +141,35 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
     yAxis: liggende ? katAkse : verdiAkse,
     series: spec.serier.map((s, si) => {
       const sisteStabel = si === spec.serier.length - 1;
+      // Hendelser, referanselinjer og perioder legges på første serie
+      const ekstra = si !== 0 ? {} : {
+        ...(spec.markeringer?.length || spec.referanselinjer?.length ? {
+          markLine: {
+            silent: false, symbol: 'none', animation: false,
+            data: [
+              ...(spec.markeringer || []).filter((m) => spec.kategorier.includes(m.kategori)).map((m) => ({
+                [liggende ? 'yAxis' : 'xAxis']: m.kategori, name: m.tekst,
+                lineStyle: { color: WA.muted, type: [4, 3], width: 1 },
+                label: { show: true, formatter: m.tekst, position: 'insideEndTop', color: WA.ink2, fontFamily: FONT, fontSize: 10, rotate: 90 },
+              })),
+              ...(spec.referanselinjer || []).map((r) => ({
+                [liggende ? 'xAxis' : 'yAxis']: r.verdi, name: r.tekst,
+                lineStyle: { color: WA.red, type: [6, 4], width: 1.2 },
+                label: { show: true, formatter: r.tekst, position: 'insideEndTop', color: WA.red, fontFamily: FONT, fontSize: 11 },
+              })),
+            ],
+          },
+        } : {}),
+        ...(spec.omrader?.length ? {
+          markArea: {
+            silent: true,
+            data: spec.omrader.filter((o) => spec.kategorier.includes(o.fra) || spec.kategorier.includes(o.til)).map((o) => [
+              { [liggende ? 'yAxis' : 'xAxis']: spec.kategorier.includes(o.fra) ? o.fra : spec.kategorier[0], name: o.tekst, itemStyle: { color: o.farge || 'rgba(10,10,10,0.04)' }, label: { color: WA.muted, fontFamily: FONT, fontSize: 10, position: 'insideTop' } },
+              { [liggende ? 'yAxis' : 'xAxis']: spec.kategorier.includes(o.til) ? o.til : spec.kategorier[spec.kategorier.length - 1] },
+            ]),
+          },
+        } : {}),
+      };
       const radius = spec.stablet && !sisteStabel ? 0 : liggende ? [0, 3, 3, 0] : [3, 3, 0, 0];
       if (linje) {
         const farge = /^#[0-9a-f]{6}$/i.test(s.farge || '') ? s.farge! : WA.blue;
@@ -145,6 +180,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
           areaStyle: flere ? undefined : { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: farge + '33' }, { offset: 1, color: farge + '00' }] } },
           emphasis: { focus: 'series' },
           endLabel: flere && spec.serier.length <= 4 ? { show: true, formatter: '{a}', color: WA.ink2, fontFamily: FONT, fontSize: 11 } : undefined,
+          ...ekstra,
         };
       }
       return {
@@ -154,6 +190,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
         itemStyle: spec.stablet ? { borderColor: '#fff', borderWidth: 1 } : undefined,
         label: visVerdier ? { show: true, position: liggende ? 'right' : 'top', distance: 6, color: WA.ink, fontFamily: FONT, fontSize: 12, fontWeight: 500, formatter: (p: { value: number | null }) => (p.value == null ? '' : spec.desimaler ? p.value.toLocaleString('nb-NO', { minimumFractionDigits: spec.desimaler, maximumFractionDigits: spec.desimaler }) : tall(p.value)) } : undefined,
         emphasis: { focus: flere ? 'series' : 'none', itemStyle: { opacity: 0.85 } },
+        ...ekstra,
       };
     }) as EChartsOption['series'],
   };

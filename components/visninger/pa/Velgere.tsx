@@ -83,7 +83,15 @@ function Matrisetabell({ m, rader, kolonner, radTekst, kolTekst }: { m: Matrise;
   );
 }
 
-export function PaVelgere({ del = '2025' }: { del?: '2025' | '2023' | 'tid' }) {
+export type VelgerDel = 'nokkeltall' | 'strommer' | 'partiForParti' | 'netto25' | 'nettoHist' | 'bytte' | 'sakerTid' | 'saker25' | 'lokal23' | 'fakta';
+const GAMLE: Record<'2025' | '2023' | 'tid', VelgerDel[]> = {
+  '2025': ['nokkeltall', 'strommer', 'partiForParti', 'netto25', 'saker25', 'fakta'],
+  tid: ['nettoHist', 'bytte', 'sakerTid', 'fakta'],
+  '2023': ['lokal23', 'fakta'],
+};
+/** Innholdet fra de gamle underfanene, delt opp i biter som kan plasseres i den nye strukturen. */
+export function PaVelgere({ del, deler }: { del?: '2025' | '2023' | 'tid'; deler?: VelgerDel[] }) {
+  const vis = new Set<VelgerDel>(deler || GAMLE[del || '2025']);
   const [parti, setParti] = useState('A');
   const [nettoParti, setNettoParti] = useState('A');
   const [visTabell, setVisTabell] = useState(false);
@@ -151,57 +159,54 @@ export function PaVelgere({ del = '2025' }: { del?: '2025' | '2023' | 'tid' }) {
   const partiValg = PARTI.map((p) => ({ id: p, navn: navn(p) }));
   return (
     <>
-      {del === '2025' && <>
+      {vis.has('nokkeltall') && <>
       <div className="stats kompakt">
         <Stat tall={`${b.serier.byttetPartiBareMellomPartier['2025']} %`} etikett="byttet parti 2021-2025" hint="av dem som stemte ved begge valg" />
         <Stat tall={`${b.serier.inklHjemmesittere['2025']} %`} etikett="endret stemmegivning" hint="medregnet inn og ut av hjemmesitting, rekord" />
         <Stat tall={`${b.fordeling2025.overBlokkgrensen} %`} etikett="krysset blokkgrensen" hint={`${b.fordeling2025.innadIBlokk} % byttet innad i blokken`} />
         <Stat tall={`${b.naarBestemteVelgerne2025.data['Før valgkampen'].bestemtSeg} %`} etikett="hadde bestemt seg før valgkampen" hint="stortingsvalget 2025" />
         <Stat tall={`${D.lokal2023.stemmedeling.alle.data['Alle som stemte i begge valg']} %`} etikett="stemte ulikt lokalt" hint="kommune og fylke, 2023" />
-      </div>
+      </div></>}
 
-      <Seksjon tittel="Velgerstrømmer fra 2021 til 2025">
+      {vis.has('strommer') && <Seksjon tittel="Velgerstrømmer fra 2021 til 2025">
         <p className="dempet">Hvor velgerne fra stortingsvalget 2021 stemte i 2025. Venstre side viser partiet i 2021, høyre side partiet i 2025. Hold musen over en strøm for å se andelen. Tallene er fra valgundersøkelsens panel, der de samme velgerne er spurt etter begge valg, så de bygger ikke på hukommelse.</p>
         <Strommer />
         <p className="dempet liten-tekst">Kilde: {KILDE25}, tabell 6.1. Bredden på strømmene er beregnet ved å vekte andelene med partienes resultat og valgdeltakelsen i 2021. Strømmer under 0,15 prosent av velgerne er utelatt. «Stemte ikke» til «Stemte ikke» er ikke med.</p>
         <button className="knapp--stille knapp" onClick={() => setVisTabell(!visTabell)}>{visTabell ? 'Skjul tabellen' : 'Vis hele overgangstabellen'}</button>
         {visTabell && <Matrisetabell m={m} rader={D.overganger2025.rader2021} kolonner={D.overganger2025.kolonner2025} radTekst="2021" kolTekst="2025" />}
-      </Seksjon>
+      </Seksjon>}
 
-      <Seksjon tittel="Parti for parti" hoyre={<Segment valg={partiValg} verdi={parti} sett={setParti} etikett="Parti" />}>
+      {vis.has('partiForParti') && <Seksjon tittel="Parti for parti" hoyre={<Segment valg={partiValg} verdi={parti} sett={setParti} etikett="Parti" />}>
         <div className="rutenett-2">
           <Graf spec={hvorGikk} />
           <Graf spec={hvorKom} />
         </div>
-      </Seksjon>
+      </Seksjon>}
 
-      <Seksjon tittel="Netto vinning og tap" hoyre={<Segment valg={partiValg} verdi={nettoParti} sett={setNettoParti} etikett="Parti" />}>
+      {vis.has('netto25') && <Seksjon tittel="Netto vinning og tap 2021-2025" hoyre={<Segment valg={partiValg} verdi={nettoParti} sett={setNettoParti} etikett="Parti" />}>
         <p className="dempet">Netto overganger viser hva partiet sitter igjen med når velgere har gått begge veier. Søyler over null betyr at partiet vant velgere fra motparten, søyler under null at det tapte.</p>
         <Graf spec={netto25} />
-      </Seksjon>
-      </>}
+        <p className="dempet liten-tekst">Panelet fra valgundersøkelsen 2025 (de samme velgerne spurt ved begge valg). Grunnlaget er velgere som stemte ved minst ett av valgene, mens seriene for 1989-2021 bruker alle i panelet. Tallene for 2021-2025 er derfor ikke direkte sammenlignbare med den lange serien og vises for seg.</p>
+      </Seksjon>}
 
-      {del === 'tid' && <>
-      <Seksjon tittel="Netto vinning og tap ved valgene 1989-2021" hoyre={<Segment valg={partiValg} verdi={nettoParti} sett={setNettoParti} etikett="Parti" />}>
+      {vis.has('nettoHist') && <Seksjon tittel="Netto vinning og tap ved valgene 1989-2021" hoyre={<Segment valg={partiValg} verdi={nettoParti} sett={setNettoParti} etikett="Parti" />}>
         <p className="dempet">Netto overganger per valgperiode: hva partiet satt igjen med i bytte med hvert av de andre partiene.</p>
         <Graf spec={nettoHist} hoyde={380} />
-      </Seksjon>
+      </Seksjon>}
 
-      <Seksjon tittel="Partibytte over tid">
+      {vis.has('bytte') && <Seksjon tittel="Partibytte over tid">
         <div className="rutenett-2">
           <Graf spec={bytteSpec} />
           <Graf spec={lojal25Spec} />
         </div>
         <Graf spec={gruppeSpec} />
-      </Seksjon>
+      </Seksjon>}
 
-      <Seksjon tittel="Sakene som har avgjort valgene, 2005-2025">
+      {vis.has('sakerTid') && <Seksjon tittel="Sakene som har avgjort valgene, 2005-2025">
         <Graf spec={sakerTidSpec} hoyde={420} />
-      </Seksjon>
-      </>}
+      </Seksjon>}
 
-      {del === '2025' && <>
-      <Seksjon tittel="Sakene velgerne stemte på i 2025">
+      {vis.has('saker25') && <Seksjon tittel="Sakene velgerne stemte på i 2025">
         <Graf spec={sakerSpec} />
         <h3 className="underoverskrift">Viktigste saker etter parti, 2025</h3>
         <div className="tabell-rull">
@@ -215,10 +220,9 @@ export function PaVelgere({ del = '2025' }: { del?: '2025' | '2023' | 'tid' }) {
           </table>
         </div>
         <p className="dempet liten-tekst">Prosent av partiets velgere som nevner saken som en av de to viktigste. Kilde: {KILDE25}, tabell 5.4.</p>
-      </Seksjon>
-      </>}
+      </Seksjon>}
 
-      {del === '2023' && <>
+      {vis.has('lokal23') && <>
       <div className="stats kompakt">
         <Stat tall={`${D.lokal2023.stemmedeling.alle.data['Alle som stemte i begge valg']} %`} etikett="stemte ulikt lokalt" hint="kommune og fylke, 2023" />
       </div>
@@ -237,12 +241,12 @@ export function PaVelgere({ del = '2025' }: { del?: '2025' | '2023' | 'tid' }) {
       </Seksjon>
       </>}
 
-      <Seksjon tittel="Viktige funn fra valgforskningen">
+      {vis.has('fakta') && <Seksjon tittel="Viktige funn fra valgforskningen">
         <ul className="funn-liste">
           {D.fakta.map((f) => <li key={f.tekst}>{f.tekst} <span className="dempet liten-tekst">({f.kilde}, s. {f.side})</span></li>)}
         </ul>
         <p className="dempet liten-tekst">Kilder: Valgundersøkelsene fra Institutt for samfunnsforskning og SSB, publisert i {KILDE25} (Cappelen Damm Akademisk), {KILDE23}, Lokalvalgundersøkelsen 2023 (SSB), Velgerundersøkelsen 2021 (SSB Rapporter 2024/27) og Valgforskningsprogrammets faktaark om nettovandringer 1989-2021. Sidetallene viser til PDF-utgavene. SSB oppsummerer valgundersøkelsen 2025 i artikkelen «4 av 10 byttet parti».</p>
-      </Seksjon>
+      </Seksjon>}
     </>
   );
 }
