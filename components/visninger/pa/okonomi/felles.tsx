@@ -165,7 +165,7 @@ export function Begrep({ id, children }: { id: string; children?: React.ReactNod
         <span className="begrep-boble" role="dialog" aria-label={b.navn}>
           <strong>{b.navn}</strong>
           <span>{b.kort}</span>
-          <a href="#okonomi/begreper" onClick={() => { try { sessionStorage.setItem('begrep', b.id); } catch { /* privat modus */ } setApen(false); window.dispatchEvent(new CustomEvent('vis-begrep', { detail: b.id })); }}>Les mer under Begreper</a>
+          {b.tema && <a href="#okonomi/begreper" onClick={() => { try { sessionStorage.setItem('begrep', b.id); } catch { /* privat modus */ } setApen(false); window.dispatchEvent(new CustomEvent('vis-begrep', { detail: b.id })); }}>Les mer under Begreper</a>}
         </span>
       )}
     </span>

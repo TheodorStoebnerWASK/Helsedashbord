@@ -492,7 +492,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           </div>
         )}
-        {MED_FILTER.has(hoved) && !(hoved === 'kunder' && aktivUnder !== 'lister') && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && <div className="filterlinje">
+        {MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && <div className="filterlinje">
           <button className="filterknapp innhold" aria-expanded={visFiltre} onClick={() => setVisFiltre(!visFiltre)}>
             Filtre og søk{((filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)) > 0 ? ` (${(filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)} aktive)` : ''} <span aria-hidden>{visFiltre ? '▴' : '▾'}</span>
           </button>

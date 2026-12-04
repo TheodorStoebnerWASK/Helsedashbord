@@ -16,7 +16,10 @@ interface Treff { kilde: Kilde; dato?: string; tittel: string; url?: string; ord
 /** Overvåkingslister per kunde: søkeord fra config/overvaking.json mot alle kildene i dashbordet. */
 /** Søk etter en liste med ord i alle kildene. Med «fast» brukes en gitt liste (f.eks. fra Selskapsradaren) og listevelgeren skjules. */
 export function Overvaking({ fast, skjulStats }: { fast?: Overvakingsliste; skjulStats?: boolean } = {}) {
-  const { data, filtrert, sesjoner } = useData();
+  // Søkelistene har ingen politiske filtre: de søker alltid i alle elementer og begge stortingsperioder
+  const { data } = useData();
+  const filtrert = data.elementer;
+  const sesjoner = data.meta.sesjoner;
   const lister = data.overvaking || [];
   const [valgt, setValgt] = useState(lister[0]?.id || '');
   const [kilde, setKilde] = useState<'alle' | Kilde>('alle');

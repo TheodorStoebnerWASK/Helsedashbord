@@ -1,9 +1,8 @@
 'use client';
 // Begreper og kompetanse: temaene som trengs for å forstå norsk økonomisk politikk, hver med forklaring, hvordan det
-// virker, hvorfor det er relevant, en graf fra dashbordets egne data og lenker til offisielle kilder. Kortere begreper
-// som brukes i grafene står i en ordliste nederst.
+// virker, hvorfor det er relevant, en graf fra dashbordets egne data og lenker til offisielle kilder.
+// Kortere begreper forklares i boblen der de brukes.
 import { useEffect, useMemo, useState } from 'react';
-import { Seksjon } from '../../../felles';
 import { BEGREPER, type BegrepTema } from './begreper';
 import { useNokkel, useOkonomi, useBudsjettposter, useSkatt, TidsGraf, FARGER, type Punkt } from './felles';
 import { total, verdi } from './budsjettdata';
@@ -21,7 +20,6 @@ export function Begreper() {
   const ql = q.toLowerCase();
   const passer = (b: BegrepTema) => !ql || `${b.navn} ${b.kort} ${b.forklaring || ''}`.toLowerCase().includes(ql);
   const temaer = BEGREPER.filter((b) => b.tema && passer(b));
-  const ord = BEGREPER.filter((b) => !b.tema && passer(b)).sort((a, b) => a.navn.localeCompare(b.navn));
   return (
     <>
       <input className="sokefelt okonomi-sok" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søk i begreper, for eksempel «handlingsregelen» eller «grunnrente»" aria-label="Søk i begreper" />
@@ -44,11 +42,6 @@ export function Begreper() {
           </article>
         ))}
       </div>
-      <Seksjon tittel="Ordliste">
-        <dl className="ordliste">
-          {ord.map((b) => <div key={b.id} id={`begrep-${b.id}`} className={apen === b.id ? 'markert' : ''}><dt>{b.navn}</dt><dd>{b.kort}{b.lenker?.length ? <> <a href={b.lenker[0].url} target="_blank" rel="noreferrer">{b.lenker[0].navn}</a></> : null}</dd></div>)}
-        </dl>
-      </Seksjon>
     </>
   );
 }
