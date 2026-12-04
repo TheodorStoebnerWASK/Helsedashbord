@@ -26359,6 +26359,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3195440": {
+  "dep": 380,
+  "tittel": "Prop. 33 L (2026–2027) - Lov om beskyttelse av norsk forsvarsteknologi (forsvarsteknologiloven)",
+  "beskrivelse": "Lovproposisjonen inneholder forslag til lov om beskyttelse av norsk forsvarsteknologi. Forslaget til ny lov bygger på og moderniserer nåværende lov om forsvarsviktige oppfinnelser. Loven skal bidra til å sikre tilstrekkelig tilgang til og kontroll med norsk forsvarsteknologi som har vesentlig betydning for Forsvarets operative evne, samtidig som det ikke settes uforholdsmessige hindringer på norsk",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/prop.-33-l-20262027/id3195440/",
+  "dato": "2026-12-04T10:45:00.000Z",
+  "type": "Proposisjon",
+  "feed": "Dokument"
+ },
  "3195457": {
   "dep": 791,
   "tittel": "Vil styrke jernbanesikkerheten",
@@ -26402,6 +26411,15 @@
   "dato": "2026-12-02T08:57:53.000Z",
   "type": "Høring",
   "feed": "Nyhet"
+ },
+ "3195492": {
+  "dep": 750,
+  "tittel": "Prop. 30 L (2026–2027) - Endringer i vassdragsreguleringsloven  og vannfallrettighetsloven  (felles konsesjonskraftpris)",
+  "beskrivelse": "Proposisjonen inneholder forslag til endringer i vassdragsreguleringsloven og vannfallrettighetslovens regler om pris på konsesjonskraft. Forslaget innebærer å innføre en felles prisbestemmelse for konsesjonskraft for alle vassdragskonsesjoner med vilkår om konsesjonskraft.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/prop.-30-l-20262027/id3195492/",
+  "dato": "2026-12-04T10:45:00.000Z",
+  "type": "Proposisjon",
+  "feed": "Dokument"
  },
  "3195506": {
   "dep": 833,
@@ -26616,6 +26634,114 @@
   "beskrivelse": "Norge forsterker forsvarssamarbeidet med Storbritannia innen industri, utvikling av luftvern og ubemannede fartøy. I tillegg vil regjeringen anskaffe britiskproduserte AW101-helikoptre til sine nye fregatter.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/norge-og-storbritannia-utvider-forsvarssamarbeidet/id3195735/",
   "dato": "2026-12-03T17:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195780": {
+  "dep": 380,
+  "tittel": "Regjeringen foreslår ny lov om beskyttelse av norsk forsvarsteknologi",
+  "beskrivelse": "Regjeringen legger i dag frem en proposisjon med forslag til lov om beskyttelse av norsk forsvarsteknologi. Loven skal erstatte lov om forsvarsviktige oppfinnelser og skal ha som formål å sikre tilstrekkelig tilgang til og kontroll med forsvarsteknologi som har vesentlig betydning for Forsvarets operative evne.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-foreslar-ny-lov-om-beskyttelse-av-norsk-forsvarsteknologi/id3195780/",
+  "dato": "2026-12-04T10:34:31.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195781": {
+  "dep": 833,
+  "tittel": "Milla Skaug Ødegaard utnevnt til ny statssekretær i Utenriksdepartementet",
+  "beskrivelse": "Milla Skaug Ødegaard ble i statsråd fredag 4. desember utnevnt til statssekretær i Utenriksdepartementet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/milla-skaug-odegaard-utnevnt-til-ny-statssekretar-i-utenriksdepartementet/id3195781/",
+  "dato": "2026-12-04T10:31:36.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195787": {
+  "dep": 298,
+  "tittel": "Høring - forslag til endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften",
+  "beskrivelse": "Barne- og familiedepartementet sender forslag til endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften på høring.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-gjeldsinformasjonsloven-og-gjeldsinformasjonsforskriften-endringer-i-bruken-av-gjeldsopplysninger/id3195787/",
+  "dato": "2026-12-04T11:00:21.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3195789": {
+  "dep": 875,
+  "tittel": "Endringar blant statssekretærane",
+  "beskrivelse": "Kongen har i statsråd gitt Andreas Flåm avskil i nåde som statssekretær for forsvarsminister Tore O. Sandvik.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/endringar-blant-statssekretarane18/id3195789/",
+  "dato": "2026-12-04T10:30:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195795": {
+  "dep": 380,
+  "tittel": "Eivind Vad Petersson utnevnt til ny statssekretær i Forsvarsdepartementet",
+  "beskrivelse": "Eivind Vad Petersson ble i statsråd fredag 4. desember utnevnt til statssekretær i Forsvarsdepartementet, med virkning fra samme dag.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/eivind-vad-petersson-utnevnt-til-ny-statssekretar-i-forsvarsdepartementet/id3195795/",
+  "dato": "2026-12-04T10:30:48.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195806": {
+  "dep": 750,
+  "tittel": "Ny strategi peker ut retningen for energiforskningen mot 2050",
+  "beskrivelse": "Hvordan sikrer vi nok energi, kutter utslipp, styrker energisikkerheten og skaper nye arbeidsplasser i en tid med store endringer? Det er blant spørsmålene den nye forsknings- og innovasjonsstrategien Energi2050 skal bidra til å svare på.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-strategi-peker-ut-retningen-for-energiforskningen-mot-2050/id3195806/",
+  "dato": "2026-12-04T10:00:55.000Z",
+  "type": "Strategi/plan",
+  "feed": "Nyhet"
+ },
+ "3195810": {
+  "dep": 750,
+  "tittel": "Lik pris på konsesjonskraft for alle vasskraftkommunar",
+  "beskrivelse": "Regjeringa sender i dag forslag om endringar i vassdragsreguleringsloven og vannfallrettighetsloven om felles konsesjonskraftpris til Stortinget.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/lik-pris-pa-konsesjonskraft-for-alle-vasskraftkommunar/id3195810/",
+  "dato": "2026-12-04T10:45:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195815": {
+  "dep": 709,
+  "tittel": "Kommunene kan innføre cruiseavgift",
+  "beskrivelse": "Fra 2027 kan kommuner med særlig stor belastning fra reiselivet kreve inn en avgift på 50 kroner per passasjer når cruiseskip anløper havn i kommunen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/kommunene-kan-innfore-cruiseavgift/id3195815/",
+  "dato": "2026-12-04T10:51:41.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195818": {
+  "dep": 791,
+  "tittel": "Nye kontrakter: Posten og Helthjem skal levere aviser i distriktet",
+  "beskrivelse": "Posten Bring AS og Aktiv Norgesdistribusjon AS (en del av Helthjem-systemet) får de nye kontraktene for levering av aviser til områder som ikke har kommersiell avisdistribusjon. Posten skal fortsette å levere avis på ukedager i leveringsområde nord, mens Aktiv Norgesdistribusjon skal levere aviser i leveringsområde sør.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/nye-kontrakter-posten-og-helthjem-skal-levere-aviser-i-distriktet/id3195818/",
+  "dato": "2026-12-04T11:42:01.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195821": {
+  "dep": 791,
+  "tittel": "Krever strakstiltak for togmangelen",
+  "beskrivelse": "Samferdselsministeren har bedt Jernbanedirektoratet om å finne og sette i gang tiltak for å løse den akutte togmangelen på Østlandet. Målet er et bedre togtilbud for pendlerne i 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/krever-strakstiltak-for-togmangelen/id3195821/",
+  "dato": "2026-12-04T10:32:06.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195826": {
+  "dep": 298,
+  "tittel": "Høyring av endringar i gjeldsinformasjonslova: Vil endre lova for å hindre misbruk av gjeldsinformasjon",
+  "beskrivelse": "Regjeringa foreslår å stramme inn på regelverket som regulerer gjeldsregistera og bruken av gjeldsopplysningar. Forslaget blir sendt på høyring i dag.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/vil-endre-lova-for-a-hindre-misbruk-av-gjeldsinformasjon/id3195826/",
+  "dato": "2026-12-04T11:00:00.000Z",
+  "type": "Høring",
+  "feed": "Nyhet"
+ },
+ "3195836": {
+  "dep": 668,
+  "tittel": "Vernar 16 skogområde i Trøndelag og Nordland",
+  "beskrivelse": "Skogeigarar bidrar til vern av viktig natur. Regjeringa vernar i dag ei rekke nye skogområde.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/vernar-16-skogomrade-i-trondelag-og-nordland/id3195836/",
+  "dato": "2026-12-04T10:58:56.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
