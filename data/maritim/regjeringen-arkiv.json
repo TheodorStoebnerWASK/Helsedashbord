@@ -1784,5 +1784,14 @@
   "dato": "2026-12-02T08:57:53.000Z",
   "type": "Høring",
   "feed": "Nyhet"
+ },
+ "3195815": {
+  "dep": 709,
+  "tittel": "Kommunene kan innføre cruiseavgift",
+  "beskrivelse": "Fra 2027 kan kommuner med særlig stor belastning fra reiselivet kreve inn en avgift på 50 kroner per passasjer når cruiseskip anløper havn i kommunen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/kommunene-kan-innfore-cruiseavgift/id3195815/",
+  "dato": "2026-12-04T10:51:41.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
