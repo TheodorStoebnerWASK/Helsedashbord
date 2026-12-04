@@ -85,7 +85,7 @@ export async function hentBudsjett({ logg = console.log, gulbok = null } = {}) {
         v.r = (v.r || 0) + b;
         const vid = c[h.Virksomhet_id];
         // Virksomhetenes utgifter: bare utgiftskapitler (under 3000) og ikke lånetransaksjoner (post 90-99)
-        if (vid && +x.k < 3000 && +c[h.Post_id].slice(-2) < 90) {
+        if (vid && !utenfor(c[h.Post_id], x.omr)) {
           const vr = (virksomheter[vid] ||= { n: c[h.Virksomhet], d: c[h.Fagdepartement_Virksomhet_id] || c[h.Fagdepartement_virksomhet_id], aar: {}, poster: {} });
           if (aar >= (vr.sist || '')) { vr.n = c[h.Virksomhet]; vr.sist = aar; }
           vr.aar[aar] = (vr.aar[aar] || 0) + b;
@@ -147,14 +147,14 @@ function utenfor(id, omr) {
 const OMR_NAVN = { '07': 'Kunnskapsformål' };
 /** «Prp: p115/21-22 i450/21-22» → Prop. 115 S (2021-2022), Innst. 450 S (2021-2022) med lenke til innstillingen. */
 export function propTekst(t) {
-  const m = /p(\d+)\/(\d\d)-(\d\d)(?:\s+i(\d+)\/(\d\d)-(\d\d))?/i.exec(t || '');
-  if (!/^Prp/i.test(t || '') || !m) return { t };
+  const m = /(?:p(\d+)\/(\d\d)-(\d\d))?(?:\s*i(\d+)\/(\d\d)-(\d\d))?/i.exec((t || '').replace(/^Prp:\s*/i, ''));
+  if (!/^Prp/i.test(t || '') || !m || (!m[1] && !m[4])) return { t };
   const sesj = (a, b) => `20${a}-20${b}`;
-  const prop = `Prop. ${m[1]} S (${sesj(m[2], m[3])})`;
+  const prop = m[1] ? `Prop. ${m[1]} S (${sesj(m[2], m[3])})` : '';
   if (!m[4]) return { t: prop, raa: t };
   const innst = `Innst. ${m[4]} S (${sesj(m[5], m[6])})`;
   const lenke = `https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/20${m[5]}-20${m[6]}/inns-20${m[5]}${m[6]}-${m[4].padStart(3, '0')}s/`;
-  return { t: `${prop}, ${innst}`, raa: t, lenke };
+  return { t: prop ? `${prop}, ${innst}` : innst, raa: t, lenke };
 }
 
 export function lesGulbok(sti = 'config/pa/statsbudsjett.json') {

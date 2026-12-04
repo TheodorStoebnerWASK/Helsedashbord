@@ -9,9 +9,8 @@ import { join } from 'node:path';
 const UA = { 'User-Agent': 'WA-dashbord/1.0 (datainnhenting)' };
 const FRA = 2013;
 
-const rens = (x) => x.replace(/<[^>]*>/g, ' ').replace(/&#xa0;|&nbsp;| /g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\s+/g, ' ');
+const rens = (x) => x.replace(/<[^>]*>/g, ' ').replace(/&#xa0;|&nbsp;| /g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\s+/g, ' ').replace(/CO 2 -/g, 'CO2-').replace(/CO 2\b/g, 'CO2');
 const tall = (s) => (s == null ? null : Number(String(s).replace(/[\s.]/g, '').replace(',', '.')));
-const pst = (re, x) => { const m = re.exec(x); return m ? tall(m[1]) : null; };
 /** Teksten fra en paragrafoverskrift til neste paragraf på samme nivå. */
 function del(x, start, maks = 2500) {
   const i = x.search(start);
@@ -21,61 +20,76 @@ function del(x, start, maks = 2500) {
   return j > 0 ? rest.slice(0, j + 10) : rest;
 }
 
+// I innholdsfortegnelsen står «§ 2-1. Formuesskatt», i selve teksten «§ 2-1 . Formuesskatt». Vi leser bare teksten.
+const P = (nr, tittel) => new RegExp(`§ ${nr} \\. ${tittel}`, 'i');
+const forst = (re, x) => { const m = re.exec(x); return m ? tall(m[1]) : null; };
+
 function lesSkattevedtak(x) {
   const r = {};
-  // Selskapsskatt (= skattesatsen på alminnelig inntekt)
-  r.selskap = pst(/Selskaper og innretninger[^§]{0,300}?skatt til staten med ([\d,]+) pst/i, x) ?? pst(/svarer skatt til staten med ([\d,]+) pst\. av inntekten/i, x);
-  r.finansskattSelskap = pst(/finansskatt på lønn[^§]{0,200}?skatt til staten med ([\d,]+) pst/i, x);
+  const s33 = del(x, P('3-3', 'Skatt til staten'), 900);
+  r.selskap = forst(/skatt til staten med ([\d,]+) pst/i, s33);
+  r.finansskattSelskap = forst(/finansskatt på lønn[\s\S]{0,200}?skatt til staten med ([\d,]+) pst/i, s33);
   // Formuesskatt
-  const f1 = del(x, /§ 2-1 ?\. ?Formuesskatt til staten/i);
-  r.formueStat = pst(/Satsen skal være ([\d,]+) pst/i, f1) ?? pst(/formuesskatt til staten med ([\d,]+) pst/i, f1);
-  r.formueBunnfradrag = pst(/overstiger ([\d ]+) kroner/i, f1);
-  const t2 = /og ([\d,]+) pst\. for den del(?:en)? av formuen som overstiger ([\d ]+) kroner/i.exec(f1);
+  const f1 = del(x, P('2-1', 'Formuesskatt til staten'), 1600);
+  r.formueStat = forst(/Satsen skal være ([\d,]+) pst/i, f1) ?? forst(/formuesskatt til staten med ([\d,]+) pst/i, f1);
+  r.formueBunnfradrag = forst(/overstiger ([\d ]+) kroner/i, f1);
+  const t2 = /og ([\d,]+) pst\.? for den del(?:en)? av formuen som overstiger ([\d ]+) kroner/i.exec(f1);
   if (t2) { r.formueStat2 = tall(t2[1]); r.formueTrinn2 = tall(t2[2]); }
-  const f3 = del(x, /§ 2-3 ?\. ?Formuesskatt til kommunene/i);
-  r.formueKommune = pst(/maksimum ([\d,]+) pst/i, f3) ?? pst(/kommunene skal være ([\d,]+) pst/i, f3) ?? pst(/([\d,]+) pst/i, f3.replace(/^[^.]*fradrag[^.]*\./i, ''));
+  const f3 = del(x, P('2-3', 'Formuesskatt til kommunene'), 900);
+  r.formueKommune = forst(/maksimum ([\d,]+) pst/i, f3) ?? forst(/kommunene skal være ([\d,]+) pst/i, f3);
   // Trinnskatt (fra 2016) / toppskatt (før)
-  const ts = del(x, /§ 3-1 ?\. ?(Trinnskatt|Toppskatt)/i, 1800);
+  const ts = del(x, P('3-1', '(Trinnskatt|Toppskatt)'), 1800);
   const trinn = []; let forrige = -1;
   for (const m of ts.matchAll(/([\d,]+) pst\.? (?:for|av) den del(?:en)? av (?:person)?inntekten som overstiger ([\d ]+) kroner/gi)) {
     const g = tall(m[2]); if (g <= forrige) break; forrige = g; trinn.push({ sats: tall(m[1]), fra: g });
   }
   if (trinn.length) r.trinnskatt = trinn;
-  // Kommune- og fylkesskatt (maksimale skattører)
-  const k = del(x, /§ 3-8 ?\. ?Inntektsskatt til kommunene/i, 900) || x;
-  r.skattoreKommune = pst(/kommunale inntektsskattøren[^.]{0,120}?maksimum ([\d,]+) pst/i, k);
-  r.skattoreFylke = pst(/fylkeskommunale inntektsskattøren[^.]{0,120}?maksimum ([\d,]+) pst/i, k);
-  r.fellesskatt = pst(/For personlig skattepliktig(?:e)? og dødsbo ellers:? ([\d,]+) pst/i, x);
+  r.trinnNavn = /Toppskatt/i.test(ts.slice(0, 40)) ? 'toppskatt' : 'trinnskatt';
+  const fs = del(x, P('3-2', 'Fellesskatt'), 1200);
+  r.fellesskatt = forst(/(?:personlig skattepliktige? og dødsbo ellers|ellers):? ([\d,]+) pst/i, fs);
+  const k = del(x, P('3-8', 'Inntektsskatt til kommunene'), 900);
+  r.skattoreKommune = forst(/Den kommunale inntektsskattøren[^.]{0,120}?maksimum ([\d,]+) pst/, k);
+  r.skattoreFylke = forst(/Den fylkeskommunale inntektsskattøren[^.]{0,120}?maksimum ([\d,]+) pst/, k);
   // Grunnrente og petroleum
-  r.grunnrenteVannkraft = pst(/grunnrenteinntekt i vannkraft[^§]{0,250}?med ([\d,]+) pst/i, x) ?? pst(/grunnrenteskatt[^§]{0,250}?vannkraft[^§]{0,100}?med ([\d,]+) pst/i, x);
-  r.grunnrenteVind = pst(/vindkraftanlegg[^§]{0,150}?grunnrenteskatt til staten med ([\d,]+) pst/i, x);
-  r.grunnrenteHavbruk = pst(/grunnrenteinntekt i havbruk[^§]{0,250}?med ([\d,]+) pst/i, x);
-  r.petroleumSaerskatt = pst(/særskatt med ([\d,]+) pst/i, x);
-  // Utbytte (oppjusteringsfaktor for aksjeinntekter, fra 2016)
-  r.oppjustering = pst(/oppjuster\w*[^§]{0,250}?(?:faktor(?:en)?|med) ?([1-2],\d+)/i, x);
+  const g = del(x, P('3-4', 'Skatt på grunnrente'), 900);
+  r.grunnrenteVannkraft = forst(/vannkraft[\s\S]{0,250}?med ([\d,]+) pst/i, g) ?? forst(/med ([\d,]+) pst/i, g);
+  r.grunnrenteVind = forst(/vindkraft[\s\S]{0,120}?grunnrenteskatt til staten med ([\d,]+) pst/i, g);
+  r.grunnrenteHavbruk = forst(/med ([\d,]+) pst/i, del(x, P('3-4 A', 'Skatt på grunnrente'), 600));
+  r.petroleumSaerskatt = forst(/særskatt med ([\d,]+) pst/i, x);
   // Fradrag
-  r.personfradrag = pst(/personfradrag[^§]{0,200}?klasse 1[^§]{0,40}?([\d ]{5,}) kroner/i, x) ?? pst(/personfradrag[^§]{0,160}?([\d ]{5,}) kroner/i, x);
-  r.minstefradragSats = pst(/minstefradrag[^§]{0,200}?lønnsinntekt[^§]{0,120}?([\d,]+) pst/i, x);
-  r.minstefradragMaks = pst(/minstefradrag[^§]{0,400}?lønnsinntekt[^§]{0,300}?(?:høyst|maksimalt|øvre grense)[^§]{0,40}?([\d ]{5,}) kroner/i, x);
+  const mf = del(x, P('6-1', 'Minstefradrag'), 900);
+  r.minstefradragSats = forst(/([\d,]+) pst/i, mf);
+  r.minstefradragMaks = forst(/lønnsinntekt[^.]{0,160}?(?:ikke )?(?:settes )?høyere enn ([\d ]+) kroner/i, mf);
+  r.personfradrag = forst(/([\d ]{5,}) kroner/i, del(x, P('6-3', 'Personfradrag'), 600));
   for (const k2 of Object.keys(r)) if (r[k2] == null || Number.isNaN(r[k2])) delete r[k2];
   return r;
 }
 function lesFolketrygd(x) {
   const r = {};
-  r.agaSone1 = pst(/[Ss]one I(?![IVa-z])[^0-9]{0,40}([\d,]+) pst/, x);
-  r.agaSone5 = pst(/[Ss]one V(?![a-z])[^0-9]{0,40}([\d,]+) pst/, x);
-  r.trygdeavgiftLonn = pst(/(?:av )?lønnsinntekt[^§]{0,160}?([\d,]+) pst/i, x);
-  r.trygdeavgiftNaering = pst(/næringsinntekt[^§]{0,160}?([\d,]+) pst/i, x);
-  const ek = /([\d,]+) pst\.?[^.]{0,120}?(?:overstiger|over) ([\d ]{6,}) kroner/i.exec(x.slice(x.search(/(ekstra|forhøyet|høyere) arbeidsgiveravgift|tilleggsavgift/i)));
-  if (/(ekstra|forhøyet|høyere) arbeidsgiveravgift|tilleggsavgift/i.test(x) && ek) { r.agaEkstra = tall(ek[1]); r.agaEkstraGrense = tall(ek[2]); }
+  const s3 = del(x, /§ 3 \. Satser for arbeidsgiveravgift/i, 3000);
+  r.agaSone1 = forst(/[Ss]one I(?![IVa-z])[^0-9]{0,40}([\d,]+) pst/, s3) ?? forst(/[Ss]one I(?![IVa-z])[^0-9]{0,40}([\d,]+) pst/, x);
+  r.agaSone5 = forst(/[Ss]one V(?![a-z])[^0-9]{0,40}([\d,]+) pst/, s3) ?? forst(/[Ss]one V(?![a-z])[^0-9]{0,40}([\d,]+) pst/, x);
+  const ek = /([\d,]+) pst\.?[^.]{0,220}?(?:overstiger|over) ([\d ]{6,}) kroner/i.exec(s3);
+  if (ek && /ekstra|forhøyet|tillegg/i.test(s3)) { r.agaEkstra = tall(ek[1]); r.agaEkstraGrense = tall(ek[2]); }
+  r.trygdeavgiftLonn = forst(/([\d,]+) pst/i, del(x, /§ 7 \. Trygdeavgift av lønnsinntekt/i, 700));
+  r.trygdeavgiftNaering = forst(/([\d,]+) pst/i, del(x, /§ 8 \. Trygdeavgift av næringsinntekt/i, 700));
+  r.trygdeavgiftPensjon = forst(/([\d,]+) pst/i, del(x, /§ 6 \. Trygdeavgift av pensjon/i, 700));
   for (const k of Object.keys(r)) if (r[k] == null || Number.isNaN(r[k])) delete r[k];
   return r;
 }
 function lesMva(x) {
   const r = {};
-  r.alminnelig = pst(/§ 2\b[^§]{0,400}?([\d,]+) pst/i, x) ?? pst(/([\d,]+) pst/i, x);
-  r.naeringsmidler = pst(/næringsmidler[^§]{0,250}?([\d,]+) pst/i, x) ?? pst(/([\d,]+) pst\.?[^§]{0,250}?næringsmidler/i, x);
-  r.lav = pst(/persontransport[^§]{0,300}?([\d,]+) pst/i, x) ?? pst(/([\d,]+) pst\.?[^§]{0,300}?persontransport/i, x);
+  r.alminnelig = forst(/med ([\d,]+) pst/i, del(x, /§ 2 \. Alminnelig sats/i, 500));
+  r.naeringsmidler = forst(/med ([\d,]+) pst/i, del(x, /§ 3 \. Redusert sats/i, 500));
+  r.lav = forst(/med ([\d,]+) pst/i, del(x, /§ 4 \. Redusert sats/i, 500));
+  for (const k of Object.keys(r)) if (r[k] == null || Number.isNaN(r[k])) delete r[k];
+  return r;
+}
+function lesCo2(x) {
+  const r = {};
+  r.mineralolje = forst(/Mineralolje(?: \(generell sats\))?:? kr ([\d,]+) per liter/i, x);
+  r.bensin = forst(/Bensin(?: \(generell sats\))?:? kr ([\d,]+) per liter/i, x);
+  r.naturgass = forst(/Naturgass(?: \(generell sats\))?:? kr ([\d,]+) per (?:Sm3|standardkubikkmeter)/i, x);
   for (const k of Object.keys(r)) if (r[k] == null || Number.isNaN(r[k])) delete r[k];
   return r;
 }
@@ -123,17 +137,22 @@ export async function hentSkatt({ logg = console.log, gammel = {} } = {}) {
       y.vedtak.push({ tittel: v.tittel, dato: v.dato, lenke: v.lenke, endring: v.endring || undefined });
       if (v.endring) continue;
       if (process.env.SKATT_DEBUG && [2014, 2016, 2020, 2026].includes(v.aar) && /skatt av inntekt og formue|folketrygden|^Stortingsvedtak om merverdiavgift|CO2|mineralsk/i.test(v.tittel)) {
-        for (const re of [/§ 2-1 ?\./, /§ 2-3 ?\./, /§ 3-1 ?\./, /§ 3-3 ?\./, /oppjuster/i, /personfradrag/i, /minstefradrag/i, /Sone I/, /lønnsinntekt/i, /§ 2\b/, /næringsmidler/i, /CO2/]) {
+        for (const re of [/§ 2-1 \. /, /§ 2-3 \. /, /§ 3-1 \. /, /§ 3-2 \. /, /§ 3-4 \. /, /§ 6-1 \. /, /§ 6-3 \. /, /§ 3 \. Satser/, /§ 7 \. /, /betales CO2-avgift|CO2-avgift (?:til statskassen )?(?:på|ved)/i]) {
           const i = v.tekst.search(re); if (i >= 0) logg(`  [${v.aar} ${v.tittel.slice(15, 60)}] ${re}: ${v.tekst.slice(i, i + 500)}`);
         }
       }
       if (/skatt av inntekt og formue/i.test(v.tittel)) { y.skatt = lesSkattevedtak(v.tekst); y.skattKilde = { tittel: v.tittel, lenke: v.lenke, dato: v.dato }; }
       else if (/avgifter mv\. til folketrygden/i.test(v.tittel)) { y.folketrygd = lesFolketrygd(v.tekst); y.folketrygdKilde = { tittel: v.tittel, lenke: v.lenke, dato: v.dato }; }
       else if (/^Stortingsvedtak om merverdiavgift/i.test(v.tittel)) { y.mva = lesMva(v.tekst); y.mvaKilde = { tittel: v.tittel, lenke: v.lenke, dato: v.dato }; }
+      if (!y.co2?.mineralolje && /CO2-avgift på mineralske|særavgifter/i.test(v.tittel) && /CO2-avgift/i.test(v.tekst)) {
+        const i = v.tekst.search(/CO2-avgift (?:til statskassen )?(?:på|ved) (?:mineralske|innførsel)|betales CO2-avgift/i);
+        const c = lesCo2(i >= 0 ? v.tekst.slice(i, i + 3000) : v.tekst);
+        if (Object.keys(c).length) { y.co2 = c; y.co2Kilde = { tittel: v.tittel, lenke: v.lenke, dato: v.dato }; }
+      }
     }
     for (const [a, y] of Object.entries(aar)) {
       if (+a < FRA) { delete aar[a]; continue; }
-      logg(`Skatt ${a}: ${y.vedtak.length} vedtak; skatt ${JSON.stringify(y.skatt || {})}; trygd ${JSON.stringify(y.folketrygd || {})}; mva ${JSON.stringify(y.mva || {})}`);
+      logg(`Skatt ${a}: ${y.vedtak.length} vedtak; skatt ${JSON.stringify(y.skatt || {})}; trygd ${JSON.stringify(y.folketrygd || {})}; mva ${JSON.stringify(y.mva || {})}; co2 ${JSON.stringify(y.co2 || {})}`);
     }
     return {
       oppdatert: new Date().toISOString(),

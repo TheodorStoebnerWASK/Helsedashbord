@@ -133,6 +133,22 @@ export const BRANSJE_NR = {
 // Standard for næringsgruppering (konkursstatistikken), seksjoner
 const SN_SEKSJON = { alle: '00-99', landbruk: 'A', petroleum: 'B', industri: 'C', kraft: 'D', bygg: 'F', handel: 'G', transport: 'H', reiseliv: 'I', teknologi: 'J', finans: 'K', eiendom: 'L', helse: 'Q' };
 
+// Eurostat gikk over til COICOP 2018 i 2026. Den gamle serien (CP00) skjøtes med den nye der begge finnes.
+async function hicp() {
+  const [gml, ny] = await Promise.all([
+    eurostat('prc_hicp_manr', { coicop: 'CP00' }, '2015-01').catch(() => null),
+    eurostat('prc_hicp_manr', { coicop18: 'TOTAL' }, '2015-01').catch(() => eurostat('prc_hicp_manr', { coicop18: 'CP00' }, '2015-01')).catch(() => null),
+  ]);
+  if (!gml && !ny) throw new Error('fant ingen HKPI-serie');
+  if (!gml || !ny) return gml || ny;
+  const serier = {};
+  for (const g of new Set([...Object.keys(gml.serier), ...Object.keys(ny.serier)])) {
+    const start = ny.serier[g]?.[0]?.t || '9999';
+    serier[g] = [...(gml.serier[g] || []).filter((x) => x.t < start), ...(ny.serier[g] || [])];
+  }
+  return { ...ny, serier, tabell: 'Eurostat prc_hicp_manr (COICOP og COICOP 2018)' };
+}
+
 export async function hentNokkeltall({ logg = console.log, gammel = {} } = {}) {
   const aar = new Date().getFullYear();
   const ut = { oppdatert: new Date().toISOString(), serier: { ...(gammel.serier || {}) } };
@@ -162,7 +178,7 @@ export async function hentNokkeltall({ logg = console.log, gammel = {} } = {}) {
     aku: async () => ({ navn: 'Arbeidsstyrkeundersøkelsen', enhet: '% av befolkningen 15-74 år / av arbeidsstyrken, sesongjustert', ...(await ssbFlere('13760', { antall: 120, fast: { Kjonn: ['0'], Alder: ['15-74'], Justering: ['S'] }, serie: { ContentsCode: { ledighet: 'ArbledProsArbstyrk', sysselsatte: 'SysselProsBefolkn', arbeidsstyrke: 'ArbStyrkProsBefolkn' } } })) }),
     // ---------- Næringsliv ----------
     konkurser: async () => ({ navn: 'Åpnede foretakskonkurser (uten enkeltpersonforetak)', enhet: 'antall per måned', ...(await ssbFlere('08551', { antall: 120, fast: { Region: [/^(hele|heile) landet/i, '0'], ContentsCode: ['Foretakskonkurser'] }, serie: { NACE2007: SN_SEKSJON } })) }),
-    nyetablerte: async () => ({ navn: 'Nyetablerte foretak', enhet: 'antall', ...(await ssbFlere('13701', { antall: 15, fast: { Region: [/^(hele|heile) landet/i, '0'], ForetakVer: ['reg'], Alder: ['000'], Overleving: ['00'] }, serie: { ContentsCode: { foretak: 'Foretak' } } })) }),
+    // (Nyetablerte foretak, SSB 13701, er utelatt: tabellen ga 0 for hele landet, så tallet kan ikke brukes som det er.)
     produktivitet: async () => ({ navn: 'Arbeidsproduktivitet (produksjon per utførte timeverk)', enhet: '% endring fra året før', ...(await ssbFlere('09174', { antall: 30, fast: { ContentsCode: [/^Produksjon per utførte timeverk/i, 'ProduksjonTimev'] }, serie: { NACE: { fastland: BRANSJE_NR.fastland, totalt: BRANSJE_NR.totalt, industri: BRANSJE_NR.industri } } })) }),
     bransjeBnp: async () => ({ navn: 'Bruttoprodukt etter næring', enhet: 'mill. kr, løpende priser', ...(await ssbFlere('09170', { antall: 15, fast: { ContentsCode: ['BNPB'] }, serie: { NACE: BRANSJE_NR } })) }),
     bransjeVolum: async () => ({ navn: 'Bruttoprodukt etter næring, volumendring', enhet: '% volumendring fra året før', ...(await ssbFlere('09170', { antall: 15, fast: { ContentsCode: ['BNPB4'] }, serie: { NACE: BRANSJE_NR } })) }),
@@ -172,7 +188,7 @@ export async function hentNokkeltall({ logg = console.log, gammel = {} } = {}) {
     forsorger: async () => ({ navn: 'Framskrevne forsørgerbrøker, hovedalternativet', enhet: 'personer per 100 i yrkesaktiv alder', ...(await ssbFlere('14751', { antall: 25, fast: { Region: ['0'], Framskriv: ['MMMM'] }, serie: { ContentsCode: { eldre: 'ForsByrdeEldre', barn: 'ForsByrdeBarn' } } })) }),
     // ---------- Internasjonalt ----------
     intLedighet: async () => ({ navn: 'Arbeidsledighet, Norden og EU', enhet: '% av arbeidsstyrken, sesongjustert', ...(await eurostat('une_rt_m', { s_adj: 'SA', age: 'TOTAL', sex: 'T', unit: 'PC_ACT' }, '2015-01')) }),
-    intInflasjon: async () => ({ navn: 'Inflasjon (HKPI), Norden og EU', enhet: '% tolvmånedersvekst', ...(await eurostat('prc_hicp_manr', { coicop: 'CP00' }, '2015-01').catch(() => eurostat('prc_hicp_manr', { coicop18: 'TOTAL' }, '2015-01'))) }),
+    intInflasjon: async () => ({ navn: 'Inflasjon (HKPI), Norden og EU', enhet: '% tolvmånedersvekst', ...(await hicp()) }),
     intOffUtg: async () => ({ navn: 'Offentlige utgifter i prosent av BNP, Norden og EU', enhet: '% av BNP', merknad: 'Norges andel er lavere enn den ellers ville vært fordi BNP inkluderer petroleumsvirksomheten.', ...(await eurostat('gov_10a_main', { na_item: 'TE', sector: 'S13', unit: 'PC_GDP' }, '2005')) }),
     intBnp: async () => ({ navn: 'BNP-vekst, Norden og EU', enhet: '% volumendring fra året før', ...(await eurostat('nama_10_gdp', { na_item: 'B1GQ', unit: 'CLV_PCH_PRE' }, '2005')) }),
   };

@@ -19,6 +19,9 @@ import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
 import { lagPolitiskFilter } from './lib/politisk.mjs';
 import { hentMalinger, hentLokal, hentStatsregnskap, hentRegjeringen, hentStatssekretarer } from './lib/pa.mjs';
 import { hentOkonomi } from './lib/okonomi.mjs';
+import { hentBudsjett, lesGulbok } from './lib/budsjett.mjs';
+import { hentNokkeltall } from './lib/nokkeltall.mjs';
+import { hentSkatt } from './lib/skatt.mjs';
 import { hentVelgerSsb } from './lib/velgerssb.mjs';
 
 const ROT = new URL('..', import.meta.url).pathname;
@@ -570,6 +573,7 @@ if (!ER_HELSE) await hentLedelseBilder(hod, personer, { rot: ROT, logg });
 // Ta bare med bilder som faktisk finnes i public/hod/ (helse) eller public/ledelse/
 for (const p of hod.personer) if (p.bilde && !existsSync(`${ROT}public/${S.bilder}/${p.bilde}`)) delete p.bilde;
 // ---------- WA Public Affairs: målinger, lokalpolitikk og statsregnskapet ----------
+const eldreEnn = (g, dager) => !g?.oppdatert || Date.now() - new Date(g.oppdatert).getTime() > dager * 864e5;
 if (ALT) {
   for (const [fil, fn] of [
     ['malinger.json', async () => hentMalinger({ logg, rot: ROT, gammel: await lesJson(DATA + 'malinger.json', {}) })],
@@ -577,6 +581,10 @@ if (ALT) {
     ['statsregnskap.json', () => hentStatsregnskap({ logg })],
     ['okonomi.json', async () => hentOkonomi({ logg, gammel: await lesJson(DATA + 'okonomi.json', {}) })],
     ['velgerssb.json', async () => hentVelgerSsb({ logg, gammel: await lesJson(DATA + 'velgerssb.json', {}) })],
+    ['nokkeltall.json', async () => hentNokkeltall({ logg, gammel: await lesJson(DATA + 'nokkeltall.json', {}) })],
+    // DFØ oppdaterer månedlig og Lovdata når Stortinget vedtar; begge er store nedlastinger, så de hentes sjeldnere
+    ['budsjettposter.json', async () => { const g = await lesJson(DATA + 'budsjettposter.json', {}); return eldreEnn(g, 2) ? hentBudsjett({ logg, gulbok: lesGulbok() }) : g; }],
+    ['skatt.json', async () => { const g = await lesJson(DATA + 'skatt.json', {}); return eldreEnn(g, 7) ? hentSkatt({ logg, gammel: g }) : g; }],
   ]) {
     try { await writeFile(DATA + fil, JSON.stringify(await fn())); }
     catch (e) { logg(`ADVARSEL: ${fil} feilet (${e.message})`); }
