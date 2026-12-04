@@ -137,7 +137,7 @@ const SN_SEKSJON = { alle: '00-99', landbruk: 'A', petroleum: 'B', industri: 'C'
 async function hicp() {
   const [gml, ny] = await Promise.all([
     eurostat('prc_hicp_manr', { coicop: 'CP00' }, '2015-01').catch(() => null),
-    eurostat('prc_hicp_manr', { coicop18: 'TOTAL' }, '2015-01').catch(() => eurostat('prc_hicp_manr', { coicop18: 'CP00' }, '2015-01')).catch(() => null),
+    eurostat('prc_hicp_minr', { coicop18: 'TOTAL', unit: 'RCH_A' }, '2015-01').catch(() => null),
   ]);
   if (!gml && !ny) throw new Error('fant ingen HKPI-serie');
   if (!gml || !ny) return gml || ny;
@@ -146,7 +146,7 @@ async function hicp() {
     const start = ny.serier[g]?.[0]?.t || '9999';
     serier[g] = [...(gml.serier[g] || []).filter((x) => x.t < start), ...(ny.serier[g] || [])];
   }
-  return { ...ny, serier, tabell: 'Eurostat prc_hicp_manr (COICOP og COICOP 2018)' };
+  return { ...ny, serier, tabell: 'Eurostat prc_hicp_manr (til 2025) og prc_hicp_minr (ECOICOP ver. 2, fra 2026)' };
 }
 
 export async function hentNokkeltall({ logg = console.log, gammel = {} } = {}) {
