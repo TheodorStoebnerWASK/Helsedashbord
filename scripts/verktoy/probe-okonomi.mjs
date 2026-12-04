@@ -90,3 +90,16 @@ if (med('dfo')) {
   await sjekk('https://data.enova.no/', { vis: 600 });
   await sjekk('https://www.skatteetaten.no/satser/', { lenker: /satser\/[a-z]/ });
 }
+if (med('lov')) {
+  const { execSync } = await import('node:child_process');
+  try {
+    execSync('curl -sL -o /tmp/avd1.tar.bz2 https://api.lovdata.no/v1/publicData/get/lovtidend-avd1-2001-2025.tar.bz2 && mkdir -p /tmp/lov && tar -xjf /tmp/avd1.tar.bz2 -C /tmp/lov', { stdio: 'inherit' });
+    console.log(execSync('ls /tmp/lov | head; find /tmp/lov -type f | wc -l; grep -rlis "skattevedtak\\|om skatt av inntekt og formue" /tmp/lov | head -30', { encoding: 'utf8', maxBuffer: 1e8 }));
+    const f = execSync('grep -rlis "om skatt av inntekt og formue mv. for inntektsåret 2025" /tmp/lov | head -1', { encoding: 'utf8' }).trim();
+    if (f) console.log('FIL', f, execSync(`sed -e 's/<[^>]*>/ /g' "${f}" | tr -s ' \\n' | head -c 6000`, { encoding: 'utf8' }));
+  } catch (e) { console.log('lovdata feil', e.message.slice(0, 300)); }
+  try {
+    const j = await (await fetch('https://data.norges-bank.no/api/dataflow/all/all/latest?format=sdmx-json', { headers: UA })).json();
+    console.log('NB dataflows:', j.data.dataflows.map((f) => `${f.id}: ${f.names?.no || f.name}`).join('\n  '));
+  } catch (e) { console.log('nb feil', e.message); }
+}
