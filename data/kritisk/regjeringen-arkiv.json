@@ -4482,6 +4482,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3195492": {
+  "dep": 750,
+  "tittel": "Prop. 30 L (2026–2027) - Endringer i vassdragsreguleringsloven  og vannfallrettighetsloven  (felles konsesjonskraftpris)",
+  "beskrivelse": "Proposisjonen inneholder forslag til endringer i vassdragsreguleringsloven og vannfallrettighetslovens regler om pris på konsesjonskraft. Forslaget innebærer å innføre en felles prisbestemmelse for konsesjonskraft for alle vassdragskonsesjoner med vilkår om konsesjonskraft.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/prop.-30-l-20262027/id3195492/",
+  "dato": "2026-12-04T10:45:00.000Z",
+  "type": "Proposisjon",
+  "feed": "Dokument"
+ },
  "3195622": {
   "dep": 791,
   "tittel": "Høring - forslag om endringer i jernbaneloven",
@@ -4515,6 +4524,42 @@
   "beskrivelse": "Justis- og beredskapsminister Astri Aas-Hansen deltok denne uka på EUs justis- og innenriksrådsmøte i Brussel. På møtet tok Norge til orde for en strengere og mer samordnet visumpolitikk overfor Russland.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/norge-vil-ha-strengere-visumregler-for-russiske-borgere/id3195694/",
   "dato": "2026-12-03T13:07:11.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195806": {
+  "dep": 750,
+  "tittel": "Ny strategi peker ut retningen for energiforskningen mot 2050",
+  "beskrivelse": "Hvordan sikrer vi nok energi, kutter utslipp, styrker energisikkerheten og skaper nye arbeidsplasser i en tid med store endringer? Det er blant spørsmålene den nye forsknings- og innovasjonsstrategien Energi2050 skal bidra til å svare på.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-strategi-peker-ut-retningen-for-energiforskningen-mot-2050/id3195806/",
+  "dato": "2026-12-04T10:00:55.000Z",
+  "type": "Strategi/plan",
+  "feed": "Nyhet"
+ },
+ "3195810": {
+  "dep": 750,
+  "tittel": "Lik pris på konsesjonskraft for alle vasskraftkommunar",
+  "beskrivelse": "Regjeringa sender i dag forslag om endringar i vassdragsreguleringsloven og vannfallrettighetsloven om felles konsesjonskraftpris til Stortinget.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/lik-pris-pa-konsesjonskraft-for-alle-vasskraftkommunar/id3195810/",
+  "dato": "2026-12-04T10:45:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195818": {
+  "dep": 791,
+  "tittel": "Nye kontrakter: Posten og Helthjem skal levere aviser i distriktet",
+  "beskrivelse": "Posten Bring AS og Aktiv Norgesdistribusjon AS (en del av Helthjem-systemet) får de nye kontraktene for levering av aviser til områder som ikke har kommersiell avisdistribusjon. Posten skal fortsette å levere avis på ukedager i leveringsområde nord, mens Aktiv Norgesdistribusjon skal levere aviser i leveringsområde sør.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/nye-kontrakter-posten-og-helthjem-skal-levere-aviser-i-distriktet/id3195818/",
+  "dato": "2026-12-04T11:42:01.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3195821": {
+  "dep": 791,
+  "tittel": "Krever strakstiltak for togmangelen",
+  "beskrivelse": "Samferdselsministeren har bedt Jernbanedirektoratet om å finne og sette i gang tiltak for å løse den akutte togmangelen på Østlandet. Målet er et bedre togtilbud for pendlerne i 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/krever-strakstiltak-for-togmangelen/id3195821/",
+  "dato": "2026-12-04T10:32:06.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
