@@ -10,7 +10,7 @@ on:
   # Kjør også når koden eller oppsettet endres (ikke ved endringer i data/, så det blir ingen løkke)
   push:
     branches: [main]
-    paths: ['scripts/**', 'config/**', '.github/workflows/**']
+    paths: ['scripts/**', 'config/**', '.github/workflows/oppdater-data.yml', '!scripts/verktoy/**']
 
 permissions:
   contents: write

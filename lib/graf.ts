@@ -4,7 +4,7 @@ import { S } from '@/lib/sektor';
 
 export interface Serie {
   navn: string;
-  data: number[];
+  data: (number | null)[]; // null = mangler (tegnes ikke, aldri som 0)
   farge?: string;
   fargerPerPunkt?: string[]; // f.eks. partifarge per stolpe
 }
@@ -23,6 +23,26 @@ export interface GrafSpec {
   enhet?: string;
   skjulLegende?: boolean; // når undertittelen forklarer fargene selv
   skraEtiketter?: boolean; // datoer på x-aksen skråstilt (tette tidsserier)
+  /** Hva slags tall dette er, vises over grafen og følger med ved eksport */
+  datatype?: Datatype;
+  /** Kort forklaring av tallene (utvalg, usikkerhet, sammenlignbarhet). Vises under grafen og følger med ved eksport. */
+  merknad?: string;
+  /** Vis tall med én desimal (f.eks. 26,3 %) */
+  desimaler?: number;
+}
+
+export type Datatype = 'valgresultat' | 'maling' | 'valgundersokelse' | 'panel' | 'registerdata' | 'medieanalyse' | 'egen';
+export const DATATYPE_NAVN: Record<Datatype, string> = {
+  valgresultat: 'Valgresultat', maling: 'Meningsmåling', valgundersokelse: 'Valgundersøkelse', panel: 'Panelundersøkelse',
+  registerdata: 'Registerdata', medieanalyse: 'Medieanalyse', egen: 'Egen beregning',
+};
+/** Kildelinjen slik den står på eksporterte grafer: kilde, datatype og måleenhet. */
+export function kildeLinje(spec: GrafSpec) {
+  const deler = [spec.kilde || STANDARD_KILDE];
+  if (spec.datatype) deler.push(`Datatype: ${DATATYPE_NAVN[spec.datatype]}.`);
+  if (spec.enhet && !/prosent|%|mandater|poeng|skala|antall|indeks/i.test(`${spec.undertittel || ''} ${spec.tittel}`)) deler.push(`Enhet: ${spec.enhet}.`);
+  if (spec.merknad) deler.push(spec.merknad);
+  return deler.map((d) => d.trim().replace(/([^.!?])$/, '$1.')).join(' ');
 }
 
 export const WA = {
@@ -40,7 +60,7 @@ export const WA = {
 export const FONT = '"DM Sans", system-ui, sans-serif';
 const STANDARD_KILDE = 'Kilde: Stortinget (data.stortinget.no) og regjeringen.no. Bearbeidet av Wergeland Apenes.';
 
-const tall = (v: unknown) => (typeof v === 'number' ? v.toLocaleString('nb-NO') : String(v ?? ''));
+const tall = (v: unknown) => (typeof v === 'number' ? v.toLocaleString('nb-NO', { maximumFractionDigits: 2 }) : v == null || v === '-' ? '–' : String(v));
 const prikk = (f: string) => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${f};margin-right:8px;vertical-align:-1px"></span>`;
 
 export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
@@ -105,7 +125,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
       textStyle: { color: WA.ink, fontFamily: FONT, fontSize: 12 },
       formatter: (ps: unknown) => {
         const liste = (Array.isArray(ps) ? ps : [ps]) as { axisValue?: string; name: string; seriesName: string; value: number; color: string }[];
-        const synlige = liste.filter((p) => p.value !== 0 || liste.length === 1);
+        const synlige = liste.filter((p) => (p.value !== 0 && p.value != null) || liste.length === 1);
         const rader = synlige.map((p) => `<div style="display:flex;justify-content:space-between;gap:18px;line-height:1.7">${flere ? `<span>${prikk(p.color)}${p.seriesName}</span>` : `<span>${prikk(p.color)}${spec.tittel.split(':')[0]}</span>`}<b style="font-weight:600">${tall(p.value)}${enhet}</b></div>`);
         const sum = spec.stablet && synlige.length > 1 ? `<div style="display:flex;justify-content:space-between;gap:18px;border-top:1px solid ${WA.line};margin-top:4px;padding-top:4px"><span>Totalt</span><b style="font-weight:600">${tall(synlige.reduce((a, p) => a + (Number(p.value) || 0), 0))}${enhet}</b></div>` : '';
         return `<div style="font-weight:600;margin-bottom:4px">${liste[0]?.axisValue ?? liste[0]?.name ?? ''}</div>${rader.join('')}${sum}`;
@@ -119,7 +139,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
       if (linje) {
         const farge = /^#[0-9a-f]{6}$/i.test(s.farge || '') ? s.farge! : WA.blue;
         return {
-          type: 'line', name: s.navn, data: s.data, smooth: 0.15, symbol: 'circle', symbolSize: 8, showSymbol: s.data.length <= 14,
+          type: 'line', name: s.navn, data: s.data, connectNulls: false, smooth: 0.15, symbol: 'circle', symbolSize: 8, showSymbol: s.data.length <= 14,
           lineStyle: { width: 2, color: farge }, itemStyle: { color: farge, borderColor: '#fff', borderWidth: 2 },
           // Én serie: svak fyll under linjen
           areaStyle: flere ? undefined : { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: farge + '33' }, { offset: 1, color: farge + '00' }] } },
@@ -132,7 +152,7 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
         data: s.data.map((v, i) => ({ value: v, itemStyle: { color: s.fargerPerPunkt?.[i] || s.farge, borderRadius: radius } })),
         // 2 px hvit luft mellom stablede segmenter
         itemStyle: spec.stablet ? { borderColor: '#fff', borderWidth: 1 } : undefined,
-        label: visVerdier ? { show: true, position: liggende ? 'right' : 'top', distance: 6, color: WA.ink, fontFamily: FONT, fontSize: 12, fontWeight: 500, formatter: (p: { value: number }) => tall(p.value) } : undefined,
+        label: visVerdier ? { show: true, position: liggende ? 'right' : 'top', distance: 6, color: WA.ink, fontFamily: FONT, fontSize: 12, fontWeight: 500, formatter: (p: { value: number | null }) => (p.value == null ? '' : spec.desimaler ? p.value.toLocaleString('nb-NO', { minimumFractionDigits: spec.desimaler, maximumFractionDigits: spec.desimaler }) : tall(p.value)) } : undefined,
         emphasis: { focus: flere ? 'series' : 'none', itemStyle: { opacity: 0.85 } },
       };
     }) as EChartsOption['series'],
@@ -161,7 +181,7 @@ export async function lagPresentasjonsPng(spec: GrafSpec, grafUrl: string, grafB
   maal.font = '400 15px "DM Sans", sans-serif';
   const under = spec.undertittel ? brytLinjer(maal, spec.undertittel, bredde - pad * 2) : [];
   maal.font = '300 12px "DM Sans", sans-serif';
-  const kilde = brytLinjer(maal, spec.kilde || STANDARD_KILDE, bredde - pad * 2 - 190);
+  const kilde = brytLinjer(maal, kildeLinje(spec), bredde - pad * 2 - 190);
   const topp = pad + tittel.length * 38 + (under.length ? 6 + under.length * 22 : 0) + 22;
   const bunn = 30 + kilde.length * 17 + pad;
   const hoyde = topp + grafHoyde + bunn;
@@ -249,7 +269,9 @@ function leggTilGrafSlide(pptx: any, spec: GrafSpec, logo: string) {
     overlapp = true;
   }
   const etiketter = spec.kategorier.map((k, i) => (spec.kategoriStil?.[i] === 'dempet' ? `${k} *` : k));
-  const data = serier.map((s) => ({ name: s.navn, labels: etiketter, values: s.data }));
+  // PowerPoint-grafer kan ikke ha tomme verdier i stolper; manglende tall blir tomme celler i linjer og 0 uten etikett i stolper
+  const data = serier.map((s) => ({ name: s.navn, labels: etiketter, values: s.data.map((v) => (v == null ? (linje ? null : 0) : v)) }));
+  const harDesimaler = spec.desimaler != null ? spec.desimaler > 0 : serier.some((s) => s.data.some((v) => v != null && !Number.isInteger(v)));
   const liggende = spec.form === 'liggende';
   const linje = spec.form === 'linje';
   const visLegend = spec.serier.length > 1;
@@ -271,10 +293,10 @@ function leggTilGrafSlide(pptx: any, spec: GrafSpec, logo: string) {
     catGridLine: { style: 'none' },
     showLegend: visLegend, legendPos: 't', legendFontFace: 'DM Sans', legendFontSize: 11, legendColor: '4A4843',
     showValue: visVerdier, dataLabelFontFace: 'DM Sans', dataLabelFontSize: 10, dataLabelColor: '4A4843',
-    dataLabelFormatCode: '#,##0;;', dataLabelPosition: stablet ? 'ctr' : 'outEnd',
+    dataLabelFormatCode: harDesimaler ? '#,##0.0;-#,##0.0;' : '#,##0;-#,##0;', dataLabelPosition: stablet ? 'ctr' : 'outEnd',
     lineSize: 2, lineDataSymbol: 'circle', lineDataSymbolSize: 6,
   });
-  slide.addText(spec.kilde || STANDARD_KILDE, { x: 0.6, y: 6.95, w: 10, h: 0.3, fontFace: 'DM Sans Light', fontSize: 9, color: '8A877F', margin: 0 });
+  slide.addText(kildeLinje(spec), { x: 0.6, y: 6.85, w: 11.4, h: 0.45, fontFace: 'DM Sans Light', fontSize: 9, valign: 'top', color: '8A877F', margin: 0 });
   slide.addImage({ data: logo, x: 12.3, y: 6.9, w: 0.42, h: 0.226 });
 }
 

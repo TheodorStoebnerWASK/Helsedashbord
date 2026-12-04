@@ -4,7 +4,7 @@ import * as echarts from 'echarts/core';
 import { BarChart, LineChart } from 'echarts/charts';
 import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
-import { lagEchartsOpsjon, kopierBilde, lastNed, lagPowerPoint, lagPresentasjonsPng, filnavn, type GrafSpec } from '@/lib/graf';
+import { lagEchartsOpsjon, kopierBilde, lastNed, lagPowerPoint, lagPresentasjonsPng, filnavn, DATATYPE_NAVN, type GrafSpec } from '@/lib/graf';
 import { useSamling } from './Samling';
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer]);
@@ -40,6 +40,7 @@ export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: numb
     <figure className="graf">
       <figcaption className="graf-hode">
         <div>
+          {spec.datatype && <span className={`datatype datatype-${spec.datatype}`}>{DATATYPE_NAVN[spec.datatype]}</span>}
           <h3>{spec.tittel}</h3>
           {spec.undertittel && <p className="dempet">{spec.undertittel}</p>}
         </div>
@@ -67,12 +68,13 @@ export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: numb
             <thead><tr><th></th>{spec.serier.map((s) => <th key={s.navn}>{s.navn}</th>)}</tr></thead>
             <tbody>
               {spec.kategorier.map((k, i) => (
-                <tr key={k}><td>{k}</td>{spec.serier.map((s) => <td key={s.navn} className="tall">{s.data[i]}</td>)}</tr>
+                <tr key={k}><td>{k}</td>{spec.serier.map((s) => <td key={s.navn} className="tall">{s.data[i] == null ? '–' : s.data[i]!.toLocaleString('nb-NO', { maximumFractionDigits: 2 })}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
+      {(spec.merknad || spec.datatype) && <figcaption className="graf-fot">{spec.kilde && <span>Kilde: {spec.kilde.replace(/^Kilde:\s*/, '')}</span>}{spec.merknad && <span> {spec.merknad}</span>}</figcaption>}
       {melding && <div className="toast" role="status">{melding}</div>}
     </figure>
   );

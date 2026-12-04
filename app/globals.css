@@ -981,3 +981,13 @@ button.topp-produkt:hover .pil { color: var(--text-primary); }
 .salg-stats .stat { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; }
 .salg-stats .stat-tall { color: #3D99C7; }
 .salg-stats .stat.klikkbar:hover .stat-tall { color: var(--wa-blue-deep); }
+
+/* Grafer med datatype (Velgerne og Målinger): hva slags tall det er, og kilde/merknad under grafen */
+.datatype { display: inline-block; font: 500 10px/1 var(--font-sans, 'DM Sans', sans-serif); letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; margin-bottom: 6px; border: 1px solid currentColor; border-radius: 2px; color: #4A4843; }
+.datatype-valgresultat { color: #0A0A0A; }
+.datatype-maling { color: #2F86B8; }
+.datatype-valgundersokelse { color: #2E7D5B; }
+.datatype-panel { color: #8A5AB0; }
+.datatype-egen { color: #B5651D; }
+.datatype-registerdata, .datatype-medieanalyse { color: #7D7A74; }
+.graf-fot { display: block; margin-top: var(--space-2); font: var(--type-body-sm); font-size: 12px; color: var(--text-muted, #7D7A74); line-height: 1.5; }
