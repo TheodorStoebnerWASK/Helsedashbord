@@ -103,3 +103,20 @@ if (med('lov')) {
     console.log('NB dataflows:', j.data.dataflows.map((f) => `${f.id}: ${f.names?.no || f.name}`).join('\n  '));
   } catch (e) { console.log('nb feil', e.message); }
 }
+if (med('skatt')) {
+  const { execSync } = await import('node:child_process');
+  const sh = (c) => execSync(c, { encoding: 'utf8', maxBuffer: 1e9 });
+  sh('mkdir -p /tmp/lov && cd /tmp/lov && for f in lovtidend-avd1-2001-2025 lovtidend-avd1-2026; do curl -sL -o $f.tar.bz2 https://api.lovdata.no/v1/publicData/get/$f.tar.bz2 && tar -xjf $f.tar.bz2; done');
+  const tittel = (f) => (/<title>([^<]*)<\/title>/i.exec(sh(`head -c 4000 "${f}"`)) || [])[1] || '';
+  const filer = sh('ls /tmp/lov/lti/2013/*.xml /tmp/lov/lti/2019/*.xml /tmp/lov/lti/2024/*.xml /tmp/lov/lti/2025/*.xml /tmp/lov/lti/2026/*.xml 2>/dev/null').trim().split('\n');
+  const vedtak = filer.map((f) => [f, tittel(f)]).filter(([, t]) => /^Stortingsvedtak/i.test(t));
+  console.log('STORTINGSVEDTAK:\n  ' + vedtak.map(([f, t]) => `${f.replace('/tmp/lov/lti/', '')} ${t}`).join('\n  '));
+  const tekst = (f) => sh(`sed -e 's/<[^>]*>/ /g' "${f}" | tr -s ' \\n'`);
+  for (const [f, t] of vedtak.filter(([f, t]) => /2024|2025|2026/.test(f) && /skatt av inntekt og formue|avgifter mv\. til folketrygden|merverdiavgift|CO2|særavgift|grunnrente/i.test(t)).slice(0, 8)) {
+    const x = tekst(f);
+    console.log(`\n##### ${t}\n`);
+    for (const re of [/§ 2-1 \. Formuesskatt til staten[\s\S]{0,900}/, /§ 2-3 \. Formuesskatt til kommunene[\s\S]{0,500}/, /§ 3-1 \. Trinnskatt[\s\S]{0,900}/, /§ 3-2 \. Fellesskatt[\s\S]{0,500}/, /§ 3-3 \. Skatt til staten[\s\S]{0,700}/, /§ 3-4 \. Skatt på grunnrente[\s\S]{0,400}/, /§ 3-4 A[\s\S]{0,300}/, /§ 3-8 \.[\s\S]{0,500}/, /§ 4-1 \.[\s\S]{0,300}/, /§ 4-2 \.[\s\S]{0,300}/, /oppjusterings[\s\S]{0,300}/i, /arbeidsgiveravgift[\s\S]{0,1200}/i, /§ 1[\s\S]{0,1500}/, /CO2-avgift[\s\S]{0,1200}/i]) {
+      const m = re.exec(x); if (m) console.log('  >>', m[0].slice(0, 1500), '\n');
+    }
+  }
+}
