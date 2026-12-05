@@ -1895,5 +1895,14 @@
   "dato": "2026-12-03T13:55:19.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3195931": {
+  "dep": 421,
+  "tittel": "Norge takker FNs torturkomite for konstruktiv dialog",
+  "beskrivelse": "Norge takker FNs torturkomite for en konstruktiv og grundig dialog i forbindelse med komiteens gjennomgang av Norges etterlevelse av FNs konvensjon mot tortur.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-takker-fns-torturkomite-for-konstruktiv-dialog/id3195931/",
+  "dato": "2026-12-04T19:30:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
