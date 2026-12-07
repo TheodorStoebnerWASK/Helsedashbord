@@ -50,11 +50,10 @@ const PERSON = 'wa-helse-person';
 const helg = () => [0, 6].includes(new Date().getDay());
 const dagerFra = (n: number) => iso(new Date(Date.now() + n * 86400000));
 
-/** «Hvem hos WA»: valget huskes og følger med mellom underfanene. */
+/** «Hvem hos WA»: valget gjelder bare fanen der det gjøres, slik at det ikke skjuler innhold andre steder. */
 export function usePerson() {
-  const [person, setRaw] = useState('');
-  useEffect(() => { try { setRaw(localStorage.getItem(PERSON) || ''); } catch { /* ok */ } }, []);
-  const sett = (v: string) => { setRaw(v); try { localStorage.setItem(PERSON, v); } catch { /* ok */ } };
+  const [person, sett] = useState('');
+  useEffect(() => { try { localStorage.removeItem(PERSON); } catch { /* ok */ } }, []);
   return [person, sett] as const;
 }
 

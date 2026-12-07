@@ -206,6 +206,7 @@ const KART = {
   pa: lagKart(FANER_PA as unknown as readonly Fane[]),
 };
 // Faner der de globale filtrene (periode, kategori, søk) gir mening
+const FILTRE_START: Filtre = { sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false };
 const MED_FILTER = new Set<string>(['oversikt', 'politikk', 'kunder', 'stortinget', 'regjering']);
 
 // Kort forklaring øverst i hver visning
@@ -232,7 +233,7 @@ const INTRO: Record<string, string> = {
   selskaper: 'Her kan du se de største helseselskapene i Norge per sektor, med ansatte, omsetning og resultat. Klikk på et selskap for regnskap, EMA-saker, studier og omtale.',
   nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Velg kilder og tidsrom, eller søk i nyhetene.',
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
-  kundeoversikt: 'Startsiden for kunde- og salgsarbeidet. Her ser du ukens møter, hva som krever oppfølging nå, nytt hos kundene og prospektene, og nye salgsmuligheter. Det viktigste står øverst. Filtrer på rådgiver, sektor og kundestatus; filtrene følger med til de andre fanene. Klikk på et selskap for å åpne profilen.',
+  kundeoversikt: 'Startsiden for kunde- og salgsarbeidet. Her ser du ukens møter, hva som krever oppfølging nå, nytt hos kundene og prospektene, og nye salgsmuligheter. Det viktigste står øverst. Filtrer på rådgiver, sektor og kundestatus. Filtrene gjelder bare den fanen du står i. Klikk på et selskap for å åpne profilen.',
   moter: 'Alle kundemøter, kommende og gjennomførte. Filtrer på rådgiver, sektor og kundestatus, og legg inn nye møter. Hvert møte knyttes til selskapet og vises i selskapsprofilen og i Salgsoppfølging.',
   kontakter: 'Registeret over alle selskapene: kunder, prospekter og øvrige selskaper. Søk og filtrer, og klikk på et selskap for profilen med kontaktpersoner, ansvarlig rådgiver, kundestatus, saker, salgsmuligheter, møtehistorikk og notater. Under «Kontaktinfo» finner du alle kontaktpersonene samlet, og kan laste dem ned som CSV.',
   pitch: 'Verktøyet for det aktive salgsarbeidet. Her ser du hvem som skal kontaktes, hvilke tilbud som er sendt og hvilke prospekter som trenger oppfølging. Sett ansvarlig rådgiver, fase, siste kontakt, avtalt møte og neste steg direkte i tabellen. Alt lagres med en gang og deles med teamet.',
@@ -378,7 +379,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
   const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: sektor === 'helse' ? 'kundeoversikt' : 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner' });
-  const [filtre, setF] = useState<Filtre>({ sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false });
+  const [filtre, setF] = useState<Filtre>(FILTRE_START);
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
   const [tema, setTema] = useState<string | null>(null);
@@ -424,7 +425,15 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     history.replaceState(null, '', ny);
   }, [hoved, under]);
 
+  const aktivFane = FANER_AKTIV.find((f) => f.id === hoved) || FANER_AKTIV[0];
+  const aktivUnder: string = aktivFane.under.length ? under[hoved] || aktivFane.under[0].id : '';
+  // Filterlinjen øverst vises bare på noen faner. Der den er skjult, gjelder standardfiltrene, slik at et filter
+  // valgt på én fane aldri skjuler innhold på en annen fane der du ikke ser eller kan endre det.
+  const visFilterlinje = MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && (hoved === 'stortinget' || hoved === 'regjering'));
+  const filtreAktive = useMemo(() => (visFilterlinje ? filtre : FILTRE_START), [visFilterlinje, filtre]);
+
   const filtrert = useMemo(() => {
+    const filtre = filtreAktive;
     if (!data) return [];
     let l = data.elementer;
     const ses = new Set(sesjonerI(filtre.sesjon, data));
@@ -433,7 +442,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     if (filtre.kunStore) l = l.filter((e) => e.storEndring);
     if (filtre.sok) l = sok(l, filtre.sok, data);
     return l;
-  }, [data, filtre]);
+  }, [data, filtreAktive]);
 
   const ctx = useMemo(() => {
     if (!data) return null;
@@ -441,6 +450,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     const um = Object.fromEntries(data.taksonomi.temaer.flatMap((t) => (t.undertemaer || []).map((u) => [u.id, u.navn])));
     const kf = Object.fromEntries(data.taksonomi.kategorier.map((k) => [k.id, k.farge]));
     const kn = Object.fromEntries(data.taksonomi.kategorier.map((k) => [k.id, k.navn]));
+    const filtre = filtreAktive;
     const sesjoner = sesjonerI(filtre.sesjon, data);
     settMndStart(sesjoner[0] ? `${sesjoner[0].slice(0, 4)}-10` : '2025-10');
     return {
@@ -453,10 +463,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       katFarge: (id: string) => kf[id] || '#8A877F',
       katNavn: (id: string) => kn[id] || id,
     };
-  }, [data, filtre, filtrert, byttFane]);
-
-  const aktivFane = FANER_AKTIV.find((f) => f.id === hoved) || FANER_AKTIV[0];
-  const aktivUnder: string = aktivFane.under.length ? under[hoved] || aktivFane.under[0].id : '';
+  }, [data, filtreAktive, filtrert, byttFane]);
   const vis = (id: string) => (aktivFane.under.length ? aktivUnder === id : hoved === id);
   const pa = sektor === 'pa' && hoved === 'stortinget';
   if (feil) return <div className="laster">{feil}</div>;
@@ -536,7 +543,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             </div>
           </div>
         )}
-        {MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && (hoved === 'stortinget' || hoved === 'regjering')) && <div className="filterlinje">
+        {visFilterlinje && <div className="filterlinje">
           <button className="filterknapp innhold" aria-expanded={visFiltre} onClick={() => setVisFiltre(!visFiltre)}>
             Filtre og søk{((filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)) > 0 ? ` (${(filtre.sesjon !== 'p:2025-2029' ? 1 : 0) + filtre.kategorier.length + (filtre.sok ? 1 : 0) + (filtre.kunStore ? 1 : 0)} aktive)` : ''} <span aria-hidden>{visFiltre ? '▴' : '▾'}</span>
           </button>

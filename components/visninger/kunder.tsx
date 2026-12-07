@@ -255,11 +255,13 @@ export const STATUS_FILTER: { id: StatusFilter; navn: string }[] = [
 export const statusPasser = (f: StatusFilter, k?: KundeInfo) =>
   !f || (f === 'folger' ? k?.status === 'kunde' || k?.status === 'prospekt' : f === 'uten' ? !k?.status : k?.status === f);
 
-/** Sektor- og statusfilteret følger med mellom underfanene i Kunder og salg (som «Hvem hos WA»). */
+/**
+ * Sektor- og statusfilteret gjelder bare fanen der det velges. Det huskes ikke mellom fanene eller mellom besøk,
+ * slik at et filter valgt ett sted aldri skjuler selskaper et annet sted. Gamle lagrede valg ryddes bort.
+ */
 function useHusket<T extends string>(nokkel: string, start: T) {
-  const [v, setV] = useState<T>(start);
-  useEffect(() => { try { const x = localStorage.getItem(nokkel); if (x !== null) setV(x as T); } catch { /* ok */ } }, [nokkel]);
-  return [v, (x: T) => { setV(x); try { localStorage.setItem(nokkel, x); } catch { /* ok */ } }] as const;
+  useEffect(() => { try { localStorage.removeItem(nokkel); } catch { /* ok */ } }, [nokkel]);
+  return useState<T>(start);
 }
 export const useSektorFilter = () => useHusket<string>('wa-helse-ks-sektor', '');
 export const useStatusFilter = () => useHusket<StatusFilter>('wa-helse-ks-status', '');
