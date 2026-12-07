@@ -74369,5 +74369,60 @@
   "dato": "2026-12-04T17:21:12.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3196019": {
+  "dep": 709,
+  "tittel": "Presseinvitasjon: Vil mobilisere mer privat kapital til norske vekstbedrifter",
+  "beskrivelse": "Næringsminister Cecilie Myrseth og finansminister Jens Stoltenberg inviterer 9. desember sentrale aktører fra næringslivet og finansbransjen til et møte om hvordan vi kan få mer privat kapital inn i norske vekstbedrifter.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/presseinvitasjon-vil-mobilisere-mer-privat-kapital-til-norske-vekstbedrifter/id3196019/",
+  "dato": "2026-12-07T09:59:16.000Z",
+  "type": "Presseinvitasjon",
+  "feed": "Nyhet"
+ },
+ "3196021": {
+  "dep": 421,
+  "tittel": "BPA-ekspertutvalget overleverer sin rapport",
+  "beskrivelse": "Regjeringen har tidligere satt ned et ekspertutvalg om brukerstyrt personlig assistanse. Onsdag 16. desember overleverer utvalget sin rapport.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/bpa-ekspertutvalget-overleverer-sin-rapport/id3196021/",
+  "dato": "2026-12-07T14:00:58.000Z",
+  "type": "Rapport",
+  "feed": "Nyhet"
+ },
+ "3196042": {
+  "dep": 463,
+  "tittel": "Høring - forslag til revidert forordning om Den europeiske grense- og kystvakt (Frontex)",
+  "beskrivelse": "EU-Kommisjonen la 27.10.2026 frem forslag til revidert forordning om Den europeiske grense- og kystvakt (Frontex). Justis- og beredskapsdepartementet sender med dette forslaget på høring",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-revidert-forordning-om-den-europeiske-grense-og-kystvakt-frontex/id3196042/",
+  "dato": "2026-12-07T11:34:45.000Z",
+  "type": "Høring",
+  "feed": "Dokument",
+  "fast": true
+ },
+ "3196046": {
+  "dep": 709,
+  "tittel": "Presseinvitasjon: Hvordan skal Norge utvikle romkompetansen?",
+  "beskrivelse": "Næringsministeren og forsknings- og høyere utdanningsministeren inviterer til innspillsmøte og fagseminar om forskning, kompetanse og norsk romvirksomhet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/presseinvitasjon-hvordan-skal-norge-utvikle-romkompetansen/id3196046/",
+  "dato": "2026-12-07T11:37:29.000Z",
+  "type": "Presseinvitasjon",
+  "feed": "Nyhet"
+ },
+ "3196157": {
+  "dep": 833,
+  "tittel": "Utenriksdepartementet fjerner reiseadvarselen for Cuba",
+  "beskrivelse": "Utenriksdepartementet fjerner i dag reiseadvarselen for Cuba.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/utenriksdepartementet-fjerner-reiseadvarselen-for-cuba/id3196157/",
+  "dato": "2026-12-07T13:46:04.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196159": {
+  "dep": 833,
+  "tittel": "Utenriksdepartementet endrer reiseadvarselen for Malaysia",
+  "beskrivelse": "Utenriksdepartementet endrer i dag reiseadvarselen for Malaysia.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/utenriksdepartementet-endrer-reiseadvarselen-for-malaysia/id3196159/",
+  "dato": "2026-12-07T13:59:10.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
