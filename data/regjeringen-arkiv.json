@@ -1904,5 +1904,14 @@
   "dato": "2026-12-04T19:30:00.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3196021": {
+  "dep": 421,
+  "tittel": "BPA-ekspertutvalget overleverer sin rapport",
+  "beskrivelse": "Regjeringen har tidligere satt ned et ekspertutvalg om brukerstyrt personlig assistanse. Onsdag 16. desember overleverer utvalget sin rapport.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/bpa-ekspertutvalget-overleverer-sin-rapport/id3196021/",
+  "dato": "2026-12-07T14:00:58.000Z",
+  "type": "Rapport",
+  "feed": "Nyhet"
  }
 }
