@@ -1,0 +1,4 @@
+{
+ "_merknad": "Logoer lagt inn for hånd i public/logo/manuell/<orgnr>.<filtype> for selskaper som er lagt til i markedslisten fra dashbordet (ikke i config/selskaper.json). Selskapene i config/selskaper.json får manuelle logoer automatisk ved datainnhentingen.",
+ "logoer": { "935986109": "png" }
+}
