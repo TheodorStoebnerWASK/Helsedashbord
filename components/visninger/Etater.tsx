@@ -49,11 +49,12 @@ const merke = (navn: string) => {
 };
 const lenke = (u?: string) => (u ? (u.startsWith('http') ? u : `https://${u}`) : undefined);
 
-export function Etater() {
+/** utvalg: bare etater av noen typer (WA Helse skiller helseforetakene fra etatene) */
+export function Etater({ utvalg }: { utvalg?: (type?: string) => boolean } = {}) {
   const { filtrert, data } = useData();
   const [q, setQ] = useState('');
   const [valgtGruppe, setValgtGruppe] = useState('');
-  const liste = LISTER[S().id] || [];
+  const liste = (LISTER[S().id] || []).filter((x) => !utvalg || utvalg(x.type));
   const tall = TALL[S().id] || {};
   const omtale = useMemo(() => Object.fromEntries(liste.map((e) => {
     const ord = sokeord(e.navn).map((o) => o.toLowerCase());

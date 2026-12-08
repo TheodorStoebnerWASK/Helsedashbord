@@ -21,13 +21,15 @@ function innleggI(xml, maks) {
   return ut;
 }
 
-export async function hentDebatter(sesjoner, cache, { sth, hent, logg, erHelse, erHelseSak, ministerRx = /helse- og omsorgsminister/i, maks = 900 }) {
-  let nye = 0;
+export async function hentDebatter(sesjoner, cache, { sth, hent, logg, erHelse, erHelseSak, ministerRx = /helse- og omsorgsminister/i, maks = 900, maksNye = Infinity }) {
+  let nye = 0, hentet = 0;
   for (const sesjon of sesjoner) {
+    if (hentet >= maksNye) { logg(`Debatter: nådde grensen på ${maksNye} referater, resten hentes ved neste kjøring`); break; }
     const liste = ((await sth(`publikasjoner?publikasjontype=referat&sesjonid=${sesjon}`)).publikasjoner_liste || [])
       .filter((x) => String(x.id).startsWith('refs-')); // refs = Stortingets plenum
     for (const ref of liste) {
       if (cache[ref.id]?.komplett) continue;
+      if (hentet++ >= maksNye) break;
       try {
         const xml = await hent(`https://data.stortinget.no/eksport/publikasjon?publikasjonid=${ref.id}`, { json: false });
         const komplett = /<Forhandlinger[^>]*Status="Komplett"/.test(xml);

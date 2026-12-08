@@ -9,6 +9,7 @@ import { lagRegler, regelKlassifiser, kiKlassifiser, hashTekst, finnUndertemaer 
 import { hentVoteringer } from './lib/voteringer.mjs';
 import { hentInnspill } from './lib/innspill.mjs';
 import { hentDebatter } from './lib/debatter.mjs';
+import { hentKomiteHistorikk, komiteVerv } from './lib/komitehistorikk.mjs';
 import { hentStortinget } from './lib/stortinget.mjs';
 import { hentNyheter, KILDER as NYHETSKILDER, KILDER_PER_SEKTOR } from './lib/nyheter.mjs';
 import { hentEma, hentNyeMetoder, byggMetoder, hentMoteplan, hentBlaresept } from './lib/access.mjs';
@@ -36,14 +37,18 @@ const ER_HELSE = SEKTOR === 'helse';
 const DATA = ROT + S.data;
 const API = 'https://data.stortinget.no/eksport';
 const PERIODE = '2025-2029';
-// To stortingsperioder gir sammenligningsgrunnlag: forrige (2021–2025) og inneværende (2025–2029)
+// To stortingsperioder gir sammenligningsgrunnlag: forrige (2021–2025) og inneværende (2025–2029).
+// WA Helse har i tillegg 2017–2021 for historiske sammenligninger (uten KI-klassifisering, bare nøkkelord).
 const PERIODER = [
+  ...(ER_HELSE ? [{ id: '2017-2021', navn: '2017–2021', fra: '2017-2018', til: '2020-2021', start: '2017-10-01', historisk: true }] : []),
   { id: '2021-2025', navn: '2021–2025', fra: '2021-2022', til: '2024-2025', start: '2021-10-01' },
   { id: '2025-2029', navn: '2025–2029', fra: '2025-2026', til: '2028-2029', start: '2025-10-01' },
 ];
 // WA Public Affairs (alt) tar med alt fra Stortinget og regjeringen, og derfor bare inneværende periode
 const ALT = !!S.alt;
-const FORSTE_SESJON = ALT ? PERIODER[1].fra : PERIODER[0].fra;
+const FORSTE_SESJON = ALT ? PERIODER.at(-1).fra : PERIODER[0].fra;
+// Sesjoner før denne klassifiseres bare med nøkkelord (ingen KI-kostnad for historikken)
+const KI_FRA = '2021-2022';
 const KOMITE = S.komite;
 const MINISTRE = new Set(S.ministre); // spørsmål til disse statsrådene tas alltid med
 // Komiteer og statsråder med bredere ansvar enn dashbordet (næringskomiteen, næringsministeren): sakene derfra
@@ -106,7 +111,8 @@ const leggTilPerson = (p, ekstra = {}) => {
     ...ekstra,
   });
 };
-for (const per of ALT ? PERIODER.slice(1) : PERIODER) for (const p of (await sth(`representanter?stortingsperiodeid=${per.id}`)).representanter_liste || []) leggTilPerson(p);
+const representanter = new Set(); // faste representanter i periodene, for komitéhistorikken
+for (const per of ALT ? PERIODER.slice(-1) : PERIODER) for (const p of (await sth(`representanter?stortingsperiodeid=${per.id}`)).representanter_liste || []) { leggTilPerson(p); representanter.add(p.id); }
 const dagens = (await sth('dagensrepresentanter')).dagensrepresentanter_liste;
 for (const p of dagens) leggTilPerson(p, { komiteer: (p.komiteer_liste || []).map((k) => k.id), aktiv: true, epost: p.epost });
 const komiteMedlemmer = dagens.filter((p) => (p.komiteer_liste || []).some((k) => k.id === KOMITE)).map((p) => p.id);
@@ -115,6 +121,7 @@ logg(`Personer: ${Object.keys(personer).length}, komitémedlemmer: ${komiteMedle
 
 // ---------- Rådata → kandidater ----------
 const kandidater = [];
+const statsrader = {}; // «id|tittel» → statsråden som svarte på spørsmål, med første og siste svardato
 const alleSaker = new Map(); // alle saker i perioden (også ikke-helse), for voteringsmatrisen // {id, type, typeNavn, tittel, direkte, kontekst, ekstra, data}
 const SP_TYPER = [
   { sti: 'skriftligesporsmal', type: 'skriftlig', navn: 'Skriftlig spørsmål', url: (q) => `https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qnid=${q.id}` },
@@ -137,13 +144,20 @@ for (const sesjon of sesjoner) {
       // medlemmer når de handler om helse, fra andre representanter bare når selve spørsmålet (starten av teksten) gjelder helse.
       const fraKomite = komiteMedlemmer.includes(q.sporsmal_fra?.id);
       if (!tilHod && !((fraKomite || tilFiltrert) ? regler.helse.test(tekst) : regler.helse.test(tekst.slice(0, 220)))) continue;
+      // Statsråden som svarte, med tittel og datoer: gir hvem som var statsråd når, også for tidligere regjeringer
+      const svarDato = dato(q.besvart_dato)?.slice(0, 10);
+      if (tilHod && q.besvart_av?.id && q.besvart_av_minister_tittel && svarDato) {
+        const b = q.besvart_av, d = svarDato;
+        const n = statsrader[`${b.id}|${q.besvart_av_minister_tittel}`] ??= { id: b.id, navn: `${b.fornavn} ${b.etternavn}`.trim(), tittel: q.besvart_av_minister_tittel, fra: d, til: d, antall: 0 };
+        if (d < n.fra) n.fra = d; if (d > n.til) n.til = d; n.antall++;
+      }
       kandidater.push({
         id: `${t.type}-${q.id}`, type: t.type, typeNavn: t.navn, tittel: tekst.trim(), direkte: tilHod,
         kontekst: tilHod ? undefined : `Stilt til ${q.sporsmal_til_minister_tittel}`,
         data: rens({
           sesjon, dato: dato(q.datert_dato) || dato(q.sendt_dato), url: t.url(q), fra: q.sporsmal_fra?.id,
           til: q.sporsmal_til_minister_tittel, tilId: q.sporsmal_til_minister_id,
-          besvartDato: dato(q.besvart_dato), besvartAv: q.besvart_av_minister_tittel, nr: q.sporsmal_nummer,
+          besvartDato: dato(q.besvart_dato), besvartAv: q.besvart_av_minister_tittel, besvartAvId: q.besvart_av?.id, nr: q.sporsmal_nummer,
         }),
       });
     }
@@ -237,7 +251,7 @@ for (const dep of DEP_EIERE) for (const [feed, standardType] of [['aktuelt/nyhet
 }
 await mkdir(DATA, { recursive: true });
 await writeFile(arkivFil, JSON.stringify(arkiv, null, 1));
-const periodeStart = PERIODER[0].start;
+const periodeStart = PERIODER.find((p) => !p.historisk).start;
 for (const [guid, r] of Object.entries(arkiv)) {
   if (r.dato < periodeStart) continue;
   kandidater.push({
@@ -266,7 +280,7 @@ for (const k of kandidater) {
   // Før komitéfilteret ble KI-svaret lagret som relevant for alt fra komiteen; de klassifiseres på nytt
   const utdatert = KOMITE_FILTRER && c?.kilde === 'ki' && !c.v2;
   if (!c || c.h !== h || c.kilde !== 'ki' || utdatert) cache[k.id] = { ...regelKlassifiser(k, regler, kategoriAv), h };
-  if (BRUK_KI && cache[k.id].kilde !== 'ki') trengerKi.push(k);
+  if (BRUK_KI && cache[k.id].kilde !== 'ki' && !(ER_HELSE && k.data.sesjon < KI_FRA)) trengerKi.push(k);
 }
 let kiStatus = BRUK_KI ? 'ikke kjørt' : 'av';
 if (BRUK_KI && trengerKi.length) {
@@ -338,8 +352,27 @@ const elementer = kandidater
   })
   .sort((a, b) => String(b.dato).localeCompare(String(a.dato)));
 
+// ---------- Komitéhistorikk (WA Helse): verv med datoer og parti per periode ----------
+// Gir komiteens sammensetning på en gitt dato, også i tidligere perioder. Bare komitéverv og parti lagres.
+let komiteHistorikk = [], verv = {}, partiPer = {};
+if (ER_HELSE) {
+  const histFil = DATA + 'komitehistorikk.json';
+  const hist = await lesJson(histFil, {});
+  try {
+    const navn = await hentKomiteHistorikk([...representanter], hist, { sth, logg, aktive: new Set(dagens.map((p) => p.id)) });
+    for (const [k, n] of Object.entries(navn)) komiteNavn[k] ??= n;
+  } catch (e) { logg(`ADVARSEL: komitéhistorikk feilet (${e.message})`); }
+  await writeFile(histFil, JSON.stringify(hist));
+  komiteHistorikk = komiteVerv(hist, KOMITE);
+  for (const [id, c] of Object.entries(hist)) {
+    if (c.v?.length) verv[id] = c.v.map(({ k, v, f, t }) => rens({ k, v, f, t }));
+    if (Object.keys(c.p || {}).length) partiPer[id] = c.p;
+    if (c.r?.length) (verv[id] ??= []).push(...c.r.map(({ f, t }) => rens({ k: 'REGJ', v: 'Medlem av regjeringen', f, t })));
+  }
+}
+
 // Ta kun med personer som er relevante (komité, aktive eller nevnt i data)
-const nevnt = new Set(komiteMedlemmer);
+const nevnt = new Set([...komiteMedlemmer, ...komiteHistorikk.map((x) => x.p)]);
 for (const e of elementer) for (const id of [e.fra, ...(e.forslagstillere || []), ...(e.saksordforere || [])]) if (id) nevnt.add(id);
 const personerUt = Object.fromEntries(Object.entries(personer).filter(([id, p]) => nevnt.has(id) || p.aktiv));
 
@@ -347,15 +380,18 @@ const personerUt = Object.fromEntries(Object.entries(personer).filter(([id, p]) 
 // Voteringene gjelder alle saker og hentes bare av helsekjøringen; de andre dashbordene leser samme cache.
 const voteringFil = ROT + 'data/voteringer.json';
 const voteringCache = await lesJson(voteringFil, {});
+const helseSakId = new Map(elementer.filter((e) => e.type === 'sak').map((e) => [e.id.replace('sak-', ''), e]));
 if (ER_HELSE) {
   try {
-    await hentVoteringer([...alleSaker.values()].filter((s) => s.behandlet), voteringCache, { sth, logg });
+    // Alle saker i de to siste periodene (for enighetsmatrisen), men bare helsesakene i 2017–2021, og høyst 250 av dem per kjøring
+    const ferdige = [...alleSaker.values()].filter((s) => s.behandlet);
+    await hentVoteringer(ferdige.filter((s) => s.sesjon >= KI_FRA), voteringCache, { sth, logg });
+    await hentVoteringer(ferdige.filter((s) => s.sesjon < KI_FRA && helseSakId.has(String(s.id))), voteringCache, { sth, logg, maksNye: 250 });
   } catch (e) {
     logg(`ADVARSEL: voteringer feilet (${e.message})`);
   }
   await writeFile(voteringFil, JSON.stringify(voteringCache));
 }
-const helseSakId = new Map(elementer.filter((e) => e.type === 'sak').map((e) => [e.id.replace('sak-', ''), e]));
 const voteringSaker = {};
 const voteringer = [];
 for (const [sakId, { v }] of Object.entries(voteringCache)) {
@@ -384,13 +420,15 @@ const debattFil = DATA + 'debatter.json';
 const debatter = await lesJson(debattFil, {});
 // WA Public Affairs: alle debatter, men uten tekst (bare hvem, når, type og lengde), for aktiviteten per representant
 try {
-  const n = await hentDebatter(sesjoner, debatter, ALT ? {
+  const n = await hentDebatter([...sesjoner].reverse(), debatter, ALT ? {
     sth, hent, logg, erHelse: () => true, erHelseSak: () => true, ministerRx: /./, maks: 0,
   } : {
     sth, hent, logg,
     erHelse: (tekst) => regler.helse.test(tekst || ''),
     erHelseSak: (id) => !!id && helseSakId.has(String(id)),
     ministerRx: S.ministerRx,
+    // Nyeste sesjoner først; historikken fylles på over flere kjøringer så jobben ikke går ut på tid
+    maksNye: 250,
   });
   // Tema per debattdel: fra saken hvis den finnes i dataene, ellers nøkkelord på tittel og første innlegg
   for (const ref of Object.values(debatter)) for (const d of ref.deler) {
@@ -633,13 +671,20 @@ if (ALT) {
 }
 const ut = {
   meta: {
-    sektor: SEKTOR, oppdatert: new Date().toISOString(), sesjoner, innevaerende, periode: PERIODE, perioder: ALT ? PERIODER.slice(1) : PERIODER,
+    sektor: SEKTOR, oppdatert: new Date().toISOString(), sesjoner, innevaerende, periode: PERIODE, perioder: ALT ? PERIODER.slice(-1) : PERIODER,
     ki: kiStatus, kiAndel: elementer.length ? elementer.filter((e) => e.kilde === 'ki').length / elementer.length : 0,
     antall: Object.fromEntries(['skriftlig', 'muntlig', 'interpellasjon', 'sak', 'horing', 'regjering'].map((t) => [t, elementer.filter((e) => e.type === t).length])),
   },
   taksonomi: { kategorier: taks.kategorier, temaer: taks.temaer.map(({ id, navn, kategori, komite, undertemaer }) => rens({ id, navn, kategori, komite, undertemaer: (undertemaer || []).map(({ id, navn }) => ({ id, navn })) })).concat({ id: 'annet', navn: 'Annet', kategori: 'regulering' }) },
   komite: { id: KOMITE, navn: komiteNavn[KOMITE], medlemmer: komiteMedlemmer, roller: roller.roller || {} },
   komiteNavn,
+  ...(ER_HELSE ? {
+    komiteHistorikk,
+    // Verv og parti per periode bare for personene som er med i dataene
+    verv: Object.fromEntries(Object.entries(verv).filter(([id]) => personerUt[id])),
+    partiPer: Object.fromEntries(Object.entries(partiPer).filter(([id]) => personerUt[id])),
+    statsrader: Object.values(statsrader).sort((a, b) => (a.fra || '').localeCompare(b.fra || '')),
+  } : {}),
   voteringSaker,
   voteringer,
   kalender: { salen },

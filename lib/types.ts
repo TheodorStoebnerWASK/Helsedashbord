@@ -14,6 +14,8 @@ export interface Element {
   tilId?: string;
   besvartDato?: string;
   besvartAv?: string;
+  /** Statsråden som svarte (person-id hos Stortinget) */
+  besvartAvId?: string;
   nr?: number;
   // sak
   fullTittel?: string;
@@ -71,7 +73,7 @@ export interface Data {
     sesjoner: string[];
     innevaerende: string;
     periode: string;
-    perioder?: { id: string; navn: string; fra: string; til: string; start: string }[];
+    perioder?: { id: string; navn: string; fra: string; til: string; start: string; historisk?: boolean }[];
     ki: string;
     kiAndel: number;
     antall: Record<ElementType, number>;
@@ -79,6 +81,14 @@ export interface Data {
   taksonomi: { kategorier: Kategori[]; temaer: Tema[] };
   komite: { id: string; navn: string; medlemmer: string[]; roller: Record<string, string> };
   komiteNavn: Record<string, string>;
+  /** WA Helse: alle verv i komiteen med datoer (fra Stortingets kodede biografier) */
+  komiteHistorikk?: { p: string; v: string; f?: string; t?: string; per?: string }[];
+  /** WA Helse: komitéverv (og regjeringsfravær, k = 'REGJ') per person */
+  verv?: Record<string, { k: string; v: string; f?: string; t?: string }[]>;
+  /** WA Helse: parti per stortingsperiode */
+  partiPer?: Record<string, Record<string, string>>;
+  /** WA Helse: statsrådene som har svart på helsespørsmål, med tittel og første og siste svardato */
+  statsrader?: { id: string; navn: string; tittel: string; fra: string; til: string; antall: number }[];
   voteringSaker?: Record<string, { tittel: string; sesjon: string; komite?: string; helse?: boolean; kategori?: string; temaer?: string[] }>;
   voteringer?: Votering[];
   kalender?: { salen: { dato: string; sakId?: number; tekst: string; henvisning?: string; komite?: string; nr?: string }[] };

@@ -9,7 +9,10 @@ import { useSamling } from './Samling';
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, MarkLineComponent, MarkAreaComponent, CanvasRenderer]);
 
-export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: number; kontroller?: React.ReactNode }) {
+/** onPunkt: klikk på en stolpe eller et punkt (kategori- og serieindeks), for å vise sakene bak tallet. */
+export function Graf({ spec, hoyde, kontroller, onPunkt }: { spec: GrafSpec; hoyde?: number; kontroller?: React.ReactNode; onPunkt?: (kategori: number, serie: number) => void }) {
+  const punkt = useRef(onPunkt);
+  punkt.current = onPunkt;
   const ref = useRef<HTMLDivElement>(null);
   const inst = useRef<echarts.ECharts | null>(null);
   const [melding, setMelding] = useState('');
@@ -20,6 +23,7 @@ export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: numb
   useEffect(() => {
     if (!ref.current) return;
     inst.current = echarts.init(ref.current, undefined, { renderer: 'canvas' });
+    inst.current.on('click', (p: { dataIndex?: number; seriesIndex?: number }) => { if (punkt.current && p.dataIndex != null) punkt.current(p.dataIndex, p.seriesIndex || 0); });
     const ro = new ResizeObserver(() => inst.current?.resize());
     ro.observe(ref.current);
     // Tegn på nytt når fontene er lastet, så canvas bruker DM Sans
@@ -60,7 +64,7 @@ export function Graf({ spec, hoyde, kontroller }: { spec: GrafSpec; hoyde?: numb
         </div>
       </figcaption>
       {kontroller && <div className="graf-kontroller">{kontroller}</div>}
-      <div ref={ref} style={{ height: autoHoyde, width: '100%', display: tabell || tom ? 'none' : 'block' }} />
+      <div ref={ref} className={onPunkt ? 'graf-klikkbar' : undefined} title={onPunkt ? 'Klikk på et punkt eller en stolpe for å se sakene' : undefined} style={{ height: autoHoyde, width: '100%', display: tabell || tom ? 'none' : 'block' }} />
       {tom && !tabell && <p className="tomt">Ingen treff med valgte filtre.</p>}
       {tabell && (
         <div className="tabell-wrap">

@@ -3,9 +3,10 @@
 export const SEKTORER = {
   helse: {
     navn: 'WA Helse', data: 'data/', taksonomi: 'config/taksonomi.json', ledelse: 'config/hod-ledelse.json', bilder: 'hod',
-    komite: 'HELSEOMS', ministre: ['HHD'], depEier: 421,
+    // HOD, HODH og HODE: helseministeren og eldre- og folkehelseministeren i 2017–2020
+    komite: 'HELSEOMS', ministre: ['HHD', 'HOD', 'HODH', 'HODE'], depEier: 421,
     emner: [61, 188, 62, 211, 48, 65, 63, 64, 224, 66],
-    ministerRx: /helse- og omsorgsminister/i,
+    ministerRx: /helse- og omsorgsminister|helseminister|eldre- og folkehelseminister/i,
   },
   maritim: {
     navn: 'WA Maritim', data: 'data/maritim/', taksonomi: 'config/maritim/taksonomi.json', ledelse: 'config/maritim/ledelse.json', bilder: 'ledelse',

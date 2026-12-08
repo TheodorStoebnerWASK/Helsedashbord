@@ -3,6 +3,7 @@
 // (forsiden, Kunder og salg, Marked, Salgsmuligheter, søket). Brukes også som forberedelse til kundemøter.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Seksjon } from '../../felles';
+import { usePolTeam, sakLenke, KildeMerke as PolKilde } from '../pol/felles';
 import { useData } from '../../felles';
 import { useUnderside } from '../../felles';
 import { useLat } from '../Innspill';
@@ -56,7 +57,14 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
   const egen = s.nokkel.startsWith('egen-');
   const r = useMemo(() => (acc && !egen ? analyserSelskap(s, acc, { marked, nyheter }) : null), [acc, s, marked, nyheter, egen]);
   const sig = useMemo(() => (acc && !egen ? kundeSignaler(s, acc) : null), [acc, s, egen]);
-  const politikk = useMemo(() => (r ? data.elementer.filter((e) => r.ordRx.test(e.tittel)).sort((a, b) => String(b.dato).localeCompare(String(a.dato))).slice(0, 5) : []), [r, data.elementer]);
+  // Saker der selskapet nevnes (automatisk navnetreff), med teamets rettelser fra sakssidene i Politikk
+  const { team: polTeam } = usePolTeam();
+  const politikk = useMemo(() => {
+    const kob = polTeam?.koblinger || {};
+    return data.elementer.filter((e) => (r && r.ordRx.test(e.tittel) && !kob[e.id]?.fjern?.includes(s.nokkel)) || kob[e.id]?.legg?.includes(s.nokkel))
+      .map((e) => ({ e, manuell: !!kob[e.id]?.legg?.includes(s.nokkel) }))
+      .sort((a, b) => String(b.e.dato).localeCompare(String(a.e.dato))).slice(0, 6);
+  }, [r, data.elementer, polTeam, s.nokkel]);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [s.nokkel]);
   const sektor = s.sektor === 'egen' ? s.egenSektor || 'Lagt inn av teamet' : marked.sektorer.find((x) => x.id === s.sektor)?.navn;
   const sett = (felt: NonNullable<Parameters<typeof lagre>[1]['felt']>) => lagre(s.nokkel, { felt });
@@ -166,7 +174,7 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
                   ) : null}
                   {politikk.length > 0 && <>
                     <h4 className="eyebrow">I politikken</h4>
-                    <ul className="kortliste">{politikk.map((e) => <li key={e.id}><span className="dempet liten-tekst">{e.dato ? datoKort(String(e.dato).slice(0, 10)) : ''}</span> <a href={e.url} target="_blank" rel="noreferrer">{e.tittel}</a></li>)}</ul>
+                    <ul className="kortliste">{politikk.map(({ e, manuell }) => <li key={e.id}><span className="dempet liten-tekst">{e.dato ? datoKort(String(e.dato).slice(0, 10)) : ''}</span> <a href={sakLenke(e.id)}>{e.tittel}</a> <PolKilde type={manuell ? 'manuell' : 'auto'} tittel={manuell ? 'Koblet av teamet' : 'Navnet står i saken. Feil kobling kan fjernes på saken.'} /></li>)}</ul>
                   </>}
                   {omtale.length > 0 && <>
                     <h4 className="eyebrow">I mediene siste seks måneder</h4>

@@ -24,7 +24,8 @@ export const mndNavn = (k: string) => `${MND[Number(k.slice(5, 7)) - 1]} ${k.sli
 
 // Startmåned for tidsseriene følger periodefilteret (settes av Dashboard)
 let MND_START = '2025-10';
-export const settMndStart = (m: string) => { MND_START = m; };
+let MND_SLUTT: string | undefined; // siste måned i en tidligere periode (ellers i dag)
+export const settMndStart = (m: string, slutt?: string) => { MND_START = m; MND_SLUTT = slutt; };
 
 /** Sesjonene som er med i et periode-/sesjonsfilter: «p:2025-2029», «alle» eller én sesjon. */
 export function sesjonerI(filter: string, data: Data) {
@@ -40,7 +41,7 @@ export const filterNavn = (filter: string, data: Data) =>
   filter === 'alle' ? 'begge stortingsperioder' : filter.startsWith('p:') ? `stortingsperioden ${filter.slice(2).replace('-', '–')}` : `sesjon ${sesjonKort(filter)}`;
 
 /** Alle måneder fra periodestart til i dag. */
-export function maneder(fra = MND_START, til = new Date().toISOString().slice(0, 7)) {
+export function maneder(fra = MND_START, til = MND_SLUTT || new Date().toISOString().slice(0, 7)) {
   const ut: string[] = [];
   let [y, m] = fra.split('-').map(Number);
   const [ty, tm] = til.split('-').map(Number);

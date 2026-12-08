@@ -76,6 +76,14 @@ import { Statsforvaltning } from './visninger/pa/regjering/Statsforvaltning';
 import { RegHoringer } from './visninger/pa/regjering/Horinger';
 import { Utredninger } from './visninger/pa/regjering/Utredninger';
 import { Publiseringer } from './visninger/pa/regjering/Publiseringer';
+import { PolOversikt } from './visninger/pol/Oversikt';
+import { PolKalender } from './visninger/pol/Kalender';
+import { PolitiskeSaker } from './visninger/pol/Saker';
+import { TemaSider } from './visninger/pol/Temaer';
+import { Aktorer } from './visninger/pol/Aktorer';
+import { PolStatistikk } from './visninger/pol/Statistikk';
+import { PeriodeRamme } from './visninger/pol/Periode';
+import { PolitikerPanel } from './visninger/pol/Profil';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
 // Adressen er #hovedfane/visning.
@@ -118,15 +126,16 @@ const FANER = [
     ] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
+  // Politikk: fem faner uten egne underfaner. Statistikken ligger på sidene den hører til, og samlet bak «Se all politisk statistikk».
   { id: 'politikk', navn: 'Politikk', under: [
     { id: 'polsammendrag', navn: 'Oversikt' },
     { id: 'kalender', navn: 'Kalender' },
-    { id: 'polalle', navn: 'Saker og debatter', deler: [{ id: 'polalle', navn: 'Alle saker' }, { id: 'saker', navn: 'Stortingssaker' }, { id: 'innspill', navn: 'Høringer' }, { id: 'sporsmal', navn: 'Spørsmål' }, { id: 'debatter', navn: 'Debatter' }] },
-    { id: 'komite', navn: 'Aktører', deler: [{ id: 'komite', navn: 'Stortinget' }, { id: 'regjeringen', navn: 'Regjeringen og departementene' }, { id: 'etater', navn: 'Etater og helseforetak' }] },
-    { id: 'temaer', navn: 'Analyse', deler: [
-      { id: 'temaer', navn: 'Helsepolitiske temaer' }, { id: 'endringer', navn: 'Store endringer' },
-      { id: 'voteringer', navn: 'Partier og politikere', delNavn: 'Voteringer og samarbeid' }, { id: 'debstat', navn: 'Aktivitet i debattene', i: 'voteringer' },
-      { id: 'spstat', navn: 'Statistikk og utvikling over tid', delNavn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer', i: 'spstat' },
+    { id: 'polalle', navn: 'Politiske saker' },
+    { id: 'temaer', navn: 'Helsepolitiske temaer' },
+    { id: 'komite', navn: 'Politikere og aktører' },
+    { id: 'polstat', navn: 'Politisk statistikk', skjult: true, fane: 'polsammendrag', deler: [
+      { id: 'polstat', navn: 'Aktivitet over tid' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' },
+      { id: 'debstat', navn: 'Debatter' }, { id: 'voteringer', navn: 'Voteringer' },
     ] },
   ] },
 ] as const;
@@ -230,6 +239,11 @@ const KART = {
   pa: lagKart(FANER_PA as unknown as readonly Fane[]),
 };
 // Faner der de globale filtrene (periode, kategori, søk) gir mening
+// WA Helse: gamle adresser i Politikk → [ny side, utvalg på siden]
+const GAMMEL_HELSE: Record<string, [string, string?]> = {
+  sporsmal: ['polalle', 'type:sporsmal'], saker: ['polalle', 'type:sak'], innspill: ['polalle', 'type:horing'], debatter: ['polalle', 'type:debatt'],
+  endringer: ['polalle', 'type:viktige'], regjeringen: ['komite', 'regjeringen'], etater: ['komite', 'etater'],
+};
 const FILTRE_START: Filtre = { sesjon: 'p:2025-2029', kategorier: [], sok: '', kunStore: false };
 const MED_FILTER = new Set<string>(['oversikt', 'politikk', 'kunder', 'stortinget', 'regjering']);
 
@@ -278,11 +292,12 @@ const INTRO_GRUPPE: Record<string, string> = {
   kommer: 'Følg legemidler under utvikling og legemidler som nærmer seg det norske markedet. Se hvilke selskaper som står bak, og hvor langt de har kommet i godkjenningsprosessen.',
   beslutning: 'Følg veien fra godkjenning av et legemiddel til offentlig finansiering og tilgang for norske pasienter.',
   nyheter: 'Siste nytt fra helsemediene og helsemyndighetene. Følg utviklingen i helsemarkedet, eller se saker som er relevante for dine kunder og prospekter.',
-  polsammendrag: 'Hva skjer i norsk helsepolitikk? Her finner du de viktigste sakene på Stortinget, nye initiativer fra regjeringen og kommende politiske beslutninger.',
-  kalender: 'Kommende høringer, frister, stortingsbehandlinger og viktige datoer i budsjettåret.',
-  polalle: 'Følg helsepolitiske saker på Stortinget. Søk etter temaer, politikere eller partier, og se hva som er foreslått, diskutert og vedtatt.',
-  komite: 'Hvem tar beslutningene i norsk helsepolitikk? Her finner du sentrale politikere, departementer, etater og andre aktører med betydning for helsemarkedet.',
-  temaer: 'Se hvilke temaer som preger helsepolitikken, hvordan oppmerksomheten har utviklet seg over tid, og hvilke partier og politikere som er mest aktive.',
+  // Oversikt har egen overskrift og ingress i visningen
+  kalender: 'Kommende høringsfrister, stortingsbehandlinger, beslutninger og viktige datoer i budsjettåret.',
+  polalle: 'Søk i stortingssaker, høringer, spørsmål, debatter og regjeringsdokumenter. Se hva som er foreslått, diskutert og vedtatt.',
+  temaer: 'Følg den politiske utviklingen innen ulike helseområder. Se aktuelle saker, hva politikerne har sagt, og hvordan oppmerksomheten har utviklet seg over tid.',
+  komite: 'Sentrale aktører i norsk helsepolitikk. Se hvem som har ansvar for ulike områder, hvilke saker de arbeider med, og hva de har sagt om ulike helsetemaer.',
+  polstat: 'All politisk statistikk samlet: aktivitet over tid, spørsmål, saker og høringer, debatter og voteringer. Velg stortingsperiode øverst på hver side.',
 };
 
 // Forklaringene for WA Maritim og WA Kritisk infrastruktur, med fagfeltets egne ord
@@ -425,6 +440,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
   const [tema, setTema] = useState<string | null>(null);
+  const [tredje, setTredje] = useState(''); // undersiden i adressen (en sak, en profil)
 
   useEffect(() => {
     fetch(sektor === 'helse' ? '/api/data' : `/api/${sektor}/data`)
@@ -436,25 +452,34 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       // Gamle adresser til Statistikk i Public Affairs peker til Politisk analyse
       const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer', kundeoversikt: 'pitch', kundekort: 'kontakter', radar: 'kontakter', pitch: 'pitch', lopet: 'beslutning' };
       const [a, b0] = location.hash.slice(1).split('/');
+      // WA Helse › Politikk: de gamle undervisningene ligger nå inne i de fem fanene
+      const gh = sektor === 'helse' && b0 && !FORELDER[b0] ? GAMMEL_HELSE[b0] : undefined;
+      if (gh) { history.replaceState(null, '', `#politikk/${gh[0]}${gh[1] ? '/' + gh[1] : ''}`); setHoved('politikk'); setUnder((x) => ({ ...x, politikk: gh[0] })); return; }
       const b = b0 && !FORELDER[b0] && GAMMEL[b0] && FORELDER[GAMMEL[b0]] ? GAMMEL[b0] : b0;
       const h = FORELDER[b || a] || FORELDER[a];
       if (h) { setHoved(h); const u = b || (a !== h ? a : ''); if (u && FORELDER[u] === h && u !== h) setUnder((x) => ({ ...x, [h]: u })); }
     };
     lesHash();
     // Interne lenker som «#marked/sammenlign» bytter fane uten ny innlasting
-    const vedEndring = () => { lesHash(); window.scrollTo({ top: 0 }); };
+    const vedEndring = () => { lesHash(); setTredje(location.hash.split('/')[2] || ''); window.scrollTo({ top: 0 }); };
+    setTredje(location.hash.split('/')[2] || '');
     window.addEventListener('hashchange', vedEndring);
-    return () => window.removeEventListener('hashchange', vedEndring);
+    const vedUnderside = () => setTredje(location.hash.split('/')[2] || '');
+    window.addEventListener('underside', vedUnderside);
+    window.addEventListener('popstate', vedUnderside);
+    return () => { window.removeEventListener('hashchange', vedEndring); window.removeEventListener('underside', vedUnderside); window.removeEventListener('popstate', vedUnderside); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Gå til en hovedfane eller en undervisning (f.eks. 'sporsmal' åpner Politikk › Spørsmål)
   const byttFane = useCallback((v: Visning | 'overvaking') => {
+    const gh = sektor === 'helse' && !FORELDER[v] ? GAMMEL_HELSE[v] : undefined;
+    if (gh) { location.hash = `#politikk/${gh[0]}${gh[1] ? '/' + gh[1] : ''}`; return; }
     const h = FORELDER[v];
     if (!h) return;
     setHoved(h);
     if (v !== h) setUnder((x) => ({ ...x, [h]: v }));
     window.scrollTo({ top: 0 });
-  }, [FORELDER]);
+  }, [FORELDER, sektor]);
   // Første gang leses fanen fra adressen; ikke overskriv adressen (med undersiden) før den er lest
   const hashLest = useRef(false);
   useEffect(() => {
@@ -471,7 +496,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const aktivUnder: string = aktivFane.under.length ? under[hoved] || aktivFane.under[0].id : '';
   // Filterlinjen øverst vises bare på noen faner. Der den er skjult, gjelder standardfiltrene, slik at et filter
   // valgt på én fane aldri skjuler innhold på en annen fane der du ikke ser eller kan endre det.
-  const visFilterlinje = MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && (hoved === 'stortinget' || hoved === 'regjering'));
+  // WA Helse › Politikk har ingen felles filterlinje: hver side har sine egne filtre, og ingenting følger med til neste fane.
+  const visFilterlinje = MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor === 'helse' && hoved === 'politikk') && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && (hoved === 'stortinget' || hoved === 'regjering'));
   const filtreAktive = useMemo(() => (visFilterlinje ? filtre : FILTRE_START), [visFilterlinje, filtre]);
 
   const filtrert = useMemo(() => {
@@ -654,23 +680,26 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {(() => {
             // WA Helse: forklaringen for underfanen. Visninger uten egen fane (profilen) har ingen.
             const t = sektor === 'helse' ? INTRO_GRUPPE[GRUPPE[aktivUnder]?.id || hoved] : INTRO_AKTIV[aktivUnder || hoved];
-            return t && aktivUnder !== 'profil' ? <p className="visning-intro">{t}</p> : null;
+            // Ingen ingress på enkeltsider (en sak, en profil) i Politikk
+            const enkelside = sektor === 'helse' && hoved === 'politikk' && !!tredje && !tredje.startsWith('type:') && aktivUnder !== 'komite';
+            return t && aktivUnder !== 'profil' && !enkelside && !(sektor === 'helse' && aktivUnder === 'temaer' && tema) ? <p className="visning-intro">{t}</p> : null;
           })()}
           {sektor === 'helse' && <MoteImport />}
           {vis('sammendrag') && (sektor !== 'pa' ? <Salgsforside /> : <Oversikt gaTil={byttFane} />)}
-          {vis('polsammendrag') && <Oversikt gaTil={byttFane} />}
-          {vis('kalender') && <Kalender />}
-          {vis('temaer') && <Temaer valgt={tema} setValgt={setTema} />}
+          {vis('polsammendrag') && (sektor === 'helse' ? <PolOversikt /> : <Oversikt gaTil={byttFane} />)}
+          {vis('kalender') && (sektor === 'helse' ? <PolKalender /> : <Kalender />)}
+          {vis('temaer') && (sektor === 'helse' ? <TemaSider valgt={tema} setValgt={setTema} /> : <Temaer valgt={tema} setValgt={setTema} />)}
+          {vis('polstat') && <PolStatistikk />}
           {vis('endringer') && <StoreEndringer />}
           {vis('sporsmal') && (pa ? <LokaltFilter id="sporsmal"><Sporsmal /></LokaltFilter> : <Sporsmal />)}
-          {vis('spstat') && <Sporsmal statistikk />}
+          {vis('spstat') && (sektor === 'helse' ? <PeriodeRamme><Sporsmal statistikk /></PeriodeRamme> : <Sporsmal statistikk />)}
           {vis('saker') && (pa ? <LokaltFilter id="saker"><SakerVedtak /></LokaltFilter> : <Saker />)}
-          {vis('sakstat') && <Saker statistikk />}
+          {vis('sakstat') && (sektor === 'helse' ? <PeriodeRamme><Saker statistikk /></PeriodeRamme> : <Saker statistikk />)}
           {vis('innspill') && <Innspill />}
           {vis('debatter') && <Debatter />}
-          {vis('debstat') && <Debatter statistikk />}
-          {vis('voteringer') && <Voteringer />}
-          {vis('komite') && <Komite />}
+          {vis('debstat') && (sektor === 'helse' ? <PeriodeRamme><Debatter statistikk /></PeriodeRamme> : <Debatter statistikk />)}
+          {vis('voteringer') && (sektor === 'helse' ? <PeriodeRamme><Voteringer /></PeriodeRamme> : <Voteringer />)}
+          {vis('komite') && (sektor === 'helse' ? <Aktorer /> : <Komite />)}
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && (sektor === 'pa' ? <Departementer /> : <Etater />)}
           {vis('rsammendrag') && <RegSammendrag />}
@@ -698,7 +727,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('pitch') && (sektor === 'helse' ? <Salgsoppfolging /> : <Pitch />)}
           {vis('profil') && <SelskapsProfil />}
           {vis('mitt') && <MinOversikt />}
-          {vis('polalle') && <AlleSaker />}
+          {vis('polalle') && (sektor === 'helse' ? <PolitiskeSaker /> : <AlleSaker />)}
           {vis('salg') && (sektor === 'helse' ? <Salgsmuligheter /> : <SektorSalg />)}
           {vis('kundekort') && (sektor === 'helse' ? <Kundekort /> : <SektorProfil />)}
           {vis('radar') && <Selskapsradar />}
@@ -736,7 +765,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <span>{S().navn} · Oppdatert {datoTid(data.meta.oppdatert)}</span>
           </div>
         </footer>
-        {person && <PersonPanel id={person} lukk={() => setPerson(null)} />}
+        {person && (sektor === 'helse' ? <PolitikerPanel id={person} lukk={() => setPerson(null)} /> : <PersonPanel id={person} lukk={() => setPerson(null)} />)}
         {sektor === 'helse' && <Registreringer />}
       </SamlingProvider>
     </DataCtx.Provider>

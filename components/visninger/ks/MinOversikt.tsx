@@ -14,6 +14,7 @@ import type { AccessData, KundeInfo, MarkedData, Selskap } from '@/lib/types';
 import { useMeg, registrer, oppgave, nesteMote, sisteKontakt, faseNavn, FASE_FARGE, OPPGAVE_NAVN, OPPGAVE_FARGE } from './felles';
 import { Firma, NesteSteg } from './Salgsoppfolging';
 import { HvemErDu } from './Registrering';
+import { FulgtPolitikk } from '../pol/Folg';
 
 export function MinOversikt() {
   const [id] = useUnderside();
@@ -141,6 +142,7 @@ export function MinOversikt() {
           <p className="dempet liten-tekst">Selskaper uten kundestatus, i sektorene der {egen ? 'du' : 'rådgiveren'} har kunder og prospekter.</p>
         </Seksjon>
       </div>
+      {egen && <FulgtPolitikk />}
     </>
   );
 }
