@@ -73814,6 +73814,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3195364": {
+  "dep": 875,
+  "tittel": "Pressekonferanse med statsministeren og fredsprisvinnaren",
+  "beskrivelse": "Statsminister Jonas Gahr Støre og fredsprisvinnar Navi Pillay møter pressa fredag 11. september kl. 10.30.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/pressekonferanse-med-statsministeren-og-fredsprisvinnaren/id3195364/",
+  "dato": "2026-12-08T10:53:05.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3195367": {
   "dep": 216,
   "tittel": "Endringer i Omstillingskommisjonens sammensetning",
@@ -74407,6 +74416,25 @@
   "type": "Presseinvitasjon",
   "feed": "Nyhet"
  },
+ "3196062": {
+  "dep": 586,
+  "tittel": "Ny strategi for teknologikompetanse i forsvarssektoren",
+  "beskrivelse": "Regjeringen lanserer en ny strategi for særskilte kompetansebehov i forsvarssektoren. Strategien inneholder 18 tiltak som skal gi Forsvaret bedre tilgang på teknologikompetanse – både fra egne utdanninger og fra sivil sektor.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-strategi-for-teknologikompetanse-i-forsvarssektoren/id3196062/",
+  "dato": "2026-12-08T07:30:00.000Z",
+  "type": "Strategi/plan",
+  "feed": "Nyhet"
+ },
+ "3196068": {
+  "dep": 586,
+  "tittel": "Kompetanse for et teknologiklart forsvar",
+  "beskrivelse": "Teknologi endrer måten kriger utkjempes på. Dette stiller nye krav til forsvarsevne og driver frem behov for dypere og bredere teknologikompetanse både i forsvarssektoren og i sivil sektor. Strategiens formål er å bidra til at Forsvaret har tilgang på den kompetansen som kreves for å kunne effektivt omsette teknologi og systemer til økt forsvarsevne. Strategien omfatter derfor hele forsvarssektore",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/kompetanse-for-et-teknologiklart-forsvar/id3196068/",
+  "dato": "2026-12-08T07:30:00.000Z",
+  "type": "Strategi/plan",
+  "feed": "Dokument",
+  "fast": true
+ },
  "3196157": {
   "dep": 833,
   "tittel": "Utenriksdepartementet fjerner reiseadvarselen for Cuba",
@@ -74423,6 +74451,107 @@
   "lenke": "https://www.regjeringen.no/no/aktuelt/utenriksdepartementet-endrer-reiseadvarselen-for-malaysia/id3196159/",
   "dato": "2026-12-07T13:59:10.000Z",
   "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196182": {
+  "dep": 709,
+  "tittel": "Noreg og Færøyane einige om fiskekvoteavtale for 2027",
+  "beskrivelse": "Noreg og Færøyane vart 7. desember einige om ein avtale om fisket i 2027 under eit møte i Oslo. Avtalen vidarefører det gode samarbeidet mellom partane, og sikrar norske fiskarar viktige moglegheiter i færøyske farvatn også i 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/noreg-og-faroyane-einige-om-fiskekvoteavtale-for-2027/id3196182/",
+  "dato": "2026-12-08T08:05:27.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196187": {
+  "dep": 709,
+  "tittel": "Norge en betydelig maritim partner for USA viser ny rapport",
+  "beskrivelse": "USA er det viktigste enkeltmarkedet for norsk maritim næring. En ny rapport viser at norske maritime aktører bidrar til minst 14 000 arbeidsplasser i amerikansk økonomi.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-en-betydelig-maritim-partner-for-usa-viser-ny-rapport/id3196187/",
+  "dato": "2026-12-08T08:19:49.000Z",
+  "type": "Rapport",
+  "feed": "Nyhet"
+ },
+ "3196190": {
+  "dep": 709,
+  "tittel": "Norwegian maritime activity in the US",
+  "beskrivelse": "Rapporten er utarbeidet av Menon Economics på oppdrag fra Norges Rederiforbund og Nærings- og fiskeridepartementet.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/norwegian-maritime-activity-in-the-us/id3196190/",
+  "dato": "2026-12-08T08:19:12.000Z",
+  "type": "Rapport",
+  "feed": "Dokument",
+  "fast": true
+ },
+ "3196194": {
+  "dep": 463,
+  "tittel": "Høring - Forslag til endringer i utlendingsloven for å gjennomføre returforordningen i norsk rett (del I)",
+  "beskrivelse": "Justis- og beredskapsdepartementet sender med dette på høring forslag til endringer i utlendingsloven for å gjennomføre returforordningen, som ble vedtatt i EU 7. oktober d.å, i norsk rett. Formålet med forordningen er å bidra til et mer helhetlig og effektivt system for retur av personer uten lovlig opphold på medlemsstatenes område, og er en videreutvikling av Schengen-regelverket.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-utlendingsloven-for-a-gjennomfore-returforordningen-i-norsk-rett-del-i/id3196194/",
+  "dato": "2026-12-08T09:00:07.000Z",
+  "type": "Høring",
+  "feed": "Dokument",
+  "fast": true
+ },
+ "3196238": {
+  "dep": 750,
+  "tittel": "Petroleumsvirksomheten bidro til 216 000 arbeidsplasser i Norge i 2025",
+  "beskrivelse": "Petroleumsvirksomheten på norsk sokkel ga grunnlag for om lag 215 850 arbeidsplasser i Norge i 2025. Det tilsvarer 7,4 prosent av samlet sysselsetting, viser en rapport utarbeidet av Econ Intel i samarbeid med Statistisk sentralbyrå (SSB) på oppdrag fra Energidepartementet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/petroleumsvirksomheten-bidro-til-216-000-arbeidsplasser-i-norge-i-2025/id3196238/",
+  "dato": "2026-12-08T09:57:47.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196241": {
+  "dep": 875,
+  "tittel": "Gratulasjon til statsministeren i Sverige",
+  "beskrivelse": "Statsminister Jonas Gahr Støres gratulasjonsbrev til Sveriges statsminister Ulf Kristersson.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/gratulasjon-til-statsministeren-i-sverige/id3196241/",
+  "dato": "2026-12-04T11:00:00.000Z",
+  "type": "Dokument",
+  "feed": "Dokument"
+ },
+ "3196244": {
+  "dep": 504,
+  "tittel": "Regjeringen tar grep for mer ombygging og klimavennlig bygging",
+  "beskrivelse": "Nå innfører regjeringen nytt lån til transformasjon, nye klimakrav i byggteknisk forskrift og nye kriterier for lån til oppføring av klimavennlige boliger fra neste år.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-tar-grep-for-mer-ombygging-og-klimavennlig-bygging/id3196244/",
+  "dato": "2026-12-08T12:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196250": {
+  "dep": 833,
+  "tittel": "Eksportkontroll – oppdatering i varelistene",
+  "beskrivelse": "Utenriksdepartementet har oppdatert forskriften om eksport av forsvarsmateriell, flerbruksvarer, teknologi og tjenester med nytt vedlegg som er den oppdaterte Liste II for flerbruksvarer. Samtidig oppheves Liste III.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/eksportkontroll-oppdatering-i-varelistene/id3196250/",
+  "dato": "2026-12-08T10:18:40.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196251": {
+  "dep": 791,
+  "tittel": "Forventer at avtalen om Sotrasambandet følges",
+  "beskrivelse": "Rv. 555 Sotrasambandet er forsinket, og det er ennå ikke klart når den nye veien kan åpne. Samferdselsminister Kamzy Gunaratnam forventer at OPS-selskapet Sotra Link AS legger frem en oppdatert og dokumentert dato for trafikkåpning så snart som mulig.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/forventer-at-avtalen-om-sotrasambandet-folges/id3196251/",
+  "dato": "2026-11-21T11:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196278": {
+  "dep": 709,
+  "tittel": "To norske prosjekter får strategisk status",
+  "beskrivelse": "Mineralprosjektet til Rare Earth Norway på Fensfeltet i Telemark og Vianodes produksjonsanlegg Via One på Herøya har fått status som strategiske prosjekter av Europakommisjonen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/to-norske-prosjekter-far-strategisk-status/id3196278/",
+  "dato": "2026-12-08T15:08:25.000Z",
+  "type": "Strategi/plan",
+  "feed": "Nyhet"
+ },
+ "3196468": {
+  "dep": 463,
+  "tittel": "Høring om gjennomføring av returforordningen i norsk rett",
+  "beskrivelse": "Justis- og beredskapsdepartementet har i dag sendt på høring et forslag til endringer i utlendingsloven for å gjennomføre returforordningen i norsk rett.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/horing-om-gjennomforing-av-returforordningen-i-norsk-rett/id3196468/",
+  "dato": "2026-12-08T14:56:53.000Z",
+  "type": "Høring",
   "feed": "Nyhet"
  }
 }
