@@ -34,9 +34,21 @@ function budsjettaret(aar: number): Hendelse[] {
   ];
 }
 
+// WA Helse: fire enkle valg i stedet for typefilteret
+type Valg = 'alle' | 'horinger' | 'storting' | 'budsjett';
+const VALG: { id: Valg; navn: string; typer: Type[] }[] = [
+  { id: 'alle', navn: 'Alle kommende', typer: [] },
+  { id: 'horinger', navn: 'Høringer og frister', typer: ['horing', 'horingsfrist', 'regfrist'] },
+  { id: 'storting', navn: 'Stortingsbehandling', typer: ['innstilling', 'salen'] },
+  { id: 'budsjett', navn: 'Budsjettåret', typer: ['budsjett'] },
+];
+
 export function Kalender() {
   const { data } = useData();
-  const [typer, setTyper] = useState<Type[]>([]);
+  const helse = S().id === 'helse';
+  const [valgt, setValgt] = useState<Valg>('alle');
+  const [typerValgt, setTyper] = useState<Type[]>([]);
+  const typer = helse ? VALG.find((v) => v.id === valgt)!.typer : typerValgt;
   const [omfang, setOmfang] = useState<'komite' | 'alle'>('komite');
   const [passerte, setPasserte] = useState(false);
 
@@ -67,7 +79,14 @@ export function Kalender() {
     }
     const aar = new Date().getFullYear();
     ut.push(...budsjettaret(aar), ...budsjettaret(aar + 1));
-    return ut;
+    // Samme hendelse kan komme fra flere kilder (høringen og saken den gjelder). Vis den bare én gang.
+    const sett = new Set<string>();
+    return ut.filter((h) => {
+      const n = `${h.dato.slice(0, 10)}|${h.type}|${h.tittel.toLowerCase().replace(/\s+/g, ' ').trim()}`;
+      if (sett.has(n)) return false;
+      sett.add(n);
+      return true;
+    });
   }, [data, omfang]);
 
   const nå = Date.now();
@@ -94,12 +113,12 @@ export function Kalender() {
     <>
       <div className="lokale-filtre">
         <Segment etikett="Omfang" verdi={omfang} sett={setOmfang} valg={[{ id: 'komite', navn: S().komite }, { id: 'alle', navn: `Alle ${S().saker}` }]} />
-        <Chips valg={TYPER} valgt={typer} sett={setTyper} />
+        {helse ? <Segment etikett="Vis" verdi={valgt} sett={setValgt} valg={VALG.map(({ id, navn }) => ({ id, navn }))} /> : <Chips valg={TYPER} valgt={typerValgt} sett={setTyper} />}
         <label className="bryter"><input type="checkbox" checked={passerte} onChange={(e) => setPasserte(e.target.checked)} /> Vis siste 30 dager</label>
       </div>
       <p className="dempet liten-tekst">
         Fristene for komiteens innstilling viser når det er for sent å påvirke saken i komiteen. Debatter i salen vises når dagsordenen er publisert, vanligvis noen dager før.
-        Budsjettåret er omtrentlig{S().id === 'helse' ? ' og følger WA Helses Access-modell' : ''}.
+        Budsjettåret er omtrentlig{helse ? ' og følger WA Helses Access-modell' : ''}.{helse && ' Datoer merket «Omtrentlig» er anslag ut fra hvordan året pleier å gå; de andre er hentet fra Stortinget og er bekreftet.'}
       </p>
       {perMnd.size === 0 && <p className="tomt">Ingen hendelser i valgt utvalg.</p>}
       {[...perMnd.entries()].map(([mnd, liste]) => (
@@ -110,6 +129,7 @@ export function Kalender() {
                 <div className="kal-dato">{h.omtrentlig ? 'ca. ' + new Date(h.dato).toLocaleDateString('nb-NO', { month: 'short' }) : <>{dag(h.dato)}<span>{kl(h.dato)}</span></>}</div>
                 <div>
                   <span className="type">{TYPE_NAVN[h.type]}</span>
+                  {helse && <span className={`dato-merke ${h.omtrentlig ? 'omtrentlig' : 'bekreftet'}`}>{h.omtrentlig ? 'Omtrentlig' : 'Bekreftet'}</span>}
                   <p className="kal-tittel">{h.url ? <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a> : h.tittel}</p>
                   {(h.detalj || (h.komite && h.komite !== data.komite.id)) && (
                     <p className="dempet liten-tekst">{[h.detalj, h.komite && h.komite !== data.komite.id ? data.komiteNavn[h.komite] : null].filter(Boolean).join(' · ')}</p>

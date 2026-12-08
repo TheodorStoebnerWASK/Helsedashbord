@@ -8,6 +8,7 @@ import { useAlleSelskaper } from './NyttSelskap';
 import { Logo } from './Marked';
 import { apneSelskap as apneCrm, apneKundekort } from './KundeOversikt';
 import { S, api } from '@/lib/sektor';
+import { registrer } from './ks/felles';
 
 // WA Helse har selskapsprofil under Kunder og salg; de andre dashbordene åpner markedsprofilen
 const apneSelskap = (n: string) => (S().id === 'helse' ? apneCrm(n) : apneKundekort(n));
@@ -30,6 +31,7 @@ export function Salgsforside() {
   const { data: kunder } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [periode, setPeriode] = useState<Periode>('kvartal');
+  const helse = S().id === 'helse';
   const [visAvholdte, setVisAvholdte] = useState(8);
   const [visKommende, setVisKommende] = useState(8);
   const idag = iso(new Date());
@@ -94,13 +96,13 @@ export function Salgsforside() {
       <div className="stats salg-stats">
         <Stat tall={denneUken.length} etikett="møter denne uken" hint={`uke ${ukenummer(new Date())}, ${denneUken.filter((m) => m.dato >= idag).length} gjenstår`} onClick={() => { location.hash = 'kunder/moter'; }} />
         <Stat tall={kommende.length} etikett="møter booket fremover" onClick={() => { location.hash = 'kunder/moter'; }} />
-        <Stat tall={avholdte.filter((m) => m.dato >= fra30).length} etikett="avholdte møter siste 30 dager" />
+        <Stat tall={avholdte.filter((m) => m.dato >= fra30).length} etikett="avholdte møter siste 30 dager" onClick={() => { location.hash = 'kunder/moter'; }} />
         <Stat tall={aktiveKunder.length} etikett="aktive kunder" onClick={() => { location.hash = 'kunder/kontakter'; }} />
         <Stat tall={prospekter.length} etikett="prospekter i oppfølging" hint={`${behov.length} selskaper trenger oppfølging`} onClick={() => { location.hash = 'kunder/pitch'; }} />
       </div>
 
       <div className="rutenett-2 oversikt-rad">
-        <Seksjon tittel={`Møter fremover (${kommende.length})`} hoyre={<a className="lenkeknapp" href="#kunder/moter">Alle møter →</a>}>
+        <Seksjon tittel={`${helse ? 'Kommende møter' : 'Møter fremover'} (${kommende.length})`} hoyre={<span className="seksjon-handlinger">{helse && <button className="knapp liten" onClick={() => registrer('mote')}>+ Nytt møte</button>}<a className="lenkeknapp" href="#kunder/moter">Alle møter →</a></span>}>
           <MoteListe liste={kommende.slice(0, visKommende)} tomt="Ingen møter booket fremover. Legg inn møter under Kunder og salg › Møter." />
           <FlereFaerre antall={kommende.length} vist={visKommende} sett={setVisKommende} />
         </Seksjon>
@@ -110,13 +112,13 @@ export function Salgsforside() {
         </Seksjon>
       </div>
 
-      <Seksjon tittel="Flest møter booket" hoyre={<Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={PERIODER} />}>
+      <Seksjon tittel={helse ? 'Bookede møter per rådgiver' : 'Flest møter booket'} hoyre={<Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={PERIODER} />}>
         <ol className="moterangering">
           {rangering.map((r, i) => (
             <li key={r.p.id} className={i === 0 && r.totalt > 0 ? 'forst' : ''}>
               <span className="plass">{i + 1}</span>
               <img src={`/team/${r.p.id}.jpg`} alt="" width={56} height={56} />
-              <span className="rangering-navn"><b>{r.p.fullt}</b><span className="dempet liten-tekst">{r.kommende} fremover · {r.avholdt} avholdt · deltatt i {r.deltatt}</span></span>
+              <span className="rangering-navn"><b>{helse ? <a href={`#kunder/mitt/${r.p.id}`} title={`Min oversikt for ${r.p.fullt}`}>{r.p.fullt}</a> : r.p.fullt}</b><span className="dempet liten-tekst">{r.kommende} fremover · {r.avholdt} avholdt · deltatt i {r.deltatt}</span></span>
               <span className="rangering-stolpe"><span style={{ width: `${(r.totalt / topp) * 100}%` }} /></span>
               <span className="tall">{r.totalt}<small>booket</small></span>
             </li>
@@ -125,7 +127,7 @@ export function Salgsforside() {
         <p className="dempet liten-tekst">Tallet er møtene personen har booket, det vil si står som ansvarlig for. «Deltatt i» er avholdte møter personen var med på, også andres.</p>
       </Seksjon>
 
-      <Seksjon tittel={`Aktive kunder (${aktiveKunder.length})`} hoyre={<KildeMerke />}>
+      <Seksjon tittel={`Aktive kunder (${aktiveKunder.length})`} hoyre={<span className="seksjon-handlinger"><KildeMerke />{helse && <a className="lenkeknapp" href="#kunder/kontakter">Selskapsregisteret →</a>}</span>}>
         {aktiveKunder.length === 0 ? <p className="tomt">Ingen selskaper er markert som kunde ennå. Sett kundestatus i selskapsprofilen.</p> : (
           <div className="kunde-rutenett">
             {aktiveKunder.map((s) => {

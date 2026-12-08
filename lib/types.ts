@@ -154,14 +154,24 @@ export interface BlaResept { kilde: string; hentet: string; status: BlaReseptSak
 export type KundeStatus = 'kunde' | 'prospekt' | 'tidligere';
 export interface KundeNotat { id: string; tekst: string; av: string; dato: string }
 /** Møte med et selskap. dato er YYYY-MM-DD, tid er HH:MM. */
-export interface KundeMote { id: string; dato: string; tid?: string; tema: string; deltakere?: string; ansvarlig?: string; sted?: string; av: string; opprettet: string }
+export interface KundeMote { id: string; dato: string; tid?: string; tema: string; deltakere?: string; ansvarlig?: string; sted?: string; av: string; opprettet: string;
+  /** Deltakere fra selskapet (valgfritt) og neste steg etter møtet (valgfritt) */
+  eksterne?: string; nesteSteg?: string }
 export interface KundeKontakt { id: string; navn: string; rolle?: string; epost?: string; mobil?: string; av?: string; endret?: string }
 export type PitchFase = 'aktuell' | 'kontaktet' | 'mote' | 'avholdt' | 'tilbud' | 'vunnet' | 'vent' | 'ikke-na';
 export interface KundeInfo {
   status?: KundeStatus; kontakt?: string; ansvarlig?: string; kontakter?: KundeKontakt[];
   /** Bare for egne selskaper som ikke står i Marked-listen (nøkkel «egen-…») */
   navn?: string; sektor?: string;
-  fase?: PitchFase; sistKontakt?: string; avtaltMote?: string; kommentar?: string;
+  /** Eget selskap lagt inn i selskapsregisteret (beholdes selv uten salgsfelt) */
+  iRegisteret?: boolean;
+  fase?: PitchFase; sistKontakt?: string; avtaltMote?: string;
+  /** Eldre fritekstfelt. Vises fortsatt som «Tidligere kommentar»; nye registreringer bruker nesteSteg. */
+  kommentar?: string;
+  /** Neste steg i salgsarbeidet og dato for neste oppfølging (YYYY-MM-DD) */
+  nesteSteg?: string; nesteDato?: string;
+  /** Salgsmuligheter teamet har vurdert eller avvist (id → vurdering). Selve hendelsen beholdes. */
+  muligheter?: Record<string, { s: 'vurdert' | 'avvist'; av: string; dato: string }>;
   /** Fra pitchlistene for maritim og kritisk infrastruktur */
   vinkel?: string; merknad?: string;
   notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }

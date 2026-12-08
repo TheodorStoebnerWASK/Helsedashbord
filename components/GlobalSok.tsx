@@ -57,7 +57,7 @@ export function GlobalSok({ sider, gaTil }: { sider: SokSide[]; gaTil: (id: stri
     const ut: Treff[] = [];
     for (const s of sider.filter((x) => har(x.navn)).slice(0, 3)) ut.push({ gruppe: 'Sider', tittel: s.navn, under: s.sti, gjor: () => gaTil(s.id) });
     for (const s of (marked?.selskaper || []).filter((x) => har(x.navn)).slice(0, 6)) {
-      ut.push({ gruppe: 'Selskaper', tittel: s.navn, under: marked!.sektorer.find((x) => x.id === s.sektor)?.navn, gjor: () => { if (S().id === 'helse') { sendTil('kunde-valgt', s.nokkel); gaTil('radar'); } else gaTil('selskaper'); } });
+      ut.push({ gruppe: 'Selskaper', tittel: s.navn, under: marked!.sektorer.find((x) => x.id === s.sektor)?.navn, gjor: () => { if (S().id === 'helse') location.hash = `kunder/profil/${encodeURIComponent(s.nokkel)}`; else gaTil('selskaper'); } });
     }
     const sett = new Set<string>();
     for (const [id, m] of Object.entries(acc?.metoder || {}).filter(([id, m]) => har(id) || har(m.tittel) || har(m.selskap)).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 6)) {

@@ -115,6 +115,23 @@ function Selskaper({ marked, k }: { marked: MarkedData; k: ReturnType<typeof use
         <Stat tall={`${Math.round(liste.reduce((a, s) => a + (s.omsetningNok || 0), 0) / 1e9).toLocaleString('nb-NO')} mrd.`} etikett="samlet omsetning" />
         {sektor === 'legemidler' && <Stat tall={liste.reduce((a, s) => a + (s.studier?.length || 0), 0)} etikett="fase 3-studier pågår" hint={`${liste.reduce((a, s) => a + (s.studier?.filter((x) => x.norge).length || 0), 0)} med norske sentre`} />}
       </div>
+      {(() => {
+        // Tallene er ikke alltid sammenlignbare: noen selskaper rapporterer i annen valuta eller for et annet regnskapsår
+        const aar = new Map<number, number>();
+        for (const x of liste) { const a = x.regnskap?.[0]?.aar; if (a) aar.set(a, (aar.get(a) || 0) + 1); }
+        const vanlig = [...aar.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+        const annetAar = liste.filter((x) => x.regnskap?.[0]?.aar && x.regnskap[0].aar !== vanlig).length;
+        const valuta = liste.filter((x) => x.regnskap?.[0]?.valuta && x.regnskap[0].valuta !== 'NOK');
+        if (!annetAar && !valuta.length) return null;
+        return (
+          <p className="merknad liten-tekst">
+            Sammenlign med forsiktighet: {[
+              annetAar ? `${annetAar} ${annetAar === 1 ? 'selskap har' : 'selskaper har'} siste regnskap for et annet år enn ${vanlig}` : '',
+              valuta.length ? `${valuta.length} ${valuta.length === 1 ? 'selskap rapporterer' : 'selskaper rapporterer'} i ${[...new Set(valuta.map((x) => x.regnskap![0].valuta))].join(' og ')}, ikke kroner. I samlet omsetning og sorteringen er de regnet om til kroner med en fast kurs` : '',
+            ].filter(Boolean).join('. ')}. Året og valutaen står ved hvert selskap.
+          </p>
+        );
+      })()}
       <div className="rutenett-sidepanel">
         <Seksjon tittel={sek?.navn || ''}>
           <ul className="selskaper">
@@ -165,6 +182,7 @@ function KommerTilNorge({ marked, acc, k }: { marked: MarkedData; acc: AccessDat
         Nye legemidler som har fått positiv anbefaling (CHMP) eller markedsføringstillatelse i EU de siste 18 månedene, og som ennå ikke er bestilt i Nye metoder.
         Dette er selskapene som er på vei inn i det norske markedet, og dette er tidspunktet der Access-modellen sier gjennomslaget skapes.
       </p>
+      <p className="merknad liten-tekst">Godkjenning eller anbefaling i EU betyr ikke at legemiddelet er lansert eller tilgjengelig i Norge. Det krever i tillegg at selskapet markedsfører det her, og for de fleste nye legemidler en beslutning i Nye metoder eller om blå resept.</p>
       <div className="lokale-filtre">
         <Chips valg={[{ id: 'opinion', navn: 'Positiv opinion' }, { id: 'godkjent', navn: 'Godkjent i EU' }]} valgt={typer} sett={(v) => setTyper(v.length ? v : typer)} />
         <Chips valg={[{ id: 'orphan', navn: 'Sjeldne (orphan)' }, { id: 'prime', navn: 'PRIME' }, { id: 'atmp', navn: 'Avansert terapi' }, { id: 'betinget', navn: 'Betinget' }]} valgt={flagg} sett={setFlagg} />

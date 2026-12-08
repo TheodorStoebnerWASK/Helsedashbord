@@ -28,10 +28,11 @@ function startOppfrisking() {
 }
 
 type Endring = {
-  felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor' | 'vinkel' | 'merknad'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
+  felt?: Partial<Pick<KundeInfo, 'kontakt' | 'ansvarlig' | 'kommentar' | 'nesteSteg' | 'nesteDato' | 'sistKontakt' | 'avtaltMote' | 'navn' | 'sektor' | 'vinkel' | 'merknad' | 'iRegisteret'>> & { status?: KundeStatus | ''; fase?: PitchFase | '' };
   kontaktperson?: Partial<KundeKontakt>; slettKontakt?: string; fjernPitch?: boolean; flyttTil?: string;
   notat?: string; slettNotat?: string;
   mote?: Partial<KundeMote> & { kommentar?: string }; slettMote?: string;
+  mulighet?: { id: string; s: 'vurdert' | 'avvist' | '' };
 };
 
 /** Henter kundedataene én gang og deler dem mellom alle visningene. */
@@ -202,7 +203,7 @@ export function Notater({ nokkel }: { nokkel: string }) {
   return (
     <>
       <form className="notat-ny" onSubmit={async (e) => { e.preventDefault(); if (!notat.trim()) return; setLagrer(true); if (await lagre(nokkel, { notat })) setNotat(''); setLagrer(false); }}>
-        <textarea value={notat} rows={2} placeholder={S().id === 'helse' ? 'Nytt notat, for eksempel «Referat: de vurderer ny pris før neste møte i Beslutningsforum»' : 'Nytt notat, for eksempel «Referat: de vil ha hjelp med høringsinnspill til neste melding»'} onChange={(e) => setNotat(e.target.value)} />
+        <textarea id={`notat-${nokkel}`} value={notat} rows={2} placeholder={S().id === 'helse' ? 'Nytt notat, for eksempel «Referat: de vurderer ny pris før neste møte i Beslutningsforum»' : 'Nytt notat, for eksempel «Referat: de vil ha hjelp med høringsinnspill til neste melding»'} onChange={(e) => setNotat(e.target.value)} />
         <button className="knapp" disabled={lagrer || !notat.trim()}>{lagrer ? 'Lagrer …' : 'Legg til notat'}</button>
       </form>
       {k?.notater?.length ? (
@@ -290,5 +291,5 @@ export function StatusVelger({ verdi, sett }: { verdi: StatusFilter; sett: (v: S
 
 /** Merke som skiller automatisk innhentet markedsinformasjon fra det teamet har registrert selv. */
 export function KildeMerke({ auto }: { auto?: boolean }) {
-  return <span className={`kilde-merke${auto ? ' auto' : ''}`}>{auto ? 'Automatisk innhentet' : 'Registrert av teamet'}</span>;
+  return <span className={`kilde-merke${auto ? ' auto' : ''}`}>{auto ? 'Automatisk oppdatert' : 'Manuelt registrert'}</span>;
 }

@@ -9,7 +9,7 @@ const sti = (s: KundeSektor) => (s === 'helse' ? KUNDE_STI : `kunder/${s}.json`)
 // KUNDER_TESTFIL brukes bare ved lokal testing (ingen Blob-tilgang); i produksjon er den ikke satt.
 export const TESTFIL = process.env.NODE_ENV !== 'production' || process.env.KUNDER_TESTFIL_TILLAT ? process.env.KUNDER_TESTFIL : undefined;
 export const kunderAktivert = () => !!(TESTFIL || process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-export const PITCHFELT = ['status', 'fase', 'ansvarlig', 'sistKontakt', 'avtaltMote', 'kommentar'] as const;
+export const PITCHFELT = ['status', 'fase', 'ansvarlig', 'sistKontakt', 'avtaltMote', 'kommentar', 'nesteSteg', 'nesteDato'] as const;
 type Data = Record<string, KundeInfo>;
 
 const testfil = (s: KundeSektor) => (TESTFIL && s !== 'helse' ? TESTFIL.replace(/\.json$/, `-${s}.json`) : TESTFIL);

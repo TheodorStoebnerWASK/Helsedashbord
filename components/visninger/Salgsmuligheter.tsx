@@ -4,6 +4,7 @@ import { Seksjon, Segment, Stat } from '../felles';
 import { useLat } from './Innspill';
 import { useKunder, STATUS_NAVN, STATUS_FARGE, waPersoner, useSektorFilter } from './kunder';
 import { apneKundekort } from './KundeOversikt';
+import { registrer } from './ks/felles';
 import { analyserSelskap, type Anledning } from '@/lib/selskapsanalyse';
 import { datoKort } from '@/lib/analyse';
 import type { AccessData, KundeInfo, MarkedData, Selskap } from '@/lib/types';
@@ -76,13 +77,16 @@ function nesteSteg(k: KundeInfo | undefined, sterk: boolean, a: Anledning): Steg
   if (!sterk) return { id: 'folg', navn: 'Følg saken videre', tekst: 'Grunnen er ennå svak eller langt frem i tid. Følg med og ta kontakt når saken modnes.' };
   if (k?.status === 'prospekt') {
     if (!k.ansvarlig) return { id: 'eierskap', navn: 'Avklar internt eierskap', tekst: 'Prospektet har ingen ansvarlig i WA. Avklar hvem som tar kontakten.' };
-    if (!k.fase) return { id: 'oppfolging', navn: 'Legg til i salgsoppfølging', tekst: `Prospekt med ${k.ansvarlig} som ansvarlig, men ikke i salgsoppfølgingen ennå.` };
+    if (!k.fase) return { id: 'oppfolging', navn: 'Legg til prospekt', tekst: `Prospekt med ${k.ansvarlig} som ansvarlig, men ikke i salgsoppfølgingen ennå.` };
     return { id: 'prospekt', navn: 'Kontakt prospekt', tekst: `${k.ansvarlig} bør ta kontakt om ${tema}.` };
   }
-  return { id: 'oppfolging', navn: 'Legg til i salgsoppfølging', tekst: 'Ikke kunde eller prospekt ennå. Legg selskapet til i salgsoppfølgingen og sett ansvarlig.' };
+  return { id: 'oppfolging', navn: 'Legg til prospekt', tekst: 'Ikke kunde eller prospekt ennå. Legg selskapet til i salgsoppfølgingen og sett ansvarlig.' };
 }
 
-interface Rad { s: Selskap; k: KundeInfo | undefined; anl: Anledning[]; hoved: Anledning; poeng: number; frist: number; alder: number; steg: Steg }
+/** Fast id for én anledning, slik at en vurdering gjelder akkurat denne hendelsen. En ny hendelse dukker opp igjen. */
+export const anlId = (a: Anledning) => `${a.type}|${a.navn}|${a.dato}`.slice(0, 120);
+
+interface Rad { vurdert?: { av: string; dato: string }; s: Selskap; k: KundeInfo | undefined; anl: Anledning[]; hoved: Anledning; poeng: number; frist: number; alder: number; steg: Steg }
 
 /**
  * Salgsmuligheter: hvilke selskaper bør vi kontakte nå, og hvorfor. Rangert etter hvor sterke, nære og ferske grunnene er.
@@ -101,6 +105,7 @@ export function Salgsmuligheter() {
   const [sorter, setSorter] = useState<Sortering>('aktuell');
   const [flere, setFlere] = useState(false);
   const [antall, setAntall] = useState(20);
+  const [visAvviste, setVisAvviste] = useState(false);
 
   const alle = useMemo(() => {
     if (!marked || !acc) return [];
@@ -123,24 +128,29 @@ export function Salgsmuligheter() {
   const test = GRUPPER.find((g) => g.id === gruppe)!.test;
   const rader = grunnlag.map(({ s, anl: alleAnl }): Rad | null => {
     const k = kunder?.kunder[s.nokkel];
-    const anl = alleAnl.filter(test)
+    const vurd = k?.muligheter || {};
+    const anl = alleAnl.filter(test).filter((a) => visAvviste || vurd[anlId(a)]?.s !== 'avvist')
       .map((a) => ({ a, v: a.vekt * tid(a).faktor }))
       .sort((x, y) => y.v - x.v).map((x) => x.a);
     if (!anl.length) return null;
     // Poeng: de tre sterkeste grunnene, vektet med hvor nære eller ferske de er, pluss litt for flere samtidige grunner
-    const poeng = anl.slice(0, 3).reduce((p, a, i) => p + (a.vekt * tid(a).faktor) / (i + 1), 0) + Math.min(anl.length - 1, 3) * 0.4;
+    const poeng0 = anl.slice(0, 3).reduce((p, a, i) => p + (a.vekt * tid(a).faktor) / (i + 1), 0) + Math.min(anl.length - 1, 3) * 0.4;
     const hoved = anl[0];
+    const v = vurd[anlId(hoved)];
+    // Vurderte selskaper blir stående, men lenger ned, til noe nytt skjer
+    const poeng = v ? poeng0 * 0.4 : poeng0;
     const sterk = hoved.vekt * tid(hoved).faktor >= 2.4;
-    return { s, k, anl, hoved, poeng, frist: Math.min(...anl.map((a) => tid(a).frist)), alder: Math.min(...anl.map((a) => tid(a).alder)), steg: nesteSteg(k, sterk, hoved) };
+    return { s, k, anl, hoved, poeng, frist: Math.min(...anl.map((a) => tid(a).frist)), alder: Math.min(...anl.map((a) => tid(a).alder)), steg: nesteSteg(k, sterk, hoved), vurdert: v ? { av: v.av, dato: v.dato } : undefined };
   }).filter((x): x is Rad => !!x).sort((a, b) =>
     sorter === 'dato' ? a.frist - b.frist || b.poeng - a.poeng
       : sorter === 'antall' ? b.anl.length - a.anl.length || b.poeng - a.poeng
         : sorter === 'fersk' ? a.alder - b.alder || b.poeng - a.poeng
           : sorter === 'navn' ? a.s.navn.localeCompare(b.s.navn, 'nb')
             : b.poeng - a.poeng);
+  const avviste = grunnlag.reduce((n, x) => n + x.anl.filter((a) => kunder?.kunder[x.s.nokkel]?.muligheter?.[anlId(a)]?.s === 'avvist').length, 0);
   const tell = (g: string) => grunnlag.reduce((n, x) => n + Number(x.anl.some(GRUPPER.find((y) => y.id === g)!.test)), 0);
-  const aktiveFiltre = [sektor, ansvarlig, status, ord, medKunder].filter(Boolean).length;
-  const nullstill = () => { setSektor(''); setAnsvarlig(''); setStatus(''); setSok(''); setMedKunder(false); };
+  const aktiveFiltre = [sektor, ansvarlig, status, ord, medKunder, visAvviste].filter(Boolean).length;
+  const nullstill = () => { setSektor(''); setAnsvarlig(''); setStatus(''); setSok(''); setMedKunder(false); setVisAvviste(false); };
 
   return (
     <>
@@ -193,6 +203,7 @@ export function Salgsmuligheter() {
                 <option value="uten">Uten status</option>
               </select>
             </label>
+            <label className="bryter"><input type="checkbox" checked={visAvviste} onChange={(e) => setVisAvviste(e.target.checked)} /> Vis avviste{avviste ? ` (${avviste})` : ''}</label>
             <label className="bryter"><input type="checkbox" checked={visKunder} disabled={status === 'kunde'} onChange={(e) => setMedKunder(e.target.checked)} /> Ta med eksisterende kunder</label>
           </div>
         )}
@@ -200,8 +211,10 @@ export function Salgsmuligheter() {
       <Seksjon tittel={`Hvem bør vi kontakte nå? (${rader.length})`}>
         {rader.length === 0 ? <p className="tomt">Ingen selskaper passer med disse filtrene.{aktiveFiltre > 0 && <> <button className="lenkeknapp" onClick={nullstill}>Nullstill filtrene</button></>}</p> : (
           <ol className="salgskort">
-            {rader.slice(0, antall).map(({ s, k, anl, hoved, steg }, i) => {
+            {rader.slice(0, antall).map(({ s, k, anl, hoved, steg, vurdert }, i) => {
               const t = tid(hoved);
+              const id = anlId(hoved);
+              const vurd = k?.muligheter?.[id];
               return (
                 <li key={s.nokkel} className="salgskort-kort">
                   <div className="salgskort-hode">
@@ -217,10 +230,21 @@ export function Salgsmuligheter() {
                     </div>
                     {t.etikett && <span className={`tidsmerke tid-${t.niva}`} title={NIVA_NAVN[t.niva]}>{t.etikett}</span>}
                   </div>
-                  <div className="salgskort-hvorfor" style={{ ['--af' as string]: hoved.farge }}>
-                    <span className="eyebrow">Hvorfor nå · {hoved.type}</span>
-                    <p>{hvorfor(hoved)}{hoved.url && <> <a href={hoved.url} target="_blank" rel="noreferrer">{hoved.urlTekst || 'Kilde'}</a></>}</p>
-                  </div>
+                  <dl className="salgskort-punkter" style={{ ['--af' as string]: hoved.farge }}>
+                    <div>
+                      <dt>Hva har skjedd? <span className="kilde-merke fakta">Fakta</span></dt>
+                      <dd><b>{hoved.navn}</b> {hoved.tekst.replace(/\.$/, '')}{hoved.dato && !pagar(hoved) && !hoved.tekst.includes(datoKort(hoved.dato)) ? ` (${datoKort(hoved.dato)})` : ''}.{' '}<span className="dempet">{hoved.type}.</span>{hoved.url && <> <a href={hoved.url} target="_blank" rel="noreferrer">{hoved.urlTekst || 'Kilde'}</a></>}</dd>
+                    </div>
+                    <div>
+                      <dt>Hvorfor er det relevant? <span className="kilde-merke vurdering">Dashbordets vurdering</span></dt>
+                      <dd>{hvorfor(hoved)}</dd>
+                    </div>
+                    <div>
+                      <dt>Mulig neste steg <span className="kilde-merke vurdering">Forslag</span></dt>
+                      <dd><span className={`steg-merke steg-${steg.id}`}>{steg.navn}</span> {steg.tekst}</dd>
+                    </div>
+                  </dl>
+                  {vurdert && <p className="ok-melding liten-tekst">Vurdert av {vurdert.av} {datoKort(vurdert.dato.slice(0, 10))}. Kommer opp igjen hvis noe nytt skjer.</p>}
                   {anl.length > 1 && (
                     <details className="salgskort-flere">
                       <summary>{anl.length - 1} {anl.length === 2 ? 'grunn' : 'grunner'} til: {[...new Set(anl.slice(1).map((a) => a.type.replace(/^På sakslisten: .*/, 'På saksliste')))].join(', ')}</summary>
@@ -235,14 +259,29 @@ export function Salgsmuligheter() {
                     </details>
                   )}
                   <div className="salgskort-steg">
-                    <div><span className={`steg-merke steg-${steg.id}`}>{steg.navn}</span> <span className="dempet">{steg.tekst}</span></div>
                     <div className="mulighet-knapper">
-                      {kunder?.aktivert && steg.id === 'oppfolging' && <button className="knapp" onClick={() => lagre(s.nokkel, { felt: { status: k?.status || 'prospekt', fase: 'aktuell' } })}>Legg til i salgsoppfølging</button>}
+                      {kunder?.aktivert && steg.id === 'oppfolging' && <button className="knapp" onClick={() => registrer('prospekt', { nokkel: s.nokkel, navn: s.navn })}>Legg til prospekt</button>}
+                      {kunder?.aktivert && <button className="knapp knapp--stille" onClick={() => registrer('mote', { nokkel: s.nokkel, navn: s.navn })}>+ Nytt møte</button>}
                       {kunder?.aktivert && steg.id === 'folg' && !k?.status && <button className="knapp knapp--stille" onClick={() => lagre(s.nokkel, { felt: { status: 'prospekt' } })}>Gjør til prospekt</button>}
                       {k?.fase && <a className="knapp knapp--stille" href="#kunder/pitch">Se i salgsoppfølging</a>}
                       <button className="knapp knapp--stille" onClick={() => apneKundekort(s.nokkel)}>Åpne profil</button>
                       <a className="knapp knapp--stille" href={`/rapport?selskap=${s.nokkel}`} target="_blank" rel="noreferrer">Rapport (PDF)</a>
                     </div>
+                    {kunder?.aktivert && (
+                      <div className="mulighet-knapper vurdering-knapper">
+                        {vurd ? (
+                          <>
+                            <span className="dempet liten-tekst">{vurd.s === 'avvist' ? 'Avvist' : 'Vurdert'} av {vurd.av}</span>
+                            <button className="knapp liten knapp--stille" onClick={() => lagre(s.nokkel, { mulighet: { id, s: '' } })}>Angre</button>
+                          </>
+                        ) : (
+                          <>
+                            <button className="knapp liten knapp--stille" onClick={() => lagre(s.nokkel, { mulighet: { id, s: 'vurdert' } })} title="Merk som vurdert. Selskapet flyttes lenger ned til noe nytt skjer.">Merk som vurdert</button>
+                            <button className="knapp liten knapp--stille" onClick={() => lagre(s.nokkel, { mulighet: { id, s: 'avvist' } })} title="Skjul denne grunnen. Den kan vises igjen med «Vis avviste».">Avvis</button>
+                          </>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </li>
               );
@@ -252,7 +291,7 @@ export function Salgsmuligheter() {
         {rader.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 20)}>Vis flere ({rader.length - antall} til)</button>}{antall > 20 && <button className="knapp knapp--stille" onClick={() => setAntall(20)}>Vis færre</button>}
         <details className="metodeboks">
           <summary>Slik rangeres listen</summary>
-          <p className="dempet liten-tekst">«Mest aktuelle først» gir hvert selskap poeng etter de tre sterkeste grunnene. Sakslister veier tyngst, deretter klokkestopp hos DMP, ikke innført og avslag, nye EU-godkjenninger uten metode i Nye metoder og saker som venter på beslutning. Grunnene teller mer når beslutningen er nær (innen 14 dager mest, innen 60 dager litt mer) eller hendelsen er fersk (siste 30 dager mest), og mindre når den er over ett år gammel. Selskaper med flere grunner samtidig får litt ekstra. Anbefalt neste steg følger av kundestatus, om det finnes en ansvarlig i WA, om selskapet allerede er i salgsoppfølgingen og hvor sterk grunnen er. Alt er hentet automatisk fra Nye metoder, DMP, EMA og ClinicalTrials.gov. Sjekk detaljene før du tar kontakt.</p>
+          <p className="dempet liten-tekst">«Mest aktuelle først» gir hvert selskap poeng etter de tre sterkeste grunnene. Sakslister veier tyngst, deretter klokkestopp hos DMP, ikke innført og avslag, nye EU-godkjenninger uten metode i Nye metoder og saker som venter på beslutning. Grunnene teller mer når beslutningen er nær (innen 14 dager mest, innen 60 dager litt mer) eller hendelsen er fersk (siste 30 dager mest), og mindre når den er over ett år gammel. Selskaper med flere grunner samtidig får litt ekstra. Anbefalt neste steg følger av kundestatus, om det finnes en ansvarlig i WA, om selskapet allerede er i salgsoppfølgingen og hvor sterk grunnen er. Alt er hentet automatisk fra Nye metoder, DMP, EMA og ClinicalTrials.gov. «Hva har skjedd?» er hentet direkte fra kildene. «Hvorfor er det relevant?» og «Mulig neste steg» er dashbordets vurdering ut fra reglene over, ikke fakta. Sjekk detaljene før du tar kontakt. «Avvis» og «Merk som vurdert» gjelder én bestemt hendelse og kan angres; selve hendelsen slettes aldri.</p>
         </details>
       </Seksjon>
     </>

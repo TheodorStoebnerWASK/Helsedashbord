@@ -30,6 +30,12 @@ export function KontaktListe({ s, kompakt }: { s: Selskap; kompakt?: boolean }) 
     s.ledelse?.styreleder && s.ledelse.styreleder !== s.ledelse.dagligLeder && { navn: tittel(s.ledelse.styreleder), rolle: 'Styreleder' },
   ].filter(Boolean) as { navn: string; rolle: string }[];
   const endre = (f: keyof KundeKontakt) => (e: { target: { value: string } }) => setRedigerer({ ...redigerer, [f]: e.target.value });
+  // «+ Kontaktperson» øverst i selskapsprofilen åpner skjemaet her
+  useEffect(() => {
+    const f = (e: Event) => { if ((e as CustomEvent<string>).detail === s.nokkel) setRedigerer({}); };
+    window.addEventListener('ks-ny-kontakt', f);
+    return () => window.removeEventListener('ks-ny-kontakt', f);
+  }, [s.nokkel]);
 
   return (
     <div className={`kontaktliste${kompakt ? ' kompakt' : ''}`}>
@@ -156,7 +162,7 @@ export function Kontaktinfo() {
   );
 }
 
-export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Skal ta kontakt', kontaktet: 'Kontaktet', mote: 'Møte avtalt', avholdt: 'Møte avholdt', tilbud: 'Tilbud sendt', vunnet: 'Kunde', vent: 'På vent', 'ikke-na': 'Avslag' };
+export const FASE_NAVN: Record<PitchFase, string> = { aktuell: 'Skal kontaktes', kontaktet: 'Kontaktet', mote: 'Møte avtalt', avholdt: 'Møte avholdt', tilbud: 'Tilbud sendt', vunnet: 'Kunde', vent: 'På vent', 'ikke-na': 'Avslag' };
 export const FASE_FARGE: Record<PitchFase, string> = { aktuell: '#8A877F', kontaktet: '#2F86B8', mote: '#C77D1A', avholdt: '#B0601A', tilbud: '#7A4FB0', vunnet: '#2E9E6E', vent: '#9A8F5C', 'ikke-na': '#B4B0A6' };
 const FASER = Object.keys(FASE_NAVN) as PitchFase[];
 const dagerSiden = (d?: string) => (d ? Math.floor((Date.now() - new Date(d + 'T12:00').getTime()) / 864e5) : null);
@@ -224,7 +230,7 @@ function PitchRad({ s, k, neste, tilListen, visBehov }: { s: Selskap & { egenSek
 }
 
 /** Importerer newbiz-arket (.xlsx). Fyller bare tomme felt, så det som er lagt inn i dashbordet beholdes. */
-function NewbizImport({ selskaper }: { selskaper: Selskap[] }) {
+export function NewbizImport({ selskaper }: { selskaper: Selskap[] }) {
   const { importer } = useKunder();
   const fil = useRef<HTMLInputElement>(null);
   const [melding, setMelding] = useState('');

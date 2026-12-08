@@ -121,7 +121,7 @@ export function Sporsmal({ statistikk = false }: { statistikk?: boolean }) {
         ))}
         {liste.some((e) => !komiteKat.some((k) => k.id === e.kategori)) && <Seksjon tittel="Uten komité"><ElementListe liste={liste.filter((e) => !komiteKat.some((k) => k.id === e.kategori))} side={5} /></Seksjon>}
       </> :
-      <Seksjon tittel="Alle spørsmål i utvalget">
+      <Seksjon tittel={S().id === 'helse' ? 'Helsespørsmål på Stortinget' : 'Alle spørsmål i utvalget'}>
         <ElementListe liste={liste} />
       </Seksjon>
       )}

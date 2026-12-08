@@ -63,7 +63,7 @@ export function Rapport() {
       <div className="rapport-verktoy">
         <button className="knapp" onClick={() => window.print()}>Lagre som PDF</button>
         <span className="dempet liten-tekst">Velg «Lagre som PDF» som skriver i utskriftsvinduet.</span>
-        <a className="lenkeknapp" href="/#marked/kundekort">Tilbake til dashbordet</a>
+        <a className="lenkeknapp" href={`/#kunder/profil/${encodeURIComponent(s.nokkel)}`}>Tilbake til selskapsprofilen</a>
       </div>
 
       <header className="rapport-hode">

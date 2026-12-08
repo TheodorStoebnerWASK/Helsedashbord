@@ -21,7 +21,7 @@ const LAGRE = 'selskapsradar-ekstra';
  * Kundeprofil: velg et selskap og få alt samlet: nøkkeltall, anledninger til kontakt, tidslinje,
  * metodene i Nye metoder som en tavle, pipeline og omtale i politikken og mediene.
  */
-export function Selskapsradar() {
+export function Selskapsradar({ fast }: { fast?: string } = {}) {
   const { data: marked } = useLat<MarkedData>('/api/marked');
   const { data: acc } = useLat<AccessData>('/api/access');
   const { liste: nyheter } = useNyheter();
@@ -35,8 +35,10 @@ export function Selskapsradar() {
   const s = selskaper.find((x) => x.nokkel === valgt);
   const { data: kunder } = useKunder();
   // Fra kundeoversikten: åpne profilen til selskapet som ble klikket
-  useSendt('kunde-valgt', setValgt);
-  useEffect(() => { if (!valgt && selskaper.length) setValgt((v) => v || selskaper.find((x) => /^roche norge/i.test(x.navn))?.nokkel || selskaper[0].nokkel); }, [selskaper, valgt]);
+  useSendt('kunde-valgt', (v) => { if (!fast) setValgt(v); });
+  // Innebygd i selskapsprofilen: ett fast selskap, uten egen velger og eget hode
+  useEffect(() => { if (fast) setValgt(fast); }, [fast]);
+  useEffect(() => { if (!fast && !valgt && selskaper.length) setValgt((v) => v || selskaper.find((x) => /^roche norge/i.test(x.navn))?.nokkel || selskaper[0].nokkel); }, [selskaper, valgt]);
   useEffect(() => {
     if (!valgt) return;
     setVisAlleMetoder(false); setVisAllePipeline(false); setVisAlleHendelser(false);
@@ -87,6 +89,7 @@ export function Selskapsradar() {
 
   return (
     <>
+      {!fast && (
       <div className="lokale-filtre">
         <label className="velger">
           <span className="eyebrow">Selskap</span>
@@ -99,8 +102,10 @@ export function Selskapsradar() {
           </select>
         </label>
       </div>
+      )}
       {s && r && (
         <>
+          {!fast && <>
           <div className="kunde-hode">
             {s.logo ? <img className="logo stor" src={s.logo} alt="" /> : <span className="logo stor tom">{sokenavn(s).slice(0, 2)}</span>}
             <div>
@@ -127,6 +132,7 @@ export function Selskapsradar() {
           </div>
 
           <KundeStripe nokkel={s.nokkel} />
+          </>}
 
           <div className="stats kompakt seks">
             <Stat tall={telle('vurdering')} etikett="under vurdering" hint="i Nye metoder nå" />

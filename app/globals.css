@@ -1271,3 +1271,133 @@ details.laer[open] > summary::before { content: '−'; }
 .dep-hode > div, .person-hode > div { min-width: 0; }
 .dep-hode h2, .person-hode h2 { overflow-wrap: anywhere; }
 @media (max-width: 600px) { .dep-hode h2.pa-tittel { font-size: 26px; } }
+
+/* ==========================================================================
+   WA Helse: forenklet struktur (Kunder og salg, registrering, profil, Min oversikt)
+   ========================================================================== */
+
+/* Mindre overskrifter og høyere kontrast på liten tekst (bare WA Helse) */
+.hoved.helse .seksjon-hode h2 { font-size: clamp(20px, 1.7vw, 26px); }
+.hoved.helse aside .seksjon-hode h2 { font-size: 19px; }
+.hoved.helse .dempet, .hoved.helse .stat-hint, .hoved.helse .tomt { color: var(--text-secondary); }
+.del-overskrift { font: var(--type-subhead); font-size: 20px; margin: var(--space-7) 0 var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-strong); }
+
+/* Snarveier i toppen */
+.snarveier { display: flex; gap: var(--space-2); align-items: center; }
+.snarvei { font: var(--type-label); font-size: 11px; letter-spacing: var(--tracking-wide); text-transform: uppercase; padding: 8px 12px; border: 1px solid var(--border-hairline); background: transparent; color: var(--text-primary); white-space: nowrap; }
+.snarvei:hover { border-color: var(--wa-black); color: var(--wa-black); }
+.snarvei.hoved { background: var(--wa-black); border-color: var(--wa-black); color: var(--wa-white); }
+.snarvei.hoved:hover { background: var(--wa-neutral-700); color: var(--wa-white); }
+@media (max-width: 900px) { .snarvei:not(.hoved) { display: none; } }
+
+/* Handlinger øverst til høyre i en visning, alltid før filtrene */
+.handlingsrad { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; margin: 0 0 var(--space-4); }
+.handlingsrad > .knapp:first-child:last-child { margin-left: auto; }
+.seksjon-handlinger { display: inline-flex; gap: var(--space-4); align-items: center; }
+.knapp.liten { padding: 6px 12px; font-size: 10px; }
+.knapp--sekundar { background: var(--surface-card); border-color: var(--wa-black); color: var(--wa-black); }
+.knapp--sekundar:hover { background: var(--surface-sunken); color: var(--wa-black); }
+.filterrad-kompakt { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; margin-bottom: var(--space-4); }
+.filterrad-kompakt .sokefelt { flex: 1 1 260px; min-width: 200px; }
+.flere-filtre > summary { cursor: pointer; font: var(--type-label); font-size: 11px; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-secondary); padding: 8px 0; }
+.flere-filtre[open] { flex-basis: 100%; }
+.merknad { border-left: 3px solid var(--wa-blue); background: var(--surface-card); padding: var(--space-3) var(--space-4); margin: 0 0 var(--space-4); color: var(--text-body); }
+.ok-melding { color: #1F7A52; margin: var(--space-2) 0; }
+.tom-handling { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; }
+.tom-handling .tomt { padding: 0; }
+.status-merke.ovrig { background: transparent; color: var(--text-secondary); border: 1px solid var(--border-hairline); }
+
+/* Registreringspanelet */
+.reg-panel { width: min(560px, 100%); }
+.reg-tittel { font: var(--type-display-3); font-size: 26px; margin: 0 0 var(--space-4); }
+.reg-skjema { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.reg-skjema label { display: grid; gap: 4px; }
+.reg-skjema input, .reg-skjema select, .reg-skjema textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border-hairline); background: var(--surface-card); }
+.reg-skjema textarea { min-height: 70px; resize: vertical; }
+.reg-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); }
+.reg-snarvei { display: flex; gap: var(--space-3); margin-top: -8px; }
+.reg-handling { display: flex; gap: var(--space-3); align-items: center; padding-top: var(--space-2); }
+.reg-sok { position: relative; }
+.reg-treff { list-style: none; margin: 4px 0 0; padding: 0; border: 1px solid var(--border-hairline); background: var(--surface-card); max-height: 280px; overflow-y: auto; }
+.reg-treff li button { width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; display: flex; gap: var(--space-2); align-items: center; justify-content: space-between; }
+.reg-treff li button:hover, .reg-treff li button:focus-visible { background: var(--surface-sunken); }
+.reg-ny { font-weight: 600; color: var(--wa-blue-deep); }
+.reg-valgt { display: flex; gap: var(--space-3); align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--wa-black); background: var(--surface-card); }
+.hvem-boks { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--surface-card); border: 1px solid var(--border-hairline); margin-bottom: var(--space-4); }
+
+/* Salgsoppfølging */
+.oppgaver { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: var(--space-4); margin: 0 0 var(--space-5); }
+.oppgaver-hode { display: flex; gap: var(--space-3); align-items: baseline; margin-bottom: var(--space-3); }
+.oppgaver-hode h3 { font: var(--type-subhead); font-size: 18px; }
+.oppgaver ul { list-style: none; margin: 0; padding: 0; }
+.oppgaver li { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: 6px 0; border-top: 1px solid var(--border-subtle); }
+.oppgave-tekst { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; min-width: 0; }
+.oppgave-handling { display: inline-flex; gap: var(--space-2); align-items: center; white-space: nowrap; }
+@media (max-width: 700px) { .oppgaver li { grid-template-columns: 1fr; } }
+.salgstabell td { vertical-align: top; }
+.salgstabell .dato-celle { white-space: nowrap; }
+.celle-valg { border: 1px solid transparent; background: transparent; padding: 4px 2px; font-weight: 600; max-width: 150px; }
+.celle-valg:hover, .celle-valg:focus { border-color: var(--border-hairline); background: var(--surface-card); }
+.ansvarlig-velger { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.ansvarlig-velger select { border: 1px solid transparent; background: transparent; padding: 2px; max-width: 140px; }
+.ansvarlig-velger:hover select { border-color: var(--border-hairline); }
+.neste-steg { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; min-width: 220px; }
+.neste-steg input { flex: 1 1 160px; padding: 5px 8px; border: 1px solid var(--border-subtle); background: var(--surface-card); }
+.neste-steg input:focus { border-color: var(--wa-black); }
+.neste-dato { display: inline-flex; gap: 4px; align-items: center; }
+.neste-dato.forfalt, .neste-dato.forfalt input { color: #B3261E; font-weight: 600; }
+.tidligere-kommentar { flex-basis: 100%; font-style: italic; }
+
+/* Selskapsprofil */
+.profil-hode { display: flex; gap: var(--space-5); align-items: flex-start; padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-strong); }
+.profil-hode-tekst { flex: 1; min-width: 0; }
+.profil-hode-tekst h1 { font: var(--type-display-3); font-size: clamp(26px, 2.6vw, 38px); margin-bottom: var(--space-2); }
+.profil-fakta { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-2) var(--space-5); margin: var(--space-3) 0 0; }
+.profil-fakta div { min-width: 0; }
+.profil-fakta dt { font: var(--type-label); font-size: 10px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); }
+.profil-fakta dd { margin: 2px 0 0; font: var(--type-body-sm); color: var(--text-primary); }
+.profil-handlinger { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) 0; }
+.profil-rediger { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: var(--space-4); margin-bottom: var(--space-4); display: grid; gap: var(--space-3); }
+.profil-nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--space-4); background: var(--surface-page); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+.profil-nav a { font: var(--type-label); font-size: 11px; letter-spacing: var(--tracking-wide); text-transform: uppercase; border-bottom: 0; color: var(--text-secondary); }
+.profil-nav a:hover { color: var(--wa-blue-deep); }
+.profil-moter { list-style: none; margin: 0; padding: 0; }
+.profil-moter li { padding: 8px 0; border-top: 1px solid var(--border-subtle); }
+.dialog-neste { background: var(--surface-card); border: 1px solid var(--border-hairline); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
+@media (max-width: 700px) { .profil-hode { flex-direction: column; } }
+
+/* Min oversikt */
+.min-hode { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
+.min-bytt { display: flex; gap: 6px; flex-wrap: wrap; }
+.min-bytt a, .min-bytt button { border: 2px solid transparent; border-bottom: 2px solid transparent; padding: 0; background: none; border-radius: 50%; line-height: 0; }
+.min-bytt .på, .min-bytt [aria-current] { border-color: var(--wa-black); }
+.min-liste { list-style: none; margin: 0; padding: 0; }
+.min-liste li { padding: 8px 0; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; justify-content: space-between; }
+.team-lenke { display: contents; border-bottom: 0; color: inherit; }
+.team-lenke:hover span { color: var(--wa-blue-deep); }
+.team-lenke img { transition: var(--transition-ui); }
+.team-lenke:hover img { outline: 2px solid var(--wa-blue); outline-offset: 2px; }
+
+/* Salgsmuligheter: tre punkter, fakta skilt fra vurdering */
+.salgskort-punkter { display: grid; gap: var(--space-3); margin: var(--space-3) 0; padding-left: var(--space-4); border-left: 3px solid var(--af, var(--wa-blue)); }
+.salgskort-punkter dt { font: var(--type-label); font-size: 11px; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-primary); display: flex; gap: var(--space-2); align-items: center; }
+.salgskort-punkter dd { margin: 3px 0 0; font: var(--type-body-sm); }
+.kilde-merke { font-size: 9px; padding: 1px 6px; border: 1px solid currentColor; letter-spacing: var(--tracking-wide); }
+.kilde-merke.fakta { color: #1F7A52; }
+.kilde-merke.vurdering { color: #7A4FB0; }
+.vurdering-knapper { margin-top: var(--space-2); }
+
+/* Nyheter */
+.koblede-selskaper { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; margin-top: 4px; }
+.folg-panel { display: grid; gap: var(--space-4); border: 1px solid var(--border-hairline); background: var(--surface-card); padding: var(--space-4); margin-bottom: var(--space-4); }
+.folg-rad { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: 6px; }
+.folg-rad .chip button { border: 0; background: none; color: inherit; padding: 0 0 0 4px; }
+.folg-rad select { padding: 5px 8px; border: 1px solid var(--border-hairline); background: var(--surface-card); }
+
+/* Kalender: bekreftet eller omtrentlig dato */
+.dato-merke { margin-left: var(--space-2); font: var(--type-label); font-size: 9px; letter-spacing: var(--tracking-wide); text-transform: uppercase; padding: 1px 6px; border: 1px solid currentColor; }
+.dato-merke.bekreftet { color: #1F7A52; }
+.dato-merke.omtrentlig { color: #8A6A10; }
+
+/* Legemiddeltilgang og Analyse: to nivåer med valg */
+.delvelger { display: grid; gap: var(--space-3); }

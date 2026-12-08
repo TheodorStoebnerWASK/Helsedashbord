@@ -27,9 +27,11 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
     if (f.status !== undefined && STATUSER.includes(f.status) && settes('status')) k.status = f.status || undefined;
     for (const n of ['kontakt', 'ansvarlig'] as const) if (f[n] !== undefined && settes(n)) k[n] = tekst(f[n], 200) || undefined;
     if (f.kommentar !== undefined && settes('kommentar')) k.kommentar = tekst(f.kommentar, 1000) || undefined;
+    if (f.nesteSteg !== undefined && settes('nesteSteg')) k.nesteSteg = tekst(f.nesteSteg, 1000) || undefined;
     if (f.fase !== undefined && FASER.includes(f.fase) && settes('fase')) k.fase = f.fase || undefined;
-    for (const n of ['sistKontakt', 'avtaltMote'] as const) if (f[n] !== undefined && settes(n)) { const d = tekst(f[n], 10); k[n] = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined; }
+    for (const n of ['sistKontakt', 'avtaltMote', 'nesteDato'] as const) if (f[n] !== undefined && settes(n)) { const d = tekst(f[n], 10); k[n] = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined; }
     // Egne selskaper (ikke i Marked-listen) har navn og sektor lagret her
+    if (nokkel.startsWith('egen-') && f.iRegisteret !== undefined) k.iRegisteret = f.iRegisteret ? true : undefined;
     if (nokkel.startsWith('egen-')) for (const n of ['navn', 'sektor'] as const) if (f[n] !== undefined && settes(n)) k[n] = tekst(f[n], 120) || undefined;
     // Vinkel og merknad fra pitchlistene (maritim og kritisk infrastruktur)
     for (const n of ['vinkel', 'merknad'] as const) if (f[n] !== undefined && settes(n)) k[n] = tekst(f[n], 600) || undefined;
@@ -44,6 +46,14 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
     const ny = { id: finnes?.id || tekst(p.id, 12) || crypto.randomUUID().slice(0, 8), navn, rolle: tekst(p.rolle, 120) || undefined, epost: tekst(p.epost, 160) || undefined, mobil: tekst(p.mobil, 40) || undefined, av, endret: new Date().toISOString() };
     k.kontakter = finnes ? liste.map((x) => (x.id === ny.id ? ny : x)) : [...liste, ny].slice(-50);
   }
+  // Salgsmulighet vurdert eller avvist (eller angret). Hendelsen selv er automatisk innhentet og forsvinner ikke.
+  if (b.mulighet && typeof b.mulighet.id === 'string') {
+    const id = tekst(b.mulighet.id, 120)!;
+    const m = { ...(k.muligheter || {}) };
+    if (b.mulighet.s === 'vurdert' || b.mulighet.s === 'avvist') m[id] = { s: b.mulighet.s, av, dato: new Date().toISOString() };
+    else delete m[id];
+    k.muligheter = Object.keys(m).length ? m : undefined;
+  }
   if (b.slettKontakt) k.kontakter = (k.kontakter || []).filter((x) => x.id !== b.slettKontakt);
   if (b.fjernPitch) for (const n of PITCHFELT) delete k[n];
   if (b.notat) {
@@ -57,7 +67,7 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
     if (!dato || !/^\d{4}-\d{2}-\d{2}$/.test(dato)) return 'Velg en dato for møtet';
     const ansvarlig = tekst(m.ansvarlig, 60);
     const nytt = !m.id;
-    const ny = { id: tekst(m.id, 12) || crypto.randomUUID().slice(0, 8), dato, tid: tid && /^\d{2}:\d{2}$/.test(tid) ? tid : undefined, tema, deltakere: tekst(m.deltakere, 200) || undefined, ansvarlig: ansvarlig || undefined, sted: tekst(m.sted, 200) || undefined, av, opprettet: new Date().toISOString() };
+    const ny = { id: tekst(m.id, 12) || crypto.randomUUID().slice(0, 8), dato, tid: tid && /^\d{2}:\d{2}$/.test(tid) ? tid : undefined, tema, deltakere: tekst(m.deltakere, 200) || undefined, ansvarlig: ansvarlig || undefined, sted: tekst(m.sted, 200) || undefined, eksterne: tekst(m.eksterne, 300) || undefined, nesteSteg: tekst(m.nesteSteg, 1000) || undefined, av, opprettet: (k.moter || []).find((x) => x.id === m.id)?.opprettet || new Date().toISOString() };
     k.moter = [...(k.moter || []).filter((x) => x.id !== ny.id), ny].sort((a, c) => (a.dato + (a.tid || '')).localeCompare(c.dato + (c.tid || ''))).slice(-300);
     // Et nytt møte oppdaterer Pitch: prospekt, fase «Møte avtalt», dato og ansvarlig
     if (nytt) {
@@ -70,9 +80,13 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
       else if (!k.sistKontakt || dato > k.sistKontakt) k.sistKontakt = dato;
       // Et møte som legges inn i etterkant overskriver ikke ansvarlig eller kommentar som allerede er satt
       const fremtidig = dato >= idag;
-      if (ansvarlig && (fremtidig || !k.ansvarlig)) k.ansvarlig = finnTeam(ansvarlig)?.navn || ansvarlig;
+      // Ansvarlig rådgiver for selskapet settes bare når ingen er satt fra før (den som booker, er ikke alltid ansvarlig)
+      if (ansvarlig && !k.ansvarlig) k.ansvarlig = finnTeam(ansvarlig)?.navn || ansvarlig;
       const kommentar = tekst(m.kommentar, 1000);
       if (kommentar && (fremtidig || !k.kommentar)) k.kommentar = kommentar;
+      // Neste steg fra møtet blir selskapets neste steg, men et nyere neste steg overskrives ikke av et eldre møte
+      const neste = tekst(m.nesteSteg, 1000);
+      if (neste && (fremtidig || !k.nesteSteg || dato >= (k.sistKontakt || ''))) k.nesteSteg = neste;
     }
   }
   if (b.slettMote) k.moter = (k.moter || []).filter((x) => x.id !== b.slettMote);
@@ -82,7 +96,7 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
 }
 
 /** Et eget selskap uten innhold igjen fjernes helt. */
-const tom = (nokkel: string, k: KundeInfo) => nokkel.startsWith('egen-') && !PITCHFELT.some((n) => k[n]) && !k.notater?.length && !k.moter?.length && !k.kontakter?.length;
+const tom = (nokkel: string, k: KundeInfo) => nokkel.startsWith('egen-') && !k.iRegisteret && !PITCHFELT.some((n) => k[n]) && !k.notater?.length && !k.moter?.length && !k.kontakter?.length;
 
 /** GET og POST for kundedataene til ett dashbord. */
 export function lagKunderRute(sektor: KundeSektor) {

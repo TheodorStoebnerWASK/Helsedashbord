@@ -38,7 +38,7 @@ function useAnledninger(marked?: MarkedData | null, acc?: AccessData | null) {
 }
 
 /** Sikkerhetskopien: når den sist ble tatt og hvor mye som er registrert, så alle kan se at dataene er intakte. */
-function Sikkerhetskopi() {
+export function Sikkerhetskopi() {
   const [d, setD] = useState<{ aktivert: boolean; na?: Record<string, number>; kopier: { tidspunkt: string; filer: Record<string, Record<string, number>> }[]; antall?: number } | null>(null);
   useEffect(() => { fetch('/api/kunder/sikkerhetskopi', { cache: 'no-store' }).then((r) => r.json()).then(setD).catch(() => {}); }, []);
   if (!d?.aktivert || !d.na) return null;

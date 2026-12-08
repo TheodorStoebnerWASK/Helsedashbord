@@ -14,20 +14,25 @@ import { rxAv, kommendeSakslister, kundeSignaler } from '@/lib/kundesignal';
 import { delTittel } from '@/lib/selskapsanalyse';
 import type { AccessData, KundeData, KundeStatus, MarkedData, Selskap } from '@/lib/types';
 
+/** WA Helse har én felles selskapsprofil (Kunder og salg › Selskaper › profil), uansett hvor man klikker. */
+const tilProfil = (nokkel: string) => { location.hash = `kunder/profil/${encodeURIComponent(nokkel)}`; };
 /** Åpner kundekortet for et selskap. */
 export function apneKundekort(nokkel: string) {
+  if (S().id === 'helse') return tilProfil(nokkel);
   sendTil('kunde-valgt', nokkel);
   location.hash = 'marked/kundekort';
 }
 /** Åpner selskapets profil i Kunder og salg › Selskaper (WA Helse). */
 export function apneSelskap(nokkel: string) {
+  if (S().id === 'helse') return tilProfil(nokkel);
   sendTil('crm-valgt', nokkel);
   location.hash = 'kunder/kontakter';
 }
 /** Inne i Kunder og salg går et klikk på selskapsnavnet til profilen der; ellers til markedsprofilen. */
-const iKunderOgSalg = () => S().id === 'helse' && typeof location !== 'undefined' && location.hash.startsWith('#kunder');
+const iKunderOgSalg = () => S().id === 'helse';
 /** Åpner selskapsradaren (analysen) for et selskap. */
 export function apneProfil(nokkel: string) {
+  if (S().id === 'helse') return tilProfil(nokkel);
   sendTil('kunde-valgt', nokkel);
   location.hash = 'marked/radar';
 }
