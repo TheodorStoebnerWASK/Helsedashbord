@@ -69,7 +69,7 @@ export const partiI = (data: Data, id: string, periodeId?: string) => (periodeId
 
 /** Statsrådene som svarte på helsespørsmål i perioden, med tittel og tidsrom (fra svarene, ikke en offisiell liste). */
 export function statsraderI(data: Data, p: Periode) {
-  return (data.statsrader || []).filter((s) => s.til >= p.start && (!p.slutt || s.fra < p.slutt)).sort((a, b) => a.fra.localeCompare(b.fra));
+  return (data.statsrader || []).filter((s) => s.til >= p.start && (!p.slutt || s.fra < p.slutt)).sort((a, b) => b.antall - a.antall || (a.fra || '').localeCompare(b.fra || ''));
 }
 
 // ---------- Temaer ----------
