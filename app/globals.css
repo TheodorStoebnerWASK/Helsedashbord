@@ -1346,7 +1346,9 @@ details.laer[open] > summary::before { content: '−'; }
 .neste-steg input:focus { border-color: var(--wa-black); }
 .neste-dato { display: inline-flex; gap: 4px; align-items: center; }
 .neste-dato.forfalt, .neste-dato.forfalt input { color: #B3261E; font-weight: 600; }
-.tidligere-kommentar { flex-basis: 100%; font-style: italic; }
+.tidligere-kommentar { flex-basis: 100%; margin-top: var(--space-2); padding: 8px 12px; background: #EEF4F8; border-left: 3px solid var(--wa-blue, #2F86B8); }
+.tidligere-kommentar .eyebrow { display: block; margin-bottom: 2px; color: var(--text-secondary); }
+.tidligere-kommentar p { margin: 0; color: var(--text-primary); font: var(--type-body-sm); }
 
 /* Selskapsprofil */
 .profil-hode { display: flex; gap: var(--space-5); align-items: flex-start; padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-strong); }

@@ -178,6 +178,8 @@ export interface KundeInfo {
   fase?: PitchFase; sistKontakt?: string; avtaltMote?: string;
   /** Eldre fritekstfelt. Vises fortsatt som «Tidligere kommentar»; nye registreringer bruker nesteSteg. */
   kommentar?: string;
+  /** Når kommentaren ble skrevet (YYYY-MM-DD) og av hvem. Mangler på kommentarer lagret før dette ble registrert. */
+  kommentarDato?: string; kommentarAv?: string;
   /** Neste steg i salgsarbeidet og dato for neste oppfølging (YYYY-MM-DD) */
   nesteSteg?: string; nesteDato?: string;
   /** Salgsmuligheter teamet har vurdert eller avvist (id → vurdering). Selve hendelsen beholdes. */

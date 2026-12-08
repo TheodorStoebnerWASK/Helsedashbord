@@ -26,7 +26,10 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
     const f = b.felt;
     if (f.status !== undefined && STATUSER.includes(f.status) && settes('status')) k.status = f.status || undefined;
     for (const n of ['kontakt', 'ansvarlig'] as const) if (f[n] !== undefined && settes(n)) k[n] = tekst(f[n], 200) || undefined;
-    if (f.kommentar !== undefined && settes('kommentar')) k.kommentar = tekst(f.kommentar, 1000) || undefined;
+    if (f.kommentar !== undefined && settes('kommentar')) {
+      const ny = tekst(f.kommentar, 1000) || undefined;
+      if (ny !== k.kommentar) { k.kommentar = ny; k.kommentarDato = ny ? new Date(Date.now() + 36e5).toISOString().slice(0, 10) : undefined; k.kommentarAv = ny ? av : undefined; }
+    }
     if (f.nesteSteg !== undefined && settes('nesteSteg')) k.nesteSteg = tekst(f.nesteSteg, 1000) || undefined;
     if (f.fase !== undefined && FASER.includes(f.fase) && settes('fase')) k.fase = f.fase || undefined;
     for (const n of ['sistKontakt', 'avtaltMote', 'nesteDato'] as const) if (f[n] !== undefined && settes(n)) { const d = tekst(f[n], 10); k[n] = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined; }
@@ -83,7 +86,7 @@ function endre(k: KundeInfo, b: Record<string, any>, av: string, nokkel: string,
       // Ansvarlig rådgiver for selskapet settes bare når ingen er satt fra før (den som booker, er ikke alltid ansvarlig)
       if (ansvarlig && !k.ansvarlig) k.ansvarlig = finnTeam(ansvarlig)?.navn || ansvarlig;
       const kommentar = tekst(m.kommentar, 1000);
-      if (kommentar && (fremtidig || !k.kommentar)) k.kommentar = kommentar;
+      if (kommentar && (fremtidig || !k.kommentar)) { k.kommentar = kommentar; k.kommentarDato = new Date(Date.now() + 36e5).toISOString().slice(0, 10); k.kommentarAv = av; }
       // Neste steg fra møtet blir selskapets neste steg, men et nyere neste steg overskrives ikke av et eldre møte
       const neste = tekst(m.nesteSteg, 1000);
       if (neste && (fremtidig || !k.nesteSteg || dato >= (k.sistKontakt || ''))) k.nesteSteg = neste;

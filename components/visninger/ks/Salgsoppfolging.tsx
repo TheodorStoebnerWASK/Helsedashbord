@@ -60,7 +60,13 @@ export function NesteSteg({ nokkel, k, kompakt }: { nokkel: string; k: KundeInfo
         <DatoFelt verdi={k.nesteDato} lagre={(v) => lagre(nokkel, { felt: { nesteDato: v } })} />
         {!k.nesteDato && [['+1 uke', 7], ['+2 uker', 14]].map(([n, d]) => <button key={n} type="button" className="lenkeknapp liten" onClick={() => lagre(nokkel, { felt: { nesteDato: iso(new Date(Date.now() + (d as number) * 864e5)) } })}>{n}</button>)}
       </span>
-      {k.kommentar && k.kommentar !== k.nesteSteg && <div className="dempet liten-tekst tidligere-kommentar" title="Tidligere kommentar">Tidligere kommentar: {k.kommentar}</div>}
+      {k.kommentar && k.kommentar !== k.nesteSteg && (
+        <div className="tidligere-kommentar">
+          <span className="eyebrow">Kommentar{k.kommentarAv ? ` fra ${k.kommentarAv}` : ''}{k.kommentarDato ? ` · ${new Date(k.kommentarDato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</span>
+          <p>{k.kommentar}</p>
+          {!k.kommentarDato && <span className="dempet liten-tekst">Lagret før dato ble registrert</span>}
+        </div>
+      )}
     </div>
   );
 }
