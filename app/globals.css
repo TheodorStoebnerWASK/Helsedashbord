@@ -1401,3 +1401,4 @@ details.laer[open] > summary::before { content: '−'; }
 
 /* Legemiddeltilgang og Analyse: to nivåer med valg */
 .delvelger { display: grid; gap: var(--space-3); }
+.bsf-kalender .bla-tall { font: var(--type-display-3); font-size: 24px; letter-spacing: 0; text-transform: none; color: var(--text-primary); }

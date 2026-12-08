@@ -271,19 +271,6 @@ function Pipeline({ marked, acc }: { marked: MarkedData; acc: AccessData | null 
   }, [pharma]);
   return (
     <>
-      <div className="forklaringsboks">
-        <p className="eyebrow">Hva er en pipeline?</p>
-        <p>
-          <b>Pipeline</b> er legemidlene et selskap har under utvikling, men som ennå ikke er godkjent for bruken som testes. Vi viser <b>fase 3-studier</b>, de siste
-          store studiene før søknad til EMA. De forteller hva som kan komme til Norge de neste 1–3 årene, og hvilke selskaper som da trenger hjelp med tilgang.
-        </p>
-        <p className="eyebrow">Slik leser du tabellen</p>
-        <ul>
-          <li><b>Veien til Norge</b> er et grovt anslag: søknad til EMA kommer typisk 6–12 måneder etter hovedresultatet, og EMA bruker om lag ett år. Deretter starter Nye metoder eller blåreseptsøknaden.</li>
-          <li><b>Kjent fra før</b> viser om virkestoffet allerede er godkjent i EU (da er studien en ny bruk av et kjent legemiddel) eller allerede ligger i Nye metoder.</li>
-          <li><b className="norge">NO</b> betyr at norske sykehus er studiesentre. Da kjenner norske fagmiljøer legemidlet, og selskapet har trolig planer for Norge.</li>
-        </ul>
-      </div>
       <div className="lokale-filtre">
         <Segment etikett="Rekkefølge" verdi={rekkefolge} sett={setRekkefolge} valg={[{ id: 'nar', navn: 'Nærmest markedet' }, { id: 'norge', navn: 'Norske sentre først' }]} />
         <label className="bryter"><input type="checkbox" checked={kunNorge} onChange={(e) => setKunNorge(e.target.checked)} /> Bare med norske sentre</label>
@@ -297,7 +284,7 @@ function Pipeline({ marked, acc }: { marked: MarkedData; acc: AccessData | null 
             <thead><tr><th>Legemiddel</th><th>Sykdom</th><th>Selskap</th><th className="kol-vei">Veien til Norge</th><th className="kol-kjent">Kjent fra før</th></tr></thead>
             <tbody>{liste.slice(0, antall).map((x) => (
               <tr key={`${x.selskap.nokkel}-${x.id}`}>
-                <td>{x.norge && <b className="norge">NO </b>}<a href={`https://clinicaltrials.gov/study/${x.id}`} target="_blank" rel="noreferrer">{x.legemiddel[0] || x.id}</a><br /><span className="dempet liten-tekst">{x.t.slice(0, 100)}{x.t.length > 100 ? ' …' : ''}</span></td>
+                <td>{x.norge && <b className="norge" title="Norske sykehus er studiesentre">NO </b>}<a href={`https://clinicaltrials.gov/study/${x.id}`} target="_blank" rel="noreferrer">{x.legemiddel[0] || x.id}</a><br /><span className="dempet liten-tekst">{x.t.slice(0, 100)}{x.t.length > 100 ? ' …' : ''}</span></td>
                 <td className="liten-tekst">{x.tilstand.join(', ')}</td>
                 <td className="liten-tekst">{x.selskap.navn}</td>
                 <td className="liten-tekst kol-vei">{x.veien.tekst}</td>

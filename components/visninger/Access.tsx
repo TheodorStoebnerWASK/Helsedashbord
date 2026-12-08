@@ -7,7 +7,7 @@ import { Graf } from '../Graf';
 import { useLat } from './Innspill';
 import { useNyheter, NyhetRad } from './Nyheter';
 import { datoKort } from '@/lib/analyse';
-import type { AccessData, EmaHendelse, ForumMote, MarkedData, Metode } from '@/lib/types';
+import type { AccessData, BlaResept, BlaReseptSak, EmaHendelse, ForumMote, MarkedData, Metode } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
 
 const BSF: Record<string, { navn: string; farge: string }> = {
@@ -35,7 +35,6 @@ const EMA: Record<EmaHendelse['type'], { navn: string; farge: string }> = {
 };
 const BESTILT = ['full', 'forenklet', 'prisnotat'];
 const dagerMellom = (a: string, b: string) => Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
-const median = (l: number[]) => { if (!l.length) return null; const s = [...l].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 const ACCESS_ORD = /blå resept|blåresept|refusjon|nye metoder|beslutningsforum|bestillerforum|metodevurder|sykehusinnkjøp|legemiddeltilgang|tilgang til (nye )?(legemidler|medisiner|behandling)|direktoratet for medisinske produkter|\bdmp\b|fullmaktsgrense|prioriteringsmelding|prioriteringskriter|kostnadseffektiv|terskelverdi/i;
 
 function Merke({ m }: { m?: { navn: string; farge: string } }) {
@@ -43,99 +42,7 @@ function Merke({ m }: { m?: { navn: string; farge: string } }) {
   return <span className="merke"><i className="prikk" style={{ background: m.farge }} />{m.navn}</span>;
 }
 
-/** Tilgangsløpet fra Access-modellen, med tall fra dataene der vi har dem. */
-function Lop({ steg }: { steg: { nr?: string; navn: string; aktor: string; tall?: string; merk?: string; flaskehals?: string }[] }) {
-  return (
-    <ol className="lop">
-      {steg.map((s, i) => (
-        <li key={i} className={s.flaskehals ? 'flaskehals' : ''}>
-          <span className="eyebrow">{s.nr ? `${s.nr} · ` : ''}{s.navn}</span>
-          <strong>{s.aktor}</strong>
-          {s.tall && <span className="lop-tall">{s.tall}</span>}
-          {s.merk && <span className="dempet liten-tekst">{s.merk}</span>}
-          {s.flaskehals && <span className="lop-flaske">{s.flaskehals}</span>}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-type Tall = { emaOpinion: number; emaGodkjent: number; bestilt: number; ikkeOppdrag: number; full: number; underArbeid: number; prisnotat: number; innfort: number; ikke: number; median: number | null; antallTider: number };
-
-/** Forklaring av tilgangsløpet: fra EMA til beslutning, og forskjellen på sykehus og blå resept. */
-function Lopet({ b }: { b: Tall }) {
-  return (
-    <>
-      <p className="ingress">
-        Et nytt legemiddel må gjennom to løp før norske pasienter får det: først <b>godkjenning</b> (markedsføringstillatelse) og deretter <b>finansiering</b>.
-        Hvilket finansieringsløp det havner i, avhenger av hvem som skal betale: sykehusene eller folketrygden. Det avgjør hvem som bestemmer og om saken kan bli politisk.
-      </p>
-
-      <Seksjon tittel="1. Godkjenning: EMA → EU-kommisjonen → DMP">
-        <ol className="forklaring">
-          <li><b>Søknad til EMA.</b> Selskapet søker om markedsføringstillatelse for hele EU/EØS. Vurderingen tar normalt rundt ett år (kortere ved hurtigvurdering / PRIME).</li>
-          <li><b>CHMP-opinion.</b> EMAs legemiddelkomité (CHMP) gir en positiv eller negativ anbefaling. <em>Dette er det første offentlige signalet om at et legemiddel kommer.</em></li>
-          <li><b>Vedtak i EU-kommisjonen</b> om markedsføringstillatelse, normalt innen 67 dager etter opinion.</li>
-          <li><b>DMP</b> (Direktoratet for medisinske produkter) gjør vedtaket gjeldende i Norge, normalt innen 30 dager. Legemidlet kan da selges, men ingen betaler for det ennå.</li>
-        </ol>
-        <p className="dempet liten-tekst">Siste 12 måneder: {b.emaOpinion} positive opinions og {b.emaGodkjent} nye markedsføringstillatelser. Se undervalget «EMA» og Marked › «Kommer til Norge».</p>
-      </Seksjon>
-
-      <Seksjon tittel="2. Finansiering: to ulike løp">
-        <div className="kanaler">
-          <div className="kanal">
-            <p className="eyebrow">Spesialisthelsetjenesten</p>
-            <h3>Sykehuslegemidler i Nye metoder</h3>
-            <dl>
-              <dt>Hvem betaler</dt><dd>De regionale helseforetakene (sykehusbudsjettene)</dd>
-              <dt>Hvem vurderer</dt><dd>DMP, på oppdrag fra Bestillerforum. Sykehusinnkjøp forhandler pris</dd>
-              <dt>Hvem beslutter</dt><dd>Beslutningsforum, det vil si de fire administrerende direktørene i RHF-ene, etter anbefaling fra fagdirektørene</dd>
-              <dt>Fullmaktsgrense</dt><dd><b>Ingen.</b> Beslutningsforum kan innføre et legemiddel uansett budsjettvirkning</dd>
-              <dt>Politisk nivå</dt><dd>Ikke involvert i enkeltsaker. Stortinget har vedtatt prioriteringskriteriene (nytte, ressursbruk, alvorlighet) som beslutningene skal følge</dd>
-              <dt>Typiske legemidler</dt><dd>Kreft, sjeldne sykdommer, biologiske legemidler, infusjoner og andre som gis eller startes på sykehus</dd>
-            </dl>
-          </div>
-          <div className="kanal">
-            <p className="eyebrow">Primærhelsetjenesten (fastlege, kommunen, apotek)</p>
-            <h3>Blå resept via folketrygden</h3>
-            <dl>
-              <dt>Hvem betaler</dt><dd>Folketrygden (staten, via Helfo), ikke kommunen</dd>
-              <dt>Hvem vurderer</dt><dd>DMP, etter søknad fra selskapet</dd>
-              <dt>Hvem beslutter</dt><dd><b>Under 100 mill. kr</b> i årlig merutgift (5. budsjettår): DMP vedtar selv.<br /><b>Over 100 mill. kr:</b> saken går til HOD, må inn i statsbudsjettet og vedtas av Stortinget</dd>
-              <dt>Fullmaktsgrense</dt><dd>100 mill. kr per år (legemiddelforskriften § 14-7, presisert per bruksområde fra 1. juli 2026)</dd>
-              <dt>Politisk nivå</dt><dd>Avgjørende over fullmaktsgrensen. Ingen frist for når HOD må fremme saken. Kommer den ikke med i oktober, er neste sjanse ett år senere</dd>
-              <dt>Typiske legemidler</dt><dd>Legemidler for kroniske sykdommer som brukes hjemme: diabetes, astma/KOLS, hjerte–kar, overvekt</dd>
-            </dl>
-          </div>
-        </div>
-        <p className="dempet liten-tekst">Legemidler som kommunene selv gir i sykehjem og hjemmetjeneste betales over kommunebudsjettet. Medisinsk utstyr har ingen fullmaktsgrense, men kjøpes inn gjennom anbud (Sykehusinnkjøp) og vurderes i Nye metoder når det er en ny metode.</p>
-      </Seksjon>
-
-      <Seksjon tittel="3. Tilgangsløpet i Nye metoder, med tall fra protokollene">
-        <Lop steg={[
-          { navn: 'Godkjenning', aktor: 'EMA → DMP', tall: `${b.emaOpinion + b.emaGodkjent}`, merk: `${b.emaOpinion} positive opinions, ${b.emaGodkjent} nye MT` },
-          { nr: '1', navn: 'Bestilling', aktor: 'Bestillerforum', tall: `${b.bestilt}`, merk: `metoder bestilt · ${b.ikkeOppdrag} fikk ikke oppdrag`, flaskehals: 'Flaskehals 1' },
-          { nr: '2', navn: 'Metodevurdering', aktor: 'DMP', tall: `${b.full}`, merk: 'fulle eller forenklede vurderinger bestilt', flaskehals: 'Flaskehals 2' },
-          { nr: '3', navn: 'Prisforhandling', aktor: 'Sykehusinnkjøp', tall: `${b.prisnotat}`, merk: 'prisnotater bestilt', flaskehals: 'Flaskehals 3' },
-          { nr: '4', navn: 'Anbefaling', aktor: 'Fagdirektørene', merk: 'Lukket. Anbefalingen publiseres ikke' },
-          { nr: '5', navn: 'Beslutning', aktor: 'Beslutningsforum', tall: `${b.innfort} / ${b.ikke}`, merk: `innført / ikke innført${b.innfort + b.ikke ? ` · ${Math.round((100 * b.ikke) / (b.innfort + b.ikke))} % nei` : ''}` },
-        ]} />
-        <div className="rutenett-3 forklaring-kort">
-          <div><p className="eyebrow">Flaskehals 1 · Bestillingen</p><p>Bestillerforum avgjør hvilken type vurdering som skal gjøres: full metodevurdering, forenklet vurdering eller bare et prisnotat. En uklar bestilling, for eksempel før indikasjonen er avklart, gir forsinkelser.</p></div>
-          <div><p className="eyebrow">Flaskehals 2 · Dokumentasjonen</p><p>DMP kan ikke starte før selskapet har levert komplett dokumentasjon. Det tar i snitt 208 dager. Selve vurderingen tar rundt 133 dager.</p></div>
-          <div><p className="eyebrow">Flaskehals 3 · Prisen</p><p>Avslag i Beslutningsforum er nesten alltid begrunnet med pris. Et nei kan snus med et nytt pristilbud, og det tok i snitt 83 dager.</p></div>
-        </div>
-        <p className="dempet liten-tekst">
-          {b.median !== null && <>Median tid fra bestilling i Bestillerforum til beslutning i Beslutningsforum: <b>{b.median} dager</b> ({b.antallTider} metoder i dataene, inkludert forenklede løp). </>}
-          {b.underArbeid} metoder er bestilt siden 2023 uten at vi har funnet en beslutning (noen avsluttes uten å gå til Beslutningsforum, så tallet er et anslag).
-          Tall for flaskehalsene er fra WA Helses Access-modell.
-        </p>
-      </Seksjon>
-    </>
-  );
-}
-
-/** Kalender for Beslutningsforum: kommende møter fra møteplanen og møtene de siste tolv månedene med utfall. */
+/** Kalender for Beslutningsforum: kommende møter og møtene siste tolv måneder. */
 function BsfKalender({ acc, velg }: { acc: AccessData; velg: (dato: string) => void }) {
   const idag = new Date().toISOString().slice(0, 10);
   const fra = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
@@ -181,6 +88,95 @@ function BsfKalender({ acc, velg }: { acc: AccessData; velg: (dato: string) => v
         })}
       </ul>
       <p className="dempet liten-tekst">Møtedatoer fra <a href={acc.moteplan?.kilde || 'https://www.nyemetoder.no/om-systemet/tidsfrister-og-motedatoer/'} target="_blank" rel="noreferrer">nyemetoder.no</a>. Klikk på antall beslutninger for å gå til møtet.</p>
+    </div>
+  );
+}
+
+// Blå resept satt opp som sidene for Beslutningsforum og Bestillerforum: sakene hos DMP gruppert (til behandling nå,
+// deretter vedtak per måned), med filter på utfall og en oversikt i sidefeltet.
+const BLA: Record<string, { navn: string; farge: string }> = {
+  behandling: { navn: 'Under behandling', farge: '#2F86B8' },
+  klokkestopp: { navn: 'Klokkestopp', farge: '#DDA21A' },
+  innvilget: { navn: 'Innvilget', farge: '#2E9E6E' },
+  avslag: { navn: 'Avslag', farge: '#E5402A' },
+  annet: { navn: 'Annet utfall', farge: '#7D7A74' },
+};
+const blaType = (b: BlaReseptSak) => {
+  const t = (b.status || '').toLowerCase();
+  if (t.includes('klokkestopp')) return 'klokkestopp';
+  if (t.includes('avslag')) return 'avslag';
+  if (t.includes('refusjon') || t.includes('innvilget')) return 'innvilget';
+  if (!b.avsluttet) return 'behandling';
+  return 'annet';
+};
+
+function BlaReseptSaker({ bla, norsk }: { bla: BlaResept; norsk: (n?: string) => string | null }) {
+  const [valgt, setValgt] = useState<string[]>([]);
+  const saker = bla.status.map((b) => ({ ...b, type: blaType(b) })).filter((b) => !valgt.length || valgt.includes(b.type));
+  const apne = saker.filter((b) => !b.avsluttet).sort((a, b) => (b.dager || 0) - (a.dager || 0));
+  const perMnd = new Map<string, typeof saker>();
+  for (const b of saker.filter((x) => x.avsluttet).sort((x, y) => y.avsluttet!.localeCompare(x.avsluttet!))) {
+    const k = b.avsluttet!.slice(0, 7);
+    perMnd.set(k, [...(perMnd.get(k) || []), b]);
+  }
+  const mnd = (k: string) => { const t = new Date(`${k}-15`).toLocaleDateString('nb-NO', { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const alle: string[] = bla.status.map(blaType);
+  const telle = (t: string) => alle.filter((x) => x === t).length;
+  const aar = new Date().getFullYear();
+  const vurderinger = bla.vurderinger.filter((v) => (v.aar || 0) >= aar - 1).sort((a, b) => (b.aar || 0) - (a.aar || 0));
+  const rad = (b: (typeof saker)[number], i: number) => (
+    <li key={i} className="element">
+      <div className="element-meta"><Merke m={BLA[b.type]} />{b.dager ? <span className="dempet liten-tekst">{b.dager} dager hos DMP</span> : null}</div>
+      <div className="element-innhold">
+        <p className="element-tittel">{b.preparat}{b.sykdom && <span className="dempet"> · {b.sykdom}</span>}</p>
+        {b.firma && <p className="liten-tekst">{b.firma}{norsk(b.firma) && norsk(b.firma) !== b.firma ? <span className="dempet"> · i Norge: {norsk(b.firma)}</span> : null}</p>}
+        <p className="dempet liten-tekst">
+          {b.status}{b.avsluttet ? `, ${datoKort(b.avsluttet)}` : ''}{BLA_STATUS_FORKLARING[b.status || ''] ? `. ${BLA_STATUS_FORKLARING[b.status || '']}` : ''}{b.akseptert ? `. Søknaden ble tatt imot ${datoKort(b.akseptert)}.` : ''}
+        </p>
+      </div>
+    </li>
+  );
+  return (
+    <div className="rutenett-sidepanel">
+      <Seksjon tittel={`Søknader om blå resept hos DMP (${bla.status.length})`}>
+        <Chips valg={Object.entries(BLA).filter(([id]) => alle.includes(id)).map(([id, x]) => ({ id, navn: x.navn }))} valgt={valgt} sett={setValgt} farge={(id) => BLA[id].farge} />
+        {saker.length === 0 && <p className="tomt">Ingen saker i utvalget.</p>}
+        {apne.length > 0 && (
+          <div className="mote">
+            <h4>Til behandling nå</h4>
+            <ul className="elementer">{apne.map(rad)}</ul>
+          </div>
+        )}
+        {[...perMnd.entries()].map(([k, l]) => (
+          <div key={k} className="mote">
+            <h4>Avgjort i {mnd(k).toLowerCase()}</h4>
+            <ul className="elementer">{l.map(rad)}</ul>
+          </div>
+        ))}
+        <p className="dempet liten-tekst">Kilde: <a href={bla.kilde} target="_blank" rel="noreferrer">DMP, saksbehandlingsstatus for folketrygden</a>. Klokkestopp betyr at DMP venter på dokumentasjon eller svar fra firmaet, og tiden telles ikke som DMPs saksbehandlingstid.</p>
+      </Seksjon>
+      <aside>
+        <div className="bsf-kalender">
+          <h3>Oversikt</h3>
+          <ul className="kalender">
+            <li><time className="bla-tall">{telle('behandling')}</time><span>under behandling hos DMP</span></li>
+            <li><time className="bla-tall">{telle('klokkestopp')}</time><span>i klokkestopp, venter på firmaet</span></li>
+            <li><time className="bla-tall">{telle('innvilget')}</time><span>innvilget</span></li>
+            <li><time className="bla-tall">{telle('avslag')}</time><span>avslag</span></li>
+          </ul>
+          <p className="eyebrow">Ferdige vurderinger, siste to år ({vurderinger.length})</p>
+          {vurderinger.length === 0 ? <p className="tomt">Ingen ferdige vurderinger registrert.</p> : (
+            <ul className="kalender">
+              {vurderinger.slice(0, 40).map((v, i) => (
+                <li key={i}>
+                  <time>{v.aar}</time>
+                  <span>{v.lenke ? <a href={v.lenke} target="_blank" rel="noreferrer">{v.produkt}</a> : v.produkt}{v.indikasjon && <span className="dempet liten-tekst"> · {v.indikasjon}</span>}{v.kommentar && <><br /><span className="dempet liten-tekst">{v.kommentar}</span></>}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </aside>
     </div>
   );
 }
@@ -259,7 +255,7 @@ function MetodeKort({ id, m, ema, norsk }: { id: string; m: Metode; ema?: EmaHen
   );
 }
 
-export type AccessVisning = 'lopet' | 'beslutning' | 'bestilling' | 'ema' | 'metode' | 'blaresept';
+export type AccessVisning = 'beslutning' | 'bestilling' | 'ema' | 'metode' | 'blaresept';
 
 export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: AccessVisning) => void }) {
   const { data: acc, feil } = useLat<AccessData>('/api/access');
@@ -278,34 +274,6 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
   const [sok, setSok] = useState('');
   useSendt('metode-sok', setSok);
   const [emaAntall, setEmaAntall] = useState(40);
-
-  const beregnet = useMemo(() => {
-    if (!acc) return null;
-    const aar = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
-    const bsfSaker = (acc.beslutningsforum || []).filter((m) => m.dato >= aar).flatMap((m) => m.saker || []);
-    const bfSaker = (acc.bestillerforum || []).filter((m) => m.dato >= aar).flatMap((m) => m.saker || []);
-    const metoder = Object.entries(acc.metoder || {});
-    const tider: number[] = [];
-    let underArbeid = 0;
-    for (const [, m] of metoder) {
-      const bf = m.h.find((h) => h.f === 'bf' && BESTILT.includes(h.s));
-      const bsf = m.h.find((h) => h.f === 'bsf' && bf && h.d > bf.d);
-      if (bf && bsf) tider.push(dagerMellom(bf.d, bsf.d));
-      const sisteBf = [...m.h].reverse().find((h) => h.f === 'bf');
-      if (sisteBf && BESTILT.includes(sisteBf.s) && !m.h.some((h) => h.f === 'bsf' && h.d > sisteBf.d)) underArbeid++;
-    }
-    const ema = (acc.ema || []).filter((e) => e.dato >= aar);
-    return {
-      innfort: bsfSaker.filter((s) => s.status === 'innfort').length,
-      ikke: bsfSaker.filter((s) => s.status === 'ikke-innfort').length,
-      bestilt: bfSaker.filter((s) => BESTILT.includes(s.status)).length,
-      prisnotat: bfSaker.filter((s) => s.status === 'prisnotat').length,
-      full: bfSaker.filter((s) => s.status === 'full' || s.status === 'forenklet').length,
-      ikkeOppdrag: bfSaker.filter((s) => s.status === 'ikke-oppdrag').length,
-      underArbeid, median: median(tider), antallTider: tider.length,
-      emaOpinion: ema.filter((e) => e.type === 'opinion').length, emaGodkjent: ema.filter((e) => e.type === 'godkjent').length,
-    };
-  }, [acc]);
 
   const kvartalSpec: GrafSpec | null = useMemo(() => {
     if (!acc?.beslutningsforum) return null;
@@ -357,12 +325,10 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
   const etatNyheter = nyheter.filter((n) => ['dmp', 'sykehusinnkjop', 'nyemetoder', 'ema'].includes(n.k));
 
   if (feil) return <p className="tomt">Kunne ikke laste Access-data.</p>;
-  if (!acc || !beregnet) return <p className="laster"><span className="spinner" /> Laster Access-data …</p>;
+  if (!acc) return <p className="laster"><span className="spinner" /> Laster Access-data …</p>;
 
-  const b = beregnet;
   return (
     <>
-      {visning === 'lopet' && <Lopet b={b} />}
       {(visning === 'ema' || visning === 'metode') && (
         <div className="lokale-filtre">
           <input className="sokefelt" type="search" placeholder={visning === 'ema' ? 'Søk legemiddel, virkestoff, område, selskap …' : 'Søk ID, legemiddel, selskap eller indikasjon …'} value={sok} onChange={(e) => setSok(e.target.value)} />
@@ -391,7 +357,8 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
         </div>
       )}
       {visning === 'ema' && (
-        <Seksjon tittel={`EMA siste to år (${emaVis.length})`}>
+        <Seksjon tittel={`Alle EMA-vedtak siste to år (${emaVis.length})`}>
+          <p className="dempet liten-tekst">Alt EMA har behandlet, også avslag, trukne søknader, generika og biotilsvarende. «Anbefalt eller godkjent i EU» viser bare de nye legemidlene som ennå ikke er i Nye metoder, med selskap og vei til Norge.</p>
           <div className="lokale-filtre">
             <Chips valg={(Object.keys(EMA) as EmaHendelse['type'][]).map((id) => ({ id, navn: EMA[id].navn }))} valgt={emaType} sett={setEmaType} farge={(id) => EMA[id].farge} />
             <Chips valg={[{ id: 'orphan', navn: 'Sjeldne (orphan)' }, { id: 'prime', navn: 'PRIME' }, { id: 'atmp', navn: 'Avansert terapi (ATMP)' }, { id: 'betinget', navn: 'Betinget godkjenning' }]} valgt={emaFlagg} sett={setEmaFlagg} />
@@ -426,39 +393,7 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
       )}
       {visning === 'blaresept' && (
         <>
-          <Seksjon tittel="Det politiske løpet for blå resept (primærhelsetjenesten)">
-            <Lop steg={[
-              { navn: 'Godkjenning', aktor: 'EMA → DMP' },
-              { nr: '1', navn: 'Metodevurdering', aktor: 'DMP, blå resept', merk: 'Under 100 mill. kr i årlig merkostnad vedtar DMP selv', flaskehals: 'Flaskehals 1' },
-              { nr: '2', navn: 'Departementet', aktor: 'HOD prioriterer', merk: 'Ingen frist for når HOD må fremme saken', flaskehals: 'Flaskehals 2' },
-              { nr: '3', navn: 'Statsbudsjettet', aktor: 'Regjeringen, Prop. 1 S', merk: 'Ikke med i oktober = 12 mnd. til neste sjanse', flaskehals: 'Flaskehals 3' },
-              { nr: '4', navn: 'Vedtak', aktor: 'Stortinget', merk: 'Budsjettforlik og vedtak i desember' },
-            ]} />
-            <p className="dempet liten-tekst">Kilde: Legemiddelforskriften § 14-7 (fullmaktsgrense, presisert per bruksområde fra 1. juli 2026); WA Helses Access-modell. Se Kalender-fanen for budsjettåret.</p>
-          </Seksjon>
-          {acc.blaresept && (
-            <div className="rutenett-2">
-              <Seksjon tittel={`Søknader om blå resept hos DMP nå (${acc.blaresept.status.length})`}>
-                <table className="tabell">
-                  <thead><tr><th>Legemiddel</th><th>Firma</th><th>Status</th><th>Tid hos DMP</th></tr></thead>
-                  <tbody>{[...acc.blaresept.status].sort((a, b) => Number(!!a.avsluttet) - Number(!!b.avsluttet) || (b.akseptert || '').localeCompare(a.akseptert || '')).map((b, i) => (
-                    <tr key={i}>
-                      <td><b>{b.preparat}</b><br /><span className="dempet liten-tekst">{b.sykdom}</span></td>
-                      <td className="liten-tekst">{b.firma}</td>
-                      <td className="liten-tekst">{b.status}{b.avsluttet ? ` ${datoKort(b.avsluttet)}` : ''}{BLA_STATUS_FORKLARING[b.status || ''] && <><br /><span className="dempet">{BLA_STATUS_FORKLARING[b.status || '']}</span></>}</td>
-                      <td className="liten-tekst">{b.dager ? `${b.dager} dager` : ''}{b.akseptert ? <><br /><span className="dempet">fra {datoKort(b.akseptert)}</span></> : null}</td>
-                    </tr>
-                  ))}</tbody>
-                </table>
-                <p className="dempet liten-tekst">Kilde: <a href={acc.blaresept.kilde} target="_blank" rel="noreferrer">DMP, saksbehandlingsstatus for folketrygden</a>. Klokkestopp betyr at DMP venter på dokumentasjon eller svar fra firmaet, og tiden telles ikke som DMPs saksbehandlingstid.</p>
-              </Seksjon>
-              <Seksjon tittel="Ferdige vurderinger for blå resept, siste to år">
-                <ul className="kortliste">{acc.blaresept.vurderinger.filter((v) => (v.aar || 0) >= new Date().getFullYear() - 1).sort((a, b) => (b.aar || 0) - (a.aar || 0)).slice(0, 40).map((v, i) => (
-                  <li key={i}><time>{v.aar}</time> {v.lenke ? <a href={v.lenke} target="_blank" rel="noreferrer">{v.produkt}</a> : v.produkt} · {v.indikasjon}{v.kommentar ? <span className="dempet"> · {v.kommentar}</span> : null}</li>
-                ))}</ul>
-              </Seksjon>
-            </div>
-          )}
+          {acc.blaresept && <BlaReseptSaker bla={acc.blaresept} norsk={norsk} />}
           <div className="rutenett-2">
             <Seksjon tittel={`Siste fra DMP, Sykehusinnkjøp og EMA (${etatNyheter.length})`}>
               {etatNyheter.length === 0 ? <p className="tomt">Ingen saker ennå.</p> : <ul className="elementer">{etatNyheter.slice(0, 25).map((n) => <NyhetRad key={n.url} n={n} />)}</ul>}

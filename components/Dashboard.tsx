@@ -111,10 +111,10 @@ const FANER = [
   ] },
   { id: 'marked', navn: 'Marked', under: [
     { id: 'selskaper', navn: 'Markedsoversikt', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
-    { id: 'pipeline', navn: 'Legemidler på vei', deler: [{ id: 'pipeline', navn: 'Kliniske studier (fase 3)' }, { id: 'kommer', navn: 'Anbefalt eller godkjent i EU' }] },
+    { id: 'kommer', navn: 'Legemidler på vei til Norge', deler: [{ id: 'kommer', navn: 'Anbefalt eller godkjent i EU' }, { id: 'pipeline', navn: 'Kliniske studier (fase 3)' }, { id: 'ema', navn: 'Alle EMA-vedtak' }] },
     { id: 'beslutning', navn: 'Legemiddeltilgang', deler: [
       { id: 'beslutning', navn: 'Nye metoder', delNavn: 'Beslutningsforum' }, { id: 'bestilling', navn: 'Bestillerforum', i: 'beslutning' }, { id: 'metode', navn: 'Finn metode', i: 'beslutning' },
-      { id: 'blaresept', navn: 'Blå resept' }, { id: 'ema', navn: 'EMA' }, { id: 'lopet', navn: 'Tilgangsløpet' },
+      { id: 'blaresept', navn: 'Blå resept' },
     ] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
@@ -275,7 +275,7 @@ const INTRO_GRUPPE: Record<string, string> = {
   moter: 'Oversikt over kommende og avholdte møter med kunder og prospekter. Møtene knyttes automatisk til selskapet og den ansvarlige rådgiveren.',
   mitt: 'Dine kunder, prospekter, møter og oppfølginger samlet på ett sted.',
   selskaper: 'Utforsk det norske helsemarkedet. Se de største selskapene innen hver sektor, sammenlign økonomi og ansatte, og gå videre til selskapsprofilene.',
-  pipeline: 'Følg legemidler under utvikling og legemidler som nærmer seg det norske markedet. Se hvilke selskaper som står bak, og hvor langt de har kommet i godkjenningsprosessen.',
+  kommer: 'Følg legemidler under utvikling og legemidler som nærmer seg det norske markedet. Se hvilke selskaper som står bak, og hvor langt de har kommet i godkjenningsprosessen.',
   beslutning: 'Følg veien fra godkjenning av et legemiddel til offentlig finansiering og tilgang for norske pasienter.',
   nyheter: 'Siste nytt fra helsemediene og helsemyndighetene. Følg utviklingen i helsemarkedet, eller se saker som er relevante for dine kunder og prospekter.',
   polsammendrag: 'Hva skjer i norsk helsepolitikk? Her finner du de viktigste sakene på Stortinget, nye initiativer fra regjeringen og kommende politiske beslutninger.',
@@ -434,7 +434,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     const lesHash = () => {
       // Gamle adresser til Velgerne (før den tematiske inndelingen) peker til de nye underfanene
       // Gamle adresser til Statistikk i Public Affairs peker til Politisk analyse
-      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer', kundeoversikt: 'pitch', kundekort: 'kontakter', radar: 'kontakter', pitch: 'pitch' };
+      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer', kundeoversikt: 'pitch', kundekort: 'kontakter', radar: 'kontakter', pitch: 'pitch', lopet: 'beslutning' };
       const [a, b0] = location.hash.slice(1).split('/');
       const b = b0 && !FORELDER[b0] && GAMMEL[b0] && FORELDER[GAMMEL[b0]] ? GAMMEL[b0] : b0;
       const h = FORELDER[b || a] || FORELDER[a];
@@ -688,7 +688,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('vhistorikk') && <Velgerne fane="historikk" />}
           {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
-          {(hoved === 'marked' && ['lopet', 'beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
+          {(hoved === 'marked' && ['beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && <Nyheter />}
           {vis('kundeoversikt') && <SektorAktuelt />}

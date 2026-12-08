@@ -205,7 +205,7 @@ export function KundeOversikt({ utenMoter = false }: { utenMoter?: boolean } = {
     { id: 'ema', navn: `EMA (${antall('ema')})` }, { id: 'bla', navn: `Blå resept (${antall('bla')})` },
   ];
   const tomTekst: Record<Kilde, string> = { bsf: 'beslutninger i Beslutningsforum', bf: 'saker i Bestillerforum', ema: 'nytt fra EMA', bla: 'avgjorte blåreseptsaker hos DMP' };
-  const fullside: Record<Kilde, [string, string]> = { bsf: ['#marked/beslutning', 'Marked › Nye metoder'], bf: ['#marked/bestilling', 'Marked › Nye metoder'], ema: ['#marked/ema', 'Marked › EMA'], bla: ['#marked/blaresept', 'Marked › Blå resept'] };
+  const fullside: Record<Kilde, [string, string]> = { bsf: ['#marked/beslutning', 'Marked › Nye metoder'], bf: ['#marked/bestilling', 'Marked › Nye metoder'], ema: ['#marked/ema', 'Marked › Legemidler på vei til Norge'], bla: ['#marked/blaresept', 'Marked › Blå resept'] };
 
   return (
     <>
