@@ -1793,5 +1793,23 @@
   "dato": "2026-12-04T10:51:41.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3196187": {
+  "dep": 709,
+  "tittel": "Norge en betydelig maritim partner for USA viser ny rapport",
+  "beskrivelse": "USA er det viktigste enkeltmarkedet for norsk maritim næring. En ny rapport viser at norske maritime aktører bidrar til minst 14 000 arbeidsplasser i amerikansk økonomi.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-en-betydelig-maritim-partner-for-usa-viser-ny-rapport/id3196187/",
+  "dato": "2026-12-08T08:19:49.000Z",
+  "type": "Rapport",
+  "feed": "Nyhet"
+ },
+ "3196190": {
+  "dep": 709,
+  "tittel": "Norwegian maritime activity in the US",
+  "beskrivelse": "Rapporten er utarbeidet av Menon Economics på oppdrag fra Norges Rederiforbund og Nærings- og fiskeridepartementet.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/norwegian-maritime-activity-in-the-us/id3196190/",
+  "dato": "2026-12-08T08:19:12.000Z",
+  "type": "Dokument",
+  "feed": "Dokument"
  }
 }
