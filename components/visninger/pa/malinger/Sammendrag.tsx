@@ -1,106 +1,221 @@
 'use client';
-// Sammendrag for Målinger: siste snitt, største parti, størst fremgang og tilbakegang, mandater og flertall, endringer
-// siden valget, partiene rundt sperregrensen, de siste målingene og korte, automatisk genererte oppsummeringer.
-import { useMemo } from 'react';
-import { Seksjon, Stat } from '../../../felles';
+// Sammendrag for Målinger: målingssnitt og beregnede mandater øverst, de fem siste nasjonale målingene, siste kommune- og
+// fylkesmålinger, partiutviklingen og partiene rundt sperregrensen. Tallene står i grafene og tabellene, ikke i egen tekst.
+import { useMemo, useState } from 'react';
+import { Seksjon } from '../../../felles';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
+import { partiLogo } from '@/lib/parti';
 import { PopKommentarer } from '../PopKommentarer';
+import { paGaTil } from '../oversikt/felles';
 import {
-  useMalinger, Laster, vinduSnitt, resultatFor, kortNavn, farge, fmt, pp, rund, dato, mndLang, leggTilDager, idag, maalt,
-  KILDE_EGEN, VALGDIR, POP, SISTE_VALG, FLERTALL, KONSTELLASJONER, partiId,
+  useMalinger, Laster, vinduSnitt, kortNavn, farge, fmt, pp, rund, dato, datoKort, mndLang, leggTilDager, idag, maalt,
+  lagTidsserie, usePeriode, PeriodeFilter, PartiVelger, Metodeboks,
+  KILDE_EGEN, POP, FLERTALL, KONSTELLASJONER, partiId, type Maling, type MalingData,
 } from './felles';
+
+const logo = (p: string) => partiLogo(partiId(p));
+
+function Logo({ p }: { p: string }) {
+  const l = logo(p);
+  return l
+    ? <img className="maling-logo" src={l.src} alt={kortNavn(p)} title={kortNavn(p)} style={{ width: Math.round(18 * Math.min(l.forhold, 2)) }} />
+    : <span className="maling-logo-tekst" style={{ color: farge(p) }}>{kortNavn(p)}</span>;
+}
+
+/** Endring i prosentpoeng, farget etter retning. Under 0,5 poeng vises dempet (innenfor vanlig støy). */
+function Endring({ v }: { v: number | null }) {
+  if (v == null) return null;
+  return <span className={`maling-endring ${Math.abs(v) < 0.5 ? 'dempet' : v > 0 ? 'opp' : 'ned'}`}>{pp(v)}</span>;
+}
 
 export function MalingSammendrag() {
   const { d, feil } = useMalinger();
   const partier = useMemo(() => (d?.partier || []).filter((p) => p !== 'Andre'), [d]);
-  const t = idag();
-  const rader = useMemo(() => (d ? partier.map((p) => {
-    const naa = vinduSnitt(d.malinger, t, p); const f90 = vinduSnitt(d.malinger, leggTilDager(t, -90), p);
-    const res = resultatFor(d.valg?.[SISTE_VALG[0]], p);
-    return { p, v: naa.v, n: naa.n, e90: naa.v != null && f90.v != null ? rund(naa.v - f90.v) : null, valg: naa.v != null && res != null ? rund(naa.v - res) : null, res };
-  }) : []), [d, partier, t]);
   if (!d?.snitt?.length) return <Laster d={d} feil={feil} />;
+  return (
+    <div className="maling-forside">
+      <Topp d={d} partier={partier} />
+      <SisteNasjonale d={d} partier={partier} />
+      <div className="rutenett-2 maling-lokale">
+        <SisteLokale d={d} type="kommune" />
+        <SisteLokale d={d} type="fylke" />
+      </div>
+      <Utvikling d={d} partier={partier} />
+      <Sperregrense d={d} partier={partier} />
+      <PopKommentarer kommentarer={d.kommentarer} antall={3} />
+      <Metodeboks tittel="Kilder, metode og usikkerhet">
+        <ul className="enkel-liste">
+          <li><strong>Målingssnitt:</strong> enkelt gjennomsnitt av alle nasjonale stortingsmålinger publisert de siste 30 dagene, sammenlignet med de 30 dagene før. Egen beregning.</li>
+          <li><strong>Enkeltmålinger:</strong> tallene slik instituttet publiserte dem. Endringen er mot forrige måling fra samme institutt.</li>
+          <li><strong>Mandater:</strong> Poll of polls sin beregning med månedssnittet. Når inneværende måned har færre enn fire målinger, brukes forrige måned. Blokkene er en forenkling; regjerings- og samarbeidsalternativer finnes under <a href="#malinger/mmandat">Mandater og flertall</a>.</li>
+          <li><strong>Usikkerhet:</strong> med om lag 1000 spurte er feilmarginen rundt ±3 poeng for et parti på 30 prosent og ±1,2 poeng for et parti på 4 prosent. Endringer under ett poeng i én måling er sjelden mer enn støy; snittet er sikrere enn enkeltmålinger.</li>
+          <li><strong>Lokale målinger:</strong> kommunestyre- og fylkestingsmålinger gjelder lokalvalg og kan ikke sammenlignes direkte med stortingsmålinger. Målinger av lokalvalg for hele landet står i <a href="#malinger/markiv">Målingsarkivet</a>.</li>
+        </ul>
+        <p className="dempet liten-tekst">Kilde: <a href="https://www.pollofpolls.no/" target="_blank" rel="noreferrer">pollofpolls.no</a>, hentes hver dag. Sist oppdatert {dato(d.oppdatert.slice(0, 10))}.</p>
+      </Metodeboks>
+    </div>
+  );
+}
+
+// ---------- Øverst: målingssnitt og beregnede mandater ----------
+function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
+  const t = idag();
+  const rader = partier.map((p) => {
+    const naa = vinduSnitt(d.malinger, t, p); const før = vinduSnitt(d.malinger, leggTilDager(t, -30), p);
+    return { p, v: naa.v, f: før.v, e: naa.v != null && før.v != null ? rund(naa.v - før.v) : null };
+  }).filter((r) => r.v != null).sort((a, b) => b.v! - a.v!);
+  const n30 = d.malinger.filter((m) => m.d <= t && m.d > leggTilDager(t, -30)).length;
+  const nFor = d.malinger.filter((m) => m.d <= leggTilDager(t, -30) && m.d > leggTilDager(t, -60)).length;
+
   const tell = (k: string) => d.malinger.filter((m) => m.d.startsWith(k)).length;
   const sisteS = d.snitt[d.snitt.length - 1];
-  // Mandatene hentes fra forrige måned når inneværende måned har færre enn fire målinger
   const s = sisteS.mnd === t.slice(0, 7) && tell(sisteS.mnd) < 4 && d.snitt.length > 1 ? d.snitt[d.snitt.length - 2] : sisteS;
-  const nMnd = tell(s.mnd);
-  const uferdig = s.mnd === t.slice(0, 7);
-  const sortert = [...rader].sort((a, b) => (b.v ?? 0) - (a.v ?? 0));
-  const storst = sortert[0]; const nest = sortert[1];
-  const opp = [...rader].filter((r) => r.e90 != null).sort((a, b) => b.e90! - a.e90!);
-  const sum = (ider: string[]) => partier.filter((p) => ider.includes(partiId(p) || '')).reduce((a, p) => a + (s.m[p] || 0), 0);
-  const kombi = KONSTELLASJONER.map((k) => ({ k, m: sum(k.partier) }));
-  const naerSperre = rader.filter((r) => r.v != null && r.v >= 2.5 && r.v < 6).sort((a, b) => a.v! - b.v!);
-  const fakta: string[] = [
-    `${kortNavn(storst.p)} er største parti med ${fmt(storst.v)} prosent i snittet av de ${storst.n} målingene de siste 30 dagene, ${fmt(rund((storst.v ?? 0) - (nest.v ?? 0)))} poeng foran ${kortNavn(nest.p)}.`,
-    ...(opp[0]?.e90 && opp[0].e90 >= 1 ? [`${kortNavn(opp[0].p)} har økt mest de siste 90 dagene (${pp(opp[0].e90)} poeng).`] : []),
-    ...(opp[opp.length - 1]?.e90 && opp[opp.length - 1].e90! <= -1 ? [`${kortNavn(opp[opp.length - 1].p)} har gått mest tilbake de siste 90 dagene (${pp(opp[opp.length - 1].e90)} poeng).`] : []),
-    ...kombi.filter((x) => x.k.type === 'blokk').map((x) => `${x.k.navn} har ${x.m} mandater i snittet for ${mndLang(s.mnd)}${x.m >= FLERTALL ? ', som er flertall' : `, ${FLERTALL - x.m} fra flertall`}.`),
-    ...(naerSperre.length ? [`Rundt sperregrensen: ${naerSperre.map((r) => `${kortNavn(r.p)} ${fmt(r.v)} %`).join(', ')}.`] : []),
-  ];
-  const motValg: GrafSpec = {
-    id: 'pa-m-sammendrag-valg', tittel: `Endring siden valget ${SISTE_VALG[0]}`, undertittel: 'Snittet av målingene de siste 30 dagene minus valgresultatet. Prosentpoeng',
-    kilde: `${KILDE_EGEN}. ${VALGDIR}`, datatype: 'egen', form: 'stolpe', enhet: 'pp', desimaler: 1,
-    kategorier: [...rader].sort((a, b) => (b.valg ?? -99) - (a.valg ?? -99)).map((r) => kortNavn(r.p)),
-    serier: [{ navn: 'Endring', data: [...rader].sort((a, b) => (b.valg ?? -99) - (a.valg ?? -99)).map((r) => r.valg), fargerPerPunkt: [...rader].sort((a, b) => (b.valg ?? -99) - (a.valg ?? -99)).map((r) => farge(r.p)) }],
+  const nMnd = tell(s.mnd); const uferdig = s.mnd === t.slice(0, 7);
+  const blokker = KONSTELLASJONER.filter((k) => k.type === 'blokk');
+  const iBlokk = (p: string) => blokker.findIndex((k) => k.partier.includes(partiId(p) || ''));
+  const mPartier = [...partier, ...(d.partier.includes('Andre') ? ['Andre'] : [])].filter((p) => (s.m[p] || 0) > 0)
+    .sort((a, b) => (iBlokk(a) - iBlokk(b)) || ((s.m[b] || 0) - (s.m[a] || 0)));
+  const kat = [...blokker.map((k) => k.navn), ...(mPartier.some((p) => iBlokk(p) < 0) ? ['Andre'] : [])];
+  const sumBlokk = kat.map((_, i) => mPartier.filter((p) => (i < blokker.length ? iBlokk(p) === i : iBlokk(p) < 0)).reduce((a, p) => a + (s.m[p] || 0), 0));
+
+  const snitt: GrafSpec = {
+    id: 'pa-m-sammendrag-snitt', tittel: 'Målingssnitt, siste 30 dager',
+    undertittel: `Prosent. ${n30} nasjonale målinger til ${dato(t)}, mot ${nFor} målinger de 30 dagene før (grå)`,
+    kilde: KILDE_EGEN, datatype: 'egen', form: 'stolpe', enhet: '%', desimaler: 1,
+    kategorier: rader.map((r) => kortNavn(r.p)), kategoriBilder: rader.map((r) => logo(r.p)),
+    serier: [
+      { navn: 'Forrige 30 dager', farge: '#D9D5CB', data: rader.map((r) => r.f) },
+      { navn: 'Siste 30 dager', data: rader.map((r) => r.v), fargerPerPunkt: rader.map((r) => farge(r.p)) },
+    ],
+    merknad: 'Snittet er et enkelt gjennomsnitt av enkeltmålingene. Feilmarginen i én måling er opptil ±3 poeng.',
   };
-  const snittGraf: GrafSpec = {
-    id: 'pa-m-sammendrag-snitt', tittel: 'Snittet nå', undertittel: `Prosent. Snitt av ${storst.n} målinger de siste 30 dagene, med valgresultatet ${SISTE_VALG[0]}`,
-    kilde: `${KILDE_EGEN}. ${VALGDIR}`, datatype: 'egen', form: 'stolpe', enhet: '%', desimaler: 1, kategorier: sortert.map((r) => kortNavn(r.p)),
-    serier: [{ navn: `Valget ${SISTE_VALG[0]}`, farge: '#C9C5BB', data: sortert.map((r) => r.res ?? null) }, { navn: 'Siste 30 dager', data: sortert.map((r) => r.v), fargerPerPunkt: sortert.map((r) => farge(r.p)) }],
+  const mandat: GrafSpec = {
+    id: 'pa-m-sammendrag-mandater', tittel: 'Beregnede mandater',
+    undertittel: `Mandater per blokk, ${mndLang(s.mnd)} (${nMnd} målinger${uferdig ? ', måneden er ikke ferdig' : ''}). Flertall er ${FLERTALL} av 169`,
+    kilde: `${POP} (mandatberegning)`, datatype: 'maling', form: 'liggende', stablet: true, enhet: 'mandater',
+    kategorier: kat.map((k, i) => `${k} ${sumBlokk[i]}`),
+    serier: mPartier.map((p) => ({ navn: kortNavn(p), farge: farge(p), data: kat.map((_, i) => ((i < blokker.length ? iBlokk(p) === i : iBlokk(p) < 0) ? s.m[p] || 0 : null)) })),
+    referanselinjer: [{ verdi: FLERTALL, tekst: `Flertall ${FLERTALL}` }],
+    merknad: 'Blokkene er en forenkling. Mandatene er beregnet fra månedssnittet, ikke fra én måling.',
   };
-  const lokale = Object.values(d.lokalt?.kommuner || {}).map((e) => ({ e, t: 'Kommunestyre' })).concat(Object.values(d.lokalt?.fylker || {}).map((e) => ({ e, t: 'Fylkesting' })))
-    .flatMap(({ e, t: type }) => e.malinger.map((m) => ({ navn: e.navn, type, m }))).sort((a, b) => b.m.d.localeCompare(a.m.d)).slice(0, 5);
   return (
-    <>
-      <div className="infoboks bred okonomi-ingress">
-        <h3>Slik bruker du Målinger</h3>
-        <ul className="enkel-liste">
-          <li><strong>Raskt bilde:</strong> Denne siden viser hvor partiene står nå, hva som har endret seg og hvem som har flertall.</li>
-          <li><strong>Analyser:</strong> <a href="#malinger/mparti">Partiutvikling</a> for ett eller flere partier, <a href="#malinger/mmandat">Mandater og flertall</a> for flertallskalkulatoren og sperregrensen, <a href="#malinger/mhistorisk">Historiske analyser</a> for valgkamper og regjeringsslitasje.</li>
-          <li><strong>Lokalt:</strong> <a href="#malinger/mlokal">Lokale målinger</a> i kart per kommune og fylke, og <a href="#malinger/markiv">Målingsarkivet</a> for alle enkeltmålinger.</li>
-          <li><strong>I presentasjoner:</strong> Alle grafer kan lastes ned som PNG og PowerPoint med kilde. Små endringer er ofte innenfor feilmarginen, så bruk snitt fremfor enkeltmålinger.</li>
-        </ul>
+      <div className="rutenett-2 maling-topp">
+        <div>
+          <Graf spec={snitt} />
+          <div className="maling-endringer" aria-label="Endring fra forrige 30 dager">
+            <span className="dempet">Endring</span>
+            {rader.map((r) => <span key={r.p}><Logo p={r.p} /> <Endring v={r.e} /></span>)}
+          </div>
+        </div>
+        <div>
+          <Graf spec={mandat} />
+          <div className="maling-endringer">
+            {mPartier.map((p) => <span key={p}><Logo p={p} /> <strong>{s.m[p]}</strong></span>)}
+          </div>
+        </div>
       </div>
-      <div className="stats kompakt">
-        <Stat tall={kortNavn(storst.p)} etikett="største parti" hint={`${fmt(storst.v)} % siste 30 dager`} />
-        <Stat tall={opp[0] ? `${kortNavn(opp[0].p)} ${pp(opp[0].e90)}` : '–'} etikett="størst fremgang, 90 dager" />
-        <Stat tall={opp.length ? `${kortNavn(opp[opp.length - 1].p)} ${pp(opp[opp.length - 1].e90)}` : '–'} etikett="størst tilbakegang, 90 dager" />
-        <Stat tall={`${sum(KONSTELLASJONER[0].partier)} / ${sum(KONSTELLASJONER[1].partier)}`} etikett="mandater rødgrønne / borgerlige" hint={`${mndLang(s.mnd)}, ${nMnd} målinger${uferdig ? ' hittil' : ''}`} />
-        <Stat tall={dato(d.malinger[d.malinger.length - 1].d)} etikett="siste måling" hint={`${d.malinger[d.malinger.length - 1].b}`} />
+  );
+}
+
+// ---------- Fem siste nasjonale målinger ----------
+function SisteNasjonale({ d, partier }: { d: MalingData; partier: string[] }) {
+  const siste = d.malinger.slice(-5).reverse();
+  const forrige = (m: Maling) => { const i = d.malinger.indexOf(m); for (let j = i - 1; j >= 0; j--) if (d.malinger[j].b === m.b) return d.malinger[j]; return null; };
+  const apne = (m: Maling) => paGaTil('malinger/markiv', { dato: m.d, byra: m.b });
+  return (
+    <Seksjon tittel="Siste nasjonale målinger" hoyre={<a className="dempet liten-tekst" href="#malinger/markiv">Målingsarkivet</a>}>
+      <div className="tabell-rull">
+        <table className="pa-tabell maling-tabell">
+          <thead><tr><th>Dato</th><th>Institutt</th><th>Oppdragsgiver</th>{partier.map((p) => <th key={p} className="tall"><Logo p={p} /></th>)}</tr></thead>
+          <tbody>{siste.map((m) => { const f = forrige(m); return (
+            <tr key={`${m.d}-${m.b}`} className="klikkbar" onClick={() => apne(m)} title="Åpne i Målingsarkivet">
+              <td>{datoKort(m.d)}</td><td>{m.b}</td><td className="dempet">{m.o || '–'}</td>
+              {partier.map((p) => { const v = maalt(m.p[p]); const fv = f ? maalt(f.p[p]) : null; return (
+                <td key={p} className="tall"><span className="maling-verdi">{fmt(v)}</span><Endring v={v != null && fv != null ? rund(v - fv) : null} /></td>); })}
+            </tr>); })}</tbody>
+        </table>
       </div>
-      <Seksjon tittel="Kort oppsummert">
-        <ul className="enkel-liste">{fakta.map((f) => <li key={f}>{f}</li>)}</ul>
-        <p className="dempet liten-tekst">Oppsummeringen lages automatisk fra tallene. Snittet er det enkle gjennomsnittet av alle nasjonale målinger publisert de siste 30 dagene. Mandatene er Poll of polls sin beregning for {mndLang(s.mnd)}{uferdig ? ' (måneden er ikke ferdig)' : ''}.</p>
-      </Seksjon>
-      <div className="rutenett-2">
-        <Graf spec={snittGraf} />
-        <Graf spec={motValg} />
-      </div>
-      <div className="rutenett-2">
-        <Seksjon tittel="Flertall nå">
-          <ul className="enkel-liste">{kombi.sort((a, b) => b.m - a.m).map(({ k, m }) => <li key={k.id}><strong>{k.navn}: {m}</strong> {m >= FLERTALL ? <span className="opp">flertall</span> : <span className="ned">{FLERTALL - m} fra flertall</span>}</li>)}</ul>
-          <p className="dempet liten-tekst">Mandater med snittet for {mndLang(s.mnd)} ({POP}). <a href="#malinger/mmandat">Flertallskalkulatoren</a></p>
-        </Seksjon>
-        <Seksjon tittel="Rundt sperregrensen">
-          {naerSperre.length ? <ul className="enkel-liste">{naerSperre.map((r) => { const ms = d.malinger.filter((m) => m.d > leggTilDager(t, -30) && maalt(m.p[r.p]) != null); return <li key={r.p}><i className="prikk" style={{ background: farge(r.p) }} /> <strong>{kortNavn(r.p)} {fmt(r.v)} %</strong> <span className="dempet">under 4 % i {ms.filter((m) => (m.p[r.p] as number) < 4).length} av {ms.length} målinger siste 30 dager</span></li>; })}</ul> : <p className="dempet">Ingen partier mellom 2,5 og 6 prosent.</p>}
-          <p className="dempet liten-tekst"><a href="#malinger/mmandat">Hva sperregrensen betyr for mandatene</a></p>
-        </Seksjon>
-      </div>
-      <div className="rutenett-2">
-        <Seksjon tittel="Siste nasjonale målinger">
-          <ul className="enkel-liste">{[...d.malinger].slice(-8).reverse().map((m, i) => { const st = Object.entries(m.p).filter(([k]) => k !== 'Andre').sort((a, b) => (b[1] || 0) - (a[1] || 0)).slice(0, 3); return <li key={i}><strong>{dato(m.d)}</strong> {m.b}{m.o ? ` for ${m.o}` : ''}: {st.map(([k, v]) => `${kortNavn(k)} ${fmt(v)}`).join(', ')}</li>; })}</ul>
-          <p className="dempet liten-tekst"><a href="#malinger/markiv">Alle målinger</a></p>
-        </Seksjon>
-        <Seksjon tittel="Siste lokale målinger">
-          <ul className="enkel-liste">{lokale.map((x, i) => { const st = Object.entries(x.m.p).filter(([k]) => k !== 'Andre').sort((a, b) => (b[1] || 0) - (a[1] || 0))[0]; return <li key={i}><strong>{dato(x.m.d)}</strong> {x.navn} ({x.type.toLowerCase()}), {x.m.b}: størst {kortNavn(st?.[0] || '')} {fmt(st?.[1])} %</li>; })}</ul>
-          <p className="dempet liten-tekst"><a href="#malinger/mlokal">Kart og alle lokale målinger</a></p>
-        </Seksjon>
-      </div>
-      <PopKommentarer kommentarer={d.kommentarer} antall={4} />
-      <p className="dempet liten-tekst">Kilde: <a href="https://www.pollofpolls.no/" target="_blank" rel="noreferrer">pollofpolls.no</a>. Hentes hver dag. Sist oppdatert {dato(d.oppdatert.slice(0, 10))}.</p>
-    </>
+      <p className="dempet liten-tekst">Prosent. Små tall: endring fra forrige måling fra samme institutt. Klikk en måling for å åpne den i arkivet.</p>
+    </Seksjon>
+  );
+}
+
+// ---------- Siste kommune- og fylkesmålinger ----------
+function SisteLokale({ d, type }: { d: MalingData; type: 'kommune' | 'fylke' }) {
+  const enheter = (type === 'kommune' ? d.lokalt?.kommuner : d.lokalt?.fylker) || {};
+  const liste = Object.entries(enheter).flatMap(([nr, e]) => e.malinger.map((m) => ({ nr, navn: e.navn, m }))).sort((a, b) => b.m.d.localeCompare(a.m.d)).slice(0, 5);
+  const nasjonal = d.lokalt?.land?.[type]?.malinger?.slice(-1)[0];
+  const tittel = type === 'kommune' ? 'Siste kommunemålinger' : 'Siste fylkesmålinger';
+  const valg = type === 'kommune' ? 'Kommunestyrevalg' : 'Fylkestingsvalg';
+  return (
+    <Seksjon tittel={tittel} hoyre={<span className="maling-merke">{valg}</span>}>
+      {liste.length ? (
+        <div className="tabell-rull"><table className="pa-tabell maling-lokal">
+          <thead><tr><th>{type === 'kommune' ? 'Kommune' : 'Fylke'}</th><th>Dato</th><th>Institutt</th><th>Oppslutning</th></tr></thead>
+          <tbody>{liste.map((x) => { const st = Object.entries(x.m.p).filter(([k, v]) => k !== 'Andre' && (v || 0) > 0).sort((a, b) => (b[1] || 0) - (a[1] || 0)); return (
+            <tr key={`${x.nr}-${x.m.d}-${x.m.b}`} className="klikkbar" onClick={() => paGaTil('malinger/mlokal', { type, nr: x.nr })} title={`Åpne ${x.navn}`}>
+              <td><strong>{x.navn}</strong></td><td>{datoKort(x.m.d)}</td><td>{x.m.b}{x.m.o ? <span className="dempet"> / {x.m.o}</span> : null}</td>
+              <td>
+                <span className="partifordeling" title={st.map(([k, v]) => `${kortNavn(k)} ${fmt(v)}`).join(', ')}>
+                  {st.map(([k, v]) => <span key={k} className="partistolpe" style={{ flex: v || 0, background: farge(k) }} />)}
+                </span>
+                <span className="maling-topp3">{st.slice(0, 3).map(([k, v]) => <span key={k}><Logo p={k} /> {fmt(v)}</span>)}</span>
+              </td>
+            </tr>); })}</tbody>
+        </table></div>
+      ) : <p className="dempet">Ingen målinger.</p>}
+      <p className="dempet liten-tekst">
+        Klikk for kart og hele målingen.{' '}
+        {nasjonal ? <>Siste nasjonale måling av {valg.toLowerCase()}: {datoKort(nasjonal.d)}, {nasjonal.b} (<a href="#malinger/markiv" onClick={(e) => { e.preventDefault(); paGaTil('malinger/markiv', { type: type === 'kommune' ? 'kon' : 'fyn' }); }}>arkivet</a>).</> : null}
+      </p>
+    </Seksjon>
+  );
+}
+
+// ---------- Nasjonal partiutvikling ----------
+function Utvikling({ d, partier }: { d: MalingData; partier: string[] }) {
+  const per = usePeriode('365');
+  const [valgte, setValgte] = useState<string[]>(partier);
+  const aktive = partier.filter((p) => valgte.includes(p));
+  const t = useMemo(() => lagTidsserie(d, aktive, { fra: per.fra, til: per.til, metode: 'mnd' }), [d, aktive.join(), per.fra, per.til]); // eslint-disable-line react-hooks/exhaustive-deps
+  const spec: GrafSpec = {
+    id: `pa-m-sammendrag-utvikling-${per.periode}-${aktive.length}`, tittel: `Partioppslutning ${per.navn}`,
+    undertittel: `${t.enhetTekst}. ${dato(per.fra)} til ${dato(per.til)}`,
+    kilde: t.kilde, datatype: t.datatype, form: 'linje', enhet: '%', desimaler: 1, skraEtiketter: t.kat.length > 14, kobleHull: true,
+    kategorier: t.kat, serier: aktive.map((p) => ({ navn: kortNavn(p), farge: farge(p), data: t.verdier[p] })), merknad: t.metode,
+  };
+  return (
+    <Seksjon tittel="Partiutvikling" hoyre={<PeriodeFilter kort verdi={per.periode} sett={per.setPeriode} egen={per.egen} settEgen={per.setEgen} />}>
+      <PartiVelger partier={partier} valgt={valgte} sett={setValgte} />
+      {aktive.length ? <Graf spec={spec} /> : <p className="dempet">Velg minst ett parti.</p>}
+      <p className="dempet liten-tekst"><a href="#malinger/mparti">Flere metoder, institutter og hendelser i Partiutvikling</a></p>
+    </Seksjon>
+  );
+}
+
+// ---------- Partiene rundt sperregrensen ----------
+function Sperregrense({ d, partier }: { d: MalingData; partier: string[] }) {
+  const t = idag();
+  const ms = d.malinger.filter((m) => m.d <= t && m.d > leggTilDager(t, -30));
+  const rader = partier.map((p) => {
+    const v = vinduSnitt(d.malinger, t, p).v; const tall = ms.map((m) => maalt(m.p[p])).filter((x): x is number => x != null);
+    return { p, v, min: tall.length ? Math.min(...tall) : null, maks: tall.length ? Math.max(...tall) : null, under: tall.filter((x) => x < 4).length, n: tall.length };
+  }).filter((r) => r.v != null && r.v < 7).sort((a, b) => b.v! - a.v!);
+  if (!rader.length) return null;
+  const spec: GrafSpec = {
+    id: 'pa-m-sammendrag-sperre', tittel: 'Partiene rundt sperregrensen',
+    undertittel: `Prosent. Snittet av ${ms.length} nasjonale målinger de siste 30 dagene, partier under 7 prosent`,
+    kilde: KILDE_EGEN, datatype: 'egen', form: 'liggende', enhet: '%', desimaler: 1,
+    kategorier: rader.map((r) => kortNavn(r.p)), kategoriBilder: rader.map((r) => logo(r.p)),
+    serier: [{ navn: 'Snitt siste 30 dager', data: rader.map((r) => r.v), fargerPerPunkt: rader.map((r) => farge(r.p)) }], skjulLegende: true,
+    referanselinjer: [{ verdi: 4, tekst: 'Sperregrensen 4 %' }],
+    merknad: 'Over sperregrensen gir utjevningsmandater; under den kan et parti bare vinne distriktsmandater.',
+  };
+  return (
+    <div className="maling-sperre">
+      <Graf spec={spec} hoyde={60 + rader.length * 34} />
+      <ul className="maling-sperre-liste">{rader.map((r) => <li key={r.p}><Logo p={r.p} /> {fmt(r.min)} til {fmt(r.maks)}, under 4 % i <strong>{r.under}</strong> av {r.n}</li>)}</ul>
+    </div>
   );
 }

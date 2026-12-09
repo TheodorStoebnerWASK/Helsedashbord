@@ -3,6 +3,7 @@
 // lokalvalget 2023, kommuner og fylker med størst endring, sammenligning av selvvalgte enheter, en samlet oversikt per
 // kommune eller fylke, nasjonal mot lokal oppslutning og de sist publiserte målingene. Gamle målinger merkes tydelig.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { usePaStart } from '../oversikt/felles';
 import * as echarts from 'echarts/core';
 import { MapChart } from 'echarts/charts';
 import { TooltipComponent, VisualMapComponent } from 'echarts/components';
@@ -49,6 +50,12 @@ export function Lokale() {
   const [modus, setModus] = useState<'storst' | 'endring' | 'alder'>('storst');
   const [parti, setParti] = useState('Ap');
   const [valgt, setValgt] = useState('');
+  // Åpnet fra Sammendrag med en bestemt kommune eller et fylke
+  const start = usePaStart('malinger/mlokal');
+  useEffect(() => {
+    if (!start?.nr) return;
+    setType(start.type === 'fylke' ? 'fylke' : 'kommune'); setFersk('alle'); setValgt(String(start.nr));
+  }, [start]);
   if (!d?.lokalt) return <Laster d={d} feil={feil} />;
   const enheter = (type === 'kommune' ? d.lokalt.kommuner : d.lokalt.fylker) || {};
   const fra = fersk === 'alle' ? '2000-01-01' : leggTilDager(idag(), -Number(fersk));

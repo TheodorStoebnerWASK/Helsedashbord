@@ -2,7 +2,8 @@
 // Målingsarkiv: alle enkeltmålinger (storting, kommunestyre og fylkesting) med filtre for dato, valgtype, institutt,
 // oppdragsgiver, kommune og fylke, søk og sortering etter parti. Klikk en måling for graf mot forrige måling fra samme
 // institutt, eller huk av flere for å sammenligne dem. Utvalget kan også vises som graf over tid.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { usePaStart } from '../oversikt/felles';
 import { Seksjon, Segment } from '../../../felles';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
@@ -29,6 +30,8 @@ export function Arkiv() {
   const [valgt, setValgt] = useState<Rad | null>(null);
   const [huket, setHuket] = useState<Rad[]>([]);
   const [visGraf, setVisGraf] = useState(false);
+  // Åpnet fra Sammendrag: en bestemt måling (dato og institutt) eller en valgtype
+  const start = usePaStart('malinger/markiv');
 
   const alle: Rad[] = useMemo(() => {
     if (!d) return [];
@@ -36,6 +39,11 @@ export function Arkiv() {
     if (type === 'kon' || type === 'fyn') return (d.lokalt?.land?.[type === 'kon' ? 'kommune' : 'fylke']?.malinger || []).map((m) => ({ ...m, type }));
     return Object.values((type === 'ko' ? d.lokalt?.kommuner : d.lokalt?.fylker) || {}).flatMap((e) => e.malinger.map((m) => ({ ...m, sted: e.navn, type })));
   }, [d, type]);
+  useEffect(() => {
+    if (!start) return;
+    if (start.type && start.type !== type) { setType(start.type as Valgtype); return; }
+    if (start.dato && type === 'st') { const m = alle.find((x) => x.d === start.dato && x.b === start.byra); if (m) setValgt(m); }
+  }, [start, alle]); // eslint-disable-line react-hooks/exhaustive-deps
   const partier = useMemo(() => (type === 'st' ? d?.partier : ['Ap', 'Høyre', 'Frp', 'SV', 'Sp', 'KrF', 'Venstre', 'MDG', 'Rødt', 'Andre']) || [], [d, type]);
   const steder = useMemo(() => [...new Set(alle.map((m) => m.sted).filter((x): x is string => !!x))].sort((a, b) => a.localeCompare(b, 'nb')), [alle]);
   const utvalg = useMemo(() => {
