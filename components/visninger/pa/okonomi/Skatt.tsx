@@ -52,7 +52,7 @@ export function Skatt() {
   const [valgtAar, setAar] = useState<string>('');
   const a = valgtAar && aar.includes(valgtAar) ? valgtAar : aar[aar.length - 1];
   const [hist, setHist] = useState<string[]>(['selskap', 'formueStat', 'agaSone1', 'mvaAlminnelig']);
-  const saker = useMemo(() => filtrert.filter((e) => (e.type === 'sak' || e.type === 'horing') && (e.temaer?.includes('skatt') || /skatt|avgift|toll|merverdi/i.test(e.tittel))), [filtrert]);
+  const saker = useMemo(() => filtrert.filter((e) => (e.type === 'sak' || e.type === 'horing' || e.type === 'regjering') && (e.temaer?.includes('skatt') || /skatt|avgift|toll|merverdi/i.test(e.tittel))), [filtrert]);
   const regjeringens = saker.filter((e) => !/^Representantforslag/i.test(e.tittel));
   const andres = saker.filter((e) => /^Representantforslag/i.test(e.tittel));
   if (d === null) return <p className="dempet"><span className="spinner" /> Laster skattesatsene …</p>;
@@ -60,74 +60,125 @@ export function Skatt() {
   return <Innhold d={d} aar={aar} a={a} setAar={setAar} hist={hist} setHist={setHist} regjeringens={regjeringens} andres={andres} />;
 }
 
+type Kat = 'alle' | 'selskap' | 'formue' | 'person' | 'aga' | 'mva' | 'grunnrente' | 'saer';
+const KAT: { id: Kat; navn: string; grupper: string[]; rx?: RegExp }[] = [
+  { id: 'alle', navn: 'Alle', grupper: [] },
+  { id: 'selskap', navn: 'Selskap og kapital', grupper: ['Selskap og kapital'], rx: /selskapsskatt|kapital|utbytte|finansskatt|aksje/i },
+  { id: 'formue', navn: 'Formue', grupper: ['Formue'], rx: /formue|eiendomsskatt|arveavgift/i },
+  { id: 'person', navn: 'Person', grupper: ['Person', 'Fradrag'], rx: /inntektsskatt|trinnskatt|trygdeavgift|fradrag|personskatt|skattøre/i },
+  { id: 'aga', navn: 'Arbeidsgiveravgift', grupper: ['Arbeidsgiveravgift'], rx: /arbeidsgiveravgift/i },
+  { id: 'mva', navn: 'Merverdiavgift', grupper: ['Merverdiavgift'], rx: /merverdiavgift|mva|moms/i },
+  { id: 'grunnrente', navn: 'Grunnrente og petroleum', grupper: ['Grunnrente og petroleum'], rx: /grunnrente|petroleum|særskatt|havbruk|vannkraft|vindkraft/i },
+  { id: 'saer', navn: 'Særavgifter', grupper: ['CO2-avgift'], rx: /co2|særavgift|drivstoff|veibruk|avgift på (alkohol|tobakk|sukker|elektrisk)|engangsavgift|elavgift|toll/i },
+];
+const iKat = (f: Felt, k: Kat) => k === 'alle' || KAT.find((x) => x.id === k)!.grupper.includes(f.gruppe);
+const endringTekst = (fra: number, til: number, e: Felt['enhet']) => (e === 'pst' ? `${til - fra > 0 ? '+' : ''}${(til - fra).toLocaleString('nb-NO', { maximumFractionDigits: 3 })} pe.` : `${til - fra > 0 ? '+' : ''}${fmt(((til - fra) / Math.abs(fra)) * 100, 1)} %`);
+// Beløpsgrenser (kroner) som endres med noen få prosent, er normalt justert for lønns- og prisvekst
+const typeEndring = (fra: number, til: number, e: Felt['enhet']) => (e === 'kr' && Math.abs((til - fra) / fra) <= 0.07 ? 'Beløpsjustering' : 'Politisk endring');
+
 function Innhold({ d, aar, a, setAar, hist, setHist, regjeringens, andres }: {
   d: SkattFil; aar: string[]; a: string; setAar: (x: string) => void; hist: string[]; setHist: (x: string[]) => void;
   regjeringens: ReturnType<typeof useData>['filtrert']; andres: ReturnType<typeof useData>['filtrert'];
 }) {
   const y = d.aar[a]; const yf = d.aar[String(Number(a) - 1)];
   const felt = FELT.filter((f) => aar.some((x) => f.hent(d.aar[x]) != null));
-  const grupper = [...new Set(felt.map((f) => f.gruppe))];
-  const endret = felt.filter((f) => yf && f.hent(y) != null && f.hent(yf) != null && f.hent(y) !== f.hent(yf));
+  const [visning, setVisning] = useState<'endringer' | 'satser' | 'saker'>('endringer');
+  const [kat, setKat] = useState<Kat>('alle');
+  const [visIndeks, setVisIndeks] = useState(true);
+  const endret = felt.filter((f) => iKat(f, kat) && yf && f.hent(y) != null && f.hent(yf) != null && f.hent(y) !== f.hent(yf))
+    .map((f) => ({ f, fra: f.hent(yf)!, til: f.hent(y)!, type: typeEndring(f.hent(yf)!, f.hent(y)!, f.enhet) }))
+    .filter((x) => visIndeks || x.type !== 'Beløpsjustering');
   const histFelt = felt.filter((f) => hist.includes(f.id));
   const linjer = useMemo(() => histFelt.map((f) => ({ navn: f.navn, serie: aar.map((x) => ({ t: x, v: f.hent(d.aar[x]) as number })).filter((p) => p.v != null) })), [histFelt, aar, d]);
-  const [visning, setVisning] = useState<'satser' | 'vedtak'>('satser');
+  const rx = KAT.find((x) => x.id === kat)?.rx;
+  const regK = rx ? regjeringens.filter((e) => rx.test(`${e.tittel} ${e.fullTittel || ''}`)) : regjeringens;
+  const andK = rx ? andres.filter((e) => rx.test(`${e.tittel} ${e.fullTittel || ''}`)) : andres;
+  const katValg = KAT.filter((k) => k.id === 'alle' || felt.some((f) => iKat(f, k.id)));
   return (
     <>
       <div className="lokale-filtre">
-        <label className="velger-etikett">Inntektsår / budsjettår<select className="sesjonvelger" value={a} onChange={(x) => setAar(x.target.value)}>{aar.map((x) => <option key={x}>{x}</option>)}</select></label>
-        <Segment etikett="Vis" verdi={visning} sett={setVisning} valg={[{ id: 'satser', navn: 'Satser' }, { id: 'vedtak', navn: `Alle vedtak for ${a}` }]} />
+        <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'endringer', navn: 'Endringer' }, { id: 'satser', navn: 'Satser og historikk' }, { id: 'saker', navn: 'Politiske saker' }]} />
+        <label className="velger-etikett">Inntektsår<select className="sesjonvelger" value={a} onChange={(x) => setAar(x.target.value)}>{[...aar].reverse().map((x) => <option key={x}>{x}</option>)}</select></label>
       </div>
-      {endret.length > 0 && (
-        <div className="infoboks bred">
-          <h3>Vedtatte endringer fra {Number(a) - 1} til {a}</h3>
-          <ul className="enkel-liste">{endret.map((f) => <li key={f.id}><strong>{f.navn}:</strong> {visVerdi(f.hent(yf), f.enhet)} → {visVerdi(f.hent(y), f.enhet)}{f.bransjer ? <span className="dempet"> · Berører: {f.bransjer}</span> : null}</li>)}</ul>
-          <p className="dempet liten-tekst">Beløpsgrenser justeres normalt hvert år for lønns- og prisvekst. Det er ikke nødvendigvis en politisk endring.</p>
-        </div>
-      )}
-      {visning === 'satser' ? grupper.map((g) => (
-        <Seksjon key={g} tittel={g}>
-          <div className="tabell-rull">
-            <table className="pa-tabell">
-              <thead><tr><th style={{ textAlign: 'left' }}>Sats</th><th>{Number(a) - 1}</th><th>{a}</th><th style={{ textAlign: 'left' }}>Berørte bransjer</th><th style={{ textAlign: 'left' }}>Vedtak</th></tr></thead>
-              <tbody>{felt.filter((f) => f.gruppe === g).map((f) => {
-                const k = f.kilde(y);
-                return (
-                  <tr key={f.id}>
-                    <td style={{ textAlign: 'left', whiteSpace: 'normal' }}><button className="lenkeknapp" style={{ fontSize: 'inherit' }} onClick={() => setHist(hist.includes(f.id) ? hist.filter((x) => x !== f.id) : [...hist, f.id])} title="Vis i grafen">{f.navn}</button></td>
-                    <td>{yf ? visVerdi(f.hent(yf), f.enhet) : '–'}</td>
-                    <td style={{ fontWeight: yf && f.hent(yf) !== f.hent(y) ? 600 : undefined }}>{visVerdi(f.hent(y), f.enhet)}</td>
-                    <td style={{ textAlign: 'left', whiteSpace: 'normal' }} className="dempet">{f.bransjer || ''}</td>
-                    <td style={{ textAlign: 'left' }}>{k?.lenke ? <a href={k.lenke} target="_blank" rel="noreferrer">Lovdata</a> : ''}</td>
-                  </tr>
-                );
-              })}</tbody>
-            </table>
-          </div>
+      <div className="lokale-filtre"><Segment etikett="Kategori" verdi={kat} sett={setKat} valg={katValg} /></div>
+
+      {visning === 'endringer' && (
+        <Seksjon tittel={`Endringer fra ${Number(a) - 1} til ${a} (${endret.length})`} hoyre={<label className="bryter liten-tekst"><input type="checkbox" checked={visIndeks} onChange={(x) => setVisIndeks(x.target.checked)} /> Vis beløpsjusteringer</label>}>
+          {endret.length ? (
+            <div className="tabell-rull">
+              <table className="pa-tabell">
+                <thead><tr><th style={{ textAlign: 'left' }}>Skatt eller avgift</th><th>Tidligere</th><th>Ny</th><th>Endring</th><th style={{ textAlign: 'left' }}>Berørte grupper</th><th style={{ textAlign: 'left' }}>Status</th></tr></thead>
+                <tbody>{endret.map(({ f, fra, til, type }) => {
+                  const k = f.kilde(y);
+                  return (
+                    <tr key={f.id}>
+                      <td style={{ textAlign: 'left', whiteSpace: 'normal' }}><button className="lenkeknapp" style={{ fontSize: 'inherit', textAlign: 'left' }} onClick={() => { setHist([f.id]); setVisning('satser'); }}>{f.navn}</button></td>
+                      <td>{visVerdi(fra, f.enhet)}</td><td style={{ fontWeight: 600 }}>{visVerdi(til, f.enhet)}</td><td>{endringTekst(fra, til, f.enhet)}</td>
+                      <td style={{ textAlign: 'left', whiteSpace: 'normal' }} className="dempet">{f.bransjer || f.gruppe}</td>
+                      <td style={{ textAlign: 'left', whiteSpace: 'nowrap' }}>{k?.lenke ? <a href={k.lenke} target="_blank" rel="noreferrer">Vedtatt</a> : 'Vedtatt'} <span className={`merke-boks${type === 'Beløpsjustering' ? ' dempet' : ''}`}>{type}</span></td>
+                    </tr>
+                  );
+                })}</tbody>
+              </table>
+            </div>
+          ) : <p className="tomt">Ingen endringer i hovedsatsene{kat !== 'alle' ? ' i denne kategorien' : ''}.</p>}
+          <p className="dempet liten-tekst">Alle tall er vedtatte satser (Stortingets skatte- og avgiftsvedtak). Regjeringens forslag for neste år (Prop. 1 LS) finnes ikke som åpne data, og står under Politiske saker. «Beløpsjustering»: beløpsgrense endret med inntil 7 prosent, normalt justering for lønns- og prisvekst.</p>
         </Seksjon>
-      )) : (
-        <Seksjon tittel={`Stortingets vedtak om skatter og avgifter for ${a} (${y.vedtak.length})`}>
+      )}
+
+      {visning === 'satser' && (<>
+        {[...new Set(felt.filter((f) => iKat(f, kat)).map((f) => f.gruppe))].map((g) => (
+          <Seksjon key={g} tittel={g}>
+            <div className="tabell-rull">
+              <table className="pa-tabell">
+                <thead><tr><th style={{ textAlign: 'left' }}>Sats</th><th>{Number(a) - 1}</th><th>{a}</th><th style={{ textAlign: 'left' }}>Berørte grupper</th><th style={{ textAlign: 'left' }}>Vedtak</th></tr></thead>
+                <tbody>{felt.filter((f) => f.gruppe === g).map((f) => {
+                  const k = f.kilde(y);
+                  return (
+                    <tr key={f.id} className={hist.includes(f.id) ? 'valgt' : undefined}>
+                      <td style={{ textAlign: 'left', whiteSpace: 'normal' }}><button className="lenkeknapp" style={{ fontSize: 'inherit', textAlign: 'left' }} onClick={() => setHist(hist.includes(f.id) ? hist.filter((x) => x !== f.id) : [...hist, f.id])} title="Vis historikk i grafen">{f.navn}</button></td>
+                      <td>{yf ? visVerdi(f.hent(yf), f.enhet) : '–'}</td>
+                      <td style={{ fontWeight: yf && f.hent(yf) !== f.hent(y) ? 600 : undefined }}>{visVerdi(f.hent(y), f.enhet)}</td>
+                      <td style={{ textAlign: 'left', whiteSpace: 'normal' }} className="dempet">{f.bransjer || ''}</td>
+                      <td style={{ textAlign: 'left' }}>{k?.lenke ? <a href={k.lenke} target="_blank" rel="noreferrer">Lovdata</a> : ''}</td>
+                    </tr>
+                  );
+                })}</tbody>
+              </table>
+            </div>
+          </Seksjon>
+        ))}
+        <Seksjon tittel="Historikk">
+          <Chips valg={felt.filter((f) => iKat(f, kat) || hist.includes(f.id)).map((f) => ({ id: f.id, navn: f.navn }))} valgt={hist} sett={setHist} />
+          {linjer.length ? <TidsGraf id="pa-skatt-hist" tittel="Vedtatte skatte- og avgiftssatser" undertittel="Satser slik Stortinget vedtok dem for hvert inntektsår" kilde="Stortingets skatte- og avgiftsvedtak, Lovdata (NLOD). Bearbeidet av Wergeland Apenes."
+            linjer={linjer} standard="alle" datatype="registerdata" desimaler={2} uten={false}
+            merknad="Satser i prosent og beløp i kroner har ulik skala. Velg satser med samme enhet for å sammenligne." /> : <p className="tomt">Klikk på en sats for å se historikken.</p>}
+        </Seksjon>
+        <details className="kilde-metode"><summary>Alle vedtak for {a} ({y.vedtak.length})</summary>
           <ul className="enkel-liste">{y.vedtak.map((v, i) => <li key={i}>{v.lenke ? <a href={v.lenke} target="_blank" rel="noreferrer">{v.tittel}</a> : v.tittel}{v.dato ? <span className="dempet"> · {v.dato}</span> : ''}{v.endring ? <span className="merke-boks">Endring</span> : null}</li>)}</ul>
-        </Seksjon>
-      )}
-      <Seksjon tittel="Satsene over tid">
-        <Chips valg={felt.map((f) => ({ id: f.id, navn: f.navn }))} valgt={hist} sett={setHist} />
-        <TidsGraf id="pa-skatt-hist" tittel="Vedtatte skatte- og avgiftssatser" undertittel="Satser slik Stortinget vedtok dem for hvert år" kilde="Stortingets skatte- og avgiftsvedtak, Lovdata (NLOD). Bearbeidet av Wergeland Apenes."
-          linjer={linjer} standard="alle" datatype="registerdata" desimaler={2} uten={false} begreper={['skattesystemet', 'grunnrente', 'aga']}
-          merknad="Satser i prosent og beløp i kroner har ulik skala; velg satser med samme enhet for å sammenligne." />
-      </Seksjon>
-      <div className="rutenett-2">
-        <Seksjon tittel={`Regjeringens forslag og skattesaker i Stortinget (${regjeringens.length})`}>
-          <p className="dempet liten-tekst">Regjeringens forslag til neste års satser står i Prop. 1 LS (Skatter, avgifter og toll), som legges fram sammen med statsbudsjettet i oktober. Satsene over er gjeldende, vedtatte regler.</p>
-          <ElementListe liste={regjeringens} side={8} />
-        </Seksjon>
-        <Seksjon tittel={`Andre partiers forslag (${andres.length})`}>
-          <p className="dempet liten-tekst">Representantforslag om skatt og avgift fra stortingsrepresentantene. Partienes alternative skatteopplegg står i finansinnstillingen (Innst. 2 S).</p>
-          <ElementListe liste={andres} side={8} />
-        </Seksjon>
-      </div>
-      <BegrepLinje ider={['skattesystemet', 'grunnrente', 'aga']} />
-      <KildeNote kilde={`${d.kilde} Utbytteskatt for personer bestemmes av oppjusteringsfaktoren i skatteloven og vises ikke her; se Skatteetatens satser.`} oppdatert={d.oppdatert} />
-      <p className="dempet liten-tekst"><a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noreferrer">Skatteetaten: alle satser</a> · <a href="https://lovdata.no/dokument/NL/lov/1999-03-26-14" target="_blank" rel="noreferrer">Skatteloven</a> · <a href="https://www.statsbudsjettet.no/" target="_blank" rel="noreferrer">Prop. 1 LS på statsbudsjettet.no</a></p>
+        </details>
+      </>)}
+
+      {visning === 'saker' && (<>
+        {kat !== 'alle' && (
+          <p className="liten-tekst"><strong>Gjeldende satser {a}:</strong> {felt.filter((f) => iKat(f, kat) && f.hent(y) != null).map((f) => `${f.navn} ${visVerdi(f.hent(y), f.enhet)}`).join(' · ')}</p>
+        )}
+        <div className="rutenett-2 tett">
+          <Seksjon tittel={`Regjeringens forslag og skattesaker (${regK.length})`}>
+            <ElementListe liste={regK} side={8} />
+          </Seksjon>
+          <Seksjon tittel={`Representantforslag (${andK.length})`}>
+            <ElementListe liste={andK} side={8} />
+          </Seksjon>
+        </div>
+        <p className="dempet liten-tekst">Saker fra Stortinget og regjeringen om skatt og avgift. Regjeringens forslag til neste års satser står i Prop. 1 LS. Partienes alternative skatteopplegg står i finansinnstillingen (Innst. 2 S).</p>
+      </>)}
+
+      <details className="kilde-metode"><summary>Kilde og metode</summary>
+        <BegrepLinje ider={['skattesystemet', 'grunnrente', 'aga']} />
+        <KildeNote kilde={`${d.kilde} Utbytteskatt for personer bestemmes av oppjusteringsfaktoren i skatteloven og vises ikke her.`} oppdatert={d.oppdatert} />
+        <p className="dempet liten-tekst"><a href="https://www.skatteetaten.no/satser/" target="_blank" rel="noreferrer">Skatteetaten: alle satser</a> · <a href="https://lovdata.no/dokument/NL/lov/1999-03-26-14" target="_blank" rel="noreferrer">Skatteloven</a></p>
+      </details>
     </>
   );
 }

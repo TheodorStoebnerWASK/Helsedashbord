@@ -37,6 +37,8 @@ export interface GrafSpec {
   referanselinjer?: { verdi: number; tekst: string }[];
   /** Skyggelagte perioder på kategoriaksen (f.eks. regjeringsperioder) */
   omrader?: { fra: string; til: string; tekst: string; farge?: string }[];
+  /** Ikke vis serienavn ved enden av linjene (når de ville overlappe). Legenden vises fortsatt. */
+  utenEndeEtikett?: boolean;
 }
 
 export type Datatype = 'valgresultat' | 'maling' | 'valgundersokelse' | 'panel' | 'registerdata' | 'medieanalyse' | 'egen';
@@ -128,7 +130,7 @@ export function lagEchartsOpsjon(spec: GrafSpec, bredde?: number): EChartsOption
     }
   }
   // Navn ved enden av linjene: bare når det er plass, og med nok marg til høyre så de ikke kuttes
-  const visEndeEtikett = linje && flere && spec.serier.length <= 4 && (!bredde || bredde >= 520);
+  const visEndeEtikett = linje && flere && !spec.utenEndeEtikett && spec.serier.length <= 4 && (!bredde || bredde >= 520);
   const endeBredde = Math.min(150, 14 + Math.max(...spec.serier.map((s) => s.navn.length)) * 6.4);
   return {
     animationDuration: 500,

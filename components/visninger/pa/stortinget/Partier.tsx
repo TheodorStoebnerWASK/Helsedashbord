@@ -2,8 +2,8 @@
 // Partiene: stortingsgruppene, parlamentarisk ledelse, komitéfordeling, konkrete forslag, spørsmål, voteringer og
 // aktivitet per tema. Skiller mellom partiprogram, konkrete forslag og faktiske voteringer, og lenker til Målinger,
 // Velgerne og Økonomi i stedet for å lage parallelle løsninger.
-import { useMemo } from 'react';
-import { useData, Seksjon, Stat, PersonLenke, PartiMerke, ElementListe, useUnderside } from '../../../felles';
+import { useMemo, useState } from 'react';
+import { useData, Seksjon, Stat, PersonLenke, PartiMerke, ElementListe, Segment, useUnderside } from '../../../felles';
 import { Graf } from '../../../Graf';
 import { perTema } from '@/lib/byggere';
 import type { GrafSpec } from '@/lib/graf';
@@ -49,7 +49,10 @@ function PartiListe({ apne }: { apne: (id: string) => void }) {
   const c = useData();
   const { filtrert } = c;
   const { regjering, seter, vot, parti } = useParti();
+  const { d: st } = useStortinget();
+  const [perRep, setPerRep] = useState(false);
   const partier = PARTI_REKKEFOLGE.filter((p) => seter[p]?.length);
+  const parlLeder = (p: string) => (seter[p] || []).find((m) => gruppeVerv(st?.bio[m]).some((v) => /parlamentarisk leder/i.test(v)));
   const rader = partier.map((p) => {
     const n = seter[p].length;
     const sp = filtrert.filter((e) => SPORSMAL_TYPER.includes(e.type) && parti(e.fra) === p).length;
@@ -61,11 +64,11 @@ function PartiListe({ apne }: { apne: (id: string) => void }) {
   });
   const omrade = c.filtre.kategorier.length ? c.katNavn(c.filtre.kategorier[0]) : 'Alle politikkområder';
   const sammenlign: GrafSpec = {
-    id: `parti-sammenlign-${c.filtre.kategorier.join('')}-${c.filtre.sesjon}`, tittel: 'Spørsmål og forslag per representant', undertittel: `${omrade}. Antall delt på partiets faste representanter`,
-    kilde: KILDE, datatype: 'egen', form: 'stolpe', kategorier: rader.map((r) => partiKort(r.p)), desimaler: 1,
+    id: `parti-sammenlign-${c.filtre.kategorier.join('')}-${c.filtre.sesjon}-${perRep}`, tittel: perRep ? 'Spørsmål og forslag per representant' : 'Spørsmål og forslag', undertittel: perRep ? `${omrade}. Antall delt på partiets faste representanter` : `${omrade}. Antall i valgt periode`,
+    kilde: KILDE, datatype: 'egen', form: 'stolpe', kategorier: rader.map((r) => partiKort(r.p)), desimaler: perRep ? 1 : 0,
     serier: [
-      { navn: 'Spørsmål per representant', farge: '#2F86B8', data: rader.map((r) => Math.round(r.spPer * 10) / 10) },
-      { navn: 'Representantforslag per representant', farge: '#E5402A', data: rader.map((r) => Math.round(r.rfPer * 100) / 100) },
+      { navn: perRep ? 'Spørsmål per representant' : 'Spørsmål', farge: '#2F86B8', data: rader.map((r) => (perRep ? Math.round(r.spPer * 10) / 10 : r.sp)) },
+      { navn: perRep ? 'Representantforslag per representant' : 'Representantforslag', farge: '#E5402A', data: rader.map((r) => (perRep ? Math.round(r.rfPer * 100) / 100 : r.rf)) },
     ],
     merknad: 'Dokumentert aktivitet, ikke gjennomslag. Regjeringspartier stiller sjelden spørsmål og forslag til egen regjering.',
   };
@@ -82,19 +85,21 @@ function PartiListe({ apne }: { apne: (id: string) => void }) {
           <button key={r.p} className="komite-kort parti-kort" style={{ ['--pf' as string]: partiFarge(r.p) }} onClick={() => apne(r.p)}>
             <span className="parti-kort-hode"><PartiMerke parti={r.p} /> <strong>{PARTIER[r.p].navn}</strong></span>
             <span className="parti-kort-tall">{r.n} <small>representanter</small></span>
-            <span className="dempet liten-tekst">{regjering.has(r.p) ? 'Regjeringsparti' : 'Opposisjon'} · {r.sp} spørsmål · {r.rf} forslag</span>
+            <span className={`parti-status${regjering.has(r.p) ? ' regjering' : ''}`}>{regjering.has(r.p) ? 'Regjeringsparti' : 'Opposisjon'}</span>
+            <span className="liten-tekst parti-leder">{parlLeder(r.p) ? <>Parl. leder: {c.data.personer[parlLeder(r.p)!]?.navn}</> : <span className="dempet">Parl. leder ikke registrert</span>}</span>
+            <span className="komite-kort-tall"><span><b>{r.sp}</b> spørsmål</span><span><b>{r.rf}</b> forslag</span></span>
           </button>
         ))}
       </div>
       <Seksjon tittel={`Sammenlign partiene: ${omrade.toLowerCase()}`}>
-        <p className="dempet liten-tekst">Velg politikkområde øverst for å sammenligne partienes dokumenterte politikk på et saksområde. Tabellen skiller mellom konkrete forslag (representantforslag), kontroll av regjeringen (spørsmål) og faktiske voteringer.</p>
+        <Segment etikett="Vis" verdi={perRep ? 'per' : 'antall'} sett={(v) => setPerRep(v === 'per')} valg={[{ id: 'antall', navn: 'Antall' }, { id: 'per', navn: 'Per representant' }]} />
         <div className="tabell-rull">
           <table className="pa-tabell">
-            <thead><tr><th style={{ textAlign: 'left' }}>Parti</th><th>Representanter</th><th>Representantforslag</th><th>Spørsmål</th><th>Voteringer</th><th>Stemte for</th><th>Med flertallet</th></tr></thead>
+            <thead><tr><th style={{ textAlign: 'left' }}>Parti</th><th>Representanter</th><th>Representantforslag{perRep ? ' per repr.' : ''}</th><th>Spørsmål{perRep ? ' per repr.' : ''}</th><th>Voteringer</th><th>Stemte for</th><th>Med flertallet</th></tr></thead>
             <tbody>{rader.map((r) => (
               <tr key={r.p}>
                 <td style={{ textAlign: 'left' }}><button className="lenkeknapp" onClick={() => apne(r.p)}><i className="prikk" style={{ background: partiFarge(r.p) }} /> {PARTIER[r.p].navn}</button>{regjering.has(r.p) ? <span className="dempet"> (regjering)</span> : null}</td>
-                <td>{r.n}</td><td>{r.rf}</td><td>{r.sp}</td><td>{r.antV}</td>
+                <td>{r.n}</td><td>{perRep ? r.rfPer.toLocaleString('nb-NO', { maximumFractionDigits: 2 }) : r.rf}</td><td>{perRep ? r.spPer.toLocaleString('nb-NO', { maximumFractionDigits: 1 }) : r.sp}</td><td>{r.antV}</td>
                 <td>{r.forAndel == null ? '–' : `${Math.round(r.forAndel * 100)} %`}</td><td>{r.flertall == null ? '–' : `${Math.round(r.flertall * 100)} %`}</td>
               </tr>
             ))}</tbody>

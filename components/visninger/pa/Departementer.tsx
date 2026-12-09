@@ -308,7 +308,7 @@ function DepBudsjett({ dep, b, budsjett }: { dep: Dep; b?: Budsjett['departement
   const historikk: GrafSpec | null = useMemo(() => {
     if (!bp || !kode) return null;
     const aar = [...new Set([...bp.forslagAar.map(String), ...Object.keys(bp.props)])].sort();
-    const sum = (a: string, k: number) => { let s = 0, har = false; for (const p of Object.values(bp.poster)) if (p.d === kode) { const v = p.v[a]?.[k]; if (v != null) { s += v; har = true; } } return har ? Math.round(s / 1e5) / 10 : null; };
+    const sum = (a: string, k: number) => { let s = 0, har = false; for (const p of Object.values(bp.poster)) if (p.d === kode && Number(p.k) < 3000 && !p.x) { const v = p.v[a]?.[k]; if (v != null) { s += v; har = true; } } return har ? Math.round(s / 1e5) / 10 : null; };
     const forslag = aar.map((a) => sum(a, 0));
     const regnskap = aar.map((a) => (Number(a) <= bp.sisteRegnskap ? sum(a, 4) : null));
     if (forslag.filter((x) => x != null).length < 2) return null;

@@ -1823,3 +1823,84 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .ansvar-rutenett { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); align-items: start; margin-bottom: var(--space-4); }
 .element.reg-pub.vesentlig { box-shadow: inset 3px 0 0 var(--wa-blue-pale); }
 .reg-h-tittel > span, .reg-h-tittel > a { display: block; }
+
+/* ---------- PA › Stortinget: komiteer og partier ---------- */
+.parti-rutenett { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-bottom: var(--space-6); }
+@media (min-width: 1100px) { .parti-rutenett { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.parti-kort { gap: 6px; }
+.parti-kort-tall { font-size: 26px !important; }
+.parti-status { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--text-muted); }
+.parti-status.regjering { color: var(--text-primary); font-weight: 700; }
+.parti-leder { color: var(--text-secondary); min-height: 1.6em; }
+.komite-rutenett { align-items: stretch; }
+.komite-kort { height: 100%; justify-content: flex-start; }
+.komite-kort-navn { min-height: 2.6em; line-height: 1.3; }
+.komite-kort .partifordeling { display: flex; width: 100%; height: 18px; border-radius: 2px; overflow: hidden; }
+.komite-kort .partistolpe { color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; }
+.komite-kort-tall { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font: var(--type-caption); color: var(--text-secondary); margin-top: auto; }
+.komite-kort-tall b { color: var(--text-primary); font-weight: 700; }
+.komite-ansvar { margin: -8px 0 var(--space-4); font: var(--type-body-sm); }
+.pa-to-kolonner.like { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: var(--space-5); }
+@media (max-width: 900px) { .pa-to-kolonner.like { grid-template-columns: 1fr; } }
+.komite-sammensetning { margin-bottom: var(--space-5); }
+.komite-topp { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: var(--space-5); align-items: center; margin: var(--space-3) 0 var(--space-4); }
+@media (max-width: 800px) { .komite-topp { grid-template-columns: 1fr; } }
+.komite-ledelse { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.medlem-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2); }
+@media (min-width: 1100px) { .medlem-rutenett { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.medlem-kort { display: flex; gap: 10px; align-items: flex-start; text-align: left; background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 8px; font: inherit; color: inherit; cursor: pointer; min-width: 0; }
+.medlem-kort:hover { border-color: var(--border-strong); }
+.medlem-kort.stor { padding: 12px; background: var(--surface-sunken); }
+.medlem-kort .portrett { flex: none; object-fit: cover; border-radius: var(--radius-sm); }
+.medlem-tekst { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.medlem-tekst strong { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.medlem-kort.stor .medlem-tekst strong { font-size: 16px; }
+.medlem-meta { display: flex; gap: 6px; align-items: center; font: var(--type-caption); }
+.medlem-meta .parti-logo { height: 16px; }
+.medlem-gruppe { margin-top: var(--space-3); }
+.medlem-gruppe h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; }
+.medlem-gruppe h4 .parti-logo { height: 16px; }
+.rutenett-2.tett { gap: var(--space-4); margin-bottom: var(--space-4); }
+
+/* PA › Økonomi: sammendrag */
+.okonomi-nokkel-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.okonomi-nokkel { display: flex; flex-direction: column; gap: 2px; background: var(--surface-card); border: 1px solid var(--border-hairline); padding: var(--space-3) var(--space-4); color: inherit; text-decoration: none; min-width: 0; }
+.okonomi-nokkel:hover { border-color: var(--wa-blue, #2F86B8); }
+.okonomi-nokkel-rad .okonomi-kort-tittel { font-size: 0.72rem; }
+.okonomi-nokkel-linje { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.okonomi-nokkel-tall { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.2; color: var(--wa-blue-deep); }
+.okonomi-nokkel-endring { font: var(--type-body-sm); color: var(--text-secondary); }
+.okonomi-prognose td:first-child { white-space: nowrap; }
+.okonomi-budsjett-andre { margin: var(--space-2) 0; padding-left: 1.1rem; }
+
+/* PA › Økonomi: budsjettprosessen */
+.budsjett-tidslinje { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: var(--space-3) 0 var(--space-5); padding-bottom: 18px; }
+.budsjett-fase { background: var(--surface-sunken, #eef2f5); border-top: 3px solid var(--border-hairline); padding: 6px 8px; font: var(--type-body-sm); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.budsjett-fase strong { font: var(--type-label); text-transform: uppercase; color: var(--text-secondary); }
+.budsjett-fase span { overflow-wrap: anywhere; }
+.budsjett-fase.aktiv { border-top-color: var(--wa-blue, #2F86B8); background: color-mix(in srgb, var(--wa-blue, #2F86B8) 10%, transparent); }
+.budsjett-idag { position: absolute; top: -4px; bottom: 0; width: 2px; background: #C8102E; }
+.budsjett-idag span { position: absolute; top: -16px; left: 4px; font-size: 0.7rem; color: #C8102E; white-space: nowrap; }
+.budsjett-merke { position: absolute; bottom: 4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--wa-blue-deep, #1d4f73); }
+@media (max-width: 700px) { .budsjett-tidslinje { grid-template-columns: 1fr; } .budsjett-fase { grid-column: auto !important; } .budsjett-idag, .budsjett-merke { display: none; } }
+.budsjett-poster th button.sorter { font: inherit; color: inherit; font-weight: 600; }
+.budsjett-poster tr.valgt td { background: color-mix(in srgb, var(--wa-blue, #2F86B8) 8%, transparent); }
+.prio-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.prio-filter .chips { margin: 0; }
+.prio-filter-knapper { font: var(--type-body-sm); white-space: nowrap; }
+.kilde-metode { margin-top: var(--space-4); font: var(--type-body-sm); }
+.kilde-metode > summary { cursor: pointer; color: var(--text-secondary); }
+.pa-undertittel { font: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--text-secondary); margin: var(--space-6) 0 var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-hairline); }
+.seksjon-hode .pa-undertittel { margin: 0; padding: 0; border: 0; }
+.bransje-tabell tr.klikkbar { cursor: pointer; }
+.bransje-tabell tr.klikkbar:hover td { background: color-mix(in srgb, var(--wa-blue, #2F86B8) 6%, transparent); }
+.bransje-ansvar p { margin: 0 0 var(--space-1); font: var(--type-body-sm); }
+.pa-tabell td .lenkeknapp { text-transform: none; letter-spacing: normal; font: inherit; }
+.okonomi-nokkel-tall { font-size: 1.35rem; white-space: nowrap; }
+.okonomi-nokkel-linje svg { flex-shrink: 1; min-width: 0; }
+.okonomi-liste { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.okonomi-liste li { font: var(--type-body-sm); padding: 4px 0; border-bottom: 1px solid var(--border-hairline); }
+.komite-mandater { min-width: 0; }
+.partifordeling.stor { display: flex; width: 100%; height: 26px; border-radius: 2px; overflow: hidden; gap: 1px; }
+.partifordeling.stor .partistolpe { color: #fff; font: var(--type-body-sm); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.komite-mandat-liste { list-style: none; padding: 0; margin: var(--space-3) 0 var(--space-2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px var(--space-3); font: var(--type-body-sm); }

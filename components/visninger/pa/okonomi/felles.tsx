@@ -1,7 +1,7 @@
 'use client';
 // Felles datalag og byggeklosser for Økonomi-fanen: typer for budsjettpostene (DFØ), nøkkeltallene (SSB, Eurostat),
 // skattesatsene (Lovdata), tidsgrafer med periodevalg og prognosemarkering, og klikkbare begreper.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/sektor';
 import { Segment } from '../../../felles';
 import { Graf } from '../../../Graf';
@@ -108,16 +108,22 @@ export function regjeringerAar(aar: string[]) {
 export const regjeringForBudsjett = (a: number) => H.regjeringer.find((r) => r.fra <= `${a - 1}-10-08` && (!r.til || r.til > `${a - 1}-10-08`));
 
 // ---------- Tidsgraf ----------
-type Periode = '2' | '5' | '10' | '20' | 'alle';
-const PERIODER: { id: Periode; navn: string }[] = [{ id: '2', navn: '2 år' }, { id: '5', navn: '5 år' }, { id: '10', navn: '10 år' }, { id: '20', navn: '20 år' }, { id: 'alle', navn: 'Alt' }];
+export type Periode = '2' | '5' | '10' | '20' | 'alle';
+export const PERIODER: { id: Periode; navn: string }[] = [{ id: '2', navn: '2 år' }, { id: '5', navn: '5 år' }, { id: '10', navn: '10 år' }, { id: '20', navn: '20 år' }, { id: 'alle', navn: 'Alt' }];
 export interface Linje { navn: string; farge?: string; serie: Punkt[] }
 /** Linje- eller stolpegraf med felles tidsakse, periodevalg og (valgfritt) skyggelagt prognoseperiode. Manglende tall vises aldri som 0. */
-export function TidsGraf({ id, tittel, undertittel, kilde, linjer, enhet, stolpe, standard = '10', prognoseFra, datatype = 'registerdata', merknad, desimaler, begreper, hoyde = 340, uten = false, referanselinjer }: {
+/** Felles periodevalg for alle TidsGraf-er under en side (null: hver graf bruker sin standard). */
+export const FellesPeriode = createContext<Periode | null>(null);
+export function TidsGraf({ id, tittel, undertittel, kilde, linjer, enhet, stolpe, standard = '10', prognoseFra, datatype = 'registerdata', merknad, desimaler, begreper, hoyde = 340, uten = false, referanselinjer, periode: styrt }: {
   id: string; tittel: string; undertittel?: string; kilde: string; linjer: Linje[]; enhet?: string; stolpe?: boolean; standard?: Periode;
   prognoseFra?: string; datatype?: Datatype; merknad?: string; desimaler?: number; begreper?: string[]; hoyde?: number; uten?: boolean;
   referanselinjer?: { verdi: number; tekst: string }[];
+  /** Felles periodevalg styrt utenfra: grafen viser da ikke sitt eget. */
+  periode?: Periode;
 }) {
-  const [periode, setPeriode] = useState<Periode>(standard);
+  const [periodeLokal, setPeriode] = useState<Periode>(standard);
+  const felles = useContext(FellesPeriode);
+  const periode = styrt ?? felles ?? periodeLokal;
   const spec: GrafSpec = useMemo(() => {
     const iAar = new Date().getFullYear();
     const fra = periode === 'alle' ? '0000' : String(iAar - Number(periode));
@@ -137,7 +143,7 @@ export function TidsGraf({ id, tittel, undertittel, kilde, linjer, enhet, stolpe
   if (!linjer.some((l) => l.serie.length)) return uten ? null : <p className="tomt">Ingen tall for «{tittel}» ennå.</p>;
   return (
     <div className="okonomi-graf">
-      <div className="graf-periode"><Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={PERIODER} /></div>
+      {!styrt && !felles && <div className="graf-periode"><Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={PERIODER} /></div>}
       <Graf spec={spec} hoyde={hoyde} />
       {begreper?.length ? <BegrepLinje ider={begreper} /> : null}
     </div>
@@ -165,7 +171,7 @@ export function Begrep({ id, children }: { id: string; children?: React.ReactNod
         <span className="begrep-boble" role="dialog" aria-label={b.navn}>
           <strong>{b.navn}</strong>
           <span>{b.kort}</span>
-          {b.tema && <a href="#okonomi/begreper" onClick={() => { try { sessionStorage.setItem('begrep', b.id); } catch { /* privat modus */ } setApen(false); window.dispatchEvent(new CustomEvent('vis-begrep', { detail: b.id })); }}>Les mer under Begreper</a>}
+
         </span>
       )}
     </span>

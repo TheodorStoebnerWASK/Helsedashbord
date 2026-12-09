@@ -3,7 +3,7 @@
 // som vekst og som andel av de sammenlignbare utgiftene, med regjeringsperiodene langs tidsaksen. Endringer som trolig er
 // tekniske omlegginger, flagges i stedet for å tilskrives regjeringen.
 import { useMemo, useState } from 'react';
-import { Segment, Chips, Seksjon } from '../../../felles';
+import { Segment, Chips, Seksjon, Stat } from '../../../felles';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
 import { useBudsjettposter, useNokkel, VERSJONER, FARGER, regjeringerAar, regjeringForBudsjett, BegrepLinje, KildeNote, fmt, pst, type BFil, type Versjon } from './felles';
@@ -87,15 +87,26 @@ function Innhold({ f, idx }: { f: BFil; idx: Record<string, number> | null }) {
     return ut;
   }, [f, aar, versjon, valgte, perAar]);
 
+  const sisteA = aar[aar.length - 1]; const forA = String(Number(sisteA) - 1);
+  const tS = perAar[sisteA]?.t ?? null; const tF = perAar[forA]?.t ?? null;
+  const realS = tS && tF && idx?.[sisteA] && idx?.[forA] ? ((tS / tF) / (idx[sisteA] / idx[forA]) - 1) * 100 : null;
+  const storst = Object.entries(perAar[sisteA]?.g || {}).sort((a, b) => b[1] - a[1])[0];
   return (
     <>
-      <Chips valg={OMRADER.map((o) => ({ id: o.id, navn: o.navn }))} valgt={valgte} sett={setValgte} farge={(id) => FARGER[valgte.indexOf(id) % FARGER.length] || "#7D7A74"} />
+      <div className="stats kompakt">
+        <Stat tall={tS != null ? `${fmt(tS / 1e6, 0)} mrd.` : '–'} etikett={`sammenlignbare utgifter ${sisteA}`} hint={vNavn.toLowerCase()} />
+        <Stat tall={pst(realS)} etikett={`reell vekst ${sisteA}`} hint={`mot ${forA}, deflatert med KPI`} />
+        <Stat tall={storst ? OMRADER.find((o) => o.id === storst[0])?.navn || '–' : '–'} etikett="største område" hint={storst && tS ? `${fmt((storst[1] / tS) * 100)} % av utgiftene` : ''} />
+      </div>
+      <div className="prio-filter">
+        <Chips valg={OMRADER.map((o) => ({ id: o.id, navn: o.navn }))} valgt={valgte} sett={setValgte} farge={(id) => FARGER[valgte.indexOf(id) % FARGER.length] || "#7D7A74"} />
+        <span className="prio-filter-knapper"><button className="lenkeknapp" onClick={() => setValgte(OMRADER.map((o) => o.id))}>Velg alle</button> · <button className="lenkeknapp" onClick={() => setValgte([])}>Nullstill</button></span>
+      </div>
       <div className="lokale-filtre">
         <Segment etikett="Vis" verdi={maal} sett={setMaal} valg={MAAL} />
         <Segment etikett="Versjon" verdi={versjon} sett={setVersjon} valg={[{ id: 'forslag', navn: 'Forslag' }, { id: 'saldert', navn: 'Saldert' }, { id: 'endelig', navn: 'Endelig' }, { id: 'regnskap', navn: 'Regnskap' }]} />
       </div>
       {valgte.length ? <Graf spec={graf} hoyde={420} /> : <p className="tomt">Velg minst ett politikkområde.</p>}
-      <BegrepLinje ider={['programomrade', 'realvekst', 'sammenlignbar', 'omlegging', 'saldert']} />
       {regGraf && valgte.length > 0 && <Graf spec={regGraf} hoyde={380} />}
       <Seksjon tittel="Siste seks år i tall">
         <div className="tabell-rull">
@@ -109,13 +120,22 @@ function Innhold({ f, idx }: { f: BFil; idx: Record<string, number> | null }) {
         </div>
         <p className="dempet liten-tekst">Milliarder kroner, løpende priser, {vNavn.toLowerCase()}. {OMRADER.filter((o) => o.merknad).map((o) => `${o.navn}: ${o.merknad}`).join(' ')}</p>
       </Seksjon>
-      <Seksjon tittel="Mulige tekniske omlegginger">
+      <Seksjon tittel="Tekniske omlegginger">
         {omlegginger.length ? (
           <ul className="enkel-liste">{omlegginger.map((x, i) => <li key={i}><strong>{x.aar}, {OMRADER.find((o) => o.id === x.omr)!.navn}:</strong> {fmt(x.omlagt / 1e6)} mrd. av endringen på {fmt(x.diff / 1e6)} mrd. ligger på poster som ser ut til å være flyttet ({pst((x.omlagt / (x.diff || 1)) * 100, 0)} av endringen). Les endringen dette året med forsiktighet.</li>)}</ul>
         ) : <p className="dempet">Ingen store omlegginger funnet for de valgte områdene.</p>}
-        <p className="dempet liten-tekst">Vurderingen er automatisk: en post regnes som mulig omlegging når en annen post i samme departement eller kapittel endres med nesten samme beløp i motsatt retning. Større omorganiseringer, som når oppgaver flyttes mellom forvaltningsnivåer, fanges ikke alltid opp. DFØ fører historikken på dagens departementsstruktur, så departementsnavnene er sammenlignbare over tid.</p>
       </Seksjon>
-      <KildeNote kilde={`${f.kilde} ${f.avgrensning}`} oppdatert={f.oppdatert} />
+      <details className="kilde-metode">
+        <summary>Kilde og metode</summary>
+        <ul className="enkel-liste liten-tekst">
+          <li>Politikkområdene er programområder i statsbudsjettet (DFØ). DFØ fører historikken på dagens departementsstruktur.</li>
+          <li>Faste priser og reell vekst: deflatert med KPI (SSB tabell 12880, egen beregning). KPI for {aar.filter((a) => Number(a) >= new Date().getFullYear()).join(', ') || 'inneværende år'} er SSBs prognose. Finansdepartementet bruker egne prisanslag, så tallene avviker noe fra Gul bok.</li>
+          <li>Snitt per regjering: aritmetisk snitt av årlig reell vekst i budsjettårene regjeringen la fram forslaget for. Det første året sammenlignes med budsjettet forrige regjering fikk vedtatt, og Stortinget endrer forslagene.</li>
+          <li>Mulig omlegging: en annen post i samme departement eller kapittel endres med nesten samme beløp i motsatt retning. Større omorganiseringer fanges ikke alltid opp.</li>
+        </ul>
+        <BegrepLinje ider={['programomrade', 'realvekst', 'sammenlignbar', 'omlegging', 'saldert']} />
+        <KildeNote kilde={`${f.kilde} ${f.avgrensning}`} oppdatert={f.oppdatert} />
+      </details>
     </>
   );
 }

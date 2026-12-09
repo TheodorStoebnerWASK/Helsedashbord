@@ -3,7 +3,13 @@
 import { K, type BFil, type BPost, type NokkelFil, type Versjon } from './felles';
 
 export const postNr = (id: string) => `${Number(id.slice(0, 4))}.${id.slice(4)}`;
-export const verdi = (p: BPost, aar: string | number, v: Versjon) => p.v[String(aar)]?.[K[v]] ?? null;
+/** Beløp for posten. DFØ fører inntekter (kap. 3000 og over) med negativt fortegn, mens Gul bok-forslaget har dem positive:
+ *  inntektene snus derfor til positive tall i alle versjoner, så versjonene kan sammenlignes. */
+export const verdi = (p: BPost, aar: string | number, v: Versjon) => {
+  const x = p.v[String(aar)]?.[K[v]];
+  if (x == null) return null;
+  return v !== 'forslag' && Number(p.k || 0) >= 3000 ? -x : x;
+};
 export const postNavn = (id: string, p: BPost) => `${postNr(id)} ${p.kn || ''}${p.n ? `: ${p.n}` : ''}`;
 
 /** Postene som er med i en beregning: sammenlignbare utgifter, alle utgifter eller inntekter. */
