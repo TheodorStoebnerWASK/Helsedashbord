@@ -378,7 +378,7 @@ export function Pitch({ salg = false }: { salg?: boolean } = {}) {
           </button>
         ))}
       </div>
-      <Seksjon tittel={`${filter === 'selskaper' ? 'Alle selskaper' : salg ? 'Pitchliste' : 'Pitch'} (${rader.length})`} hoyre={salg ? <KildeMerke /> : undefined}>
+      <Seksjon tittel={`${filter === 'selskaper' ? 'Alle selskaper' : salg ? 'Salgsoppfølging' : 'Pitch'} (${rader.length})`} hoyre={salg ? <KildeMerke /> : undefined}>
         <div className="pitch-verktoy">
           <div className="pitch-legg-til">
             <form className="legg-til-rad" onSubmit={(e) => { e.preventDefault(); leggTil(); }}>
