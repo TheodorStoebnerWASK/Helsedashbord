@@ -1571,3 +1571,13 @@ details.laer[open] > summary::before { content: '−'; }
 .register .kontakt-celle > span { margin-right: 8px; }
 .register tr.apen td { background: var(--surface-subtle, #EEF4F8); }
 .register tr.kontakt-utvidet td { background: #F4F8FB; padding: 12px 16px; cursor: default; }
+/* Politikk › Regjeringen: skifter og statsrådrekke */
+.helse .skifte-liste { list-style: none; padding: 0; margin: 0; }
+.helse .skifte-liste li { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 8px 0 8px 12px; border-left: 3px solid #B4502D; border-bottom: 1px solid var(--border-subtle); }
+.helse .skifte-dato { font-weight: 600; color: var(--text-secondary); }
+.helse .minister-post { margin-bottom: var(--space-4); }
+.helse .minister-rekke { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.helse .minister-rekke li { display: flex; gap: 10px; align-items: center; min-width: 240px; }
+.helse .minister-rekke li + li::before { content: '→'; color: var(--text-muted); margin-right: 4px; }
+.helse .portrett-tom.liten { width: 44px; height: 55px; background: var(--border-subtle); display: inline-block; }
+@media (max-width: 640px) { .helse .skifte-liste li { grid-template-columns: 1fr; gap: 2px; } }

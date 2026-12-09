@@ -103,7 +103,7 @@ export function Salgsforside() {
 
       <div className="rutenett-2 oversikt-rad">
         <Seksjon tittel={`${helse ? 'Kommende møter' : 'Møter fremover'} (${kommende.length})`} hoyre={<span className="seksjon-handlinger">{helse && <button className="knapp liten" onClick={() => registrer('mote')}>+ Nytt møte</button>}<a className="lenkeknapp" href="#kunder/moter">Alle møter →</a></span>}>
-          <MoteListe liste={kommende.slice(0, visKommende)} tomt="Ingen møter booket fremover. Legg inn møter under Kunder og salg › Møter." />
+          <MoteListe liste={kommende.slice(0, visKommende)} tomt="Ingen møter booket fremover. Legg inn møter under Kunder og salg › Møteoversikt." />
           <FlereFaerre antall={kommende.length} vist={visKommende} sett={setVisKommende} />
         </Seksjon>
         <Seksjon tittel={`Avholdte møter (${avholdte.length})`} hoyre={<span className="dempet liten-tekst">Nyeste først</span>}>

@@ -68,6 +68,27 @@ export function lederskifter(verv: KomiteVerv[]) {
 export const partiI = (data: Data, id: string, periodeId?: string) => (periodeId && data.partiPer?.[id]?.[periodeId]) || data.personer[id]?.parti;
 
 /** Statsrådene som svarte på helsespørsmål i perioden, med tittel og tidsrom (fra svarene, ikke en offisiell liste). */
+/** Statsrådene i Helse- og omsorgsdepartementet per post, i rekkefølge, ut fra hvem som svarte på helsespørsmålene.
+ *  «helseministeren» og «helse- og omsorgsministeren» er samme post (tittelen ble endret 2018 til 2020). */
+export type MinisterPost = { post: string; innehavere: { id: string; navn: string; fra: string; til: string; antall: number; titler: { t: string; fra: string; til: string }[] }[] };
+const POSTER = [
+  { post: 'Helse- og omsorgsminister', rx: /^helse(- og omsorgs)?ministeren$/i },
+  { post: 'Eldre- og folkehelseminister', rx: /^eldre- og folkehelseministeren$/i },
+];
+export function ministerRekke(data: Data, p: Periode): MinisterPost[] {
+  return POSTER.map(({ post, rx }) => {
+    const m = new Map<string, MinisterPost['innehavere'][number]>();
+    for (const s of data.statsrader || []) {
+      if (!rx.test(s.tittel) || !s.fra || s.til < p.start || (p.slutt && s.fra >= p.slutt)) continue;
+      const x = m.get(s.id) || { id: s.id, navn: s.navn, fra: s.fra, til: s.til, antall: 0, titler: [] };
+      if (s.fra < x.fra) x.fra = s.fra; if (s.til > x.til) x.til = s.til;
+      x.antall += s.antall; x.titler.push({ t: s.tittel.replace(/en$/, ''), fra: s.fra, til: s.til });
+      m.set(s.id, x);
+    }
+    return { post, innehavere: [...m.values()].sort((a, b) => a.fra.localeCompare(b.fra)) };
+  }).filter((x) => x.innehavere.length);
+}
+
 export function statsraderI(data: Data, p: Periode) {
   return (data.statsrader || []).filter((s) => s.til >= p.start && (!p.slutt || s.fra < p.slutt)).sort((a, b) => b.antall - a.antall || (a.fra || '').localeCompare(b.fra || ''));
 }

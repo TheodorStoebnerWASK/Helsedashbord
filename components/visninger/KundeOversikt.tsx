@@ -369,7 +369,7 @@ export function KundeMoter() {
           slett={(m) => lagre(m.nokkel!, { slettMote: m.id })}
           tomt={`Ingen møter ${PERIODER.find((p) => p.id === periode)!.navn.toLowerCase()}${person ? ` for ${person}` : ''}. Legg inn møter med «Nytt møte».`}
         />
-        {ks && <p className="dempet liten-tekst">Hvert møte hører til ett selskap og vises også i selskapsprofilen under Selskaper. Et nytt møte oppdaterer Salgsoppfølging: selskapet blir prospekt hvis det ikke har status, fasen blir «Møte avtalt» (eller «Møte avholdt» for møter som alt er holdt), og datoen og ansvarlig fylles inn.</p>}
+        {ks && <p className="dempet liten-tekst">Hvert møte hører til ett selskap og vises også i selskapsprofilen under Selskaper. Et nytt møte oppdaterer pitchlisten: selskapet blir prospekt hvis det ikke har status, fasen blir «Møte avtalt» (eller «Møte avholdt» for møter som alt er holdt), og datoen og ansvarlig fylles inn.</p>}
       </Seksjon>
     </>
   );

@@ -149,7 +149,7 @@ export function KsOversikt() {
             </ul>
           )}
           {behov.length > antBehov && <button className="lenkeknapp" onClick={() => setAntBehov(antBehov + 20)}>Vis {Math.min(20, behov.length - antBehov)} til</button>}
-          <p className="dempet liten-tekst">Bygger på fase, siste kontakt, avtalt møte, møtene og ansvarlig slik teamet har registrert dem. Oppdater i <a href="#kunder/pitch">Salgsoppfølging</a>.</p>
+          <p className="dempet liten-tekst">Bygger på fase, siste kontakt, avtalt møte, møtene og ansvarlig slik teamet har registrert dem. Oppdater i <a href="#kunder/pitch">Pitchliste</a>.</p>
         </Seksjon>
 
         <div>
@@ -302,7 +302,7 @@ function SelskapProfil({ s, marked, tilbake }: { s: Selskap & { egenSektor?: str
           <p className="kunde-lenker">
             {!s.nokkel.startsWith('egen-') && <a className="knapp" href={`/rapport?selskap=${s.nokkel}`} target="_blank" rel="noreferrer">Selskapsrapport (PDF)</a>}
             {!s.nokkel.startsWith('egen-') && <button className="navnlenke" onClick={() => apneKundekort(s.nokkel)}>Markedsprofil</button>}
-            <a href="#kunder/pitch">Salgsoppfølging</a>
+            <a href="#kunder/pitch">Pitchliste</a>
           </p>
         </div>
       </div>

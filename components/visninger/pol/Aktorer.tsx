@@ -7,9 +7,9 @@ import { HodLedelse } from '../../HodLedelse';
 import { Etater } from '../Etater';
 import { useLat } from '../Innspill';
 import { api } from '@/lib/sektor';
-import { datoKort } from '@/lib/analyse';
+import { dagerSiden, datoKort } from '@/lib/analyse';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
-import { komiteIPeriode, komiteVed, lederskifter, partiI, periodeAv, sesjonerI, statsraderI, iDag } from '@/lib/politikk';
+import { komiteIPeriode, komiteVed, lederskifter, partiI, periodeAv, sesjonerI, ministerRekke, plussMnd, iDag } from '@/lib/politikk';
 import type { Element, InnspillData } from '@/lib/types';
 import { SPORSMAL_TYPER } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
@@ -121,26 +121,60 @@ function Stortinget({ periode }: { periode: string }) {
 function Regjering({ periode }: { periode: string }) {
   const { data } = useData();
   const p = periodeAv(data, periode)!;
-  const sr = statsraderI(data, p);
+  const poster = ministerRekke(data, p);
+  const mnd = (d: string) => new Date(d).toLocaleDateString('nb-NO', { month: 'long', year: 'numeric' });
+  // Skifter i perioden: nye statsråder (første svar) og, for dagens regjering, når statssekretærer og rådgivere tiltrådte
+  const skifter: { dato: string; tekst: string; omtrentlig?: boolean }[] = [];
+  for (const { post, innehavere } of poster) {
+    innehavere.forEach((x, i) => {
+      if (i > 0) skifter.push({ dato: x.fra, tekst: `Statsrådskifte, ${post.toLowerCase()}: ${innehavere[i - 1].navn} → ${x.navn}`, omtrentlig: true });
+      else if (x.fra > plussMnd(p.start, 3)) skifter.push({ dato: x.fra, tekst: `Ny statsrådpost i departementet: ${post.toLowerCase()} (${x.navn})`, omtrentlig: true });
+      // Samme person med ny tittel (Bent Høie var «helseminister» mens departementet hadde to statsråder)
+      if (x.titler.length > 1) for (const t of [...x.titler].sort((a, b) => a.fra.localeCompare(b.fra)).slice(1)) {
+        if (t.fra >= p.start) skifter.push({ dato: t.fra, tekst: `Tittelendring: ${x.navn} svarer som ${t.t}`, omtrentlig: true });
+      }
+    });
+    // En post som slutter å svare lenge før perioden er over (f.eks. eldre- og folkehelseministeren i januar 2020)
+    const siste = innehavere[innehavere.length - 1];
+    const periodeSlutt = p.slutt || iDag();
+    if (siste.til < plussMnd(periodeSlutt, -3)) skifter.push({ dato: siste.til, tekst: `Siste svar fra ${post.toLowerCase()}en (${siste.navn}). Ingen svar fra denne posten senere i perioden.`, omtrentlig: true });
+  }
+  if (p.pagar) for (const h of data.hod?.personer || []) if (h.fra && h.fra >= p.start) skifter.push({ dato: h.fra, tekst: `${h.navn} tiltrådte som ${h.rolle.toLowerCase()}` });
+  skifter.sort((a, b) => b.dato.localeCompare(a.dato));
   return (
     <>
       {p.pagar && <HodLedelse />}
-      <Seksjon tittel={`Statsråder som har svart på helsespørsmål i ${p.navn}`}>
-        {sr.length === 0 ? <p className="tomt">Ikke hentet ennå. Statsrådene leses ut av svarene på spørsmålene ved neste oppdatering.</p> : (
-          <ul className="statsrad-liste">
-            {sr.map((s) => (
-              <li key={`${s.id}-${s.tittel}`}>
-                {data.personer[s.id] && <Portrett id={s.id} str={44} />}
-                <span><b>{s.navn}</b> {data.personer[s.id] && <PartiMerke parti={data.personer[s.id].parti} />}<br />
-                  <span className="dempet liten-tekst">{s.tittel.charAt(0).toUpperCase() + s.tittel.slice(1)} · svarte fra {datoKort(s.fra)} til {datoKort(s.til)} · {s.antall} svar</span></span>
-              </li>
+      <Seksjon tittel={`Skifter i departementets ledelse ${p.navn}`}>
+        {skifter.length === 0 ? <p className="tomt">Ingen skifter registrert i perioden.</p> : (
+          <ul className="skifte-liste">
+            {skifter.map((x, i) => (
+              <li key={i}><span className="skifte-dato">{x.omtrentlig ? mnd(x.dato) : datoKort(x.dato)}</span><span>{x.tekst}</span></li>
             ))}
           </ul>
         )}
-        <p className="dempet liten-tekst">
-          Hvem som var statsråd når, leses ut av hvem som svarte på helsespørsmålene (Stortinget). Datoene er første og siste svar, ikke tiltredelse og avgang. {!p.pagar && 'Statssekretærer og politiske rådgivere finnes bare for dagens regjering; en full historisk oversikt over regjeringen er ikke tilgjengelig i dataene vi henter.'}
-        </p>
       </Seksjon>
+      {(!p.pagar || poster.some((x) => x.innehavere.length > 1)) && (
+        <Seksjon tittel={`Statsråder i Helse- og omsorgsdepartementet ${p.navn}`}>
+          {poster.length === 0 ? <p className="tomt">Ikke hentet ennå.</p> : poster.map(({ post, innehavere }) => (
+            <div key={post} className="minister-post">
+              <h4 className="eyebrow">{post}</h4>
+              <ol className="minister-rekke">
+                {innehavere.map((x) => (
+                  <li key={x.id}>
+                    {data.personer[x.id] ? <Portrett id={x.id} str={44} /> : <span className="portrett-tom liten" aria-hidden="true" />}
+                    <span><b>{x.navn}</b> {data.personer[x.id] && <PartiMerke parti={data.personer[x.id].parti} />}<br />
+                      <span className="dempet liten-tekst">{mnd(x.fra)} til {dagerSiden(x.til) < 60 ? 'i dag' : mnd(x.til)}{x.titler.length > 1 ? ` · tittel ${x.titler.filter((t) => t.t !== 'helse- og omsorgsminister').map((t) => `«${t.t}» ${mnd(t.fra)} til ${mnd(t.til)}`).join(', ')}` : ''}</span></span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </Seksjon>
+      )}
+      <p className="dempet liten-tekst">
+        Statsrådene og datoene for statsrådskifter leses ut av hvem som svarte på helsespørsmålene på Stortinget, så månedene er omtrentlige (første og siste svar, ikke formell tiltredelse og avgang).
+        {p.pagar ? ' Tiltredelsesdatoene for statssekretærer og rådgivere er fra regjeringen.no. Statssekretærer som har gått av tidligere i perioden, er ikke med.' : ' Statssekretærer og politiske rådgivere for tidligere regjeringer finnes ikke i dataene vi henter.'}
+      </p>
       {p.pagar && <RegDokumenter />}
     </>
   );

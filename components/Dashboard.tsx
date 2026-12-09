@@ -110,10 +110,10 @@ const POLITIKK_FELLES = [
 const FANER = [
   { id: 'oversikt', navn: 'Oversikt', under: [{ id: 'sammendrag', navn: 'Sammendrag' }] },
   { id: 'kunder', navn: 'Kunder og salg', under: [
-    { id: 'pitch', navn: 'Salgsoppfølging' },
+    { id: 'pitch', navn: 'Pitchliste' },
     { id: 'kontakter', navn: 'Selskaper' },
     { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'regulatorisk', navn: 'Regulatoriske saker' }, { id: 'lister', navn: 'Egne søkelister' }] },
-    { id: 'moter', navn: 'Møter' },
+    { id: 'moter', navn: 'Møteoversikt' },
     { id: 'profil', navn: 'Selskapsprofil', skjult: true, fane: 'kontakter' },
     { id: 'mitt', navn: 'Min oversikt', skjult: true },
   ] },
@@ -126,14 +126,14 @@ const FANER = [
     ] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
-  // Politikk: fem faner uten egne underfaner. Statistikken ligger på sidene den hører til, og samlet bak «Se all politisk statistikk».
+  // Politikk: fem faner pluss Statistikk. Statistikken vises også på sidene den hører til.
   { id: 'politikk', navn: 'Politikk', under: [
     { id: 'polsammendrag', navn: 'Oversikt' },
     { id: 'kalender', navn: 'Kalender' },
     { id: 'polalle', navn: 'Politiske saker' },
     { id: 'temaer', navn: 'Helsepolitiske temaer' },
     { id: 'komite', navn: 'Politikere og aktører' },
-    { id: 'polstat', navn: 'Politisk statistikk', skjult: true, fane: 'polsammendrag', deler: [
+    { id: 'polstat', navn: 'Statistikk', deler: [
       { id: 'polstat', navn: 'Aktivitet over tid' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' },
       { id: 'debstat', navn: 'Debatter' }, { id: 'voteringer', navn: 'Voteringer' },
     ] },
@@ -272,7 +272,7 @@ const INTRO: Record<string, string> = {
   nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Velg kilder og tidsrom, eller søk i nyhetene.',
   radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
   kundeoversikt: 'Startsiden for kunde- og salgsarbeidet. Her ser du ukens møter, hva som krever oppfølging nå, nytt hos kundene og prospektene, og nye salgsmuligheter. Det viktigste står øverst. Filtrer på rådgiver, sektor og kundestatus. Filtrene gjelder bare den fanen du står i. Klikk på et selskap for å åpne profilen.',
-  moter: 'Alle kundemøter, kommende og gjennomførte. Filtrer på rådgiver, sektor og kundestatus, og legg inn nye møter. Hvert møte knyttes til selskapet og vises i selskapsprofilen og i Salgsoppfølging.',
+  moter: 'Alle kundemøter, kommende og gjennomførte. Filtrer på rådgiver, sektor og kundestatus, og legg inn nye møter. Hvert møte knyttes til selskapet og vises i selskapsprofilen og i pitchlisten.',
   kontakter: 'Registeret over alle selskapene: kunder, prospekter og øvrige selskaper. Søk og filtrer, og klikk på et selskap for profilen med kontaktpersoner, ansvarlig rådgiver, kundestatus, saker, salgsmuligheter, møtehistorikk og notater. Under «Kontaktinfo» finner du alle kontaktpersonene samlet, og kan laste dem ned som CSV.',
   pitch: 'Verktøyet for det aktive salgsarbeidet. Her ser du hvem som skal kontaktes, hvilke tilbud som er sendt og hvilke prospekter som trenger oppfølging. Sett ansvarlig rådgiver, fase, siste kontakt, avtalt møte og neste steg direkte i tabellen. Alt lagres med en gang og deles med teamet.',
   salg: 'Hvem bør vi kontakte nå, og hvorfor? Selskapene står i prioritert rekkefølge: beslutninger som er nære, ferske regulatoriske hendelser og flere grunner samtidig kommer først. Hvert selskap har en kort begrunnelse, hvor tidskritisk saken er og et anbefalt neste steg. Vil du se hva som skjer i markedet, bruk Regulatoriske saker. Vil du følge bestemte kunder, produkter eller temaer, bruk Egne søkelister.',
