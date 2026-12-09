@@ -103,6 +103,18 @@ export async function hentStatsforvaltning({ logg = console.log, departementer =
     const d = e && depAv[e.dep.toLowerCase()];
     if (d) { x.d = d; x.eier = e.merknad || 'eierdepartement'; }
   }
-  logg(`Statsforvaltningen: ${Object.keys(ut).length} enheter fra Enhetsregisteret, ${Object.values(ut).filter((x) => x.d).length} knyttet til et departement`);
+  // Leder (daglig leder i Enhetsregisteret) for virksomhetene under et departement. Offentlig rolle, ikke kontaktinformasjon.
+  const medDep = Object.entries(ut).filter(([, x]) => x.d && x.t !== 'domstol');
+  for (let i = 0; i < medDep.length; i += 6) {
+    await Promise.all(medDep.slice(i, i + 6).map(async ([nr, x]) => {
+      try {
+        const r = await hentJson(`${BRREG}/${nr}/roller`);
+        const roller = (r?.rollegrupper || []).flatMap((g) => g.roller || []).filter((y) => !y.fratraadt && !y.avregistrert);
+        const p = roller.find((y) => y.type?.kode === 'DAGL')?.person?.navn;
+        if (p) x.l = [p.fornavn, p.mellomnavn, p.etternavn].filter(Boolean).join(' ').toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+      } catch { /* leder mangler */ }
+    }));
+  }
+  logg(`Statsforvaltningen: ${Object.keys(ut).length} enheter fra Enhetsregisteret, ${Object.values(ut).filter((x) => x.l).length} med leder`);
   return { oppdatert: new Date().toISOString(), kilde: 'Brønnøysundregistrene, Enhetsregisteret (data.brreg.no, NLOD): institusjonell sektor 6100 Statsforvaltningen og organisasjonsform SF', enheter: ut };
 }

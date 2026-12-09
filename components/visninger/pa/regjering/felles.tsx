@@ -33,7 +33,7 @@ export function useFil<T>(url: string) {
 }
 export interface ArkivPost { id: string; dep?: number; t: string; b?: string; u: string; d: string; k: string; n?: 1 }
 export const useArkiv = () => useFil<{ antall: number; poster: ArkivPost[] }>('/api/pa/regjeringsarkiv');
-export interface SfEnhet { n: string; t: string; f?: string; o?: string; a?: number; nk?: string; w?: string; k?: string; r?: string; s?: string; d?: string; eier?: string }
+export interface SfEnhet { n: string; t: string; f?: string; o?: string; a?: number; nk?: string; w?: string; k?: string; r?: string; s?: string; d?: string; eier?: string; l?: string }
 export interface SfFil { oppdatert: string; kilde: string; enheter: Record<string, SfEnhet> }
 export const useStatsforvaltning = () => useFil<SfFil>('/api/pa/statsforvaltning');
 export interface FdbNode { id: number; n: string; tf?: number; c?: FdbNode[] }
@@ -42,7 +42,10 @@ export interface FdbFil { oppdatert: string | null; kilde: string; koder: Record
 export const useFdb = () => useFil<FdbFil>('/api/pa/forvaltningsdatabasen');
 
 // ---------- Publiseringer: arkivet fra regjeringen.no slått sammen med dashbordets elementer ----------
-export interface Pub { id: string; dep?: number; tittel: string; beskrivelse?: string; url: string; dato: string; type: string; nyhet: boolean; kategori: string; el?: Element }
+/** omtaler: dokumenttypen en nyhet handler om (en pressemelding om en høring er en nyhet som omtaler en høring, ikke en egen høring). */
+export interface Pub { id: string; dep?: number; tittel: string; beskrivelse?: string; url: string; dato: string; type: string; nyhet: boolean; kategori: string; el?: Element; omtaler?: string }
+/** Nyheter fra nyhetsstrømmen er nyheter, også når tittelen nevner en høring, strategi, rapport eller forskrift. */
+const somNyhet = (type: string, nyhet: boolean) => (nyhet && type !== 'Nyhet' && type !== 'Presseinvitasjon' ? { type: 'Nyhet', omtaler: type } : { type, omtaler: undefined });
 export function usePubliseringer() {
   const { data } = useData();
   const { d, feil } = useArkiv();
@@ -53,7 +56,7 @@ export function usePubliseringer() {
     for (const p of d?.poster || []) {
       const e = el.get(p.id);
       sett.add(p.id);
-      ut.push({ id: p.id, dep: p.dep, tittel: p.t, beskrivelse: p.b, url: p.u, dato: p.d, type: p.k, nyhet: !!p.n, kategori: e?.kategori || (p.dep ? DEP_KAT[p.dep]?.[0] : '') || 'politikk', el: e });
+      ut.push({ id: p.id, dep: p.dep, tittel: p.t, beskrivelse: p.b, url: p.u, dato: p.d, ...somNyhet(p.k, !!p.n), nyhet: !!p.n, kategori: e?.kategori || (p.dep ? DEP_KAT[p.dep]?.[0] : '') || 'politikk', el: e });
     }
     // Elementer som ennå ikke er med i det bygde arkivet
     for (const [id, e] of el) if (!sett.has(id)) ut.push({ id, dep: e.dep, tittel: e.tittel, beskrivelse: e.beskrivelse, url: e.url || '', dato: e.dato || '', type: e.dokType || 'Dokument', nyhet: e.dokType === 'Nyhet', kategori: e.kategori, el: e });
@@ -117,26 +120,42 @@ export function horingsfrist(p: { beskrivelse?: string; dato: string }): string 
   return funnet;
 }
 
-// ---------- Vesentlige endringer: begrunnet ut fra dokumenttype og innhold, ikke nøkkelord alene ----------
-const forsteSetning = (t?: string) => (t ? (t.split(/(?<=[.!?])\s+/)[0] || t).slice(0, 220) : '');
+// ---------- Vesentlige saker: hva som er nytt, sagt konkret ut fra kilden ----------
+/** Første hele setning. Deler ikke ved «7. oktober», «nr. 2» eller forkortelser. */
+export function forsteSetning(t?: string, maks = 220) {
+  if (!t) return '';
+  const s = t.replace(/\s+/g, ' ').trim().split(/(?<=[a-zæøå)»"]{2}[.!?])\s+(?=[A-ZÆØÅ«"])/)[0] || t;
+  return s.length > maks ? `${s.slice(0, maks).replace(/\s+\S*$/, '')} …` : s;
+}
 const lovNavn = (t: string) => /\b([\wæøåÆØÅ-]{3,}(?:loven|lova|lov)|[\wæøåÆØÅ-]*(?:forskriften|forskrifta|forskrift|forordningen|forordning|direktivet|direktiv))\b/i.exec(t)?.[1];
+const GREP = /\b(foreslår|foreslo|legger fram|innfører|avvikler|fjerner|skjerper|strammer inn|øker|kutter|oppretter|legger ned|sender på høring|har bestemt|vedtok|fastsetter|fastsatt|setter av|bevilger|lanserer|utvider|forlenger|endrer|innføres|avvikles)\b/i;
+/** Setningen i tittel eller ingress som sier hva som faktisk gjøres. */
+function grepSetning(p: Pub) {
+  const setn = [p.tittel, ...(p.beskrivelse || '').replace(/\s+/g, ' ').split(/(?<=[a-zæøå)»"]{2}[.!?])\s+(?=[A-ZÆØÅ«"])/)];
+  return setn.find((x) => GREP.test(x) && x !== p.tittel) || setn.find((x) => GREP.test(x)) || '';
+}
+/** Sakstypen og hva som er nytt for saker som innebærer en dokumentert politisk eller regulatorisk utvikling. */
 export function vesentlig(p: Pub): { grunn: string; nytt: string } | null {
   const t = p.tittel;
+  const tekst = `${t} ${p.beskrivelse || ''}`;
   const nytt = forsteSetning(p.beskrivelse) || t;
   const nr = dokNr(t)[0];
+  const lov = lovNavn(t);
   if (p.type === 'Proposisjon') {
-    if (/\b\d+\s*(L|LS)\s*\(/.test(t)) return { grunn: `Lovforslag til Stortinget${nr ? ` (${nr})` : ''}${lovNavn(t) ? `: endringer i ${lovNavn(t)}` : ''}`, nytt };
-    if (/tilleggsbevilgning|omprioritering|revidert|statsbudsjett|nysaldering/i.test(t)) return { grunn: `Budsjettforslag til Stortinget${nr ? ` (${nr})` : ''}`, nytt };
-    return { grunn: `Proposisjon til Stortinget${nr ? ` (${nr})` : ''}: Stortinget skal gjøre vedtak`, nytt };
+    if (/\b\d+\s*(L|LS)\s*\(/.test(t)) return { grunn: `Lovforslag${nr ? ` (${nr})` : ''}`, nytt };
+    if (/tilleggsbevilgning|omprioritering|revidert|statsbudsjett|nysaldering/i.test(t)) return { grunn: `Budsjettforslag${nr ? ` (${nr})` : ''}`, nytt };
+    return { grunn: `Proposisjon${nr ? ` (${nr})` : ''}`, nytt };
   }
-  if (p.type === 'Høring' && /(lov|lova|loven|forskrift|forordning|direktiv)/i.test(t)) return { grunn: `Forslag til nytt eller endret regelverk på høring${lovNavn(t) ? `: ${lovNavn(t)}` : ''}`, nytt };
-  if (p.type === 'NOU') return { grunn: `Offentlig utvalg har levert sin utredning${nr ? ` (${nr})` : ''}. Regjeringen har ikke tatt stilling til forslagene`, nytt };
-  if (p.type === 'Stortingsmelding') return { grunn: `Regjeringen legger fram sin politikk for Stortinget${nr ? ` (${nr})` : ''}`, nytt };
-  if (p.type === 'Strategi/plan' && /\bstrategi(en|ar|er)?\b|strategi\s|handlingsplan|opptrappingsplan|nasjonal plan|veikart/i.test(t) && !/^presseinvitasjon/i.test(t)) return { grunn: 'Ny strategi eller handlingsplan fra regjeringen', nytt };
-  if (p.type === 'Forskrift' && /fastsatt|fastset|vedtatt|endringer? i forskrift|ny forskrift/i.test(`${t} ${p.beskrivelse || ''}`)) return { grunn: `Forskrift fastsatt eller endret${lovNavn(t) ? `: ${lovNavn(t)}` : ''}`, nytt };
-  // Nyheter: bare når teksten beskriver et konkret politisk grep (forslag, innføring, avvikling, økning eller kutt)
-  if (p.nyhet && /\b(foreslår|foreslo|legger fram|innfører|avvikler|fjerner|skjerper|strammer inn|øker|kutter|oppretter|legger ned|sender på høring|har bestemt|vedtok)\b/i.test(`${t} ${p.beskrivelse || ''}`) && (p.el?.storEndring || /\b(lov|forskrift|avgift|skatt|milliard|millioner|reform|ordning)\b/i.test(`${t} ${p.beskrivelse || ''}`))) {
-    return { grunn: 'Nyhet om et konkret politisk grep', nytt };
+  if (p.type === 'Høring' && /(lov|lova|loven|forskrift|forordning|direktiv)/i.test(t)) return { grunn: /forskrift/i.test(t) ? 'Forskriftsforslag på høring' : /forordning|direktiv/i.test(t) ? 'EU/EØS-regelverk på høring' : 'Lovforslag på høring', nytt };
+  if (p.type === 'NOU') return { grunn: `Utredning levert${nr ? ` (${nr})` : ''}`, nytt };
+  if (p.type === 'Stortingsmelding') return { grunn: `Melding til Stortinget${nr ? ` (${nr})` : ''}`, nytt };
+  if (p.type === 'Strategi/plan' && /\bstrategi(en|er|ar)?\b|handlingsplan|opptrappingsplan|tiltaksplan|nasjonal plan|veikart/i.test(t)) return { grunn: /handlingsplan|opptrappingsplan|tiltaksplan/i.test(t) ? 'Handlingsplan' : 'Strategi', nytt };
+  if (p.type === 'Forskrift' && /fastsatt|fastset|vedtatt|endringer? i forskrift|ny forskrift/i.test(tekst)) return { grunn: `Forskrift fastsatt${lov ? `: ${lov}` : ''}`, nytt };
+  if (p.type === 'Nyhet' && p.omtaler === 'Forskrift' && /fastsatt|fastset|trer i kraft|tek til å gjelde|gjelder fra/i.test(tekst)) return { grunn: 'Forskrift fastsatt', nytt };
+  // Nyheter: bare når teksten beskriver et konkret grep, og da med setningen som sier hva grepet er
+  if (p.nyhet && p.type === 'Nyhet' && GREP.test(tekst) && (p.el?.storEndring || /\b(lov|forskrift|avgift|skatt|milliard|millioner|reform|ordning|tilskudd|krav|regler)\b/i.test(tekst))) {
+    const grunn = /\b(milliard|millioner|kroner|tilskudd|bevilg|setter av)\b/i.test(tekst) ? 'Finansiering' : /\b(lov|forskrift|regel|regelverk|krav|avgift|skatt)\b/i.test(tekst) ? 'Regelendring varslet' : 'Politisk tiltak';
+    return { grunn, nytt: forsteSetning(grepSetning(p)) || nytt };
   }
   return null;
 }
@@ -144,8 +163,8 @@ export function vesentlig(p: Pub): { grunn: string; nytt: string } | null {
 // ---------- Gruppering av publiseringer om samme sak (dubletter og nyhet + dokument) ----------
 const STOPP = new Set(['og', 'i', 'på', 'til', 'for', 'om', 'av', 'med', 'en', 'et', 'ei', 'den', 'det', 'de', 'som', 'er', 'skal', 'vil', 'fra', 'ved', 'høring', 'høyring', 'forslag', 'endringer', 'endringar', 'endring', 'regjeringen', 'regjeringa', 'sender', 'nye', 'ny', 'nytt', 'regjeri', 'departe', 'foreslå', 'dette', 'med', 'vil']);
 // Ordstammer (de første sju bokstavene), så bokmål og nynorsk og bøyningsformer regnes som like
-const ord = (t: string) => new Set(t.toLowerCase().replace(/høyring/g, 'høring').replace(/endringar/g, 'endringer').split(/[^a-zæøå0-9]+/).filter((w) => w.length > 2 && !STOPP.has(w)).map((w) => w.slice(0, 7)));
-function likhet(a: Set<string>, b: Set<string>) { let f = 0; for (const x of a) if (b.has(x)) f++; return f / Math.max(1, Math.min(a.size, b.size)); }
+export const ord = (t: string) => new Set(t.toLowerCase().replace(/høyring/g, 'høring').replace(/endringar/g, 'endringer').split(/[^a-zæøå0-9]+/).filter((w) => w.length > 2 && !STOPP.has(w)).map((w) => w.slice(0, 7)));
+export function likhet(a: Set<string>, b: Set<string>) { let f = 0; for (const x of a) if (b.has(x)) f++; return f / Math.max(1, Math.min(a.size, b.size)); }
 export interface Gruppe { hoved: Pub; andre: Pub[] }
 export function grupper(liste: Pub[]): Gruppe[] {
   const ut: Gruppe[] = [];
@@ -187,6 +206,10 @@ export function iPeriode(dato: string, periode: string) {
 // ---------- Kompakte lokale filtre (per underfane, huskes i økten) ----------
 export interface RegF { sok: string; dep: string; omrade: string; periode: string; type: string; status: string }
 const minne = new Map<string, RegF>();
+/** Forhåndsvelg filtre på en underfane (brukes når et nøkkeltall åpner en annen side). */
+export function forhandsvelg(id: string, f: Partial<RegF>) {
+  minne.set(id, { sok: '', dep: '', omrade: '', periode: 'alle', type: '', status: '', ...(minne.get(id) || {}), ...f });
+}
 export function useRegFilter(id: string, start: Partial<RegF> = {}) {
   const std: RegF = { sok: '', dep: '', omrade: '', periode: 'alle', type: '', status: '', ...start };
   const [f, setF] = useState<RegF>(() => minne.get(id) || std);
@@ -241,14 +264,8 @@ export function FilterRad({ fl, felt, ekstra, sokTekst, perioder = PERIODER, aar
 }
 
 // ---------- Korte forklaringer (kompetanseutvikling) ----------
-export function Forklaring({ tittel, children, apen = false }: { tittel: string; children: ReactNode; apen?: boolean }) {
-  return (
-    <details className="laer" open={apen}>
-      <summary><span className="laer-merke">Slik fungerer det</span> {tittel}</summary>
-      <div className="laer-innhold">{children}</div>
-    </details>
-  );
-}
+// Målgruppen kjenner prosessene, så forklaringene vises ikke lenger. Komponentene beholdes for enkel gjenbruk.
+export function Forklaring(_: { tittel: string; children: ReactNode; apen?: boolean }) { return null; }
 
 /** Kilde og sist oppdatert, alltid synlig under data fra eksterne kilder. */
 export function Kilde({ kilde, oppdatert, merknad }: { kilde: string; oppdatert?: string | null; merknad?: ReactNode }) {
@@ -278,16 +295,15 @@ export function PubRad({ p, andre = [], visGrunn = true, visDep = true }: { p: P
   const v = visGrunn ? vesentlig(p) : null;
   const dep = depAvRss(p.dep);
   return (
-    <li className={`element reg-pub${v ? ' stor' : ''}`}>
+    <li className={`element reg-pub${v ? ' vesentlig' : ''}`}>
       <div className="element-meta">
-        <span className="type type-regjering">{pubType(p)}</span>
+        <span className="type type-regjering">{pubType(p)}{p.omtaler ? ` om ${p.omtaler === 'Strategi/plan' ? 'strategi' : p.omtaler.toLowerCase()}` : ''}</span>
         <time>{datoKort(p.dato)}</time>
-        {v && <span className="flagg" title={v.grunn}>▲ Vesentlig</span>}
+        {v && <span className="reg-vesentlig" title="Dokumentert politisk eller regulatorisk utvikling">{v.grunn}</span>}
       </div>
       <div className="element-innhold">
         <p className="element-tittel"><a href={p.url} target="_blank" rel="noreferrer">{p.tittel}</a></p>
-        {v && <p className="begrunnelse"><strong>{v.grunn}.</strong> {v.nytt !== p.tittel ? <>Nytt: {v.nytt}</> : null}</p>}
-        {!v && p.beskrivelse && <p className="dempet liten-tekst">{p.beskrivelse}</p>}
+        {(v ? v.nytt !== p.tittel && v.nytt : forsteSetning(p.beskrivelse, 260)) && <p className="reg-ingress">{v ? v.nytt : forsteSetning(p.beskrivelse, 260)}</p>}
         <div className="element-detaljer">
           {visDep && dep && <a className="dempet" href={`#regjering/etater/${dep.nokkel}`}>{dep.rent}</a>}
           {p.kategori && <span className="dempet">{katNavn(p.kategori)}</span>}

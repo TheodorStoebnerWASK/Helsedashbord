@@ -11,11 +11,11 @@ import { partiKort } from '@/lib/parti';
 import { mndNavn, mndNokkel, maneder } from '@/lib/analyse';
 import paData from '@/data/pa/etater.json';
 import { useBudsjettposter } from './okonomi/felles';
-import { DEPER, usePubliseringer, useStatsforvaltning, useFdb, grupper, vesentlig, PubListe, Kilde, datoKort, type Dep } from './regjering/felles';
+import { DEPER, usePubliseringer, useStatsforvaltning, useFdb, grupper, vesentlig, PubListe, Kilde, datoKort, sokTreff, CsvKnapp, lastNedCsv, type Dep } from './regjering/felles';
+import { useHoringer, STATUS_NAVN, dagerTil } from './regjering/Horinger';
 import { byggTre, OrgKart } from './regjering/Statsforvaltning';
 import { PersonKort, rolleGruppe } from './regjering/Ledelse';
-import { useProsess, Tidslinje } from './regjering/Utredninger';
-import { DepartementetsRolle, LedelseOgEmbetsverk, Etatsstyring } from './regjering/laering';
+import { useProsess, Tidslinje, prosessStatus, faserFor, MiniTidslinje } from './regjering/Utredninger';
 
 interface DepTall { leder?: string; ansatte?: number; hjemmeside?: string; logo?: string }
 interface Budsjett { aar: number; navn: string; departementer: { navn: string; utgifter: number; inntekter: number; utgifterUtenLan: number; kapitler: { nr: number; navn: string; kat: string; b: number; poster: { nr: number; navn: string; b: number }[] }[] }[] }
@@ -30,47 +30,76 @@ function useBudsjett() {
   return b;
 }
 
+const SORT = [{ id: 'navn', navn: 'Navn' }, { id: 'budsjett', navn: 'Budsjett' }, { id: 'horinger', navn: 'Åpne høringer' }, { id: 'aktivitet', navn: 'Aktivitet siste 90 dager' }];
+
+/** Statsrådens portrett (regjeringen.no), riksvåpenet bare når bilde mangler. */
+function DepBilde({ personer, stor }: { personer: { navn: string; bilde?: string }[]; stor?: boolean }) {
+  const medBilde = personer.filter((p) => p.bilde).slice(0, 2);
+  const b = stor ? 64 : 44;
+  if (!medBilde.length) return <img src="/logo/riksvapen.png" alt="" width={b - 4} height={b} className="dep-logo" />; // eslint-disable-line @next/next/no-img-element
+  return <span className="dep-portretter">{medBilde.map((p) => <img key={p.navn} src={`/ledelse/${p.bilde}`} alt={p.navn} width={b * 0.8} height={b} className="dep-portrett" />)}</span>; // eslint-disable-line @next/next/no-img-element
+}
+
 export function Departementer() {
   const { data } = useData();
   const [valgt, setValgt] = useUnderside();
   const budsjett = useBudsjett();
   const { liste: pubs } = usePubliseringer();
+  const { horinger } = useHoringer();
+  const { d: sf } = useStatsforvaltning();
+  const [sok, setSok] = useState('');
+  const [sort, setSort] = useState('navn');
   const ledelse = (d: Dep) => (data.hod?.personer || []).filter((p) => (p.departement || '').startsWith(d.rent));
+  const for90 = new Date(Date.now() - 91 * 86400000).toISOString();
+  const rader = useMemo(() => DEPER.map((d) => {
+    const sr = (data.hod?.personer || []).filter((p) => p.statsraad && (p.departement || '').startsWith(d.rent));
+    const b = budsjett?.departementer.find((x) => x.navn === d.rent);
+    const ves = d.rss ? grupper(pubs.filter((p) => p.dep === d.rss && p.dato >= for90)).filter((g) => vesentlig(g.hoved)).length : 0;
+    const hor = d.rss ? horinger.filter((h) => h.p.dep === d.rss && h.status === 'apen').length : 0;
+    const virk = sf && d.orgnr ? Object.values(sf.enheter).filter((e) => e.d === d.orgnr && e.t !== 'domstol').length : 0;
+    return { d, sr, b, ves, hor, virk };
+  }), [data.hod, budsjett, pubs, horinger, sf, for90]);
   const dep = DEPER.find((d) => d.nokkel === valgt.toLowerCase());
   if (dep) return <Departement key={dep.nokkel} dep={dep} lukk={() => setValgt('')} budsjett={budsjett} />;
-  const for90 = new Date(Date.now() - 91 * 86400000).toISOString();
+  const vis = rader.filter((r) => sokTreff(`${r.d.rent} ${r.d.kort} ${r.sr.map((p) => p.navn).join(' ')} ${ledelse(r.d).map((p) => p.navn).join(' ')}`, sok))
+    .sort((a, b) => sort === 'budsjett' ? (b.b?.utgifter || 0) - (a.b?.utgifter || 0) : sort === 'horinger' ? b.hor - a.hor : sort === 'aktivitet' ? b.ves - a.ves : a.d.rent.localeCompare(b.d.rent, 'nb'));
+  const bNavn = budsjett?.navn.replace(/ \(.*\)/, '');
 
   return (
     <>
-      <DepartementetsRolle />
-      <div className="dep-rutenett">
-        {DEPER.map((d) => {
-          const t = TALL[d.orgnr || ''] || {};
-          const sr = ledelse(d).filter((p) => p.statsraad);
-          const b = budsjett?.departementer.find((x) => x.navn === d.rent);
-          const ves = d.rss ? pubs.filter((p) => p.dep === d.rss && p.dato >= for90 && vesentlig(p)).length : 0;
-          return (
-            <button key={d.navn} className="dep-kort" onClick={() => setValgt(d.nokkel)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.logo || '/logo/riksvapen.png'} alt="" width={40} height={44} className="dep-logo" />
-              <span className="dep-tekst">
-                <strong>{d.rent}</strong>
-                <span className="dep-statsrad">{sr.map((p) => <span key={p.navn}>{p.navn} <span className="dempet">({partiKort(p.parti)})</span></span>)}</span>
-                <span className="dempet liten-tekst">{[b && `${mrd(b.utgifter)} i 2027`, t.ansatte && `${t.ansatte.toLocaleString('nb-NO')} ansatte`, ves && `${ves} vesentlige saker siste 3 mnd.`].filter(Boolean).join(' · ')}</span>
-              </span>
-            </button>
-          );
-        })}
+      <div className="st-filter reg-filter">
+        <label className="velger st-sok"><span className="eyebrow">Søk</span><input type="search" value={sok} placeholder="Departement eller statsråd" onChange={(e) => setSok(e.target.value)} /></label>
+        <label className="velger"><span className="eyebrow">Sorter etter</span><select value={sort} onChange={(e) => setSort(e.target.value)}>{SORT.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select></label>
+        <CsvKnapp onClick={() => lastNedCsv('departementer', ['Departement', 'Statsråd', 'Utgifter (mill. kr)', 'Vesentlige saker 90 d', 'Åpne høringer', 'Underliggende virksomheter'], vis.map((r) => [r.d.rent, r.sr.map((p) => p.navn).join(', '), r.b?.utgifter, r.ves, r.hor, r.virk]))} />
       </div>
-      <p className="dempet liten-tekst">Klikk på et departement for å åpne profilen. Statsrådene fra regjeringen.no, budsjettet fra Gul bok, ansatte fra Enhetsregisteret.</p>
+      <div className="dep-rutenett">
+        {vis.map(({ d, sr, b, ves, hor, virk }) => (
+          <button key={d.navn} className="dep-kort" onClick={() => setValgt(d.nokkel)}>
+            <DepBilde personer={sr} />
+            <span className="dep-tekst">
+              <strong>{d.rent}</strong>
+              <span className="dep-statsrad">{sr.map((p) => <span key={p.navn}>{p.navn} <span className="dempet">({partiKort(p.parti)})</span></span>)}</span>
+              <span className="dep-nokkel">
+                {b && <span title={`Utgifter på departementets budsjettområde i ${budsjett!.navn}`}><b>{mrd(b.utgifter)}</b> budsjett</span>}
+                <span><b>{ves}</b> vesentlige saker</span>
+                <span><b>{hor}</b> åpne høringer</span>
+                {virk > 0 && <span><b>{virk}</b> virksomheter</span>}
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+      {!vis.length && <p className="tomt">Ingen treff.</p>}
+      <p className="dempet liten-tekst">Budsjett: utgifter på departementets budsjettområde i {bNavn || 'statsbudsjettet'} (Gul bok), inkludert lån og fond. Vesentlige saker: siste 90 dager. Åpne høringer: med kjent frist som ikke er passert. Virksomheter: direkte underliggende virksomheter i Enhetsregisteret, uten domstolene.</p>
     </>
   );
 }
 
-type Fane = 'oversikt' | 'ledelse' | 'embetsverk' | 'virksomheter' | 'prosesser' | 'budsjett' | 'dokumenter';
+type Fane = 'oversikt' | 'ledelse' | 'embetsverk' | 'virksomheter' | 'budsjett' | 'prosesser' | 'horinger' | 'dokumenter';
 const FANER: { id: Fane; navn: string }[] = [
-  { id: 'oversikt', navn: 'Oversikt' }, { id: 'ledelse', navn: 'Politisk ledelse' }, { id: 'embetsverk', navn: 'Embetsverket' }, { id: 'virksomheter', navn: 'Underliggende virksomheter' },
-  { id: 'prosesser', navn: 'Politiske prosesser' }, { id: 'budsjett', navn: 'Budsjett' }, { id: 'dokumenter', navn: 'Dokumenter' },
+  { id: 'oversikt', navn: 'Oversikt og aktuelle saker' }, { id: 'ledelse', navn: 'Politisk ledelse' }, { id: 'embetsverk', navn: 'Administrativ ledelse og avdelinger' },
+  { id: 'virksomheter', navn: 'Underliggende virksomheter' }, { id: 'budsjett', navn: 'Budsjett og tildelingsbrev' }, { id: 'prosesser', navn: 'Pågående politiske prosesser' },
+  { id: 'horinger', navn: 'Høringer og frister' }, { id: 'dokumenter', navn: 'Publiseringer' },
 ];
 const minneFane = new Map<string, Fane>();
 
@@ -101,7 +130,10 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
   const b = budsjett?.departementer.find((x) => x.navn === navn);
   const for90 = new Date(Date.now() - 91 * 86400000).toISOString();
   const aktuelle = useMemo(() => grupper(pubs.filter((p) => p.dato >= for90 && vesentlig(p))), [pubs, for90]);
-  const antall: Partial<Record<Fane, number>> = { ledelse: ledelse.length, prosesser: aapne.length };
+  const { horinger } = useHoringer();
+  const depHor = useMemo(() => (dep.rss ? horinger.filter((h) => h.p.dep === dep.rss) : []), [horinger, dep]);
+  const apneHor = depHor.filter((h) => h.status === 'apen');
+  const antall: Partial<Record<Fane, number>> = { ledelse: ledelse.length, horinger: apneHor.length };
 
   return (
     <>
@@ -109,8 +141,7 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
         <button className="knapp knapp--naken" onClick={lukk}>← Alle departementene</button>
       </div>
       <div className="dep-hode">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={t.logo || '/logo/riksvapen.png'} alt="" width={64} height={70} />
+        <DepBilde personer={statsrader} stor />
         <div>
           <h2 className="pa-tittel">{navn}</h2>
           {dep.rolle && <p>{dep.rolle}</p>}
@@ -124,7 +155,8 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
           <div className="stats kompakt">
             {b && <Stat tall={mrd(b.utgifter)} etikett={`utgifter i ${budsjett!.navn.replace(/ \(.*\)/, '')}`} onClick={() => setFane('budsjett')} />}
             <Stat tall={aktuelle.length} etikett="vesentlige saker siste 3 mnd." onClick={() => setFane('prosesser')} />
-            <Stat tall={aapne.length} etikett="saker til behandling på Stortinget" onClick={() => setFane('prosesser')} />
+            <Stat tall={apneHor.length} etikett="åpne høringer" hint="Med kjent frist" onClick={() => setFane('horinger')} />
+            <Stat tall={aapne.length} etikett="saker på området til behandling på Stortinget" onClick={() => setFane('prosesser')} />
             <Stat tall={sporsmal.length} etikett="spørsmål til statsråden" hint={`${sporsmal.filter((e) => e.type === 'skriftlig' && !e.besvartDato).length} venter på svar`} onClick={() => setFane('ledelse')} />
           </div>
           <Seksjon tittel="Aktuelle saker" hoyre={<span className="dempet liten-tekst">Vesentlige forslag og dokumenter siste 3 måneder</span>}>
@@ -156,11 +188,13 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
         </>
       )}
 
-      {fane === 'embetsverk' && <Embetsverk dep={dep} leder={t.leder} />}
+      {fane === 'embetsverk' && <Embetsverk dep={dep} leder={t.leder} ansatte={t.ansatte} />}
       {fane === 'virksomheter' && <Virksomheter dep={dep} />}
       {fane === 'prosesser' && <Prosesser dep={dep} pubs={pubs} saker={saker} />}
-      {fane === 'budsjett' && <DepBudsjett dep={dep} b={b} budsjett={budsjett} />}
+      {fane === 'budsjett' && <><DepBudsjett dep={dep} b={b} budsjett={budsjett} /><Tildelingsbrev dep={dep} /></>}
+      {fane === 'horinger' && <DepHoringer liste={depHor} />}
       {fane === 'dokumenter' && <Dokumenter dep={dep} pubs={pubs} publisert={publisert} />}
+      <p className="dempet liten-tekst dep-koblinger">Se også: <a href="#okonomi/budsjett">Økonomi</a> · <a href="#regjering/rforvaltning">Statsforvaltningen</a> · <a href="#regjering/rledelse">Politisk ledelse</a> · <a href="#stortinget/saker">Stortingets saker</a></p>
     </>
   );
 }
@@ -191,18 +225,21 @@ function Aktivitet({ dep, publisert, sporsmal }: { dep: Dep; publisert: { dato?:
   return <details className="sekundaer"><summary>Aktivitet per måned</summary><Graf spec={spec} /></details>;
 }
 
-function Embetsverk({ dep, leder }: { dep: Dep; leder?: string }) {
+function Embetsverk({ dep, leder, ansatte }: { dep: Dep; leder?: string; ansatte?: number }) {
   const { d: sf } = useStatsforvaltning();
   const { d: fdb } = useFdb();
   const { rot } = useMemo(() => (dep.orgnr ? byggTre(dep.orgnr, sf, fdb, true) : { rot: null }), [dep, sf, fdb]);
   const avd = rot?.c.length || 0;
   return (
     <>
-      <LedelseOgEmbetsverk />
-      <div className="stats kompakt">
-        {leder && <Stat tall={leder} etikett="departementsråd" hint="øverste embetsperson (Enhetsregisteret)" />}
-        {avd > 0 && <Stat tall={avd} etikett="avdelinger og enheter" />}
-      </div>
+      <Seksjon tittel="Administrativ ledelse">
+        <div className="stats kompakt">
+          {leder && <Stat tall={leder} etikett="departementsråd" hint="Øverste embetsperson, daglig leder i Enhetsregisteret" />}
+          {ansatte ? <Stat tall={ansatte.toLocaleString('nb-NO')} etikett="ansatte i departementet" hint="Enhetsregisteret" /> : null}
+          {avd > 0 && <Stat tall={avd} etikett="avdelinger og enheter" hint="Forvaltningsdatabasen" />}
+        </div>
+      </Seksjon>
+      <h3 className="pa-kort-tittel">Avdelinger og ansvarsområder</h3>
       {rot && avd > 0 ? <OrgKart rot={rot} tittel={`Embetsverket i ${dep.rent}`} kilde="Forvaltningsdatabasen (Sikt)" /> : <p className="dempet">{fdb?.oppdatert ? 'Avdelingene er ikke registrert i Forvaltningsdatabasen.' : 'Avdelingene og seksjonene hentes fra Forvaltningsdatabasen ved neste ukentlige oppdatering.'}</p>}
       <p className="dempet liten-tekst">Navnene på ekspedisjonssjefene og avdelingsdirektørene står på departementets organisasjonsside på regjeringen.no, som ikke kan hentes automatisk. {dep.url && <a href={`${lenke(dep.url)}org/`} target="_blank" rel="noreferrer">Se organisasjonen på regjeringen.no ↗</a>}</p>
       {fdb?.oppdatert && <Kilde kilde="Forvaltningsdatabasen (Sikt) og Enhetsregisteret" oppdatert={fdb.oppdatert} />}
@@ -217,7 +254,6 @@ function Virksomheter({ dep }: { dep: Dep }) {
   if (!sf) return <p className="laster"><span className="spinner" /> Henter statsforvaltningen …</p>;
   return (
     <>
-      <Etatsstyring />
       {rot && rot.c.length ? <OrgKart rot={rot} koder={fdb?.koder} tittel={`Underliggende virksomheter: ${dep.rent}`} kilde={kilde === 'fdb' ? 'Forvaltningsdatabasen (Sikt) og Enhetsregisteret' : 'Enhetsregisteret, overordnet enhet (Brønnøysundregistrene)'} /> : <p className="tomt">Ingen underliggende virksomheter registrert.</p>}
       <p className="dempet liten-tekst">Klikk på en virksomhet for profilen: tilknytningsform, styring, budsjett, tildelingsbrev og publiseringer. Se også <a href="#regjering/rforvaltning">Statsforvaltningen</a>.</p>
     </>
@@ -249,12 +285,13 @@ function Prosesser({ dep, pubs, saker }: { dep: Dep; pubs: ReturnType<typeof use
 function ProsessRad({ p, steg }: { p: ReturnType<typeof usePubliseringer>['liste'][number]; steg: ReturnType<ReturnType<typeof useProsess>> }) {
   const [apen, setApen] = useState(false);
   const v = vesentlig(p);
+  const st = prosessStatus(p, steg);
   return (
     <li className="element reg-pub">
-      <div className="element-meta"><span className="type type-regjering">{p.type}</span><time>{datoKort(p.dato)}</time>{steg.length > 0 && <span className="dempet liten-tekst">{steg.length} steg etterpå</span>}</div>
+      <div className="element-meta"><span className="type type-regjering">{p.type}</span><time>{datoKort(p.dato)}</time><span className={`reg-pstatus reg-pstatus-${st.klasse}`}>{p.type === 'Høring' && st.klasse === 'levert' ? 'Sendt på høring' : st.status}</span><MiniTidslinje faser={faserFor(p, steg)} /></div>
       <div className="element-innhold">
         <p className="element-tittel"><a href={p.url} target="_blank" rel="noreferrer">{p.tittel}</a></p>
-        {v && <p className="begrunnelse">{v.grunn}.</p>}
+        {v && <span className="reg-vesentlig">{v.grunn}</span>}
         <button className="lenkeknapp liten" aria-expanded={apen} onClick={() => setApen(!apen)}>{apen ? 'Skjul prosessen' : 'Vis prosessen'}</button>
         {apen && <Tidslinje start={{ navn: p.type, dato: p.dato }} steg={steg} />}
       </div>
@@ -331,20 +368,52 @@ function DepBudsjett({ dep, b, budsjett }: { dep: Dep; b?: Budsjett['departement
 }
 
 function Dokumenter({ dep, pubs, publisert }: { dep: Dep; pubs: ReturnType<typeof usePubliseringer>['liste']; publisert: ReturnType<typeof useData>['data']['elementer'] }) {
-  const { d: fdb } = useFdb();
-  const { d: sf } = useStatsforvaltning();
-  const [vis, setVis] = useState<'styring' | 'tildeling' | 'alt'>('styring');
+  const [vis, setVis] = useState<'styring' | 'alt'>('styring');
   const styring = useMemo(() => grupper(pubs.filter((p) => ['Strategi/plan', 'Rapport', 'Stortingsmelding', 'NOU'].includes(p.type))), [pubs]);
-  const tildeling = useMemo(() => Object.values(fdb?.enheter || {}).filter((x) => x.tildelingsbrev.length && x.orgnr.some((o) => sf?.enheter[o]?.d === dep.orgnr)).map((x) => ({ x, orgnr: x.orgnr.find((o) => sf?.enheter[o]) })).sort((a, b) => a.x.n.localeCompare(b.x.n, 'nb')), [fdb, sf, dep]);
   return (
     <>
-      <div className="lokale-filtre"><Segment etikett="Vis" verdi={vis} sett={setVis} valg={[{ id: 'styring', navn: `Strategier, planer, meldinger og rapporter (${styring.length})` }, { id: 'tildeling', navn: `Tildelingsbrev (${tildeling.length})` }, { id: 'alt', navn: `Alt publisert (${publisert.length})` }]} /></div>
+      <div className="lokale-filtre"><Segment etikett="Vis" verdi={vis} sett={setVis} valg={[{ id: 'styring', navn: `Strategier, planer, meldinger og rapporter (${styring.length})` }, { id: 'alt', navn: `Alt publisert (${publisert.length})` }]} /></div>
       {vis === 'styring' && <PubListe grupper={styring} side={15} visDep={false} tom={dep.rss ? 'Ingen dokumenter.' : 'Departementet har ikke egen strøm på regjeringen.no.'} />}
-      {vis === 'tildeling' && (tildeling.length ? (
-        <ul className="reg-virk-liste">{tildeling.map(({ x, orgnr }) => <li key={x.n}>{orgnr ? <a href={`#regjering/rforvaltning/${orgnr}`}>{x.n}</a> : x.n} <span className="liten-tekst">{x.tildelingsbrev.slice(0, 4).map((t) => <a key={t.aar} href={t.url} target="_blank" rel="noreferrer" className="reg-brev">{t.aar}</a>)}</span></li>)}</ul>
-      ) : <p className="dempet">{fdb?.oppdatert ? 'Ingen tildelingsbrev registrert for virksomhetene under departementet.' : 'Tildelingsbrevene hentes fra Forvaltningsdatabasen ved neste ukentlige oppdatering.'}</p>)}
-      {vis === 'tildeling' && <p className="dempet liten-tekst">Tildelingsbrev som PDF fra Forvaltningsdatabasen. Årsrapportene publiseres på virksomhetenes nettsteder og hentes ikke automatisk.</p>}
+      <p className="dempet liten-tekst">Høringer har egen fane. Alle departementenes publiseringer: <a href="#regjering/rpubliseringer">Publiseringer</a>.</p>
       {vis === 'alt' && <ElementListe liste={publisert} tom={dep.rss ? 'Ingenting publisert i perioden.' : 'Departementet har ikke egen nyhetsstrøm på regjeringen.no ennå.'} />}
+    </>
+  );
+}
+
+function Tildelingsbrev({ dep }: { dep: Dep }) {
+  const { d: fdb } = useFdb();
+  const { d: sf } = useStatsforvaltning();
+  const tildeling = useMemo(() => Object.values(fdb?.enheter || {}).filter((x) => x.tildelingsbrev.length && x.orgnr.some((o) => sf?.enheter[o]?.d === dep.orgnr)).map((x) => ({ x, orgnr: x.orgnr.find((o) => sf?.enheter[o]) })).sort((a, b) => a.x.n.localeCompare(b.x.n, 'nb')), [fdb, sf, dep]);
+  return (
+    <Seksjon tittel={`Tildelingsbrev (${tildeling.length})`}>
+      {tildeling.length ? (
+        <ul className="reg-virk-liste">{tildeling.map(({ x, orgnr }) => <li key={x.n}>{orgnr ? <a href={`#regjering/rforvaltning/${orgnr}`}>{x.n}</a> : x.n} <span className="liten-tekst">{x.tildelingsbrev.slice(0, 4).map((t) => <a key={t.aar} href={t.url} target="_blank" rel="noreferrer" className="reg-brev">{t.aar}</a>)}</span></li>)}</ul>
+      ) : <p className="dempet">{fdb?.oppdatert ? 'Ingen tildelingsbrev registrert for virksomhetene under departementet.' : 'Tildelingsbrevene hentes fra Forvaltningsdatabasen ved neste ukentlige oppdatering.'}</p>}
+      <p className="dempet liten-tekst">Tildelingsbrev som PDF fra Forvaltningsdatabasen. Årsrapportene publiseres på virksomhetenes nettsteder og hentes ikke automatisk.</p>
+    </Seksjon>
+  );
+}
+
+function DepHoringer({ liste }: { liste: ReturnType<typeof useHoringer>['horinger'] }) {
+  const tre = new Date(Date.now() - 91 * 864e5).toISOString();
+  const apne = liste.filter((h) => h.status === 'apen').sort((a, b) => a.frist!.localeCompare(b.frist!));
+  const ukjent = liste.filter((h) => h.status === 'ukjent' && h.p.dato >= tre).sort((a, b) => b.p.dato.localeCompare(a.p.dato));
+  const avsl = liste.filter((h) => h.status !== 'apen' && !ukjent.includes(h)).sort((a, b) => (b.frist || b.p.dato).localeCompare(a.frist || a.p.dato)).slice(0, 10);
+  const tabell = (l: typeof liste, tom: string) => l.length ? (
+    <div className="tabell-ramme"><table className="tabell kompakt reg-horinger">
+      <thead><tr><th>Høring</th><th>Publisert</th><th>Frist</th><th className="tall">Dager</th><th>Status</th></tr></thead>
+      <tbody>{l.map((h) => { const d = h.frist ? dagerTil(h.frist) : null; return (
+        <tr key={h.p.id} className={d != null && d >= 0 && d <= 7 ? 'snart' : ''}>
+          <td><a href={h.p.url} target="_blank" rel="noreferrer">{h.p.tittel}</a></td><td className="nowrap">{datoKort(h.p.dato)}</td><td className="nowrap">{h.frist ? datoKort(h.frist) : <span className="dempet">Ikke oppgitt</span>}</td>
+          <td className="tall">{d != null && d >= 0 ? d : ''}</td><td><span className={`reg-hstatus reg-hstatus-${h.status}`}>{STATUS_NAVN[h.status]}</span></td>
+        </tr>); })}</tbody>
+    </table></div>) : <p className="tomt">{tom}</p>;
+  return (
+    <>
+      <Seksjon tittel={`Åpne høringer med kjent frist (${apne.length})`}>{tabell(apne, 'Ingen åpne høringer med kjent frist.')}</Seksjon>
+      {ukjent.length > 0 && <Seksjon tittel={`Sendt på høring siste 3 måneder, frist ikke oppgitt i kilden (${ukjent.length})`}>{tabell(ukjent, '')}</Seksjon>}
+      <Seksjon tittel="Siste avsluttede høringer">{tabell(avsl, 'Ingen avsluttede høringer.')}</Seksjon>
+      <p className="dempet liten-tekst">Dokumenter, høringssvar og koblinger til lov og forskrift: <a href="#regjering/rhoringer">Høringer</a>.</p>
     </>
   );
 }

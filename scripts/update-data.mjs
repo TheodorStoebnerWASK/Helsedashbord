@@ -222,7 +222,8 @@ const arkiv = await lesJson(arkivFil, {});
 const xml = new XMLParser({ ignoreAttributes: true });
 const DOKTYPER = [
   [/^høring|^høyring/i, 'Høring'], [/^nou\b/i, 'NOU'], [/^prop\./i, 'Proposisjon'], [/^meld\. st/i, 'Stortingsmelding'],
-  [/strategi|handlingsplan|opptrappingsplan|\bplan\b/i, 'Strategi/plan'], [/forskrift/i, 'Forskrift'], [/rapport|evaluering|utredning/i, 'Rapport'],
+  // «strategisk», «planlegger» og lignende er ikke strategier eller planer
+  [/\bstrategi(en|er|ar|ane|ene)?\b|handlingsplan|opptrappingsplan|tiltaksplan|\bplan(en)?\b/i, 'Strategi/plan'], [/forskrift/i, 'Forskrift'], [/rapport|evaluering|utredning/i, 'Rapport'],
   [/^presseinvitasjon/i, 'Presseinvitasjon'],
 ];
 // WA Public Affairs henter i tillegg én strøm per dokumenttype og departement. Hver strøm viser de siste ~100,
@@ -237,10 +238,15 @@ for (const dep of DEP_EIERE) for (const [feed, standardType] of [['aktuelt/nyhet
       const tittel = String(it.title || '').trim();
       // Typestrømmene vet hva dokumentet er; ellers avgjør tittelen
       const fraType = TYPESTROMMER.some(([f]) => f === feed); const tidligere = arkiv[String(it.guid)];
-      const type = fraType ? standardType : tidligere?.fast ? tidligere.type : DOKTYPER.find(([rx]) => rx.test(tittel))?.[1] || standardType;
+      // Nyheter og pressemeldinger forblir nyheter selv om de handler om en høring, en strategi eller en rapport.
+      // Selve dokumentet kommer i dokumentstrømmen og kobles til nyheten i dashbordet, så det telles ikke to ganger.
+      const nyhetsstrom = feed === 'aktuelt/nyheter';
+      const type = fraType ? standardType : tidligere?.fast ? tidligere.type
+        : nyhetsstrom ? (/^presseinvitasjon/i.test(tittel) ? 'Presseinvitasjon' : 'Nyhet')
+        : DOKTYPER.find(([rx]) => rx.test(tittel))?.[1] || standardType;
       if (dep.filtrer && !regler.helse.test(`${tittel} ${it.description || ''}`)) continue;
       arkiv[String(it.guid)] = rens({ dep: dep.id,
-        tittel, beskrivelse: String(it.description || '').trim().slice(0, 400), lenke: String(it.link || '').replace(/\?utm_.*$/, ''),
+        tittel, beskrivelse: String(it.description || '').trim().slice(0, type === 'Høring' ? 900 : 400), lenke: String(it.link || '').replace(/\?utm_.*$/, ''),
         dato: new Date(it.pubDate).toISOString(), type, feed: fraType ? 'Dokument' : tidligere?.feed || standardType, fast: fraType || tidligere?.fast || undefined,
       });
     }

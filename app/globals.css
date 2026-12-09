@@ -1761,3 +1761,65 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .pa-kal-kompakt a, .pa-kal-kompakt .pa-kal-rad > span:last-child > span:last-child { font: var(--type-body-sm); color: var(--text-primary); line-height: 1.35; }
 .pa-prosess-tittel, .pa-utv-tittel, .pa-nyhet-tittel, .pa-kal-tittel, .pa-kal-kompakt a { border-bottom: 0; }
 @media (max-width: 600px) { .hoved.pa-fane .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hoved.pa-fane .stat:nth-child(odd) { border-left: 0; padding-left: 0; } }
+
+/* ---------- PA › Regjeringen ---------- */
+.nowrap { white-space: nowrap; }
+.tabell-ramme { width: 100%; overflow-x: auto; }
+.tabell.kompakt th, .tabell.kompakt td { padding: 5px 8px; vertical-align: top; }
+.tabell tr.klikkbar { cursor: pointer; }
+.tabell tr.klikkbar:hover td { background: var(--surface-sunken); }
+.reg-vesentlig { display: inline-block; font: var(--type-label); letter-spacing: .02em; color: var(--text-accent); background: var(--wa-blue-wash); border: 1px solid var(--wa-blue-pale); border-radius: var(--radius-sm); padding: 2px 6px; }
+.reg-ingress { display: block; font: var(--type-body-sm); color: var(--text-secondary); margin: 2px 0 0; }
+.reg-dok td:first-child { min-width: 260px; }
+.reg-horinger .reg-h-tittel { font-weight: 400; }
+.reg-h-detalj td { background: var(--surface-sunken); }
+.reg-horinger tr.snart td:first-child, .reg-dok tr.snart td:first-child { box-shadow: inset 3px 0 0 var(--wa-red); }
+.pa-dato.snart { color: var(--wa-red-deep); font-weight: 400; }
+.reg-hstatus, .reg-pstatus { display: inline-block; font: var(--type-label); padding: 2px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); white-space: nowrap; }
+.reg-hstatus-apen { background: var(--wa-blue-wash); border-color: var(--wa-blue-pale); color: var(--text-accent); }
+.reg-hstatus-avsluttet { color: var(--text-muted); }
+.reg-hstatus-ukjent { background: var(--surface-sunken); color: var(--text-secondary); border-style: dashed; }
+.reg-pstatus-fulgt { background: oklch(95% 0.04 150); border-color: oklch(85% 0.06 150); color: oklch(38% 0.09 150); }
+.reg-pstatus-horing { background: var(--wa-blue-wash); border-color: var(--wa-blue-pale); color: var(--text-accent); }
+.reg-pstatus-videre { background: oklch(96% 0.04 80); border-color: oklch(86% 0.07 80); color: oklch(42% 0.08 70); }
+.reg-pstatus-levert { background: var(--surface-sunken); color: var(--text-secondary); }
+.reg-pstatus-ingen { color: var(--text-muted); border-style: dashed; }
+.mini-tidslinje { display: inline-flex; align-items: center; gap: 0; vertical-align: middle; }
+.mini-tidslinje i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--wa-neutral-400); background: var(--surface-card); position: relative; }
+.mini-tidslinje i + i { margin-left: 10px; }
+.mini-tidslinje i + i::before { content: ''; position: absolute; right: 100%; top: 50%; width: 11px; border-top: 1px solid var(--wa-neutral-300); }
+.mini-tidslinje i.ok { background: var(--wa-blue); border-color: var(--wa-blue); }
+.mini-tidslinje i.na { box-shadow: 0 0 0 2px var(--wa-blue-pale); }
+.reg-orgsok { margin-top: var(--space-4); }
+/* Departementer */
+.dep-portretter { display: flex; flex: none; gap: 2px; }
+.dep-portrett { object-fit: cover; border-radius: var(--radius-md); background: var(--surface-sunken); }
+.dep-nokkel { display: flex; flex-wrap: wrap; gap: 2px 12px; font: var(--type-caption); color: var(--text-secondary); margin-top: 4px; }
+.dep-nokkel b { font-weight: 700; color: var(--text-primary); }
+.dep-koblinger { margin-top: var(--space-6); }
+/* Politisk ledelse */
+.ledelse-dep { margin: var(--space-4) 0; }
+.ledelse-dep .pa-kort-tittel { margin-bottom: var(--space-2); }
+/* Organisasjonskart */
+.orgd { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: var(--space-4); border-radius: var(--radius-md); }
+.orgd-rot { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 auto var(--space-4); padding: 10px 18px; max-width: 420px; text-align: center; background: var(--surface-inverse); color: var(--text-inverse); border-radius: var(--radius-md); }
+.orgd-rot .dempet { color: var(--wa-neutral-300); }
+.orgd-gren { position: relative; margin-top: var(--space-4); padding-top: var(--space-3); border-top: 2px solid var(--wa-neutral-400); }
+.orgd-gren.orgd-eier { border-top-style: dashed; border-top-color: #C2410C; }
+.orgd-gren.orgd-annen { border-top-style: dotted; border-top-color: #2E8B57; }
+.orgd-gren-tittel { font: var(--type-eyebrow); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-secondary); margin: 0 0 var(--space-2); }
+.orgd-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-2); align-items: start; }
+.orgd-boks { border: 1px solid var(--border-hairline); border-left: 4px solid var(--wa-neutral-400); border-radius: var(--radius-sm); padding: 6px 8px; background: var(--surface-card); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.orgd-boks-hode { display: flex; flex-direction: column; gap: 1px; }
+.orgd-boks-hode a, .orgd-boks-hode span:first-child { font: var(--type-body-sm); font-weight: 400; color: var(--text-primary); overflow-wrap: anywhere; border-bottom: 0; }
+.orgd-boks .lenkeknapp { align-self: flex-start; }
+.orgd-under { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 2px 6px; padding-left: 8px; border-left: 1px solid var(--border-hairline); }
+.orgd-boks.niva-1, .orgd-boks.niva-2 { background: var(--surface-sunken); }
+.orgd-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: var(--space-4); color: var(--text-secondary); }
+.orgd-linje::before { content: ''; display: inline-block; width: 22px; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--wa-neutral-400); }
+.orgd-linje.eier::before { border-top: 2px dashed #C2410C; }
+.orgd-linje.annen::before { border-top: 2px dotted #2E8B57; }
+/* Ansvarsområder */
+.ansvar-rutenett { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); align-items: start; margin-bottom: var(--space-4); }
+.element.reg-pub.vesentlig { box-shadow: inset 3px 0 0 var(--wa-blue-pale); }
+.reg-h-tittel > span, .reg-h-tittel > a { display: block; }

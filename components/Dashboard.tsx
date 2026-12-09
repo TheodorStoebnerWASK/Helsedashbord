@@ -352,13 +352,13 @@ const introSektor = (): Record<string, string> => {
       voteringer: 'Her kan du se hvordan partiene har stemt i sakene i Stortinget, og hvor ofte de stemmer likt med hverandre.',
       komiteer: 'Alle Stortingets komiteer. Velg en komité for ansvarsområdet, ledelsen og medlemmene, sakene og høringene den har til behandling, tidligere innstillinger og aktiviteten over tid.',
       regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
-      etater: 'Alle departementene. Åpne et departement for profilen: ansvarsområder og aktuelle saker, politisk ledelse, embetsverket, underliggende virksomheter i et organisasjonskart, pågående politiske prosesser, budsjettet over tid og styringsdokumentene.',
-      rsammendrag: 'Hva skjer i regjeringen og statsforvaltningen nå: vesentlige forslag, høringsfrister, lov- og forskriftsforslag, nye utredninger og strategier, Stortingets vedtak i regjeringens saker, lederskifter og kommende milepæler. Hvert punkt er begrunnet ut fra kilden.',
-      rledelse: 'Statsministeren, statsrådene, statssekretærene og de politiske rådgiverne. Søk og filtrer på departement, rolle og parti, og åpne en person for bakgrunn, ansvarsområder, uttalelser, taler og spørsmål fra Stortinget. Under historikk finner du regjeringene og departementsstrukturen over tid.',
-      rforvaltning: 'Hvordan staten er organisert: direktorater, tilsyn, etater, statsforetak, helseforetak, statsaksjeselskaper, nemnder og andre statlige virksomheter. Se organisasjonskartet per departement, finn hvem som har ansvar på et politikkområde, og åpne en virksomhet for styring, budsjett, tildelingsbrev og publiseringer.',
-      rhoringer: 'Departementenes offentlige høringer: åpne høringer etter frist, nylig sendte og avsluttede, med høringskalender og kobling til senere saker. Stortingets komitéhøringer finner du under Stortinget.',
-      rutredninger: 'Tidlig politikkutvikling og langsiktige prioriteringer: offentlige utvalg, NOU-er, andre utredninger, stortingsmeldinger, strategier og handlingsplaner. Tidslinjen viser dokumenterte steg videre: høring, proposisjon og Stortingets behandling.',
-      rpubliseringer: 'Alt departementene publiserer på regjeringen.no: nyheter og pressemeldinger, taler, høringer, proposisjoner, forskrifter, meldinger, NOU-er, strategier og rapporter. Publiseringer om samme sak er slått sammen, og vesentlige endringer er begrunnet. Statistikken ligger nederst.',
+      etater: 'Departementene med statsråd, budsjett, vesentlige saker og åpne høringer. Åpne et departement for hele profilen.',
+      rsammendrag: 'Følg regjeringens politiske prioriteringer, regulatoriske endringer og kommende beslutninger.',
+      rledelse: 'Statsrådene, statssekretærene og de politiske rådgiverne, med profil for hver person.',
+      rforvaltning: 'Departementene og de underliggende virksomhetene: organisasjonskart, alle statlige virksomheter og hvem som har ansvar for et fagområde.',
+      rhoringer: 'Departementenes høringer, sortert etter frist. Stortingets komitéhøringer ligger under Stortinget.',
+      rutredninger: 'Utvalg, NOU-er, utredninger, meldinger, strategier og handlingsplaner, med dokumentert oppfølging.',
+      rpubliseringer: 'Alt departementene publiserer på regjeringen.no, med vesentlige saker markert.',
       vsammendrag: 'De viktigste tallene om velgerne: partibytte, lojalitet, valgdeltakelse, sakene som avgjorde og utviklingen over tid. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB, SSBs statistikkbank og valgresultatene.',
       vvandring: 'Hvordan velgerne beveget seg mellom partiene: velgerstrømmer, hvor hvert partis velgere kom fra og gikk, netto vinning og tap siden 1989, lojalitet, mobilisering av hjemmesittere, når velgerne bestemte seg og taktisk stemmegivning. Velg stortingsvalg eller lokalvalg.',
       vprofil: 'Hvem stemmer hva: partivalg etter kjønn, alder, utdanning, inntekt, arbeid, sektor, yrke og innvandringsbakgrunn. Se hva en gruppe stemmer, et partis oppslutning over tid eller sammenlign to valg.',
@@ -673,7 +673,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             />
           </div>
         </div>}
-        <main className={`innhold hoved${sektor === 'helse' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'nyheter') ? ' pa-fane' : ''}`}>
+        <main className={`innhold hoved${sektor === 'helse' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'nyheter' || hoved === 'regjering') ? ' pa-fane' : ''}`}>
           {GRUPPE[aktivUnder]?.deler && (() => {
             const deler = GRUPPE[aktivUnder].deler!;
             const denne = deler.find((d) => d.id === aktivUnder);
