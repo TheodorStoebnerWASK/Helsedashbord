@@ -1,7 +1,7 @@
 'use client';
 // Byggesteiner for fanen Velgerne: felles filter, graf av en SSB-tabell (med nedtrekk for hver dimensjon),
 // graf av en rapporttabell (med valg av gruppe eller parti) og en tabellvelger per tema.
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Segment, Chips } from '../../../felles';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
@@ -47,6 +47,36 @@ export function FilterLinje({ vis }: { vis: ('partier' | 'omrade' | 'periode' | 
   );
 }
 
+// ---------- Kompakt flervalg (i stedet for mange filterknapper) ----------
+/** Nedtrekk med avkrysning. Brukes når det er mange valg, så grafen ikke drukner i knapper. */
+export function Flervalg({ etikett, valg, valgt, sett, farge }: { etikett: string; valg: { id: string; navn: string }[]; valgt: string[]; sett: (v: string[]) => void; farge?: (id: string) => string }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const lukk = (e: MouseEvent) => { if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false; };
+    document.addEventListener('click', lukk); return () => document.removeEventListener('click', lukk);
+  }, []);
+  const tekst = valgt.length === 0 ? 'Ingen valgt' : valgt.length <= 2 ? valg.filter((v) => valgt.includes(v.id)).map((v) => v.navn).join(', ') : `${valgt.length} av ${valg.length} valgt`;
+  return (
+    <details className="flervalg" ref={ref}>
+      <summary><span className="flervalg-etikett">{etikett}</span> {tekst}</summary>
+      <div className="flervalg-liste" role="group" aria-label={etikett}>
+        <div className="flervalg-handling">
+          <button type="button" className="lenkeknapp" onClick={() => sett(valg.map((v) => v.id))}>Alle</button>
+          <button type="button" className="lenkeknapp" onClick={() => sett([])}>Ingen</button>
+        </div>
+        {valg.map((v) => (
+          <label key={v.id}>
+            <input type="checkbox" checked={valgt.includes(v.id)} onChange={() => sett(valgt.includes(v.id) ? valgt.filter((x) => x !== v.id) : [...valgt, v.id])} />
+            {farge && <i className="prikk" style={{ background: farge(v.id) }} />}{v.navn}
+          </label>
+        ))}
+      </div>
+    </details>
+  );
+}
+const MANGE_VALG = 6;
+const stor = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 // ---------- Graf av en SSB-tabell ----------
 const TOTAL = /^(i alt|alle|begge kjønn|hele|sum alle|alder i alt|utdanningsnivå i alt|alle næringer|alle yrker|alle aldre|alle inntektsgrupper|alle kommuner|hele befolkningen|alle typer valg|alle utdanningsnivå)/i;
 const standardKode = (k: Kube, dim: string) => {
@@ -90,7 +120,7 @@ export function KubeGraf(p: KubeValg) {
   };
   xKoder.sort(rekke(x));
   if (serie) alleSerier.sort(rekke(serie));
-  const mange = alleSerier.length > 6;
+  const mange = alleSerier.length > MANGE_VALG;
   const valgteSerier = serie ? (serieValg ?? (p.startSerier?.length && !byttet ? p.startSerier : alleSerier.slice(0, mange ? 5 : 99).map((v) => v.id))).filter((s) => alleSerier.some((v) => v.id === s)) : [];
   const navn = (dim: string, kode: string) => (erPartiDim(dim) || /^PolitParti/.test(dim) ? partiNavn(ssbParti(kode) || dimNavn(k, dim, kode)) : dimNavn(k, dim, kode).replace(/ \(prosent\)$/, ''));
   const farge = (dim: string, kode: string, i: number) => (erPartiDim(dim) || /^PolitParti/.test(dim) ? partiFargeV(ssbParti(kode) || '') : FARGER[i % FARGER.length]);
@@ -102,7 +132,8 @@ export function KubeGraf(p: KubeValg) {
     id: `vk-${p.id}-${x}-${serie || ''}-${Object.values(aktivtValg).join('.')}-${valgteSerier.join('.')}-${f.fra}${f.til}${f.partier.join('')}`,
     tittel: p.tittel, undertittel: [p.undertittel, ...filterDims.filter((d) => d.verdier.length > 1 && !/^ContentsCode$/.test(d.kode) || (d.kode === 'ContentsCode' && d.verdier.length > 1)).map((d) => navn(d.kode, aktivtValg[d.kode]))].filter(Boolean).join('. '),
     kilde: ssbKilde(k), datatype: k.type, enhet: p.enhet ?? '%', form: p.form || (linje ? 'linje' : (xKoder.length > 9 || xKoder.some((v) => navn(x, v.id).length > 16)) && !enkelSerieParti ? 'liggende' : 'stolpe'),
-    skraEtiketter: linje && xKoder.length > 14,
+    skraEtiketter: linje && (xKoder.length > 14 || (xKoder.length > 6 && xKoder.some((v) => navn(x, v.id).length > 6))),
+    utenEndeEtikett: linje && (valgteSerier.length > 3 || valgteSerier.some((v) => navn(serie || '', v).length > 18)),
     kategorier: xKoder.map((v) => navn(x, v.id)),
     serier: serie
       ? valgteSerier.map((s, i) => ({ navn: navn(serie, s), farge: farge(serie, s, i), data: xKoder.map((v) => kubeVerdi(k, { ...aktivtValg, [x]: v.id, [serie]: s })) }))
@@ -122,7 +153,7 @@ export function KubeGraf(p: KubeValg) {
               {alt.map((a) => <option key={a.id} value={a.id}>{navn(d.kode, a.id)}</option>)}
             </select></label>;
       })}
-      {serie && mange && <Chips valg={alleSerier.map((v) => ({ id: v.id, navn: navn(serie, v.id) }))} valgt={valgteSerier} sett={setSerieValg} />}
+      {serie && mange && <Flervalg etikett={stor(k.dims.find((d) => d.kode === serie)?.navn || 'Vis')} valg={alleSerier.map((v) => ({ id: v.id, navn: navn(serie, v.id) }))} valgt={valgteSerier} sett={setSerieValg} farge={erPartiDim(serie) ? (id) => partiFargeV(ssbParti(id) || '') : undefined} />}
       {p.byttAkser && p.serie && <button className="knapp--stille knapp" onClick={() => { setByttet(!byttet); setSerieValg(null); }}>Bytt akser</button>}
     </>
   );
@@ -148,7 +179,8 @@ export function RapportGraf({ t, hoyde, startRad, startKolonne, startVisning, st
     : t.rader.slice(0, 8);
   const spec = tabellSpec(t, { rad, kolonne, visning, rader: rader.length ? rader : forvalgRader, kolonner });
   const kontroller = tid ? (
-    t.rader.length > 1 ? <Chips valg={t.rader.map((r) => ({ id: r, navn: erParti(r) ? partiNavn(r) : r }))} valgt={rader.length ? rader : forvalgRader} sett={setRader} farge={(id) => (erParti(id) ? partiFargeV(id) : '#7D7A74')} /> : null
+    t.rader.length > MANGE_VALG ? <Flervalg etikett="Vis" valg={t.rader.map((r) => ({ id: r, navn: erParti(r) ? partiNavn(r) : r }))} valgt={rader.length ? rader : forvalgRader} sett={setRader} farge={(id) => (erParti(id) ? partiFargeV(id) : '#7D7A74')} />
+      : t.rader.length > 1 ? <Chips valg={t.rader.map((r) => ({ id: r, navn: erParti(r) ? partiNavn(r) : r }))} valgt={rader.length ? rader : forvalgRader} sett={setRader} farge={(id) => (erParti(id) ? partiFargeV(id) : '#7D7A74')} /> : null
   ) : partiKol ? (
     <>
       {t.rader.length > 1 && <Segment etikett="Vis" verdi={visning} sett={setVisning} valg={[{ id: 'rad', navn: 'Hva gruppen stemmer' }, { id: 'kolonne', navn: 'Partiet i gruppene' }]} />}
@@ -158,6 +190,7 @@ export function RapportGraf({ t, hoyde, startRad, startKolonne, startVisning, st
   ) : t.kolonner.length > 1 ? (
     t.rader.filter(erParti).length >= 3
       ? <label className="velger-etikett">Vis<select className="sesjonvelger" value={kolonner[0] || t.kolonner[0]} onChange={(e) => setKolonner([e.target.value])}>{t.kolonner.map((k) => <option key={k}>{k}</option>)}</select></label>
+      : t.kolonner.length > MANGE_VALG ? <Flervalg etikett="Vis" valg={t.kolonner.map((k) => ({ id: k, navn: erParti(k) ? partiNavn(k) : k }))} valgt={kolonner.length ? kolonner : spec.serier.map((x) => t.kolonner.find((k) => k === x.navn || partiNavn(k) === x.navn) || x.navn)} sett={setKolonner} />
       : <Chips valg={t.kolonner.map((k) => ({ id: k, navn: erParti(k) ? partiNavn(k) : k }))} valgt={kolonner.length ? kolonner : spec.serier.map((x) => t.kolonner.find((k) => k === x.navn || partiNavn(k) === x.navn) || x.navn)} sett={setKolonner} />
   ) : null;
   return (

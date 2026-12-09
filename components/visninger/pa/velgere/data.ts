@@ -84,6 +84,7 @@ export function tabellSpec(t: RapportTabell, valg: { rad?: string; kolonne?: str
     return {
       id: `vt-${t.id}-${rader.join('|').slice(0, 60)}`, tittel: t.tittel, undertittel: `${enhetTekst}. ${aar}`.trim(), form: 'linje', kategorier: aarKol.map(([k]) => String(k)),
       serier: rader.map((r, i) => ({ navn: partiNavn(r), farge: erParti(r) ? partiFargeV(r) : FARGER[i % FARGER.length], data: aarKol.map(([, ki]) => tallEllerNull(t.data[t.rader.indexOf(r)][ki])) })),
+      skraEtiketter: aarKol.length > 14, utenEndeEtikett: rader.length > 3 || rader.some((r) => partiNavn(r).length > 18),
       ...felles,
     };
   }

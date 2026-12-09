@@ -101,27 +101,27 @@ export function PaVelgere({ del, deler }: { del?: '2025' | '2023' | 'tid'; deler
 
   const hvorGikk: GrafSpec = useMemo(() => {
     const k = D.overganger2025.kolonner2025.filter((x) => (m[parti]?.[x] ?? 0) > 0).sort((a, c) => (m[parti][c] ?? 0) - (m[parti][a] ?? 0));
-    return { id: `velg-gikk-${parti}`, tittel: `Hvor gikk ${navn(parti)}s velgere fra 2021?`, undertittel: 'Stemmegivning i 2025, prosent av partiets velgere i 2021', kilde: `${KILDE25}, tabell 6.1`, form: 'liggende', enhet: '%', kategorier: k.map(navn), serier: [{ navn: '2025', data: k.map((x) => m[parti][x] ?? 0), fargerPerPunkt: k.map(fargeFor) }] };
+    return { id: `velg-gikk-${parti}`, tittel: `Hvor gikk ${navn(parti)}s velgere fra 2021?`, undertittel: 'Stemmegivning i 2025, prosent av partiets velgere i 2021', kilde: `${KILDE25}, tabell 6.1`, datatype: 'panel', form: 'liggende', enhet: '%', kategorier: k.map(navn), serier: [{ navn: '2025', data: k.map((x) => m[parti][x] ?? 0), fargerPerPunkt: k.map(fargeFor) }] };
   }, [parti, m]);
   const hvorKom: GrafSpec = useMemo(() => {
     const k = Object.keys(fra[parti] || {}).filter((x) => (fra[parti][x] ?? 0) > 0).sort((a, c) => (fra[parti][c] ?? 0) - (fra[parti][a] ?? 0));
-    return { id: `velg-kom-${parti}`, tittel: `Hvor kom ${navn(parti)}s velgere i 2025 fra?`, undertittel: 'Stemmegivning i 2021, prosent av partiets velgere i 2025', kilde: `${KILDE25}, tabell 6.2`, form: 'liggende', enhet: '%', kategorier: k.map(navn), serier: [{ navn: '2021', data: k.map((x) => fra[parti][x] ?? 0), fargerPerPunkt: k.map(fargeFor) }] };
+    return { id: `velg-kom-${parti}`, tittel: `Hvor kom ${navn(parti)}s velgere i 2025 fra?`, undertittel: 'Stemmegivning i 2021, prosent av partiets velgere i 2025', kilde: `${KILDE25}, tabell 6.2`, datatype: 'panel', form: 'liggende', enhet: '%', kategorier: k.map(navn), serier: [{ navn: '2021', data: k.map((x) => fra[parti][x] ?? 0), fargerPerPunkt: k.map(fargeFor) }] };
   }, [parti, fra]);
   const netto25: GrafSpec = useMemo(() => {
     const d = D.overganger2025.nettoOverganger2021til2025.data[nettoParti] || {};
     const k = Object.keys(d).sort((a, c) => d[c] - d[a]);
-    return { id: `velg-netto25-${nettoParti}`, tittel: `${navn(nettoParti)}: netto vinning og tap 2021-2025`, undertittel: 'Prosentpoeng av alle velgere. Over null: partiet vant netto velgere fra motparten', kilde: `${KILDE25}, figur 6.3`, form: 'stolpe', enhet: 'pp', kategorier: k.map(navn), serier: [{ navn: 'Netto', data: k.map((x) => d[x]), fargerPerPunkt: k.map(fargeFor) }] };
+    return { id: `velg-netto25-${nettoParti}`, tittel: `${navn(nettoParti)}: netto vinning og tap 2021-2025`, undertittel: 'Prosentpoeng av alle velgere. Over null: partiet vant netto velgere fra motparten', kilde: `${KILDE25}, figur 6.3`, datatype: 'panel', form: 'stolpe', enhet: 'pp', kategorier: k.map(navn), serier: [{ navn: 'Netto', data: k.map((x) => d[x]), fargerPerPunkt: k.map(fargeFor) }] };
   }, [nettoParti]);
   const nettoHist: GrafSpec = useMemo(() => {
     const d = D.nettovandringer[nettoParti === 'R' ? 'R' : nettoParti] || {};
     const motparter = PARTI.filter((p) => p !== nettoParti && d[p]);
     const perioder = D.nettovandringer._meta.perioder;
     // Én stolpe per periode, stablet med partifargene: over null vant partiet fra motparten, under null tapte det
-    return { id: `velg-nettohist-${nettoParti}`, tittel: `${navn(nettoParti)}: netto velgervandringer 1989-2021`, undertittel: 'Prosent av alle i panelet, per valgperiode. Over null: vunnet fra partiet i fargen, under null: tapt til det', kilde: 'Valgforskningsprogrammet, faktaark om nettovandringer', form: 'stolpe', stablet: true, enhet: '%', kategorier: perioder, serier: motparter.map((x) => ({ navn: navn(x), farge: fargeFor(x), data: perioder.map((p) => d[x]?.[p] ?? 0) })) };
+    return { id: `velg-nettohist-${nettoParti}`, tittel: `${navn(nettoParti)}: netto velgervandringer 1989-2021`, undertittel: 'Prosent av alle i panelet, per valgperiode. Over null: vunnet fra partiet i fargen, under null: tapt til det', kilde: 'Valgforskningsprogrammet, faktaark om nettovandringer', datatype: 'panel', form: 'stolpe', stablet: true, enhet: '%', kategorier: perioder, serier: motparter.map((x) => ({ navn: navn(x), farge: fargeFor(x), data: perioder.map((p) => d[x]?.[p] ?? 0) })) };
   }, [nettoParti]);
 
   const bytteSpec: GrafSpec = {
-    id: 'velg-bytte', tittel: 'Stadig flere bytter parti', undertittel: 'Prosent av velgerne, stortingsvalg', kilde: `${KILDE25}, figur 6.1`, form: 'linje', enhet: '%',
+    id: 'velg-bytte', tittel: 'Stadig flere bytter parti', undertittel: 'Prosent av velgerne, stortingsvalg', kilde: `${KILDE25}, figur 6.1`, datatype: 'valgundersokelse', form: 'linje', enhet: '%',
     kategorier: Object.keys(b.serier.byttetPartiBareMellomPartier),
     serier: [
       { navn: 'Byttet parti', farge: '#E3001B', data: Object.values(b.serier.byttetPartiBareMellomPartier) },
@@ -130,31 +130,31 @@ export function PaVelgere({ del, deler }: { del?: '2025' | '2023' | 'tid'; deler
     ],
   };
   const gruppe = Object.entries(b.etterGruppe2025.data).filter(([g]) => g !== 'Totalt');
-  const gruppeSpec: GrafSpec = { id: 'velg-gruppe', tittel: 'Hvem byttet parti i 2025?', undertittel: 'Prosent som stemte et annet parti enn i 2021', kilde: `${KILDE25}, tabell 6.3`, form: 'liggende', enhet: '%', kategorier: gruppe.map(([g]) => g), serier: [{ navn: 'Byttet parti', farge: '#3D99C7', data: gruppe.map(([, v]) => v[0]) }, { navn: 'Over blokkgrensen', farge: '#0B2F6B', data: gruppe.map(([, v]) => v[1]) }] };
+  const gruppeSpec: GrafSpec = { id: 'velg-gruppe', tittel: 'Hvem byttet parti i 2025?', undertittel: 'Prosent som stemte et annet parti enn i 2021', kilde: `${KILDE25}, tabell 6.3`, datatype: 'valgundersokelse', form: 'liggende', enhet: '%', kategorier: gruppe.map(([g]) => g), serier: [{ navn: 'Byttet parti', farge: '#3D99C7', data: gruppe.map(([, v]) => v[0]) }, { navn: 'Over blokkgrensen', farge: '#0B2F6B', data: gruppe.map(([, v]) => v[1]) }] };
 
   const saker = Object.entries(D.viktigsteSaker2025.alle2025.data);
-  const sakerSpec: GrafSpec = { id: 'velg-saker25', tittel: 'Viktigste saker for velgerne i 2025', undertittel: 'Prosent som nevner saken som en av de to viktigste for stemmegivningen', kilde: `${KILDE25}, tabell 5.1`, form: 'liggende', enhet: '%', kategorier: saker.map(([s]) => s), serier: [{ navn: '2025', farge: '#3D99C7', data: saker.map(([, v]) => v) }] };
+  const sakerSpec: GrafSpec = { id: 'velg-saker25', tittel: 'Viktigste saker for velgerne i 2025', undertittel: 'Prosent som nevner saken som en av de to viktigste for stemmegivningen', kilde: `${KILDE25}, tabell 5.1`, datatype: 'valgundersokelse', form: 'liggende', enhet: '%', kategorier: saker.map(([s]) => s), serier: [{ navn: '2025', farge: '#3D99C7', data: saker.map(([, v]) => v) }] };
   const topp = saker.slice(0, 7).map(([s]) => s);
   const aar = Object.keys(D.viktigsteSaker2025.tidsserie2005_2025.data[topp[0]]);
-  const sakerTidSpec: GrafSpec = { id: 'velg-sakertid', tittel: 'Sakene som avgjør, 2005-2025', undertittel: 'Prosent som nevner saken, de sju viktigste i 2025', kilde: `${KILDE25}, tabell 5.1`, form: 'linje', enhet: '%', kategorier: aar, serier: topp.map((s, i) => ({ navn: s, farge: ['#E3001B', '#1A7FD6', '#0B2F6B', '#F2B400', '#6AAE39', '#8A0B1F', '#00807A'][i], data: aar.map((a) => D.viktigsteSaker2025.tidsserie2005_2025.data[s][a] ?? 0) })) };
+  const sakerTidSpec: GrafSpec = { id: 'velg-sakertid', tittel: 'Sakene som avgjør, 2005-2025', undertittel: 'Prosent som nevner saken, de sju viktigste i 2025', kilde: `${KILDE25}, tabell 5.1`, datatype: 'valgundersokelse', form: 'linje', enhet: '%', kategorier: aar, serier: topp.map((s, i) => ({ navn: s, farge: ['#E3001B', '#1A7FD6', '#0B2F6B', '#F2B400', '#6AAE39', '#8A0B1F', '#00807A'][i], data: aar.map((a) => D.viktigsteSaker2025.tidsserie2005_2025.data[s][a] ?? 0) })) };
   const etterParti = D.viktigsteSaker2025.etterParti.data;
   const partiSaker = Object.keys(etterParti.A || {});
 
   const lok = D.viktigsteSaker2023lokal.kommune;
   const lokSaker = Object.entries(lok.data2023).filter(([s]) => s !== 'Andre saker');
-  const lokSpec: GrafSpec = { id: 'velg-lok23', tittel: 'Viktigste sak ved kommunevalget 2023', undertittel: 'Prosent av velgerne (én sak hver)', kilde: `${KILDE23}, tabell 2.1`, form: 'liggende', enhet: '%', kategorier: lokSaker.map(([s]) => s), serier: [{ navn: '2023', farge: '#3D99C7', data: lokSaker.map(([, v]) => v) }] };
+  const lokSpec: GrafSpec = { id: 'velg-lok23', tittel: 'Viktigste sak ved kommunevalget 2023', undertittel: 'Prosent av velgerne (én sak hver)', kilde: `${KILDE23}, tabell 2.1`, datatype: 'valgundersokelse', form: 'liggende', enhet: '%', kategorier: lokSaker.map(([s]) => s), serier: [{ navn: '2023', farge: '#3D99C7', data: lokSaker.map(([, v]) => v) }] };
   const deltAar = Object.keys(D.lokal2023.valgdeltakelseOverTid.kommunestyrevalg);
-  const deltSpec: GrafSpec = { id: 'velg-delt', tittel: 'Valgdeltakelse ved lokalvalg 1975-2023', undertittel: 'Prosent', kilde: `${KILDE23}, figur 3.1`, form: 'linje', enhet: '%', kategorier: deltAar, serier: [{ navn: 'Kommunestyrevalg', farge: '#0A0A0A', data: deltAar.map((a) => D.lokal2023.valgdeltakelseOverTid.kommunestyrevalg[a]) }, { navn: 'Fylkestingsvalg', farge: '#3D99C7', data: deltAar.map((a) => D.lokal2023.valgdeltakelseOverTid.fylkestingsvalg[a]) }] };
+  const deltSpec: GrafSpec = { id: 'velg-delt', tittel: 'Valgdeltakelse ved lokalvalg 1975-2023', undertittel: 'Prosent', kilde: `${KILDE23}, figur 3.1`, datatype: 'valgresultat', form: 'linje', enhet: '%', kategorier: deltAar, serier: [{ navn: 'Kommunestyrevalg', farge: '#0A0A0A', data: deltAar.map((a) => D.lokal2023.valgdeltakelseOverTid.kommunestyrevalg[a]) }, { navn: 'Fylkestingsvalg', farge: '#3D99C7', data: deltAar.map((a) => D.lokal2023.valgdeltakelseOverTid.fylkestingsvalg[a]) }] };
   const deling = D.lokal2023.stemmedeling.etterParti.data;
   const delingP = PARTI.filter((p) => deling[p] != null);
-  const delingSpec: GrafSpec = { id: 'velg-deling', tittel: 'Stemte ulikt i kommune- og fylkesvalget', undertittel: 'Prosent av partiets kommunevelgere som stemte på et annet parti til fylkestinget, 2023', kilde: `${KILDE23}, tabell 4.6`, form: 'stolpe', enhet: '%', kategorier: delingP.map(navn), serier: [{ navn: 'Stemmedeling', data: delingP.map((p) => deling[p]), fargerPerPunkt: delingP.map(fargeFor) }] };
+  const delingSpec: GrafSpec = { id: 'velg-deling', tittel: 'Stemte ulikt i kommune- og fylkesvalget', undertittel: 'Prosent av partiets kommunevelgere som stemte på et annet parti til fylkestinget, 2023', kilde: `${KILDE23}, tabell 4.6`, datatype: 'valgundersokelse', form: 'stolpe', enhet: '%', kategorier: delingP.map(navn), serier: [{ navn: 'Stemmedeling', data: delingP.map((p) => deling[p]), fargerPerPunkt: delingP.map(fargeFor) }] };
   const lojal = D.lokal2023.partilojalitet2019til2023.data;
   const lojalP = Object.keys(lojal).sort((a, c) => lojal[c] - lojal[a]);
-  const lojalSpec: GrafSpec = { id: 'velg-lojal', tittel: 'Lojale kommunevelgere 2019-2023', undertittel: 'Prosent av partiets velgere i 2019 som stemte det samme i 2023', kilde: `${KILDE23}, tabell 1.3`, form: 'stolpe', enhet: '%', kategorier: lojalP.map(navn), serier: [{ navn: 'Stemte samme parti', data: lojalP.map((p) => lojal[p]), fargerPerPunkt: lojalP.map(fargeFor) }] };
+  const lojalSpec: GrafSpec = { id: 'velg-lojal', tittel: 'Lojale kommunevelgere 2019-2023', undertittel: 'Prosent av partiets velgere i 2019 som stemte det samme i 2023', kilde: `${KILDE23}, tabell 1.3`, datatype: 'valgundersokelse', form: 'stolpe', enhet: '%', kategorier: lojalP.map(navn), serier: [{ navn: 'Stemte samme parti', data: lojalP.map((p) => lojal[p]), fargerPerPunkt: lojalP.map(fargeFor) }] };
   const lok1923 = D.overganger2025.andreMatriser.lokalvalg2019til2023kommunestyre;
 
   const lojal25 = PARTI.map((p) => [p, m[p]?.[p] ?? 0] as const).sort((a, c) => c[1] - a[1]);
-  const lojal25Spec: GrafSpec = { id: 'velg-lojal25', tittel: 'Lojale stortingsvelgere 2021-2025', undertittel: 'Prosent av partiets velgere i 2021 som stemte det samme i 2025', kilde: `${KILDE25}, tabell 6.1`, form: 'stolpe', enhet: '%', kategorier: lojal25.map(([p]) => navn(p)), serier: [{ navn: 'Stemte samme parti', data: lojal25.map(([, v]) => v), fargerPerPunkt: lojal25.map(([p]) => fargeFor(p)) }] };
+  const lojal25Spec: GrafSpec = { id: 'velg-lojal25', tittel: 'Lojale stortingsvelgere 2021-2025', undertittel: 'Prosent av partiets velgere i 2021 som stemte det samme i 2025', kilde: `${KILDE25}, tabell 6.1`, datatype: 'panel', form: 'stolpe', enhet: '%', kategorier: lojal25.map(([p]) => navn(p)), serier: [{ navn: 'Stemte samme parti', data: lojal25.map(([, v]) => v), fargerPerPunkt: lojal25.map(([p]) => fargeFor(p)) }] };
 
   const partiValg = PARTI.map((p) => ({ id: p, navn: navn(p) }));
   return (
@@ -250,3 +250,69 @@ export function PaVelgere({ del, deler }: { del?: '2025' | '2023' | 'tid'; deler
     </>
   );
 }
+
+// ---------- Grafer og nøkkeltall som brukes på Sammendrag ----------
+/** Nøkkeltall om velgeratferd ved stortingsvalget 2025 (valgundersøkelsen 2025). */
+export const VELGER_NOKKEL = {
+  byttet: D.byttetParti.serier.byttetPartiBareMellomPartier['2025'],
+  inklHjemme: D.byttetParti.serier.inklHjemmesittere['2025'],
+  blokk: D.byttetParti.fordeling2025.overBlokkgrensen,
+  innadBlokk: D.byttetParti.fordeling2025.innadIBlokk,
+  forValgkamp: D.byttetParti.naarBestemteVelgerne2025.data['Før valgkampen'].bestemtSeg,
+  kilde: `${KILDE25}, kapittel 6`,
+};
+const SAK_TID = D.viktigsteSaker2025.tidsserie2005_2025 as unknown as { data: Record<string, Record<string, number>>; N: Record<string, number> };
+/** Viktigste saker ved siste valgundersøkelse og endringen fra forrige (samme spørsmål og kategorier, tabell 5.1). */
+export function sakSpecs(): { viktig: GrafSpec; endring: GrafSpec; aar: string; forrige: string } {
+  const aarene = Object.keys(SAK_TID.N).sort();
+  const aar = aarene[aarene.length - 1]; const forrige = aarene[aarene.length - 2];
+  const nTekst = (a: string) => SAK_TID.N[a]?.toLocaleString('nb-NO');
+  const rader = Object.entries(SAK_TID.data).map(([s, v]) => ({ s, v: v[aar] ?? null, e: v[aar] != null && v[forrige] != null ? v[aar] - v[forrige] : null }));
+  const viktig = [...rader].filter((r) => r.v != null && r.v >= 2).sort((a, b) => b.v! - a.v!);
+  const endring = [...rader].filter((r) => r.e != null && Math.abs(r.e) >= 1).sort((a, b) => b.e! - a.e!);
+  return {
+    aar, forrige,
+    viktig: {
+      id: `velg-sam-saker-${aar}`, tittel: `Velgernes viktigste saker ${aar}`, undertittel: `Prosent som nevner saken som en av de to viktigste for stemmegivningen. N = ${nTekst(aar)}`,
+      kilde: `${KILDE25}, tabell 5.1`, datatype: 'valgundersokelse', form: 'liggende', enhet: '%', kategorier: viktig.map((r) => r.s),
+      serier: [{ navn: aar, farge: '#3D99C7', data: viktig.map((r) => r.v) }],
+      merknad: 'Åpent spørsmål, kodet i faste kategorier. Velgerne kan nevne to saker, så summen er over 100. Saker nevnt av under 2 prosent er utelatt.',
+    },
+    endring: {
+      id: `velg-sam-saker-endring-${aar}`, tittel: `Endring fra ${forrige} til ${aar}`, undertittel: `Prosentpoeng. N = ${nTekst(forrige)} (${forrige}) og ${nTekst(aar)} (${aar})`,
+      kilde: `${KILDE25}, tabell 5.1. Egen beregning`, datatype: 'egen', form: 'liggende', enhet: 'pp', kategorier: endring.map((r) => r.s),
+      serier: [{ navn: 'Endring', data: endring.map((r) => r.e), fargerPerPunkt: endring.map((r) => (r.e! > 0 ? '#0B6E4F' : '#B3261E')) }],
+      merknad: `Samme spørsmål og kategorier i begge valgundersøkelsene. ${(D.viktigsteSaker2025 as unknown as { merknad?: string }).merknad || ""} Endringer under 1 poeng er utelatt.`,
+    },
+  };
+}
+/** Partibytte over tid, lojalitet 2021-2025 og partibytte etter gruppe. */
+export function atferdSpecs(): { bytte: GrafSpec; lojal: GrafSpec; gruppe: GrafSpec } {
+  const b = D.byttetParti; const m = D.overganger2025.matrise;
+  const aar = Object.keys(b.serier.byttetPartiBareMellomPartier);
+  const lojal = PARTI.map((p) => [p, m[p]?.[p] ?? null] as const).filter(([, v]) => v != null).sort((a, c) => (c[1] as number) - (a[1] as number));
+  const gruppe = Object.entries(b.etterGruppe2025.data).filter(([g]) => g !== 'Totalt');
+  return {
+    bytte: {
+      id: 'velg-sam-bytte', tittel: 'Velgervandringer over tid', undertittel: `Prosent av velgerne ved stortingsvalg ${aar[0]}-${aar[aar.length - 1]}`, kilde: `${KILDE25}, figur 6.1`, datatype: 'valgundersokelse', form: 'linje', enhet: '%',
+      kategorier: aar, skraEtiketter: true, utenEndeEtikett: true,
+      serier: [
+        { navn: 'Byttet parti', farge: '#3D99C7', data: aar.map((a) => b.serier.byttetPartiBareMellomPartier[a] ?? null) },
+        { navn: 'Endret stemmegivning, inkl. hjemmesitting', farge: '#0B2F6B', data: aar.map((a) => b.serier.inklHjemmesittere[a] ?? null) },
+      ],
+      merknad: 'Byttet parti: andel av dem som stemte ved begge valg. Inkludert hjemmesitting: også de som gikk inn i eller ut av gruppen som ikke stemte.',
+    },
+    lojal: {
+      id: 'velg-sam-lojal', tittel: 'Velgerlojalitet 2021-2025', undertittel: 'Prosent av partiets velgere i 2021 som stemte på samme parti i 2025', kilde: `${KILDE25}, tabell 6.1`, datatype: 'panel', form: 'stolpe', enhet: '%',
+      kategorier: lojal.map(([p]) => navn(p)), serier: [{ navn: 'Stemte samme parti', data: lojal.map(([, v]) => v), fargerPerPunkt: lojal.map(([p]) => fargeFor(p)) }],
+      merknad: 'Panel: de samme velgerne spurt etter begge valg, så tallene bygger ikke på hukommelse.',
+    },
+    gruppe: {
+      id: 'velg-sam-gruppe', tittel: 'Hvem byttet parti i 2025?', undertittel: 'Prosent som stemte et annet parti enn i 2021, etter kjønn, alder og utdanning', kilde: `${KILDE25}, tabell 6.3`, datatype: 'valgundersokelse', form: 'liggende', enhet: '%',
+      kategorier: gruppe.map(([g]) => g), serier: [{ navn: 'Byttet parti', farge: '#3D99C7', data: gruppe.map(([, v]) => v[0]) }, { navn: 'Over blokkgrensen', farge: '#0B2F6B', data: gruppe.map(([, v]) => v[1]) }],
+      merknad: 'Andel av dem som stemte ved begge valg. Undergruppene er små, så forskjeller på noen få poeng er usikre.',
+    },
+  };
+}
+/** Viktige funn fra valgforskningen (med side). */
+export const VELGER_FAKTA = D.fakta;

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../../../felles';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
-import { PaVelgere } from '../Velgere';
+import { PaVelgere, VELGER_NOKKEL, VELGER_FAKTA, sakSpecs, atferdSpecs } from '../Velgere';
 import {
   useVelgerTabeller, useVelgerSsb, type Tabeller, type VelgerSsb, type ValgSum, type RapportTabell,
   ssbParti, partiNavn, partiFargeV, PARTI_REKKE, OMRADER, iOmrade, kildeTekst, KILDEKORT, FARGER, SSB_LISENS,
@@ -18,6 +18,7 @@ export function Velgerne({ fane }: { fane: VelgerFane }) {
   const { s } = useVelgerSsb();
   return (
     <VFilterTilbyder>
+      <div className={`velgere velgere-${fane}`}>
       {feil && <p className="dempet">Klarte ikke å laste tabellene fra valgforskningen.</p>}
       {fane === 'sammendrag' && <Sammendrag t={t} s={s} />}
       {fane === 'vandring' && <Vandringer t={t} s={s} />}
@@ -26,6 +27,7 @@ export function Velgerne({ fane }: { fane: VelgerFane }) {
       {fane === 'holdning' && <Holdninger t={t} s={s} />}
       {fane === 'historikk' && <Historikk t={t} s={s} />}
       <KilderBoks t={t} s={s} />
+      </div>
     </VFilterTilbyder>
   );
 }
@@ -84,35 +86,89 @@ const SAK_KOBLING: Record<string, string> = {
 const VALGNAVN = { st: 'Stortingsvalg', ko: 'Kommunestyrevalg', fy: 'Fylkestingsvalg' };
 
 // ---------- Sammendrag ----------
+/** Lenke fra en graf på forsiden til underfanen med hele analysen. */
+function Videre({ til, tekst }: { til: string; tekst: string }) {
+  return <a className="velger-videre" href={`#velgere/${til}`}>{tekst} →</a>;
+}
 function Sammendrag({ t, s }: P) {
-  const st = resultatSerie(s, 'st');
-  const aar = Object.keys(st).sort();
-  const siste = aar[aar.length - 1];
-  const forrige = aar[aar.length - 2];
   const del = s?.valg.stDeltakelse;
   const delAar = del?.dims.find((d) => d.kode === 'Tid')?.verdier.map(([k]) => k) || [];
-  const delVerdi = (a: string) => (del ? del.v[delAar.indexOf(a)] : null);
-  const rg = (a?: string) => (a ? BLOKK_RG.reduce((x, p) => x + (st[a]?.[p] || 0), 0) : 0);
-  const saker = finn(t, 'km25-t5.1');
+  const delSiste = delAar[delAar.length - 1];
+  const delVerdi = (a?: string) => (del && a ? del.v[delAar.indexOf(a)] : null);
+  const n = VELGER_NOKKEL;
+  const saker = sakSpecs();
+  const atferd = atferdSpecs();
+  const fmtP = (v: number | null | undefined) => (v == null ? '–' : `${String(v).replace('.', ',')} %`);
+  // Sakseierskap: et eget spørsmål (hvilket parti har best politikk), holdt atskilt fra viktigheten
+  const t55 = finn(t, 'km25-t5.5');
+  const viktig = D_SAKER(saker);
+  const eierskap = t55 ? t55.kolonner.map((sak, ki) => {
+    const eiere = t55.rader.map((p, pi) => [p, t55.data[pi][ki]] as const).filter(([p, v]) => typeof v === 'number' && PARTI_REKKE.includes(p)).sort((x, y) => (y[1] as number) - (x[1] as number));
+    const kat = SAK_KOBLING[sak];
+    return { sak, kat, viktig: kat ? viktig[kat] ?? null : null, eiere: eiere.slice(0, 2) as (readonly [string, number])[] };
+  }).filter((x) => x.eiere.length).sort((x, y) => (y.viktig ?? -1) - (x.viktig ?? -1)).slice(0, 8) : [];
   return (
-    <>
-      <div className="stats kompakt">
-        {siste && <Stat tall={`${(st[siste]?.A ?? 0).toLocaleString('nb-NO')} %`} etikett={`Ap ved stortingsvalget ${siste}`} hint={forrige ? `${forrige}: ${(st[forrige]?.A ?? 0).toLocaleString('nb-NO')} %` : undefined} />}
-        {siste && <Stat tall={`${rg(siste).toFixed(1).replace('.', ',')} %`} etikett="rødgrønne partier samlet" hint={`A, SV, Sp, R og MDG. ${forrige}: ${rg(forrige).toFixed(1).replace('.', ',')} %`} />}
-        {siste && delVerdi(siste) != null && <Stat tall={`${String(delVerdi(siste)).replace('.', ',')} %`} etikett={`valgdeltakelse ${siste}`} hint={forrige && delVerdi(forrige) != null ? `${forrige}: ${String(delVerdi(forrige)).replace('.', ',')} %` : undefined} />}
+    <div className="velger-forside">
+      <div className="stats kompakt velger-nokkel">
+        <Stat tall={fmtP(delVerdi(delSiste))} etikett="valgdeltakelse" hint={`Stortingsvalget ${delSiste || ''}${delVerdi(delAar[delAar.length - 2]) != null ? `, ${delAar[delAar.length - 2]}: ${fmtP(delVerdi(delAar[delAar.length - 2]))}` : ''}. Valgstatistikk (SSB)`} />
+        <Stat tall={fmtP(n.byttet)} etikett="byttet parti" hint="2021-2025, av dem som stemte ved begge valg. Valgundersøkelse" />
+        <Stat tall={fmtP(n.inklHjemme)} etikett="endret stemmegivning" hint="2021-2025, medregnet inn og ut av hjemmesitting. Valgundersøkelse" />
+        <Stat tall={fmtP(n.blokk)} etikett="krysset blokkgrensen" hint={`2021-2025, av dem som stemte ved begge valg (${n.innadBlokk} % byttet innad). Valgundersøkelse`} />
+        <Stat tall={fmtP(n.forValgkamp)} etikett="bestemt før valgkampen" hint="Stortingsvalget 2025. Valgundersøkelse" />
       </div>
-      <PaVelgere deler={['nokkeltall']} />
-      <div className="rutenett-2">
-        <KubeGraf id="sam-bytte" kube={s?.kuber.partibytte} x="Tid" serie="ContentsCode" tittel="Velgere som skifter parti fra valg til valg" undertittel="Prosent av velgerne, stortingsvalg" merknad="Valgundersøkelsene (ISF og SSB). Andel av dem som stemte ved begge valg (mellom partiene) og medregnet dem som gikk inn i eller ut av hjemmesittergruppen." />
-        {saker ? <RapportGraf t={saker} startVisning="rad" /> : <KubeGraf id="sam-saker" kube={s?.kuber['viktigste-saker']} x="Tid" serie="ViktigsteSak" tittel="Viktigste saker for velgerne" />}
-      </div>
-      <div className="rutenett-2">
-        <KubeGraf id="sam-delt" kube={s?.kuber['deltakelse-valgtype']} x="Tid" serie="Valgtype" startSerier={['2', '1']} faste={{ Kjonn: '0' }} tittel="Valgdeltakelse" undertittel="Prosent av de stemmeberettigede" startvalg={{}} />
-        <KubeGraf id="sam-tillit" kube={s?.kuber.tillit} x="Tid" serie="InstitusjonOff" startSerier={['04', '02', '03', '06']} faste={{ ContentsCode: 'HoyTillit', Alder: '999', Kjonn: '0', Stemt: '0' }} skjulKoder={['AntallPers']} tittel="Høy tillit til politiske institusjoner" undertittel="Prosent med høy tillit" />
-      </div>
-      <PaVelgere deler={['fakta']} />
-    </>
+
+      <Seksjon tittel="Velgernes politiske prioriteringer" hoyre={<Videre til="vsaker" tekst="Utvikling siden 2005 i Saker og sakseierskap" />}>
+        <div className="rutenett-2 velger-par">
+          <Graf spec={saker.viktig} hoyde={340} />
+          <Graf spec={saker.endring} hoyde={340} />
+        </div>
+        {eierskap.length > 0 && <div className="velger-eierskap">
+          <h3 className="underoverskrift">Hvilket parti har best politikk på saken?</h3>
+          <div className="tabell-rull">
+            <table className="pa-tabell velger-eier-tabell">
+              <thead><tr><th>Sak</th><th className="tall">Viktig {saker.aar}</th><th>Best politikk</th><th>Nest flest</th></tr></thead>
+              <tbody>{eierskap.map((x) => (
+                <tr key={x.sak}>
+                  <td>{x.kat || x.sak}</td>
+                  <td className="tall">{x.viktig != null ? `${x.viktig} %` : '–'}</td>
+                  {x.eiere.map(([p, v], i) => <td key={i}><i className="prikk" style={{ background: partiFargeV(p) }} />{partiNavn(p)} <span className="dempet">{v} %</span></td>)}
+                  {x.eiere.length < 2 && <td />}
+                </tr>))}
+              </tbody>
+            </table>
+          </div>
+          <p className="dempet liten-tekst">To ulike spørsmål i valgundersøkelsen {saker.aar}: hvilke saker som var viktigst for egen stemmegivning (tabell 5.1), og hvilket parti velgerne mener har best politikk på saken (tabell 5.5, prosent av alle, «ingen/vet ikke» holdt utenfor). Kategoriene i de to spørsmålene er ikke helt like.</p>
+        </div>}
+      </Seksjon>
+
+      <Seksjon tittel="Velgeratferd">
+        <div className="rutenett-2 velger-par">
+          <div><Graf spec={atferd.bytte} hoyde={300} /><Videre til="vvandring" tekst="Velgervandringer" /></div>
+          <div><KubeGraf id="sam-delt" kube={s?.kuber['deltakelse-valgtype']} x="Tid" serie="Valgtype" startSerier={['2', '1']} faste={{ Kjonn: '0' }} tittel="Valgdeltakelse" undertittel="Prosent av de stemmeberettigede" startvalg={{}} hoyde={300} /><Videre til="vhistorikk" tekst="Valghistorikk" /></div>
+        </div>
+        <div className="rutenett-2 velger-par">
+          <div><Graf spec={atferd.lojal} hoyde={300} /><Videre til="vvandring" tekst="Hvor velgerne gikk, parti for parti" /></div>
+          <div><KubeGraf id="sam-tillit" kube={s?.kuber.tillit} x="Tid" serie="InstitusjonOff" startSerier={['04', '02', '03', '06']} faste={{ ContentsCode: 'HoyTillit', Alder: '999', Kjonn: '0', Stemt: '0' }} skjulKoder={['AntallPers']} tittel="Høy tillit til politiske institusjoner" undertittel="Prosent med høy tillit" hoyde={300} /><Videre til="vholdning" tekst="Holdninger og tillit" /></div>
+        </div>
+      </Seksjon>
+
+      <Seksjon tittel="Demografiske forskjeller">
+        <div className="rutenett-2 velger-par">
+          <div><KubeGraf id="sam-delt-alder" kube={s?.kuber['deltakelse-kjonn-alder']} x="Alder" serie="Kjonn" skjulKoder={['0']} tittel="Valgdeltakelse etter alder og kjønn" undertittel="Prosent av de stemmeberettigede" hoyde={400} /><Videre til="vprofil" tekst="Velgerprofiler" /></div>
+          <div><Graf spec={atferd.gruppe} hoyde={400} /><Videre til="vprofil" tekst="Partivalg etter bakgrunn" /></div>
+        </div>
+      </Seksjon>
+
+      <details className="metodeboks">
+        <summary>Funn fra valgforskningen ({VELGER_FAKTA.length})</summary>
+        <ul className="funn-liste">{VELGER_FAKTA.map((f) => <li key={f.tekst}>{f.tekst} <span className="dempet liten-tekst">({f.kilde}, s. {f.side})</span></li>)}</ul>
+      </details>
+    </div>
   );
+}
+/** Viktighet per kategori ved siste valgundersøkelse (fra grafen, så tallene er de samme). */
+function D_SAKER(x: ReturnType<typeof sakSpecs>) {
+  return Object.fromEntries(x.viktig.kategorier.map((k, i) => [k, x.viktig.serier[0].data[i]])) as Record<string, number | null>;
 }
 
 // ---------- Velgervandringer ----------
@@ -452,7 +508,8 @@ function Historikk({ t, s }: P) {
 // ---------- Kilder og bruksvilkår ----------
 function KilderBoks({ t, s }: P) {
   return (
-    <Seksjon tittel="Kilder og bruksvilkår">
+    <details className="metodeboks velger-kilder">
+      <summary>Kilde og metode</summary>
       <Datatyper />
       <ul className="funn-liste liten-tekst">
         {Object.entries(t?.kilder || {}).map(([id, k]) => <li key={id}><strong>{KILDEKORT[id] || k.navn}</strong>. {k.ref} <span className="dempet">Lisens: {k.lisens}.</span></li>)}
@@ -461,6 +518,7 @@ function KilderBoks({ t, s }: P) {
       </ul>
       <p className="dempet liten-tekst">Bøkene fra valgforskningen (Konflikt og mobilisering, Lokalvalgene 2023) er lisensiert CC BY-NC-ND 4.0: fri bruk med kildeangivelse, men ikke kommersielt og ikke bearbeidet. Grafer fra disse tallene i betalte kundeleveranser bør avklares med forlaget eller forfatterne. SSB-tallene (CC BY 4.0) kan brukes fritt med kildeangivelse.</p>
       <p className="dempet liten-tekst" style={{ color: FARGER[7] }}>Tall som bare finnes i figurer uten oppgitte verdier i rapportene er ikke tatt med.</p>
-    </Seksjon>
+      <p className="dempet liten-tekst">Valgundersøkelsene er tverrsnitt gjennomført etter hvert valg; de viser velgernes svar ved det valget, ikke løpende holdninger. Siste stortingsvalgundersøkelse er fra 2025, siste lokalvalgundersøkelse fra 2023. Tidsserier vises bare der spørsmål og kategorier er de samme over tid; der de er endret, står det i merknaden til grafen.</p>
+    </details>
   );
 }

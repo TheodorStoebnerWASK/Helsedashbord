@@ -358,7 +358,7 @@ const introSektor = (): Record<string, string> => {
       rhoringer: 'Departementenes høringer, sortert etter frist. Stortingets komitéhøringer ligger under Stortinget.',
       rutredninger: 'Utvalg, NOU-er, utredninger, meldinger, strategier og handlingsplaner, med dokumentert oppfølging.',
       rpubliseringer: 'Alt departementene publiserer på regjeringen.no, med vesentlige saker markert.',
-      vsammendrag: 'De viktigste tallene om velgerne: partibytte, lojalitet, valgdeltakelse, sakene som avgjorde og utviklingen over tid. Tallene er fra valgforskningen ved Institutt for samfunnsforskning og SSB, SSBs statistikkbank og valgresultatene.',
+      vsammendrag: 'Velgeratferd, politiske prioriteringer og holdninger over tid. Basert på norsk valgforskning og valgstatistikk.',
       vvandring: 'Hvordan velgerne beveget seg mellom partiene: velgerstrømmer, hvor hvert partis velgere kom fra og gikk, netto vinning og tap siden 1989, lojalitet, mobilisering av hjemmesittere, når velgerne bestemte seg og taktisk stemmegivning. Velg stortingsvalg eller lokalvalg.',
       vprofil: 'Hvem stemmer hva: partivalg etter kjønn, alder, utdanning, inntekt, arbeid, sektor, yrke og innvandringsbakgrunn. Se hva en gruppe stemmer, et partis oppslutning over tid eller sammenlign to valg.',
       vsaker: 'Sakene velgerne stemmer på og partiene som eier dem. Velg et politikkområde for å se viktighet over tid, viktighet etter parti, sakseierskap, medienes dagsorden og hva velgerne mener på området.',

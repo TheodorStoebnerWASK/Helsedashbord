@@ -1939,3 +1939,37 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .maling-lokal td:nth-child(3) { white-space: normal; min-width: 90px; }
 .maling-lokal td:nth-child(2) { white-space: nowrap; }
 .maling-sperre .maling-sperre-liste { margin-top: -8px; }
+
+/* Velgerne: kompakte overskrifter, mindre luft, flervalg og forside */
+.velgere .seksjon { margin: var(--space-5) 0; }
+.velgere .seksjon-hode { padding-bottom: var(--space-2); margin-bottom: var(--space-3); }
+.velgere .seksjon-hode h2 { font-size: 20px; line-height: 1.25; }
+.velgere .rutenett-2 { margin-bottom: var(--space-4); }
+.velgere .underoverskrift { font-size: 15px; margin: var(--space-3) 0 var(--space-2); }
+.velger-videre { display: inline-block; font-size: 13px; margin-top: 6px; }
+.velger-par > div { display: flex; flex-direction: column; min-width: 0; }
+.velger-par > div > :first-child { flex: 1; }
+.velger-nokkel .stat-hint, .velger-nokkel .hint { font-size: 12px; }
+.velger-eier-tabell { font-size: 13px; }
+.velger-eier-tabell th, .velger-eier-tabell td { padding: 5px 8px; text-align: left; }
+.velger-eier-tabell td.tall, .velger-eier-tabell th.tall { text-align: right; }
+.velger-kilder { margin-top: var(--space-5); }
+.flervalg { position: relative; display: inline-block; font-size: 13px; }
+.flervalg > summary { list-style: none; cursor: pointer; border: 1px solid var(--border-strong); border-radius: 3px; padding: 5px 28px 5px 10px; background: var(--bg-surface, #fff); position: relative; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flervalg > summary::-webkit-details-marker { display: none; }
+.flervalg > summary::after { content: '▾'; position: absolute; right: 9px; top: 4px; color: var(--text-muted, #6B6860); }
+.flervalg-etikett { color: var(--text-muted, #6B6860); margin-right: 4px; }
+.flervalg-liste { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; min-width: 260px; max-height: 320px; overflow: auto; background: var(--bg-surface, #fff); border: 1px solid var(--border-strong); border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,0.10); padding: 6px 0; }
+.flervalg-liste label { display: flex; align-items: center; gap: 6px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+.flervalg-liste label:hover { background: var(--wa-bg, #F8F7F3); }
+.flervalg-handling { display: flex; gap: 12px; padding: 2px 12px 6px; border-bottom: 1px solid var(--border, #E4E1D8); margin-bottom: 4px; }
+.velgere .graf-hode, .maling-forside .graf-hode { flex-wrap: nowrap; }
+.velgere .graf-hode > :first-child, .maling-forside .graf-hode > :first-child { flex: 1 1 auto; min-width: 0; }
+.velger-videre { align-self: flex-start; }
+@media (max-width: 640px) { .velgere .graf-hode, .maling-forside .graf-hode { flex-wrap: wrap; } }
+.velgere .graf-verktoy, .velgere .graf-eksport, .maling-forside .graf-verktoy, .maling-forside .graf-eksport { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 640px) {
+  .velger-nokkel { display: grid !important; grid-template-columns: 1fr 1fr; }
+  .velger-nokkel .stat { padding: var(--space-3) var(--space-2) !important; border-left: 0 !important; }
+  .velger-nokkel .stat-tall { font-size: 26px; }
+}
