@@ -6,6 +6,7 @@ import { GridComponent, TooltipComponent, LegendComponent, MarkLineComponent, Ma
 import { CanvasRenderer } from 'echarts/renderers';
 import { lagEchartsOpsjon, kopierBilde, lastNed, lagPowerPoint, lagPresentasjonsPng, filnavn, DATATYPE_NAVN, type GrafSpec } from '@/lib/graf';
 import { useSamling } from './Samling';
+import { S } from '@/lib/sektor';
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, MarkLineComponent, MarkAreaComponent, CanvasRenderer]);
 
@@ -14,6 +15,10 @@ export function Graf({ spec, hoyde, kontroller, onPunkt }: { spec: GrafSpec; hoy
   const punkt = useRef(onPunkt);
   punkt.current = onPunkt;
   const ref = useRef<HTMLDivElement>(null);
+  const specRef = useRef(spec);
+  specRef.current = spec;
+  const bredde = useRef(0);
+  const tegn = () => inst.current?.setOption(lagEchartsOpsjon(specRef.current, ref.current?.clientWidth || undefined), true);
   const inst = useRef<echarts.ECharts | null>(null);
   const [melding, setMelding] = useState('');
   const [tabell, setTabell] = useState(false);
@@ -24,15 +29,21 @@ export function Graf({ spec, hoyde, kontroller, onPunkt }: { spec: GrafSpec; hoy
     if (!ref.current) return;
     inst.current = echarts.init(ref.current, undefined, { renderer: 'canvas' });
     inst.current.on('click', (p: { dataIndex?: number; seriesIndex?: number }) => { if (punkt.current && p.dataIndex != null) punkt.current(p.dataIndex, p.seriesIndex || 0); });
-    const ro = new ResizeObserver(() => inst.current?.resize());
+    // Ved ny bredde: tegn på nytt (tegnforklaringen kan få flere eller færre linjer) og tilpass størrelsen
+    const ro = new ResizeObserver(() => {
+      const w = ref.current?.clientWidth || 0;
+      if (Math.abs(w - bredde.current) > 40) { bredde.current = w; tegn(); }
+      inst.current?.resize();
+    });
     ro.observe(ref.current);
     // Tegn på nytt når fontene er lastet, så canvas bruker DM Sans
-    document.fonts?.ready.then(() => inst.current?.setOption(lagEchartsOpsjon(spec), true));
+    document.fonts?.ready.then(tegn);
     return () => { ro.disconnect(); inst.current?.dispose(); inst.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    inst.current?.setOption(lagEchartsOpsjon(spec), true);
+    tegn();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spec]);
 
   const vis = (m: string) => { setMelding(m); setTimeout(() => setMelding(''), 2200); };
@@ -48,6 +59,7 @@ export function Graf({ spec, hoyde, kontroller, onPunkt }: { spec: GrafSpec; hoy
           <h3>{spec.tittel}</h3>
           {spec.undertittel && <p className="dempet">{spec.undertittel}</p>}
         </div>
+        {(() => { const verktoy = (
         <div className="graf-verktoy" role="toolbar" aria-label="Eksporter graf">
           <button title="Kopier som bilde og lim rett inn i PowerPoint" onClick={async () => {
             const bilde = png();
@@ -61,7 +73,10 @@ export function Graf({ spec, hoyde, kontroller, onPunkt }: { spec: GrafSpec; hoy
             onClick={() => { if (samling.har(spec.id)) { samling.fjern(spec.id); vis('Fjernet fra presentasjonen'); } else { samling.leggTil(spec); vis('Lagt til i presentasjonen'); } }}
           >{samling.har(spec.id) ? '✓ Presentasjon' : '+ Presentasjon'}</button>
           <button title="Vis tallene som tabell" className={tabell ? 'aktiv' : ''} onClick={() => setTabell(!tabell)}>Tabell</button>
-        </div>
+        </div>);
+          // WA Public Affairs: alle eksportvalg samlet bak én diskré knapp
+          return S().id === 'pa' ? <details className="graf-eksport"><summary aria-label="Eksporter og vis som tabell">Eksporter <span aria-hidden>▾</span></summary>{verktoy}</details> : verktoy;
+        })()}
       </figcaption>
       {kontroller && <div className="graf-kontroller">{kontroller}</div>}
       <div ref={ref} className={onPunkt ? 'graf-klikkbar' : undefined} title={onPunkt ? 'Klikk på et punkt eller en stolpe for å se sakene' : undefined} style={{ height: autoHoyde, width: '100%', display: tabell || tom ? 'none' : 'block' }} />

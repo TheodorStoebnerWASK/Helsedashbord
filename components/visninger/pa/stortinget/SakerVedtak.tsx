@@ -1,7 +1,8 @@
 'use client';
 // Saker og vedtak: saksoversikt med filtre, en egen side per sak med tidslinje for saksgangen, dokumenter, vedtak og
 // voteringer, en oversikt over siste vedtak og en forklaring av anmodningsvedtak.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { usePaStart } from '../oversikt/felles';
 import { useData, Seksjon, ElementListe, Segment, PersonLenke, PartiMerke, useUnderside } from '../../../felles';
 import { PARTIER, PARTI_REKKEFOLGE, partiKort } from '@/lib/parti';
 import { datoKort } from '@/lib/analyse';
@@ -23,6 +24,9 @@ function SakListe() {
   const [komite, setKomite] = useState('');
   const [type, setType] = useState('');
   const [status, setStatus] = useState('');
+  // Nøkkeltall på Oversikt kan sende hit med et ferdig statusfilter
+  const start = usePaStart('stortinget/saker');
+  useEffect(() => { if (start?.status) { setVis('saker'); setStatus(String(start.status)); } }, [start]);
   const [ordforer, setOrdforer] = useState('');
   const [fra, setFra] = useState('');
   const [til, setTil] = useState('');

@@ -64,6 +64,11 @@ import { PaStatistikk } from './visninger/pa/Statistikk';
 import { Velgerne } from './visninger/pa/velgere/Seksjoner';
 import { Departementer } from './visninger/pa/Departementer';
 import { LokaltFilter } from './visninger/pa/stortinget/felles';
+import { PaSammendrag } from './visninger/pa/oversikt/Sammendrag';
+import { PaKalender } from './visninger/pa/oversikt/Kalender';
+import { PaOmrader } from './visninger/pa/oversikt/Omrader';
+import { PaEndringer } from './visninger/pa/oversikt/Endringer';
+import { PaNyheter } from './visninger/pa/oversikt/Nyheter';
 import { StortingSammendrag } from './visninger/pa/stortinget/Sammendrag';
 import { Representanter } from './visninger/pa/stortinget/Representanter';
 import { Partier } from './visninger/pa/stortinget/Partier';
@@ -90,7 +95,7 @@ import { PolitikerPanel } from './visninger/pol/Profil';
 // Oversikt for de andre dashbordene: sammendrag, kalender og temaer
 const OVERSIKT_UNDER = [
   { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' },
-  { id: 'temaer', navn: 'Temaer og store endringer', deler: [{ id: 'temaer', navn: 'Temaer' }, { id: 'endringer', navn: 'Store endringer' }] },
+  { id: 'temaer', navn: 'Politikkområder', deler: [{ id: 'temaer', navn: 'Politikkområder' }, { id: 'endringer', navn: 'Store endringer' }] },
 ] as const;
 // Politikk slik den var før forenklingen av WA Helse. Brukes fortsatt av WA Maritim og WA Kritisk infrastruktur.
 const POLITIKK_FELLES = [
@@ -428,10 +433,18 @@ function DashbordVelger() {
   );
 }
 
+// WA Public Affairs: korte forklaringer for Oversikt og Nyheter
+const INTRO_PA: Record<string, string> = {
+  kalender: 'Følg kommende politiske behandlinger, høringer og frister. Bruk kalenderen til å planlegge møter, innspill og påvirkningsarbeid.',
+  temaer: 'Aktiviteten i hvert politikkområde de siste 90 dagene. Klikk på et område for saker, høringer, aktører og utvikling over tid.',
+  endringer: 'Saker som kan gi store endringer, samlet per prosess fra forslag og høring til vedtak. Vurderingen er automatisk og bygger på nøkkelord.',
+  nyheter: 'Følg den politiske nyhetsdekningen i norske riksmedier, næringslivsaviser, fagmedier og regionalaviser.',
+};
+
 export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   settSektor(sektor);
   const { faner: FANER_AKTIV, FORELDER, GRUPPE, SIDER } = KART[sektor];
-  const INTRO_AKTIV = sektor === 'helse' ? INTRO : introSektor();
+  const INTRO_AKTIV = sektor === 'helse' ? INTRO : sektor === 'pa' ? { ...introSektor(), ...INTRO_PA } : introSektor();
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
@@ -497,7 +510,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   // Filterlinjen øverst vises bare på noen faner. Der den er skjult, gjelder standardfiltrene, slik at et filter
   // valgt på én fane aldri skjuler innhold på en annen fane der du ikke ser eller kan endre det.
   // WA Helse › Politikk har ingen felles filterlinje: hver side har sine egne filtre, og ingenting følger med til neste fane.
-  const visFilterlinje = MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor === 'helse' && hoved === 'politikk') && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && (hoved === 'stortinget' || hoved === 'regjering'));
+  const visFilterlinje = MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor === 'helse' && hoved === 'politikk') && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && ['stortinget', 'regjering', 'oversikt', 'nyheter'].includes(hoved));
   const filtreAktive = useMemo(() => (visFilterlinje ? filtre : FILTRE_START), [visFilterlinje, filtre]);
 
   const filtrert = useMemo(() => {
@@ -589,16 +602,15 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                 </> : sektor === 'maritim' ? <>
                   WA Maritim samler den maritime politikken og markedet på ett sted: {S().komite.toLowerCase()}, {S().ministeren} og {S().dep}, etatene, og rederiene, verftene, leverandørene, havnene og havbruks- og sjømatselskapene.
                 </> : sektor === 'pa' ? <>
-                  WA Public Affairs samler hele norsk politikk på ett sted: alle komiteene og sakene på Stortinget, spørsmålene til regjeringen, alt departementene publiserer, statsbudsjettet, meningsmålingene, lokalpolitikken i kommunene og fylkene, og de politiske nyhetene fra de store mediene.
+                  WA Public Affairs gir deg oversikt over den politiske utviklingen i Norge. Følg saker på Stortinget og i regjeringen, finn relevante beslutningstakere og identifiser muligheter for påvirkning.
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}
-                {sektor === 'pa' && ' Bruk det til å se hva som skjer, finne riktig tidspunkt å påvirke og forberede møter med kunder og politikere.'}
                 {(sektor === 'maritim' || sektor === 'kritisk') && ' Øverst ser du møtene fremover og de som er avholdt, hvem som har booket flest møter, og de aktive kundene. Politikken finner du under Politikk.'}
               </p>
               <p className="hero-meta">Oppdatert {datoTid(data.meta.oppdatert)}</p>
             </div>
-            <aside className="hero-team" aria-label={`Teamet bak ${S().navn}`}>
+            <aside className={`hero-team${sektor === 'pa' ? ' hero-team--rutenett' : ''}`} aria-label={`Teamet bak ${S().navn}`}>
               <p className="eyebrow">Teamet bak {S().navn}</p>
               <ul>
                 {team().map((p) => (
@@ -661,7 +673,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             />
           </div>
         </div>}
-        <main className={`innhold hoved${sektor === 'helse' ? ' helse' : ''}`}>
+        <main className={`innhold hoved${sektor === 'helse' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'nyheter') ? ' pa-fane' : ''}`}>
           {GRUPPE[aktivUnder]?.deler && (() => {
             const deler = GRUPPE[aktivUnder].deler!;
             const denne = deler.find((d) => d.id === aktivUnder);
@@ -685,12 +697,12 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             return t && aktivUnder !== 'profil' && !enkelside && !(sektor === 'helse' && aktivUnder === 'temaer' && tema) ? <p className="visning-intro">{t}</p> : null;
           })()}
           {sektor === 'helse' && <MoteImport />}
-          {vis('sammendrag') && (sektor !== 'pa' ? <Salgsforside /> : <Oversikt gaTil={byttFane} />)}
+          {vis('sammendrag') && (sektor !== 'pa' ? <Salgsforside /> : <PaSammendrag />)}
           {vis('polsammendrag') && (sektor === 'helse' ? <PolOversikt /> : <Oversikt gaTil={byttFane} />)}
-          {vis('kalender') && (sektor === 'helse' ? <PolKalender /> : <Kalender />)}
-          {vis('temaer') && (sektor === 'helse' ? <TemaSider valgt={tema} setValgt={setTema} /> : <Temaer valgt={tema} setValgt={setTema} />)}
+          {vis('kalender') && (sektor === 'helse' ? <PolKalender /> : sektor === 'pa' ? <PaKalender /> : <Kalender />)}
+          {vis('temaer') && (sektor === 'helse' ? <TemaSider valgt={tema} setValgt={setTema} /> : sektor === 'pa' && !tema ? <PaOmrader /> : <Temaer valgt={tema} setValgt={setTema} />)}
           {vis('polstat') && <PolStatistikk />}
-          {vis('endringer') && <StoreEndringer />}
+          {vis('endringer') && (sektor === 'pa' ? <PaEndringer /> : <StoreEndringer />)}
           {vis('sporsmal') && (pa ? <LokaltFilter id="sporsmal"><Sporsmal /></LokaltFilter> : <Sporsmal />)}
           {vis('spstat') && (sektor === 'helse' ? <PeriodeRamme><Sporsmal statistikk /></PeriodeRamme> : <Sporsmal statistikk />)}
           {vis('saker') && (pa ? <LokaltFilter id="saker"><SakerVedtak /></LokaltFilter> : <Saker />)}
@@ -719,7 +731,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {hoved === 'anbud' && <Anbud />}
           {(hoved === 'marked' && ['beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
-          {vis('nyheter') && <Nyheter />}
+          {vis('nyheter') && (sektor === 'pa' ? <PaNyheter /> : <Nyheter />)}
           {vis('kundeoversikt') && <SektorAktuelt />}
           {vis('regulatorisk') && <KundeOversikt utenMoter />}
           {vis('moter') && (sektor === 'helse' ? <Moter /> : <KundeMoter />)}

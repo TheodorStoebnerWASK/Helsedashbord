@@ -71,7 +71,8 @@ const STANDARD_KILDE = 'Kilde: Stortinget (data.stortinget.no) og regjeringen.no
 const tall = (v: unknown) => (typeof v === 'number' ? v.toLocaleString('nb-NO', { maximumFractionDigits: 2 }) : v == null || v === '-' ? '–' : String(v));
 const prikk = (f: string) => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${f};margin-right:8px;vertical-align:-1px"></span>`;
 
-export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
+/** bredde: grafens bredde i piksler. Brukes til å gi tegnforklaringen nok plass når den går over flere linjer. */
+export function lagEchartsOpsjon(spec: GrafSpec, bredde?: number): EChartsOption {
   const liggende = spec.form === 'liggende';
   const linje = spec.form === 'linje';
   const flere = spec.serier.length > 1;
@@ -116,13 +117,26 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
     axisLine: { show: !liggende, lineStyle: { color: WA.ink2, width: 1 } },
     axisTick: { show: false },
   };
+  // Tegnforklaringen brytes over flere linjer på smale skjermer: anslå antall linjer så grafen flyttes ned og ikke dekkes
+  let legendeRader = 1;
+  if (bredde && flere && !spec.skjulLegende) {
+    let x = 0;
+    for (const s of spec.serier) {
+      const w = 10 + 5 + s.navn.length * 6.8 + 18;
+      if (x > 0 && x + w > bredde) { legendeRader++; x = 0; }
+      x += w;
+    }
+  }
+  // Navn ved enden av linjene: bare når det er plass, og med nok marg til høyre så de ikke kuttes
+  const visEndeEtikett = linje && flere && spec.serier.length <= 4 && (!bredde || bredde >= 520);
+  const endeBredde = Math.min(150, 14 + Math.max(...spec.serier.map((s) => s.navn.length)) * 6.4);
   return {
     animationDuration: 500,
     animationEasing: 'cubicOut',
     textStyle: { fontFamily: FONT },
     color: spec.serier.map((s) => s.farge || WA.blue),
     // Logoer på aksen måles ikke av ECharts, så de får fast plass til venstre
-    grid: { left: spec.kategoriBilder && liggende ? 64 : spec.skraEtiketter ? 28 : 4, right: visVerdier ? 44 : 16, top: flere && !spec.skjulLegende ? 44 : 16, bottom: spec.kategoriBilder && !liggende ? 36 : 4, containLabel: true },
+    grid: { left: spec.kategoriBilder && liggende ? 64 : spec.skraEtiketter ? 28 : 4, right: visVerdier ? 44 : visEndeEtikett ? endeBredde : 16, top: flere && !spec.skjulLegende ? 16 + legendeRader * 22 + 6 : 16, bottom: spec.kategoriBilder && !liggende ? 36 : 4, containLabel: true },
     legend: flere && !spec.skjulLegende ? { top: 0, left: 0, icon: 'roundRect', itemWidth: 10, itemHeight: 10, itemGap: 18, textStyle: { color: WA.ink2, fontFamily: FONT, fontSize: 12 } } : undefined,
     tooltip: {
       trigger: 'axis',
@@ -181,7 +195,8 @@ export function lagEchartsOpsjon(spec: GrafSpec): EChartsOption {
           // Én serie: svak fyll under linjen
           areaStyle: flere ? undefined : { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: farge + '33' }, { offset: 1, color: farge + '00' }] } },
           emphasis: { focus: 'series' },
-          endLabel: flere && spec.serier.length <= 4 ? { show: true, formatter: '{a}', color: WA.ink2, fontFamily: FONT, fontSize: 11 } : undefined,
+          endLabel: visEndeEtikett ? { show: true, formatter: '{a}', color: WA.ink2, fontFamily: FONT, fontSize: 11 } : undefined,
+          labelLayout: visEndeEtikett ? { moveOverlap: 'shiftY' as const } : undefined,
           ...ekstra,
         };
       }
