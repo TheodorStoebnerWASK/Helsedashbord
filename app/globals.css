@@ -1566,3 +1566,8 @@ details.laer[open] > summary::before { content: '−'; }
 /* Klikkbare nøkkeltall (knapper) skal toppjusteres som de vanlige, og fristlista skal ha typen på egen linje */
 .helse button.stat { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
 .helse .kal-kort-rad .eyebrow { display: block; margin-bottom: 2px; }
+/* Selskapsregisteret: kontaktperson og ansvarlig rett i tabellen */
+.register .kontakt-celle { white-space: nowrap; }
+.register .kontakt-celle > span { margin-right: 8px; }
+.register tr.apen td { background: var(--surface-subtle, #EEF4F8); }
+.register tr.kontakt-utvidet td { background: #F4F8FB; padding: 12px 16px; cursor: default; }

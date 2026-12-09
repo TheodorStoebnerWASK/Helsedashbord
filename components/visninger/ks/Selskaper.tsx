@@ -1,22 +1,23 @@
 'use client';
 // WA Helse › Kunder og salg › Selskaper: selskapsregisteret. Den sentrale inngangen til alle selskaper og vår relasjon til dem.
 // Markedslisten (Brønnøysund) og selskapene teamet har lagt inn selv, med status, ansvarlig og kontaktpersoner.
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Seksjon, Segment } from '../../felles';
 import { useLat } from '../Innspill';
 import { useAlleSelskaper } from '../NyttSelskap';
-import { Kontaktinfo, Avatar } from '../KundeKontakter';
+import { Kontaktinfo, KontaktListe } from '../KundeKontakter';
 import { useKunder, iso, IkkeAktivert, STATUS_NAVN, STATUS_FARGE } from '../kunder';
 import { datoKort } from '@/lib/analyse';
 import { team, finnTeam } from '@/lib/team';
 import type { KundeStatus, MarkedData } from '@/lib/types';
 import { registrer, apneProfil, nesteMote, sisteKontakt, faseNavn, FASE_FARGE } from './felles';
+import { AnsvarligVelger } from './Salgsoppfolging';
 
 type StatusValg = 'alle' | KundeStatus | 'ovrig';
 
 export function Selskaper() {
   const { data: marked } = useLat<MarkedData>('/api/marked');
-  const { data: kunder } = useKunder();
+  const { data: kunder, lagre } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [status, setStatus] = useState<StatusValg>('alle');
   const [sok, setSok] = useState('');
@@ -25,6 +26,7 @@ export function Selskaper() {
   const [flere, setFlere] = useState(false);
   const [visning, setVisning] = useState<'register' | 'kontakter'>('register');
   const [antall, setAntall] = useState(60);
+  const [apen, setApen] = useState<string | null>(null); // selskapet der kontaktpersonene er åpnet i tabellen
   const idag = iso(new Date());
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
   if (!kunder.aktivert) return <IkkeAktivert />;
@@ -86,14 +88,17 @@ export function Selskaper() {
           ) : (
             <div className="pitch-rull">
               <table className="tabell bred register">
-                <thead><tr><th>Selskap</th><th>Sektor</th><th>Status</th><th>Ansvarlig</th><th>Fase</th><th>Siste kontakt</th><th>Neste møte</th></tr></thead>
+                <thead><tr><th>Selskap</th><th>Sektor</th><th>Status</th><th>Ansvarlig</th><th>Kontaktperson</th><th>Fase</th><th>Siste kontakt</th><th>Neste møte</th></tr></thead>
                 <tbody>
                   {liste.slice(0, antall).map((x) => {
                     const ki = k(x.nokkel);
                     const neste = nesteMote(ki, idag);
                     const sist = sisteKontakt(ki, idag);
+                    const kontakter = ki?.kontakter || [];
+                    const erApen = apen === x.nokkel;
                     return (
-                      <tr key={x.nokkel} className="klikkbar" onClick={() => apneProfil(x.nokkel)}>
+                      <Fragment key={x.nokkel}>
+                      <tr className={`klikkbar${erApen ? ' apen' : ''}`} onClick={() => apneProfil(x.nokkel)}>
                         <td>
                           <span className="selskap-navn firmanavn liten">
                             {x.logo ? <img className="logo" src={x.logo} alt="" width={18} height={18} /> : <span className="logo tom">{x.navn.slice(0, 2)}</span>}
@@ -102,11 +107,20 @@ export function Selskaper() {
                         </td>
                         <td className="dempet">{x.sektor === 'egen' ? (x as { egenSektor?: string }).egenSektor || 'Lagt inn av teamet' : sektorer.find((y) => y.id === x.sektor)?.navn}</td>
                         <td>{ki?.status ? <span className="status-merke" style={{ ['--sf' as string]: STATUS_FARGE[ki.status] }}>{STATUS_NAVN[ki.status]}</span> : <span className="dempet">Øvrig</span>}</td>
-                        <td>{ki?.ansvarlig && <span className="ansvarlig-celle"><Avatar navn={ki.ansvarlig} str={22} /> {finnTeam(ki.ansvarlig)?.navn || ki.ansvarlig}</span>}</td>
+                        {/* Ansvarlig og kontaktperson kan settes rett i tabellen, uten å åpne profilen (f.eks. før en pitch-runde på telefon) */}
+                        <td onClick={(e) => e.stopPropagation()}><AnsvarligVelger verdi={ki?.ansvarlig} sett={(v) => lagre(x.nokkel, { felt: { ansvarlig: v } })} /></td>
+                        <td onClick={(e) => e.stopPropagation()} className="kontakt-celle">
+                          {kontakter.length > 0 && <span>{kontakter[0].navn}{kontakter.length > 1 && <span className="dempet"> +{kontakter.length - 1}</span>}</span>}
+                          <button className="lenkeknapp liten" aria-expanded={erApen} onClick={() => setApen(erApen ? null : x.nokkel)}>{erApen ? 'Lukk' : kontakter.length ? 'Endre' : '+ Kontakt'}</button>
+                        </td>
                         <td>{ki?.fase && <span style={{ color: FASE_FARGE[ki.fase] }}>{faseNavn(ki.fase)}</span>}</td>
                         <td>{sist ? datoKort(sist) : ''}</td>
                         <td>{neste ? datoKort(neste) : ''}</td>
                       </tr>
+                      {erApen && (
+                        <tr className="kontakt-utvidet"><td colSpan={8}><KontaktListe s={x} kompakt /></td></tr>
+                      )}
+                      </Fragment>
                     );
                   })}
                 </tbody>
