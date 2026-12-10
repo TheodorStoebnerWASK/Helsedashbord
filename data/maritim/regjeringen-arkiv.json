@@ -1820,5 +1820,14 @@
   "dato": "2026-12-09T14:00:21.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3196763": {
+  "dep": 709,
+  "tittel": "Norge, EU og Storbritannia enige om fiskeriavtale",
+  "beskrivelse": "Norge har inngått en trepartsavtale med EU og Storbritannia om kvotefastsettelse og forvaltning av fellesbestandene i Nordsjøen i 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-eu-og-storbritannia-enige-om-fiskeriavtale/id3196763/",
+  "dato": "2026-12-10T11:09:42.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
