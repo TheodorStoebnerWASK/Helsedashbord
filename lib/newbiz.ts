@@ -60,14 +60,33 @@ export function newbizRader(tabell: (string | number | null)[][]): NewbizRad[] {
   if (h < 0) throw new Error('Fant ikke overskriftsraden med «Selskap» og «Ansvarlig i WA».');
   const hode = tabell[h].map((c) => String(c || '').toLowerCase());
   const k = (rx: RegExp) => hode.findIndex((c) => rx.test(c));
-  const kol = { sektor: k(/^sektor/), selskap: k(/^selskap/), person: k(/kontaktperson/), info: k(/kontaktinfo|telefon|e-?post/), ansvarlig: k(/ansvarlig/), dato: k(/dato/), status: k(/^status/), kommentar: k(/kommentar/),
+  const kol = { sektor: k(/^(sektor|segment)/), selskap: k(/^selskap/), person: k(/kontaktperson/), info: k(/kontaktinfo|telefon|e-?post/), ansvarlig: k(/ansvarlig/), dato: k(/dato/), status: k(/^(kunde)?status/), kommentar: k(/kommentar/),
     rolle: k(/^(stilling|rolle)/), epost: k(/^e-?post/), telefon: k(/^(telefon|mobil)/), neste: k(/^neste steg/) };
   const t = (r: (string | number | null)[], i: number) => (i >= 0 && r[i] != null ? String(r[i]).trim() : '') || undefined;
   return tabell.slice(h + 1).map((r) => ({
     sektor: t(r, kol.sektor) || '', selskap: t(r, kol.selskap) || '', kontaktperson: t(r, kol.person), kontaktinfo: t(r, kol.info),
     ansvarlig: t(r, kol.ansvarlig), dato: kol.dato >= 0 ? lesDato(r[kol.dato]) : undefined, status: t(r, kol.status), kommentar: t(r, kol.kommentar),
     rolle: t(r, kol.rolle), epost: t(r, kol.epost), telefon: t(r, kol.telefon), nesteSteg: t(r, kol.neste),
-  })).filter((r) => r.selskap);
+  })).filter((r) => r.selskap).flatMap(delKontakter);
+}
+
+const EPOST = /^[^\s@;,]+@[^\s@;,]+\.[a-z]{2,}$/i;
+const TELEFON = /^[+\d\s()-]{8,}$/;
+/**
+ * Salgslister med flere kontaktpersoner i samme celle («Ola Nordmann; Kari Nordmann») blir én rad per person.
+ * E-post og telefon knyttes bare til en person når det er entydig; ellers legges de i kommentaren så ingenting går tapt.
+ */
+function delKontakter(r: NewbizRad): NewbizRad[] {
+  const personer = (r.kontaktperson || '').split(/\s*;\s*/).filter(Boolean);
+  const entydig = personer.length <= 1;
+  const epost = r.epost && entydig && EPOST.test(r.epost) ? r.epost : undefined;
+  const telefon = r.telefon && entydig && TELEFON.test(r.telefon) ? r.telefon : undefined;
+  const rest = [r.epost && !epost ? `E-post: ${r.epost}` : '', r.telefon && !telefon ? `Telefon: ${r.telefon}` : ''].filter(Boolean).join(' · ');
+  const kommentar = rest && !(r.kommentar || '').includes(rest) ? [r.kommentar, rest].filter(Boolean).join(' · ') : r.kommentar;
+  const info = r.kontaktinfo && (r.kontaktinfo === r.epost || r.kontaktinfo === r.telefon) ? undefined : r.kontaktinfo;
+  if (personer.length <= 1) return [{ ...r, epost, telefon, kontaktinfo: info, kommentar }];
+  return personer.map((p, i) => ({ ...r, kontaktperson: p, epost: undefined, telefon: undefined, kontaktinfo: undefined, rolle: undefined,
+    ...(i ? { kommentar: undefined, nesteSteg: undefined } : { kommentar }) }));
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/ö/g, 'ø').replace(/ä/g, 'æ').replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9æøåäöü]+/g, ' ')
@@ -87,7 +106,7 @@ export function finnSelskap(navn: string, selskaper: Selskap[]): Selskap | undef
 
 export function tilFase(r: NewbizRad): PitchFase {
   const st = (r.status || '').toLowerCase(), k = (r.kommentar || '').toLowerCase();
-  if (/er kunde/.test(k)) return 'vunnet';
+  if (/er kunde/.test(k) || /^(eksisterende )?kunde$/.test(st)) return 'vunnet';
   if (/takket nei|ikke aktuelt/.test(k) || (/nei/.test(st) && /nei/.test(k))) return 'ikke-na';
   if (/vent/.test(st) || /på vent/.test(k)) return 'vent';
   if (/møte|tilbud/.test(st)) return /tilbud/.test(k) && !/møte/.test(k) ? 'tilbud' : /har hatt møte|møte (gjennomført|avholdt)/.test(k) ? 'avholdt' : 'mote';
