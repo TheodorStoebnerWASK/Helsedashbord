@@ -1973,3 +1973,127 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
   .velger-nokkel .stat { padding: var(--space-3) var(--space-2) !important; border-left: 0 !important; }
   .velger-nokkel .stat-tall { font-size: 26px; }
 }
+
+/* ---------- WA Public Affairs › Overvåking ---------- */
+.ov { display: flex; flex-direction: column; gap: var(--space-5); }
+.ov-bruker { margin: 0; text-align: right; }
+.ov-to { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+.ov-to--skjema { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ov-side { display: flex; flex-direction: column; gap: var(--space-2); }
+.ov-side .seksjon { margin-bottom: var(--space-4); }
+@media (max-width: 1000px) { .ov-to, .ov-to--skjema { grid-template-columns: minmax(0, 1fr); } }
+.ov-knapper { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.ov-hode-hoyre { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: flex-end; }
+.ov-h3 { font: var(--type-subhead); margin: var(--space-6) 0 var(--space-3); }
+.ov-uttrykk { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-sunken); padding: 1px 6px; word-break: break-word; }
+.ov-ny { display: inline-block; font: var(--type-caption); font-size: 11px; color: var(--wa-blue-deep); background: var(--wa-blue-wash); padding: 0 6px; margin-right: 6px; white-space: nowrap; }
+.ov-frist { font: var(--type-caption); font-size: 11px; color: var(--wa-red-deep); }
+.ov-tilgang { display: inline-block; font: var(--type-caption); font-size: 10px; letter-spacing: var(--tracking-caps); text-transform: uppercase; border: 1px solid var(--border-hairline); padding: 0 5px; margin-left: 6px; color: var(--text-secondary); white-space: nowrap; }
+.ov-tilgang-delt { border-color: var(--wa-blue); color: var(--wa-blue-deep); }
+.ov-tilgang-felles { border-color: var(--wa-black); color: var(--text-primary); }
+.ov-folg { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border-hairline); background: var(--surface-card); color: var(--text-secondary); padding: 5px 12px; font: var(--type-body-sm); font-size: 12px; white-space: nowrap; cursor: pointer; transition: var(--transition-ui); }
+.ov-folg.liten { padding: 1px 8px; font-size: 11px; }
+.ov-folg:hover { border-color: var(--wa-black); color: var(--text-primary); }
+.ov-folg.på { border-color: var(--wa-blue); color: var(--wa-blue-deep); background: var(--wa-blue-wash); }
+.ov-folg:disabled { opacity: .5; cursor: default; }
+/* Treff */
+.ov-treffliste { list-style: none; margin: 0; padding: 0; }
+.ov-treff { padding: var(--space-3) 0 var(--space-3) var(--space-3); border-bottom: 1px solid var(--border-hairline); border-left: 2px solid transparent; display: flex; flex-direction: column; gap: 3px; }
+.ov-treff.ny { border-left-color: var(--wa-blue); }
+.ov-treff-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font: var(--type-caption); color: var(--text-secondary); }
+.ov-treff-meta time { color: var(--text-primary); min-width: 52px; }
+.ov-kilde { font-weight: var(--weight-bold); }
+.ov-kilde-stortinget { color: #2F86B8; }
+.ov-kilde-regjeringen { color: var(--wa-red-deep); }
+.ov-kilde-media { color: var(--wa-neutral-700); }
+.ov-treff-tittel { color: var(--text-primary); text-decoration: none; border-bottom: 0; font: var(--type-body); font-size: 15px; line-height: 1.4; }
+.ov-treff-tittel:hover { color: var(--wa-blue-deep); text-decoration: underline; }
+.ov-treff-hvorfor { display: flex; flex-wrap: wrap; gap: 4px 12px; font: var(--type-caption); color: var(--text-secondary); }
+.ov-hvorfor strong { color: var(--text-primary); font-weight: var(--weight-regular); }
+.ov-hvorfor::before { content: '↳ '; color: var(--text-muted); }
+.ov-treff-handling { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 2px; }
+/* Lister i sidekolonnen */
+.ov-sakliste, .ov-sokliste, .ov-frister, .ov-varsel-liste, .ov-forside-liste, .ov-finn-liste { list-style: none; margin: 0; padding: 0; }
+.ov-sakliste li, .ov-sokliste li { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--border-hairline); }
+.ov-sak-tittel { border: 0; background: none; padding: 0; text-align: left; color: var(--text-primary); font: var(--type-body-sm); font-size: 14px; cursor: pointer; flex: 1 1 220px; }
+.ov-sak-tittel:hover, .ov-sak-tittel.på { color: var(--wa-blue-deep); text-decoration: underline; }
+.ov-sak-tittel:disabled { cursor: default; text-decoration: none; color: var(--text-secondary); }
+.ov-sak-navn { display: block; color: var(--text-primary); font: var(--type-body-sm); font-size: 14px; }
+.ov-frister li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-hairline); font: var(--type-body-sm); font-size: 13px; }
+.ov-frister time { font-size: 12px; }
+.ov-frister time.haster { color: var(--wa-red-deep); }
+.ov-frister time .dempet { display: block; font-size: 11px; }
+/* Nøkkelord og mapper */
+.ov-nokkelord, .ov-mappelinje { display: flex; flex-direction: column; gap: var(--space-2); }
+.ov-ord { display: inline-flex; align-items: stretch; border: 1px solid var(--border-hairline); background: var(--surface-card); }
+.ov-ord.på { border-color: var(--wa-black); }
+.ov-ord button { border: 0; background: none; padding: 5px 10px; font: var(--type-body-sm); font-size: 13px; color: var(--text-primary); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ov-ord .ov-ord-x { padding: 5px 8px; color: var(--text-muted); border-left: 1px solid var(--border-hairline); }
+.ov-ord .ov-ord-x:hover { color: var(--wa-red-deep); }
+.ov-ord-nye { background: var(--wa-blue); color: var(--wa-white); font-size: 10px; padding: 1px 6px; }
+.ov-ord-ny, .ov-ny-mappe { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ov-ord-ny input, .ov-ny-mappe input, .ov-ord-ny select, .ov-ny-mappe select, .ov-mappevelger select, .ov-finn input { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: 5px 10px; font: var(--type-body-sm); font-size: 13px; border-radius: 0; color: var(--text-primary); }
+.ov-ord-ny input { min-width: 220px; }
+.ov-mappevelger { display: inline-flex; gap: 6px; align-items: center; }
+.ov-mappe-detalj { margin-top: var(--space-3); padding: var(--space-3); background: var(--surface-sunken); display: flex; flex-direction: column; gap: var(--space-2); }
+.ov-notat { display: flex; flex-direction: column; gap: 4px; }
+.ov-notat textarea, .ov-skjema textarea { width: 100%; border: 1px solid var(--border-hairline); background: var(--surface-card); padding: 8px 10px; font: var(--type-body-sm); color: var(--text-primary); border-radius: 0; resize: vertical; }
+.ov-kom-i-gang { padding: var(--space-5); border: 1px dashed var(--border-strong); background: var(--surface-card); }
+.ov-kom-i-gang h3 { margin: 0 0 var(--space-2); font: var(--type-subhead); }
+/* Innlogging */
+.ov-inn { padding: var(--space-5); border: 1px solid var(--border-hairline); background: var(--surface-card); max-width: 760px; }
+.ov-inn--kort { padding: var(--space-4); max-width: none; }
+.ov-inn-tekst { margin: 0 0 var(--space-4); }
+.ov-inn-skjema { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; }
+.ov-inn-skjema .velger { flex-direction: column; align-items: flex-start; gap: 4px; }
+.ov-inn-skjema select, .ov-inn-skjema input { min-width: 220px; border: 1px solid var(--border-hairline); background: var(--surface-page); padding: 7px 10px; font: var(--type-body-sm); border-radius: 0; }
+/* Fulgte saker */
+.ov-saktabell td { vertical-align: top; }
+.ov-saktabell .dempet { display: block; }
+.ov-sak-hode { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.ov-lenker { display: flex; gap: var(--space-4); }
+.ov-dok li.ny { background: var(--wa-blue-wash); }
+.ov-finn { display: flex; flex-direction: column; gap: var(--space-2); }
+.ov-finn-felt { flex-direction: column; align-items: stretch; gap: 4px; }
+.ov-finn input { width: 100%; max-width: 640px; }
+.ov-finn-liste li { display: flex; justify-content: space-between; gap: var(--space-4); align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--border-hairline); font: var(--type-body-sm); font-size: 13px; }
+/* Lagrede søk */
+.ov-sokkort { list-style: none; margin: 0; padding: 0; }
+.ov-sokkort > li { border-bottom: 1px solid var(--border-hairline); }
+.ov-sokkort-hode { display: flex; flex-direction: column; gap: 4px; padding: var(--space-3) 0; cursor: pointer; }
+.ov-sokkort-hode:hover .ov-sak-navn { color: var(--wa-blue-deep); }
+.ov-sokkort-innhold { padding: 0 0 var(--space-4) var(--space-4); border-left: 2px solid var(--border-hairline); display: flex; flex-direction: column; gap: var(--space-3); }
+.ov-enkel { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-5); margin-top: var(--space-4); }
+@media (max-width: 719px) { .ov-enkel { grid-template-columns: 1fr; } .ov-bruker { text-align: left; } }
+.ov-skjema .felt textarea { margin-top: 4px; }
+.ov-filter { display: flex; flex-direction: column; gap: var(--space-2); }
+.ov-filter .eyebrow { margin-top: var(--space-3); }
+.ov-tilgangvalg { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.ov-forhand { position: sticky; top: var(--space-4); padding: var(--space-4); border: 1px solid var(--border-hairline); background: var(--surface-card); max-height: calc(100vh - 2 * var(--space-4)); overflow: auto; }
+.ov-forhand .ov-h3 { margin-top: 0; }
+.ov-forhand-tall { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: var(--type-body-sm); }
+.ov-forhand-tall strong { font-size: 20px; }
+.ov-utvid { border-top: 1px solid var(--border-hairline); padding-top: var(--space-3); }
+.ov-utvid summary { cursor: pointer; font: var(--type-label); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); }
+.ov-utvid > div { padding-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-3); }
+/* Varsler i toppen */
+.ov-varsler { position: relative; }
+.ov-teller { margin-left: 6px; background: var(--wa-blue) !important; color: var(--wa-white) !important; }
+.ov-varsler-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: min(420px, calc(100vw - 32px)); background: var(--surface-card); border: 1px solid var(--border-strong); box-shadow: var(--shadow-2); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.ov-varsel-liste li { padding: 5px 0; border-bottom: 1px solid var(--border-hairline); font: var(--type-body-sm); font-size: 13px; }
+.ov-varsel-liste a { color: var(--text-primary); }
+/* Forsiden */
+.ov-forside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); align-items: start; }
+@media (max-width: 900px) { .ov-forside { grid-template-columns: minmax(0, 1fr); } }
+.ov-forside-tall { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-strong); }
+.ov-forside-tall button { border: 0; border-right: 1px solid var(--border-hairline); background: none; text-align: left; padding: var(--space-3) var(--space-3) var(--space-3) 0; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.ov-forside-tall button:last-child { border-right: 0; }
+.ov-forside-tall button + button { padding-left: var(--space-3); }
+.ov-forside-tall strong { font: var(--type-display-3); font-weight: var(--weight-light); }
+.ov-forside-tall span { font: var(--type-label); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-secondary); }
+.ov-forside-tall button:hover strong { color: var(--wa-blue-deep); }
+.ov-forside-liste li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 2px var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-hairline); font: var(--type-body-sm); }
+.ov-forside-liste li > :nth-child(3) { grid-column: 2; }
+.ov-forside-liste time { font: var(--type-caption); color: var(--text-secondary); }
+.ov-forside-liste a { color: var(--text-primary); }
+.globalsok-fest { padding: 6px 0 8px; border-bottom: 1px solid var(--border-hairline); margin-bottom: 4px; }

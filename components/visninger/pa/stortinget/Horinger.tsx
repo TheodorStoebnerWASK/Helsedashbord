@@ -7,6 +7,7 @@ import { Innspill } from '../../Innspill';
 import { datoTid } from '@/lib/analyse';
 import type { Element } from '@/lib/types';
 import { useInnspillPa, dagerTil } from './felles';
+import { FolgKnapp } from '../overvaking/felles';
 
 const SPESIELLE = new Set(['KOR', 'EOS', 'UUFK', 'FULLMAKT', 'VALG']);
 
@@ -67,6 +68,7 @@ function HoringRad({ h, dato, etikett }: { h: Element; dato: string; etikett: st
         {data.komiteNavn[h.komite || '']}{h.skriftlig ? ' · skriftlig høring' : ''}{h.tider?.find((t) => t.sted && t.sted !== 'skriftlig')?.sted ? ` · ${h.tider.find((t) => t.sted && t.sted !== 'skriftlig')!.sted}` : ''}
         {h.saker?.length ? <> · <a href={`#stortinget/saker/sak-${h.saker[0]}`}>saken</a></> : null}
       </span>
+      <FolgKnapp art="horing" nr={h.id.replace('horing-', '')} />
     </li>
   );
 }

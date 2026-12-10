@@ -6,6 +6,7 @@ import { useData, Segment, Stat } from '../../../felles';
 import type { Element } from '@/lib/types';
 import { FilterRad, useRegFilter, usePubliseringer, grupper, dokNr, iPeriode, sokTreff, depTreff, Laster, Kilde, CsvKnapp, lastNedCsv, depAvRss, datoKort, forsteSetning, ord, likhet, horingsfrist, type Pub } from './felles';
 import { usePaStart } from '../oversikt/felles';
+import { FolgKnapp } from '../overvaking/felles';
 
 type Del = 'utvalg' | 'nou' | 'rapport' | 'meld' | 'strategi' | 'handlingsplan';
 const HANDLINGSPLAN = /handlingsplan|opptrappingsplan|tiltaksplan|aksjonsplan/i;
@@ -224,7 +225,7 @@ function DokRad({ g, steg, st, varig }: { g: { hoved: Pub; andre: Pub[] }; steg:
         <tr className="reg-h-detalj"><td colSpan={varig ? 6 : 5}>
           {p.beskrivelse && <p>{forsteSetning(p.beskrivelse, 400)}</p>}
           <Tidslinje start={{ navn: p.type === 'NOU' ? 'NOU levert' : p.type === 'Stortingsmelding' ? 'Melding lagt fram' : 'Publisert', dato: p.dato }} steg={steg} />
-          <p className="liten-tekst"><a href={p.url} target="_blank" rel="noreferrer">Dokumentet på regjeringen.no ↗</a>{dep && <> · <a href={`#regjering/etater/${dep.nokkel}`}>{dep.rent}</a></>}</p>
+          <p className="liten-tekst"><a href={p.url} target="_blank" rel="noreferrer">Dokumentet på regjeringen.no ↗</a>{dep && <> · <a href={`#regjering/etater/${dep.nokkel}`}>{dep.rent}</a></>} <FolgKnapp art="regjering" nr={p.id} /></p>
         </td></tr>
       )}
     </>

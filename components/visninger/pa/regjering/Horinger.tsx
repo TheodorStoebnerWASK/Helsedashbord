@@ -6,6 +6,7 @@ import { usePaStart } from '../oversikt/felles';
 import { useData, Seksjon, Stat, Segment } from '../../../felles';
 import { useInnspillPa } from '../stortinget/felles';
 import { FilterRad, useRegFilter, usePubliseringer, grupper, horingsfrist, iPeriode, sokTreff, depTreff, Laster, Kilde, CsvKnapp, lastNedCsv, depAvRss, datoKort, dokNr, forsteSetning, type Pub, type Gruppe } from './felles';
+import { FolgKnapp } from '../overvaking/felles';
 
 export type HStatus = 'apen' | 'avsluttet' | 'ukjent';
 export const STATUS_NAVN: Record<HStatus, string> = { apen: 'Åpen', avsluttet: 'Avsluttet', ukjent: 'Frist ikke oppgitt' };
@@ -146,7 +147,7 @@ function HoringTabell({ liste, oppf, side = 20 }: { liste: Horing[]; oppf: (h: H
                   <tr key={h.p.id + '-d'} className="reg-h-detalj"><td colSpan={7}>
                     {h.p.beskrivelse && <p>{forsteSetning(h.p.beskrivelse, 600)}</p>}
                     <ul className="enkel-liste liten-tekst">
-                      <li><a href={h.p.url} target="_blank" rel="noreferrer">Høringen på regjeringen.no ↗</a> <span className="dempet">(høringsdokumenter, høringsliste og høringssvar)</span></li>
+                      <li><a href={h.p.url} target="_blank" rel="noreferrer">Høringen på regjeringen.no ↗</a> <span className="dempet">(høringsdokumenter, høringsliste og høringssvar)</span> <FolgKnapp art="regjering" nr={h.p.id} /></li>
                       {dep && <li>Ansvarlig: <a href={`#regjering/etater/${dep.nokkel}`}>{dep.rent}</a></li>}
                       {dokNr(`${h.p.tittel} ${h.p.beskrivelse || ''}`).map((x) => <li key={x}>Viser til {x}</li>)}
                       {h.omtale.map((q) => <li key={q.id}><span className="dempet">Pressemelding {datoKort(q.dato)}:</span> <a href={q.url} target="_blank" rel="noreferrer">{q.tittel}</a></li>)}

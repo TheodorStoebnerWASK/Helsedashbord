@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useData } from './felles';
 import { datoKort } from '@/lib/analyse';
 import type { AccessData, MarkedData } from '@/lib/types';
+import { FestKnapp } from './visninger/pa/overvaking/felles';
 
 export interface SokSide { id: string; navn: string; sti: string }
 interface Treff { gruppe: string; tittel: string; under?: string; gjor: () => void }
@@ -92,6 +93,7 @@ export function GlobalSok({ sider, gaTil }: { sider: SokSide[]; gaTil: (id: stri
         }} />
       {apen && q.trim().length >= 2 && (
         <div className="globalsok-treff" role="listbox">
+          {S().id === 'pa' && <div className="globalsok-fest"><FestKnapp ord={q.trim()} /></div>}
           {treff.length === 0 ? <p className="dempet liten-tekst">{marked && acc ? 'Ingen treff.' : 'Søker …'}</p> : treff.map((t, i) => {
             const ny = t.gruppe !== gruppe; gruppe = t.gruppe;
             return (

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useData } from '../../../felles';
 import type { Element } from '@/lib/types';
 import cfg from '@/config/pa/etater.json';
+import { FolgKnapp } from '../overvaking/felles';
 
 // ---------- Departementene ----------
 export interface Dep { navn: string; rent: string; kort: string; nokkel: string; rss: number | null; orgnr?: string; url?: string; rolle?: string; kat: string[] }
@@ -307,6 +308,7 @@ export function PubRad({ p, andre = [], visGrunn = true, visDep = true }: { p: P
         <div className="element-detaljer">
           {visDep && dep && <a className="dempet" href={`#regjering/etater/${dep.nokkel}`}>{dep.rent}</a>}
           {p.kategori && <span className="dempet">{katNavn(p.kategori)}</span>}
+          {!p.nyhet && p.type !== 'Presseinvitasjon' && /^\d+$/.test(p.id) && <FolgKnapp art="regjering" nr={p.id} />}
           {andre.length > 0 && <button className="lenkeknapp liten" aria-expanded={apen} onClick={() => setApen(!apen)}>{apen ? 'Skjul' : `${andre.length} publisering${andre.length > 1 ? 'er' : ''} til om samme sak`}</button>}
         </div>
         {apen && <ul className="enkel-liste liten-tekst">{andre.map((q) => <li key={q.id}><span className="dempet">{pubType(q)}, {datoKort(q.dato)}:</span> <a href={q.url} target="_blank" rel="noreferrer">{q.tittel}</a></li>)}</ul>}

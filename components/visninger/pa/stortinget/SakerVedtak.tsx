@@ -8,6 +8,7 @@ import { PARTIER, PARTI_REKKEFOLGE, partiKort } from '@/lib/parti';
 import { datoKort } from '@/lib/analyse';
 import type { Element, Votering } from '@/lib/types';
 import { useSak, useDebatterPa, dagerTil } from './felles';
+import { FolgKnapp } from '../overvaking/felles';
 
 const SPESIELLE = new Set(['KOR', 'EOS', 'UUFK', 'FULLMAKT', 'PRES', 'VALG']);
 const STATUS = ['Til behandling', 'Varslet', 'Behandlet', 'Trukket/bortfalt'];
@@ -91,6 +92,7 @@ function SakKort({ e }: { e: Element }) {
           <span className="dempet">{data.komiteNavn[e.komite || ''] || 'Ikke fordelt'}</span>
           {e.saksordforere?.length ? <span className="dempet">Saksordfører: {e.saksordforere.map((id) => <span key={id} className="navn-parti">{data.personer[id]?.navn} <PartiMerke parti={data.personer[id]?.parti} /></span>)}</span> : null}
           {e.frister?.horingsfrist && <span className="dempet">Høringsfrist {datoKort(e.frister.horingsfrist)}</span>}
+          <FolgKnapp art="sak" nr={e.id.replace('sak-', '')} />
         </div>
       </div>
     </li>
@@ -184,6 +186,7 @@ function SakSide({ id, tilbake }: { id: string; tilbake: () => void }) {
         {e?.komite && <span><span className="eyebrow">Komité</span> <a href={`#stortinget/komiteer/${e.komite.toLowerCase()}`}>{data.komiteNavn[e.komite]}</a></span>}
         {(e?.henvisning || d?.henvisning) && <span><span className="eyebrow">Henvisning</span> {e?.henvisning || d?.henvisning}</span>}
         {anmodning && <span className="merke-anmodning">Anmodningsvedtak</span>}
+        <FolgKnapp art="sak" nr={id} liten={false} />
       </div>
       {e?.saksordforere?.length ? <p><span className="eyebrow">Saksordfører</span> {e.saksordforere.map((p) => <PersonLenke key={p} id={p} />)}</p> : null}
       {e?.forslagstillere?.length ? <p><span className="eyebrow">Forslagsstillere</span> {e.forslagstillere.map((p) => <PersonLenke key={p} id={p} bilde={false} />)}</p> : null}

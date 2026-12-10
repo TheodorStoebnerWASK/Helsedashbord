@@ -3,12 +3,10 @@
 // skjer fremover, uten å gjengi alt innholdet fra de andre fanene.
 import { useMemo, useState } from 'react';
 import { useData, Seksjon, Stat, Segment, PartiMerke } from '../../../felles';
-import { Graf } from '../../../Graf';
-import { maneder, mndNavn } from '@/lib/analyse';
+import { mndNavn } from '@/lib/analyse';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
-import type { Element } from '@/lib/types';
-import type { GrafSpec } from '@/lib/graf';
 import { useMalinger, partiId, POP } from '../malinger/felles';
+import { ForsideOvervaking } from '../overvaking/Forside';
 import { kalenderPa, KalType, KAL_NAVN, KalRadKompakt } from './Kalender';
 import {
   utvikling, UTVIKLING_NAVN, UTVIKLING_FLERTALL, ansvarlig, kildeNavn, apneHoringer, kortTittel, paGaTil, dagerSiden, type Utvikling,
@@ -46,7 +44,7 @@ export function PaSammendrag() {
         <Neste14 />
       </div>
 
-      <Dagsorden />
+      <ForsideOvervaking />
     </div>
   );
 }
@@ -225,79 +223,6 @@ function Neste14() {
           {liste.length > 8 && <p className="dempet liten-tekst">{liste.length - 8} hendelser til i perioden ({[...typer].map((t) => KAL_NAVN[t].toLowerCase()).join(', ')}).</p>}
         </>
       )}
-    </Seksjon>
-  );
-}
-
-// ---------- Politisk dagsorden ----------
-function Dagsorden() {
-  const { data, katNavn, katFarge } = useData();
-  const [kat, setKat] = useState('');
-  const kategorier = data.taksonomi.kategorier;
-  const storting = (e: Element) => e.type !== 'regjering';
-  const iKat = (e: Element) => !kat || e.kategori === kat;
-  const t = useMemo(() => {
-    const i90 = data.elementer.filter((e) => dagerSiden(e.dato) <= 90 && dagerSiden(e.dato) >= 0);
-    const f90 = data.elementer.filter((e) => dagerSiden(e.dato) > 90 && dagerSiden(e.dato) <= 180);
-    const rad = kategorier.map((k) => ({
-      k, st: i90.filter((e) => e.kategori === k.id && storting(e)).length, rg: i90.filter((e) => e.kategori === k.id && !storting(e)).length,
-      for: f90.filter((e) => e.kategori === k.id).length,
-    })).map((r) => ({ ...r, na: r.st + r.rg }));
-    return { rad, harForrige: f90.length > 0 };
-  }, [data, kategorier]);
-  const topp = [...t.rad].sort((a, b) => b.na - a.na);
-  const okning = [...t.rad].filter((r) => r.na >= 10).sort((a, b) => (b.na - b.for) - (a.na - a.for)).slice(0, 5);
-  const omradeSpec: GrafSpec = {
-    id: 'pa-oversikt-omrader-90', tittel: 'Mest omtalte politikkområder siste 90 dager', undertittel: 'Antall saker, spørsmål og høringer på Stortinget og dokumenter fra regjeringen', form: 'liggende', stablet: true, enhet: 'stk',
-    kategorier: topp.map((r) => r.k.navn),
-    serier: [{ navn: 'Stortinget', data: topp.map((r) => r.st), farge: '#2F86B8' }, { navn: 'Regjeringen', data: topp.map((r) => r.rg), farge: '#B9C7D3' }],
-    merknad: 'Medieomtale vises under Nyheter.', kilde: 'Stortinget (data.stortinget.no) og regjeringen.no. Bearbeidet av Wergeland Apenes.',
-  };
-  const mnd = useMemo(() => maneder(data.meta.perioder?.[data.meta.perioder.length - 1]?.start?.slice(0, 7) || '2025-10'), [data]);
-  const naMnd = new Date().toISOString().slice(0, 7);
-  const tidSpec: GrafSpec = {
-    id: `pa-oversikt-aktivitet-${kat || 'alle'}`, tittel: `Politisk aktivitet over tid${kat ? `: ${katNavn(kat)}` : ''}`, undertittel: 'Per måned. Stortinget: saker, spørsmål og høringer. Regjeringen: dokumenter på regjeringen.no', form: 'linje', enhet: 'stk',
-    kategorier: mnd.map((m) => mndNavn(m) + (m === naMnd ? '*' : '')),
-    serier: [
-      { navn: 'Stortinget', farge: '#2F86B8', data: mnd.map((m) => data.elementer.filter((e) => storting(e) && iKat(e) && (e.dato || '').startsWith(m)).length) },
-      { navn: 'Regjeringen', farge: '#8A877F', data: mnd.map((m) => data.elementer.filter((e) => !storting(e) && iKat(e) && (e.dato || '').startsWith(m)).length) },
-    ],
-    merknad: '* Inneværende måned er ikke ferdig. Stortinget har sommerferie i juli og august.', kilde: 'Stortinget (data.stortinget.no) og regjeringen.no. Bearbeidet av Wergeland Apenes.',
-  };
-  return (
-    <Seksjon tittel="Politisk dagsorden" hoyre={<a className="lenkeknapp" href="#stortinget/adagsorden">Politisk analyse</a>}>
-      <div className="pa-dagsorden">
-        <Graf spec={omradeSpec} onPunkt={(i) => paGaTil(`oversikt/temaer/${topp[i].k.id}`)} />
-        <div>
-          <h3 className="pa-kort-tittel">Størst økning i aktivitet</h3>
-          <p className="dempet liten-tekst">Siste 90 dager mot de 90 dagene før. Mer aktivitet betyr bare at det skjer mer på området.</p>
-          {!t.harForrige ? <p className="tomt">For kort datagrunnlag til å sammenligne.</p> : (
-            <table className="tabell kompakt pa-okning">
-              <thead><tr><th>Politikkområde</th><th className="tall">Nå</th><th className="tall">Før</th><th className="tall">Endring</th></tr></thead>
-              <tbody>
-                {okning.map((r) => {
-                  const d = r.na - r.for; const pst = r.for >= 10 ? Math.round((d / r.for) * 100) : null;
-                  return (
-                    <tr key={r.k.id} className="klikkbar" onClick={() => paGaTil(`oversikt/temaer/${r.k.id}`)}>
-                      <td><i className="prikk" style={{ background: katFarge(r.k.id) }} /> {r.k.navn}</td>
-                      <td className="tall">{r.na}</td><td className="tall">{r.for}</td>
-                      <td className="tall">{d > 0 ? '+' : ''}{d}{pst != null ? ` (${pst > 0 ? '+' : ''}${pst} %)` : ''}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-          <Graf spec={tidSpec} kontroller={
-            <label className="velger liten"><span className="eyebrow">Politikkområde</span>
-              <select value={kat} onChange={(e) => setKat(e.target.value)}>
-                <option value="">Alle politikkområder</option>
-                {kategorier.map((k) => <option key={k.id} value={k.id}>{k.navn}</option>)}
-              </select>
-            </label>
-          } />
-        </div>
-      </div>
     </Seksjon>
   );
 }

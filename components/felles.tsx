@@ -6,6 +6,7 @@ import { TYPE_NAVN, SPORSMAL_TYPER } from '@/lib/types';
 import { PARTIER, bildeUrl, partiFarge, partiKort, partiLogo } from '@/lib/parti';
 import { datoKort } from '@/lib/analyse';
 import { SporsmalSvar } from './visninger/pa/stortinget/SporsmalSvar';
+import { FolgKnapp } from './visninger/pa/overvaking/felles';
 
 // ---------- Kontekst: data + globale filtre ----------
 export interface Filtre {
@@ -198,6 +199,7 @@ export function ElementRad({ e }: { e: Element }) {
           <p className="element-handlinger">
             {erSp && <button className="lenkeknapp" aria-expanded={svarApen} onClick={() => setSvarApen(!svarApen)}>{svarApen ? 'Skjul spørsmål og svar' : e.besvartDato ? 'Vis spørsmål og svar' : 'Vis spørsmålet'}</button>}
             {e.type === 'sak' && <a className="lenkeknapp" href={`#stortinget/saker/${e.id}`}>Åpne saken: saksgang, dokumenter og voteringer</a>}
+            {e.type === 'sak' && S().id === 'pa' && <FolgKnapp art="sak" nr={e.id.replace('sak-', '')} />}
           </p>
         )}
         {svarApen && <SporsmalSvar e={e} />}

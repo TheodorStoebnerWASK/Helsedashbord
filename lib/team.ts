@@ -14,6 +14,8 @@ const P: Record<string, TeamPerson> = {
   oyvind: { id: 'oyvind', navn: 'Øyvind', fullt: 'Øyvind Normann', bilde: true },
   bendik: { id: 'bendik', navn: 'Bendik', fullt: 'Bendik Thun', bilde: true },
 };
+/** Alle rådgiverne i teamene (brukes til personlig innlogging i Overvåking). */
+export const ALLE_PERSONER: TeamPerson[] = Object.values(P);
 export const TEAMS: Record<SektorId, TeamPerson[]> = {
   helse: [P.geiro, P.nicklas, P.sebastian, P.theodor, P.karen, P.bendik],
   maritim: [P.rune, P.victoria, P.oyvind, P.sebastian, P.theodor],
