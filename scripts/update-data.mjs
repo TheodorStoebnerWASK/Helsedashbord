@@ -494,10 +494,10 @@ try {
     logg,
     kilder: NYHETSKILDER_AKTIV,
     ...(ER_HELSE ? {} : ALT ? { dager: 45, maksPerKilde: 150 } : { dager: 120, maksPerKilde: 120 }),
-    klassifiser: (a) => {
+    klassifiser: (a, url) => {
       const k = regelKlassifiser({ tittel: a.t, ekstra: a.i, type: 'nyhet' }, regler, kategoriAv);
       // WA Public Affairs: bare saker som handler om politikk (sektorordene); de andre fjernes fra de brede mediene
-      if (ALT && !politiskNyhet(a.t, a.i, a.k)) return { kat: k.kategori, tem: ['annet'] };
+      if (ALT && !politiskNyhet(a.t, a.i, a.k, url)) return { kat: k.kategori, tem: ['annet'] };
       if (ALT && k.temaer[0] === 'annet') return { kat: 'politikk', tem: ['partier'] };
       const und = k.temaer[0] !== 'annet' ? finnUndertemaer({ tittel: a.t, ekstra: a.i }, k.temaer, regler) : [];
       return { kat: k.kategori, tem: k.temaer, und: und.length ? und : undefined, se: k.storEndring || undefined };

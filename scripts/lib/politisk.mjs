@@ -21,7 +21,7 @@ const STERK = ord([
   'nei til eu', 'eu-medlemskap\\p{L}*', 'eu-debatt\\p{L}*', 'eøs-\\p{L}+', 'eøs-avtalen', 'folkevalgt\\p{L}*', 'kommunedirektør\\p{L}*', 'fylkesordfører\\p{L}*', 'kommuneplan\\p{L}*', 'regjeringsforhandling\\p{L}*', 'mistillit\\p{L}*', 'kabinettsspørsmål\\p{L}*', 'spørretime\\p{L}*', 'interpellasjon\\p{L}*', 'riksrett\\p{L}*',
 ]);
 // Partiforkortelsene og partinavn som også er vanlige ord, bare med stor forbokstav slik de skrives om partiene
-const PARTI = new RegExp(`${G}(?:Ap|Aps|FrP|Frp|FrPs|Frps|KrF|KrFs|MDG|MDGs|SV|SVs|Sp|Sps|INP|Høyre|Høyres|Venstre|Venstres|Rødt|Rødts|AUF|KrFU|FpU|Unge Høyre|Unge Venstre|Senterungdommen|Grønn Ungdom|Rød Ungdom|Sosialistisk Ungdom|Ap-[\\p{L}]+|H-[\\p{L}]+)${S}`, 'u');
+const PARTI = new RegExp(`${G}(?:Ap|Aps|FrP|Frp|FrPs|Frps|KrF|KrFs|MDG|MDGs|SV|SVs|Sp|Sps|INP|Høyre|Høyres|Venstre|Venstres|Rødt(?! kort| lys| flagg)|Rødts|AUF|KrFU|FpU|Unge Høyre|Unge Venstre|Senterungdommen|Grønn Ungdom|Rød Ungdom|Sosialistisk Ungdom|Ap-[\\p{L}]+|H-[\\p{L}]+)${S}`, 'u');
 // Svake ord: politikk, men like gjerne i andre land eller i næringslivet
 const SVAK = ord(['\\p{L}*minister\\p{L}*', 'regjering\\p{L}*', 'politikk\\p{L}*', 'politiker\\p{L}*', 'politisk\\p{L}*', 'budsjett\\p{L}*', 'skatt\\p{L}*', 'avgift\\p{L}*', 'valg\\p{L}*', 'lov', 'loven', 'lovendring\\p{L}*', 'kommune\\p{L}*', 'fylkeskommune\\p{L}*', 'reform\\p{L}*']);
 const NORSK = ord(['norge', 'norges', 'norsk', 'norske', 'nordmenn', 'oslo', 'bergen', 'trondheim', 'stavanger', 'tromsø', 'kristiansand', 'bodø', 'drammen', 'fredrikstad', '\\p{L}+ kommune', '\\p{L}+ fylkeskommune']);
@@ -33,28 +33,42 @@ const UTLAND = ord([
   'venezuela', 'argentina', 'brasil', 'tyrkia', 'ungarn', 'polen', 'palantir', 'tesla', 'nvidia', 'apple', 'microsoft', 'google', 'meta', 'amazon', 'openai', 'wall street', 'nasdaq',
 ]);
 // Sport, krim og underholdning fra brede medier slipper igjennom på ord som «valg» og «kommune»
-const STOY = ord(['fotball\\p{L}*', 'eliteserien', 'landslaget', 'vm', 'em', 'ol', 'håndball\\p{L}*', 'langrenn', 'skiskyting', 'konsert\\p{L}*', 'film\\p{L}*', 'serie', 'kjendis\\p{L}*', 'oppskrift\\p{L}*', 'quiz', 'horoskop', 'aksje\\p{L}*', 'børs\\p{L}*', 'kvartalstall\\p{L}*', 'resultat før skatt']);
+const STOY = ord(['fotball\\p{L}*', 'eliteserien', 'landslaget', 'vm', 'em', 'ol', 'håndball\\p{L}*', 'langrenn', 'skiskyting',
+ 'konsert\\p{L}*', 'film\\p{L}*', 'serie', 'kjendis\\p{L}*', 'oppskrift\\p{L}*', 'quiz', 'horoskop', 'aksje\\p{L}*', 'børs\\p{L}*', 'kvartalstall\\p{L}*', 'resultat før skatt']);
 
-/** Lager filteret. «navn» er politikernes fulle navn (stortingsrepresentantene og regjeringen). */
+const SPORT_URL = /^https?:\/\/[^/]+\/(?:[a-z-]+\/)?sport(?:en)?(?:\/|$)/i;
 // Vanlige etternavn som også tilhører andre enn politikerne; de krever fullt navn
 const VANLIGE = new Set(['solberg', 'eide', 'hansen', 'johansen', 'olsen', 'larsen', 'andersen', 'pedersen', 'nilsen', 'berg', 'haugen', 'johnsen', 'karlsen', 'jensen', 'lie', 'moe', 'dahl', 'lund', 'strand', 'bakke', 'holm', 'aas', 'vik', 'myhre', 'sæther', 'tveit']);
 // Medier som bare skriver om politikk og forvaltning; der holder det at saken ikke er støy
 const POLITISKE_KILDER = new Set(['kommunalrapport', 'altinget']);
 const rx = (n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// Sportsord som avslører en sportssak også når de bare står i ingressen
+const SPORT = ord(['fotball\\p{L}*', 'eliteserien', 'landslaget', 'håndball\\p{L}*', 'langrenn', 'skiskyting',
+  'mesterliga\\p{L}*', 'champions league', 'europaliga\\p{L}*', 'conference league', 'premier league', 'la liga', 'bundesliga', 'obos-ligaen', 'toppserien', 'landslagstrener\\p{L}*',
+  'bodø/glimt', 'glimt', 'rosenborg', 'molde fk', 'sk brann', 'vålerenga', 'real madrid', 'arsenal', 'barcelona', 'manchester \\p{L}+', 'liverpool', 'chelsea', 'tottenham',
+  'scoret', 'scoring\\p{L}*', 'målvakt\\p{L}*', 'rødt kort', 'gult kort', 'straffespark\\p{L}*', 'var-\\p{L}+', 'tabelltoer\\p{L}*', 'tabelltopp\\p{L}*', 'cupfinale\\p{L}*',
+  'friidrett\\p{L}*', 'løperstjerne\\p{L}*', 'skiløper\\p{L}*', 'alpint', 'hopprenn\\p{L}*', 'skiskytter\\p{L}*', 'sjakk\\p{L}*', 'tennis\\p{L}*', 'golf\\p{L}*', 'sykkelritt\\p{L}*', 'doping\\p{L}*', 'toppidrett\\p{L}*', 'idrettslag\\p{L}*', 'sandnes il', 'sprint il',
+]);
+
 /** Lager filteret. «navn» er politikernes fulle navn, «etternavn» de som også gjenkjennes på etternavnet alene (regjeringen og partilederne). */
 export function lagPolitiskFilter(navn = [], etternavn = []) {
   const unike = [...new Set(navn.filter((n) => n && n.split(' ').length >= 2))].map(rx);
   const enkle = [...new Set(etternavn.map((n) => n.split(' ').pop()).filter((n) => n && n.length >= 4 && !VANLIGE.has(n.toLowerCase())))].map(rx);
-  const NAVN = unike.length || enkle.length ? new RegExp(`${G}(?:${[...unike, ...enkle].join('|')})${S}`, 'iu') : null;
-  return (tittel, ingress = '', kilde = '') => {
+  const NAVN = unike.length || enkle.length ? new RegExp(`${G}(?:${[...unike, ...enkle].join("|")})s?${S}`, "iu") : null;
+  return (tittel, ingress = '', kilde = '', url = '') => {
+    // Sportsseksjonene i de brede mediene (nrk.no/sport, vg.no/sport osv.) er aldri med
+    if (SPORT_URL.test(url)) return false;
     if (POLITISKE_KILDER.has(kilde)) return !STOY.test(tittel);
     const tekst = `${tittel} ${ingress}`;
     const sterk = STERK.test(tekst) || PARTI.test(tekst) || (NAVN?.test(tekst) ?? false);
     const svake = (tekst.match(new RegExp(SVAK.source, 'giu')) || []).length;
     const utland = UTLAND.test(tekst);
     const norsk = NORSK.test(tekst);
+    // Sport, kultur og børs: bare med når saken har et sterkt politisk anker (ikke bare et partinavn eller et etternavn)
     if (STOY.test(tittel) && !sterk) return false;
+    const politikerITittel = PARTI.test(tittel) || (NAVN?.test(tittel) ?? false);
+    if ((SPORT.test(tittel) || (SPORT.test(ingress) && !politikerITittel)) && !STERK.test(tekst)) return false;
     if (sterk) {
       // «regjeringen» og «departementet» alene i en utenlandssak handler om et annet lands regjering
       if (utland && !norsk && !PARTI.test(tekst) && !(NAVN?.test(tekst)) && !/stortinget|statsbudsjett|ordfører|kommunestyre|fylkesting|nav\b|norges bank/iu.test(tekst)) return false;

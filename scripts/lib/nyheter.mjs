@@ -168,7 +168,7 @@ export async function hentNyheter(cache, { logg = console.log, dager = 180, maks
     logg(`Nyheter ${k.navn}: ${funnet.length} lenker, ${lagt} nye artikler`);
   }
   for (const [url, a] of Object.entries(cache)) if (a.d < grense) delete cache[url];
-  if (klassifiser) for (const a of Object.values(cache)) Object.assign(a, klassifiser(a));
+  if (klassifiser) for (const [url, a] of Object.entries(cache)) Object.assign(a, klassifiser(a, url));
   // Brede medier (TU, Digi, Kommunal Rapport …): behold bare saker som treffer temaene i dashbordet
   const brede = new Set(kilder.filter((k) => k.filtrer).map((k) => k.id));
   if (klassifiser && brede.size) for (const [url, a] of Object.entries(cache)) if (brede.has(a.k) && (!a.tem?.length || a.tem.every((t) => t === 'annet'))) delete cache[url];
