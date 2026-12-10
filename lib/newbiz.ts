@@ -8,10 +8,13 @@ import type { PitchFase, Selskap } from './types';
 export interface NewbizRad {
   sektor: string; selskap: string; kontaktperson?: string; kontaktinfo?: string;
   ansvarlig?: string; dato?: string; status?: string; kommentar?: string;
+  /** Valgfrie kolonner: stilling, egen e-post- og telefonkolonne, og neste steg */
+  rolle?: string; epost?: string; telefon?: string; nesteSteg?: string;
 }
 
 const attr = (tag: string, navn: string) => tag.match(new RegExp(`\\b${navn}="([^"]*)"`))?.[1];
-const xmlTekst = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const xmlTekst = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 const kolonne = (ref: string) => ref.replace(/\d+/g, '').split('').reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1;
 
 /** Leser første ark (eller arket som heter noe med «newbiz») til en tabell av tekst og tall. */
@@ -57,11 +60,13 @@ export function newbizRader(tabell: (string | number | null)[][]): NewbizRad[] {
   if (h < 0) throw new Error('Fant ikke overskriftsraden med «Selskap» og «Ansvarlig i WA».');
   const hode = tabell[h].map((c) => String(c || '').toLowerCase());
   const k = (rx: RegExp) => hode.findIndex((c) => rx.test(c));
-  const kol = { sektor: k(/^sektor/), selskap: k(/^selskap/), person: k(/kontaktperson/), info: k(/kontaktinfo|telefon|e-?post/), ansvarlig: k(/ansvarlig/), dato: k(/dato/), status: k(/^status/), kommentar: k(/kommentar/) };
+  const kol = { sektor: k(/^sektor/), selskap: k(/^selskap/), person: k(/kontaktperson/), info: k(/kontaktinfo|telefon|e-?post/), ansvarlig: k(/ansvarlig/), dato: k(/dato/), status: k(/^status/), kommentar: k(/kommentar/),
+    rolle: k(/^(stilling|rolle)/), epost: k(/^e-?post/), telefon: k(/^(telefon|mobil)/), neste: k(/^neste steg/) };
   const t = (r: (string | number | null)[], i: number) => (i >= 0 && r[i] != null ? String(r[i]).trim() : '') || undefined;
   return tabell.slice(h + 1).map((r) => ({
     sektor: t(r, kol.sektor) || '', selskap: t(r, kol.selskap) || '', kontaktperson: t(r, kol.person), kontaktinfo: t(r, kol.info),
     ansvarlig: t(r, kol.ansvarlig), dato: kol.dato >= 0 ? lesDato(r[kol.dato]) : undefined, status: t(r, kol.status), kommentar: t(r, kol.kommentar),
+    rolle: t(r, kol.rolle), epost: t(r, kol.epost), telefon: t(r, kol.telefon), nesteSteg: t(r, kol.neste),
   })).filter((r) => r.selskap);
 }
 
@@ -94,7 +99,7 @@ export function tilFase(r: NewbizRad): PitchFase {
 }
 
 /** Rader som har noe innhold (ansvarlig, dato, kommentar eller en reell status). */
-export const harInnhold = (r: NewbizRad) => !!(r.ansvarlig || r.dato || r.kommentar || r.kontaktperson || (r.status && !/ingen info/i.test(r.status)));
+export const harInnhold = (r: NewbizRad) => !!(r.ansvarlig || r.dato || r.kommentar || r.nesteSteg || r.kontaktperson || (r.status && !/ingen info/i.test(r.status)));
 
 /** Gjør en rad om til en endring for kundelagringen. */
 export function tilEndring(r: NewbizRad, selskaper: Selskap[], idag: string) {
@@ -110,9 +115,14 @@ export function tilEndring(r: NewbizRad, selskaper: Selskap[], idag: string) {
       sistKontakt: r.dato && r.dato <= idag ? r.dato : undefined,
       avtaltMote: r.dato && r.dato > idag ? r.dato : undefined,
       kommentar: r.kommentar,
+      nesteSteg: r.nesteSteg,
       ...(s ? {} : { navn: r.selskap, sektor: r.sektor }),
     },
-    kontaktperson: r.kontaktperson ? { navn: r.kontaktperson, epost: /@/.test(info) ? info : undefined, mobil: /^[+\d\s()-]{8,}$/.test(info) ? info : undefined } : undefined,
+    kontaktperson: r.kontaktperson ? {
+      navn: r.kontaktperson, rolle: r.rolle,
+      epost: r.epost && /@/.test(r.epost) ? r.epost : /@/.test(info) ? info : undefined,
+      mobil: r.telefon && /^[+\d\s()-]{8,}$/.test(r.telefon) ? r.telefon : /^[+\d\s()-]{8,}$/.test(info) ? info : undefined,
+    } : undefined,
   };
 }
 
