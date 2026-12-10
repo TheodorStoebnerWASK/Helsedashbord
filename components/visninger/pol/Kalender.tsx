@@ -1,10 +1,10 @@
 'use client';
-// WA Helse › Politikk › Kalender: frister, behandlinger, beslutninger og budsjettåret, som liste eller måned.
+// Politikk › Kalender (WA Helse, WA Maritim, WA Kritisk infrastruktur): frister, behandlinger, beslutninger og budsjettåret, som liste eller måned.
 import { useEffect, useMemo, useState } from 'react';
 import { useData, Segment } from '../../felles';
 import { useLat } from '../Innspill';
 import { horingsfrist } from '../pa/regjering/felles';
-import { api } from '@/lib/sektor';
+import { S, api } from '@/lib/sektor';
 import { iDag, kalenderHendelser, KAL_NAVN, taStart, type KalHendelse } from '@/lib/politikk';
 import type { AccessData } from '@/lib/types';
 import { sakLenke, useSelskapsKobling, KildeMerke } from './felles';
@@ -26,7 +26,7 @@ const mndTekst = (k: string) => new Date(`${k}-15`).toLocaleDateString('nb-NO', 
 
 export function PolKalender() {
   const { data } = useData();
-  const { data: acc } = useLat<AccessData>(api('access'));
+  const { data: acc } = useLat<AccessData>(S().id === 'helse' ? '/api/access' : '');
   const [filter, setFilter] = useState<Filter>('alle');
   const [visning, setVisning] = useState<'liste' | 'maned'>('liste');
   const [passerte, setPasserte] = useState(false);
@@ -49,13 +49,13 @@ export function PolKalender() {
   return (
     <div className="pol-kalender">
       <div className="lokale-filtre">
-        <Segment etikett="Vis" verdi={filter === 'frister' ? 'alle' : filter} sett={setFilter} valg={FILTER} />
+        <Segment etikett="Vis" verdi={filter === 'frister' ? 'alle' : filter} sett={setFilter} valg={FILTER.filter((f) => f.id !== 'legemiddel' || S().id === 'helse')} />
         <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'liste', navn: 'Liste' }, { id: 'maned', navn: 'Måned' }]} />
         {visning === 'liste' && <label className="bryter"><input type="checkbox" checked={passerte} onChange={(e) => setPasserte(e.target.checked)} /> Ta med siste 30 dager</label>}
       </div>
       <p className="kal-forklaring liten-tekst">
-        <span className="kal-nokkel kal-omrade-storting">Stortinget</span> <span className="kal-nokkel kal-omrade-regjering">Regjeringen</span> <span className="kal-nokkel kal-omrade-legemiddel">Nye metoder</span> <span className="kal-nokkel kal-omrade-budsjett">Budsjettåret</span>
-        <span className="dempet"> «Bekreftet» er datoer fra Stortinget, regjeringen.no og nyemetoder.no. «Omtrentlig» er anslag ut fra hvordan budsjettåret pleier å gå. Klokkeslett vises bare når kilden oppgir det.</span>
+        <span className="kal-nokkel kal-omrade-storting">Stortinget</span> <span className="kal-nokkel kal-omrade-regjering">Regjeringen</span> {S().id === 'helse' && <span className="kal-nokkel kal-omrade-legemiddel">Nye metoder</span>} <span className="kal-nokkel kal-omrade-budsjett">Budsjettåret</span>
+        <span className="dempet"> «Bekreftet» er datoer fra Stortinget, regjeringen.no{S().id === 'helse' ? ' og nyemetoder.no' : ''}. «Omtrentlig» er anslag ut fra hvordan budsjettåret pleier å gå. Klokkeslett vises bare når kilden oppgir det.</span>
       </p>
       {filter === 'frister' && <p className="merknad">Viser frister: innspill til Stortinget, høringsfrister i departementet og frister for komiteens innstilling. <button className="lenkeknapp" onClick={() => setFilter('alle')}>Vis alt</button></p>}
       {filter === 'arrangementer' ? (

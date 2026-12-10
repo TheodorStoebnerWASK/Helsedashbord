@@ -1,5 +1,6 @@
 'use client';
 // WA Helse › Politikk › Se all politisk statistikk: aktivitet over tid og sammenligning av like lange tidsrom i hver periode.
+import { S } from '@/lib/sektor';
 import { useMemo, useState } from 'react';
 import { useData, Segment } from '../../felles';
 import { Graf } from '../../Graf';
@@ -46,7 +47,7 @@ export function PolStatistikk() {
     id: `polstat-sammen-${n}`, tittel: `De første ${n} månedene i hver stortingsperiode`, undertittel: 'Like lange tidsrom fra periodens start (1. oktober). Klikk på en stolpe for å se sakene.', form: 'stolpe', enhet: 'stk',
     kategorier: sammen.map(({ x, komplett, harData }) => `${x.navn}${!harData ? ' (mangler data)' : !komplett ? ' (ufullstendig)' : ''}`),
     serier: (['sporsmal', 'sak', 'horing'] as PolType[]).map((t) => ({ navn: NAVN[t], farge: TYPE_FARGE[t], data: sammen.map((s) => (s.harData ? s.l.filter((e) => polType(e) === t).length : null)) })) as GrafSpec['serier'],
-    merknad: 'Regjeringens dokumenter er utelatt fordi de bare finnes fra 2024. 2017–2021 er sortert med nøkkelord, senere perioder med KI, så utvalget av saker utenfor helsekomiteen kan avvike noe.',
+    merknad: `Regjeringens dokumenter er utelatt fordi de bare finnes fra 2024. 2017–2021 er sortert med nøkkelord, senere perioder med KI, så utvalget av saker utenfor ${S().id === 'helse' ? 'helsekomiteen' : S().komite.toLowerCase()} kan avvike noe.`,
     kilde: 'Stortinget',
   };
   return (

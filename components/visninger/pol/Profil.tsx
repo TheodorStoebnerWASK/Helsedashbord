@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useData, Portrett, PartiMerke, Segment } from '../../felles';
 import { useLat } from '../Innspill';
-import { api } from '@/lib/sektor';
+import { S, api } from '@/lib/sektor';
 import { datoKort } from '@/lib/analyse';
 import { PARTIER, representantUrl } from '@/lib/parti';
 import { perioder, partiI, sokTekst, elementTekst } from '@/lib/politikk';
@@ -89,7 +89,7 @@ export function PolitikerPanel({ id, lukk }: { id: string; lukk: () => void }) {
           <button className="stat klikkbar" onClick={() => setFane('ordforer')}><div className="stat-tall">{so.length}</div><div className="stat-etikett">saksordfører</div></button>
           <button className="stat klikkbar" onClick={() => setFane('innlegg')}><div className="stat-tall">{deb ? innlegg.length : '…'}</div><div className="stat-etikett">debattinnlegg</div></button>
         </div>
-        <p className="dempet liten-tekst">Gjelder helsesakene i dataene. Aktivitet er ikke det samme som innflytelse.</p>
+        <p className="dempet liten-tekst">Gjelder {S().id === 'helse' ? 'helsesakene' : `sakene i ${S().navn}`} i dataene. Aktivitet er ikke det samme som innflytelse.</p>
         {temaer.length > 0 && <p className="tema-rad">{temaer.map(([t, n]) => <button key={t} className="tema-merke" onClick={() => { lukk(); visTema(t); }}>{temaNavn(t)} {n}</button>)}</p>}
 
         <Segment etikett="Vis" verdi={fane} sett={setFane} valg={[{ id: 'sporsmal', navn: 'Spørsmål' }, { id: 'forslag', navn: 'Forslag' }, { id: 'ordforer', navn: 'Saksordfører' }, { id: 'innlegg', navn: 'Debattinnlegg' }]} />

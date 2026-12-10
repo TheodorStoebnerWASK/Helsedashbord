@@ -1,12 +1,13 @@
 'use client';
-// WA Helse › Politikk › Politikere og aktører: Stortinget, regjeringen, etater, helseforetak og organisasjoner.
+// Politikk › Politikere og aktører: Stortinget, regjeringen, etater, helseforetak (WA Helse) og organisasjoner.
+// Brukes av WA Helse, WA Maritim og WA Kritisk infrastruktur; ordene hentes fra S().
 import { useMemo, useState } from 'react';
 import { useData, Seksjon, Segment, Portrett, PartiMerke, useUnderside } from '../../felles';
 import { Graf } from '../../Graf';
 import { HodLedelse } from '../../HodLedelse';
 import { Etater } from '../Etater';
 import { useLat } from '../Innspill';
-import { api } from '@/lib/sektor';
+import { S, api } from '@/lib/sektor';
 import { dagerSiden, datoKort } from '@/lib/analyse';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { komiteIPeriode, komiteVed, lederskifter, partiI, periodeAv, sesjonerI, ministerRekke, plussMnd, iDag } from '@/lib/politikk';
@@ -22,14 +23,18 @@ const KATER: { id: Kat; navn: string }[] = [
   { id: 'helseforetak', navn: 'Helseforetak' }, { id: 'org', navn: 'Organisasjoner og øvrige aktører' },
 ];
 
+/** Teksten for WA Helse, og en nøytral variant for de andre dashbordene. */
+const hs = (helse: string, annen: string) => (S().id === 'helse' ? helse : annen);
+
 export function Aktorer() {
   const [under, setUnder] = useUnderside();
-  const kat: Kat = (KATER.find((k) => k.id === under)?.id) || 'stortinget';
+  const kater = KATER.filter((k) => k.id !== 'helseforetak' || S().id === 'helse');
+  const kat: Kat = (kater.find((k) => k.id === under)?.id) || 'stortinget';
   const [periode, setPeriode] = usePeriode();
   return (
     <div className="pol-aktorer">
       <div className="lokale-filtre">
-        <Segment etikett="Kategori" verdi={kat} sett={(v) => setUnder(v === 'stortinget' ? '' : v)} valg={KATER} />
+        <Segment etikett="Kategori" verdi={kat} sett={(v) => setUnder(v === 'stortinget' ? '' : v)} valg={kater} />
         {(kat === 'stortinget' || kat === 'regjeringen') && <PeriodeVelger verdi={periode} sett={setPeriode} />}
       </div>
       {kat === 'stortinget' && <Stortinget key={periode} periode={periode} />}
@@ -67,7 +72,7 @@ function Stortinget({ periode }: { periode: string }) {
     const m = new Map<string, number>();
     for (const e of iPer) if (SPORSMAL_TYPER.includes(e.type) && e.fra) { const pa = partiI(data, e.fra, periode); if (pa) m.set(pa, (m.get(pa) || 0) + 1); }
     const ps = PARTI_REKKEFOLGE.filter((x) => m.has(x)).sort((a, b) => m.get(b)! - m.get(a)!);
-    return { id: `akt-parti-${periode}`, tittel: 'Helsespørsmål per parti', undertittel: `Stortingsperioden ${p.navn}`, form: 'liggende', enhet: 'stk', kategorier: ps.map((x) => PARTIER[x]?.navn || x), serier: [{ navn: 'Spørsmål', data: ps.map((x) => m.get(x)!), fargerPerPunkt: ps.map(partiFarge) }], merknad: 'Partiet representanten tilhørte i perioden. Aktivitet er ikke det samme som innflytelse.', kilde: 'Stortinget' };
+    return { id: `akt-parti-${periode}`, tittel: `${S().Sp} per parti`, undertittel: `Stortingsperioden ${p.navn}`, form: 'liggende', enhet: 'stk', kategorier: ps.map((x) => PARTIER[x]?.navn || x), serier: [{ navn: 'Spørsmål', data: ps.map((x) => m.get(x)!), fargerPerPunkt: ps.map(partiFarge) }], merknad: 'Partiet representanten tilhørte i perioden. Aktivitet er ikke det samme som innflytelse.', kilde: 'Stortinget' };
   }, [iPer, data, periode, p]);
   const kort = (x: { p: string; v: string; f?: string; t?: string }, stor = false) => {
     const pa = partiI(data, x.p, periode);
@@ -96,7 +101,7 @@ function Stortinget({ periode }: { periode: string }) {
             <div className="medlemmer kompakt">{medlemmer.map((x) => kort(x))}</div>
             <p className="dempet liten-tekst">
               {k.kilde === 'historikk' ? <>Vervene med datoer er hentet fra Stortingets biografier. <KildeMerke type="kilde" /></> : 'Dagens sammensetning fra Stortinget. Historikken med datoer hentes ved neste oppdatering.'}
-              {' '}Tallene gjelder spørsmål, forslag og saksordførerskap i helsesakene i perioden. Aktivitet er ikke det samme som innflytelse.
+              {' '}Tallene gjelder spørsmål, forslag og saksordførerskap i {hs('helsesakene', `sakene i ${S().navn}`)} i perioden. Aktivitet er ikke det samme som innflytelse.
             </p>
             {skifter.length > ledere.length && (
               <details className="verv-historikk">
@@ -108,7 +113,7 @@ function Stortinget({ periode }: { periode: string }) {
         )}
       </Seksjon>
       {andre.length > 0 && (
-        <Seksjon tittel="Andre representanter som er engasjert i helsepolitikken">
+        <Seksjon tittel={`Andre representanter som er engasjert i ${S().politikken.toLowerCase()}`}>
           <div className="medlemmer kompakt">{andre.map((x) => kort({ p: x.id, v: 'Medlem' }))}</div>
         </Seksjon>
       )}
@@ -154,7 +159,7 @@ function Regjering({ periode }: { periode: string }) {
         )}
       </Seksjon>
       {(!p.pagar || poster.some((x) => x.innehavere.length > 1)) && (
-        <Seksjon tittel={`Statsråder i Helse- og omsorgsdepartementet ${p.navn}`}>
+        <Seksjon tittel={`Statsråder i ${S().dep} ${p.navn}`}>
           {poster.length === 0 ? <p className="tomt">Ikke hentet ennå.</p> : poster.map(({ post, innehavere }) => (
             <div key={post} className="minister-post">
               <h4 className="eyebrow">{post}</h4>
@@ -172,7 +177,7 @@ function Regjering({ periode }: { periode: string }) {
         </Seksjon>
       )}
       <p className="dempet liten-tekst">
-        Statsrådene og datoene for statsrådskifter leses ut av hvem som svarte på helsespørsmålene på Stortinget, så månedene er omtrentlige (første og siste svar, ikke formell tiltredelse og avgang).
+        Statsrådene og datoene for statsrådskifter leses ut av hvem som svarte på {hs('helsespørsmålene', S().sp)} på Stortinget, så månedene er omtrentlige (første og siste svar, ikke formell tiltredelse og avgang).
         {p.pagar ? ' Tiltredelsesdatoene for statssekretærer og rådgivere er fra regjeringen.no. Statssekretærer som har gått av tidligere i perioden, er ikke med.' : ' Statssekretærer og politiske rådgivere for tidligere regjeringer finnes ikke i dataene vi henter.'}
       </p>
       {p.pagar && <RegDokumenter />}
@@ -184,7 +189,7 @@ function RegDokumenter() {
   const { data } = useData();
   const reg = data.elementer.filter((e) => e.type === 'regjering').sort((a, b) => String(b.dato).localeCompare(String(a.dato)));
   return (
-    <Seksjon tittel="Siste fra Helse- og omsorgsdepartementet">
+    <Seksjon tittel={`Siste fra ${S().dep}`}>
       <KortListe liste={reg} start={8} render={(e) => <li key={e.id} className="kortrad"><span className="dempet liten-tekst">{e.dato ? datoKort(e.dato.slice(0, 10)) : ''} · {e.dokType}</span> <a href={sakLenke(e.id)}>{e.tittel}</a></li>} klasse="kortliste" />
       <p className="dempet liten-tekst">Fra regjeringen.no (RSS), med fra 2024.</p>
     </Seksjon>
@@ -225,7 +230,7 @@ function Organisasjoner() {
   return (
     <>
       <input className="stort-sok" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søk etter en organisasjon, et selskap eller en interesseorganisasjon" />
-      <p className="dempet liten-tekst">{orgs.length} organisasjoner har levert skriftlige innspill eller deltatt i høringene i helse- og omsorgskomiteen. Kilde: Stortinget. Navnene er slik organisasjonene selv har oppgitt dem.</p>
+      <p className="dempet liten-tekst">{orgs.length} organisasjoner har levert skriftlige innspill eller deltatt i høringene i {S().komite.toLowerCase()}. Kilde: Stortinget. Navnene er slik organisasjonene selv har oppgitt dem.</p>
       <KortListe liste={vis} start={20} klasse="org-liste" render={(o) => (
         <li key={o.navn}>
           <details>

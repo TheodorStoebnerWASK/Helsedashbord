@@ -89,6 +89,7 @@ import { Aktorer } from './visninger/pol/Aktorer';
 import { PolStatistikk } from './visninger/pol/Statistikk';
 import { PeriodeRamme } from './visninger/pol/Periode';
 import { PolitikerPanel } from './visninger/pol/Profil';
+import { settTemaer } from '@/lib/politikk';
 
 // Seks hovedfaner med få undervalg. Nært beslektede visninger deler et undervalg og byttes med knapper øverst.
 // Adressen er #hovedfane/visning.
@@ -97,7 +98,7 @@ const OVERSIKT_UNDER = [
   { id: 'sammendrag', navn: 'Sammendrag' }, { id: 'kalender', navn: 'Kalender' },
   { id: 'temaer', navn: 'Politikkområder', deler: [{ id: 'temaer', navn: 'Politikkområder' }, { id: 'endringer', navn: 'Store endringer' }] },
 ] as const;
-// Politikk slik den var før forenklingen av WA Helse. Brukes fortsatt av WA Maritim og WA Kritisk infrastruktur.
+// Politikk slik den var før forenklingen. Ingen dashbord har disse fanene lenger; listen gir bare navnene på de gamle visningene.
 const POLITIKK_FELLES = [
   { id: 'polsammendrag', navn: 'Oversikt' },
   { id: 'kalender', navn: 'Kalender' },
@@ -146,7 +147,18 @@ const FANER = [
 ] as const;
 // WA Maritim og WA Kritisk infrastruktur: samme politikkvisninger, eget marked, egen pitch og (for kritisk infrastruktur) anbud
 // Maritim og kritisk har salgsforsiden på Oversikt, som WA Helse, og politikkoversikten under Politikk
-const politikk = { id: 'politikk', navn: 'Politikk', under: POLITIKK_FELLES } as const;
+// Politikk er bygd likt WA Helse. Gamle adresser (#politikk/sporsmal, #politikk/saker osv.) sendes til Politiske saker.
+const politikk = { id: 'politikk', navn: 'Politikk', under: [
+  { id: 'polsammendrag', navn: 'Oversikt' },
+  { id: 'kalender', navn: 'Kalender' },
+  { id: 'polalle', navn: 'Politiske saker' },
+  { id: 'temaer', navn: 'Politiske temaer' },
+  { id: 'komite', navn: 'Politikere og aktører' },
+  { id: 'polstat', navn: 'Statistikk', deler: [
+    { id: 'polstat', navn: 'Aktivitet over tid' }, { id: 'spstat', navn: 'Spørsmål' }, { id: 'sakstat', navn: 'Saker og høringer' },
+    { id: 'debstat', navn: 'Debatter' }, { id: 'voteringer', navn: 'Voteringer' },
+  ] },
+] } as const;
 // Kunder og salg er bygd likt WA Helse: Salgsoppfølging, Pitchliste (selskapsregisteret med profil), Salgsmuligheter og Møteoversikt.
 // Rekkefølgen på hovedfanene følger også WA Helse. Gamle adresser (#marked/kundekort, #kunder/kontakter osv.) virker fortsatt.
 const FANER_MARITIM = [
@@ -221,7 +233,8 @@ const FANER_PA = [
 ] as const;
 type AlleFaner = typeof FANER[number] | typeof FANER_KRITISK[number] | typeof FANER_PA[number];
 type Hoved = AlleFaner['id'];
-type UnderValg = AlleFaner['under'][number];
+// Den gamle politikkinndelingen har ingen faner lenger, men adressene og visningene finnes fortsatt (WA Public Affairs og gamle lenker)
+type UnderValg = AlleFaner['under'][number] | typeof POLITIKK_FELLES[number];
 type DelIder<T> = T extends { deler: readonly { id: infer I }[] } ? I : never;
 export type Visning = Hoved | UnderValg['id'] | DelIder<UnderValg>;
 type Del = { id: string; navn: string; i?: string; delNavn?: string };
@@ -325,7 +338,9 @@ const introSektor = (): Record<string, string> => {
     innspill: 'Her kan du se hvem som har levert høringsinnspill eller deltatt i komiteens høringer, og hva de har sagt.',
     debatter: `Her kan du lese hva representantene og statsrådene har sagt i ${s.debattene} i Stortinget og i spørretimen.`,
     voteringer: `Her kan du se hvordan partiene har stemt i ${s.saker}, og hvor ofte de stemmer likt med hverandre.`,
-    komite: `Her kan du bli kjent med ${s.komite}: medlemmene, rollene og hvor aktive de er.`,
+    komite: `Sentrale aktører i ${s.politikken.toLowerCase()}: ${s.komite}, regjeringen og departementene, etatene og organisasjonene. Se hvem som har ansvar, hvilke saker de arbeider med og hva de har sagt.`,
+    polalle: 'Søk i stortingssaker, høringer, spørsmål, debatter og regjeringsdokumenter. Se hva som er foreslått, diskutert og vedtatt.',
+    polstat: 'All politisk statistikk samlet: aktivitet over tid, spørsmål, saker og høringer, debatter og voteringer. Velg stortingsperiode øverst på hver side.',
     regjeringen: `Her kan du følge ${s.dep}: nyheter, dokumenter og høringer, og se den politiske ledelsen.`,
     etater: `Her finner du departementene, direktoratene, tilsynene og etatene som betyr mest for ${s.feltet}, og hvor ofte de nevnes i sakene.`,
     marked: s.id === 'kritisk'
@@ -449,6 +464,7 @@ const INTRO_PA: Record<string, string> = {
 export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   settSektor(sektor);
   const { faner: FANER_AKTIV, FORELDER, GRUPPE, SIDER } = KART[sektor];
+
   const INTRO_AKTIV = sektor === 'helse' ? INTRO : sektor === 'pa' ? { ...introSektor(), ...INTRO_PA } : introSektor();
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
@@ -471,7 +487,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer', kundeoversikt: 'pitch', kundekort: 'kontakter', radar: 'kontakter', pitch: 'pitch', lopet: 'beslutning' };
       const [a, b0] = location.hash.slice(1).split('/');
       // WA Helse › Politikk: de gamle undervisningene ligger nå inne i de fem fanene
-      const gh = sektor === 'helse' && b0 && !FORELDER[b0] ? GAMMEL_HELSE[b0] : undefined;
+      const gh = sektor !== 'pa' && b0 && !FORELDER[b0] ? GAMMEL_HELSE[b0] : undefined;
       if (gh) { history.replaceState(null, '', `#politikk/${gh[0]}${gh[1] ? '/' + gh[1] : ''}`); setHoved('politikk'); setUnder((x) => ({ ...x, politikk: gh[0] })); return; }
       const b = b0 && !FORELDER[b0] && GAMMEL[b0] && FORELDER[GAMMEL[b0]] ? GAMMEL[b0] : b0;
       const h = FORELDER[b || a] || FORELDER[a];
@@ -490,7 +506,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   }, []);
   // Gå til en hovedfane eller en undervisning (f.eks. 'sporsmal' åpner Politikk › Spørsmål)
   const byttFane = useCallback((v: Visning | 'overvaking') => {
-    const gh = sektor === 'helse' && !FORELDER[v] ? GAMMEL_HELSE[v] : undefined;
+    const gh = sektor !== 'pa' && !FORELDER[v] ? GAMMEL_HELSE[v] : undefined;
     if (gh) { location.hash = `#politikk/${gh[0]}${gh[1] ? '/' + gh[1] : ''}`; return; }
     const h = FORELDER[v];
     if (!h) return;
@@ -515,7 +531,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   // Filterlinjen øverst vises bare på noen faner. Der den er skjult, gjelder standardfiltrene, slik at et filter
   // valgt på én fane aldri skjuler innhold på en annen fane der du ikke ser eller kan endre det.
   // WA Helse › Politikk har ingen felles filterlinje: hver side har sine egne filtre, og ingenting følger med til neste fane.
-  const visFilterlinje = MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor === 'helse' && hoved === 'politikk') && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && ['stortinget', 'regjering', 'oversikt', 'nyheter'].includes(hoved));
+  const visFilterlinje = MED_FILTER.has(hoved) && hoved !== 'kunder' && !(sektor !== 'pa' && hoved === 'politikk') && !(sektor !== 'pa' && aktivUnder === 'sammendrag') && !(sektor === 'pa' && ['stortinget', 'regjering', 'oversikt', 'nyheter'].includes(hoved));
   const filtreAktive = useMemo(() => (visFilterlinje ? filtre : FILTRE_START), [visFilterlinje, filtre]);
 
   const filtrert = useMemo(() => {
@@ -536,6 +552,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     const um = Object.fromEntries(data.taksonomi.temaer.flatMap((t) => (t.undertemaer || []).map((u) => [u.id, u.navn])));
     const kf = Object.fromEntries(data.taksonomi.kategorier.map((k) => [k.id, k.farge]));
     const kn = Object.fromEntries(data.taksonomi.kategorier.map((k) => [k.id, k.navn]));
+    // Temagruppene i Politikk følger dashbordet (helsetemaene i WA Helse, klassifiseringen ellers)
+    settTemaer(sektor, data.taksonomi);
     const filtre = filtreAktive;
     const sesjoner = sesjonerI(filtre.sesjon, data);
     settMndStart(sesjoner[0] ? `${sesjoner[0].slice(0, 4)}-10` : '2025-10');
@@ -549,7 +567,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       katFarge: (id: string) => kf[id] || '#8A877F',
       katNavn: (id: string) => kn[id] || id,
     };
-  }, [data, filtreAktive, filtrert, byttFane]);
+  }, [data, filtreAktive, filtrert, byttFane, sektor]);
   const vis = (id: string) => (aktivFane.under.length ? aktivUnder === id : hoved === id);
   const pa = sektor === 'pa' && hoved === 'stortinget';
   if (feil) return <div className="laster">{feil}</div>;
@@ -566,7 +584,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <DashbordVelger />
             <GlobalSok sider={SIDER} gaTil={(id) => byttFane(id as Visning)} />
             <div className="topp-hoyre">
-              {sektor === 'helse' && <Snarveier />}
+              {sektor !== 'pa' && <Snarveier />}
               <SamlingKnapp />
               <button className="knapp knapp--naken" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
             </div>
@@ -678,7 +696,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             />
           </div>
         </div>}
-        <main className={`innhold hoved${sektor === 'helse' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'nyheter' || hoved === 'regjering' || hoved === 'okonomi' || hoved === 'stortinget') ? ' pa-fane' : ''}`}>
+        <main className={`innhold hoved${sektor !== 'pa' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'nyheter' || hoved === 'regjering' || hoved === 'okonomi' || hoved === 'stortinget') ? ' pa-fane' : ''}`}>
           {GRUPPE[aktivUnder]?.deler && (() => {
             const deler = GRUPPE[aktivUnder].deler!;
             const denne = deler.find((d) => d.id === aktivUnder);
@@ -698,25 +716,25 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             // WA Helse: forklaringen for underfanen. Visninger uten egen fane (profilen) har ingen.
             const t = sektor === 'helse' ? INTRO_GRUPPE[GRUPPE[aktivUnder]?.id || hoved] : INTRO_AKTIV[aktivUnder || hoved];
             // Ingen ingress på enkeltsider (en sak, en profil) i Politikk
-            const enkelside = sektor === 'helse' && hoved === 'politikk' && !!tredje && !tredje.startsWith('type:') && aktivUnder !== 'komite';
-            return t && aktivUnder !== 'profil' && !enkelside && !(sektor === 'helse' && aktivUnder === 'temaer' && tema) ? <p className="visning-intro">{t}</p> : null;
+            const enkelside = sektor !== 'pa' && hoved === 'politikk' && !!tredje && !tredje.startsWith('type:') && aktivUnder !== 'komite';
+            return t && aktivUnder !== 'profil' && !enkelside && !(sektor !== 'pa' && aktivUnder === 'temaer' && tema) ? <p className="visning-intro">{t}</p> : null;
           })()}
           {sektor !== 'pa' && <MoteImport />}
           {vis('sammendrag') && (sektor !== 'pa' ? <Salgsforside /> : <PaSammendrag />)}
-          {vis('polsammendrag') && (sektor === 'helse' ? <PolOversikt /> : <Oversikt gaTil={byttFane} />)}
-          {vis('kalender') && (sektor === 'helse' ? <PolKalender /> : sektor === 'pa' ? <PaKalender /> : <Kalender />)}
-          {vis('temaer') && (sektor === 'helse' ? <TemaSider valgt={tema} setValgt={setTema} /> : sektor === 'pa' && !tema ? <PaOmrader /> : <Temaer valgt={tema} setValgt={setTema} />)}
+          {vis('polsammendrag') && (sektor !== 'pa' ? <PolOversikt /> : <Oversikt gaTil={byttFane} />)}
+          {vis('kalender') && (sektor !== 'pa' ? <PolKalender /> : <PaKalender />)}
+          {vis('temaer') && (sektor !== 'pa' ? <TemaSider valgt={tema} setValgt={setTema} /> : !tema ? <PaOmrader /> : <Temaer valgt={tema} setValgt={setTema} />)}
           {vis('polstat') && <PolStatistikk />}
           {vis('endringer') && (sektor === 'pa' ? <PaEndringer /> : <StoreEndringer />)}
           {vis('sporsmal') && (pa ? <LokaltFilter id="sporsmal"><Sporsmal /></LokaltFilter> : <Sporsmal />)}
-          {vis('spstat') && (sektor === 'helse' ? <PeriodeRamme><Sporsmal statistikk /></PeriodeRamme> : <Sporsmal statistikk />)}
+          {vis('spstat') && (sektor !== 'pa' ? <PeriodeRamme><Sporsmal statistikk /></PeriodeRamme> : <Sporsmal statistikk />)}
           {vis('saker') && (pa ? <LokaltFilter id="saker"><SakerVedtak /></LokaltFilter> : <Saker />)}
-          {vis('sakstat') && (sektor === 'helse' ? <PeriodeRamme><Saker statistikk /></PeriodeRamme> : <Saker statistikk />)}
+          {vis('sakstat') && (sektor !== 'pa' ? <PeriodeRamme><Saker statistikk /></PeriodeRamme> : <Saker statistikk />)}
           {vis('innspill') && <Innspill />}
           {vis('debatter') && <Debatter />}
-          {vis('debstat') && (sektor === 'helse' ? <PeriodeRamme><Debatter statistikk /></PeriodeRamme> : <Debatter statistikk />)}
-          {vis('voteringer') && (sektor === 'helse' ? <PeriodeRamme><Voteringer /></PeriodeRamme> : <Voteringer />)}
-          {vis('komite') && (sektor === 'helse' ? <Aktorer /> : <Komite />)}
+          {vis('debstat') && (sektor !== 'pa' ? <PeriodeRamme><Debatter statistikk /></PeriodeRamme> : <Debatter statistikk />)}
+          {vis('voteringer') && (sektor !== 'pa' ? <PeriodeRamme><Voteringer /></PeriodeRamme> : <Voteringer />)}
+          {vis('komite') && (sektor !== 'pa' ? <Aktorer /> : <Komite />)}
           {vis('regjeringen') && <Regjeringen />}
           {vis('etater') && (sektor === 'pa' ? <Departementer /> : <Etater />)}
           {vis('rsammendrag') && <RegSammendrag />}
@@ -744,7 +762,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('pitch') && (sektor !== 'pa' ? <Salgsoppfolging /> : <Pitch />)}
           {vis('profil') && <SelskapsProfil />}
           {vis('mitt') && <MinOversikt />}
-          {vis('polalle') && (sektor === 'helse' ? <PolitiskeSaker /> : <AlleSaker />)}
+          {vis('polalle') && (sektor !== 'pa' ? <PolitiskeSaker /> : <AlleSaker />)}
           {vis('salg') && (sektor === 'helse' ? <Salgsmuligheter /> : <SektorSalg />)}
           {vis('kundekort') && (sektor === 'helse' ? <Kundekort /> : <SektorProfil />)}
           {vis('radar') && <Selskapsradar />}
@@ -782,7 +800,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <span>{S().navn} · Oppdatert {datoTid(data.meta.oppdatert)}</span>
           </div>
         </footer>
-        {person && (sektor === 'helse' ? <PolitikerPanel id={person} lukk={() => setPerson(null)} /> : <PersonPanel id={person} lukk={() => setPerson(null)} />)}
+        {person && (sektor !== 'pa' ? <PolitikerPanel id={person} lukk={() => setPerson(null)} /> : <PersonPanel id={person} lukk={() => setPerson(null)} />)}
         {sektor !== 'pa' && <Registreringer />}
       </SamlingProvider>
     </DataCtx.Provider>

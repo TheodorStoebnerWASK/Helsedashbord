@@ -5,7 +5,7 @@ import { useData, PartiMerke, Portrett } from '../../felles';
 import { useLat } from '../Innspill';
 import { useKunder, mittNavn } from '../kunder';
 import { datoKort } from '@/lib/analyse';
-import { api } from '@/lib/sektor';
+import { S, api } from '@/lib/sektor';
 import { perioder, sakStatus, SAK_STATUS_NAVN, type PolTeam } from '@/lib/politikk';
 import { selskapsOrd, ordRegex } from '@/lib/selskapsanalyse';
 import type { Element, MarkedData, Selskap } from '@/lib/types';
@@ -66,10 +66,12 @@ export function PeriodeVelger({ verdi, sett, merknad }: { verdi: string; sett: (
 
 // ---------- Følg (huskes i nettleseren) ----------
 const FOLG_HENDELSE = 'wa-folg-endret';
+/** Hvert dashbord følger sine egne saker og temaer. WA Helse beholder de gamle nøklene, så ingenting forsvinner. */
+export const folgNokkel = (navn: string) => (S().id === 'helse' ? navn : navn.replace(/^wa-helse-/, `wa-${S().id}-`));
 export function useFolger(navn: string): [string[], (v: string[]) => void] {
   const [v, setV] = useState<string[]>([]);
   useEffect(() => {
-    const les = () => { try { setV(JSON.parse(localStorage.getItem(navn) || '[]')); } catch { /* ok */ } };
+    const les = () => { try { setV(JSON.parse(localStorage.getItem(folgNokkel(navn)) || '[]')); } catch { /* ok */ } };
     les();
     const lytt = (e: Event) => { if ((e as CustomEvent).detail === navn) les(); };
     window.addEventListener(FOLG_HENDELSE, lytt);
@@ -77,7 +79,7 @@ export function useFolger(navn: string): [string[], (v: string[]) => void] {
   }, [navn]);
   const sett = useCallback((x: string[]) => {
     setV(x);
-    try { localStorage.setItem(navn, JSON.stringify(x)); } catch { /* ok */ }
+    try { localStorage.setItem(folgNokkel(navn), JSON.stringify(x)); } catch { /* ok */ }
     window.dispatchEvent(new CustomEvent(FOLG_HENDELSE, { detail: navn }));
   }, [navn]);
   return [v, sett];
@@ -94,7 +96,7 @@ export function FolgKnapp({ id, navn, hva = 'saken' }: { id: string; navn: strin
     <button className={`knapp ${folger ? 'knapp--folger' : 'knapp--stille'}`} aria-pressed={folger}
       onClick={() => {
         sett(folger ? liste.filter((x) => x !== id) : [...liste, id]);
-        if (navn === FOLG_SAKER && !folger) { try { const t = JSON.parse(localStorage.getItem(FOLG_SAKER_TID) || '{}'); t[id] = new Date().toISOString(); localStorage.setItem(FOLG_SAKER_TID, JSON.stringify(t)); } catch { /* ok */ } }
+        if (navn === FOLG_SAKER && !folger) { try { const t = JSON.parse(localStorage.getItem(folgNokkel(FOLG_SAKER_TID)) || '{}'); t[id] = new Date().toISOString(); localStorage.setItem(folgNokkel(FOLG_SAKER_TID), JSON.stringify(t)); } catch { /* ok */ } }
       }}
       title={folger ? `Du følger ${hva}. Den vises i Min oversikt.` : `Følg ${hva}: nye hendelser vises i Min oversikt (huskes i denne nettleseren).`}>
       {folger ? `✓ Følger ${hva}` : `Følg ${hva}`}

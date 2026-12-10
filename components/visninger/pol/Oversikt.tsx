@@ -1,11 +1,11 @@
 'use client';
-// WA Helse › Politikk › Oversikt: helsepolitikken akkurat nå.
+// Politikk › Oversikt: politikken akkurat nå (WA Helse, WA Maritim, WA Kritisk infrastruktur).
 import { useMemo, useState } from 'react';
 import { useData, Seksjon, Stat, Segment } from '../../felles';
 import { Graf } from '../../Graf';
 import { useLat } from '../Innspill';
 import { horingsfrist } from '../pa/regjering/felles';
-import { api } from '@/lib/sektor';
+import { S, api } from '@/lib/sektor';
 import { dagerSiden, datoKort, maneder, mndNavn, mndNokkel } from '@/lib/analyse';
 import { gaTil, iDag, kalenderHendelser, KAL_NAVN, nesteSteg, sakStatus, TEMADEF, treffTema, type KalHendelse } from '@/lib/politikk';
 import type { AccessData, Element } from '@/lib/types';
@@ -22,7 +22,7 @@ function hvaSkjedde(e: Element) {
   if (e.type === 'sak') {
     const st = sakStatus(e);
     const hva = e.dokType === 'Representantforslag' ? 'Representantforslaget' : e.dokType === 'Proposisjon' ? 'Proposisjonen' : e.dokType === 'Melding' ? 'Stortingsmeldingen' : 'Saken';
-    return st === 'behandlet' ? `${hva} er ferdigbehandlet i Stortinget.` : st === 'trukket' ? `${hva} er trukket eller bortfalt.` : `${hva} er til behandling i ${e.komite === 'HELSEOMS' ? 'helse- og omsorgskomiteen' : 'Stortinget'}${d ? ` (sist oppdatert ${d})` : ''}.`;
+    return st === 'behandlet' ? `${hva} er ferdigbehandlet i Stortinget.` : st === 'trukket' ? `${hva} er trukket eller bortfalt.` : `${hva} er til behandling i ${e.komite === S().komiteId ? S().komite.toLowerCase() : 'Stortinget'}${d ? ` (sist oppdatert ${d})` : ''}.`;
   }
   if (e.type === 'horing') return `Komiteen holder høring${e.frist ? `, frist for innspill ${datoKort(dag(e.frist))}` : ''}.`;
   if (e.type === 'regjering') return `${e.dokType && e.dokType !== 'Nyhet' && e.dokType !== 'Dokument' ? e.dokType : 'Publisert'} fra departementet ${d}.`;
@@ -32,7 +32,7 @@ function hvaSkjedde(e: Element) {
 
 export function PolOversikt() {
   const { data, visTema } = useData();
-  const { data: acc } = useLat<AccessData>(api('access'));
+  const { data: acc } = useLat<AccessData>(S().id === 'helse' ? '/api/access' : '');
   const { team } = usePolTeam();
   const na = iDag();
   const kal = useMemo(() => kalenderHendelser(data, acc, horingsfrist), [data, acc]);
@@ -92,13 +92,13 @@ export function PolOversikt() {
 
   return (
     <div className="pol-oversikt">
-      <h2 className="side-tittel">Helsepolitikken akkurat nå</h2>
+      <h2 className="side-tittel">{S().politikken} akkurat nå</h2>
       <p className="visning-intro">Viktige saker, kommende beslutninger og utviklingen på Stortinget og i regjeringen.</p>
 
       <div className="stats">
         <Stat tall={tall.viktige.length} etikett="viktige saker siste 30 dager" hint="Automatisk vurdert" onClick={() => gaTil('polalle', { type: 'viktige' })} />
-        <Stat tall={tall.horinger} etikett="pågående høringer" hint={tall.regHoringer ? `${tall.horinger - tall.regHoringer} i Stortinget, ${tall.regHoringer} fra departementet` : 'I helse- og omsorgskomiteen'} onClick={() => gaTil('kalender', { vis: 'horinger' })} />
-        <Stat tall={tall.tilBeh.length} etikett="saker til behandling" hint="I helse- og omsorgskomiteen" onClick={() => gaTil('polalle', { type: 'sak', status: 'til' })} />
+        <Stat tall={tall.horinger} etikett="pågående høringer" hint={tall.regHoringer ? `${tall.horinger - tall.regHoringer} i Stortinget, ${tall.regHoringer} fra departementet` : `I ${S().komite.toLowerCase()}`} onClick={() => gaTil('kalender', { vis: 'horinger' })} />
+        <Stat tall={tall.tilBeh.length} etikett="saker til behandling" hint={`I ${S().komite.toLowerCase()}`} onClick={() => gaTil('polalle', { type: 'sak', status: 'til' })} />
         <Stat tall={tall.frister.length} etikett="frister neste 30 dager" hint="Innspill, høringer og innstillinger" onClick={() => gaTil('kalender', { vis: 'frister' })} />
       </div>
 
@@ -134,7 +134,7 @@ export function PolOversikt() {
             {nesteBudsjett && <p className="dempet liten-tekst">Budsjettåret: {nesteBudsjett.tittel}, ca. {new Date(nesteBudsjett.dato).toLocaleDateString('nb-NO', { month: 'long' })} (omtrentlig).</p>}
             <button className="lenkeknapp" onClick={() => gaTil('kalender')}>Se hele kalenderen →</button>
           </Seksjon>
-          <Seksjon tittel="Helsepolitiske temaer siste 90 dager">
+          <Seksjon tittel={`${S().id === 'helse' ? 'Helsepolitiske temaer' : 'Politiske temaer'} siste 90 dager`}>
             <ul className="tema-kompakt">
               {temaer.map(({ t, n90, forrige }) => {
                 const endr = forrige ? Math.round(((n90 - forrige) / forrige) * 100) : null;
@@ -158,7 +158,7 @@ export function PolOversikt() {
         <KortListe liste={siste} start={8} render={(e) => <PolRad key={e.id} e={e} />} />
       </Seksjon>
 
-      <h2 className="del-overskrift">Helsepolitikken i tall</h2>
+      <h2 className="del-overskrift">{S().politikken} i tall</h2>
       <Graf spec={aktivitet} onPunkt={(k, s) => {
         const m = mnd[k], t = typer[s];
         setUtvalg({ tittel: `${navn[t]} i ${mndNavn(m)}`, liste: iPeriode.filter((e) => e.dato && mndNokkel(e.dato) === m && polType(e) === t) });

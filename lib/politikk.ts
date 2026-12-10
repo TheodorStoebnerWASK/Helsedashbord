@@ -94,7 +94,7 @@ export function statsraderI(data: Data, p: Periode) {
 }
 
 // ---------- Temaer ----------
-export const TEMAGRUPPER = [
+const TEMAGRUPPER_HELSE = [
   { id: 'legemidler', navn: 'Legemidler og behandling' },
   { id: 'tjenesten', navn: 'Helsetjenesten' },
   { id: 'teknologi', navn: 'Teknologi og innovasjon' },
@@ -107,7 +107,7 @@ export interface TemaDef {
   /** Undertemaer i klassifiseringen (da brukes ikke hele temaet) */ under?: string[];
   /** Ord i tittel og beskrivelse som også gir treff */ ord?: RegExp;
 }
-export const TEMADEF: TemaDef[] = [
+const TEMADEF_HELSE: TemaDef[] = [
   { id: 'legemiddeltilgang', navn: 'Legemiddeltilgang og Nye metoder', grupper: ['legemidler'], tema: 'legemiddeltilgang' },
   { id: 'kreft', navn: 'Kreft og onkologi', grupper: ['legemidler'], tema: 'kreft' },
   { id: 'sjeldne', navn: 'Sjeldne sykdommer', grupper: ['legemidler'], tema: 'sjeldne' },
@@ -136,6 +136,15 @@ export const TEMADEF: TemaDef[] = [
   { id: 'pasientrettigheter', navn: 'Pasientrettigheter', grupper: ['finansiering'], under: ['lov-rettigheter/pasientrettigheter'], ord: /pasientrettighet|pasient- og brukerrettighet|fritt behandlingsvalg|ventetidsgaranti/i },
   { id: 'helsereform', navn: 'Helsereform og styring', grupper: ['finansiering'], tema: 'helsereform' },
 ];
+// WA Helse har egne temagrupper. WA Maritim og WA Kritisk infrastruktur bruker kategoriene og temaene i klassifiseringen sin.
+// Verdiene byttes når dashbordet laster dataene sine (settTemaer), og alle som importerer dem ser de nye verdiene.
+export let TEMAGRUPPER: readonly { id: string; navn: string }[] = TEMAGRUPPER_HELSE;
+export let TEMADEF: TemaDef[] = TEMADEF_HELSE;
+export function settTemaer(sektor: string, taks?: { kategorier: { id: string; navn: string }[]; temaer: { id: string; navn: string; kategori?: string }[] }) {
+  if (sektor === 'helse' || !taks) { TEMAGRUPPER = TEMAGRUPPER_HELSE; TEMADEF = TEMADEF_HELSE; return; }
+  TEMAGRUPPER = taks.kategorier.map(({ id, navn }) => ({ id, navn }));
+  TEMADEF = taks.temaer.filter((t) => t.id !== 'annet' && t.kategori).map((t) => ({ id: t.id, navn: t.navn, grupper: [t.kategori!], tema: t.id }));
+}
 export const temaDef = (id: string) => TEMADEF.find((t) => t.id === id);
 /** Temaet er søkebasert (ord i teksten) og ikke en egen kategori i klassifiseringen. */
 export const erSokebasert = (t: TemaDef) => !t.tema && !t.under;

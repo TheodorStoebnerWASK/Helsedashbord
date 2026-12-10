@@ -4,13 +4,13 @@ import { useMemo } from 'react';
 import { useData, Seksjon } from '../../felles';
 import { datoKort, dagerSiden } from '@/lib/analyse';
 import { nesteSteg, treffTema, temaDef } from '@/lib/politikk';
-import { FOLG_SAKER, FOLG_SAKER_TID, FOLG_TEMAER, sakLenke, useFolger, TypeMerke, StatusMerke } from './felles';
+import { FOLG_SAKER, FOLG_SAKER_TID, FOLG_TEMAER, folgNokkel, sakLenke, useFolger, TypeMerke, StatusMerke } from './felles';
 
 export function FulgtPolitikk() {
   const { data, temaNavn, visTema } = useData();
   const [saker] = useFolger(FOLG_SAKER);
   const [temaer] = useFolger(FOLG_TEMAER);
-  const fra = useMemo(() => { try { return JSON.parse(localStorage.getItem(FOLG_SAKER_TID) || '{}') as Record<string, string>; } catch { return {}; } }, [saker]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fra = useMemo(() => { try { return JSON.parse(localStorage.getItem(folgNokkel(FOLG_SAKER_TID)) || '{}') as Record<string, string>; } catch { return {}; } }, [saker]); // eslint-disable-line react-hooks/exhaustive-deps
   const fulgte = saker.map((id) => data.elementer.find((e) => e.id === id)).filter((e): e is NonNullable<typeof e> => !!e);
   const nyeITema = useMemo(() => temaer.map((t) => {
     const def = temaDef(t) || { id: t, navn: temaNavn(t), grupper: [], tema: t };

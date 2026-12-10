@@ -6,7 +6,7 @@ import { Graf } from '../../Graf';
 import { useLat } from '../Innspill';
 import { horingsfrist } from '../pa/regjering/felles';
 import { NyhetRad, useNyheter, type NyhetMedUrl } from '../Nyheter';
-import { api } from '@/lib/sektor';
+import { S, api } from '@/lib/sektor';
 import { dagerSiden, datoKort, datoTid, maneder, mndNavn, mndNokkel } from '@/lib/analyse';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import {
@@ -72,7 +72,7 @@ function TemaOversikt({ apne }: { apne: (id: string) => void }) {
   }), [data]);
   const topp = [...stat].sort((a, b) => b.n90 - a.n90).slice(0, 12);
   const graf: GrafSpec = {
-    id: 'temaer-90', tittel: 'Helsepolitiske temaer siste 90 dager', undertittel: 'Saker, høringer, spørsmål og regjeringsdokumenter. Klikk på en stolpe for å åpne temaet.', form: 'liggende', enhet: 'stk',
+    id: 'temaer-90', tittel: `${S().id === 'helse' ? 'Helsepolitiske temaer' : 'Politiske temaer'} siste 90 dager`, undertittel: 'Saker, høringer, spørsmål og regjeringsdokumenter. Klikk på en stolpe for å åpne temaet.', form: 'liggende', enhet: 'stk',
     kategorier: topp.map((x) => x.t.navn),
     serier: [{ navn: 'Siste 90 dager', data: topp.map((x) => x.n90), farge: '#2F86B8' }, { navn: '90 dager før', data: topp.map((x) => x.forrige), farge: '#B9C7D3' }],
     merknad: 'En sak kan høre til flere temaer, så tallene kan ikke legges sammen.', kilde: 'Stortinget og regjeringen.no',
@@ -118,7 +118,7 @@ function TemaSide({ id, tilbake }: { id: string; tilbake: () => void }) {
   const { data, undertemaNavn } = c;
   const los = useMemo(() => losTema(id, data, undertemaNavn), [id, data, undertemaNavn]);
   const { data: deb } = useLat<DebattData>(api('debatter'));
-  const { data: acc } = useLat<AccessData>(api('access'));
+  const { data: acc } = useLat<AccessData>(S().id === 'helse' ? '/api/access' : '');
   const { liste: nyheter } = useNyheter();
   const { finn, kunder } = useSelskapsKobling();
   const [utvalg, setUtvalg] = useState<{ tittel: string; liste: Element[] } | null>(null);
@@ -184,8 +184,8 @@ function TemaSide({ id, tilbake }: { id: string; tilbake: () => void }) {
       ...typer.map((t) => ({ navn: navn[t], farge: TYPE_FARGE[t], data: mnd.map((m) => iPeriode.filter((e) => e.dato && mndNokkel(e.dato) === m && polType(e) === t).length) })),
       ...(media.length ? [{ navn: 'I mediene', farge: '#7D7A74', data: mnd.map((m) => media.filter((n) => n.d.slice(0, 7) === m).length) }] : []),
     ],
-    merknad: `Siste måned er ikke komplett.${media.length ? ' Mediene: bare kildene WA Helse henter, og bare tilbake til da innhentingen startet.' : ''}`,
-    kilde: 'Stortinget, regjeringen.no og helsemediene',
+    merknad: `Siste måned er ikke komplett.${media.length ? ' Mediene: bare kildene ${S().navn} henter, og bare tilbake til da innhentingen startet.' : ''}`,
+    kilde: `Stortinget, regjeringen.no og ${S().id === 'helse' ? 'helsemediene' : 'fagmediene'}`,
   };
   // Sammenligning av like lange tidsrom: de første N månedene i hver periode
   const nMnd = Math.max(1, maanederI(naa));

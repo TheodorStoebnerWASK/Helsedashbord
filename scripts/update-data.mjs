@@ -358,10 +358,12 @@ const elementer = kandidater
   })
   .sort((a, b) => String(b.dato).localeCompare(String(a.dato)));
 
-// ---------- Komitéhistorikk (WA Helse): verv med datoer og parti per periode ----------
+// ---------- Komitéhistorikk (WA Helse, WA Maritim, WA Kritisk infrastruktur): verv med datoer og parti per periode ----------
 // Gir komiteens sammensetning på en gitt dato, også i tidligere perioder. Bare komitéverv og parti lagres.
+// Hver sektor har sin egen hurtiglagring (data/<sektor>/komitehistorikk.json), så bare nye personer hentes.
+const MED_HISTORIKK = ['helse', 'maritim', 'kritisk'].includes(SEKTOR);
 let komiteHistorikk = [], verv = {}, partiPer = {};
-if (ER_HELSE) {
+if (MED_HISTORIKK) {
   const histFil = DATA + 'komitehistorikk.json';
   const hist = await lesJson(histFil, {});
   try {
@@ -684,7 +686,7 @@ const ut = {
   taksonomi: { kategorier: taks.kategorier, temaer: taks.temaer.map(({ id, navn, kategori, komite, undertemaer }) => rens({ id, navn, kategori, komite, undertemaer: (undertemaer || []).map(({ id, navn }) => ({ id, navn })) })).concat({ id: 'annet', navn: 'Annet', kategori: 'regulering' }) },
   komite: { id: KOMITE, navn: komiteNavn[KOMITE], medlemmer: komiteMedlemmer, roller: roller.roller || {} },
   komiteNavn,
-  ...(ER_HELSE ? {
+  ...(MED_HISTORIKK ? {
     komiteHistorikk,
     // Verv og parti per periode bare for personene som er med i dataene
     verv: Object.fromEntries(Object.entries(verv).filter(([id]) => personerUt[id])),
