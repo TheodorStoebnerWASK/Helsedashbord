@@ -74663,12 +74663,30 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3196535": {
+  "dep": 586,
+  "tittel": "Elevundersøkelsen 2026: Motivasjonen går opp og mobbetallene fortsetter å gå ned",
+  "beskrivelse": "For tredje år på rad viser Elevundersøkelsen en positiv trend. Motivasjonen øker på alle trinn og mobbetallene fortsetter å gå ned. Flere elever i norsk skole er interessert i å lære og liker skolearbeidet sitt.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/elevundersokelsen-2026-motivasjonen-gar-opp-og-mobbetallene-fortsetter-a-ga-ned/id3196535/",
+  "dato": "2026-12-10T06:30:21.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3196567": {
   "dep": 709,
   "tittel": "Vil ha fleire unge inn i romsektoren",
   "beskrivelse": "Næringsministeren og forskings- og høgare utdanningsministeren samla sentrale aktørar frå romnæringa og forskings- og utdanningssektoren til innspelsmøte og fagseminar om forsking, kompetanse og romverksemd.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/vil-ha-fleire-unge-inn-i-romsektoren/id3196567/",
   "dato": "2026-12-09T12:42:22.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196572": {
+  "dep": 586,
+  "tittel": "200 millioner kroner til forskning for mer digital motstandskraft",
+  "beskrivelse": "Nye forskningsprosjekter skal gjøre Norge bedre rustet mot digitale trusler og redusere sårbarheten i samfunnskritiske digitale systemer.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/200-millioner-kroner-til-forskning-for-mer-digital-motstandskraft/id3196572/",
+  "dato": "2026-12-10T05:00:00.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
