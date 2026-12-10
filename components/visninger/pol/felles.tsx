@@ -110,11 +110,11 @@ export function usePolTeam() {
   const [d, setD] = useState(teamDelt);
   useEffect(() => {
     teamLyttere.add(setD);
-    if (!teamDelt) fetch('/api/politikk', { cache: 'no-store' }).then((r) => r.json()).then(settTeam).catch(() => {});
+    if (!teamDelt) fetch(api('politikk'), { cache: 'no-store' }).then((r) => r.json()).then(settTeam).catch(() => {});
     return () => { teamLyttere.delete(setD); };
   }, []);
   const send = useCallback(async (b: Record<string, unknown>) => {
-    const r = await fetch('/api/politikk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, av: mittNavn() || 'Ukjent' }) });
+    const r = await fetch(api('politikk'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...b, av: mittNavn() || 'Ukjent' }) });
     if (r.ok) settTeam(await r.json());
     else throw new Error((await r.json().catch(() => ({}))).feil || 'Kunne ikke lagre');
   }, []);

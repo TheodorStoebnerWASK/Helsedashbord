@@ -1,11 +1,12 @@
 'use client';
-// WA Helse › Kunder og salg › Salgsoppfølging: inngangen til kunde- og salgsarbeidet.
+// Kunder og salg › Salgsoppfølging (WA Helse, WA Maritim og WA Kritisk infrastruktur): inngangen til kunde- og salgsarbeidet.
 // Bygger på de eksisterende kundedataene (status, fase, ansvarlig, siste kontakt, møter, neste steg).
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat } from '../../felles';
 import { useLat } from '../Innspill';
 import { useAlleSelskaper } from '../NyttSelskap';
-import { DatoFelt, NewbizImport, Avatar } from '../KundeKontakter';
+import { DatoFelt, NewbizImport, PitchlisteImport, Avatar } from '../KundeKontakter';
 import { Sikkerhetskopi } from '../KunderOgSalg';
 import { useKunder, iso, IkkeAktivert, STATUS_NAVN, STATUS_FARGE, KildeMerke } from '../kunder';
 import { datoKort } from '@/lib/analyse';
@@ -72,7 +73,7 @@ export function NesteSteg({ nokkel, k, kompakt }: { nokkel: string; k: KundeInfo
 }
 
 export function Salgsoppfolging() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre, feil } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [meg] = useMeg();
@@ -240,9 +241,8 @@ export function Salgsoppfolging() {
         {liste.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 60)}>Vis flere ({liste.length - antall} til)</button>}
         <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. Siste kontakt er siste registrerte kontakt eller avholdte møte. Klikk på et selskap for profilen med møter, kontaktpersoner og notater. Kundestatus og salgsfase settes hver for seg, og den ene endrer aldri den andre.</p>
         <details className="sekundaer">
-          <summary>Import og sikkerhetskopi</summary>
-          <NewbizImport selskaper={marked.selskaper} />
-          <Sikkerhetskopi />
+          <summary>{S().id === 'helse' ? 'Import og sikkerhetskopi' : 'Import'}</summary>
+          {S().id === 'helse' ? <><NewbizImport selskaper={marked.selskaper} /><Sikkerhetskopi /></> : <PitchlisteImport selskaper={marked.selskaper} />}
         </details>
       </Seksjon>
     </>

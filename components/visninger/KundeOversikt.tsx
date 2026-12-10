@@ -14,22 +14,23 @@ import { rxAv, kommendeSakslister, kundeSignaler } from '@/lib/kundesignal';
 import { delTittel } from '@/lib/selskapsanalyse';
 import type { AccessData, KundeData, KundeStatus, MarkedData, Selskap } from '@/lib/types';
 
-/** WA Helse har én felles selskapsprofil (Kunder og salg › Selskaper › profil), uansett hvor man klikker. */
+/** WA Helse, WA Maritim og WA Kritisk infrastruktur har én felles selskapsprofil (Kunder og salg › Pitchliste › profil), uansett hvor man klikker. */
+const harProfil = () => S().id !== 'pa';
 const tilProfil = (nokkel: string) => { location.hash = `kunder/profil/${encodeURIComponent(nokkel)}`; };
 /** Åpner kundekortet for et selskap. */
 export function apneKundekort(nokkel: string) {
-  if (S().id === 'helse') return tilProfil(nokkel);
+  if (harProfil()) return tilProfil(nokkel);
   sendTil('kunde-valgt', nokkel);
   location.hash = 'marked/kundekort';
 }
 /** Åpner selskapets profil i Kunder og salg › Selskaper (WA Helse). */
 export function apneSelskap(nokkel: string) {
-  if (S().id === 'helse') return tilProfil(nokkel);
+  if (harProfil()) return tilProfil(nokkel);
   sendTil('crm-valgt', nokkel);
   location.hash = 'kunder/kontakter';
 }
 /** Inne i Kunder og salg går et klikk på selskapsnavnet til profilen der; ellers til markedsprofilen. */
-const iKunderOgSalg = () => S().id === 'helse';
+const iKunderOgSalg = harProfil;
 /** Åpner selskapsradaren (analysen) for et selskap. */
 export function apneProfil(nokkel: string) {
   if (S().id === 'helse') return tilProfil(nokkel);

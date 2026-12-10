@@ -2,6 +2,7 @@
 // WA Helse › Kunder og salg: Oversikt, Selskaper (register med profil) og det som binder fanene sammen.
 // Alt bygger på de samme kundedataene som før (privat Vercel Blob via /api/kunder). Ingenting lagres på nytt
 // eller i et parallelt register: status, fase, ansvarlig, kontakter, møter og notater hentes og lagres der de alltid har ligget.
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Stat } from '../felles';
 import { useLat } from './Innspill';
@@ -56,8 +57,8 @@ export function Sikkerhetskopi() {
 // 1. Oversikt
 // ---------------------------------------------------------------------------------------------------------
 export function KsOversikt() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
-  const { data: acc } = useLat<AccessData>('/api/access');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
+  const { data: acc } = useLat<AccessData>(S().id === 'helse' ? '/api/access' : '');
   const { data: kunder } = useKunder();
   const [person, setPerson] = usePerson();
   const [sektor, setSektor] = useSektorFilter();
@@ -190,7 +191,7 @@ export function KsOversikt() {
 // 3. Selskaper: register og profil
 // ---------------------------------------------------------------------------------------------------------
 export function KsSelskaper() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder } = useKunder();
   const [person, setPerson] = usePerson();
   const [sektor, setSektor] = useSektorFilter();
@@ -275,7 +276,7 @@ export function KsSelskaper() {
 
 /** Profilen til ett selskap i Kunder og salg. Alt teamet har registrert, og det som er hentet automatisk, hver for seg. */
 function SelskapProfil({ s, marked, tilbake }: { s: Selskap & { egenSektor?: string }; marked: MarkedData; tilbake: () => void }) {
-  const { data: acc } = useLat<AccessData>('/api/access');
+  const { data: acc } = useLat<AccessData>(S().id === 'helse' ? '/api/access' : '');
   const { data: kunder, lagre, feil } = useKunder();
   const [nyttMote, setNyttMote] = useState(false);
   const [kommentar, setKommentar] = useState('');

@@ -1,6 +1,7 @@
 'use client';
 // WA Helse › Kunder og salg › Selskaper: selskapsregisteret. Den sentrale inngangen til alle selskaper og vår relasjon til dem.
 // Markedslisten (Brønnøysund) og selskapene teamet har lagt inn selv, med status, ansvarlig og kontaktpersoner.
+import { S, api } from '@/lib/sektor';
 import { Fragment, useState } from 'react';
 import { Seksjon, Segment } from '../../felles';
 import { useLat } from '../Innspill';
@@ -16,7 +17,7 @@ import { AnsvarligVelger } from './Salgsoppfolging';
 type StatusValg = 'alle' | KundeStatus | 'ovrig';
 
 export function Selskaper() {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [status, setStatus] = useState<StatusValg>('alle');

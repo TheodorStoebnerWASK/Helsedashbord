@@ -22,7 +22,7 @@ const mill = (n?: number | null) => (n == null ? '–' : `${(n / 1e6).toLocaleSt
 const helg = () => [0, 6].includes(new Date().getDay());
 
 /** Laster alt som trengs for signalene og regner dem ut for alle selskaper. */
-function useSignaler() {
+export function useSignaler() {
   const { data } = useData();
   const { data: marked } = useLat<Data>(api('marked'));
   const { data: innspill } = useLat<InnspillData>(api('innspill'));
@@ -36,7 +36,7 @@ function useSignaler() {
   return { marked, signaler, klar: !!marked && lastet && !!signaler };
 }
 
-function TreffRad({ t, s, status }: { t: Treff; s?: Selskap; status?: KundeStatus }) {
+export function TreffRad({ t, s, status }: { t: Treff; s?: Selskap; status?: KundeStatus }) {
   const { data } = useData();
   const kilde = t.type === 'nyhet' ? data.nyhetskilder?.find((k) => k.id === t.kilde)?.navn || t.kilde : t.kilde;
   return (
@@ -326,6 +326,57 @@ export function SektorProfil() {
           </div>
         </>
       )}
+    </>
+  );
+}
+
+// ---------- Byggeklosser til den felles selskapsprofilen og Min oversikt (Kunder og salg) ----------
+/** Om selskapet: fakta og regnskap fra Brønnøysund, og de politiske inngangsvinklene for kategorien. */
+export function SektorOm({ s }: { s: Selskap }) {
+  const { data: marked } = useLat<Data>(api('marked'));
+  const kat = marked?.kategorier.find((x) => x.id === s.sektor);
+  const underInfo = kat?.under.find((u) => u.navn === s.under);
+  const rs = s.regnskap?.[0];
+  return (
+    <>
+      <p className="dempet">{[s.kommune, s.ansatte != null && `${s.ansatte.toLocaleString('nb-NO')} ansatte`, rs?.omsetning != null && `omsetning ${mill(rs.omsetning)} kr (${rs.aar})`, s.eierskap].filter(Boolean).join(' · ')}</p>
+      {s.om && <p>{s.om}</p>}
+      <p className="liten-tekst dempet">
+        {s.offisieltNavn || s.navn}{s.orgnr ? ` · org.nr. ${s.orgnr}` : ''}{s.form ? ` · ${s.form}` : ''}{s.stiftet ? ` · stiftet ${s.stiftet.slice(0, 4)}` : ''}
+        {s.bransje && <><br />{s.bransje}</>}
+        {s.ledelse?.dagligLeder && <><br />Daglig leder: {s.ledelse.dagligLeder}</>}
+        {s.ledelse?.styreleder && <><br />Styreleder: {s.ledelse.styreleder}</>}
+      </p>
+      {!!s.regnskap?.length && (
+        <table className="tabell"><thead><tr><th>År</th><th className="hoyre">Omsetning</th><th className="hoyre">Driftsresultat</th><th className="hoyre">Årsresultat</th></tr></thead>
+          <tbody>{s.regnskap.map((r) => <tr key={r.aar}><td>{r.aar}</td><td className="hoyre">{mill(r.omsetning)}</td><td className="hoyre">{mill(r.driftsresultat)}</td><td className="hoyre">{mill(r.resultat)}</td></tr>)}</tbody>
+        </table>
+      )}
+      {(underInfo?.vinkler || kat?.vinkler) && <p className="liten-tekst"><b>Politiske inngangsvinkler:</b> {underInfo?.vinkler || kat?.vinkler}</p>}
+      <p className="kunde-lenker">
+        {s.orgnr && <a href={`https://virksomhet.brreg.no/nb/oppslag/enheter/${s.orgnr}`} target="_blank" rel="noreferrer">Brønnøysund ↗</a>}
+        {s.hjemmeside && <a href={s.hjemmeside.startsWith('http') ? s.hjemmeside : `https://${s.hjemmeside}`} target="_blank" rel="noreferrer">Nettsted ↗</a>}
+      </p>
+    </>
+  );
+}
+
+/** Aktuelt for ett selskap: fagmediene, Stortinget, departementet, høringsinnspill og (kritisk infrastruktur) anbud. */
+export function SektorAktueltProfil({ nokkel }: { nokkel: string }) {
+  const { signaler, klar } = useSignaler();
+  const [type, setType] = useState<Treff['type'] | ''>('');
+  const [antall, setAntall] = useState(12);
+  if (!klar || !signaler) return <p className="laster"><span className="spinner" /> Laster …</p>;
+  const sig = signaler.get(nokkel);
+  const typer = (['nyhet', 'politikk', 'innspill', 'anbud', 'regnskap'] as const).filter((t) => sig?.treff.some((x) => x.type === t));
+  const treff = (sig?.treff || []).filter((t) => !type || t.type === type);
+  return (
+    <>
+      {typer.length > 1 && <div className="lokale-filtre"><Segment etikett="Kilde" verdi={type} sett={(v) => { setType(v); setAntall(12); }} valg={[{ id: '' as const, navn: 'Alt' }, ...typer.map((t) => ({ id: t, navn: TREFF_NAVN[t] }))]} /></div>}
+      {treff.length === 0 ? <p className="tomt">Ingen omtale i fagmediene, på Stortinget eller fra departementet siste år.</p> : (
+        <ul className="besl-liste">{treff.slice(0, antall).map((t, i) => <TreffRad key={i} t={t} />)}</ul>
+      )}
+      {treff.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 20)}>Vis flere ({treff.length - antall} til)</button>}
     </>
   );
 }

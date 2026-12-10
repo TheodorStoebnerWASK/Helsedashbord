@@ -1,6 +1,7 @@
 'use client';
 // Den felles selskapsprofilen i WA Helse. Ett selskap har én profil, uansett hvor man klikker på det
 // (forsiden, Kunder og salg, Marked, Salgsmuligheter, søket). Brukes også som forberedelse til kundemøter.
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Seksjon } from '../../felles';
 import { usePolTeam, sakLenke, KildeMerke as PolKilde } from '../pol/felles';
@@ -21,6 +22,7 @@ import { finnTeam } from '@/lib/team';
 import type { AccessData, KundeInfo, KundeMote, KundeStatus, MarkedData, PitchFase, Selskap } from '@/lib/types';
 import { registrer, nesteMote, sisteKontakt, oppgave, faseNavn, faseValg, FASE_FARGE, STATUSER, OPPGAVE_NAVN, OPPGAVE_FARGE } from './felles';
 import { NesteSteg } from './Salgsoppfolging';
+import { SektorOm, SektorAktueltProfil } from '../KunderSektor';
 
 const SEKSJONER = [['om', 'Om selskapet'], ['dialog', 'Vår dialog'], ['aktuelt', 'Aktuelt'], ['kontakter', 'Kontaktpersoner'], ['notater', 'Notater'], ['analyse', 'Full analyse']] as const;
 const til = (id: string) => document.getElementById(`profil-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -32,7 +34,7 @@ function Tomt({ tekst, knapp }: { tekst: string; knapp?: ReactNode }) {
 
 export function SelskapsProfil() {
   const [nokkel] = useUnderside();
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   if (!marked || !kunder) return <p className="laster"><span className="spinner" /> Laster …</p>;
@@ -46,7 +48,7 @@ export function SelskapsProfil() {
 }
 
 function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: MarkedData }) {
-  const { data: acc } = useLat<AccessData>('/api/access');
+  const { data: acc } = useLat<AccessData>(S().id === 'helse' ? '/api/access' : '');
   const { data: kunder, lagre, feil } = useKunder();
   const { liste: nyheter } = useNyheter();
   const { data } = useData();
@@ -55,6 +57,8 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
   const k: KundeInfo = kunder?.kunder[s.nokkel] || ({ notater: [] } as KundeInfo);
   const idag = iso(new Date());
   const egen = s.nokkel.startsWith('egen-');
+  // WA Helse har helsekildene (Nye metoder, EMA, blå resept). De andre dashbordene bruker fagmediene, Stortinget, departementet og anbud.
+  const helse = S().id === 'helse';
   const r = useMemo(() => (acc && !egen ? analyserSelskap(s, acc, { marked, nyheter }) : null), [acc, s, marked, nyheter, egen]);
   const sig = useMemo(() => (acc && !egen ? kundeSignaler(s, acc) : null), [acc, s, egen]);
   // Saker der selskapet nevnes (automatisk navnetreff), med teamets rettelser fra sakssidene i Politikk
@@ -91,6 +95,8 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
             <div><dt>Salgsfase</dt><dd>{k.fase ? <span style={{ color: FASE_FARGE[k.fase] }}>{faseNavn(k.fase)}</span> : <span className="dempet">Ikke satt</span>}</dd></div>
             <div><dt>Siste kontakt</dt><dd>{sist ? datoKort(sist) : <span className="dempet">Ingen registrert</span>}</dd></div>
             <div><dt>Neste møte</dt><dd>{neste ? datoKort(neste) : <span className="dempet">Ingen avtalt</span>}</dd></div>
+            {!helse && k.vinkel && <div className="bred"><dt>Vinkel</dt><dd>{k.vinkel}</dd></div>}
+            {!helse && k.merknad && <div className="bred"><dt>Merknad</dt><dd>{k.merknad}</dd></div>}
             <div className="bred"><dt>Neste steg</dt><dd>{k.nesteSteg || <span className="dempet">Ikke registrert</span>}{k.nesteDato && <span className={k.nesteDato <= idag ? 'forfalt' : 'dempet'}> · innen {datoKort(k.nesteDato)}</span>}</dd></div>
           </dl>
           {o && <p className="liten-tekst"><span className="besl-merke" style={{ ['--bf' as string]: OPPGAVE_FARGE[o.type] }}>{OPPGAVE_NAVN[o.type]}</span> {o.tekst}</p>}
@@ -101,7 +107,7 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
         <button className="knapp knapp--sekundar" onClick={() => { til('kontakter'); window.dispatchEvent(new CustomEvent('ks-ny-kontakt', { detail: s.nokkel })); }}>+ Kontaktperson</button>
         <button className="knapp knapp--sekundar" onClick={() => { til('notater'); setTimeout(() => document.getElementById(`notat-${s.nokkel}`)?.focus(), 400); }}>+ Notat</button>
         <button className={`knapp knapp--sekundar${rediger ? ' aktiv' : ''}`} aria-expanded={rediger} onClick={() => setRediger(!rediger)}>Rediger selskapsinformasjon</button>
-        {!egen && <a className="knapp knapp--sekundar" href={`/rapport?selskap=${s.nokkel}`} target="_blank" rel="noreferrer">Last ned selskapsrapport</a>}
+        {!egen && helse && <a className="knapp knapp--sekundar" href={`/rapport?selskap=${s.nokkel}`} target="_blank" rel="noreferrer">Last ned selskapsrapport</a>}
       </div>
       {rediger && (
         <div className="profil-rediger">
@@ -127,19 +133,22 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
             <div className="velger liten"><span className="eyebrow">Ansvarlig rådgiver</span><TeamVelger verdi={k.ansvarlig} sett={(v) => sett({ ansvarlig: v })} /></div>
             <div className="velger liten"><span className="eyebrow">Siste kontakt</span><DatoFelt verdi={k.sistKontakt} lagre={(v) => sett({ sistKontakt: v })} /></div>
             <div className="velger liten"><span className="eyebrow">Avtalt møte (uten detaljer)</span><DatoFelt verdi={k.avtaltMote} lagre={(v) => sett({ avtaltMote: v })} /></div>
+            {!helse && <label className="velger liten bred"><span className="eyebrow">Vinkel</span><FritekstFelt verdi={k.vinkel || ''} lagre={(v) => sett({ vinkel: v })} /></label>}
+            {!helse && <label className="velger liten bred"><span className="eyebrow">Merknad</span><FritekstFelt verdi={k.merknad || ''} lagre={(v) => sett({ merknad: v })} /></label>}
           </div>
           {feil && <p className="feilmelding">{feil}</p>}
           <p className="dempet liten-tekst">Endringene lagres med en gang. {egen ? 'Selskapet er lagt inn av teamet uten org.nr.' : 'Navn, ledelse og regnskap kommer fra Brønnøysundregistrene og oppdateres automatisk.'}{k.endret ? ` Sist endret ${datoKort(k.endret.slice(0, 10))}${k.endretAv ? ` av ${k.endretAv}` : ''}.` : ''}</p>
         </div>
       )}
       <nav className="profil-nav" aria-label="Seksjoner i profilen">
-        {SEKSJONER.filter(([id]) => !(egen && id === 'analyse')).map(([id, navn]) => <button key={id} className="lenkeknapp" onClick={() => { if (id === 'analyse') setVisAnalyse(true); setTimeout(() => til(id), 50); }}>{navn}</button>)}
+        {SEKSJONER.filter(([id]) => !((egen || !helse) && id === 'analyse')).map(([id, navn]) => <button key={id} className="lenkeknapp" onClick={() => { if (id === 'analyse') setVisAnalyse(true); setTimeout(() => til(id), 50); }}>{navn}</button>)}
       </nav>
 
       <div className="rutenett-sidepanel">
         <div>
           <div id="profil-om"><Seksjon tittel="Om selskapet" hoyre={<KildeMerke auto />}>
             {egen ? <Tomt tekst="Selskapet er lagt inn av teamet uten org.nr., så det finnes ingen data fra Brønnøysund." knapp={<button className="knapp knapp--stille" onClick={() => registrer('selskap', { navn: s.navn })}>Søk opp i Brønnøysund</button>} />
+              : !helse ? <SektorOm s={s} />
               : r ? <OmSelskapet s={s} r={r} sektor={sektor} /> : <p className="laster"><span className="spinner" /> Laster …</p>}
           </Seksjon></div>
 
@@ -157,6 +166,7 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
 
           <div id="profil-aktuelt"><Seksjon tittel="Aktuelt" hoyre={<KildeMerke auto />}>
             {egen ? <p className="tomt">Ingen automatisk innhentede saker for selskaper lagt inn uten org.nr.</p>
+              : !helse ? <SektorAktueltProfil nokkel={s.nokkel} />
               : !acc ? <p className="laster"><span className="spinner" /> Laster …</p>
               : !harAktuelt ? <p className="tomt">Ingenting nytt i Nye metoder, hos DMP, EMA, i mediene eller på Stortinget akkurat nå.</p> : (
                 <>
@@ -191,7 +201,7 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
         </div>
       </div>
 
-      {!egen && (
+      {!egen && helse && (
         <div id="profil-analyse">
           <Seksjon tittel="Full analyse" hoyre={<button className="lenkeknapp" onClick={() => setVisAnalyse(!visAnalyse)}>{visAnalyse ? 'Skjul' : 'Vis analysen'}</button>}>
             {visAnalyse ? <Selskapsradar fast={s.nokkel} /> : <p className="dempet liten-tekst">Metoder i Nye metoder, pipeline, EMA, blå resept, konkurrenter, tidslinje, grafer og all omtale i politikken og mediene.</p>}

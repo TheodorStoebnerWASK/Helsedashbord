@@ -147,20 +147,25 @@ const FANER = [
 // WA Maritim og WA Kritisk infrastruktur: samme politikkvisninger, eget marked, egen pitch og (for kritisk infrastruktur) anbud
 // Maritim og kritisk har salgsforsiden på Oversikt, som WA Helse, og politikkoversikten under Politikk
 const politikk = { id: 'politikk', navn: 'Politikk', under: POLITIKK_FELLES } as const;
+// Kunder og salg er bygd likt WA Helse: Salgsoppfølging, Pitchliste (selskapsregisteret med profil), Salgsmuligheter og Møteoversikt.
+// Rekkefølgen på hovedfanene følger også WA Helse. Gamle adresser (#marked/kundekort, #kunder/kontakter osv.) virker fortsatt.
 const FANER_MARITIM = [
   { id: 'oversikt', navn: 'Oversikt', under: [{ id: 'sammendrag', navn: 'Sammendrag' }] },
-  politikk,
-  { id: 'nyheter', navn: 'Nyheter', under: [] },
+  { id: 'kunder', navn: 'Kunder og salg', under: [
+    { id: 'pitch', navn: 'Salgsoppfølging' },
+    { id: 'kontakter', navn: 'Pitchliste' },
+    { id: 'salg', navn: 'Salgsmuligheter', deler: [{ id: 'salg', navn: 'Salgsmuligheter' }, { id: 'kundeoversikt', navn: 'Aktuelt om selskapene' }] },
+    { id: 'moter', navn: 'Møteoversikt' },
+    { id: 'profil', navn: 'Selskapsprofil', skjult: true, fane: 'kontakter' },
+    { id: 'mitt', navn: 'Min oversikt', skjult: true },
+  ] },
   { id: 'marked', navn: 'Marked', under: [
-    { id: 'selskaper', navn: 'Selskaper', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
-    { id: 'kundekort', navn: 'Selskapsprofil' },
+    { id: 'selskaper', navn: 'Markedsoversikt', deler: [{ id: 'selskaper', navn: 'Største selskaper' }, { id: 'sammenlign', navn: 'Sammenlign' }] },
   ] },
-  { id: 'kunder', navn: 'Kunder', under: [
-    { id: 'kundeoversikt', navn: 'Aktuelt' }, { id: 'salg', navn: 'Salgsmuligheter' },
-    { id: 'kontakter', navn: 'Kontaktinfo' }, { id: 'pitch', navn: 'Pitch' }, { id: 'moter', navn: 'Møter' },
-  ] },
+  { id: 'nyheter', navn: 'Nyheter', under: [] },
+  politikk,
 ] as const;
-const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], FANER_MARITIM[3], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[4]] as const;
+const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[3], FANER_MARITIM[4]] as const;
 // WA Public Affairs: hele norsk politikk, uten kunder og marked
 const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
@@ -327,12 +332,13 @@ const introSektor = (): Record<string, string> => {
       ? 'Her finner du virksomhetene innen kritisk infrastruktur, fra kraft og nett til vei, bane, havn og vann og avløp. Filtrer på offentlig eide for å se de offentlige aktørene. Klikk på en virksomhet for vinkel, kontakter og notater.'
       : 'Her finner du de største selskapene og organisasjonene i maritim sektor: rederier, offshore, verft, leverandører, havner, havbruk, fiskeri og sjømat. Klikk på et selskap for vinkel, kontakter og notater.',
     anbud: 'Her ser du offentlige anbud på kommunikasjon, rådgivning, beredskap og markedsføring, med frist, oppdragsgiver og hvem som vant. Velg «Kritisk infrastruktur» for anbud fra vei, bane, kraft, vann og avløp, havner og beredskap, eller «Alle offentlige» for resten.',
-    pitch: 'Her ser dere hvem hos WA som har ansvaret for hvert selskap, hvor langt pitchen har kommet, siste kontakt, avtalt møte og en kommentar. Pitchlisten fra Excel kan importeres nederst. Alt lagres med en gang og deles med teamet.',
-    moter: 'Her ser du møtene denne uken, neste uke og måneden. Legg inn nye møter her.',
-    kontakter: 'Her finner du kontaktinfo for selskapene, gruppert etter kategori: navn, rolle, e-post og mobil.',
+    pitch: 'Her følger vi opp kunder og prospekter. Se hvem som skal kontaktes, hvilke møter som er avtalt, og hva som er neste steg i salgsarbeidet. Pitchlisten fra Excel kan importeres nederst.',
+    moter: 'Oversikt over kommende og avholdte møter med kunder og prospekter. Møtene knyttes automatisk til selskapet og den ansvarlige rådgiveren.',
+    kontakter: `Søk blant selskapene i ${s.id === 'kritisk' ? 'kritisk infrastruktur' : 'maritim sektor'}, våre kunder og prospekter. Klikk på et selskap for å se kontaktpersoner, økonomi, aktuelle saker og vår dialog med selskapet.`,
+    mitt: 'Dine kunder, prospekter, møter og oppfølginger samlet på ett sted.',
     nyheter: 'Her kan du lese siste nytt fra fagmediene, sortert etter tema. Velg kilder og tidsrom, eller søk i nyhetene.',
     kundeoversikt: `Her ser du hva som skjer med kundene og prospektene: saker i fagmediene, omtale i Stortinget og fra departementet, høringsinnspill${s.id === 'kritisk' ? ' og anbud' : ''}. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.`,
-    salg: `Her ser du selskaper som ikke er kunder ennå, rangert etter hvor mye som skjer rundt dem: høringsinnspill, omtale i politikken${s.id === 'kritisk' ? ', anbud' : ''}, saker i fagmediene og store endringer i regnskapet.`,
+    salg: `Selskaper vi bør vurdere å kontakte. Her ser du selskaper som ikke er kunder ennå, rangert etter hvor mye som skjer rundt dem: høringsinnspill, omtale i politikken${s.id === 'kritisk' ? ', anbud' : ''}, saker i fagmediene og store endringer i regnskapet.`,
     kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, regnskap, ledelse og kontaktpersoner, hva som er aktuelt i mediene og politikken, og teamets notater.',
     ...(s.id === 'pa' ? {
       temaer: 'Her kan du utforske norsk politikk område for område. Områdene følger Stortingets fagkomiteer: saker får området til komiteen de ligger i, spørsmål området til statsråden de stilles til. Klikk på et område for utvikling over tid og alle saker.',
@@ -614,7 +620,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
               <ul>
                 {team().map((p) => (
                   <li key={p.id}>
-                    {sektor === 'helse' ? (
+                    {sektor !== 'pa' ? (
                       <a className="team-lenke" href={`#kunder/mitt/${p.id}`} title={`Min oversikt for ${p.fullt}`}>
                         {p.bilde
                           // eslint-disable-next-line @next/next/no-img-element
@@ -695,7 +701,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             const enkelside = sektor === 'helse' && hoved === 'politikk' && !!tredje && !tredje.startsWith('type:') && aktivUnder !== 'komite';
             return t && aktivUnder !== 'profil' && !enkelside && !(sektor === 'helse' && aktivUnder === 'temaer' && tema) ? <p className="visning-intro">{t}</p> : null;
           })()}
-          {sektor === 'helse' && <MoteImport />}
+          {sektor !== 'pa' && <MoteImport />}
           {vis('sammendrag') && (sektor !== 'pa' ? <Salgsforside /> : <PaSammendrag />)}
           {vis('polsammendrag') && (sektor === 'helse' ? <PolOversikt /> : <Oversikt gaTil={byttFane} />)}
           {vis('kalender') && (sektor === 'helse' ? <PolKalender /> : sektor === 'pa' ? <PaKalender /> : <Kalender />)}
@@ -726,16 +732,16 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('vsaker') && <Velgerne fane="saker" />}
           {vis('vholdning') && <Velgerne fane="holdning" />}
           {vis('vhistorikk') && <Velgerne fane="historikk" />}
-          {sektor !== 'helse' && hoved === 'marked' && aktivUnder !== 'kundekort' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
+          {sektor !== 'helse' && hoved === 'marked' && <MarkedSektor visning={aktivUnder === 'sammenlign' ? 'sammenlign' : 'selskaper'} />}
           {hoved === 'anbud' && <Anbud />}
           {(hoved === 'marked' && ['beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && (sektor === 'pa' ? <PaNyheter /> : <Nyheter />)}
           {vis('kundeoversikt') && <SektorAktuelt />}
           {vis('regulatorisk') && <KundeOversikt utenMoter />}
-          {vis('moter') && (sektor === 'helse' ? <Moter /> : <KundeMoter />)}
-          {vis('kontakter') && (sektor === 'helse' ? <Selskaper /> : <Kontaktinfo />)}
-          {vis('pitch') && (sektor === 'helse' ? <Salgsoppfolging /> : <Pitch />)}
+          {vis('moter') && (sektor !== 'pa' ? <Moter /> : <KundeMoter />)}
+          {vis('kontakter') && (sektor !== 'pa' ? <Selskaper /> : <Kontaktinfo />)}
+          {vis('pitch') && (sektor !== 'pa' ? <Salgsoppfolging /> : <Pitch />)}
           {vis('profil') && <SelskapsProfil />}
           {vis('mitt') && <MinOversikt />}
           {vis('polalle') && (sektor === 'helse' ? <PolitiskeSaker /> : <AlleSaker />)}
@@ -777,7 +783,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           </div>
         </footer>
         {person && (sektor === 'helse' ? <PolitikerPanel id={person} lukk={() => setPerson(null)} /> : <PersonPanel id={person} lukk={() => setPerson(null)} />)}
-        {sektor === 'helse' && <Registreringer />}
+        {sektor !== 'pa' && <Registreringer />}
       </SamlingProvider>
     </DataCtx.Provider>
   );

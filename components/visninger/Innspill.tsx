@@ -13,6 +13,8 @@ export function useLat<T>(url: string) {
   const [data, setData] = useState<T | null>(null);
   const [feil, setFeil] = useState(false);
   useEffect(() => {
+    // Tom adresse: ingenting å hente (for eksempel helsedata i de andre dashbordene)
+    if (!url) return;
     const hent = () => fetch(url, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject())).then(setData).catch(() => setFeil(true));
     hent();
     // Andre deler av dashbordet kan be om ny henting, f.eks. når et selskap legges til i markedslisten

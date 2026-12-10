@@ -1,5 +1,6 @@
 'use client';
 // Legge til selskaper som ikke står i markedslisten (via Brønnøysund), og skjemaet for nytt møte.
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useState } from 'react';
 import { useLat, oppdaterLat } from './Innspill';
 import { useKunder, mittNavn, iso } from './kunder';
@@ -34,7 +35,7 @@ export function NyttSelskap({ start, fra, sektorer, lukk, ferdig, tilPitch = tru
   useEffect(() => {
     if (sok.trim().length < 2) { setTreff(null); return; }
     const t = setTimeout(() => {
-      fetch(`/api/marked/ekstra?sok=${encodeURIComponent(sok.trim())}`).then((r) => r.json()).then((d) => setTreff(d.treff || [])).catch(() => setTreff([]));
+      fetch(`${api('marked/ekstra')}?sok=${encodeURIComponent(sok.trim())}`).then((r) => r.json()).then((d) => setTreff(d.treff || [])).catch(() => setTreff([]));
     }, 350);
     return () => clearTimeout(t);
   }, [sok]);
@@ -42,10 +43,10 @@ export function NyttSelskap({ start, fra, sektorer, lukk, ferdig, tilPitch = tru
   const leggInn = async () => {
     if (!valgt || !sektor) return;
     setJobber(true); setMelding(''); setFinnes('');
-    const r = await fetch('/api/marked/ekstra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orgnr: valgt.orgnr, sektor, navn, av: mittNavn() }) });
+    const r = await fetch(api('marked/ekstra'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orgnr: valgt.orgnr, sektor, navn, av: mittNavn() }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { setJobber(false); setMelding(d.feil || 'Kunne ikke legge til.'); setFinnes(d.finnes || ''); return; }
-    oppdaterLat('/api/marked');
+    oppdaterLat(api('marked'));
     if (fra) await lagre(fra, { flyttTil: d.nokkel });
     else if (tilPitch) await lagre(d.nokkel, { felt: { status: 'prospekt', fase: 'aktuell' } });
     setJobber(false); ferdig?.(d.nokkel); lukk();
@@ -99,7 +100,7 @@ export function NyttSelskap({ start, fra, sektorer, lukk, ferdig, tilPitch = tru
 
 /** Nytt møte: selskap, dato, ansvarlig hos WA og kommentar. Pitch oppdateres automatisk (fase, avtalt møte, ansvarlig). */
 export function NyttMote({ nokkel, ferdig }: { nokkel?: string; ferdig?: () => void }) {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre, feil } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [tekst, setTekst] = useState('');

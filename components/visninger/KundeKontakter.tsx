@@ -259,7 +259,7 @@ export function NewbizImport({ selskaper }: { selskaper: Selskap[] }) {
 }
 
 /** Import av pitchlisten (.xlsx) for WA Maritim og WA Kritisk infrastruktur: vinkel, merknad, status, ansvarlig og kontaktperson. */
-function PitchlisteImport({ selskaper }: { selskaper: Selskap[] }) {
+export function PitchlisteImport({ selskaper }: { selskaper: Selskap[] }) {
   const { importer } = useKunder();
   const fil = useRef<HTMLInputElement>(null);
   const [melding, setMelding] = useState('');

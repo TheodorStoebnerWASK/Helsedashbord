@@ -31,7 +31,8 @@ export function Salgsforside() {
   const { data: kunder } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [periode, setPeriode] = useState<Periode>('kvartal');
-  const helse = S().id === 'helse';
+  // Alle tre dashbordene med Kunder og salg har snarveiene til registrering, Min oversikt og selskapsregisteret
+  const helse = S().id !== 'pa';
   const [visAvholdte, setVisAvholdte] = useState(8);
   const [visKommende, setVisKommende] = useState(8);
   const idag = iso(new Date());

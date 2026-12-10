@@ -1,6 +1,7 @@
 'use client';
 // Min oversikt: én rådgivers kunder, prospekter, møter og oppfølginger. Bygger på registrert ansvarlig og møtedeltakelse,
 // så ingenting må registreres på nytt. Åpnes fra snarveien øverst og ved å klikke på et profilbilde på forsiden.
+import { S, api } from '@/lib/sektor';
 import { useMemo } from 'react';
 import { Seksjon, Stat } from '../../felles';
 import { useUnderside } from '../../felles';
@@ -15,12 +16,13 @@ import { useMeg, registrer, oppgave, nesteMote, sisteKontakt, faseNavn, FASE_FAR
 import { Firma, NesteSteg } from './Salgsoppfolging';
 import { HvemErDu } from './Registrering';
 import { FulgtPolitikk } from '../pol/Folg';
+import { useSignaler, TreffRad } from '../KunderSektor';
 
 export function MinOversikt() {
   const [id] = useUnderside();
   const [meg] = useMeg();
-  const { data: marked } = useLat<MarkedData>('/api/marked');
-  const { data: acc } = useLat<AccessData>('/api/access');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
+  const { data: acc } = useLat<AccessData>(S().id === 'helse' ? '/api/access' : '');
   const { data: kunder } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const p = (id && team().find((x) => x.id === id)) || meg;
@@ -129,7 +131,7 @@ export function MinOversikt() {
           </Seksjon>
         </div>
       </div>
-      <div className="rutenett-2">
+      {S().id !== 'helse' ? <SektorNytt mine={mine} /> : <div className="rutenett-2">
         <Seksjon tittel="Nytt hos selskapene">
           {!acc ? <p className="laster"><span className="spinner" /> Laster …</p> : nytt.length === 0 ? <p className="tomt">Ingen nye regulatoriske hendelser for kundene og prospektene.</p> : (
             <ul className="kortliste">{nytt.slice(0, 8).map(({ s, anl }) => <li key={s.nokkel}><Firma s={s} liten />{anl.slice(0, 2).map((a, i) => <Hendelse key={i} a={a} />)}</li>)}</ul>
@@ -141,12 +143,43 @@ export function MinOversikt() {
           )}
           <p className="dempet liten-tekst">Selskaper uten kundestatus, i sektorene der {egen ? 'du' : 'rådgiveren'} har kunder og prospekter.</p>
         </Seksjon>
-      </div>
-      {egen && <FulgtPolitikk />}
+      </div>}
+      {egen && S().id === 'helse' && <FulgtPolitikk />}
     </>
   );
 }
 
 function Hendelse({ a }: { a: Anledning }) {
   return <div className="liten-tekst"><span className="anledning-type" style={{ color: a.farge }}>{a.type}</span> {a.navn} {a.tekst.slice(0, 120)}{a.tekst.length > 120 ? ' …' : ''} <span className="dempet">({datoKort(a.dato.slice(0, 10))})</span></div>;
+}
+
+/** WA Maritim og WA Kritisk infrastruktur: det siste om rådgiverens kunder og prospekter, og selskaper uten status som omtales mye. */
+function SektorNytt({ mine }: { mine: { s: Selskap; k: KundeInfo }[] }) {
+  const { signaler, klar } = useSignaler();
+  const { data: kunder } = useKunder();
+  const grense = iso(new Date(Date.now() - 45 * 864e5));
+  const nytt = useMemo(() => (signaler ? mine.filter(({ k }) => k.status === 'kunde' || k.status === 'prospekt')
+    .flatMap(({ s }) => (signaler.get(s.nokkel)?.treff || []).filter((t) => t.dato >= grense && t.type !== 'regnskap').slice(0, 2).map((t) => ({ s, t })))
+    .sort((a, b) => b.t.dato.localeCompare(a.t.dato)) : []), [signaler, mine, grense]);
+  const muligheter = useMemo(() => {
+    if (!signaler) return [];
+    const sektorer = new Set(mine.map(({ s }) => s.sektor));
+    return [...signaler.values()].filter((x) => !kunder?.kunder[x.s.nokkel]?.status && (!sektorer.size || sektorer.has(x.s.sektor)) && x.poeng > 0)
+      .sort((a, b) => b.poeng - a.poeng).slice(0, 5);
+  }, [signaler, mine, kunder]);
+  return (
+    <div className="rutenett-2">
+      <Seksjon tittel="Nytt hos selskapene">
+        {!klar ? <p className="laster"><span className="spinner" /> Laster …</p> : nytt.length === 0 ? <p className="tomt">Ingen ny omtale av kundene og prospektene siste 45 dager.</p> : (
+          <ul className="besl-liste">{nytt.slice(0, 8).map(({ s, t }, i) => <TreffRad key={i} t={t} s={s} status={kunder?.kunder[s.nokkel]?.status} />)}</ul>
+        )}
+      </Seksjon>
+      <Seksjon tittel="Aktuelle salgsmuligheter" hoyre={<a className="lenkeknapp" href="#kunder/salg">Alle salgsmuligheter</a>}>
+        {!klar ? <p className="laster"><span className="spinner" /> Laster …</p> : muligheter.length === 0 ? <p className="tomt">Ingen selskaper uten status skiller seg ut akkurat nå.</p> : (
+          <ul className="kortliste">{muligheter.map((x) => <li key={x.s.nokkel}><Firma s={x.s} liten /><div className="liten-tekst dempet">{x.grunner.slice(0, 2).join(' · ')}</div></li>)}</ul>
+        )}
+        <p className="dempet liten-tekst">Selskaper uten kundestatus i sektorene der rådgiveren har kunder og prospekter, rangert etter omtale i mediene, på Stortinget, i høringer{S().id === 'kritisk' ? ' og anbud' : ''}.</p>
+      </Seksjon>
+    </div>
+  );
 }

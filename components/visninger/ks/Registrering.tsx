@@ -1,7 +1,8 @@
 'use client';
-// Registrering fra hvor som helst i WA Helse: nytt møte, nytt selskap og nytt prospekt.
+// Registrering fra hvor som helst i dashbordet (WA Helse, WA Maritim, WA Kritisk infrastruktur): nytt møte, nytt selskap og nytt prospekt.
 // Skjemaene søker alltid i selskapsregisteret først (ingen dubletter), og kan opprette et selskap underveis
 // uten at man mister det man har fylt inn. Alt lagres i de eksisterende kundedataene.
+import { S, api } from '@/lib/sektor';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLat, oppdaterLat } from '../Innspill';
 import { useAlleSelskaper } from '../NyttSelskap';
@@ -39,7 +40,7 @@ export function SelskapSok({ alle, valgt, velg, start = '', autoFocus }: { alle:
   useEffect(() => {
     if (q.trim().length < 3) { setBrreg(null); return; }
     const t = setTimeout(() => {
-      fetch(`/api/marked/ekstra?sok=${encodeURIComponent(q.trim())}`).then((r) => r.json()).then((d) => setBrreg(d.treff || [])).catch(() => setBrreg([]));
+      fetch(`${api('marked/ekstra')}?sok=${encodeURIComponent(q.trim())}`).then((r) => r.json()).then((d) => setBrreg(d.treff || [])).catch(() => setBrreg([]));
     }, 400);
     return () => clearTimeout(t);
   }, [q]);
@@ -87,11 +88,11 @@ export function SelskapSok({ alle, valgt, velg, start = '', autoFocus }: { alle:
 export async function opprettSelskap(valg: SelskapValg, sektor: string, navn: string, sektorNavn: string, lagre: ReturnType<typeof useKunder>['lagre'], av: string): Promise<{ nokkel?: string; feil?: string }> {
   if ('nokkel' in valg) return { nokkel: valg.nokkel };
   if ('brreg' in valg) {
-    const r = await fetch('/api/marked/ekstra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orgnr: valg.brreg.orgnr, sektor, navn, av }) });
+    const r = await fetch(api('marked/ekstra'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orgnr: valg.brreg.orgnr, sektor, navn, av }) });
     const d = await r.json().catch(() => ({}));
     if (r.status === 409 && d.finnes) return { nokkel: d.finnes };
     if (!r.ok) return { feil: d.feil || 'Kunne ikke hente selskapet fra Brønnøysund.' };
-    oppdaterLat('/api/marked');
+    oppdaterLat(api('marked'));
     return { nokkel: d.nokkel };
   }
   const nokkel = egenNokkel(navn || valg.egen);
@@ -136,7 +137,7 @@ export function HvemErDu({ kort }: { kort?: boolean }) {
 // Nytt møte
 // ---------------------------------------------------------------------------------------------------------
 export function MoteSkjema({ nokkel, lukk }: { nokkel?: string; lukk?: () => void }) {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre, feil } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [meg] = useMeg();
@@ -203,7 +204,7 @@ export function MoteSkjema({ nokkel, lukk }: { nokkel?: string; lukk?: () => voi
           <button className="knapp" disabled={lagrer || !valg || !dato || trengerSektor}>{lagrer ? 'Lagrer …' : fremtid ? 'Registrer møtet' : 'Registrer avholdt møte'}</button>
           {trengerSektor && <span className="dempet liten-tekst">Velg sektor for det nye selskapet.</span>}
         </div>
-        <p className="dempet liten-tekst">Møtet lagres i WA Helse og knyttes til selskapet og rådgiverne. Det sendes ingen kalenderinvitasjon. Et nytt møte setter fasen til «Møte avtalt» eller «Møte avholdt», men endrer aldri kundestatus eller en fase som har kommet lenger (som «Tilbud sendt»).</p>
+        <p className="dempet liten-tekst">Møtet lagres i {S().navn} og knyttes til selskapet og rådgiverne. Det sendes ingen kalenderinvitasjon. Et nytt møte setter fasen til «Møte avtalt» eller «Møte avholdt», men endrer aldri kundestatus eller en fase som har kommet lenger (som «Tilbud sendt»).</p>
         {(melding || feil) && <p className="feilmelding">{melding || feil}</p>}
       </>}
     </form>
@@ -215,7 +216,7 @@ const datoTekst = (d: string) => new Date(d + 'T12:00').toLocaleDateString('nb-N
 // Legg til selskap / Legg til prospekt
 // ---------------------------------------------------------------------------------------------------------
 export function SelskapSkjema({ modus, nokkel, start, lukk }: { modus: 'selskap' | 'prospekt'; nokkel?: string; start?: string; lukk?: () => void }) {
-  const { data: marked } = useLat<MarkedData>('/api/marked');
+  const { data: marked } = useLat<MarkedData>(api('marked'));
   const { data: kunder, lagre, feil } = useKunder();
   const alle = useAlleSelskaper(marked, kunder);
   const [meg] = useMeg();
