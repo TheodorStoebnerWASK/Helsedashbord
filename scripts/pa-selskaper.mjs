@@ -1,0 +1,176 @@
+// WA Public Affairs: selskapsuniverset (markedsregisteret). Henter virksomheter fra Enhetsregisteret ut fra
+// næringskodene og størrelsesgrensene i config/pa/radar-sektorer.json, legger til selskapene som allerede finnes i
+// WA Helse, WA Maritim og WA Kritisk infrastruktur, og henter regnskap fra Regnskapsregisteret.
+//
+// Bare offentlige foretaksopplysninger lagres (navn, orgnr, næringskode, ansatte, adresse-kommune, nettside,
+// konserntilhørighet, regnskap). Telefonnummer, e-post og personopplysninger lagres ikke. Ledelsen hentes ved
+// behov i selskapsprofilen. Å stå i registeret gjør ikke et selskap til prospekt.
+//
+//   node scripts/pa-selskaper.mjs [--maks=3000] [--regnskap-dager=30] [--bare-utvalg]
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+
+const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.split('=')[1] : process.argv.includes(`--${n}`) ? true : d; };
+const MAKS = Number(arg('maks', 3000));
+const REGNSKAP_DAGER = Number(arg('regnskap-dager', 30));
+const BARE_UTVALG = !!arg('bare-utvalg', false);
+const ROT = new URL('..', import.meta.url).pathname;
+const FIL = ROT + 'data/pa/marked.json';
+const BRREG = 'https://data.brreg.no';
+const KURS = { NOK: 1, EUR: 11.6, USD: 10.6, SEK: 1.0, DKK: 1.55, GBP: 13.6, CHF: 12.4 };
+// Offentlig forvaltning er ikke oppdragsgivere i denne sammenhengen (statsforetak, kommunale foretak og IKS beholdes)
+const UTELAT_FORM = new Set(['KOMM', 'FYLK', 'STAT', 'ORGL', 'KIRK', 'ESEK', 'BO', 'SAM', 'TVAM', 'PERS', 'ENK', 'ADOS', 'BBL']);
+const FYLKE = { '03': 'Oslo', 11: 'Rogaland', 15: 'Møre og Romsdal', 18: 'Nordland', 31: 'Østfold', 32: 'Akershus', 33: 'Buskerud', 34: 'Innlandet', 39: 'Vestfold', 40: 'Telemark', 42: 'Agder', 46: 'Vestland', 50: 'Trøndelag', 55: 'Troms', 56: 'Finnmark', 21: 'Svalbard' };
+
+const logg = (...x) => console.log(...x);
+const vent = (ms) => new Promise((r) => setTimeout(r, ms));
+async function json(url, forsok = 4) {
+  for (let i = 0; ; i++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(40000), headers: { Accept: 'application/json' } });
+      if (res.status === 404) return null;
+      if ((res.status === 429 || res.status >= 500) && i < forsok) { await vent(1500 * (i + 1)); continue; }
+      if (!res.ok) throw new Error(`${res.status} ${url}`);
+      return await res.json();
+    } catch (e) { if (i >= forsok) throw e; await vent(1500 * (i + 1)); }
+  }
+}
+async function parallell(liste, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < liste.length) { const x = liste[i++]; await f(x); } })); }
+const lesJson = async (f, d) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : d);
+
+const cfg = await lesJson(ROT + 'config/pa/radar-sektorer.json', { sektorer: [], hovedsektorer: [] });
+const under = cfg.sektorer.filter((s) => s.nace?.length);
+const hovedFor = Object.fromEntries(cfg.hovedsektorer.flatMap((h) => h.under.map((u) => [u, h.id])));
+const treffUnder = (kode, inst) => under.filter((s) => s.nace.some((p) => kode?.startsWith(p)) || (inst && s.instsektor?.includes(inst))).map((s) => s.id);
+
+// ── 1. Utvalg fra Enhetsregisteret ──────────────────────────────────────────
+const kandidater = new Map();
+const legg = (e, kilde) => {
+  // Norges Bank (sentralbanken) er en myndighet, ikke et marked
+  if (!e?.organisasjonsnummer || UTELAT_FORM.has(e.organisasjonsform?.kode) || e.institusjonellSektorkode?.kode === '3100' || e.konkurs || e.underAvvikling || e.underTvangsavviklingEllerTvangsopplosning || e.slettedato) return;
+  const kode = e.naeringskode1?.kode;
+  const u = treffUnder(kode, e.institusjonellSektorkode?.kode);
+  const før = kandidater.get(e.organisasjonsnummer);
+  if (før) { før.kilder.add(kilde); return; }
+  kandidater.set(e.organisasjonsnummer, { e, under: u, kilder: new Set([kilde]) });
+};
+// Én spørring per tosifret næringskode og laveste grense i den koden; finere koder filtreres her
+const sporringer = new Map();
+for (const s of under) for (const p of s.nace) { const k = p.slice(0, 2); sporringer.set(k, Math.min(sporringer.get(k) ?? 1e9, s.minAnsatte || 0)); }
+for (const [kode, min0] of sporringer) {
+  const min = Math.max(5, min0); // Brønnøysund tillater ikke søk på 1–4 ansatte (personvern)
+  let side = 0, totalt = 0, beholdt = 0;
+  for (;;) {
+    const d = await json(`${BRREG}/enhetsregisteret/api/enheter?naeringskode=${kode}&fraAntallAnsatte=${min}&size=1000&page=${side}&sort=antallAnsatte,desc`);
+    const liste = d?._embedded?.enheter || [];
+    totalt = d?.page?.totalElements || 0;
+    for (const e of liste) {
+      if (!e.naeringskode1?.kode?.startsWith(kode)) continue;
+      // Grensen gjelder undersektoren selskapet hører til
+      const u = treffUnder(e.naeringskode1.kode, e.institusjonellSektorkode?.kode);
+      const grense = Math.min(...u.map((id) => under.find((s) => s.id === id).minAnsatte ?? 0));
+      if (!u.length || (e.antallAnsatte ?? 0) < grense) continue;
+      legg(e, 'nace'); beholdt++;
+    }
+    side++;
+    if (!liste.length || side >= (d?.page?.totalPages || 0) || side >= 10) break;
+    await vent(150);
+  }
+  logg(`NACE ${kode} (minst ${min} ansatte): ${totalt} i registeret, ${beholdt} beholdt`);
+  await vent(150);
+}
+// Banker og forsikring etter institusjonell sektor uansett størrelse (sparebanker med få ansatte er også relevante)
+for (const inst of [...new Set(under.flatMap((s) => s.instsektor || []))]) {
+  const d = await json(`${BRREG}/enhetsregisteret/api/enheter?institusjonellSektorkode=${inst}&size=1000&sort=antallAnsatte,desc`).catch(() => null);
+  const liste = d?._embedded?.enheter || [];
+  // Banker tas med uansett størrelse; øvrige finansforetak (pensjonskasser, forsikring) bare med minst 5 ansatte
+  for (const e of liste) if (inst === '3200' || (e.antallAnsatte ?? 0) >= 5) legg(e, inst === '3200' ? 'bank' : 'instsektor');
+  logg(`Institusjonell sektor ${inst}: ${liste.length}`);
+}
+
+// Selskaper som allerede er i de andre dashbordene beholdes alltid
+const andre = new Map();
+const helse = await lesJson(ROT + 'data/marked.json', { selskaper: [] });
+for (const s of helse.selskaper || []) if (s.orgnr) andre.set(s.orgnr, [...(andre.get(s.orgnr) || []), 'WA Helse']);
+for (const sek of ['maritim', 'kritisk']) {
+  const c = await lesJson(`${ROT}config/${sek}/selskaper.json`, { selskaper: [] });
+  for (const s of c.selskaper || []) if (s.orgnr) andre.set(s.orgnr, [...(andre.get(s.orgnr) || []), sek === 'maritim' ? 'WA Maritim' : 'WA Kritisk infrastruktur']);
+}
+// Selskaper radaren nevner ved navn i myndighetenes dokumenter
+const nevnt = new Set();
+try { for (const l of (await readFile(ROT + 'data/pa/radar/dokumenter.json', 'utf8')).split('\n')) { const m = l.match(/"orgnr":"(\d{9})"/g); if (m) for (const x of m) nevnt.add(x.slice(9, 18)); } } catch { /* ok */ }
+const mangler = [...new Set([...andre.keys(), ...nevnt])].filter((o) => !kandidater.has(o));
+await parallell(mangler, 6, async (o) => { const e = await json(`${BRREG}/enhetsregisteret/api/enheter/${o}`).catch(() => null); if (e) legg(e, andre.has(o) ? 'register' : 'radar'); });
+for (const [o, x] of kandidater) { if (andre.has(o)) x.kilder.add('register'); if (nevnt.has(o)) x.kilder.add('radar'); }
+logg(`Kandidater: ${kandidater.size} (${mangler.length} hentet fra andre registre og radaren)`);
+
+// ── 2. Avgrensning: alltid med fra registre/radar og organisasjoner; ellers de største per undersektor ──
+const alltid = [...kandidater.values()].filter((x) => x.kilder.has('register') || x.kilder.has('radar') || x.kilder.has('bank'));
+const rest = [...kandidater.values()].filter((x) => !alltid.includes(x));
+const plass = Math.max(0, MAKS - alltid.length);
+let valgt = rest;
+if (rest.length > plass) {
+  // Fordel plassene på undersektorene etter kvadratroten av utvalget, slik at små, politisk eksponerte
+  // undersektorer (fintech, havn, forsvar) ikke drukner i de store (handel, utdanning)
+  const per = new Map();
+  for (const x of rest) for (const u of x.under.slice(0, 1)) per.set(u, [...(per.get(u) || []), x]);
+  const sum = [...per.values()].reduce((a, l) => a + Math.sqrt(l.length), 0);
+  valgt = [];
+  for (const [u, l] of per) {
+    const n = Math.round((Math.sqrt(l.length) / sum) * plass);
+    valgt.push(...l.sort((a, b) => (b.e.antallAnsatte || 0) - (a.e.antallAnsatte || 0)).slice(0, n));
+  }
+  valgt = valgt.sort((a, b) => (b.e.antallAnsatte || 0) - (a.e.antallAnsatte || 0)).slice(0, plass);
+}
+const utvalg = [...alltid, ...valgt];
+const telling = {};
+for (const x of utvalg) for (const u of x.under) telling[u] = (telling[u] || 0) + 1;
+logg(`Utvalg: ${utvalg.length} virksomheter`, JSON.stringify(telling));
+if (BARE_UTVALG) process.exit(0);
+
+// ── 3. Regnskap (Regnskapsregisteret). Hentes på nytt etter REGNSKAP_DAGER dager ─────
+const gammel = await lesJson(FIL, { selskaper: [] });
+const cache = new Map((gammel.selskaper || []).map((s) => [s.orgnr, s]));
+const grense = new Date(Date.now() - REGNSKAP_DAGER * 864e5).toISOString();
+const lesRegnskap = (r) => {
+  const res = r.resultatregnskapResultat || {}; const drift = res.driftsresultat || {};
+  return { aar: Number(r.regnskapsperiode?.tilDato?.slice(0, 4)), valuta: r.valuta || 'NOK', type: r.regnskapstype === 'KONSERN' ? 'konsern' : 'selskap',
+    omsetning: drift.driftsinntekter?.sumDriftsinntekter ?? null, driftsresultat: drift.driftsresultat ?? null, resultat: res.aarsresultat ?? null };
+};
+let hentet = 0, feil = 0;
+const ut = [];
+await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
+  const o = e.organisasjonsnummer;
+  const før = cache.get(o);
+  let regnskap = før?.regnskap, konsernRegnskap = før?.konsernRegnskap, regnskapHentet = før?.regnskapHentet;
+  if (!regnskapHentet || regnskapHentet < grense) {
+    try {
+      const r = await json(`${BRREG}/regnskapsregisteret/regnskap/${o}`);
+      const alle = (r || []).map(lesRegnskap).filter((y) => y.aar);
+      const slå = (gml, nye) => [...new Map([...(gml || []), ...nye].map((y) => [y.aar, y])).values()].sort((a, b) => b.aar - a.aar).slice(0, 5).map(({ type: _t, ...y }) => y);
+      regnskap = slå(før?.regnskap, alle.filter((y) => y.type === 'selskap'));
+      konsernRegnskap = slå(før?.konsernRegnskap, alle.filter((y) => y.type === 'konsern'));
+      if (!konsernRegnskap.length) konsernRegnskap = undefined;
+      regnskapHentet = new Date().toISOString(); hentet++;
+    } catch { feil++; }
+  }
+  const siste = regnskap?.[0];
+  const kommunenr = e.forretningsadresse?.kommunenummer || e.beliggenhetsadresse?.kommunenummer;
+  const hoved = [...new Set(u.map((x) => hovedFor[x]).filter(Boolean))];
+  ut.push({
+    orgnr: o, navn: e.navn, form: e.organisasjonsform?.kode, nace: e.naeringskode1?.kode, naceTekst: e.naeringskode1?.beskrivelse,
+    nace2: e.naeringskode2?.kode, instsektor: e.institusjonellSektorkode?.kode, ansatte: e.antallAnsatte ?? null,
+    kommune: e.forretningsadresse?.kommune || e.beliggenhetsadresse?.kommune, fylke: kommunenr ? FYLKE[kommunenr.slice(0, 2)] : undefined,
+    hjemmeside: e.hjemmeside, stiftet: e.stiftelsesdato, konsern: e.erIKonsern || undefined,
+    formaal: (e.vedtektsfestetFormaal || e.aktivitet || []).join(' ').replace(/\s+/g, ' ').trim().slice(0, 400) || undefined,
+    under: u, hoved, registre: [...new Set([...(andre.get(o) || []), ...(kilder.has('radar') ? ['Nevnt i myndighetsdokumenter'] : [])])],
+    regnskap, konsernRegnskap, regnskapHentet,
+    omsetningNok: siste?.omsetning != null ? Math.round(siste.omsetning * (KURS[siste.valuta] || 1)) : null,
+    logo: ['svg', 'png', 'ico', 'webp', 'jpg'].map((x) => `/logo/${o}.${x}`).find((f) => existsSync(`${ROT}public${f}`)),
+  });
+});
+ut.sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1) || (b.ansatte ?? 0) - (a.ansatte ?? 0));
+await mkdir(ROT + 'data/pa', { recursive: true });
+// Én virksomhet per linje holder endringene i git små
+await writeFile(FIL, `{"oppdatert":${JSON.stringify(new Date().toISOString())},"selskaper":[\n${ut.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`);
+logg(`Ferdig: ${ut.length} virksomheter, regnskap hentet for ${hentet} (${feil} feil), ${ut.filter((s) => s.regnskap?.length).length} med regnskap`);

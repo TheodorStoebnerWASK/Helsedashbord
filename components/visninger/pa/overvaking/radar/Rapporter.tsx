@@ -1,11 +1,11 @@
 'use client';
-// Sektorer › Rapporter: ukesrapport, daglig oppsummering og umiddelbare varsler, med filtre og PDF (utskrift).
+// Overvåking › Rapporter: ukesrapport, daglig oppsummering og umiddelbare varsler, med filtre og PDF (utskrift).
 // I tillegg varslingsoppsett per rådgiver og kilderegisteret (kilder, kjøringer og dokumenter som ikke er analysert).
 import { useEffect, useState } from 'react';
-import { Seksjon, Segment } from '../../../../felles';
+import { Seksjon, Segment, Stat } from '../../../../felles';
 import { BRANSJENAVN, DIMNAVN, KILDENAVN, type Varsling } from '@/lib/radar/typer';
 import type { Rapport } from '@/lib/radar/rapport';
-import { MedRadar, sitér, Prioritet, TypeMerke, gjorRadar, milepaelTekst, navnPaa, sted, type RSignal, type RTilstand } from './felles';
+import { MedRadar, sitér, KategoriMerke, gjorRadar, milepaelTekst, navnPaa, sted, type RSignal, type RTilstand } from './felles';
 import { dato } from '../felles';
 
 export function RadarRapporter() {
@@ -48,7 +48,7 @@ function Rapporter({ r }: { r: RTilstand }) {
       <Seksjon tittel="Rapporter" hoyre={<Segment etikett="Rapport" verdi={art} sett={setArt} valg={(Object.keys(ARTNAVN) as Art[]).map((id) => ({ id, navn: ARTNAVN[id] }))} />}>
         <div className="rd-filter skjul-utskrift">
           <select value={f.dimensjon} onChange={(e) => setF({ ...f, dimensjon: e.target.value })} aria-label="Fagområde"><option value="">Alle fagområder</option>{Object.entries(DIMNAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
-          <select value={f.sektor} onChange={(e) => setF({ ...f, sektor: e.target.value })} aria-label="Sektor"><option value="">Alle sektorer</option>{r.sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
+          <select value={f.sektor} onChange={(e) => setF({ ...f, sektor: e.target.value })} aria-label="Sektor"><option value="">Alle sektorer</option>{r.hovedsektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
           <select value={f.radgiver} onChange={(e) => setF({ ...f, radgiver: e.target.value })} aria-label="Rådgiver"><option value="">Alle rådgivere</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
           <select value={f.team} onChange={(e) => setF({ ...f, team: e.target.value })} aria-label="Kundeteam"><option value="">Alle kundeteam</option><option value="helse">WA Helse</option><option value="maritim">WA Maritim</option><option value="kritisk">WA Kritisk infrastruktur</option><option value="pa">WA Public Affairs</option></select>
           <button className="knapp knapp--stille" onClick={() => window.print()} disabled={!rap}>Lagre som PDF</button>
@@ -57,7 +57,7 @@ function Rapporter({ r }: { r: RTilstand }) {
           <article className="rd-rapport">
             <header>
               <h3>{ARTNAVN[art]}: {art === 'ukentlig' ? `${dato(rap.periode.fra)}–${dato(rap.periode.til)}` : dato(rap.periode.til)}</h3>
-              <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.sektor && r.sektorer.find((x) => x.id === f.sektor)?.navn, f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. Utdrag er ordrette fra kildene; vurderingene er radarens og må kontrolleres.</p>
+              <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.sektor && r.hovedsektorer.find((x) => x.id === f.sektor)?.navn, f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. Utdrag er ordrette fra kildene; vurderingene er radarens og må kontrolleres.</p>
             </header>
             <RapportDel tittel={art === 'umiddelbar' ? 'Signaler med høy prioritet og konkret selskapskobling' : 'Viktigste nye signaler'} liste={rap.viktigste} />
             {art === 'daglig' && Object.keys(rap.perOmrade).length > 0 && (
@@ -89,16 +89,22 @@ function Rapporter({ r }: { r: RTilstand }) {
   );
 }
 
-function RapportDel({ tittel, liste }: { tittel: string; liste: RSignal[] }) {
+type RapportSignal = RSignal & { selskaper?: { navn: string; niva: string; kunde?: boolean }[] };
+function RapportDel({ tittel, liste }: { tittel: string; liste: RapportSignal[] }) {
   return (
     <section>
       <h4>{tittel}</h4>
       {liste.length === 0 ? <p className="tomt">Ingen.</p> : (
         <ol className="rd-rapportliste">{liste.map((s) => (
           <li key={s.id}>
-            <div><Prioritet p={s.prioritet} /> <b>{s.tittel}</b> <TypeMerke type={s.type} /></div>
-            <blockquote className="rd-sitat">{sitér(s.utdrag.length > 360 ? `${s.utdrag.slice(0, 360)} …` : s.utdrag)}</blockquote>
-            <p className="dempet liten-tekst">{s.dokUrl ? <a href={s.dokUrl} target="_blank" rel="noreferrer">{s.dokTittel}</a> : s.dokTittel}{sted(s) ? `, ${sted(s)}` : ''}{s.dato ? ` · ${dato(s.dato)}` : ''} · {s.avsender}{s.dimensjoner.length ? ` · kan berøre ${s.dimensjoner.map((x) => DIMNAVN[x]?.toLowerCase()).join(', ')}` : ''}{s.milepael ? ` · ${milepaelTekst(s.milepael)}` : ''}</p>
+            <div><b>{s.tittel}</b> <KategoriMerke k={s.kategori} /></div>
+            <dl className="rd-rapportfelt liten-tekst">
+              <dt>Endring</dt><dd>{s.endring || s.nytt || (s.utdrag.length > 220 ? `«${s.utdrag.slice(0, 220)} …»` : sitér(s.utdrag))}</dd>
+              {(s.konsekvenser?.length || s.dimensjoner.length > 0) && <><dt>Konsekvenser</dt><dd>{s.konsekvenser?.length ? s.konsekvenser.map((k) => `${k.art === 'risiko' ? 'Risiko' : 'Mulighet'}: ${k.tekst}`).join(' ') : `Kan berøre ${s.dimensjoner.map((x) => DIMNAVN[x]?.toLowerCase()).join(', ')}`}</dd></>}
+              {s.selskaper?.length ? <><dt>Selskaper</dt><dd>{s.selskaper.map((x) => `${x.navn}${x.kunde ? ' (kunde)' : ''}`).join(', ')}</dd></> : null}
+              {s.milepael && <><dt>Neste milepæl</dt><dd>{milepaelTekst(s.milepael)}</dd></>}
+              <dt>Kilde</dt><dd>{s.dokUrl ? <a href={s.dokUrl} target="_blank" rel="noreferrer">{s.dokTittel}</a> : s.dokTittel}{sted(s) ? `, ${sted(s)}` : ''}{s.dato ? ` · ${dato(s.dato)}` : ''} · {s.avsender}</dd>
+            </dl>
           </li>
         ))}</ol>
       )}
@@ -109,7 +115,7 @@ function RapportDel({ tittel, liste }: { tittel: string; liste: RSignal[] }) {
 function VarslingOppsett({ r }: { r: RTilstand }) {
   const [v, setV] = useState<Varsling>(r.varsling || { umiddelbar: false, daglig: false, ukentlig: true, omrader: [], bransjer: [] });
   const [melding, setMelding] = useState('');
-  if (!r.meg) return <p className="tomt">Varsling er ikke i bruk.</p>;
+  if (!r.meg || r.meg === 'felles') return <p className="tomt">Logg inn under Politiske signaler › Min overvåking for å sette opp egne varsler.</p>;
   const veksle = (liste: string[], x: string) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
   return (
     <div className="ov rd">
@@ -139,6 +145,12 @@ function Kilder({ r }: { r: RTilstand }) {
   const ikke = r.ikkeAnalysert.filter((d) => vis === 'alle' || d.status === vis);
   return (
     <div className="ov rd">
+      <div className="stats kompakt">
+        <Stat tall={r.dokStat.analysert} etikett="dokumenter analysert" />
+        <Stat tall={r.dokStat.iKo + r.dokStat.venter} etikett="i kø" />
+        <Stat tall={r.dokStat.feilet} etikett="feilet" />
+        <Stat tall={r.totalt} etikett="signaler siste 18 måneder" />
+      </div>
       <Seksjon tittel="Kilderegister">
         <p className="dempet liten-tekst">Radaren leser fulltekst der kildene tillater det. Dokumenter som ikke er hentet eller analysert, vises nedenfor og regnes aldri som analysert.</p>
         <div className="tabell-wrap"><table className="tabell">

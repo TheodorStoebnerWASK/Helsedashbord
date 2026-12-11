@@ -18,3 +18,13 @@ export function sektorerFor(s: { id: string; utdrag: string; kontekst?: string }
   }
   return v;
 }
+
+/** Hovedsektorene (Marked og Overvåking). Undersektorene over er de detaljerte sektorene; skatt og avgift er et
+ *  tverrgående politikkområde og ikke en sektor. */
+export interface Hovedsektor { id: string; navn: string; under: string[] }
+export const HOVEDSEKTORER: Hovedsektor[] = (cfg as unknown as { hovedsektorer: Hovedsektor[] }).hovedsektorer.map(({ id, navn, under }) => ({ id, navn, under }));
+export const HOVEDNAVN: Record<string, string> = Object.fromEntries(HOVEDSEKTORER.map((h) => [h.id, h.navn]));
+export const HOVED_FOR: Record<string, string> = Object.fromEntries(HOVEDSEKTORER.flatMap((h) => h.under.map((u) => [u, h.id])));
+export const POLITIKKOMRADER = new Set(cfg.sektorer.filter((s) => (s as { tverrgaende?: boolean }).tverrgaende).map((s) => s.id));
+/** Hovedsektorene et signal hører til (via undersektorene) */
+export const hovedsektorerFor = (s: { id: string; utdrag: string; kontekst?: string }) => [...new Set(sektorerFor(s).map((u) => HOVED_FOR[u]).filter(Boolean))];

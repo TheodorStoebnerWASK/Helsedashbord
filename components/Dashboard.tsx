@@ -66,10 +66,15 @@ import { Departementer } from './visninger/pa/Departementer';
 import { LokaltFilter } from './visninger/pa/stortinget/felles';
 import { PaSammendrag } from './visninger/pa/oversikt/Sammendrag';
 import { RadarSammendrag } from './visninger/pa/overvaking/radar/Sammendrag';
-import { SektorSide } from './visninger/pa/overvaking/radar/Sektorer';
+import { MinOvervaking } from './visninger/pa/overvaking/MinOvervaking';
+import { SakerJegFolger } from './visninger/pa/overvaking/Saker';
+import { LagredeSok } from './visninger/pa/overvaking/LagredeSok';
+import { FellesOvervaking } from './visninger/pa/overvaking/FellesOvervaking';
+import { Varsler } from './visninger/pa/overvaking/felles';
+import { PaMarkedsoversikt, PaSelskaper, PaSammenlign, PaSelskapsprofil } from './visninger/pa/marked/Marked';
 import { PolitiskeSignaler } from './visninger/pa/overvaking/radar/Signaler';
 import { RadarMuligheter, Kundeoppfolging, Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
-import { RadarRapporter, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
+import { RadarRapporter, RadarVarsling, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
 import { PaKalender } from './visninger/pa/oversikt/Kalender';
 import { PaOmrader } from './visninger/pa/oversikt/Omrader';
 import { PaEndringer } from './visninger/pa/oversikt/Endringer';
@@ -186,12 +191,18 @@ const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { i
 // WA Public Affairs: hele norsk politikk, uten kunder og marked
 const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
-  { id: 'overvak', navn: 'Sektorer', under: [
+  { id: 'pamarked', navn: 'Marked', under: [
+    { id: 'pmarked', navn: 'Markedsoversikt' },
+    { id: 'pselskaper', navn: 'Selskaper' },
+    { id: 'psammenlign', navn: 'Sammenlign' },
+    { id: 'pprofil', navn: 'Selskapsprofil', skjult: true, fane: 'pselskaper' },
+  ] },
+  { id: 'overvak', navn: 'Overvåking', under: [
     { id: 'ovsammendrag', navn: 'Sammendrag' },
-    { id: 'ovsektor', navn: 'Sektorer' },
-    { id: 'ovsignaler', navn: 'Alle signaler' },
-    { id: 'ovmuligheter', navn: 'Salgsmuligheter', deler: [{ id: 'ovmuligheter', navn: 'Salgsmuligheter' }, { id: 'ovkunder', navn: 'Kundeoppfølging' }, { id: 'ovselskaper', navn: 'Selskapsprofiler' }] },
-    { id: 'ovrapporter', navn: 'Rapporter', deler: [{ id: 'ovrapporter', navn: 'Rapporter' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
+    { id: 'ovsignaler', navn: 'Politiske signaler', deler: [{ id: 'ovsignaler', navn: 'Signaler' }, { id: 'ovsaker', navn: 'Saker vi følger' }, { id: 'ovmin', navn: 'Min overvåking' }, { id: 'ovsok', navn: 'Overvåkingssøk' }, { id: 'ovfelles', navn: 'Felles overvåking' }] },
+    { id: 'ovmuligheter', navn: 'Salgsmuligheter' },
+    { id: 'ovkunder', navn: 'Kundeoppfølging', deler: [{ id: 'ovkunder', navn: 'Kunder med oppdateringer' }, { id: 'ovselskaper', navn: 'Eksponeringsprofiler' }] },
+    { id: 'ovrapporter', navn: 'Rapporter', deler: [{ id: 'ovrapporter', navn: 'Rapporter' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [
@@ -481,7 +492,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner', overvak: 'ovsammendrag' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner', overvak: 'ovsammendrag', pamarked: 'pmarked' });
   const [filtre, setF] = useState<Filtre>(FILTRE_START);
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -597,6 +608,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <GlobalSok sider={SIDER} gaTil={(id) => byttFane(id as Visning)} />
             <div className="topp-hoyre">
               {sektor !== 'pa' && <Snarveier />}
+              {sektor === 'pa' && <Varsler />}
               <SamlingKnapp />
               <button className="knapp knapp--naken" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
             </div>
@@ -708,7 +720,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             />
           </div>
         </div>}
-        <main className={`innhold hoved${sektor !== 'pa' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'overvak' || hoved === 'nyheter' || hoved === 'regjering' || hoved === 'okonomi' || hoved === 'stortinget') ? ' pa-fane' : ''}`}>
+        <main className={`innhold hoved${sektor !== 'pa' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'overvak' || hoved === 'pamarked' || hoved === 'nyheter' || hoved === 'regjering' || hoved === 'okonomi' || hoved === 'stortinget') ? ' pa-fane' : ''}`}>
           {GRUPPE[aktivUnder]?.deler && (() => {
             const deler = GRUPPE[aktivUnder].deler!;
             const denne = deler.find((d) => d.id === aktivUnder);
@@ -767,13 +779,21 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {(hoved === 'marked' && ['beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && (sektor === 'pa' ? <PaNyheter /> : <Nyheter />)}
+          {vis('pmarked') && <PaMarkedsoversikt />}
+          {vis('pselskaper') && <PaSelskaper />}
+          {vis('psammenlign') && <PaSammenlign />}
+          {vis('pprofil') && <PaSelskapsprofil />}
+          {vis('ovmin') && <MinOvervaking />}
+          {vis('ovsaker') && <SakerJegFolger />}
+          {vis('ovsok') && <LagredeSok />}
+          {vis('ovfelles') && <FellesOvervaking />}
           {vis('ovsammendrag') && <RadarSammendrag />}
-          {vis('ovsektor') && <SektorSide />}
           {vis('ovsignaler') && <PolitiskeSignaler />}
           {vis('ovmuligheter') && <RadarMuligheter />}
           {vis('ovkunder') && <Kundeoppfolging />}
           {vis('ovselskaper') && <Selskapsprofiler />}
           {vis('ovrapporter') && <RadarRapporter />}
+          {vis('ovvarsling') && <RadarVarsling />}
           {vis('ovkilder') && <RadarKilder />}
           {vis('kundeoversikt') && <SektorAktuelt />}
           {vis('regulatorisk') && <KundeOversikt utenMoter />}

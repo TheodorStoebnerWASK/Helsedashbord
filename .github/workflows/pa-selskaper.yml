@@ -1,0 +1,48 @@
+name: Markedsregister (WA Public Affairs)
+
+# Bygger selskapsuniverset i WA Public Affairs › Marked (data/pa/marked.json) fra Enhetsregisteret og
+# Regnskapsregisteret. Ukentlig; regnskap hentes på nytt etter 30 dager. Ingen telefonnumre, e-post eller
+# personopplysninger lagres, og ingen selskaper legges inn i salgsoppfølgingen.
+on:
+  schedule:
+    # UTC, mandag morgen
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/pa-selskaper.mjs', 'config/pa/radar-sektorer.json', '.github/workflows/pa-selskaper.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pa-selskaper
+  cancel-in-progress: false
+
+jobs:
+  selskaper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Bygg markedsregisteret
+        run: node scripts/pa-selskaper.mjs
+      - name: Lagre endringer
+        run: |
+          git config user.name "helsedashbord-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pa/marked.json
+          if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
+          git commit -m "Oppdater markedsregisteret (WA Public Affairs) $(date -u +'%Y-%m-%d')"
+          for i in 1 2 3 4; do
+            git push && exit 0
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1

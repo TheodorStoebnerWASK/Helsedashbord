@@ -54,8 +54,10 @@ export const bransjerForNace = (koder: string[]) => BRANSJER.filter((b) => koder
 // ---------- Interne data (privat Blob) ----------
 export type Vurdering = 'relevant' | 'irrelevant' | 'usikker';
 export interface SignalVurdering { status: Vurdering; av: string; dato: string; notat?: string; historikk?: { status: Vurdering; av: string; dato: string }[] }
-export type MulighetStatus = 'ny' | 'lagret' | 'avvist' | 'overfort';
-export interface MulighetTilstand { status: MulighetStatus; ansvarlig?: string; notat?: string; av: string; dato: string; overfortTil?: string; behov?: string; navn?: string; historikk?: { status: MulighetStatus; av: string; dato: string }[] }
+export type MulighetStatus = 'ny' | 'lagret' | 'vurdert' | 'avvist' | 'overfort';
+/** Kontekstuell KI-vurdering av ett signal for ett selskap (de seks spørsmålene i oppdraget) */
+export interface MulighetKi { modell: string; dato: string; nytt: string; endres: string; hvem: string; avhengighet: string; hvorfor: string; milepael: string; behov: string; relevant: boolean; begrunnelse: string }
+export interface MulighetTilstand { status: MulighetStatus; ansvarlig?: string; notat?: string; av: string; dato: string; overfortTil?: string; behov?: string; navn?: string; ki?: MulighetKi; historikk?: { status: MulighetStatus; av: string; dato: string }[] }
 export interface Profil {
   orgnr: string; navn?: string;
   nace?: string[]; bransjer?: string[]; produkter?: string; forretningsmodell?: string; markeder?: string;
@@ -80,6 +82,8 @@ export const tomRadar = (): RadarFil => ({ vurderinger: {}, muligheter: {}, prof
 export interface RadarSelskap {
   orgnr: string; navn: string; registre: string[]; nace: string[]; naceTekst: string[]; formaal?: string;
   kunde: { sektor: string; status?: string; ansvarlig?: string }[]; profil?: Profil; bransjer: string[];
+  /** Organisasjonsform (fra markedsregisteret), brukes til strengere navnetreff for aksjeselskaper */
+  form?: string;
 }
 export type KoblingNiva = 'dokumentert' | 'sannsynlig' | 'mulig';
 export const KOBLINGNAVN: Record<KoblingNiva, string> = { dokumentert: 'Dokumentert kobling', sannsynlig: 'Sannsynlig (konkret eksponering)', mulig: 'Mulig (bransje, bør vurderes)' };

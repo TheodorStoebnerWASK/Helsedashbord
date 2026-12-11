@@ -4,6 +4,7 @@
 import { useEffect, useReducer, useState, type ReactNode } from 'react';
 import { BRANSJENAVN, DIMNAVN, KILDENAVN, KOBLINGNAVN, TYPENAVN, type DokInfo, type KildeInfo, type Kjoring, type Kobling, type MulighetTilstand, type SignalType, type SignalVurdering, type Varsling, type Vurdering } from '@/lib/radar/typer';
 import type { KortSignal } from '@/lib/radar/visning';
+import { KATEGORINAVN, type Kategori } from '@/lib/radar/kvalitet';
 import { dato, dagerTil } from '../felles';
 
 export type RSignal = KortSignal & { vurdering?: Vurdering; koblinger?: { dokumentert: number; sannsynlig: number; mulig: number; kunder: string[] } };
@@ -16,6 +17,8 @@ export interface RTilstand {
   rapportLogg: { id: string; art: string; periode: string; laget: string; av: string; mottakere: string[]; antall: number }[];
   radgivere: { id: string; navn: string; fullt: string; pa: boolean }[]; lagring: boolean;
   sektorer: { id: string; navn: string; beskrivelse: string }[];
+  hovedsektorer: { id: string; navn: string }[];
+  selskapInfo: Record<string, { logo?: string; hoved: string[] }>;
 }
 
 // ---------- Tilstand (hentes én gang og deles av underfanene) ----------
@@ -74,6 +77,12 @@ export function Prioritet({ p }: { p: RSignal['prioritet'] & { justert?: string[
   const t = `Prioritet ${p.total} av 100. Kommersiell betydning ${p.kommersiell}/40, konkrethet ${p.konkrethet}/20, tidskritikalitet ${p.tid}/20, nyhet ${p.nyhet}/20.${p.justert?.length ? ` Justert fordi ${p.justert.join(' og ')}.` : ''}`;
   return <span className={`rd-pri${p.total >= 65 ? ' hoy' : p.total >= 45 ? ' middels' : ''}`} title={t}>{p.total}</span>;
 }
+const KATFARGE: Record<Kategori, string> = { raskt: '#B0361A', oppfolging: '#C77D1A', folg: '#6F6B62' };
+/** Kategori i stedet for poengsum: «Bør vurderes raskt», «Relevant for oppfølging», «Følg utviklingen» */
+export function KategoriMerke({ k, tittel }: { k: Kategori; tittel?: string }) {
+  return <span className={`rd-kat rd-kat-${k}`} style={{ ['--kf' as string]: KATFARGE[k] }} title={tittel}>{KATEGORINAVN[k]}</span>;
+}
+export const prioritetForklaring = (p: RSignal['prioritet']) => `Grunnlag: kommersiell betydning ${p.kommersiell}/40, konkrethet ${p.konkrethet}/20, tidskritikalitet ${p.tid}/20, nyhet ${p.nyhet}/20.`;
 export const sted = (s: Pick<RSignal, 'sted'>) => [s.sted.del === 'tilråding' ? 'Komiteens tilråding' : '', s.sted.kapittel ? `kap. ${s.sted.kapittel}` : '', s.sted.side ? `s. ${s.sted.side}` : '', s.sted.avsnitt ? `avsnitt ${s.sted.avsnitt}` : ''].filter(Boolean).join(', ');
 export const milepaelTekst = (m?: RSignal['milepael']) => (m ? `${m.tekst}${m.dato && !m.tekst.includes(m.dato.slice(0, 4)) ? ` (${dato(m.dato)})` : ''}` : '');
 
@@ -82,13 +91,16 @@ export function SignalRad({ s, r, aapen, sett, ekstra }: { s: RSignal; r: RTilst
   return (
     <li className={`rd-rad${aapen ? ' aapen' : ''}${s.vurdering === 'irrelevant' ? ' rd-irrelevant' : ''}`}>
       <button className="rd-rad-hode" onClick={() => sett(aapen ? null : s.id)} aria-expanded={aapen}>
-        <Prioritet p={s.prioritet} />
         <span className="rd-rad-tekst">
           <span className="rd-rad-tittel">{s.tittel}</span>
           <span className="rd-rad-meta liten-tekst">
+            <KategoriMerke k={s.kategori} tittel={prioritetForklaring(s.prioritet)} />
             <TypeMerke type={s.type} />
-            <span>{s.dokTittel || s.dok}</span>
+            <span className="dempet">{s.avsender}</span>
             {s.dato && <span className="dempet">{dato(s.dato)}</span>}
+            <span className="dempet">{s.dokTittel || s.dok}</span>
+            {s.hoved?.length ? <span className="rd-hovedsektor">{s.hoved.map((h) => r.hovedsektorer?.find((x) => x.id === h)?.navn || h).join(', ')}</span> : null}
+            {s.hist && <span className="rd-flagg" title="Teksten viser til et eldre dokument eller forslag">historisk referanse</span>}
             {s.negert && <span className="rd-flagg">nektende</span>}
             {s.avvist && <span className="rd-flagg">avvist forslag</span>}
             {s.gjentakelse && <span className="rd-flagg dempet" title={`Ligner et signal fra ${dato(s.gjentakelse.dato)}`}>{s.gjentakelse.art === 'gjentatt' ? 'gjentatt' : 'videreført'}</span>}
@@ -138,6 +150,8 @@ export function SignalDetalj({ id, r }: { id: string; r: RTilstand }) {
           </p>
           <dl className="rd-felt">
             <dt>Avsender</dt><dd>{s.avsender}</dd>
+            <dt>Datoer</dt><dd>Dokumentdato {s.dato ? dato(s.dato) : 'ukjent'} · funnet av radaren {dato(s.funnet)}{s.hist ? <> · <b>viser til {s.hist.dato ? dato(s.hist.dato) : `et dokument fra ${s.hist.aar}`}</b> (historisk referanse, ikke nytt signal)</> : null}{s.milepael?.dato ? ` · neste hendelse ${dato(s.milepael.dato)}` : ''}</dd>
+            {s.prosess && <><dt>Politisk prosess</dt><dd>{s.prosess}</dd></>}
             <dt>Signaltype</dt><dd><TypeMerke type={s.type} />{s.metadata && <span className="dempet liten-tekst"> Bare metadata (tittel og ingress), ikke fulltekst</span>}</dd>
             {s.dagens && <><dt>Dagens ordning (fra kilden)</dt><dd>«{s.dagens}»</dd></>}
             {s.nytt && <><dt>Foreslått eller varslet (fra kilden)</dt><dd>«{s.nytt}»</dd></>}
@@ -158,7 +172,7 @@ export function SignalDetalj({ id, r }: { id: string; r: RTilstand }) {
             {s.konsekvenser?.length ? <><dt>Konsekvenser (KI)</dt><dd><ul className="rd-kons">{s.konsekvenser.map((k, i) => <li key={i} className={k.art}><b>{k.art === 'risiko' ? 'Risiko' : 'Mulighet'}:</b> {k.tekst}</li>)}</ul></dd></> : <><dt>Konsekvenser</dt><dd className="dempet">Ikke vurdert av KI. Rådgiver må vurdere konkrete konsekvenser.</dd></>}
             {s.radgivningsbehov && <><dt>Mulig rådgivningsbehov (KI)</dt><dd>{s.radgivningsbehov}</dd></>}
             {s.kiVurdering && <><dt>KI-kommentar</dt><dd>{s.kiVurdering}</dd></>}
-            <dt>Prioritet</dt><dd><Prioritet p={s.prioritet} /> <span className="dempet liten-tekst">kommersiell {s.prioritet.kommersiell}, konkrethet {s.prioritet.konkrethet}, tid {s.prioritet.tid}, nyhet {s.prioritet.nyhet}</span></dd>
+            <dt>Oppfølging</dt><dd><KategoriMerke k={s.kategori} /> <span className="dempet liten-tekst">{prioritetForklaring(s.prioritet)}{s.budsjett ? ' Budsjettlinje uten regelendring.' : ''}</span></dd>
             <dt>Kildevurdering</dt><dd>{kildevurdering(s, d.dok)}</dd>
           </dl>
           {d.opprinnelig && <p className="liten-tekst rd-gjentatt">{s.gjentakelse?.art === 'gjentatt' ? 'Gjentar' : 'Viderefører'} en kjent intensjon fra {d.opprinnelig.dokTittel} ({dato(d.opprinnelig.dato)}): «{d.opprinnelig.utdrag.slice(0, 220)}»</p>}
@@ -178,7 +192,7 @@ export function SignalDetalj({ id, r }: { id: string; r: RTilstand }) {
       )}
       {d.fraSammeDok.length > 0 && (
         <details className="liten-tekst"><summary>Andre signaler i samme dokument ({d.fraSammeDok.length})</summary>
-          <ul className="rd-enkel">{d.fraSammeDok.map((x) => <li key={x.id}><Prioritet p={x.prioritet} /> <TypeMerke type={x.type} /> {x.tittel}{sted(x) ? <span className="dempet"> · {sted(x)}</span> : null}</li>)}</ul>
+          <ul className="rd-enkel">{d.fraSammeDok.map((x) => <li key={x.id}><KategoriMerke k={x.kategori} /> <TypeMerke type={x.type} /> {x.tittel}{sted(x) ? <span className="dempet"> · {sted(x)}</span> : null}</li>)}</ul>
         </details>
       )}
     </div>
@@ -228,17 +242,20 @@ function KoblingRad({ k, sid, r, tilstand, ferdig }: { k: Kobling; sid: string; 
     </li>
   );
 }
-export const MULIGHETNAVN: Record<MulighetTilstand['status'], string> = { ny: 'Ny', lagret: 'Lagret', avvist: 'Avvist', overfort: 'Overført til pipeline' };
+export const MULIGHETNAVN: Record<MulighetTilstand['status'], string> = { ny: 'Kandidat', lagret: 'Følges', vurdert: 'Vurdert av rådgiver', avvist: 'Avvist', overfort: 'Overført til salgsoppfølging' };
 
 /** Filtre som brukes i flere lister */
 export function useFilter() {
-  const [f, setF] = useState({ q: '', type: '', sektor: '', bransje: '', dimensjon: '', kilde: '', vurdering: 'skjul-irrelevante', gjentatt: false });
+  const [f, setF] = useState({ q: '', type: '', hoved: '', sektor: '', kategori: '', bransje: '', dimensjon: '', kilde: '', vurdering: 'skjul-irrelevante', gjentatt: false, historiske: false });
   return [f, (x: Partial<typeof f>) => setF({ ...f, ...x })] as const;
 }
 export function passerFilter(s: RSignal, f: ReturnType<typeof useFilter>[0]) {
   if (f.type && s.type !== f.type) return false;
   if (f.bransje && !s.bransjer.includes(f.bransje)) return false;
   if (f.sektor && !s.sektorer?.includes(f.sektor)) return false;
+  if (f.hoved && !s.hoved?.includes(f.hoved)) return false;
+  if (f.kategori && s.kategori !== f.kategori) return false;
+  if (!f.historiske && s.hist) return false;
   if (f.dimensjon && !s.dimensjoner.includes(f.dimensjon)) return false;
   if (f.kilde && s.kilde !== f.kilde) return false;
   if (f.vurdering === 'skjul-irrelevante' && s.vurdering === 'irrelevant') return false;
@@ -247,19 +264,22 @@ export function passerFilter(s: RSignal, f: ReturnType<typeof useFilter>[0]) {
   if (f.q) { const q = f.q.toLowerCase(); if (!`${s.tittel} ${s.utdrag} ${s.dokTittel} ${s.avsender}`.toLowerCase().includes(q)) return false; }
   return true;
 }
-export function Filterlinje({ f, sett, typer = true, sektorer }: { f: ReturnType<typeof useFilter>[0]; sett: ReturnType<typeof useFilter>[1]; typer?: boolean; sektorer?: RTilstand['sektorer'] }) {
+export function Filterlinje({ f, sett, typer = true, sektorer, hovedsektorer }: { f: ReturnType<typeof useFilter>[0]; sett: ReturnType<typeof useFilter>[1]; typer?: boolean; sektorer?: RTilstand['sektorer']; hovedsektorer?: RTilstand['hovedsektorer'] }) {
   return (
     <div className="rd-filter">
       <input value={f.q} onChange={(e) => sett({ q: e.target.value })} placeholder="Søk i signaler" aria-label="Søk i signaler" />
       {typer && <select value={f.type} onChange={(e) => sett({ type: e.target.value })} aria-label="Signaltype"><option value="">Alle signaltyper</option>{Object.entries(TYPENAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>}
       <select value={f.dimensjon} onChange={(e) => sett({ dimensjon: e.target.value })} aria-label="Fagområde"><option value="">Alle fagområder</option>{Object.entries(DIMNAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
-      {sektorer ? <select value={f.sektor} onChange={(e) => sett({ sektor: e.target.value })} aria-label="Sektor"><option value="">Alle sektorer</option>{sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
+      {hovedsektorer ? <select value={f.hoved} onChange={(e) => sett({ hoved: e.target.value })} aria-label="Sektor"><option value="">Alle sektorer</option>{hovedsektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select> : null}
+      {sektorer ? <select value={f.sektor} onChange={(e) => sett({ sektor: e.target.value })} aria-label="Undersektor"><option value="">Alle undersektorer</option>{sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
         : null}
+      <select value={f.kategori} onChange={(e) => sett({ kategori: e.target.value })} aria-label="Oppfølging"><option value="">Alle kategorier</option>{(Object.keys(KATEGORINAVN) as Kategori[]).map((k) => <option key={k} value={k}>{KATEGORINAVN[k]}</option>)}</select>
       <select value={f.kilde} onChange={(e) => sett({ kilde: e.target.value })} aria-label="Kilde"><option value="">Alle kilder</option>{Object.entries(KILDENAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
       <select value={f.vurdering} onChange={(e) => sett({ vurdering: e.target.value })} aria-label="Vurdering">
         <option value="skjul-irrelevante">Skjul ikke relevante</option><option value="">Alle vurderinger</option><option value="ikke">Ikke vurdert</option><option value="relevant">Relevante</option><option value="usikker">Usikre</option><option value="irrelevant">Ikke relevante</option>
       </select>
       <label className="liten-tekst"><input type="checkbox" checked={f.gjentatt} onChange={(e) => sett({ gjentatt: e.target.checked })} /> Vis gjentatte</label>
+      <label className="liten-tekst"><input type="checkbox" checked={f.historiske} onChange={(e) => sett({ historiske: e.target.checked })} /> Vis historiske referanser</label>
     </div>
   );
 }

@@ -1,0 +1,167 @@
+// Marked i WA Public Affairs: markedsoversikt per hovedsektor, selskapsregister (filtrering og sider på serveren),
+// selskapsprofil og sammenligning. Bygger på selskapsuniverset (data/pa/marked.json) og radarens koblinger, med
+// kundestatus fra de eksisterende CRM-ene (org.nr. som nøkkel). Beskyttet av middleware (passordet til WA Public Affairs).
+import type { NextRequest } from 'next/server';
+import { univers, type UniversSelskap } from '@/lib/pa/univers';
+import { bygg, kortSignal, lesRadar } from '@/lib/radar/visning';
+import { kunderAktivert } from '@/lib/kundeLager';
+import { tomRadar } from '@/lib/radar/typer';
+import { HOVEDSEKTORER, HOVEDNAVN, SEKTORNAVN_RADAR, hovedsektorerFor } from '@/lib/radar/sektorer';
+import { SEKTORNAVN } from '@/lib/radar/selskaper';
+import { finnTeam } from '@/lib/team';
+
+export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
+
+type Rel = 'kunde' | 'prospekt' | 'tidligere' | 'ingen';
+interface Eksponering { dok: number; sann: number; signaler: { id: string; niva: string }[] }
+
+async function grunnlag() {
+  const radar = kunderAktivert() ? await lesRadar() : tomRadar();
+  const data = await bygg(radar);
+  // Kunderelasjon fra CRM-ene (alle dashbord), per org.nr.
+  const kunde = new Map<string, { sektor: string; status?: string; ansvarlig?: string }[]>();
+  for (const s of data.selskaper) if (s.kunde.length) kunde.set(s.orgnr, s.kunde);
+  // Politisk eksponering: bare dokumenterte og sannsynlige koblinger (bransje alene teller ikke)
+  const eks = new Map<string, Eksponering>();
+  for (const [sid, { liste }] of data.koblinger) for (const k of liste) {
+    if (k.niva === 'mulig') continue;
+    const e = eks.get(k.orgnr) || { dok: 0, sann: 0, signaler: [] };
+    if (k.niva === 'dokumentert') e.dok++; else e.sann++;
+    e.signaler.push({ id: sid, niva: k.niva });
+    eks.set(k.orgnr, e);
+  }
+  return { radar, data, kunde, eks };
+}
+const relasjon = (k?: { status?: string }[]): Rel => (!k?.length ? 'ingen' : k.some((x) => x.status === 'kunde') ? 'kunde' : k.some((x) => x.status === 'prospekt' || !x.status) ? 'prospekt' : 'tidligere');
+const REL_NAVN: Record<Rel, string> = { kunde: 'Kunde', prospekt: 'I salgsoppfølging', tidligere: 'Tidligere kunde', ingen: 'Ingen relasjon' };
+
+const STR = [[5, 49, '5–49'], [50, 249, '50–249'], [250, 999, '250–999'], [1000, Infinity, '1 000 eller flere']] as const;
+const OMS = [[0, 1e8, 'Under 100 mill.'], [1e8, 1e9, '100 mill. – 1 mrd.'], [1e9, 1e10, '1–10 mrd.'], [1e10, Infinity, 'Over 10 mrd.']] as const;
+
+function rad(s: UniversSelskap, g: Awaited<ReturnType<typeof grunnlag>>) {
+  const r = s.regnskap?.[0];
+  // Regnskap i utenlandsk valuta (f.eks. USD) regnes om med samme kurs som omsetningen
+  const kurs = r?.omsetning && s.omsetningNok != null && r.valuta !== 'NOK' ? s.omsetningNok / r.omsetning : 1;
+  const nok = (x?: number | null) => (x == null ? null : Math.round(x * kurs));
+  const k = g.kunde.get(s.orgnr);
+  const e = g.eks.get(s.orgnr);
+  return {
+    orgnr: s.orgnr, navn: s.navn, logo: s.logo, hoved: s.hoved, under: s.under, fylke: s.fylke, kommune: s.kommune, ansatte: s.ansatte,
+    omsetning: s.omsetningNok, aar: r?.aar, driftsresultat: nok(r?.driftsresultat), resultat: nok(r?.resultat), konsern: !!s.konsern,
+    signaler: (e?.dok || 0) + (e?.sann || 0), dokumentert: e?.dok || 0,
+    relasjon: relasjon(k), kunde: k?.map((x) => ({ sektor: SEKTORNAVN[x.sektor] || x.sektor, status: x.status, ansvarlig: finnTeam(x.ansvarlig || '')?.navn || x.ansvarlig })),
+  };
+}
+
+const valutakurs = (s: UniversSelskap) => { const r = s.regnskap?.[0]; return r?.omsetning && s.omsetningNok != null && r.valuta !== 'NOK' ? s.omsetningNok / r.omsetning : 1; };
+
+function sektorSum(liste: UniversSelskap[]) {
+  const n = liste.length;
+  const oms = liste.reduce((a, s) => a + (s.omsetningNok || 0), 0);
+  const ans = liste.reduce((a, s) => a + (s.ansatte || 0), 0);
+  const medRegnskap = liste.filter((s) => s.omsetningNok != null).length;
+  // Utvikling: sum per år for selskaper som har regnskap for begge de to siste årene (samme utvalg begge år)
+  // Sammenligningsåret er det året flest selskaper har levert som siste regnskap (avvikende regnskapsår gir ellers
+  // et lite og skjevt utvalg for det nyeste året)
+  const siste = new Map<number, number>();
+  for (const s of liste) { const y = s.regnskap?.[0]?.aar; if (y) siste.set(y, (siste.get(y) || 0) + 1); }
+  const a1 = [...siste.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0];
+  const a0 = a1 ? a1 - 1 : undefined;
+  let vekst: number | null = null;
+  if (a1 && a0) {
+    let x1 = 0, x0 = 0;
+    for (const s of liste) { const k = valutakurs(s); const y1 = s.regnskap?.find((y) => y.aar === a1)?.omsetning, y0 = s.regnskap?.find((y) => y.aar === a0)?.omsetning; if (y1 != null && y0 != null && y0 > 0) { x1 += y1 * k; x0 += y0 * k; } }
+    vekst = x0 > 0 ? (x1 - x0) / x0 : null;
+  }
+  return { antall: n, omsetning: oms, ansatte: ans, medRegnskap, vekst, vekstAar: a1 && a0 ? [a0, a1] : undefined };
+}
+
+export async function GET(req: NextRequest) {
+  const q = req.nextUrl.searchParams;
+  const del = q.get('del') || 'oversikt';
+  const U = univers();
+
+  if (del === 'oversikt') {
+    const sektorer = HOVEDSEKTORER.map((h) => ({ id: h.id, navn: h.navn, ...sektorSum(U.liste.filter((s) => s.hoved.includes(h.id))) }));
+    return Response.json({ oppdatert: U.oppdatert, totalt: sektorSum(U.liste), sektorer });
+  }
+
+  const g = await grunnlag();
+
+  if (del === 'sektor') {
+    const h = HOVEDSEKTORER.find((x) => x.id === q.get('id'));
+    if (!h) return Response.json({ feil: 'Ukjent sektor' }, { status: 404 });
+    const liste = U.liste.filter((s) => s.hoved.includes(h.id));
+    const under = h.under.map((u) => ({ id: u, navn: SEKTORNAVN_RADAR[u] || u, ...sektorSum(liste.filter((s) => s.under.includes(u))) }));
+    const storste = liste.filter((s) => s.omsetningNok != null).sort((a, b) => b.omsetningNok! - a.omsetningNok!).slice(0, 15).map((s) => rad(s, g));
+    const flestAnsatte = [...liste].sort((a, b) => (b.ansatte || 0) - (a.ansatte || 0)).slice(0, 10).map((s) => rad(s, g));
+    const fylker = Object.entries(liste.reduce<Record<string, number>>((a, s) => { if (s.fylke) a[s.fylke] = (a[s.fylke] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    // Politiske rammevilkår: de viktigste signalene som treffer sektoren (ikke historiske referanser eller budsjettlinjer)
+    const signaler = g.data.aktuelle.filter((s) => hovedsektorerFor(s).includes(h.id)).map((s) => kortSignal(s, g.data.dokumenter[s.dok]))
+      .filter((s) => !s.hist && !s.budsjett && !s.metadata && g.radar.vurderinger[s.id]?.status !== 'irrelevant')
+      .sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, 12)
+      .map(({ id, tittel, dato, type, avsender, kategori, prosess, dokTittel, dokUrl, sted }) => ({ id, tittel, dato, type, avsender, kategori, prosess, dokTittel, dokUrl, side: sted.side }));
+    const antallSignaler = g.data.aktuelle.filter((s) => hovedsektorerFor(s).includes(h.id)).length;
+    return Response.json({ id: h.id, navn: h.navn, sum: sektorSum(liste), under, storste, flestAnsatte, fylker, signaler, antallSignaler, oppdatert: U.oppdatert });
+  }
+
+  if (del === 'selskaper') {
+    const sok = (q.get('q') || '').toLowerCase().trim();
+    const hoved = q.get('sektor') || '', under = q.get('under') || '', fylke = q.get('fylke') || '';
+    const str = q.get('storrelse') || '', oms = q.get('omsetning') || '', rel = q.get('relasjon') || '', eks = q.get('eksponering') || '', okonomi = q.get('okonomi') || '';
+    const sorter = q.get('sorter') || 'omsetning';
+    const side = Math.max(1, Number(q.get('side')) || 1), per = Math.min(100, Math.max(10, Number(q.get('per')) || 50));
+    let rader = U.liste.map((s) => rad(s, g));
+    if (sok) rader = rader.filter((r) => r.navn.toLowerCase().includes(sok) || r.orgnr.includes(sok));
+    if (hoved) rader = rader.filter((r) => r.hoved.includes(hoved));
+    if (under) rader = rader.filter((r) => r.under.includes(under));
+    if (fylke) rader = rader.filter((r) => r.fylke === fylke);
+    if (str) { const b = STR.find((x) => x[2] === str); if (b) rader = rader.filter((r) => r.ansatte != null && r.ansatte >= b[0] && r.ansatte <= b[1]); }
+    if (oms) { const b = OMS.find((x) => x[2] === oms); if (b) rader = rader.filter((r) => r.omsetning != null && r.omsetning >= b[0] && r.omsetning < b[1]); }
+    if (okonomi === 'overskudd') rader = rader.filter((r) => (r.driftsresultat ?? 0) > 0);
+    if (okonomi === 'underskudd') rader = rader.filter((r) => r.driftsresultat != null && r.driftsresultat < 0);
+    if (okonomi === 'uten') rader = rader.filter((r) => r.omsetning == null);
+    if (rel) rader = rader.filter((r) => (rel === 'relasjon' ? r.relasjon !== 'ingen' : r.relasjon === rel));
+    if (eks === 'signaler') rader = rader.filter((r) => r.signaler > 0);
+    if (eks === 'dokumentert') rader = rader.filter((r) => r.dokumentert > 0);
+    const cmp: Record<string, (a: typeof rader[number], b: typeof rader[number]) => number> = {
+      omsetning: (a, b) => (b.omsetning ?? -1) - (a.omsetning ?? -1),
+      ansatte: (a, b) => (b.ansatte ?? -1) - (a.ansatte ?? -1),
+      signaler: (a, b) => b.signaler - a.signaler || (b.omsetning ?? -1) - (a.omsetning ?? -1),
+      navn: (a, b) => a.navn.localeCompare(b.navn, 'nb'),
+    };
+    rader.sort(cmp[sorter] || cmp.omsetning);
+    const fylker = [...new Set(U.liste.map((s) => s.fylke).filter(Boolean))].sort() as string[];
+    return Response.json({
+      totalt: rader.length, side, per, rader: rader.slice((side - 1) * per, side * per),
+      valg: { sektorer: HOVEDSEKTORER.map((h) => ({ id: h.id, navn: h.navn, under: h.under.map((u) => ({ id: u, navn: SEKTORNAVN_RADAR[u] || u })) })), fylker, storrelser: STR.map((x) => x[2]), omsetning: OMS.map((x) => x[2]), relasjoner: REL_NAVN },
+    });
+  }
+
+  if (del === 'profil') {
+    const s = U.per.get(q.get('orgnr') || '');
+    if (!s) return Response.json({ feil: 'Fant ikke selskapet i markedsregisteret' }, { status: 404 });
+    const e = g.eks.get(s.orgnr);
+    const perId = new Map(g.data.aktuelle.map((x) => [x.id, x]));
+    const signaler = (e?.signaler || []).map(({ id, niva }) => {
+      const x = perId.get(id); if (!x) return null;
+      const k = kortSignal(x, g.data.dokumenter[x.dok]);
+      const kob = g.data.koblinger.get(id)?.liste.find((y) => y.orgnr === s.orgnr);
+      return { id, niva, grunn: kob?.grunn || [], tittel: k.tittel, dato: k.dato, type: k.type, avsender: k.avsender, kategori: k.kategori, prosess: k.prosess, dokTittel: k.dokTittel, dokUrl: k.dokUrl, side: k.sted.side, hist: !!k.hist, prioritet: k.prioritet.total };
+    }).filter(Boolean).sort((a, b) => String(b!.dato).localeCompare(String(a!.dato)));
+    const radarSel = g.data.selskaper.find((x) => x.orgnr === s.orgnr);
+    const muligheter = Object.entries(g.radar.muligheter).filter(([id]) => id.endsWith(`~${s.orgnr}`)).map(([id, m]) => ({ id, status: m.status, ansvarlig: finnTeam(m.ansvarlig || '')?.navn, dato: m.dato, ki: m.ki }));
+    return Response.json({
+      selskap: { ...s, ...rad(s, g), hovedNavn: s.hoved.map((h) => HOVEDNAVN[h] || h), underNavn: s.under.map((u) => SEKTORNAVN_RADAR[u] || u) },
+      rad: rad(s, g), signaler, muligheter, profil: radarSel?.profil || null, registre: radarSel?.registre || s.registre,
+    });
+  }
+
+  if (del === 'sammenlign') {
+    const ider = (q.get('orgnr') || '').split(',').filter((x) => /^\d{9}$/.test(x)).slice(0, 6);
+    return Response.json({ selskaper: ider.map((o) => U.per.get(o)).filter(Boolean).map((s) => ({ ...rad(s!, g), regnskap: s!.regnskap || [], konsernRegnskap: s!.konsernRegnskap || [] })) });
+  }
+
+  return Response.json({ feil: 'Ukjent del' }, { status: 400 });
+}

@@ -11,7 +11,8 @@ import { bygg, endreRadar, kortSignal, kundeoppfolging, lesRadar, muligheter } f
 import { hentBrreg, hentFinanstilsynet, SEKTORNAVN } from '@/lib/radar/selskaper';
 import { lagRapport, periode, type RapportArt } from '@/lib/radar/rapport';
 import { radarData } from '@/lib/radar/data';
-import { SEKTORER } from '@/lib/radar/sektorer';
+import { SEKTORER, HOVEDSEKTORER, POLITIKKOMRADER } from '@/lib/radar/sektorer';
+import { univers } from '@/lib/pa/univers';
 import { bransjerForNace, type MulighetStatus, type Profil, type Varsling, type Vurdering } from '@/lib/radar/typer';
 import maritimCfg from '@/config/maritim/selskaper.json';
 import kritiskCfg from '@/config/kritisk/selskaper.json';
@@ -82,19 +83,24 @@ export async function GET(req: NextRequest) {
   const signaler = utvalg.map((s) => {
     const k = koblinger.get(s.id);
     const { dagens: _d, nytt: _n, regel: _r, retning: _re, kiVurdering: _k, ...lett } = kortSignal(s, dokumenter[s.dok]); // detaljene hentes ved åpning
-    return { ...lett, utdrag: lett.utdrag.length > 420 ? `${lett.utdrag.slice(0, 420)}…` : lett.utdrag, vurdering: radar.vurderinger[s.id]?.status, koblinger: k ? { dokumentert: k.liste.filter((x) => x.niva === 'dokumentert').length, sannsynlig: k.liste.filter((x) => x.niva === 'sannsynlig').length, mulig: k.muligTotalt, kunder: meg ? k.liste.filter((x) => x.kunde).map((x) => x.navn).slice(0, 5) : [] } : undefined };
+    return { ...lett, utdrag: lett.utdrag.length > 420 ? `${lett.utdrag.slice(0, 420)}…` : lett.utdrag, vurdering: radar.vurderinger[s.id]?.status, koblinger: k ? { dokumentert: k.liste.filter((x) => x.niva === 'dokumentert').length, sannsynlig: k.liste.filter((x) => x.niva === 'sannsynlig').length, mulig: k.muligTotalt, kunder: meg ? k.liste.filter((x) => x.kunde && x.niva !== 'mulig').map((x) => x.navn).slice(0, 5) : [] } : undefined };
   });
   const dokStat = { analysert: 0, feilet: 0, venter: 0, iKo: 0 };
   for (const d of Object.values(dokumenter)) { if (d.status === 'analysert') dokStat.analysert++; else if (d.status === 'feilet') dokStat.feilet++; else if (d.status === 'venter') dokStat.venter++; else dokStat.iKo++; }
   const ikkeAnalysert = Object.entries(dokumenter).filter(([, d]) => d.status !== 'analysert').sort((a, b) => String(b[1].dato || '').localeCompare(String(a[1].dato || ''))).slice(0, 300)
     .map(([id, d]) => ({ id, tittel: d.tittel, kilde: d.kilde, dokType: d.dokType, dato: d.dato, url: d.url, status: d.status, grunn: d.grunn, forsok: d.forsok }));
   const pa = TEAMS.pa.map((p) => p.id);
+  // Logo og sektor for selskapene i salgsmuligheter og kundeoppfølging (fra markedsregisteret)
+  const U = univers();
+  const selskapInfo: Record<string, { logo?: string; hoved: string[] }> = {};
+  for (const o of new Set([...muligeListe.map((m) => m.orgnr), ...kundeListe.map((k) => k.orgnr)])) { const x = U.per.get(o); selskapInfo[o] = { logo: x?.logo, hoved: x?.hoved || [] }; }
   return Response.json({
+    selskapInfo,
     meg, oppdatert: logg[0]?.tid, kilder: Object.fromEntries(Object.entries(kilder).filter(([id]) => !id.startsWith('_'))), logg: logg.slice(0, 20), dokStat, ikkeAnalysert, totalt: aktuelle.length,
     signaler, muligheter: muligeListe.map((m) => ({ ...m, tilstand: radar.muligheter[m.id] || null, ansvarligKunde: meg ? m.ansvarligKunde : undefined })),
     kunder: kundeListe, varsling: meg ? radar.varsling[meg] || null : null, rapportLogg: meg ? radar.rapporter.slice(0, 30) : [],
     radgivere: ALLE_PERSONER.map((p) => ({ id: p.id, navn: p.navn, fullt: p.fullt, pa: pa.includes(p.id) })).sort((a, b) => Number(b.pa) - Number(a.pa) || a.fullt.localeCompare(b.fullt, 'nb')),
-    lagring: kunderAktivert(), sektorer: SEKTORER,
+    lagring: kunderAktivert(), sektorer: SEKTORER.filter((x) => !POLITIKKOMRADER.has(x.id)), hovedsektorer: HOVEDSEKTORER.map(({ id, navn }) => ({ id, navn })),
   });
 }
 
@@ -125,7 +131,7 @@ export async function POST(req: NextRequest) {
     const [sid, orgnr] = id.split('~');
     if (!radarData().perId.has(sid) || !ORGNR.test(orgnr || '')) return feil('Ugyldig mulighet');
     const status = (b.status as MulighetStatus) || undefined;
-    if (status && !['ny', 'lagret', 'avvist'].includes(status)) return feil('Ugyldig status');
+    if (status && !['ny', 'lagret', 'vurdert', 'avvist'].includes(status)) return feil('Ugyldig status');
     const ansvarlig = b.ansvarlig === '' ? '' : b.ansvarlig ? finnTeam(String(b.ansvarlig))?.id : undefined;
     if (b.ansvarlig && !ansvarlig) return feil('Ukjent rådgiver');
     await endreRadar((r) => {
@@ -139,6 +145,22 @@ export async function POST(req: NextRequest) {
       r.muligheter[id] = ny;
     });
     return Response.json({ ok: true });
+  }
+
+  if (h === 'kianalyse') {
+    // Kontekstuell vurdering på forespørsel. Endrer ikke status; rådgiveren avgjør selv.
+    const [sid, orgnr] = id.split('~');
+    const s = radarData().perId.get(sid);
+    if (!s || !ORGNR.test(orgnr || '')) return feil('Ugyldig mulighet');
+    const { kiTilgjengelig, vurderMulighet } = await import('@/lib/radar/kiMulighet');
+    if (!kiTilgjengelig()) return feil('KI-analyse er ikke slått på. Den krever at ANTHROPIC_API_KEY er lagt inn som miljøvariabel i Vercel.', 503);
+    const data = await bygg(await lesRadar());
+    const sel = data.selskaper.find((x) => x.orgnr === orgnr);
+    const k = data.koblinger.get(sid)?.liste.find((x) => x.orgnr === orgnr);
+    let ki;
+    try { ki = await vurderMulighet(s, data.dokumenter[s.dok], sel, k); } catch (e) { return feil(`KI-analysen feilet: ${(e as Error).message.slice(0, 200)}`, 502); }
+    await endreRadar((r) => { const før = r.muligheter[id]; r.muligheter[id] = { ...(før || { status: 'ny' as MulighetStatus, av: meg, dato: nå() }), ki }; });
+    return Response.json({ ok: true, ki });
   }
 
   if (h === 'overfor') {

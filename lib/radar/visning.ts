@@ -4,7 +4,8 @@ import { lesFil, endreFil } from '@/lib/overvaking/lager';
 import { radarData, justerMedTilbakemelding } from './data';
 import { alleSelskaper } from './selskaper';
 import { koblinger, lagIndeks } from './kobling';
-import { sektorerFor } from './sektorer';
+import { sektorerFor, hovedsektorerFor } from './sektorer';
+import { budsjett, historisk, kategori, lagTittel, prosess } from './kvalitet';
 import { tomRadar, type DokInfo, type Kobling, type RadarFil, type RadarSelskap, type Signal } from './typer';
 
 export const lesRadar = () => lesFil<RadarFil>('radar', tomRadar);
@@ -13,9 +14,9 @@ export const endreRadar = <R,>(f: (d: RadarFil) => R) => endreFil<RadarFil, R>('
 /** Signalet slik det sendes til nettleseren (uten lange felt som ikke trengs i listene) */
 export function kortSignal(s: Signal, d?: DokInfo) {
   return {
-    id: s.id, dok: s.dok, dato: s.dato, kilde: s.kilde, funnet: s.funnet, tittel: s.ki?.tittel || s.tittel, type: s.ki?.type || s.type, avsender: s.avsender,
+    id: s.id, dok: s.dok, dato: s.dato, kilde: s.kilde, funnet: s.funnet, tittel: lagTittel(s), hist: historisk(s) || undefined, budsjett: budsjett(s) || undefined, prosess: prosess(s), kategori: kategori({ prioritet: s.prioritet, historisk: historisk(s), budsjett: budsjett(s) }), type: s.ki?.type || s.type, avsender: s.avsender,
     utdrag: s.utdrag.length > 700 ? s.utdrag.slice(0, 700) + '…' : s.utdrag, sted: s.sted, endring: s.ki?.hvaEndres || (s.endring && s.endring.length >= 40 && /\p{L}{4,}\s+\p{L}{4,}/u.test(s.endring) ? s.endring : undefined), dagens: s.ki?.dagens ?? s.dagens, nytt: s.ki?.nytt ?? s.nytt,
-    retning: s.retning, dimensjoner: s.dimensjoner, sektorer: sektorerFor(s), bransjer: [...new Set([...s.bransjer, ...(s.ki?.bransjer || [])])],
+    retning: s.retning, dimensjoner: s.dimensjoner, sektorer: sektorerFor(s), hoved: hovedsektorerFor(s), bransjer: [...new Set([...s.bransjer, ...(s.ki?.bransjer || [])])],
     negert: s.ki ? s.ki.negert : s.negert, avvist: s.ki ? s.ki.avvist : s.avvist, forbehold: s.ki?.forbehold?.length ? s.ki.forbehold : s.forbehold,
     milepael: s.milepael, prioritet: s.prioritet, gjentakelse: s.gjentakelse, nyIVersjon: s.nyIVersjon, metadata: s.metadata, regel: s.regel,
     konsekvenser: s.ki?.dyp?.konsekvenser || s.ki?.konsekvenser, kiVurdering: s.ki?.vurdering, kiModell: s.ki ? (s.ki.dyp?.modell || s.ki.modell) : undefined,
@@ -51,8 +52,10 @@ export function muligheter(aktuelle: Signal[], per: Map<string, { liste: Kobling
   const ut: { id: string; signal: string; orgnr: string; navn: string; niva: Kobling['niva']; grunn: string[]; kunde: boolean; ansvarligKunde?: string; manuell?: boolean }[] = [];
   const sett = new Set<string>();
   for (const s of aktuelle) {
-    if (radar.vurderinger[s.id]?.status === 'irrelevant' || s.prioritet.total < 40 || s.prioritet.kommersiell < 8) continue;
+    if (radar.vurderinger[s.id]?.status === 'irrelevant' || s.prioritet.total < 45 || s.prioritet.kommersiell < 8) continue;
     if ((s.negert && !s.avvist) || s.gjentakelse?.art === 'gjentatt') continue;
+    // Omtale av eldre forslag og ordinære budsjettbevilgninger er ikke nye rådgivningsmuligheter
+    if (historisk(s) || budsjett(s)) continue;
     for (const k of per.get(s.id)?.liste || []) {
       if (k.niva === 'mulig' || k.kunde) continue;
       const id = `${s.id}~${k.orgnr}`; sett.add(id);
@@ -69,14 +72,15 @@ export function muligheter(aktuelle: Signal[], per: Map<string, { liste: Kobling
   return ut;
 }
 
-/** Kundeoppfølging: signaler som berører eksisterende kunder (alle koblingsnivåer, men bransjetreff bare på tydelige signaler) */
+/** Kundeoppfølging: signaler med dokumentert eller sannsynlig sammenheng til eksisterende kunder */
 export function kundeoppfolging(aktuelle: Signal[], per: Map<string, { liste: Kobling[] }>, radar: RadarFil) {
   const ut: { id: string; signal: string; orgnr: string; navn: string; niva: Kobling['niva']; grunn: string[]; ansvarlig?: string; sektorer: string[] }[] = [];
   for (const s of aktuelle) {
-    if (radar.vurderinger[s.id]?.status === 'irrelevant' || s.gjentakelse?.art === 'gjentatt') continue;
+    if (radar.vurderinger[s.id]?.status === 'irrelevant' || s.gjentakelse?.art === 'gjentatt' || historisk(s)) continue;
     for (const k of per.get(s.id)?.liste || []) {
-      if (!k.kunde) continue;
-      if (k.niva === 'mulig' && (s.prioritet.total < 65 || s.prioritet.kommersiell < 24 || s.bransjer.length > 2 || ['komitemerknad', 'opposisjon'].includes(s.type))) continue;
+      // Bare konkret og begrunnet sammenheng: kunden er nevnt, eller profilens regelverk, ordning eller lisens er nevnt.
+      // Bransjetilhørighet alene er ikke nok (det var dette som koblet f.eks. plan- og bygningsloven til legemiddelselskaper).
+      if (!k.kunde || k.niva === 'mulig') continue;
       ut.push({ id: `${s.id}~${k.orgnr}`, signal: s.id, orgnr: k.orgnr, navn: k.navn, niva: k.niva, grunn: k.grunn, ansvarlig: k.ansvarlig, sektorer: k.sektorer });
     }
   }

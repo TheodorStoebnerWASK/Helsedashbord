@@ -2186,3 +2186,34 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .rd-sektor-topp { line-height: 1.35; }
 .rd-sektorvalg { margin-bottom: var(--space-4); flex-wrap: wrap; }
 .rd-sektor-tittel { margin: var(--space-2) 0 var(--space-1); }
+
+/* ---------- WA Public Affairs › Marked og Overvåking ---------- */
+.rd-kat { display: inline-block; flex: 0 0 auto; font: var(--type-caption); font-size: 11.5px; padding: 1px 6px; border: 1px solid var(--kf); color: var(--kf); white-space: nowrap; }
+.rd-kat-raskt { background: var(--kf); color: #fff; }
+.rd-hovedsektor { color: var(--text-secondary); }
+.rd-prosesser { display: grid; gap: var(--space-4); }
+.rd-prosess h4 { margin: 0 0 var(--space-2); font: var(--type-label); text-transform: none; letter-spacing: 0; }
+.rd-prosess h4::first-letter { text-transform: uppercase; }
+.rd-enkel-tittel { text-align: left; font-weight: 600; }
+.rd-enkel > li { margin-bottom: var(--space-2); }
+.rd-enkel .rd-rad-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 2px; }
+.rd-rapportfelt { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
+.rd-rapportfelt dt { color: var(--text-secondary); font-weight: 600; }
+.rd-rapportfelt dd { margin: 0; }
+.rd-kundenotat { width: 100%; font: var(--type-body-sm); margin-top: var(--space-2); }
+.rd-enkel-rad { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--border-hairline); }
+.pa-marked .tall-k { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pa-marked .blokk { display: block; }
+.pa-marked .sidetittel { margin: 0 0 var(--space-2); }
+.pa-marked .tilbake { margin: 0 0 var(--space-2); }
+.pa-marked .sidevelger { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: var(--space-3); }
+.pa-marked .sok-forslag { list-style: none; padding: 0; margin: 0 0 var(--space-3); display: grid; gap: 4px; }
+.pa-profil .profil-topp { display: flex; gap: 14px; align-items: center; margin-bottom: var(--space-3); }
+.pa-profil .profil-topp .logo { width: 48px; height: 48px; object-fit: contain; background: #fff; }
+.pa-profil .fakta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.pa-profil .fakta dt { color: var(--text-secondary); }
+.pa-profil .fakta dd { margin: 0; }
+.salgskort-punkter > div { display: contents; }
+@media (max-width: 640px) {
+  .rd-rapportfelt, .pa-profil .fakta { grid-template-columns: 1fr; }
+}

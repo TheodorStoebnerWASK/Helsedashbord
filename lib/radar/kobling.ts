@@ -8,14 +8,19 @@ import { BRANSJENAVN } from './typer';
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const ordRx = (t: string) => new RegExp(`(?<![\\p{L}\\d])${esc(t.trim()).replace(/\s+/g, '\\s+')}(?![\\p{L}\\d])`, 'iu');
-const navnRx = (n: string) => {
-  const ren = n.replace(/\s*\((.*?)\)\s*/g, ' ').replace(/\b(AS|ASA|SA|NUF|AB|KS|DA|ANS)\b\.?/g, '').replace(/\s+/g, ' ').trim();
-  return ren.length >= 5 ? new RegExp(`(?<![\\p{L}\\d])${esc(ren).replace(/\s+/g, '\\s+')}(?![\\p{L}\\d])`, 'u') : null;
+const renNavn = (n: string) => n.replace(/\s*\((.*?)\)\s*/g, ' ').replace(/\b(AS|ASA|SA|NUF|AB|KS|DA|ANS)\b\.?/g, '').replace(/\s+/g, ' ').trim();
+/** «strengt»: ettords-navn fra markedsregisteret (kan være et etternavn eller stedsnavn) må stå med selskapsform, f.eks. «Bjelland AS» */
+const navnRx = (n: string, strengt = false) => {
+  const ren = renNavn(n);
+  if (ren.length < 5) return null;
+  const form = strengt && !/\s/.test(ren) ? '\\s+(?:AS|ASA|SA)' : '';
+  return new RegExp(`(?<![\\p{L}\\d])${esc(ren).replace(/\s+/g, '\\s+')}${form}(?![\\p{L}\\d])`, 'u');
 };
+const ORD = /[\p{L}\d]+/gu;
 const RANG: Record<KoblingNiva, number> = { dokumentert: 0, sannsynlig: 1, mulig: 2 };
 
 /** Forhåndskompilerte søkeuttrykk per selskap (gjenbrukes for alle signaler) */
-export interface Indeks { s: RadarSelskap; navn: RegExp | null; termer: { term: string; kilde: string; rx: RegExp }[] }
+export interface Indeks { s: RadarSelskap; navn: RegExp | null; forste: string; termer: { term: string; kilde: string; rx: RegExp }[] }
 export function lagIndeks(selskaper: RadarSelskap[]): Indeks[] {
   return selskaper.map((s) => {
     const p = s.profil;
@@ -24,25 +29,41 @@ export function lagIndeks(selskaper: RadarSelskap[]): Indeks[] {
     legg(p?.lover, 'lov i profilen'); legg(p?.ordninger, 'ordning i profilen'); legg(p?.konsesjoner, 'konsesjon i profilen'); legg(p?.begreper, 'overvåkingsbegrep i profilen'); legg(p?.myndigheter, 'myndighet i profilen');
     // Lisenstyper fra Finanstilsynet (uten «agent for …»-delen)
     legg([...new Set((p?.finanstilsynet?.lisenser || []).map((l) => l.replace(/\s*\(.*\)$/, '')))], 'lisens hos Finanstilsynet');
-    return { s, navn: navnRx(s.navn), termer };
+    const strengt = s.registre.length === 1 && s.registre[0] === 'Markedsregisteret' && ['AS', 'ASA'].includes(s.form || '');
+    return { s, navn: navnRx(s.navn, strengt), forste: (renNavn(s.navn).match(ORD)?.[0] || '').toLowerCase(), termer };
   });
 }
 
 const sitat = (t: string, rx: RegExp) => { const m = rx.exec(t); if (!m) return ''; const a = Math.max(0, m.index - 70), b = Math.min(t.length, m.index + m[0].length + 70); return (a ? '…' : '') + t.slice(a, b).trim() + (b < t.length ? '…' : ''); };
 
+// Navn i en oppramsing (typisk høringslisten: «Sivilombudet Fylkeskommunene Kommunene … Bane NOR SF Nye Veier AS»)
+// sier ingenting om at saken angår selskapet. Vinduet rundt treffet er da nesten bare ord med stor forbokstav.
+const iListe = (t: string, rx: RegExp) => {
+  const m = rx.exec(t); if (!m) return false;
+  const v = t.slice(Math.max(0, m.index - 90), Math.min(t.length, m.index + m[0].length + 90));
+  if (/høringsinstans|høringsliste|adresseliste|mottakere|instansene/i.test(t)) return true;
+  const ord = v.match(/[A-Za-zÆØÅæøå][\wÆØÅæøå-]*/g) || [];
+  if (ord.length < 8) return false;
+  const store = ord.filter((o) => /^[A-ZÆØÅ]/.test(o)).length;
+  return store / ord.length >= 0.6;
+};
+
 export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks[], { maksMulig = 25 } = {}): { liste: Kobling[]; muligTotalt: number } {
-  const tekst = `${sig.utdrag} ${sig.kontekst || ''}`;
   const bransjer = [...new Set([...(sig.bransjer || []), ...(sig.ki?.bransjer || [])])];
   const dokNevnt = new Map((dok?.nevnte || []).map((n) => [n.orgnr, n]));
   const ut: Kobling[] = [];
   let muligTotalt = 0;
-  for (const { s, navn, termer } of indeks) {
+  // Navnetesten er det dyre: bare selskaper der første ord i navnet finnes i setningen testes
+  const ord = new Set((sig.utdrag.toLowerCase().match(ORD) || []));
+  for (const { s, navn, forste, termer } of indeks) {
     const grunn: string[] = [];
     let niva: KoblingNiva | null = null;
-    if (sig.selskaper?.includes(s.orgnr) || tekst.includes(s.orgnr) || (navn && navn.test(tekst))) {
-      niva = 'dokumentert'; grunn.push(`Nevnt i kildeteksten: «${sitat(tekst, navn || new RegExp(s.orgnr)) || s.navn}»`);
+    // Dokumentert: selskapet er nevnt i selve signalsetningen. Navn i setningene rundt (typisk «X skriver i sitt
+    // innspill …») gir ingen kobling: koblingen skal bygge på det myndighetene selv skriver.
+    if (sig.utdrag.includes(s.orgnr) || (navn && ord.has(forste) && navn.test(sig.utdrag) && !iListe(sig.utdrag, navn))) {
+      niva = 'dokumentert'; grunn.push(`Nevnt i kildeteksten: «${sitat(sig.utdrag, navn || new RegExp(s.orgnr)) || s.navn}»`);
     }
-    for (const t of termer) if (t.rx.test(tekst)) { niva ??= 'sannsynlig'; grunn.push(`Signalet nevner «${t.term}» (${t.kilde})`); }
+    for (const t of termer) if (t.rx.test(sig.utdrag)) { niva ??= 'sannsynlig'; grunn.push(`Signalet nevner «${t.term}» (${t.kilde})`); }
     // At et selskap nevnes andre steder i dokumentet (typisk som høringsinstans) gir ingen kobling alene:
     // koblingen skal bygge på det myndighetene selv skriver, ikke på synspunktene til mulige kunder.
     const n = dokNevnt.get(s.orgnr);

@@ -10,6 +10,7 @@ import { lesKunder, kunderAktivert, type KundeSektor } from '@/lib/kundeLager';
 import { lesEkstra, type EkstraSektor } from '@/lib/markedEkstra';
 import type { KundeInfo, Selskap } from '@/lib/types';
 import { bransjerForNace, type Profil, type RadarSelskap } from './typer';
+import { univers } from '@/lib/pa/univers';
 
 type CfgSelskap = { id: string; navn: string; orgnr?: string; om?: string };
 type Tall = { selskaper: { id: string; orgnr?: string; bransje?: string; offisieltNavn?: string }[] };
@@ -32,6 +33,8 @@ function faste() {
     const t = new Map((tall as unknown as Tall).selskaper.map((x) => [x.id, x]));
     for (const s of (cfg as unknown as { selskaper: CfgSelskap[] }).selskaper) legg(s.orgnr, s.navn, navn, t.get(s.id)?.bransje, s.om);
   }
+  // Markedsregisteret i WA Public Affairs (bredt univers fra Brønnøysund). Bare navn og næring; ingen kundestatus.
+  for (const s of univers().liste) { legg(s.orgnr, s.navn, 'Markedsregisteret', s.nace ? `${s.nace} ${s.naceTekst || ''}`.trim() : undefined, s.formaal); const x = ut.get(s.orgnr); if (x) x.form = s.form; }
   return ut;
 }
 let FASTE: Map<string, RadarSelskap> | null = null;
