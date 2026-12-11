@@ -2175,3 +2175,14 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .rd-filter select, .rd-filter input:not([type="checkbox"]), .rd-handlinger select, .ov-knapper select { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: 6px 10px; font: var(--type-body-sm); font-size: 13px; color: var(--text-primary); border-radius: 0; max-width: 100%; }
 .rd-filter label { display: inline-flex; gap: 4px; align-items: center; color: var(--text-secondary); }
 .rd-handlinger textarea, .rd-profilfelt textarea { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: 6px 8px; border-radius: 0; }
+
+/* Sektorer i radaren */
+.rd-sektorer { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-3); }
+.rd-sektor { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: var(--space-3) var(--space-4); border: 1px solid var(--linje, #e4e1da); border-radius: 10px; background: var(--flate, #fff); cursor: pointer; font: inherit; color: inherit; }
+.rd-sektor:hover, .rd-sektor:focus-visible { border-color: var(--aksent, #2F86B8); }
+.rd-sektor-navn { font-weight: 600; }
+.rd-sektor-tall { font-size: 0.85rem; color: var(--dempet, #6f6b62); }
+.rd-sektor-tall b { color: var(--tekst, #1d1b16); }
+.rd-sektor-topp { line-height: 1.35; }
+.rd-sektorvalg { margin-bottom: var(--space-4); flex-wrap: wrap; }
+.rd-sektor-tittel { margin: var(--space-2) 0 var(--space-1); }

@@ -6,7 +6,6 @@ import { useData, Seksjon, Stat, Segment, PartiMerke } from '../../../felles';
 import { mndNavn } from '@/lib/analyse';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { useMalinger, partiId, POP } from '../malinger/felles';
-import { ForsideOvervaking } from '../overvaking/Forside';
 import { kalenderPa, KalType, KAL_NAVN, KalRadKompakt } from './Kalender';
 import {
   utvikling, UTVIKLING_NAVN, UTVIKLING_FLERTALL, ansvarlig, kildeNavn, apneHoringer, kortTittel, paGaTil, dagerSiden, type Utvikling,
@@ -44,7 +43,6 @@ export function PaSammendrag() {
         <Neste14 />
       </div>
 
-      <ForsideOvervaking />
     </div>
   );
 }

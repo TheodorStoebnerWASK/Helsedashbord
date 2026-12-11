@@ -3,6 +3,7 @@
 // Analysen (type, retning, dimensjoner, bransjer, prioritet) holdes adskilt fra det kilden faktisk sier.
 import { readFileSync } from 'node:fs';
 import { setninger, kortHash } from './tekst.mjs';
+import { eksternPart } from './ekstern.mjs';
 
 const ord = (s) => new RegExp(`(?<![\\p{L}\\d])(?:${s})`, 'iu');
 
@@ -139,6 +140,7 @@ const kutt = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n) > n
 /** Finner signaler i ett dokument. dok: { id, kilde, dokType, tittel, dato, url, avsender, avsenderType }. avsnitt: [{n, side?, kapittel, tekst, del?}] */
 export function finnSignaler(dok, avsnitt, { maks = 40 } = {}) {
   const funn = [];
+  if (dok.kilde === 'innspill') return funn; // eksterne innspill er ikke myndighetssignaler
   for (const a of avsnitt) {
     const ss = setninger(a.tekst);
     ss.forEach((s, si) => {
@@ -147,6 +149,8 @@ export function finnSignaler(dok, avsnitt, { maks = 40 } = {}) {
       let regel = null, treff = '';
       for (const r of REGLER) { const m = r.rx.exec(s); if (m) { regel = r; treff = m[0]; break; } }
       if (!regel) return;
+      // Bare myndighetenes egne signaler: setninger som gjengir høringsinstanser, organisasjoner eller selskaper hoppes over
+      if (eksternPart(s)) return;
       const retninger = RETNING.filter(([, rx]) => rx.test(l)).map(([id]) => id);
       const dims = DIMENSJONER.filter(([, , rx]) => rx.test(l)).map(([id]) => id);
       // En intensjon uten noe som endres og uten kommersiell dimensjon er bare politisk prosa

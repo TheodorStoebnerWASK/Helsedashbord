@@ -15,6 +15,7 @@ export interface RTilstand {
   totalt: number; signaler: RSignal[]; muligheter: RMulighet[]; kunder: RKunde[]; varsling: Varsling | null;
   rapportLogg: { id: string; art: string; periode: string; laget: string; av: string; mottakere: string[]; antall: number }[];
   radgivere: { id: string; navn: string; fullt: string; pa: boolean }[]; lagring: boolean;
+  sektorer: { id: string; navn: string; beskrivelse: string }[];
 }
 
 // ---------- Tilstand (hentes én gang og deles av underfanene) ----------
@@ -64,7 +65,7 @@ export function useRadarStart(side: string) {
 }
 
 // ---------- Små byggeklosser ----------
-export const navnPaa = (r: RTilstand | null, id?: string) => (id ? r?.radgivere.find((p) => p.id === id)?.navn || id : '');
+export const navnPaa = (r: RTilstand | null, id?: string) => (id === 'felles' ? 'WA Public Affairs' : id ? r?.radgivere.find((p) => p.id === id)?.navn || id : '');
 const TYPEFARGE: Record<SignalType, string> = { intensjon: '#2F86B8', utredning: '#7A4FB0', anbefaling: '#5C6BC0', opposisjon: '#B0601A', komitemerknad: '#6F6B62', horing: '#C77D1A', forslag: '#2E9E6E', vedtatt: '#1F7A4D', administrativ: '#8A877F', tidlig: '#A0522D', innspill: '#8A877F' };
 export function TypeMerke({ type }: { type: SignalType }) {
   return <span className="rd-type" style={{ borderColor: TYPEFARGE[type], color: TYPEFARGE[type] }}>{TYPENAVN[type] || type}</span>;
@@ -152,6 +153,7 @@ export function SignalDetalj({ id, r }: { id: string; r: RTilstand }) {
             {s.endring && <><dt>Hva som endres</dt><dd>{s.endring}</dd></>}
             {s.dimensjoner.length > 0 && <><dt>Kommersielle områder som kan berøres</dt><dd>{s.dimensjoner.map((x) => DIMNAVN[x] || x).join(', ')}</dd></>}
             {s.retning.length > 0 && <><dt>Retning</dt><dd>{s.retning.join(', ')}</dd></>}
+            {s.sektorer?.length ? <><dt>Sektorer (ord i kildeteksten)</dt><dd>{s.sektorer.map((x) => r.sektorer.find((y) => y.id === x)?.navn || x).join(', ')}</dd></> : null}
             {s.bransjer.length > 0 && <><dt>Bransjer som kan berøres</dt><dd>{s.bransjer.map((x) => BRANSJENAVN[x] || x).join(', ')}</dd></>}
             {s.konsekvenser?.length ? <><dt>Konsekvenser (KI)</dt><dd><ul className="rd-kons">{s.konsekvenser.map((k, i) => <li key={i} className={k.art}><b>{k.art === 'risiko' ? 'Risiko' : 'Mulighet'}:</b> {k.tekst}</li>)}</ul></dd></> : <><dt>Konsekvenser</dt><dd className="dempet">Ikke vurdert av KI. Rådgiver må vurdere konkrete konsekvenser.</dd></>}
             {s.radgivningsbehov && <><dt>Mulig rådgivningsbehov (KI)</dt><dd>{s.radgivningsbehov}</dd></>}
@@ -198,11 +200,10 @@ function kildevurdering(s: RSignal, d: Detalj['dok']) {
 
 function Vurder({ id, v, r, ferdig }: { id: string; v: SignalVurdering | null; r: RTilstand; ferdig: () => void }) {
   const [feil, setFeil] = useState('');
-  if (!r.meg) return <p className="dempet liten-tekst">Logg inn under Overvåkingssøk for å vurdere signalet.</p>;
   const sett = async (status: Vurdering | null) => { setFeil(''); try { await gjorRadar('vurder', { id, status }); ferdig(); } catch (e) { setFeil((e as Error).message); } };
   return (
     <div className="rd-vurder">
-      <span className="eyebrow">Din vurdering</span>
+      <span className="eyebrow">Vurdering</span>
       {(['relevant', 'usikker', 'irrelevant'] as Vurdering[]).map((x) => <button key={x} className={`chip${v?.status === x ? ' på' : ''}`} onClick={() => sett(v?.status === x ? null : x)}>{VURDNAVN[x]}</button>)}
       {v && <span className="dempet liten-tekst">Sist satt av {navnPaa(r, v.av)} {dato(v.dato)}</span>}
       {feil && <span className="advarsel liten-tekst">{feil}</span>}
@@ -231,12 +232,13 @@ export const MULIGHETNAVN: Record<MulighetTilstand['status'], string> = { ny: 'N
 
 /** Filtre som brukes i flere lister */
 export function useFilter() {
-  const [f, setF] = useState({ q: '', type: '', bransje: '', dimensjon: '', kilde: '', vurdering: 'skjul-irrelevante', gjentatt: false });
+  const [f, setF] = useState({ q: '', type: '', sektor: '', bransje: '', dimensjon: '', kilde: '', vurdering: 'skjul-irrelevante', gjentatt: false });
   return [f, (x: Partial<typeof f>) => setF({ ...f, ...x })] as const;
 }
 export function passerFilter(s: RSignal, f: ReturnType<typeof useFilter>[0]) {
   if (f.type && s.type !== f.type) return false;
   if (f.bransje && !s.bransjer.includes(f.bransje)) return false;
+  if (f.sektor && !s.sektorer?.includes(f.sektor)) return false;
   if (f.dimensjon && !s.dimensjoner.includes(f.dimensjon)) return false;
   if (f.kilde && s.kilde !== f.kilde) return false;
   if (f.vurdering === 'skjul-irrelevante' && s.vurdering === 'irrelevant') return false;
@@ -245,13 +247,14 @@ export function passerFilter(s: RSignal, f: ReturnType<typeof useFilter>[0]) {
   if (f.q) { const q = f.q.toLowerCase(); if (!`${s.tittel} ${s.utdrag} ${s.dokTittel} ${s.avsender}`.toLowerCase().includes(q)) return false; }
   return true;
 }
-export function Filterlinje({ f, sett, typer = true }: { f: ReturnType<typeof useFilter>[0]; sett: ReturnType<typeof useFilter>[1]; typer?: boolean }) {
+export function Filterlinje({ f, sett, typer = true, sektorer }: { f: ReturnType<typeof useFilter>[0]; sett: ReturnType<typeof useFilter>[1]; typer?: boolean; sektorer?: RTilstand['sektorer'] }) {
   return (
     <div className="rd-filter">
       <input value={f.q} onChange={(e) => sett({ q: e.target.value })} placeholder="Søk i signaler" aria-label="Søk i signaler" />
       {typer && <select value={f.type} onChange={(e) => sett({ type: e.target.value })} aria-label="Signaltype"><option value="">Alle signaltyper</option>{Object.entries(TYPENAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>}
       <select value={f.dimensjon} onChange={(e) => sett({ dimensjon: e.target.value })} aria-label="Fagområde"><option value="">Alle fagområder</option>{Object.entries(DIMNAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
-      <select value={f.bransje} onChange={(e) => sett({ bransje: e.target.value })} aria-label="Bransje"><option value="">Alle bransjer</option>{Object.entries(BRANSJENAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
+      {sektorer ? <select value={f.sektor} onChange={(e) => sett({ sektor: e.target.value })} aria-label="Sektor"><option value="">Alle sektorer</option>{sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
+        : null}
       <select value={f.kilde} onChange={(e) => sett({ kilde: e.target.value })} aria-label="Kilde"><option value="">Alle kilder</option>{Object.entries(KILDENAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
       <select value={f.vurdering} onChange={(e) => sett({ vurdering: e.target.value })} aria-label="Vurdering">
         <option value="skjul-irrelevante">Skjul ikke relevante</option><option value="">Alle vurderinger</option><option value="ikke">Ikke vurdert</option><option value="relevant">Relevante</option><option value="usikker">Usikre</option><option value="irrelevant">Ikke relevante</option>

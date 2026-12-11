@@ -1,5 +1,6 @@
-// Politisk radar (WA Public Affairs › Overvåking). GET gir signaler, salgsmuligheter, kundeoppfølging, rapporter og
-// kilderegister. POST lagrer rådgivernes vurderinger, muligheter, profiler og varslingsoppsett (krever personlig innlogging).
+// Politisk radar (WA Public Affairs › Sektorer). GET gir signaler, salgsmuligheter, kundeoppfølging, rapporter og
+// kilderegister. POST lagrer rådgivernes vurderinger, muligheter, profiler og rapportlogg. Radaren er felles og åpen for
+// alle som er logget inn i WA Public Affairs; personlig kode brukes bare til å vise hvem som gjorde hva, når den finnes.
 // Beskyttet av middleware (passordet til WA Public Affairs). Kunde- og profildata ligger i privat Blob.
 import type { NextRequest } from 'next/server';
 import { randomUUID } from 'node:crypto';
@@ -10,6 +11,7 @@ import { bygg, endreRadar, kortSignal, kundeoppfolging, lesRadar, muligheter } f
 import { hentBrreg, hentFinanstilsynet, SEKTORNAVN } from '@/lib/radar/selskaper';
 import { lagRapport, periode, type RapportArt } from '@/lib/radar/rapport';
 import { radarData } from '@/lib/radar/data';
+import { SEKTORER } from '@/lib/radar/sektorer';
 import { bransjerForNace, type MulighetStatus, type Profil, type Varsling, type Vurdering } from '@/lib/radar/typer';
 import maritimCfg from '@/config/maritim/selskaper.json';
 import kritiskCfg from '@/config/kritisk/selskaper.json';
@@ -22,9 +24,11 @@ const nå = () => new Date().toISOString();
 const tekst = (v: unknown, n = 400) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
 const liste = (v: unknown, n = 30) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(/[\n;,]+/) : []).map((x) => tekst(x, 160)).filter(Boolean).slice(0, n);
 const ORGNR = /^\d{9}$/;
+const FELLES = 'felles';
+const hvem = (id: string) => finnTeam(id)?.navn || 'WA Public Affairs';
 
 export async function GET(req: NextRequest) {
-  const meg = brukerFraCookie(req.cookies.get(COOKIE_BRUKER)?.value);
+  const meg = brukerFraCookie(req.cookies.get(COOKIE_BRUKER)?.value) || FELLES;
   const q = req.nextUrl.searchParams;
   const del = q.get('del') || 'alt';
   const radar = kunderAktivert() ? await lesRadar() : (await import('@/lib/radar/typer')).tomRadar();
@@ -65,7 +69,7 @@ export async function GET(req: NextRequest) {
 
   if (del === 'rapport') {
     const art = (['umiddelbar', 'daglig', 'ukentlig'].includes(q.get('art') || '') ? q.get('art') : 'ukentlig') as RapportArt;
-    const r = lagRapport(art, { dimensjon: q.get('dimensjon') || undefined, bransje: q.get('bransje') || undefined, radgiver: q.get('radgiver') || undefined, team: q.get('team') || undefined }, data, radar, { medKunder: !!meg });
+    const r = lagRapport(art, { sektor: q.get('sektor') || undefined, dimensjon: q.get('dimensjon') || undefined, bransje: q.get('bransje') || undefined, radgiver: q.get('radgiver') || undefined, team: q.get('team') || undefined }, data, radar, { medKunder: !!meg });
     return Response.json({ rapport: r, logg: radar.rapporter.slice(0, 60) });
   }
 
@@ -90,7 +94,7 @@ export async function GET(req: NextRequest) {
     signaler, muligheter: muligeListe.map((m) => ({ ...m, tilstand: radar.muligheter[m.id] || null, ansvarligKunde: meg ? m.ansvarligKunde : undefined })),
     kunder: kundeListe, varsling: meg ? radar.varsling[meg] || null : null, rapportLogg: meg ? radar.rapporter.slice(0, 30) : [],
     radgivere: ALLE_PERSONER.map((p) => ({ id: p.id, navn: p.navn, fullt: p.fullt, pa: pa.includes(p.id) })).sort((a, b) => Number(b.pa) - Number(a.pa) || a.fullt.localeCompare(b.fullt, 'nb')),
-    lagring: kunderAktivert(),
+    lagring: kunderAktivert(), sektorer: SEKTORER,
   });
 }
 
@@ -98,8 +102,7 @@ type CfgSelskap = { id: string; orgnr?: string };
 const cfgId = (liste: { selskaper: CfgSelskap[] }, orgnr: string) => liste.selskaper.find((s) => s.orgnr === orgnr)?.id;
 
 export async function POST(req: NextRequest) {
-  const meg = brukerFraCookie(req.cookies.get(COOKIE_BRUKER)?.value);
-  if (!meg) return feil('Logg inn med navnet og koden din (under Overvåkingssøk) for å lagre i radaren.', 401);
+  const meg = brukerFraCookie(req.cookies.get(COOKIE_BRUKER)?.value) || FELLES;
   if (!kunderAktivert()) return feil('Lagring er ikke satt opp (mangler Vercel Blob).', 503);
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return feil('Ugyldig forespørsel'); }
@@ -152,7 +155,7 @@ export async function POST(req: NextRequest) {
       : sel?.registre.some((r) => r.startsWith('WA Helse')) ? 'helse' : sel?.registre.some((r) => r.startsWith('WA Maritim')) ? 'maritim' : sel?.registre.some((r) => r.startsWith('WA Kritisk')) ? 'kritisk' : 'pa';
     const nøkkel = sektor === 'helse' || sektor === 'pa' ? orgnr : cfgId((sektor === 'maritim' ? maritimCfg : kritiskCfg) as unknown as { selskaper: CfgSelskap[] }, orgnr) || `egen-${orgnr}`;
     const tilstand = radar.muligheter[id];
-    const person = finnTeam(tilstand?.ansvarlig || meg);
+    const person = finnTeam(tilstand?.ansvarlig || meg); // felles: ingen ansvarlig settes automatisk
     const d = data.dokumenter[s.dok];
     const k = data.koblinger.get(sid)?.liste.find((x) => x.orgnr === orgnr);
     const notat = [`Fra politisk radar: ${s.ki?.tittel || s.tittel}.`, `Kilde: ${d?.tittel || s.dok}${s.sted.side ? `, s. ${s.sted.side}` : ''}${d?.url ? ` (${d.url})` : ''}.`, `Utdrag: «${s.utdrag.slice(0, 400)}»`,
@@ -164,8 +167,8 @@ export async function POST(req: NextRequest) {
       if (!x.ansvarlig && person) x.ansvarlig = person.navn;
       x.fase ??= 'aktuell';
       x.nesteSteg ||= `Vurder kontakt om: ${(s.ki?.tittel || s.tittel).slice(0, 140)}`;
-      x.notater = [...(x.notater || []), { id: randomUUID(), tekst: notat, av: finnTeam(meg)?.navn || meg, dato: nå() }];
-      x.endret = nå(); x.endretAv = finnTeam(meg)?.navn || meg;
+      x.notater = [...(x.notater || []), { id: randomUUID(), tekst: notat, av: hvem(meg), dato: nå() }];
+      x.endret = nå(); x.endretAv = hvem(meg);
       kunder[nøkkel] = x;
     }, sektor);
     await endreRadar((r) => {

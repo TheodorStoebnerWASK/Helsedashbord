@@ -1,13 +1,13 @@
 // Rapporter fra radaren: umiddelbare varsler, daglig oppsummering per område og ukesrapport.
 // Rapporten bygges på serveren for den innloggede rådgiveren. Kundeinformasjon tas bare med for innloggede brukere.
 import type { Kobling, RadarFil, Signal } from './typer';
-import { BRANSJENAVN } from './typer';
+import { sektorerFor, SEKTORNAVN_RADAR } from './sektorer';
 import { kortSignal, muligheter, kundeoppfolging, type KortSignal } from './visning';
 import { finnTeam } from '@/lib/team';
 import type { DokInfo } from './typer';
 
 export type RapportArt = 'umiddelbar' | 'daglig' | 'ukentlig';
-export interface RapportFilter { dimensjon?: string; bransje?: string; radgiver?: string; team?: string }
+export interface RapportFilter { dimensjon?: string; bransje?: string; sektor?: string; radgiver?: string; team?: string }
 
 const dag = (d: Date) => d.toISOString().slice(0, 10);
 /** Perioden rapporten gjelder: i dag, i går (daglig) eller siste sju dager (ukentlig) */
@@ -20,7 +20,7 @@ export function periode(art: RapportArt, nå = new Date()) {
 export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktuelle: Signal[]; dokumenter: Record<string, DokInfo>; koblinger: Map<string, { liste: Kobling[]; muligTotalt: number }> }, radar: RadarFil, { medKunder }: { medKunder: boolean }) {
   const p = periode(art);
   const radgiver = filter.radgiver ? finnTeam(filter.radgiver) : undefined;
-  const passer = (s: Signal) => (!filter.dimensjon || s.dimensjoner.includes(filter.dimensjon)) && (!filter.bransje || s.bransjer.includes(filter.bransje) || s.ki?.bransjer?.includes(filter.bransje));
+  const passer = (s: Signal) => (!filter.sektor || sektorerFor(s).includes(filter.sektor)) && (!filter.dimensjon || s.dimensjoner.includes(filter.dimensjon)) && (!filter.bransje || s.bransjer.includes(filter.bransje) || s.ki?.bransjer?.includes(filter.bransje));
   const når = (s: Signal) => s.dato?.slice(0, 10) || s.funnet;
   const iPerioden = data.aktuelle.filter((s) => når(s) >= p.fra && når(s) <= p.til && passer(s) && radar.vurderinger[s.id]?.status !== 'irrelevant' && s.gjentakelse?.art !== 'gjentatt');
   const kort = (s: Signal) => kortSignal(s, data.dokumenter[s.dok]);
@@ -46,9 +46,9 @@ export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktue
   const milepælListe = milepaler.filter((s) => { const n = `${s.dok}|${s.milepael!.dato}`; if (settM.has(n)) return false; settM.add(n); return true; }).slice(0, 15).map(kort);
   // Kjente intensjoner som er ført videre i nye dokumenter (bevegelse i saker vi kjenner)
   const videreført = iPerioden.filter((s) => s.gjentakelse?.art === 'videreført' && s.prioritet.total >= 40).slice(0, 10).map(kort);
-  // Daglig: gruppert per bransje (område)
+  // Daglig: gruppert per sektor
   const perOmrade: Record<string, KortSignal[]> = {};
-  if (art === 'daglig') for (const s of viktigste) for (const b of (s.bransjer.length ? s.bransjer : ['annet'])) (perOmrade[BRANSJENAVN[b] || 'Øvrige'] ||= []).push(kort(s));
+  if (art === 'daglig') for (const s of viktigste) for (const b of (sektorerFor(s).length ? sektorerFor(s) : ['annet'])) (perOmrade[SEKTORNAVN_RADAR[b] || 'Øvrige'] ||= []).push(kort(s));
   return { art, periode: p, filter, laget: new Date().toISOString(), antallSignaler: iPerioden.length, viktigste: viktigste.map(kort), muligheter: nyeMuligheter, kunder, milepaler: milepælListe, videreført, perOmrade };
 }
 export type Rapport = ReturnType<typeof lagRapport>;

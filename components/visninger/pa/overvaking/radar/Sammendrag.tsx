@@ -1,9 +1,10 @@
 'use client';
-// Overvåking › Sammendrag: de viktigste nye signalene, nye salgsmuligheter, oppdateringer for kunder og kommende milepæler.
+// Sektorer › Sammendrag: alle sektorene, de viktigste nye signalene, nye salgsmuligheter, oppdateringer for kunder og kommende milepæler.
 import { useState } from 'react';
 import { Seksjon, Stat } from '../../../../felles';
 import { MedRadar, SignalRad, tilRadar, Prioritet, TypeMerke, milepaelTekst, type RTilstand } from './felles';
 import { dato, dagerTil } from '../felles';
+import { SektorRutenett } from './Sektorer';
 
 export function RadarSammendrag() {
   return <MedRadar>{(r) => <Innhold r={r} />}</MedRadar>;
@@ -40,9 +41,13 @@ function Innhold({ r }: { r: RTilstand }) {
       <div className="stats">
         <Stat tall={nye.length} etikett="nye signaler siste 7 dager" hint={`${r.totalt} signaler i radaren totalt`} onClick={() => tilRadar('ovsignaler')} />
         <Stat tall={nyeMuligheter.length} etikett="åpne salgsmuligheter" hint={`Fra ${perSignal.length} signaler, dokumenterte og sannsynlige koblinger`} onClick={() => tilRadar('ovmuligheter')} />
-        <Stat tall={r.meg ? kunder.size : '–'} etikett="kunder berørt" hint={r.meg ? 'Signaler som berører eksisterende kunder' : 'Logg inn for å se kunder'} onClick={() => tilRadar('ovkunder')} />
+        <Stat tall={kunder.size} etikett="kunder berørt" hint="Signaler som berører eksisterende kunder" onClick={() => tilRadar('ovkunder')} />
         <Stat tall={r.dokStat.analysert} etikett="dokumenter analysert" hint={`${r.dokStat.iKo + r.dokStat.venter} i kø, ${r.dokStat.feilet} feilet`} onClick={() => tilRadar('ovkilder')} />
       </div>
+
+      <Seksjon tittel="Sektorer" hoyre={<button className="lenkeknapp" onClick={() => tilRadar('ovsektor')}>Åpne sektorene</button>}>
+        <SektorRutenett r={r} />
+      </Seksjon>
 
       <div className="ov-to">
         <Seksjon tittel="Viktigste nye signaler" hoyre={<button className="lenkeknapp" onClick={() => tilRadar('ovsignaler')}>Alle signaler</button>}>
@@ -58,7 +63,7 @@ function Innhold({ r }: { r: RTilstand }) {
             )}
           </Seksjon>
           <Seksjon tittel="Oppdateringer for kunder" hoyre={<button className="lenkeknapp" onClick={() => tilRadar('ovkunder')}>Kundeoppfølging</button>}>
-            {!r.meg ? <p className="tomt">Logg inn under Overvåkingssøk for å se kundene.</p> : kundeListe.length === 0 ? <p className="tomt">Ingen signaler som berører kundene.</p> : (
+            {kundeListe.length === 0 ? <p className="tomt">Ingen signaler som berører kundene.</p> : (
               <ul className="ov-sakliste">{kundeListe.map(([orgnr, k]) => <li key={orgnr}><button className="ov-sak-tittel" onClick={() => tilRadar('ovkunder', { orgnr })}>{k.navn}</button><span className="liten-tekst dempet">{k.antall} signal{k.antall === 1 ? '' : 'er'}{k.ansvarlig ? ` · ${k.ansvarlig}` : ''} · {perId.get(k.signal)?.tittel.slice(0, 90)}</span></li>)}</ul>
             )}
           </Seksjon>

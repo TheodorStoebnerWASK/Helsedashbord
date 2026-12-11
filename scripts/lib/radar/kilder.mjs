@@ -146,6 +146,7 @@ export function horinger(arkiv, depNavn, { dager = 120 } = {}) {
 
 // ── eInnsyn: tidlige signaler fra departementenes journaler ──────────────────
 const PROSESSORD = /utkast til|høringsnotat|høringsbrev|departementsforeleggelse|lovforslag|forslag til (?:endring|ny)|endringer i|utredning|evaluering|oppdrag|mandat|utvalg|ekspertgruppe|arbeidsgruppe|gjennomgang|regelverksendring|forskriftsendring/i;
+export const EKSTERNT = /høringssvar|høringsinnspill|høringsuttalelse|høyringssvar|høyringsfråsegn|^(?:innspill|innspel|henvendelse|brev fra|søknad|klage|bekymringsmelding)\b|innspill (?:fra|til)/i;
 export async function einnsyn({ sokeord, dager = 45, enheter = new Map(), logg = console.log }) {
   const grense = new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);
   const ut = new Map();
@@ -157,8 +158,10 @@ export async function einnsyn({ sokeord, dager = 45, enheter = new Map(), logg =
       if (x.entity !== 'Journalpost' || !x.offentligTittel || /\*{3}/.test(x.offentligTittel)) continue;
       const dato = x.journaldato || x.publisertDato?.slice(0, 10);
       if (!dato || dato < grense || !PROSESSORD.test(x.offentligTittel)) continue;
+      // Bare myndighetenes egne saksdokumenter: høringssvar og innspill fra eksterne parter er ikke signaler
+      if (EKSTERNT.test(x.offentligTittel)) continue;
       // Samme sak i mange journalposter (foreleggelser, svar) samles til ett signal per tittel og enhet
-      const n = x.offentligTittel.toLowerCase().replace(/^(svar på|spørsmål til|kommentarer til|innspill til)\s+/, '').replace(/\s+/g, ' ').slice(0, 90);
+      const n = x.offentligTittel.toLowerCase().replace(/^(svar på|spørsmål til|kommentarer til)\s+/, '').replace(/\s+/g, ' ').slice(0, 90);
       const nøkkel = `${n}`;
       const før = ut.get(nøkkel);
       if (før) { før.antall++; if (dato < før.dato) før.dato = dato; før.enheter.add(x.journalenhet); continue; }

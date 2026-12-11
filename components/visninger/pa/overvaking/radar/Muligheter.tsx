@@ -1,5 +1,5 @@
 'use client';
-// Overvåking › Salgsmuligheter (med Kundeoppfølging og Selskapsprofiler). Muligheter bygger på dokumenterte eller
+// Sektorer › Salgsmuligheter (med Kundeoppfølging og Selskapsprofiler). Muligheter bygger på dokumenterte eller
 // sannsynlige koblinger mellom et signal og et selskap. Ingen kontakt tas automatisk; overføring legger selskapet
 // inn i Kunder og salg som prospekt med begrunnelse og kilde.
 import { useEffect, useState } from 'react';
@@ -24,18 +24,20 @@ function Muligheter({ r }: { r: RTilstand }) {
   const [status, setStatus] = useState<'apne' | 'lagret' | 'avvist' | 'overfort' | 'alle'>('apne');
   const [ansvarlig, setAnsvarlig] = useState('');
   const [niva, setNiva] = useState('');
+  const [sektorValg, setSektorValg] = useState('');
   const [aapen, setAapen] = useState<string | null>(null);
-  useEffect(() => { if (start?.id) setAapen(start.id); }, [start]);
+  useEffect(() => { if (start?.id) setAapen(start.id); if (start?.sektor) setSektorValg(start.sektor); }, [start]);
   const perId = new Map(r.signaler.map((s) => [s.id, s]));
   const st = (m: RMulighet) => m.tilstand?.status || 'ny';
   const liste = r.muligheter.filter((m) => (status === 'alle' || (status === 'apne' ? ['ny', 'lagret'].includes(st(m)) : st(m) === status))
-    && (!ansvarlig || (ansvarlig === 'uten' ? !m.tilstand?.ansvarlig : m.tilstand?.ansvarlig === ansvarlig)) && (!niva || m.niva === niva))
+    && (!ansvarlig || (ansvarlig === 'uten' ? !m.tilstand?.ansvarlig : m.tilstand?.ansvarlig === ansvarlig)) && (!niva || m.niva === niva) && (!sektorValg || !!perId.get(m.signal)?.sektorer?.includes(sektorValg)))
     .sort((a, b) => Number(b.id === aapen) - Number(a.id === aapen) || (perId.get(b.signal)?.prioritet.total || 0) - (perId.get(a.signal)?.prioritet.total || 0));
   const tell = (x: string) => r.muligheter.filter((m) => (x === 'apne' ? ['ny', 'lagret'].includes(st(m)) : st(m) === x)).length;
   return (
     <div className="ov rd">
       <Seksjon tittel="Salgsmuligheter" hoyre={<Segment etikett="Status" verdi={status} sett={setStatus} valg={[{ id: 'apne', navn: `Åpne (${tell('apne')})` }, { id: 'lagret', navn: `Lagret (${tell('lagret')})` }, { id: 'overfort', navn: `Overført (${tell('overfort')})` }, { id: 'avvist', navn: `Avvist (${tell('avvist')})` }, { id: 'alle', navn: 'Alle' }]} />}>
         <div className="rd-filter">
+          <select value={sektorValg} onChange={(e) => setSektorValg(e.target.value)} aria-label="Sektor"><option value="">Alle sektorer</option>{r.sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
           <select value={ansvarlig} onChange={(e) => setAnsvarlig(e.target.value)} aria-label="Ansvarlig rådgiver"><option value="">Alle rådgivere</option><option value="uten">Uten ansvarlig</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
           <select value={niva} onChange={(e) => setNiva(e.target.value)} aria-label="Kobling"><option value="">Alle koblinger</option><option value="dokumentert">Dokumentert</option><option value="sannsynlig">Sannsynlig</option><option value="mulig">Mulig (lagt til manuelt)</option></select>
         </div>
@@ -99,7 +101,7 @@ function MulighetRad({ m, s, r, aapen, sett }: { m: RMulighet; s?: RSignal; r: R
               {feil && <p className="advarsel liten-tekst">{feil}</p>}
               {t?.historikk?.length ? <p className="dempet liten-tekst">Historikk: {t.historikk.map((h) => `${MULIGHETNAVN[h.status]} (${navnPaa(r, h.av)}, ${dato(h.dato)})`).join(' → ')} → {MULIGHETNAVN[t.status]} ({navnPaa(r, t.av)}, {dato(t.dato)})</p> : null}
             </div>
-          ) : <p className="dempet liten-tekst">Logg inn under Overvåkingssøk for å tildele, lagre, avvise eller overføre.</p>}
+          ) : null}
           {s && <details className="liten-tekst"><summary>Hele signalet</summary><SignalDetalj id={s.id} r={r} /></details>}
         </div>
       )}
@@ -115,8 +117,7 @@ function Kunder({ r }: { r: RTilstand }) {
   const [valgt, setValgt] = useState<string | null>(null);
   const [aapen, setAapen] = useState<string | null>(null);
   useEffect(() => { if (start?.orgnr) setValgt(start.orgnr); }, [start]);
-  if (!r.meg) return <p className="tomt">Logg inn med navnet og koden din under Overvåkingssøk for å se signaler som berører kundene.</p>;
-  const perId = new Map(r.signaler.map((s) => [s.id, s]));
+    const perId = new Map(r.signaler.map((s) => [s.id, s]));
   const grupper = new Map<string, { navn: string; ansvarlig?: string; sektorer: string[]; rader: typeof r.kunder }>();
   for (const k of r.kunder) {
     if (ansvarlig && !(k.ansvarlig || '').toLowerCase().startsWith(ansvarlig.toLowerCase())) continue;
@@ -244,7 +245,7 @@ function ProfilDetalj({ orgnr, r }: { orgnr: string; r: RTilstand }) {
           {p?.endret && <p className="dempet liten-tekst">Sist endret {dato(p.endret)}{p.endretAv ? ` av ${navnPaa(r, p.endretAv)}` : ''}.</p>}
           {feil && <p className="advarsel liten-tekst">{feil}</p>}
         </>
-      ) : <p className="dempet liten-tekst">Logg inn under Overvåkingssøk for å redigere profilen.</p>}
+      ) : null}
       <h4>Signaler med dokumentert eller sannsynlig kobling ({d.signaler.length})</h4>
       {d.signaler.length === 0 ? <p className="tomt">Ingen. {d.bransjeSignaler ? `${d.bransjeSignaler} signaler treffer bare på bransje.` : ''}</p> : (
         <ul className="rd-enkel">{d.signaler.map((x) => <li key={x.id}><Prioritet p={x.prioritet} /> <TypeMerke type={x.type} /> {x.tittel} <span className="dempet liten-tekst">· {x.kobling?.grunn[0]}</span></li>)}</ul>

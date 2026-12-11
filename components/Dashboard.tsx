@@ -65,15 +65,11 @@ import { Velgerne } from './visninger/pa/velgere/Seksjoner';
 import { Departementer } from './visninger/pa/Departementer';
 import { LokaltFilter } from './visninger/pa/stortinget/felles';
 import { PaSammendrag } from './visninger/pa/oversikt/Sammendrag';
-import { MinOvervaking } from './visninger/pa/overvaking/MinOvervaking';
-import { SakerJegFolger } from './visninger/pa/overvaking/Saker';
-import { LagredeSok } from './visninger/pa/overvaking/LagredeSok';
-import { FellesOvervaking } from './visninger/pa/overvaking/FellesOvervaking';
-import { Varsler } from './visninger/pa/overvaking/felles';
 import { RadarSammendrag } from './visninger/pa/overvaking/radar/Sammendrag';
+import { SektorSide } from './visninger/pa/overvaking/radar/Sektorer';
 import { PolitiskeSignaler } from './visninger/pa/overvaking/radar/Signaler';
 import { RadarMuligheter, Kundeoppfolging, Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
-import { RadarRapporter, RadarVarsling, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
+import { RadarRapporter, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
 import { PaKalender } from './visninger/pa/oversikt/Kalender';
 import { PaOmrader } from './visninger/pa/oversikt/Omrader';
 import { PaEndringer } from './visninger/pa/oversikt/Endringer';
@@ -190,13 +186,12 @@ const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { i
 // WA Public Affairs: hele norsk politikk, uten kunder og marked
 const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
-  { id: 'overvak', navn: 'Overvåking', under: [
+  { id: 'overvak', navn: 'Sektorer', under: [
     { id: 'ovsammendrag', navn: 'Sammendrag' },
-    { id: 'ovsignaler', navn: 'Politiske signaler' },
+    { id: 'ovsektor', navn: 'Sektorer' },
+    { id: 'ovsignaler', navn: 'Alle signaler' },
     { id: 'ovmuligheter', navn: 'Salgsmuligheter', deler: [{ id: 'ovmuligheter', navn: 'Salgsmuligheter' }, { id: 'ovkunder', navn: 'Kundeoppfølging' }, { id: 'ovselskaper', navn: 'Selskapsprofiler' }] },
-    { id: 'ovsaker', navn: 'Saker vi følger' },
-    { id: 'ovmin', navn: 'Overvåkingssøk', deler: [{ id: 'ovmin', navn: 'Min overvåking' }, { id: 'ovsok', navn: 'Lagrede søk' }, { id: 'ovfelles', navn: 'Felles overvåking' }] },
-    { id: 'ovrapporter', navn: 'Rapporter', deler: [{ id: 'ovrapporter', navn: 'Rapporter' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
+    { id: 'ovrapporter', navn: 'Rapporter', deler: [{ id: 'ovrapporter', navn: 'Rapporter' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [
@@ -602,7 +597,6 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <GlobalSok sider={SIDER} gaTil={(id) => byttFane(id as Visning)} />
             <div className="topp-hoyre">
               {sektor !== 'pa' && <Snarveier />}
-              {sektor === 'pa' && <Varsler />}
               <SamlingKnapp />
               <button className="knapp knapp--naken" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
             </div>
@@ -773,17 +767,13 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {(hoved === 'marked' && ['beslutning', 'bestilling', 'metode', 'ema', 'blaresept'].includes(aktivUnder)) && <Access visning={aktivUnder as AccessVisning} gaTil={byttFane} />}
           {sektor === 'helse' && hoved === 'marked' && ['selskaper', 'sammenlign', 'kommer', 'pipeline'].includes(aktivUnder) && <Marked visning={aktivUnder as 'selskaper' | 'sammenlign' | 'kommer' | 'pipeline'} />}
           {vis('nyheter') && (sektor === 'pa' ? <PaNyheter /> : <Nyheter />)}
-          {vis('ovmin') && <MinOvervaking />}
-          {vis('ovsaker') && <SakerJegFolger />}
-          {vis('ovsok') && <LagredeSok />}
-          {vis('ovfelles') && <FellesOvervaking />}
           {vis('ovsammendrag') && <RadarSammendrag />}
+          {vis('ovsektor') && <SektorSide />}
           {vis('ovsignaler') && <PolitiskeSignaler />}
           {vis('ovmuligheter') && <RadarMuligheter />}
           {vis('ovkunder') && <Kundeoppfolging />}
           {vis('ovselskaper') && <Selskapsprofiler />}
           {vis('ovrapporter') && <RadarRapporter />}
-          {vis('ovvarsling') && <RadarVarsling />}
           {vis('ovkilder') && <RadarKilder />}
           {vis('kundeoversikt') && <SektorAktuelt />}
           {vis('regulatorisk') && <KundeOversikt utenMoter />}

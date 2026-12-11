@@ -1,7 +1,7 @@
 // Kobler signaler til selskaper. Tre nivåer, og hver kobling må begrunnes:
 //  - dokumentert: selskapet nevnes ved navn eller org.nr. i signalteksten
 //  - sannsynlig: selskapets dokumenterte eksponering (lov, ordning, konsesjon, begrep i profilen, eller lisens hos
-//    Finanstilsynet) nevnes i signalet, eller selskapet nevnes et annet sted i samme dokument
+//    Finanstilsynet) nevnes i signalet
 //  - mulig: bare bransjetilhørighet (NACE) treffer signalets bransje. Skal vurderes av en rådgiver.
 import type { DokInfo, Kobling, KoblingNiva, RadarSelskap, Signal } from './typer';
 import { BRANSJENAVN } from './typer';
@@ -43,13 +43,10 @@ export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks[
       niva = 'dokumentert'; grunn.push(`Nevnt i kildeteksten: «${sitat(tekst, navn || new RegExp(s.orgnr)) || s.navn}»`);
     }
     for (const t of termer) if (t.rx.test(tekst)) { niva ??= 'sannsynlig'; grunn.push(`Signalet nevner «${t.term}» (${t.kilde})`); }
-    // Nevnt i samme kapittel eller på nabosiden gir sannsynlig kobling; ellers i dokumentet er for svakt alene
+    // At et selskap nevnes andre steder i dokumentet (typisk som høringsinstans) gir ingen kobling alene:
+    // koblingen skal bygge på det myndighetene selv skriver, ikke på synspunktene til mulige kunder.
     const n = dokNevnt.get(s.orgnr);
-    if (n && niva !== 'dokumentert') {
-      const nær = n.n != null && sig.sted.avsnitt != null ? Math.abs(n.n - sig.sted.avsnitt) <= 2 : !!(n.side && sig.sted.side && n.side === sig.sted.side);
-      if (nær) { niva ??= 'sannsynlig'; grunn.push(`Nevnt i nærheten av signalet${n.side ? ` (s. ${n.side})` : ''}: «${n.utdrag.slice(0, 200)}»`); }
-      else if (niva) grunn.push(`Nevnt også et annet sted i dokumentet${n.side ? ` (s. ${n.side})` : ''}`);
-    }
+    if (n && niva) grunn.push(`Nevnt også et annet sted i dokumentet${n.side ? ` (s. ${n.side})` : ''}`);
     const felles = bransjer.filter((b) => s.bransjer.includes(b));
     if (felles.length) {
       const nace = s.naceTekst[0] ? ` (${s.naceTekst[0]})` : s.profil?.bransjer?.length ? ' (satt manuelt i profilen)' : '';

@@ -12,6 +12,8 @@ import { finnSignaler, prioriter, merkGjentakelser, kjerne, DIMENSJONER, BRANSJE
 import { kortHash } from './lib/radar/tekst.mjs';
 import { kiAnalyse } from './lib/radar/ki.mjs';
 import { nevnteSelskaper, selskaperISignal } from './lib/radar/selskapsnavn.mjs';
+import { eksternPart } from './lib/radar/ekstern.mjs';
+import { EKSTERNT } from './lib/radar/kilder.mjs';
 
 const ROT = new URL('..', import.meta.url).pathname;
 const MAPPE = ROT + 'data/pa/radar/';
@@ -35,13 +37,18 @@ const kjøringer = await lesJson(MAPPE + 'logg.json', []);
 
 // Alle lagrede signaler (delt per måned for å holde endringene i git små)
 const signaler = new Map();
+let fjernetEksterne = 0;
 for (const f of existsSync(MAPPE + 'signaler') ? await readdir(MAPPE + 'signaler') : []) {
   if (!f.endsWith('.json')) continue;
-  for (const s of JSON.parse(await readFile(MAPPE + 'signaler/' + f, 'utf8'))) signaler.set(s.id, s);
+  for (const s of JSON.parse(await readFile(MAPPE + 'signaler/' + f, 'utf8'))) {
+    // Bare myndighetenes egne signaler: eldre signaler som gjengir høringsinstanser eller eksterne parter fjernes
+    if (s.type === 'innspill' || eksternPart(s.utdrag) || (s.kilde === 'einnsyn' && EKSTERNT.test(s.utdrag))) { fjernetEksterne++; continue; }
+    signaler.set(s.id, s);
+  }
 }
 const perDok = new Map();
 for (const s of signaler.values()) { if (!perDok.has(s.dok)) perDok.set(s.dok, []); perDok.get(s.dok).push(s.id); }
-logg(`Radar: ${Object.keys(dokumenter).length} dokumenter og ${signaler.size} signaler fra før`);
+logg(`Radar: ${Object.keys(dokumenter).length} dokumenter og ${signaler.size} signaler fra før${fjernetEksterne ? ` (${fjernetEksterne} signaler fra eksterne parter fjernet)` : ''}`);
 
 // ── 1. Kandidater fra hver kilde ─────────────────────────────────────────────
 const dash = await lesJson(ROT + 'data/pa/dashboard.json', { elementer: [] });

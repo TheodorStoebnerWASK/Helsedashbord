@@ -1,5 +1,5 @@
 'use client';
-// Overvåking › Rapporter: ukesrapport, daglig oppsummering og umiddelbare varsler, med filtre og PDF (utskrift).
+// Sektorer › Rapporter: ukesrapport, daglig oppsummering og umiddelbare varsler, med filtre og PDF (utskrift).
 // I tillegg varslingsoppsett per rådgiver og kilderegisteret (kilder, kjøringer og dokumenter som ikke er analysert).
 import { useEffect, useState } from 'react';
 import { Seksjon, Segment } from '../../../../felles';
@@ -23,7 +23,7 @@ type Art = keyof typeof ARTNAVN;
 
 function Rapporter({ r }: { r: RTilstand }) {
   const [art, setArt] = useState<Art>('ukentlig');
-  const [f, setF] = useState({ dimensjon: '', bransje: '', radgiver: '', team: '' });
+  const [f, setF] = useState({ sektor: '', dimensjon: '', radgiver: '', team: '' });
   const [d, setD] = useState<{ rapport: Rapport; logg: RTilstand['rapportLogg'] } | null>(null);
   const [mottakere, setMottakere] = useState<string[]>([]);
   const [melding, setMelding] = useState('');
@@ -48,7 +48,7 @@ function Rapporter({ r }: { r: RTilstand }) {
       <Seksjon tittel="Rapporter" hoyre={<Segment etikett="Rapport" verdi={art} sett={setArt} valg={(Object.keys(ARTNAVN) as Art[]).map((id) => ({ id, navn: ARTNAVN[id] }))} />}>
         <div className="rd-filter skjul-utskrift">
           <select value={f.dimensjon} onChange={(e) => setF({ ...f, dimensjon: e.target.value })} aria-label="Fagområde"><option value="">Alle fagområder</option>{Object.entries(DIMNAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
-          <select value={f.bransje} onChange={(e) => setF({ ...f, bransje: e.target.value })} aria-label="Bransje"><option value="">Alle bransjer</option>{Object.entries(BRANSJENAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
+          <select value={f.sektor} onChange={(e) => setF({ ...f, sektor: e.target.value })} aria-label="Sektor"><option value="">Alle sektorer</option>{r.sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
           <select value={f.radgiver} onChange={(e) => setF({ ...f, radgiver: e.target.value })} aria-label="Rådgiver"><option value="">Alle rådgivere</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
           <select value={f.team} onChange={(e) => setF({ ...f, team: e.target.value })} aria-label="Kundeteam"><option value="">Alle kundeteam</option><option value="helse">WA Helse</option><option value="maritim">WA Maritim</option><option value="kritisk">WA Kritisk infrastruktur</option><option value="pa">WA Public Affairs</option></select>
           <button className="knapp knapp--stille" onClick={() => window.print()} disabled={!rap}>Lagre som PDF</button>
@@ -57,7 +57,7 @@ function Rapporter({ r }: { r: RTilstand }) {
           <article className="rd-rapport">
             <header>
               <h3>{ARTNAVN[art]}: {art === 'ukentlig' ? `${dato(rap.periode.fra)}–${dato(rap.periode.til)}` : dato(rap.periode.til)}</h3>
-              <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.bransje && BRANSJENAVN[f.bransje], f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. Utdrag er ordrette fra kildene; vurderingene er radarens og må kontrolleres.</p>
+              <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.sektor && r.sektorer.find((x) => x.id === f.sektor)?.navn, f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. Utdrag er ordrette fra kildene; vurderingene er radarens og må kontrolleres.</p>
             </header>
             <RapportDel tittel={art === 'umiddelbar' ? 'Signaler med høy prioritet og konkret selskapskobling' : 'Viktigste nye signaler'} liste={rap.viktigste} />
             {art === 'daglig' && Object.keys(rap.perOmrade).length > 0 && (
@@ -65,7 +65,7 @@ function Rapporter({ r }: { r: RTilstand }) {
             )}
             {art !== 'umiddelbar' && <>
               <section><h4>Nye salgsmuligheter</h4>{rap.muligheter.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.muligheter.map((m) => <li key={m.id}><b>{m.navn}</b> ({m.niva}): {m.signal?.tittel} <span className="dempet liten-tekst">· {m.grunn[0]}{m.tilstand?.ansvarlig ? ` · ansvarlig ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul>}</section>
-              <section><h4>Oppdateringer for eksisterende kunder</h4>{!r.meg ? <p className="tomt">Vises bare for innloggede rådgivere.</p> : rap.kunder.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.kunder.map((k) => <li key={k.id}><b>{k.navn}</b>{k.ansvarlig ? ` (${k.ansvarlig})` : ''}: {k.signal?.tittel} <span className="dempet liten-tekst">· {k.grunn[0]}</span></li>)}</ul>}</section>
+              <section><h4>Oppdateringer for eksisterende kunder</h4>{rap.kunder.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.kunder.map((k) => <li key={k.id}><b>{k.navn}</b>{k.ansvarlig ? ` (${k.ansvarlig})` : ''}: {k.signal?.tittel} <span className="dempet liten-tekst">· {k.grunn[0]}</span></li>)}</ul>}</section>
               <section><h4>Kommende milepæler (60 dager)</h4>{rap.milepaler.length === 0 ? <p className="tomt">Ingen dokumenterte milepæler.</p> : <ul className="rd-enkel">{rap.milepaler.map((s) => <li key={s.id}><b>{dato(s.milepael?.dato)}</b>: {s.tittel} <span className="dempet liten-tekst">· {milepaelTekst(s.milepael)} · {s.dokTittel}</span></li>)}</ul>}</section>
               <section><h4>Kjente saker som er ført videre</h4>{rap.videreført.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.videreført.map((s) => <li key={s.id}>{s.tittel} <span className="dempet liten-tekst">· {s.dokTittel}</span></li>)}</ul>}</section>
             </>}
@@ -109,7 +109,7 @@ function RapportDel({ tittel, liste }: { tittel: string; liste: RSignal[] }) {
 function VarslingOppsett({ r }: { r: RTilstand }) {
   const [v, setV] = useState<Varsling>(r.varsling || { umiddelbar: false, daglig: false, ukentlig: true, omrader: [], bransjer: [] });
   const [melding, setMelding] = useState('');
-  if (!r.meg) return <p className="tomt">Logg inn under Overvåkingssøk for å sette opp varsler.</p>;
+  if (!r.meg) return <p className="tomt">Varsling er ikke i bruk.</p>;
   const veksle = (liste: string[], x: string) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
   return (
     <div className="ov rd">

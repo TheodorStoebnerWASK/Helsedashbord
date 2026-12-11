@@ -133,41 +133,11 @@ export function KreverBruker({ children }: { children: (t: Tilstand & { meg: str
   return <>{children(t as Tilstand & { meg: string })}</>;
 }
 
-// ---------- Følg sak ----------
-export function FolgKnapp({ art, nr: id, liten = true }: { art: SakArt; nr: string | number; liten?: boolean }) {
-  const { t } = useOvervaking();
-  const [jobber, setJobber] = useState(false);
-  const [feil, setFeil] = useState('');
-  const fulgt = t?.saker.find((s) => s.art === art && s.ref === String(id) && s.aktiv);
-  const klasse = `ov-folg${liten ? ' liten' : ''}${fulgt ? ' på' : ''}`;
-  if (!t?.meg) return <button className={klasse} onClick={(e) => { e.stopPropagation(); tilOvervaking('ovsaker'); }} title="Logg inn i Overvåking for å følge saker">Følg sak</button>;
-  if (fulgt) return <button className={klasse} onClick={(e) => { e.stopPropagation(); tilOvervaking('ovsaker', { sak: fulgt.id }); }} title="Du følger denne saken. Åpne i Overvåking">✓ Følger</button>;
-  return (
-    <>
-      <button className={klasse} disabled={jobber} onClick={async (e) => {
-        e.stopPropagation(); setJobber(true); setFeil('');
-        try { await gjor('folgSak', { art, ref: String(id) }); } catch (x) { setFeil((x as Error).message); }
-        setJobber(false);
-      }}>{jobber ? 'Følger …' : 'Følg sak'}</button>
-      {feil && <span className="advarsel liten-tekst"> {feil}</span>}
-    </>
-  );
-}
-
-// ---------- Fest nøkkelord ----------
-export function FestKnapp({ ord, liten = true }: { ord: string; liten?: boolean }) {
-  const { t } = useOvervaking();
-  const [jobber, setJobber] = useState(false);
-  const o = ord.trim();
-  if (!t?.meg || o.length < 2) return null;
-  const festet = t.festet.some((f) => f.ord.toLowerCase() === o.toLowerCase());
-  return (
-    <button className={`ov-folg${liten ? ' liten' : ''}${festet ? ' på' : ''}`} disabled={jobber} title={festet ? 'Festet under Min overvåking' : 'Fest som nøkkelord under Min overvåking'}
-      onClick={async (e) => { e.stopPropagation(); setJobber(true); try { await gjor(festet ? 'fjernOrd' : 'festOrd', { ord: o }); } finally { setJobber(false); } }}>
-      {festet ? `✓ «${o}» er festet` : `Fest «${o}» som nøkkelord`}
-    </button>
-  );
-}
+// ---------- Følg sak og fest nøkkelord ----------
+// Den personlige overvåkingen er fjernet: radaren under Sektorer er felles for alle. Knappene er beholdt som
+// tomme komponenter slik at sidene som brukte dem ikke må endres.
+export function FolgKnapp(_: { art: SakArt; nr: string | number; liten?: boolean }) { return null; }
+export function FestKnapp(_: { ord: string; liten?: boolean }) { return null; }
 
 // ---------- Treff ----------
 export function TreffRad({ x, lagret, visKilder = true, merkLest = true }: { x: Treff; lagret?: boolean; visKilder?: boolean; merkLest?: boolean }) {

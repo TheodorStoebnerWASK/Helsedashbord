@@ -4,6 +4,7 @@ import { lesFil, endreFil } from '@/lib/overvaking/lager';
 import { radarData, justerMedTilbakemelding } from './data';
 import { alleSelskaper } from './selskaper';
 import { koblinger, lagIndeks } from './kobling';
+import { sektorerFor } from './sektorer';
 import { tomRadar, type DokInfo, type Kobling, type RadarFil, type RadarSelskap, type Signal } from './typer';
 
 export const lesRadar = () => lesFil<RadarFil>('radar', tomRadar);
@@ -14,7 +15,7 @@ export function kortSignal(s: Signal, d?: DokInfo) {
   return {
     id: s.id, dok: s.dok, dato: s.dato, kilde: s.kilde, funnet: s.funnet, tittel: s.ki?.tittel || s.tittel, type: s.ki?.type || s.type, avsender: s.avsender,
     utdrag: s.utdrag.length > 700 ? s.utdrag.slice(0, 700) + '…' : s.utdrag, sted: s.sted, endring: s.ki?.hvaEndres || (s.endring && s.endring.length >= 40 && /\p{L}{4,}\s+\p{L}{4,}/u.test(s.endring) ? s.endring : undefined), dagens: s.ki?.dagens ?? s.dagens, nytt: s.ki?.nytt ?? s.nytt,
-    retning: s.retning, dimensjoner: s.dimensjoner, bransjer: [...new Set([...s.bransjer, ...(s.ki?.bransjer || [])])],
+    retning: s.retning, dimensjoner: s.dimensjoner, sektorer: sektorerFor(s), bransjer: [...new Set([...s.bransjer, ...(s.ki?.bransjer || [])])],
     negert: s.ki ? s.ki.negert : s.negert, avvist: s.ki ? s.ki.avvist : s.avvist, forbehold: s.ki?.forbehold?.length ? s.ki.forbehold : s.forbehold,
     milepael: s.milepael, prioritet: s.prioritet, gjentakelse: s.gjentakelse, nyIVersjon: s.nyIVersjon, metadata: s.metadata, regel: s.regel,
     konsekvenser: s.ki?.dyp?.konsekvenser || s.ki?.konsekvenser, kiVurdering: s.ki?.vurdering, kiModell: s.ki ? (s.ki.dyp?.modell || s.ki.modell) : undefined,
