@@ -44,7 +44,7 @@ function Innhold({ t }: { t: Tilstand & { meg: string } }) {
       </Seksjon>
 
       <Seksjon tittel={`Felles fulgte saker (${fellesSaker.length})`}>
-        {fellesSaker.length === 0 ? <p className="tomt">Ingen felles saker. Gjør en fulgt sak felles under Saker jeg følger.</p> : (
+        {fellesSaker.length === 0 ? <p className="tomt">Ingen felles saker. Gjør en fulgt sak felles under Saker vi følger.</p> : (
           <ul className="ov-sokliste">
             {fellesSaker.map((s) => (
               <li key={s.id}>

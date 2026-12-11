@@ -1,0 +1,61 @@
+name: Politisk radar
+
+# Henter og analyserer dokumenter for den politiske radaren (WA Public Affairs › Overvåking) og lagrer signalene
+# i data/pa/radar. Egen jobb, slik at den lange fulltekstanalysen ikke forsinker den vanlige dataoppdateringen.
+on:
+  schedule:
+    # UTC. Rundt 14 og 21 norsk tid, utenom den vanlige dataoppdateringen
+    - cron: '7 13 * * *'
+    - cron: '7 20 * * *'
+  workflow_dispatch:
+    inputs:
+      pa_nytt:
+        description: 'Analyser på nytt: et dokument-id, «feilet» eller «alle-regler» (tomt = bare nye og endrede dokumenter)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['scripts/radar.mjs', 'scripts/lib/radar/**', 'config/pa/radar.json', 'config/pa/radar-taksonomi.json', '.github/workflows/radar.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Installer pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Hent og analyser
+        run: node scripts/radar.mjs --minutter=35 --parallelt=4 ${{ inputs.pa_nytt && format('--pa-nytt={0}', inputs.pa_nytt) || '' }}
+        env:
+          # KI-vurdering brukes bare når repository-variabelen RADAR_KI er satt til «på» (Settings → Secrets and variables →
+          # Actions → Variables) og nøkkelen finnes. Uten dette er radaren helt regelbasert og koster ingenting.
+          ANTHROPIC_API_KEY: ${{ vars.RADAR_KI == 'på' && secrets.ANTHROPIC_API_KEY || '' }}
+      - name: Lagre endringer
+        run: |
+          git config user.name "helsedashbord-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pa/radar
+          if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
+          git commit -m "Oppdater politisk radar $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4; do
+            git push && exit 0
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1

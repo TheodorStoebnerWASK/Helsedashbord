@@ -70,6 +70,10 @@ import { SakerJegFolger } from './visninger/pa/overvaking/Saker';
 import { LagredeSok } from './visninger/pa/overvaking/LagredeSok';
 import { FellesOvervaking } from './visninger/pa/overvaking/FellesOvervaking';
 import { Varsler } from './visninger/pa/overvaking/felles';
+import { RadarSammendrag } from './visninger/pa/overvaking/radar/Sammendrag';
+import { PolitiskeSignaler } from './visninger/pa/overvaking/radar/Signaler';
+import { RadarMuligheter, Kundeoppfolging, Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
+import { RadarRapporter, RadarVarsling, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
 import { PaKalender } from './visninger/pa/oversikt/Kalender';
 import { PaOmrader } from './visninger/pa/oversikt/Omrader';
 import { PaEndringer } from './visninger/pa/oversikt/Endringer';
@@ -187,10 +191,12 @@ const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { i
 const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
   { id: 'overvak', navn: 'Overvåking', under: [
-    { id: 'ovmin', navn: 'Min overvåking' },
-    { id: 'ovsaker', navn: 'Saker jeg følger' },
-    { id: 'ovsok', navn: 'Lagrede søk' },
-    { id: 'ovfelles', navn: 'Felles overvåking' },
+    { id: 'ovsammendrag', navn: 'Sammendrag' },
+    { id: 'ovsignaler', navn: 'Politiske signaler' },
+    { id: 'ovmuligheter', navn: 'Salgsmuligheter', deler: [{ id: 'ovmuligheter', navn: 'Salgsmuligheter' }, { id: 'ovkunder', navn: 'Kundeoppfølging' }, { id: 'ovselskaper', navn: 'Selskapsprofiler' }] },
+    { id: 'ovsaker', navn: 'Saker vi følger' },
+    { id: 'ovmin', navn: 'Overvåkingssøk', deler: [{ id: 'ovmin', navn: 'Min overvåking' }, { id: 'ovsok', navn: 'Lagrede søk' }, { id: 'ovfelles', navn: 'Felles overvåking' }] },
+    { id: 'ovrapporter', navn: 'Rapporter', deler: [{ id: 'ovrapporter', navn: 'Rapporter' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [
@@ -480,7 +486,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner', overvak: 'ovmin' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner', overvak: 'ovsammendrag' });
   const [filtre, setF] = useState<Filtre>(FILTRE_START);
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -771,6 +777,14 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('ovsaker') && <SakerJegFolger />}
           {vis('ovsok') && <LagredeSok />}
           {vis('ovfelles') && <FellesOvervaking />}
+          {vis('ovsammendrag') && <RadarSammendrag />}
+          {vis('ovsignaler') && <PolitiskeSignaler />}
+          {vis('ovmuligheter') && <RadarMuligheter />}
+          {vis('ovkunder') && <Kundeoppfolging />}
+          {vis('ovselskaper') && <Selskapsprofiler />}
+          {vis('ovrapporter') && <RadarRapporter />}
+          {vis('ovvarsling') && <RadarVarsling />}
+          {vis('ovkilder') && <RadarKilder />}
           {vis('kundeoversikt') && <SektorAktuelt />}
           {vis('regulatorisk') && <KundeOversikt utenMoter />}
           {vis('moter') && (sektor !== 'pa' ? <Moter /> : <KundeMoter />)}

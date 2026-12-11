@@ -1,0 +1,48 @@
+[
+ {
+  "tid": "2026-12-11T12:13:38.412Z",
+  "sekunder": 146,
+  "kandidater": 2248,
+  "ko": 0,
+  "behandlet": 0,
+  "feilet": 0,
+  "venter": 0,
+  "iKo": 0,
+  "nyeSignaler": 0,
+  "signaler": 7081,
+  "ki": {
+   "grunn": "mangler ANTHROPIC_API_KEY"
+  }
+ },
+ {
+  "tid": "2026-12-11T12:10:33.896Z",
+  "sekunder": 754,
+  "kandidater": 2597,
+  "ko": 2597,
+  "behandlet": 2536,
+  "feilet": 8,
+  "venter": 53,
+  "iKo": 0,
+  "nyeSignaler": 2037,
+  "signaler": 7081,
+  "ki": {
+   "grunn": "mangler ANTHROPIC_API_KEY"
+  },
+  "paNytt": "alle-regler"
+ },
+ {
+  "tid": "2026-12-11T11:57:00.005Z",
+  "sekunder": 250,
+  "kandidater": 2597,
+  "ko": 2597,
+  "behandlet": 873,
+  "feilet": 27,
+  "venter": 0,
+  "iKo": 1696,
+  "nyeSignaler": 5414,
+  "signaler": 5414,
+  "ki": {
+   "grunn": "mangler ANTHROPIC_API_KEY"
+  }
+ }
+]

@@ -1,0 +1,263 @@
+{
+ "_kommentar": "Kommersielle dimensjoner og bransjer for den politiske radaren. «ord» er regulære uttrykk (ordstart). Brukes både av analysen (scripts/radar.mjs) og av selskapskoblingen på serveren.",
+ "dimensjoner": [
+  {
+   "id": "markedstilgang",
+   "navn": "Markedstilgang",
+   "ord": "markedsadgang|markedstilgang|adgang til å (?:tilby|drive|etablere)|enerett|monopol|etableringsadgang|fritt behandlingsvalg|fritt brukervalg|tilgang til markedet|konkurranseutsett|private aktører|kommersielle aktører|forbud mot|forbys"
+  },
+  {
+   "id": "konsesjon",
+   "navn": "Konsesjoner og godkjenninger",
+   "ord": "konsesjon|godkjenning|autorisasjon|lisens|tillatelse|sertifiser|registreringsplikt|bevilling|akkreditering|typegodkjenn"
+  },
+  {
+   "id": "finansiering",
+   "navn": "Finansiering og refusjon",
+   "ord": "refusjon|finansieringsordning|finansieringsmodell|takst|egenandel|blå resept|innsatsstyrt|stykkpris|prisutjevning|rammefinansiering|bevilgning|basisfinansiering|tilskuddssats|stønad|trygdefinansier"
+  },
+  {
+   "id": "anskaffelser",
+   "navn": "Offentlige anskaffelser",
+   "ord": "anskaffels|innkjøp|anbud|rammeavtale|konkurransegrunnlag|tildelingskriteri|egenregi|offentlige kontrakter"
+  },
+  {
+   "id": "skatt",
+   "navn": "Skatter og avgifter",
+   "ord": "skatt|avgift|merverdiavgift|mva|særavgift|fradrag|avskrivning|grunnrente|toll|formuesskatt|selskapsskatt|veibruksavgift|engangsavgift|co2-avgift"
+  },
+  {
+   "id": "tilskudd",
+   "navn": "Tilskudd og støtteordninger",
+   "ord": "tilskudd|støtteordning|støtte til|enova|innovasjon norge|investeringsstøtte|driftsstøtte|garantiordning|låneordning"
+  },
+  {
+   "id": "konkurranse",
+   "navn": "Konkurransevilkår",
+   "ord": "konkurranse|markedsmakt|likebehandling|dominerende|markedsandel|konkurransefremmende|konkurransevridning|etableringshinder|prisregulering|maksimalpris"
+  },
+  {
+   "id": "data",
+   "navn": "Datatilgang",
+   "ord": "datatilgang|tilgang til data|tilgang til opplysninger|deling av data|datadeling|registerdata|gjeldsopplysning|personopplysning|innsynsrett|åpne data|dataforordning|kunstig intelligens|helsedata|bruk av opplysninger|bruken av opplysninger"
+  },
+  {
+   "id": "produktkrav",
+   "navn": "Produktkrav",
+   "ord": "produktkrav|merking|merkeordning|innholdskrav|standard(?:er)? for|emballasje|økodesign|sikkerhetskrav|kvalitetskrav|tekniske krav|utslippskrav|krav til produkt"
+  },
+  {
+   "id": "rapportering",
+   "navn": "Rapporteringskrav",
+   "ord": "rapportering|rapporteringskrav|rapporteringsplikt|dokumentasjonskrav|opplysningsplikt|aktsomhetsvurdering|bærekraftsrapport|meldeplikt|revisjonsplikt"
+  },
+  {
+   "id": "arbeidskraft",
+   "navn": "Arbeidskraft og kompetanse",
+   "ord": "arbeidskraft|kompetanse|bemanning|rekruttering|lærling|arbeidsinnvandring|innleie|arbeidsmiljø|arbeidstid|minstelønn|allmenngjør|utdanningskapasitet"
+  },
+  {
+   "id": "kostnad",
+   "navn": "Kostnadsstruktur",
+   "ord": "kostnad|gebyr|nettleie|energipris|strømpris|prisen på|lønnskostnad|driftskostnad|administrative byrder|økte kostnader"
+  },
+  {
+   "id": "tjenesteyting",
+   "navn": "Offentlig og privat tjenesteyting",
+   "ord": "tjenesteyting|ideelle|egenregi|offentlig drift|tjenestetilbud|kommunale tjenester|private tilbydere|private leverandører|konkurranseutsetting|offentlig-privat"
+  }
+ ],
+ "bransjer": [
+  {
+   "id": "landbruk-mat",
+   "navn": "Landbruk, meieri og næringsmidler",
+   "nace": [
+    "01",
+    "10",
+    "11",
+    "46.3"
+   ],
+   "ord": "melk|meieri|landbruk|jordbruk|jordbruksavtal|jordbruksoppgjør|matvare|næringsmiddel|kjøtt|korn|kraftfôr|gårdbruk|bonde|prisutjevningsordningen|råk-|omsetningsavgift|markedsregulering"
+  },
+  {
+   "id": "dagligvare",
+   "navn": "Dagligvare og handel",
+   "nace": [
+    "47.1",
+    "46.3",
+    "47"
+   ],
+   "ord": "dagligvare|matkjede|kjedene|matvarepris|detaljhandel|netthandel|butikk"
+  },
+  {
+   "id": "sjomat",
+   "navn": "Fiskeri og havbruk",
+   "nace": [
+    "03",
+    "10.2"
+   ],
+   "ord": "fiskeri|havbruk|oppdrett|laks|sjømat|fiskekvot|kvotesystem|fiskeflåte|lakselus|produksjonsavgift"
+  },
+  {
+   "id": "finans",
+   "navn": "Bank, finans og fintech",
+   "nace": [
+    "64",
+    "65",
+    "66",
+    "82.91"
+   ],
+   "ord": "bankene|banknæring|bankvirksomhet|kreditt|forbrukslån|forbruksgjeld|gjeldsinformasjon|gjeldsregist|gjeldsopplysning|forsikring|betalingstjenest|betalingsforetak|finansforetak|finansnæring|fintech|inkasso|kapitalkrav|verdipapir|fondsforvalt|verdipapirfond|tjenestepensjon|kryptoeiendel|kredittvurdering"
+  },
+  {
+   "id": "energi",
+   "navn": "Energi og kraft",
+   "nace": [
+    "35",
+    "06",
+    "09.1",
+    "19"
+   ],
+   "ord": "kraftproduksjon|kraftmarked|kraftpris|kraftforsyning|kraftnett|vannkraft|vindkraft|havvind|solkraft|kjernekraft|strømpris|strømstøtte|energiforsyning|energiloven|energisystem|nettleie|hydrogen|petroleum|oljeselskap|olje- og gass|gassrør|elektrifiser|fjernvarme|nettselskap|energiselskap"
+  },
+  {
+   "id": "bygg",
+   "navn": "Bygg, anlegg og eiendom",
+   "nace": [
+    "41",
+    "42",
+    "43",
+    "68",
+    "71"
+   ],
+   "ord": "byggenæring|byggebransj|boligbygg|boligmarked|eiendomsutvikl|eiendomsskatt|plan- og bygningsloven|byggteknisk|entreprenør|reguleringsplan|husleie|utleiebolig"
+  },
+  {
+   "id": "transport",
+   "navn": "Transport og logistikk",
+   "nace": [
+    "49",
+    "51",
+    "52",
+    "53"
+   ],
+   "ord": "transportsektor|transportnæring|veitransport|vegtransport|riksveg|riksvei|vegnett|veinett|jernbane|luftfart|bussnæring|drosje|godstransport|logistikk|ferje|bompenger|kollektivtransport|lufthavn|postlov|postteneste|posttjeneste"
+  },
+  {
+   "id": "maritim",
+   "navn": "Maritim næring",
+   "nace": [
+    "50",
+    "30.1",
+    "52.22"
+   ],
+   "ord": "skip|rederi|sjøfart|havn|maritim|verft|sjøsikkerhet|skipsfart"
+  },
+  {
+   "id": "helse",
+   "navn": "Helse og legemidler",
+   "nace": [
+    "21",
+    "86",
+    "46.46",
+    "32.5",
+    "47.73"
+   ],
+   "ord": "legemiddel|sykehus|helse|pasient|medisinsk|apotek|spesialisthelsetjeneste|fastleg|helseforetak|behandling|diagnost"
+  },
+  {
+   "id": "omsorg",
+   "navn": "Omsorg, velferd og barnehage",
+   "nace": [
+    "87",
+    "88"
+   ],
+   "ord": "omsorg|sykehjem|barnevern|ideell|velferd|hjemmetjeneste|barnehage|eldreomsorg|rus"
+  },
+  {
+   "id": "utdanning",
+   "navn": "Utdanning",
+   "nace": [
+    "85"
+   ],
+   "ord": "skole|utdanningssektor|høyskole|høgskole|universitet|læremiddel|opplæringslov|fagskole|studiestøtte|lånekassen"
+  },
+  {
+   "id": "ikt",
+   "navn": "IKT, telekom og digitale tjenester",
+   "nace": [
+    "58.2",
+    "61",
+    "62",
+    "63"
+   ],
+   "ord": "digital|programvare|skytjenest|kunstig intelligens|telekom|ekom|bredbånd|plattform|nettsky|datasenter|cyber|informasjonssikkerhet"
+  },
+  {
+   "id": "media",
+   "navn": "Medier, kultur og spill",
+   "nace": [
+    "58.1",
+    "59",
+    "60",
+    "90",
+    "91",
+    "92",
+    "93"
+   ],
+   "ord": "mediestøtte|medieeier|mediene|kulturnæring|filmbransj|musikkbransj|pengespill|idrettslag|kringkast|strømmetjenest|opphavsrett|dataspill"
+  },
+  {
+   "id": "reiseliv",
+   "navn": "Reiseliv og servering",
+   "nace": [
+    "55",
+    "56",
+    "79"
+   ],
+   "ord": "reiseliv|turisme|turist|overnatting|servering|alkohol|skjenk|cruise|besøksbidrag|overnattingsavgift"
+  },
+  {
+   "id": "industri",
+   "navn": "Industri og prosess",
+   "nace": [
+    "20",
+    "23",
+    "24",
+    "25",
+    "28",
+    "29"
+   ],
+   "ord": "industri|prosessindustri|smelteverk|karbonfangst|utslipp|klimakvote|kvoteplikt|ets|batteri|leverandørindustri"
+  },
+  {
+   "id": "miljo",
+   "navn": "Avfall, gjenvinning og miljø",
+   "nace": [
+    "37",
+    "38",
+    "39"
+   ],
+   "ord": "avfall|gjenvinning|sirkulær|emballasje|plast|returordning|miljøgift|forurensning"
+  },
+  {
+   "id": "forsvar",
+   "navn": "Forsvar og sikkerhet",
+   "nace": [
+    "25.4",
+    "30.3",
+    "80",
+    "84.22"
+   ],
+   "ord": "forsvaret|forsvarssektor|forsvarsmateriell|forsvarsindustri|forsvarsbudsjett|sikkerhetsloven|militær|totalforsvar|eksportkontroll|sanksjonsregelverk"
+  },
+  {
+   "id": "arbeidsliv",
+   "navn": "Bemanning og arbeidsliv",
+   "nace": [
+    "78"
+   ],
+   "ord": "bemanning|innleie|arbeidsliv|vikarbyrå|sosial dumping|arbeidslivskriminalitet"
+  }
+ ]
+}

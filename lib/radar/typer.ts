@@ -1,0 +1,86 @@
+// Datamodellen for den politiske radaren (WA Public Affairs › Overvåking).
+// Signalene er offentlige (data/pa/radar, laget av scripts/radar.mjs). Selskapsprofiler, vurderinger,
+// salgsmuligheter og varslingsoppsett er interne og ligger bare i privat Vercel Blob.
+import taks from '@/config/pa/radar-taksonomi.json';
+
+export type SignalType = 'intensjon' | 'utredning' | 'anbefaling' | 'opposisjon' | 'komitemerknad' | 'horing' | 'forslag' | 'vedtatt' | 'administrativ' | 'tidlig' | 'innspill';
+export const TYPENAVN: Record<SignalType, string> = {
+  intensjon: 'Politisk intensjon', utredning: 'Bestilt utredning', anbefaling: 'Faglig anbefaling', opposisjon: 'Forslag fra opposisjonen',
+  komitemerknad: 'Komitémerknad', horing: 'Høringsforslag', forslag: 'Regjeringens formelle forslag', vedtatt: 'Vedtatt endring',
+  administrativ: 'Administrativ gjennomføring', tidlig: 'Tidlig signal (journalpost)', innspill: 'Synspunkt fra høringsinstans',
+};
+export const KILDENAVN: Record<string, string> = { kudos: 'KUDOS (DFØ)', stortinget: 'Stortinget', svar: 'Stortinget (svar)', dok8: 'Stortinget (Dok 8)', horing: 'Regjeringen (høring)', einnsyn: 'eInnsyn' };
+
+export interface Milepael { tekst: string; dato?: string; omtrentlig?: boolean }
+export interface KiVurdering {
+  modell: string; dato: string; signal: boolean; tittel: string; hvaEndres: string; dagens?: string; nytt?: string; type: SignalType;
+  negert: boolean; avvist: boolean; forbehold: string[]; konsekvenser: { art: 'risiko' | 'mulighet'; tekst: string }[]; bransjer: string[]; vurdering: string;
+  dyp?: { modell: string; konsekvenser: { dimensjon: string; art: 'risiko' | 'mulighet'; tekst: string; hvem: string }[]; radgivningsbehov: string; forretningsmodeller: string[]; usikkerhet: string };
+}
+export interface Signal {
+  id: string; dok: string; dato?: string; kilde: string;
+  sted: { side?: number; kapittel?: string; avsnitt?: number; del?: string };
+  /** Eksakt kildeutdrag (setningen i dokumentet) */
+  utdrag: string; kontekst?: string;
+  tittel: string; regel: string; handling: string; type: SignalType; avsender: string;
+  endring?: string; dagens?: string; nytt?: string;
+  retning: string[]; dimensjoner: string[]; bransjer: string[];
+  negert?: boolean; avvist?: boolean; forbehold?: string[];
+  milepael?: Milepael; k: string[];
+  prioritet: { total: number; kommersiell: number; konkrethet: number; tid: number; nyhet: number };
+  gjentakelse?: { av: string; dok: string; dato?: string; art: 'gjentatt' | 'videreført'; likhet: number };
+  nyIVersjon?: number; metadata?: boolean; funnet: string; forste?: string;
+  ki?: KiVurdering;
+  /** Org.nr. for selskaper fra de offentlige listene som nevnes i selve signalteksten */
+  selskaper?: string[];
+}
+export interface DokInfo {
+  kilde: string; dokType: string; tittel: string; dato?: string; url?: string; avsender?: string; avsenderType?: string;
+  status: 'analysert' | 'feilet' | 'venter' | 'i kø'; grunn?: string; fulltekst?: boolean; sider?: number; avsnitt?: number;
+  signaler?: number; kandidater?: number; versjonNr?: number; analysert?: string; ingress?: string; fjernet?: string[]; sistForsok?: string; forsok?: number;
+  /** Selskaper fra de offentlige listene som nevnes i dokumentet */
+  nevnte?: { orgnr: string; navn: string; side?: number; kapittel?: string; n?: number; utdrag: string }[];
+}
+export interface KildeInfo { id: string; navn: string; frekvens?: string; fulltekst?: string; sistOk?: string; sistForsok?: string; feil?: string; funnet?: number; dokumenter?: number; analysert?: number; feilet?: number; iKo?: number; venter?: number; signaler?: number; merknad?: string }
+export interface Kjoring { tid: string; sekunder: number; kandidater: number; ko: number; behandlet: number; feilet: number; venter: number; iKo: number; nyeSignaler: number; signaler: number; ki: { billig?: number; grundig?: number; kostnad?: number; feil?: string[]; grunn?: string } }
+
+export const DIMENSJONER = (taks.dimensjoner as { id: string; navn: string }[]).map(({ id, navn }) => ({ id, navn }));
+export const BRANSJER = (taks.bransjer as { id: string; navn: string; nace: string[]; ord: string }[]).map(({ id, navn, nace, ord }) => ({ id, navn, nace, rx: new RegExp(`(?<![\\p{L}\\d])(?:${ord})`, 'iu') }));
+export const DIMNAVN: Record<string, string> = Object.fromEntries(DIMENSJONER.map((d) => [d.id, d.navn]));
+export const BRANSJENAVN: Record<string, string> = Object.fromEntries(BRANSJER.map((b) => [b.id, b.navn]));
+/** Bransjer ut fra næringskoder (NACE «64.920» → finans) */
+export const bransjerForNace = (koder: string[]) => BRANSJER.filter((b) => koder.some((k) => b.nace.some((p) => k.startsWith(p)))).map((b) => b.id);
+
+// ---------- Interne data (privat Blob) ----------
+export type Vurdering = 'relevant' | 'irrelevant' | 'usikker';
+export interface SignalVurdering { status: Vurdering; av: string; dato: string; notat?: string; historikk?: { status: Vurdering; av: string; dato: string }[] }
+export type MulighetStatus = 'ny' | 'lagret' | 'avvist' | 'overfort';
+export interface MulighetTilstand { status: MulighetStatus; ansvarlig?: string; notat?: string; av: string; dato: string; overfortTil?: string; behov?: string; navn?: string; historikk?: { status: MulighetStatus; av: string; dato: string }[] }
+export interface Profil {
+  orgnr: string; navn?: string;
+  nace?: string[]; bransjer?: string[]; produkter?: string; forretningsmodell?: string; markeder?: string;
+  regulatorisk?: string; lover?: string[]; ordninger?: string[]; konsesjoner?: string[]; myndigheter?: string[]; begreper?: string[];
+  /** Hva som er hentet automatisk (og fra hvor) */
+  brreg?: { navn: string; nace: string[]; naceTekst?: string[]; formaal?: string; ansatte?: number; hjemmeside?: string; hentet: string };
+  finanstilsynet?: { lisenser: string[]; hentet: string };
+  lagtTil?: { av: string; dato: string }; endret?: string; endretAv?: string;
+}
+export interface Varsling { umiddelbar: boolean; daglig: boolean; ukentlig: boolean; omrader: string[]; bransjer: string[]; kunderTeam?: string }
+export interface RadarFil {
+  vurderinger: Record<string, SignalVurdering>;
+  muligheter: Record<string, MulighetTilstand>;
+  profiler: Record<string, Profil>;
+  varsling: Record<string, Varsling>;
+  /** Rapporter som er laget (for logg og beskyttelse mot doble utsendelser) */
+  rapporter: { id: string; art: 'umiddelbar' | 'daglig' | 'ukentlig'; periode: string; laget: string; av: string; mottakere: string[]; antall: number }[];
+}
+export const tomRadar = (): RadarFil => ({ vurderinger: {}, muligheter: {}, profiler: {}, varsling: {}, rapporter: [] });
+
+/** Et selskap slik radaren ser det: fra de eksisterende registrene, beriket med profilen. */
+export interface RadarSelskap {
+  orgnr: string; navn: string; registre: string[]; nace: string[]; naceTekst: string[]; formaal?: string;
+  kunde: { sektor: string; status?: string; ansvarlig?: string }[]; profil?: Profil; bransjer: string[];
+}
+export type KoblingNiva = 'dokumentert' | 'sannsynlig' | 'mulig';
+export const KOBLINGNAVN: Record<KoblingNiva, string> = { dokumentert: 'Dokumentert kobling', sannsynlig: 'Sannsynlig (konkret eksponering)', mulig: 'Mulig (bransje, bør vurderes)' };
+export interface Kobling { orgnr: string; navn: string; niva: KoblingNiva; grunn: string[]; kunde: boolean; ansvarlig?: string; sektorer: string[] }

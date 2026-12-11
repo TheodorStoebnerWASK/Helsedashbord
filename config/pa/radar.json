@@ -1,0 +1,26 @@
+{
+  "_kommentar": "Oppsett for den politiske radaren (scripts/radar.mjs). Søkeordene for eInnsyn er lover og ordninger med kommersiell betydning, aldri kunde- eller selskapsnavn.",
+  "kudosFraAar": 2025,
+  "sesjoner": ["2025-2026", "2026-2027"],
+  "maksDokumenterPerKjoring": 140,
+  "maksMinutter": 30,
+  "maksSignalerPerDokument": 30,
+  "minstePrioritet": 30,
+  "einnsynDager": 45,
+  "einnsynSokeord": [
+    "utkast til høringsnotat", "departementsforeleggelse", "mandat for utvalg", "oppnevning av utvalg", "oppdragsbrev utredning",
+    "gjeldsinformasjonsloven", "finansavtaleloven", "inkassoloven", "betalingssystemloven", "hvitvaskingsloven", "finansforetaksloven", "verdipapirhandelloven",
+    "prisutjevningsordningen", "omsetningsloven", "jordbruksavtalen", "matloven", "dagligvaretilsynet", "lov om god handelsskikk",
+    "konkurranseloven", "anskaffelsesloven", "anskaffelsesforskriften", "merverdiavgiftsloven", "særavgift", "grunnrenteskatt",
+    "energiloven", "havenergilova", "nettleie", "konsesjon vindkraft", "petroleumsloven",
+    "legemiddelloven", "spesialisthelsetjenesteloven", "pasient- og brukerrettighetsloven", "apotekloven", "blå resept", "folketrygdloven",
+    "plan- og bygningsloven", "husleieloven", "eiendomsskatt",
+    "ekomloven", "digitalsikkerhetsloven", "personopplysningsloven", "KI-forordningen", "markedsføringsloven", "forbrukerkjøpsloven",
+    "akvakulturloven", "havressurslova", "deltakerloven", "produksjonsavgift havbruk",
+    "yrkestransportlova", "vegtrafikkloven", "bompenger", "luftfartsloven", "havne- og farvannsloven", "skipssikkerhetsloven",
+    "alkoholloven", "pengespilloven", "kringkastingsloven", "mediestøtte", "opphavsrettsloven",
+    "arbeidsmiljøloven", "allmenngjøring", "innleie", "sikkerhetsloven", "eksportkontroll",
+    "forurensningsloven", "produktkontrolloven", "emballasje returordning", "klimakvoteloven",
+    "barnehageloven", "privatskoleloven", "helse- og omsorgstjenesteloven", "ideelle aktører"
+  ]
+}

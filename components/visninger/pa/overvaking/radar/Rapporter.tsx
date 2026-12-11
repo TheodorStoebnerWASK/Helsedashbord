@@ -1,0 +1,173 @@
+'use client';
+// Overvåking › Rapporter: ukesrapport, daglig oppsummering og umiddelbare varsler, med filtre og PDF (utskrift).
+// I tillegg varslingsoppsett per rådgiver og kilderegisteret (kilder, kjøringer og dokumenter som ikke er analysert).
+import { useEffect, useState } from 'react';
+import { Seksjon, Segment } from '../../../../felles';
+import { BRANSJENAVN, DIMNAVN, KILDENAVN, type Varsling } from '@/lib/radar/typer';
+import type { Rapport } from '@/lib/radar/rapport';
+import { MedRadar, sitér, Prioritet, TypeMerke, gjorRadar, milepaelTekst, navnPaa, sted, type RSignal, type RTilstand } from './felles';
+import { dato } from '../felles';
+
+export function RadarRapporter() {
+  return <MedRadar>{(r) => <Rapporter r={r} />}</MedRadar>;
+}
+export function RadarVarsling() {
+  return <MedRadar>{(r) => <VarslingOppsett r={r} />}</MedRadar>;
+}
+export function RadarKilder() {
+  return <MedRadar>{(r) => <Kilder r={r} />}</MedRadar>;
+}
+
+const ARTNAVN = { ukentlig: 'Ukesrapport', daglig: 'Daglig oppsummering', umiddelbar: 'Umiddelbare varsler' } as const;
+type Art = keyof typeof ARTNAVN;
+
+function Rapporter({ r }: { r: RTilstand }) {
+  const [art, setArt] = useState<Art>('ukentlig');
+  const [f, setF] = useState({ dimensjon: '', bransje: '', radgiver: '', team: '' });
+  const [d, setD] = useState<{ rapport: Rapport; logg: RTilstand['rapportLogg'] } | null>(null);
+  const [mottakere, setMottakere] = useState<string[]>([]);
+  const [melding, setMelding] = useState('');
+  useEffect(() => {
+    setD(null);
+    const q = new URLSearchParams({ del: 'rapport', art, ...Object.fromEntries(Object.entries(f).filter(([, v]) => v)) });
+    fetch(`/api/pa/radar?${q}`).then((x) => x.json()).then(setD).catch(() => {});
+  }, [art, f]);
+  const rap = d?.rapport;
+  const levert = rap ? (d?.logg || []).filter((l) => l.id === `${art}:${art === 'ukentlig' ? `${rap.periode.fra}–${rap.periode.til}` : rap.periode.til}`) : [];
+  const registrer = async () => {
+    setMelding('');
+    try {
+      const j = await gjorRadar('rapportLogg', { art, mottakere: mottakere.length ? mottakere : [r.meg], antall: rap?.viktigste.length || 0 }, { last: false });
+      setMelding(j.dobbel ? 'Rapporten er allerede registrert levert til disse mottakerne for denne perioden. Ingenting er sendt på nytt.' : `Registrert levert til ${j.nye.map((m: string) => navnPaa(r, m)).join(', ')}.`);
+      const q = new URLSearchParams({ del: 'rapport', art, ...Object.fromEntries(Object.entries(f).filter(([, v]) => v)) });
+      fetch(`/api/pa/radar?${q}`).then((x) => x.json()).then(setD);
+    } catch (e) { setMelding((e as Error).message); }
+  };
+  return (
+    <div className="ov rd">
+      <Seksjon tittel="Rapporter" hoyre={<Segment etikett="Rapport" verdi={art} sett={setArt} valg={(Object.keys(ARTNAVN) as Art[]).map((id) => ({ id, navn: ARTNAVN[id] }))} />}>
+        <div className="rd-filter skjul-utskrift">
+          <select value={f.dimensjon} onChange={(e) => setF({ ...f, dimensjon: e.target.value })} aria-label="Fagområde"><option value="">Alle fagområder</option>{Object.entries(DIMNAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
+          <select value={f.bransje} onChange={(e) => setF({ ...f, bransje: e.target.value })} aria-label="Bransje"><option value="">Alle bransjer</option>{Object.entries(BRANSJENAVN).map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
+          <select value={f.radgiver} onChange={(e) => setF({ ...f, radgiver: e.target.value })} aria-label="Rådgiver"><option value="">Alle rådgivere</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
+          <select value={f.team} onChange={(e) => setF({ ...f, team: e.target.value })} aria-label="Kundeteam"><option value="">Alle kundeteam</option><option value="helse">WA Helse</option><option value="maritim">WA Maritim</option><option value="kritisk">WA Kritisk infrastruktur</option><option value="pa">WA Public Affairs</option></select>
+          <button className="knapp knapp--stille" onClick={() => window.print()} disabled={!rap}>Lagre som PDF</button>
+        </div>
+        {!rap ? <p className="laster"><span className="spinner" /> Lager rapporten …</p> : (
+          <article className="rd-rapport">
+            <header>
+              <h3>{ARTNAVN[art]}: {art === 'ukentlig' ? `${dato(rap.periode.fra)}–${dato(rap.periode.til)}` : dato(rap.periode.til)}</h3>
+              <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.bransje && BRANSJENAVN[f.bransje], f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. Utdrag er ordrette fra kildene; vurderingene er radarens og må kontrolleres.</p>
+            </header>
+            <RapportDel tittel={art === 'umiddelbar' ? 'Signaler med høy prioritet og konkret selskapskobling' : 'Viktigste nye signaler'} liste={rap.viktigste} />
+            {art === 'daglig' && Object.keys(rap.perOmrade).length > 0 && (
+              <section><h4>Per område</h4>{Object.entries(rap.perOmrade).map(([o, l]) => <p key={o} className="liten-tekst"><b>{o}:</b> {l.map((s) => s.tittel).join(' · ')}</p>)}</section>
+            )}
+            {art !== 'umiddelbar' && <>
+              <section><h4>Nye salgsmuligheter</h4>{rap.muligheter.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.muligheter.map((m) => <li key={m.id}><b>{m.navn}</b> ({m.niva}): {m.signal?.tittel} <span className="dempet liten-tekst">· {m.grunn[0]}{m.tilstand?.ansvarlig ? ` · ansvarlig ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul>}</section>
+              <section><h4>Oppdateringer for eksisterende kunder</h4>{!r.meg ? <p className="tomt">Vises bare for innloggede rådgivere.</p> : rap.kunder.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.kunder.map((k) => <li key={k.id}><b>{k.navn}</b>{k.ansvarlig ? ` (${k.ansvarlig})` : ''}: {k.signal?.tittel} <span className="dempet liten-tekst">· {k.grunn[0]}</span></li>)}</ul>}</section>
+              <section><h4>Kommende milepæler (60 dager)</h4>{rap.milepaler.length === 0 ? <p className="tomt">Ingen dokumenterte milepæler.</p> : <ul className="rd-enkel">{rap.milepaler.map((s) => <li key={s.id}><b>{dato(s.milepael?.dato)}</b>: {s.tittel} <span className="dempet liten-tekst">· {milepaelTekst(s.milepael)} · {s.dokTittel}</span></li>)}</ul>}</section>
+              <section><h4>Kjente saker som er ført videre</h4>{rap.videreført.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.videreført.map((s) => <li key={s.id}>{s.tittel} <span className="dempet liten-tekst">· {s.dokTittel}</span></li>)}</ul>}</section>
+            </>}
+          </article>
+        )}
+        {r.meg && rap && (
+          <div className="rd-levering skjul-utskrift">
+            <h4>Levering</h4>
+            <p className="dempet liten-tekst">Dashbordet har ingen godkjent e-posttjeneste, så rapporter sendes ikke på e-post. Rapporten leveres her i dashbordet (og som PDF). Registrer hvem som har fått den; samme rapport kan ikke registreres to ganger for samme mottaker og periode. Kundeinformasjon vises bare for innloggede rådgivere.</p>
+            <div className="chips">{r.radgivere.filter((p) => p.pa).map((p) => <button key={p.id} className={`chip${mottakere.includes(p.id) ? ' på' : ''}`} onClick={() => setMottakere(mottakere.includes(p.id) ? mottakere.filter((x) => x !== p.id) : [...mottakere, p.id])}>{p.fullt}</button>)}</div>
+            <button className="knapp knapp--stille" onClick={registrer}>Registrer levert</button>
+            {melding && <p className="liten-tekst">{melding}</p>}
+            {levert.length > 0 && <p className="dempet liten-tekst">Allerede levert for perioden: {levert.map((l) => `${l.mottakere.map((m) => navnPaa(r, m)).join(', ')} (${dato(l.laget)}, av ${navnPaa(r, l.av)})`).join('; ')}</p>}
+            <details className="liten-tekst"><summary>Utsendelseslogg ({d?.logg.length || 0})</summary>
+              <ul className="rd-enkel">{(d?.logg || []).map((l, i) => <li key={i}>{dato(l.laget)}: {ARTNAVN[l.art as Art] || l.art} {l.periode} til {l.mottakere.map((m) => navnPaa(r, m)).join(', ')} <span className="dempet">(av {navnPaa(r, l.av)}, {l.antall} signaler)</span></li>)}</ul>
+            </details>
+          </div>
+        )}
+      </Seksjon>
+    </div>
+  );
+}
+
+function RapportDel({ tittel, liste }: { tittel: string; liste: RSignal[] }) {
+  return (
+    <section>
+      <h4>{tittel}</h4>
+      {liste.length === 0 ? <p className="tomt">Ingen.</p> : (
+        <ol className="rd-rapportliste">{liste.map((s) => (
+          <li key={s.id}>
+            <div><Prioritet p={s.prioritet} /> <b>{s.tittel}</b> <TypeMerke type={s.type} /></div>
+            <blockquote className="rd-sitat">{sitér(s.utdrag.length > 360 ? `${s.utdrag.slice(0, 360)} …` : s.utdrag)}</blockquote>
+            <p className="dempet liten-tekst">{s.dokUrl ? <a href={s.dokUrl} target="_blank" rel="noreferrer">{s.dokTittel}</a> : s.dokTittel}{sted(s) ? `, ${sted(s)}` : ''}{s.dato ? ` · ${dato(s.dato)}` : ''} · {s.avsender}{s.dimensjoner.length ? ` · kan berøre ${s.dimensjoner.map((x) => DIMNAVN[x]?.toLowerCase()).join(', ')}` : ''}{s.milepael ? ` · ${milepaelTekst(s.milepael)}` : ''}</p>
+          </li>
+        ))}</ol>
+      )}
+    </section>
+  );
+}
+
+function VarslingOppsett({ r }: { r: RTilstand }) {
+  const [v, setV] = useState<Varsling>(r.varsling || { umiddelbar: false, daglig: false, ukentlig: true, omrader: [], bransjer: [] });
+  const [melding, setMelding] = useState('');
+  if (!r.meg) return <p className="tomt">Logg inn under Overvåkingssøk for å sette opp varsler.</p>;
+  const veksle = (liste: string[], x: string) => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
+  return (
+    <div className="ov rd">
+      <Seksjon tittel="Varsling">
+        <p className="dempet liten-tekst">Velg hvilke rapporter du vil ha og hva de skal dekke. Varslene vises i dashbordet. E-post er ikke satt opp fordi dashbordet ikke har en godkjent e-posttjeneste.</p>
+        <div className="rd-valg">
+          <label><input type="checkbox" checked={v.umiddelbar} onChange={(e) => setV({ ...v, umiddelbar: e.target.checked })} /> Umiddelbare varsler (prioritet 75 eller høyere med konkret selskapskobling)</label>
+          <label><input type="checkbox" checked={v.daglig} onChange={(e) => setV({ ...v, daglig: e.target.checked })} /> Daglig oppsummering per område</label>
+          <label><input type="checkbox" checked={v.ukentlig} onChange={(e) => setV({ ...v, ukentlig: e.target.checked })} /> Ukesrapport</label>
+        </div>
+        <h4>Fagområder</h4>
+        <div className="chips">{Object.entries(DIMNAVN).map(([id, n]) => <button key={id} className={`chip${v.omrader.includes(id) ? ' på' : ''}`} onClick={() => setV({ ...v, omrader: veksle(v.omrader, id) })}>{n}</button>)}</div>
+        <h4>Bransjer</h4>
+        <div className="chips">{Object.entries(BRANSJENAVN).map(([id, n]) => <button key={id} className={`chip${v.bransjer.includes(id) ? ' på' : ''}`} onClick={() => setV({ ...v, bransjer: veksle(v.bransjer, id) })}>{n}</button>)}</div>
+        <h4>Kundeteam</h4>
+        <select value={v.kunderTeam || ''} onChange={(e) => setV({ ...v, kunderTeam: e.target.value || undefined })} aria-label="Kundeteam"><option value="">Alle</option><option value="helse">WA Helse</option><option value="maritim">WA Maritim</option><option value="kritisk">WA Kritisk infrastruktur</option><option value="pa">WA Public Affairs</option></select>
+        <div className="ov-knapper"><button className="knapp" onClick={async () => { setMelding(''); try { await gjorRadar('varsling', { varsling: v }); setMelding('Lagret.'); } catch (e) { setMelding((e as Error).message); } }}>Lagre varsling</button></div>
+        {melding && <p className="liten-tekst">{melding}</p>}
+      </Seksjon>
+    </div>
+  );
+}
+
+function Kilder({ r }: { r: RTilstand }) {
+  const [vis, setVis] = useState<'alle' | 'feilet' | 'i kø' | 'venter'>('feilet');
+  const kilder = Object.entries(r.kilder);
+  const ikke = r.ikkeAnalysert.filter((d) => vis === 'alle' || d.status === vis);
+  return (
+    <div className="ov rd">
+      <Seksjon tittel="Kilderegister">
+        <p className="dempet liten-tekst">Radaren leser fulltekst der kildene tillater det. Dokumenter som ikke er hentet eller analysert, vises nedenfor og regnes aldri som analysert.</p>
+        <div className="tabell-wrap"><table className="tabell">
+          <thead><tr><th>Kilde</th><th>Aktiv</th><th>Sist vellykket</th><th>Frekvens</th><th>Fulltekst</th><th className="tall">Dokumenter</th><th className="tall">Analysert</th><th className="tall">Signaler</th><th>Merknad</th></tr></thead>
+          <tbody>{kilder.map(([id, k]) => (
+            <tr key={id}>
+              <td>{k.navn || KILDENAVN[id] || id}</td>
+              <td>{k.feil ? <span className="advarsel">Feil</span> : k.sistOk ? 'Ja' : k.merknad ? 'Nei' : '–'}</td>
+              <td>{k.sistOk ? dato(k.sistOk) : '–'}</td><td>{k.frekvens || '–'}</td><td className="liten-tekst">{k.fulltekst || '–'}</td>
+              <td className="tall">{k.funnet ?? k.dokumenter ?? '–'}</td><td className="tall">{k.analysert ?? '–'}</td><td className="tall">{k.signaler ?? '–'}</td>
+              <td className="liten-tekst dempet">{k.feil || k.merknad || ''}</td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      </Seksjon>
+      <Seksjon tittel="Kjøringer">
+        <div className="tabell-wrap"><table className="tabell">
+          <thead><tr><th>Tidspunkt</th><th className="tall">Sekunder</th><th className="tall">Kandidater</th><th className="tall">Behandlet</th><th className="tall">Feilet</th><th className="tall">Igjen i kø</th><th className="tall">Nye signaler</th><th>KI</th></tr></thead>
+          <tbody>{r.logg.map((k, i) => (
+            <tr key={i}><td>{new Date(k.tid).toLocaleString('nb-NO', { dateStyle: 'short', timeStyle: 'short' })}</td><td className="tall">{k.sekunder}</td><td className="tall">{k.kandidater}</td><td className="tall">{k.behandlet}</td><td className="tall">{k.feilet}</td><td className="tall">{k.iKo}</td><td className="tall">{k.nyeSignaler}</td>
+              <td className="liten-tekst dempet">{k.ki.grunn || `${k.ki.billig || 0} raske, ${k.ki.grundig || 0} grundige, ${k.ki.kostnad?.toFixed(3) ?? 0} USD`}</td></tr>
+          ))}</tbody>
+        </table></div>
+      </Seksjon>
+      <Seksjon tittel="Dokumenter som ikke er analysert" hoyre={<Segment etikett="Status" verdi={vis} sett={setVis} valg={[{ id: 'feilet', navn: `Feilet (${r.dokStat.feilet})` }, { id: 'i kø', navn: `I kø (${r.dokStat.iKo})` }, { id: 'venter', navn: `Venter (${r.dokStat.venter})` }, { id: 'alle', navn: 'Alle' }]} />}>
+        {ikke.length === 0 ? <p className="tomt">Ingen.</p> : (
+          <ul className="rd-enkel">{ikke.slice(0, 150).map((d) => <li key={d.id}>{d.url ? <a href={d.url} target="_blank" rel="noreferrer">{d.tittel}</a> : d.tittel} <span className="dempet liten-tekst">· {KILDENAVN[d.kilde] || d.kilde} · {d.dokType}{d.dato ? ` · ${dato(d.dato)}` : ''} · {d.status}{d.grunn ? `: ${d.grunn}` : ''}{d.forsok ? ` (${d.forsok} forsøk)` : ''}</span></li>)}</ul>
+        )}
+      </Seksjon>
+    </div>
+  );
+}

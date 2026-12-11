@@ -2097,3 +2097,81 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .ov-forside-liste time { font: var(--type-caption); color: var(--text-secondary); }
 .ov-forside-liste a { color: var(--text-primary); }
 .globalsok-fest { padding: 6px 0 8px; border-bottom: 1px solid var(--border-hairline); margin-bottom: 4px; }
+
+/* ---------- Politisk radar (PA › Overvåking) ---------- */
+.rd-liste { list-style: none; margin: 0; padding: 0; }
+.rd-rad { border-bottom: 1px solid var(--border-hairline); border-left: 2px solid transparent; }
+.rd-rad.aapen { border-left-color: var(--wa-blue); background: var(--surface-card); }
+.rd-rad.rd-irrelevant { opacity: 0.6; }
+.rd-rad-hode { display: flex; gap: var(--space-3); align-items: flex-start; width: 100%; border: 0; background: none; padding: var(--space-3) var(--space-2); text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.rd-rad-hode:hover .rd-rad-tittel { color: var(--wa-blue-deep); }
+.rd-rad-tekst { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.rd-rad-tittel { color: var(--text-primary); font-size: 15px; line-height: 1.4; }
+.rd-rad-meta { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: baseline; color: var(--text-secondary); }
+.rd-pri { flex: 0 0 auto; display: inline-block; min-width: 30px; text-align: center; font: var(--type-caption); font-size: 12px; font-variant-numeric: tabular-nums; border: 1px solid var(--border-hairline); padding: 1px 4px; color: var(--text-secondary); }
+.rd-pri.middels { border-color: var(--wa-blue); color: var(--wa-blue-deep); }
+.rd-pri.hoy { background: var(--wa-blue-deep); border-color: var(--wa-blue-deep); color: #fff; }
+.rd-type { display: inline-block; font-size: 11px; border: 1px solid; padding: 0 5px; white-space: nowrap; }
+.rd-flagg { font-size: 11px; text-transform: uppercase; letter-spacing: var(--tracking-caps); color: #B0601A; }
+.rd-kob { color: var(--wa-blue-deep); }
+.rd-kunde { color: #1F7A4D; font-weight: 500; }
+.rd-vurd { font-size: 11px; border: 1px solid var(--border-hairline); padding: 0 5px; }
+.rd-vurd-relevant { border-color: #2E9E6E; color: #1F7A4D; }
+.rd-vurd-irrelevant { color: var(--text-muted); }
+.rd-vurd-usikker { border-color: #C77D1A; color: #8A5A12; }
+.rd-niva { display: inline-block; font-size: 11px; padding: 0 5px; margin-right: 6px; border: 1px solid var(--border-hairline); white-space: nowrap; }
+.rd-niva-dokumentert { border-color: #1F7A4D; color: #1F7A4D; }
+.rd-niva-sannsynlig { border-color: var(--wa-blue); color: var(--wa-blue-deep); }
+.rd-niva-mulig { color: var(--text-muted); }
+.rd-status { font-size: 11px; text-transform: uppercase; letter-spacing: var(--tracking-caps); }
+.rd-status-overfort { color: #1F7A4D; }
+.rd-status-avvist { color: var(--text-muted); }
+.rd-detalj { padding: var(--space-3) var(--space-3) var(--space-5) calc(30px + var(--space-5)); display: flex; flex-direction: column; gap: var(--space-3); }
+.rd-detalj h4 { font: var(--type-subhead); font-size: 15px; margin: var(--space-2) 0 0; }
+.rd-to { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); }
+.rd-sitat { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); border-left: 2px solid var(--wa-blue); background: var(--surface-sunken); font-family: var(--font-serif); font-size: 15px; line-height: 1.5; }
+.rd-felt { display: grid; grid-template-columns: minmax(110px, 34%) minmax(0, 1fr); gap: 4px var(--space-3); margin: 0; font: var(--type-body-sm); font-size: 13px; }
+.rd-felt dt { color: var(--text-muted); }
+.rd-felt dd { margin: 0; }
+.rd-kons, .rd-grunn { margin: 0; padding-left: 16px; }
+.rd-kons li.risiko b { color: #A33B2B; }
+.rd-kons li.mulighet b { color: #1F7A4D; }
+.rd-gjentatt { border-left: 2px solid #C77D1A; padding-left: var(--space-3); }
+.rd-vurder { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: var(--space-3); }
+.rd-vurder p { flex-basis: 100%; margin: 0; }
+.rd-koblinger { list-style: none; margin: 0; padding: 0; }
+.rd-koblinger > li { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-hairline); font: var(--type-body-sm); }
+.rd-enkel { list-style: none; margin: 0; padding: 0; }
+.rd-enkel li { padding: 5px 0; border-bottom: 1px solid var(--border-hairline); font: var(--type-body-sm); }
+.rd-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+.rd-filter input[type="text"], .rd-filter input:not([type]) { min-width: 200px; }
+.rd-filter form { display: flex; gap: var(--space-2); }
+.rd-handlinger { display: flex; flex-direction: column; gap: var(--space-2); }
+.rd-handlinger label, .rd-profilfelt label { display: flex; flex-direction: column; gap: 2px; }
+.rd-handlinger textarea, .rd-profilfelt textarea { width: 100%; font: var(--type-body-sm); }
+.rd-kundeliste { list-style: none; margin: 0; padding: 0; }
+.rd-kundeliste > li { border-bottom: 1px solid var(--border-hairline); }
+.rd-kundeliste > li > .rd-rad-hode { justify-content: space-between; align-items: baseline; }
+.rd-profiler { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-6); align-items: start; }
+.rd-profil { display: flex; flex-direction: column; gap: var(--space-3); border-left: 1px solid var(--border-hairline); padding-left: var(--space-5); }
+.rd-profilfelt { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-4); }
+.rd-rapport { display: flex; flex-direction: column; gap: var(--space-4); }
+.rd-rapport h4 { font: var(--type-subhead); font-size: 15px; margin: 0 0 var(--space-2); }
+.rd-rapportliste { margin: 0; padding-left: 20px; }
+.rd-rapportliste li { margin-bottom: var(--space-3); }
+.rd-levering { margin-top: var(--space-5); border-top: 1px solid var(--border-hairline); padding-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.rd-valg { display: flex; flex-direction: column; gap: 6px; font: var(--type-body-sm); }
+.lenkeknapp.på { font-weight: 600; }
+.ok { color: #1F7A4D; }
+@media (max-width: 800px) {
+  .rd-to, .rd-profiler, .rd-profilfelt { grid-template-columns: minmax(0, 1fr); }
+  .rd-detalj { padding-left: var(--space-2); }
+  .rd-profil { border-left: 0; padding-left: 0; }
+}
+@media print {
+  .skjul-utskrift { display: none !important; }
+  .rd-rapport { font-size: 11pt; }
+}
+.rd-filter select, .rd-filter input:not([type="checkbox"]), .rd-handlinger select, .ov-knapper select { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: 6px 10px; font: var(--type-body-sm); font-size: 13px; color: var(--text-primary); border-radius: 0; max-width: 100%; }
+.rd-filter label { display: inline-flex; gap: 4px; align-items: center; color: var(--text-secondary); }
+.rd-handlinger textarea, .rd-profilfelt textarea { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: 6px 8px; border-radius: 0; }

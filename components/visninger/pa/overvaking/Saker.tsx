@@ -1,5 +1,5 @@
 'use client';
-// Overvåking › Saker jeg følger: fulgte saker fra Stortinget og regjeringen med siste dokumenterte utvikling, nye
+// Overvåking › Saker vi følger: fulgte saker fra Stortinget og regjeringen med siste dokumenterte utvikling, nye
 // dokumenter, statusendringer, ansvarlige, frister og vedtak. Dokumenter i samme prosess holdes adskilt fra saker
 // som bare er tematisk relaterte.
 import { useEffect, useMemo, useState } from 'react';
@@ -27,7 +27,7 @@ function Innhold({ t }: { t: Tilstand & { meg: string } }) {
     <div className="ov">
       <BrukerLinje t={t} />
       <FinnSak />
-      <Seksjon tittel={`Saker jeg følger (${saker.length})`} hoyre={<MappeVelger mapper={t.mapper} verdi={mappe} sett={setMappe} />}>
+      <Seksjon tittel={`Saker vi følger (${saker.length})`} hoyre={<MappeVelger mapper={t.mapper} verdi={mappe} sett={setMappe} />}>
         {saker.length === 0 ? <p className="tomt">Du følger ingen saker ennå. Søk opp en sak over, eller trykk «Følg sak» under Stortinget › Saker og vedtak, Høringer, eller Regjeringen › Høringer og Utredninger og strategier.</p> : (
           <table className="tabell kompakt ov-saktabell">
             <thead><tr><th>Sak</th><th>Status</th><th>Siste utvikling</th><th>Neste frist</th><th>Nytt</th></tr></thead>

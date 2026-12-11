@@ -31,6 +31,10 @@ async function endre<T, R>(navn: string, tom: () => T, f: (d: T) => R): Promise<
   return endreJson<T, R>(`${MAPPE}/${navn}.json`, tom(), (d) => f({ ...tom(), ...d }));
 }
 
+/** Generell lesing/skriving av en fil i overvåkingsmappen (brukes av den politiske radaren). */
+export const lesFil = les;
+export const endreFil = endre;
+
 const gyldigId = (id: string) => ALLE_PERSONER.some((p) => p.id === id);
 export const lesBruker = (id: string) => les<BrukerFil>(`bruker-${id}`, tomBrukerFil);
 export const endreBruker = <R>(id: string, f: (d: BrukerFil) => R) => {

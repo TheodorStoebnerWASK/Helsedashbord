@@ -3,7 +3,7 @@ import { lesJson, endreJson } from './blobJson';
 import type { KundeInfo } from './types';
 
 export const KUNDE_STI = 'kunder/kunder.json';
-export type KundeSektor = 'helse' | 'maritim' | 'kritisk';
+export type KundeSektor = 'helse' | 'maritim' | 'kritisk' | 'pa';
 /** Hvert dashbord har sin egen fil: helse i kunder/kunder.json, de andre i kunder/<sektor>.json. */
 const sti = (s: KundeSektor) => (s === 'helse' ? KUNDE_STI : `kunder/${s}.json`);
 // KUNDER_TESTFIL brukes bare ved lokal testing (ingen Blob-tilgang); i produksjon er den ikke satt.
