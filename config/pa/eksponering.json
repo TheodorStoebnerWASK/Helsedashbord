@@ -1,0 +1,1616 @@
+{
+  "_kommentar": "Grunnprofiler for politisk eksponering i WA Public Affairs. Hver oppføring beskriver regulatoriske avhengigheter for virksomheter med en gitt næringskode (prefiks på hovednæringskoden) eller en gitt konsesjon hos Finanstilsynet. 'termer' brukes i selskapskoblingen: et signal som nevner et av begrepene gir begrunnet mulig eksponering for virksomheten (ikke bare bransjerelevans). En stjerne til slutt betyr at begrepet også treffer lengre ord (meieri* treffer meierisektoren). 'myndigheter' vises i profilen, men gir ikke kobling alene. Rådgiverne kan supplere og utelate begreper i den enkelte profilen.",
+  "nace": [
+    {
+      "prefiks": "10.51",
+      "navn": "Meierier",
+      "forretningsmodell": "Foredling og salg av melk og meieriprodukter",
+      "lover": [
+        "omsetningsloven",
+        "prisutjevningsforskriften"
+      ],
+      "ordninger": [
+        "prisutjevningsordningen",
+        "prisutjevningsordningen for melk",
+        "jordbruksavtalen",
+        "målprisen for melk"
+      ],
+      "begreper": [
+        "meieri*",
+        "melkesektoren",
+        "melkeproduksjon*",
+        "melkekvote*",
+        "konkurransefremmende tiltak i meierisektoren"
+      ],
+      "myndigheter": [
+        "Landbruks- og matdepartementet",
+        "Landbruksdirektoratet",
+        "Mattilsynet"
+      ]
+    },
+    {
+      "prefiks": "10.1",
+      "navn": "Kjøtt og fjørfe",
+      "forretningsmodell": "Slakting og foredling av kjøtt",
+      "lover": [
+        "dyrevelferdsloven",
+        "matloven"
+      ],
+      "ordninger": [
+        "markedsreguleringen for kjøtt",
+        "jordbruksavtalen"
+      ],
+      "begreper": [
+        "kjøttbransjen",
+        "kjøttindustri*",
+        "dyrevelferd*"
+      ],
+      "myndigheter": [
+        "Landbruksdirektoratet",
+        "Mattilsynet"
+      ]
+    },
+    {
+      "prefiks": "10.2",
+      "navn": "Sjømatindustri",
+      "forretningsmodell": "Foredling av fisk og sjømat",
+      "lover": [
+        "fiskesalslagslova",
+        "råfiskloven"
+      ],
+      "ordninger": [
+        "leveringsplikt*",
+        "bearbeidingsplikt*"
+      ],
+      "begreper": [
+        "fiskeindustri*",
+        "foredlingsindustri*",
+        "sjømatindustri*",
+        "hvitfisk*",
+        "minstepris*"
+      ],
+      "myndigheter": [
+        "Nærings- og fiskeridepartementet",
+        "Fiskeridirektoratet"
+      ]
+    },
+    {
+      "prefiks": "10.8",
+      "navn": "Annen næringsmiddelindustri",
+      "forretningsmodell": "Produksjon av næringsmidler",
+      "lover": [
+        "matloven"
+      ],
+      "ordninger": [
+        "RÅK-ordningen",
+        "råvarepriskompensasjon*"
+      ],
+      "begreper": [
+        "næringsmiddelindustri*",
+        "matmerking*",
+        "sukkeravgift*",
+        "sjokoladeavgift*"
+      ],
+      "myndigheter": [
+        "Mattilsynet"
+      ]
+    },
+    {
+      "prefiks": "11",
+      "navn": "Drikkevarer",
+      "forretningsmodell": "Produksjon av drikkevarer",
+      "lover": [
+        "alkoholloven"
+      ],
+      "ordninger": [
+        "Vinmonopolet",
+        "panteordning*"
+      ],
+      "begreper": [
+        "drikkevareavgift*",
+        "alkoholavgift*",
+        "alkoholpolitikk*",
+        "emballasjeavgift*"
+      ],
+      "myndigheter": [
+        "Helse- og omsorgsdepartementet",
+        "Helsedirektoratet"
+      ]
+    },
+    {
+      "prefiks": "01",
+      "navn": "Jordbruk",
+      "forretningsmodell": "Primærproduksjon i landbruket",
+      "lover": [
+        "jordlova",
+        "konsesjonsloven",
+        "odelsloven"
+      ],
+      "ordninger": [
+        "jordbruksavtalen",
+        "produksjonstilskudd*",
+        "jordbruksoppgjør*"
+      ],
+      "begreper": [
+        "jordvern*",
+        "matjord",
+        "gårdbruker*",
+        "selvforsyningsgrad*"
+      ],
+      "myndigheter": [
+        "Landbruksdirektoratet"
+      ]
+    },
+    {
+      "prefiks": "03.2",
+      "navn": "Havbruk",
+      "forretningsmodell": "Oppdrett av laks og annen fisk",
+      "lover": [
+        "akvakulturloven",
+        "lakseskatteloven"
+      ],
+      "ordninger": [
+        "trafikklyssystemet",
+        "produksjonsområde*",
+        "Havbruksfondet"
+      ],
+      "begreper": [
+        "grunnrenteskatt på havbruk",
+        "lakselus*",
+        "produksjonsavgift*"
+      ],
+      "myndigheter": [
+        "Fiskeridirektoratet",
+        "Mattilsynet"
+      ]
+    },
+    {
+      "prefiks": "03.1",
+      "navn": "Fiskeri",
+      "forretningsmodell": "Fangst av fisk",
+      "lover": [
+        "havressurslova",
+        "deltakerloven"
+      ],
+      "ordninger": [
+        "kvotesystem*",
+        "strukturkvote*"
+      ],
+      "begreper": [
+        "kvotemelding*",
+        "fiskeflåte*",
+        "kystflåte*",
+        "fiskekvote*"
+      ],
+      "myndigheter": [
+        "Fiskeridirektoratet"
+      ]
+    },
+    {
+      "prefiks": "47.11",
+      "navn": "Dagligvarehandel",
+      "forretningsmodell": "Detaljhandel med dagligvarer",
+      "lover": [
+        "lov om god handelsskikk",
+        "dagligvareloven",
+        "konkurranseloven"
+      ],
+      "ordninger": [
+        "Dagligvaretilsynet",
+        "prisdatabase*"
+      ],
+      "begreper": [
+        "kjedemakt*",
+        "matpriser",
+        "matvarepris*",
+        "innkjøpspris*",
+        "egne merkevarer"
+      ],
+      "myndigheter": [
+        "Konkurransetilsynet",
+        "Dagligvaretilsynet"
+      ]
+    },
+    {
+      "prefiks": "47",
+      "navn": "Detaljhandel",
+      "forretningsmodell": "Salg til forbrukere",
+      "lover": [
+        "forbrukerkjøpsloven",
+        "markedsføringsloven"
+      ],
+      "ordninger": [],
+      "begreper": [
+        "søndagsåpne*",
+        "åpningstidsloven"
+      ],
+      "myndigheter": [
+        "Forbrukertilsynet"
+      ]
+    },
+    {
+      "prefiks": "47.73",
+      "navn": "Apotek",
+      "forretningsmodell": "Utlevering og salg av legemidler",
+      "lover": [
+        "apotekloven",
+        "legemiddelloven"
+      ],
+      "ordninger": [
+        "apotekavanse*",
+        "byttelisten",
+        "trinnprismodellen",
+        "blåresept*"
+      ],
+      "begreper": [
+        "reseptfrie legemidler",
+        "legemidler utenom apotek"
+      ],
+      "myndigheter": [
+        "Direktoratet for medisinske produkter"
+      ]
+    },
+    {
+      "prefiks": "21",
+      "navn": "Legemidler",
+      "forretningsmodell": "Utvikling og salg av legemidler",
+      "lover": [
+        "legemiddelloven",
+        "legemiddelforskriften"
+      ],
+      "ordninger": [
+        "Nye metoder",
+        "blåresept*",
+        "trinnprismodellen",
+        "refusjon*",
+        "metodevurdering*",
+        "prisregulering av legemidler"
+      ],
+      "begreper": [
+        "legemiddelpolitikk*",
+        "legemiddelmelding*",
+        "legemiddelberedskap*"
+      ],
+      "myndigheter": [
+        "Direktoratet for medisinske produkter",
+        "Sykehusinnkjøp"
+      ]
+    },
+    {
+      "prefiks": "46.46",
+      "navn": "Legemiddelgrossister",
+      "forretningsmodell": "Distribusjon av legemidler",
+      "lover": [
+        "legemiddelloven"
+      ],
+      "ordninger": [
+        "legemiddelberedskap*",
+        "beredskapslager*"
+      ],
+      "begreper": [
+        "legemiddeldistribusjon*"
+      ],
+      "myndigheter": [
+        "Direktoratet for medisinske produkter"
+      ]
+    },
+    {
+      "prefiks": "32.5",
+      "navn": "Medisinsk utstyr",
+      "forretningsmodell": "Utvikling og salg av medisinsk utstyr",
+      "lover": [
+        "lov om medisinsk utstyr"
+      ],
+      "ordninger": [
+        "MDR",
+        "IVDR",
+        "Nye metoder"
+      ],
+      "begreper": [
+        "medisinsk utstyr",
+        "medisinsk teknologi",
+        "helseteknologi*",
+        "velferdsteknologi*"
+      ],
+      "myndigheter": [
+        "Direktoratet for medisinske produkter",
+        "Sykehusinnkjøp"
+      ]
+    },
+    {
+      "prefiks": "86",
+      "navn": "Private helsetjenester",
+      "forretningsmodell": "Helsetjenester levert av private aktører",
+      "lover": [
+        "spesialisthelsetjenesteloven",
+        "pasient- og brukerrettighetsloven"
+      ],
+      "ordninger": [
+        "fritt behandlingsvalg",
+        "fritt sykehusvalg",
+        "avtalespesialist*",
+        "takst*",
+        "egenandel*"
+      ],
+      "begreper": [
+        "private helsetjeneste*",
+        "ideelle aktører"
+      ],
+      "myndigheter": [
+        "Helsedirektoratet",
+        "Helsetilsynet"
+      ]
+    },
+    {
+      "prefiks": "87",
+      "navn": "Omsorg og institusjoner",
+      "forretningsmodell": "Omsorgstjenester og institusjonsdrift",
+      "lover": [
+        "helse- og omsorgstjenesteloven",
+        "barnevernsloven"
+      ],
+      "ordninger": [
+        "brukerstyrt personlig assistanse",
+        "BPA",
+        "fritt brukervalg"
+      ],
+      "begreper": [
+        "ideelle aktører",
+        "kommersielle aktører i velferd*",
+        "private velferdsaktører",
+        "profitt i velferd*",
+        "barnevernsinstitusjon*"
+      ],
+      "myndigheter": [
+        "Bufdir",
+        "Helsetilsynet"
+      ]
+    },
+    {
+      "prefiks": "88.91",
+      "navn": "Barnehager",
+      "forretningsmodell": "Drift av barnehager",
+      "lover": [
+        "barnehageloven"
+      ],
+      "ordninger": [
+        "pensjonstilskudd*",
+        "kapitaltilskudd*",
+        "driftstilskudd til private barnehager"
+      ],
+      "begreper": [
+        "private barnehage*",
+        "barnehagesektor*",
+        "maksimalpris*"
+      ],
+      "myndigheter": [
+        "Utdanningsdirektoratet"
+      ]
+    },
+    {
+      "prefiks": "88",
+      "navn": "Velferdstjenester",
+      "forretningsmodell": "Sosiale tjenester",
+      "lover": [
+        "helse- og omsorgstjenesteloven"
+      ],
+      "ordninger": [
+        "fritt brukervalg",
+        "tilskudd til ideelle*"
+      ],
+      "begreper": [
+        "ideelle aktører",
+        "ideell sektor",
+        "private velferdsaktører",
+        "arbeidsinkludering*",
+        "varig tilrettelagt arbeid"
+      ],
+      "myndigheter": [
+        "Nav",
+        "Bufdir"
+      ]
+    },
+    {
+      "prefiks": "78",
+      "navn": "Bemanning",
+      "forretningsmodell": "Utleie av arbeidskraft",
+      "lover": [
+        "arbeidsmiljøloven",
+        "allmenngjøringsloven"
+      ],
+      "ordninger": [],
+      "begreper": [
+        "bemanningsforetak*",
+        "bemanningsbransje*",
+        "midlertidig ansett*",
+        "innleieforbud*",
+        "sosial dumping"
+      ],
+      "myndigheter": [
+        "Arbeidstilsynet"
+      ]
+    },
+    {
+      "prefiks": "64.19",
+      "navn": "Banker",
+      "forretningsmodell": "Innskudd og utlån",
+      "lover": [
+        "finansforetaksloven",
+        "utlånsforskriften",
+        "finansavtaleloven"
+      ],
+      "ordninger": [
+        "kapitalkrav*",
+        "systemrisikobuffer*",
+        "motsyklisk kapitalbuffer",
+        "innskuddsgaranti*",
+        "Bankenes sikringsfond"
+      ],
+      "begreper": [
+        "boliglånsforskrift*",
+        "egenkapitalbevis*",
+        "risikovekt*",
+        "bankskatt*"
+      ],
+      "myndigheter": [
+        "Finansdepartementet",
+        "Finanstilsynet",
+        "Norges Bank"
+      ]
+    },
+    {
+      "prefiks": "64.92",
+      "navn": "Kredittforetak og forbrukslån",
+      "forretningsmodell": "Utlån og kreditt",
+      "lover": [
+        "finansavtaleloven",
+        "gjeldsinformasjonsloven",
+        "utlånsforskriften"
+      ],
+      "ordninger": [
+        "gjeldsregister*",
+        "gjeldsinformasjonsforetak*"
+      ],
+      "begreper": [
+        "forbrukslån*",
+        "usikret kreditt",
+        "forbruksgjeld*",
+        "kredittkort*",
+        "gjeldsopplysning*"
+      ],
+      "myndigheter": [
+        "Finanstilsynet",
+        "Forbrukertilsynet"
+      ]
+    },
+    {
+      "prefiks": "65",
+      "navn": "Forsikring og pensjon",
+      "forretningsmodell": "Forsikring og pensjonsprodukter",
+      "lover": [
+        "forsikringsavtaleloven",
+        "innskuddspensjonsloven",
+        "tjenestepensjonsloven"
+      ],
+      "ordninger": [
+        "Solvens II",
+        "egen pensjonskonto",
+        "obligatorisk tjenestepensjon",
+        "IPS"
+      ],
+      "begreper": [
+        "tjenestepensjon*",
+        "pensjonsleverandør*",
+        "pensjonskasse*",
+        "skadeforsikring*",
+        "livsforsikring*"
+      ],
+      "myndigheter": [
+        "Finanstilsynet",
+        "Arbeids- og inkluderingsdepartementet"
+      ]
+    },
+    {
+      "prefiks": "66.1",
+      "navn": "Børs og verdipapirforetak",
+      "forretningsmodell": "Verdipapirhandel og markedsplasser",
+      "lover": [
+        "verdipapirhandelloven",
+        "børsloven"
+      ],
+      "ordninger": [
+        "MiFID",
+        "prospektforordning*",
+        "aksjesparekonto*"
+      ],
+      "begreper": [
+        "børsnotert*",
+        "kapitalmarked*",
+        "Oslo Børs"
+      ],
+      "myndigheter": [
+        "Finanstilsynet"
+      ]
+    },
+    {
+      "prefiks": "66.3",
+      "navn": "Fondsforvaltning",
+      "forretningsmodell": "Forvaltning av fond og kapital",
+      "lover": [
+        "verdipapirfondloven",
+        "AIF-loven"
+      ],
+      "ordninger": [
+        "aksjesparekonto*",
+        "UCITS"
+      ],
+      "begreper": [
+        "fondsforvalt*",
+        "verdipapirfond*",
+        "kapitalforvalt*",
+        "formuesskatt*"
+      ],
+      "myndigheter": [
+        "Finanstilsynet"
+      ]
+    },
+    {
+      "prefiks": "35.1",
+      "navn": "Kraftproduksjon og nett",
+      "forretningsmodell": "Produksjon, overføring og omsetning av kraft",
+      "lover": [
+        "energiloven",
+        "vassdragsreguleringsloven",
+        "havenergilova"
+      ],
+      "ordninger": [
+        "grunnrenteskatt på vannkraft",
+        "konsesjonskraft*",
+        "nettleie*",
+        "norgespris*",
+        "strømstøtte*",
+        "anleggsbidrag*",
+        "elsertifikat*"
+      ],
+      "begreper": [
+        "kraftpris*",
+        "kraftmarked*",
+        "nettselskap*",
+        "kraftutveksling*",
+        "utenlandskabel*",
+        "havvind*",
+        "vindkraft*",
+        "vannkraft*",
+        "effekttariff*"
+      ],
+      "myndigheter": [
+        "Energidepartementet",
+        "NVE",
+        "RME"
+      ]
+    },
+    {
+      "prefiks": "35.3",
+      "navn": "Fjernvarme",
+      "forretningsmodell": "Produksjon og distribusjon av fjernvarme",
+      "lover": [
+        "energiloven"
+      ],
+      "ordninger": [
+        "tilknytningsplikt*",
+        "Enova"
+      ],
+      "begreper": [],
+      "myndigheter": [
+        "NVE"
+      ]
+    },
+    {
+      "prefiks": "06",
+      "navn": "Olje og gass",
+      "forretningsmodell": "Leting og produksjon av petroleum",
+      "lover": [
+        "petroleumsloven",
+        "petroleumsskatteloven"
+      ],
+      "ordninger": [
+        "konsesjonsrunde*",
+        "TFO",
+        "tildeling i forhåndsdefinerte områder",
+        "CO2-avgift på sokkelen",
+        "leterefusjon*"
+      ],
+      "begreper": [
+        "petroleumsvirksomhet*",
+        "elektrifisering av sokkelen",
+        "sokkel*",
+        "leteaktivitet*",
+        "Barentshavet"
+      ],
+      "myndigheter": [
+        "Energidepartementet",
+        "Sokkeldirektoratet",
+        "Havindustritilsynet"
+      ]
+    },
+    {
+      "prefiks": "09.1",
+      "navn": "Petroleumstjenester",
+      "forretningsmodell": "Tjenester til olje- og gassvirksomhet",
+      "lover": [
+        "petroleumsloven"
+      ],
+      "ordninger": [
+        "konsesjonsrunde*"
+      ],
+      "begreper": [
+        "leverandørindustri*",
+        "petroleumsvirksomhet*",
+        "sokkel*"
+      ],
+      "myndigheter": [
+        "Havindustritilsynet"
+      ]
+    },
+    {
+      "prefiks": "50",
+      "navn": "Skipsfart",
+      "forretningsmodell": "Rederi og sjøtransport",
+      "lover": [
+        "skipssikkerhetsloven",
+        "sjøloven"
+      ],
+      "ordninger": [
+        "tonnasjeskatt*",
+        "nettolønnsordning*",
+        "NIS",
+        "Norsk internasjonalt skipsregister"
+      ],
+      "begreper": [
+        "kystruteanbud*",
+        "ferjeanbud*"
+      ],
+      "myndigheter": [
+        "Nærings- og fiskeridepartementet",
+        "Sjøfartsdirektoratet"
+      ]
+    },
+    {
+      "prefiks": "30.1",
+      "navn": "Verft",
+      "forretningsmodell": "Bygging av skip og fartøy",
+      "lover": [],
+      "ordninger": [
+        "Eksfin",
+        "byggelånsgaranti*"
+      ],
+      "begreper": [
+        "skipsbygging*",
+        "grønn skipsfart"
+      ],
+      "myndigheter": [
+        "Nærings- og fiskeridepartementet"
+      ]
+    },
+    {
+      "prefiks": "52.22",
+      "navn": "Havner",
+      "forretningsmodell": "Havnedrift og havnetjenester",
+      "lover": [
+        "havne- og farvannsloven"
+      ],
+      "ordninger": [
+        "havnekapital*",
+        "losavgift*",
+        "farledsavgift*"
+      ],
+      "begreper": [
+        "stamnetthavn*",
+        "kaiplass*",
+        "landstrøm*"
+      ],
+      "myndigheter": [
+        "Kystverket"
+      ]
+    },
+    {
+      "prefiks": "61",
+      "navn": "Telekom",
+      "forretningsmodell": "Nett og elektronisk kommunikasjon",
+      "lover": [
+        "ekomloven"
+      ],
+      "ordninger": [
+        "frekvensauksjon*",
+        "bredbåndsstøtte*",
+        "markedsregulering*"
+      ],
+      "begreper": [],
+      "myndigheter": [
+        "Nkom",
+        "Digitaliseringsdepartementet"
+      ]
+    },
+    {
+      "prefiks": "63.1",
+      "navn": "Datasentre og drift",
+      "forretningsmodell": "Datasentre, skytjenester og drift",
+      "lover": [
+        "ekomloven"
+      ],
+      "ordninger": [
+        "elavgift*",
+        "registreringsplikt for datasentre"
+      ],
+      "begreper": [],
+      "myndigheter": [
+        "Nkom"
+      ]
+    },
+    {
+      "prefiks": "62",
+      "navn": "Programvare og IT-tjenester",
+      "forretningsmodell": "Programvare og IT-tjenester",
+      "lover": [
+        "personopplysningsloven",
+        "digitalsikkerhetsloven"
+      ],
+      "ordninger": [
+        "KI-forordning*",
+        "NIS2",
+        "dataforordning*"
+      ],
+      "begreper": [
+        "IT-anskaffelse*"
+      ],
+      "myndigheter": [
+        "Digitaliseringsdirektoratet",
+        "Datatilsynet"
+      ]
+    },
+    {
+      "prefiks": "58.2",
+      "navn": "Programvare og digitale tjenester",
+      "forretningsmodell": "Utgivelse av programvare og digitale tjenester",
+      "lover": [
+        "personopplysningsloven"
+      ],
+      "ordninger": [
+        "KI-forordning*",
+        "dataforordning*"
+      ],
+      "begreper": [
+        "plattformtjeneste*"
+      ],
+      "myndigheter": [
+        "Datatilsynet"
+      ]
+    },
+    {
+      "prefiks": "41",
+      "navn": "Boligbygging og eiendomsutvikling",
+      "forretningsmodell": "Utvikling og bygging av bolig og næringsbygg",
+      "lover": [
+        "plan- og bygningsloven",
+        "byggteknisk forskrift",
+        "TEK17",
+        "bustadoppføringslova"
+      ],
+      "ordninger": [
+        "Husbanken",
+        "startlån*",
+        "rekkefølgekrav*",
+        "utbyggingsavtale*"
+      ],
+      "begreper": [
+        "boligbygging*",
+        "byggesak*",
+        "reguleringsplan*",
+        "boligmarked*",
+        "eiendomsutvikl*"
+      ],
+      "myndigheter": [
+        "Kommunal- og distriktsdepartementet",
+        "Direktoratet for byggkvalitet"
+      ]
+    },
+    {
+      "prefiks": "42",
+      "navn": "Anlegg",
+      "forretningsmodell": "Bygging av vei, bane og infrastruktur",
+      "lover": [
+        "anskaffelsesloven",
+        "plan- og bygningsloven"
+      ],
+      "ordninger": [
+        "Nasjonal transportplan",
+        "NTP",
+        "OPS"
+      ],
+      "begreper": [
+        "anleggsbransje*",
+        "samferdselsinvestering*",
+        "veiutbygging*",
+        "jernbaneutbygging*",
+        "entreprisemodell*"
+      ],
+      "myndigheter": [
+        "Samferdselsdepartementet",
+        "Statens vegvesen",
+        "Nye Veier",
+        "Bane NOR"
+      ]
+    },
+    {
+      "prefiks": "43",
+      "navn": "Byggentreprenører og håndverk",
+      "forretningsmodell": "Spesialisert byggevirksomhet",
+      "lover": [
+        "plan- og bygningsloven",
+        "byggteknisk forskrift"
+      ],
+      "ordninger": [
+        "Enova",
+        "seriøsitetskrav*"
+      ],
+      "begreper": [
+        "byggenæring*",
+        "byggebransje*",
+        "energieffektivisering*"
+      ],
+      "myndigheter": [
+        "Direktoratet for byggkvalitet"
+      ]
+    },
+    {
+      "prefiks": "68",
+      "navn": "Eiendom",
+      "forretningsmodell": "Utleie og forvaltning av eiendom",
+      "lover": [
+        "husleieloven",
+        "eierseksjonsloven",
+        "eiendomsskatteloven"
+      ],
+      "ordninger": [
+        "eiendomsskatt*",
+        "formuesskatt*",
+        "dokumentavgift*"
+      ],
+      "begreper": [
+        "utleiebolig*",
+        "næringseiendom*",
+        "korttidsutleie*",
+        "husleie*"
+      ],
+      "myndigheter": [
+        "Kommunal- og distriktsdepartementet"
+      ]
+    },
+    {
+      "prefiks": "71.1",
+      "navn": "Rådgivende ingeniører og arkitekter",
+      "forretningsmodell": "Prosjektering og teknisk rådgivning",
+      "lover": [
+        "plan- og bygningsloven",
+        "anskaffelsesloven"
+      ],
+      "ordninger": [
+        "Nasjonal transportplan"
+      ],
+      "begreper": [
+        "rådgivende ingeniør*",
+        "prosjektering*"
+      ],
+      "myndigheter": []
+    },
+    {
+      "prefiks": "49.1",
+      "navn": "Jernbane",
+      "forretningsmodell": "Persontransport og gods på bane",
+      "lover": [
+        "jernbaneloven"
+      ],
+      "ordninger": [
+        "trafikkpakke*",
+        "jernbanereform*",
+        "Nasjonal transportplan"
+      ],
+      "begreper": [
+        "togtilbud*",
+        "persontog*",
+        "godstog*"
+      ],
+      "myndigheter": [
+        "Jernbanedirektoratet",
+        "Bane NOR"
+      ]
+    },
+    {
+      "prefiks": "49.3",
+      "navn": "Buss og persontransport",
+      "forretningsmodell": "Kollektiv- og persontransport",
+      "lover": [
+        "yrkestransportlova"
+      ],
+      "ordninger": [
+        "belønningsordning*",
+        "byvekstavtale*",
+        "drosjeløyve*"
+      ],
+      "begreper": [
+        "bussnæring*",
+        "ekspressbuss*"
+      ],
+      "myndigheter": [
+        "Statens vegvesen"
+      ]
+    },
+    {
+      "prefiks": "49.4",
+      "navn": "Godstransport på vei",
+      "forretningsmodell": "Godstransport",
+      "lover": [
+        "yrkestransportlova"
+      ],
+      "ordninger": [
+        "vegbruksavgift*",
+        "bompeng*"
+      ],
+      "begreper": [
+        "kabotasje*"
+      ],
+      "myndigheter": [
+        "Statens vegvesen"
+      ]
+    },
+    {
+      "prefiks": "51",
+      "navn": "Luftfart",
+      "forretningsmodell": "Flyselskaper",
+      "lover": [
+        "luftfartsloven"
+      ],
+      "ordninger": [
+        "flypassasjeravgift*",
+        "FOT-ruter",
+        "kjøp av flyruter"
+      ],
+      "begreper": [
+        "flyrute*",
+        "Avinor-modellen"
+      ],
+      "myndigheter": [
+        "Luftfartstilsynet",
+        "Avinor"
+      ]
+    },
+    {
+      "prefiks": "52.23",
+      "navn": "Lufthavner og luftfartstjenester",
+      "forretningsmodell": "Lufthavndrift",
+      "lover": [
+        "luftfartsloven"
+      ],
+      "ordninger": [
+        "Avinor-modellen",
+        "lufthavnavgift*"
+      ],
+      "begreper": [],
+      "myndigheter": [
+        "Luftfartstilsynet"
+      ]
+    },
+    {
+      "prefiks": "53",
+      "navn": "Post og pakker",
+      "forretningsmodell": "Post- og pakketjenester",
+      "lover": [
+        "postloven"
+      ],
+      "ordninger": [
+        "leveringspliktige posttjenester",
+        "statlig kjøp av posttjenester"
+      ],
+      "begreper": [
+        "postomdeling*"
+      ],
+      "myndigheter": [
+        "Nkom"
+      ]
+    },
+    {
+      "prefiks": "38",
+      "navn": "Avfall og gjenvinning",
+      "forretningsmodell": "Innsamling, behandling og gjenvinning av avfall",
+      "lover": [
+        "forurensningsloven",
+        "avfallsforskriften"
+      ],
+      "ordninger": [
+        "produsentansvar*",
+        "returordning*",
+        "forbrenningsavgift*",
+        "kvoteplikt for avfallsforbrenning"
+      ],
+      "begreper": [
+        "materialgjenvinning*"
+      ],
+      "myndigheter": [
+        "Miljødirektoratet"
+      ]
+    },
+    {
+      "prefiks": "37",
+      "navn": "Avløp",
+      "forretningsmodell": "Avløpshåndtering",
+      "lover": [
+        "forurensningsloven"
+      ],
+      "ordninger": [
+        "avløpsdirektiv*"
+      ],
+      "begreper": [
+        "vann og avløp"
+      ],
+      "myndigheter": [
+        "Miljødirektoratet"
+      ]
+    },
+    {
+      "prefiks": "24.4",
+      "navn": "Metallproduksjon",
+      "forretningsmodell": "Produksjon av aluminium og andre metaller",
+      "lover": [
+        "klimakvoteloven"
+      ],
+      "ordninger": [
+        "CO2-kompensasjon*",
+        "kvotesystem*",
+        "CBAM",
+        "karbongrensejustering*"
+      ],
+      "begreper": [
+        "prosessindustri*",
+        "smelteverk*",
+        "kraftkrevende industri*"
+      ],
+      "myndigheter": [
+        "Miljødirektoratet"
+      ]
+    },
+    {
+      "prefiks": "20",
+      "navn": "Kjemisk industri",
+      "forretningsmodell": "Kjemikalier og gjødsel",
+      "lover": [
+        "produktkontrolloven"
+      ],
+      "ordninger": [
+        "REACH",
+        "CO2-kompensasjon*",
+        "kvotesystem*",
+        "CBAM"
+      ],
+      "begreper": [
+        "prosessindustri*",
+        "karbonfangst*"
+      ],
+      "myndigheter": [
+        "Miljødirektoratet"
+      ]
+    },
+    {
+      "prefiks": "07",
+      "navn": "Mineraler og gruver",
+      "forretningsmodell": "Utvinning av malm og mineraler",
+      "lover": [
+        "mineralloven"
+      ],
+      "ordninger": [
+        "kritiske råmaterialer",
+        "mineralstrategi*"
+      ],
+      "begreper": [
+        "bergverk*",
+        "mineralnæring*",
+        "havbunnsmineral*"
+      ],
+      "myndigheter": [
+        "Direktoratet for mineralforvaltning"
+      ]
+    },
+    {
+      "prefiks": "27.2",
+      "navn": "Batterier",
+      "forretningsmodell": "Batteriproduksjon",
+      "lover": [],
+      "ordninger": [
+        "batteriforordning*",
+        "Eksfin"
+      ],
+      "begreper": [
+        "battericelle*"
+      ],
+      "myndigheter": []
+    },
+    {
+      "prefiks": "25.4",
+      "navn": "Forsvarsindustri",
+      "forretningsmodell": "Våpen og ammunisjon",
+      "lover": [
+        "sikkerhetsloven",
+        "eksportkontrolloven"
+      ],
+      "ordninger": [
+        "langtidsplanen for forsvarssektoren",
+        "forsvarsanskaffelse*",
+        "gjenkjøpsavtale*"
+      ],
+      "begreper": [
+        "forsvarsindustri*",
+        "forsvarsmateriell*",
+        "ammunisjon*",
+        "eksportkontroll*"
+      ],
+      "myndigheter": [
+        "Forsvarsdepartementet",
+        "Forsvarsmateriell"
+      ]
+    },
+    {
+      "prefiks": "30.3",
+      "navn": "Luftfart og romfart",
+      "forretningsmodell": "Produksjon av fly og romfartøy",
+      "lover": [
+        "eksportkontrolloven"
+      ],
+      "ordninger": [
+        "langtidsplanen for forsvarssektoren"
+      ],
+      "begreper": [
+        "romvirksomhet*",
+        "romfart*",
+        "forsvarsindustri*"
+      ],
+      "myndigheter": [
+        "Norsk Romsenter"
+      ]
+    },
+    {
+      "prefiks": "80",
+      "navn": "Vakt og sikkerhet",
+      "forretningsmodell": "Vakt- og sikkerhetstjenester",
+      "lover": [
+        "vaktvirksomhetsloven"
+      ],
+      "ordninger": [],
+      "begreper": [
+        "vaktselskap*",
+        "sikkerhetstjeneste*"
+      ],
+      "myndigheter": [
+        "Politidirektoratet"
+      ]
+    },
+    {
+      "prefiks": "55",
+      "navn": "Hotell og overnatting",
+      "forretningsmodell": "Overnatting",
+      "lover": [
+        "serveringsloven"
+      ],
+      "ordninger": [
+        "besøksbidrag*",
+        "turistskatt*",
+        "merverdiavgift på overnatting"
+      ],
+      "begreper": [],
+      "myndigheter": [
+        "Innovasjon Norge"
+      ]
+    },
+    {
+      "prefiks": "56",
+      "navn": "Servering",
+      "forretningsmodell": "Restauranter og uteliv",
+      "lover": [
+        "serveringsloven",
+        "alkoholloven"
+      ],
+      "ordninger": [
+        "skjenkebevilling*"
+      ],
+      "begreper": [
+        "serveringsbransje*",
+        "uteliv*",
+        "skjenketid*"
+      ],
+      "myndigheter": []
+    },
+    {
+      "prefiks": "92",
+      "navn": "Pengespill",
+      "forretningsmodell": "Pengespill og lotteri",
+      "lover": [
+        "pengespilloven"
+      ],
+      "ordninger": [
+        "enerettsmodell*",
+        "spillmonopol*",
+        "DNS-blokkering*",
+        "tippenøkkel*"
+      ],
+      "begreper": [
+        "pengespill*",
+        "Norsk Tipping",
+        "Norsk Rikstoto",
+        "utenlandske spillselskap*"
+      ],
+      "myndigheter": [
+        "Lotteri- og stiftelsestilsynet",
+        "Kultur- og likestillingsdepartementet"
+      ]
+    },
+    {
+      "prefiks": "58.1",
+      "navn": "Medier og forlag",
+      "forretningsmodell": "Nyhetsmedier og forlag",
+      "lover": [
+        "mediestøtteloven",
+        "medieansvarsloven",
+        "boklova"
+      ],
+      "ordninger": [
+        "mediestøtte*",
+        "produksjonstilskudd*",
+        "momsfritak for aviser",
+        "fastpris på bøker"
+      ],
+      "begreper": [
+        "mediehus*",
+        "lokalaviser*",
+        "redaktørstyrte medier",
+        "mediemangfold*"
+      ],
+      "myndigheter": [
+        "Medietilsynet"
+      ]
+    },
+    {
+      "prefiks": "59",
+      "navn": "Film og TV",
+      "forretningsmodell": "Film- og TV-produksjon",
+      "lover": [
+        "kringkastingsloven",
+        "film- og videogramloven"
+      ],
+      "ordninger": [
+        "insentivordning*",
+        "investeringsplikt*",
+        "filmfond*"
+      ],
+      "begreper": [
+        "strømmetjeneste*",
+        "filmbransje*",
+        "audiovisuell*"
+      ],
+      "myndigheter": [
+        "Norsk filminstitutt",
+        "Medietilsynet"
+      ]
+    },
+    {
+      "prefiks": "85.4",
+      "navn": "Universiteter og høyskoler",
+      "forretningsmodell": "Høyere utdanning og forskning",
+      "lover": [
+        "universitets- og høyskoleloven",
+        "fagskoleloven"
+      ],
+      "ordninger": [
+        "finansieringssystemet for universiteter",
+        "studieplass*",
+        "basisbevilgning*",
+        "egenbetaling*"
+      ],
+      "begreper": [
+        "universitets- og høyskolesektor*",
+        "studiestøtte*"
+      ],
+      "myndigheter": [
+        "Kunnskapsdepartementet",
+        "HK-dir",
+        "NOKUT"
+      ]
+    },
+    {
+      "prefiks": "85",
+      "navn": "Private utdanningsaktører",
+      "forretningsmodell": "Private skoler og opplæring",
+      "lover": [
+        "friskoleloven",
+        "privatskolelova",
+        "opplæringslova"
+      ],
+      "ordninger": [
+        "statstilskudd til friskoler",
+        "godkjenning av friskoler"
+      ],
+      "begreper": [
+        "friskole*",
+        "privatskole*",
+        "fagskole*"
+      ],
+      "myndigheter": [
+        "Utdanningsdirektoratet"
+      ]
+    },
+    {
+      "prefiks": "72",
+      "navn": "Forskningsinstitutter",
+      "forretningsmodell": "Oppdragsforskning og anvendt forskning",
+      "lover": [],
+      "ordninger": [
+        "basisbevilgning*",
+        "grunnbevilgning*",
+        "Forskningsrådet",
+        "SkatteFUNN",
+        "Horisont Europa"
+      ],
+      "begreper": [
+        "instituttsektor*",
+        "forskningsfinansiering*"
+      ],
+      "myndigheter": [
+        "Kunnskapsdepartementet",
+        "Forskningsrådet"
+      ]
+    },
+    {
+      "prefiks": "94.11",
+      "navn": "Næringsorganisasjoner",
+      "forretningsmodell": "Interessepolitikk for medlemsbedrifter",
+      "lover": [],
+      "ordninger": [],
+      "begreper": [],
+      "myndigheter": []
+    },
+    {
+      "prefiks": "94.2",
+      "navn": "Fagforeninger",
+      "forretningsmodell": "Interessepolitikk for arbeidstakere",
+      "lover": [
+        "arbeidsmiljøloven",
+        "allmenngjøringsloven"
+      ],
+      "ordninger": [
+        "fagforeningsfradrag*"
+      ],
+      "begreper": [
+        "partssamarbeid*"
+      ],
+      "myndigheter": []
+    }
+  ],
+  "lisenser": [
+    {
+      "lisens": "Låneformidling",
+      "lover": [
+        "finansavtaleloven",
+        "gjeldsinformasjonsloven"
+      ],
+      "ordninger": [
+        "gjeldsregister*",
+        "gjeldsinformasjonsforetak*"
+      ],
+      "begreper": [
+        "låneformidl*",
+        "refinansiering*",
+        "forbrukslån*",
+        "gjeldsopplysning*",
+        "usikret kreditt"
+      ]
+    },
+    {
+      "lisens": "Kredittforetak",
+      "lover": [
+        "finansforetaksloven",
+        "utlånsforskriften"
+      ],
+      "ordninger": [
+        "kapitalkrav*",
+        "obligasjoner med fortrinnsrett"
+      ],
+      "begreper": [
+        "kredittforetak*"
+      ]
+    },
+    {
+      "lisens": "Finansieringsforetak",
+      "lover": [
+        "finansforetaksloven",
+        "finansavtaleloven",
+        "gjeldsinformasjonsloven"
+      ],
+      "ordninger": [
+        "gjeldsregister*"
+      ],
+      "begreper": [
+        "forbrukslån*",
+        "usikret kreditt",
+        "forbruksgjeld*",
+        "gjeldsopplysning*"
+      ]
+    },
+    {
+      "lisens": "Betalingsforetak",
+      "lover": [
+        "finansforetaksloven",
+        "betalingstjenesteloven"
+      ],
+      "ordninger": [
+        "PSD2",
+        "PSD3",
+        "betalingstjenestedirektiv*"
+      ],
+      "begreper": [
+        "betalingstjenest*",
+        "betalingsløsning*",
+        "kontoinformasjonstjeneste*",
+        "åpen bank*"
+      ]
+    },
+    {
+      "lisens": "E-pengeforetak",
+      "lover": [
+        "finansforetaksloven"
+      ],
+      "ordninger": [
+        "PSD2",
+        "PSD3"
+      ],
+      "begreper": [
+        "e-penge*",
+        "betalingstjenest*"
+      ]
+    },
+    {
+      "lisens": "Inkassoforetak",
+      "lover": [
+        "inkassoloven"
+      ],
+      "ordninger": [
+        "inkassosats*",
+        "salærsats*"
+      ],
+      "begreper": [
+        "betalingsanmerkning*"
+      ]
+    },
+    {
+      "lisens": "Kryptoeiendeler",
+      "lover": [],
+      "ordninger": [
+        "MiCA"
+      ],
+      "begreper": [
+        "kryptoeiendel*",
+        "kryptovaluta*",
+        "virtuell valuta"
+      ]
+    },
+    {
+      "lisens": "Skadeforsikringsforetak",
+      "lover": [
+        "forsikringsavtaleloven",
+        "forsikringsformidlingsloven"
+      ],
+      "ordninger": [
+        "Solvens II"
+      ],
+      "begreper": [
+        "skadeforsikring*",
+        "bilforsikring*",
+        "naturskade*"
+      ]
+    },
+    {
+      "lisens": "Livsforsikringsforetak",
+      "lover": [
+        "forsikringsavtaleloven",
+        "innskuddspensjonsloven"
+      ],
+      "ordninger": [
+        "Solvens II",
+        "egen pensjonskonto",
+        "obligatorisk tjenestepensjon"
+      ],
+      "begreper": [
+        "livsforsikring*",
+        "tjenestepensjon*",
+        "pensjonsleverandør*"
+      ]
+    },
+    {
+      "lisens": "Forsikringsformidling",
+      "lover": [
+        "forsikringsformidlingsloven"
+      ],
+      "ordninger": [
+        "IDD"
+      ],
+      "begreper": [
+        "forsikringsmegl*",
+        "forsikringsformidl*"
+      ]
+    },
+    {
+      "lisens": "Verdipapirforetak",
+      "lover": [
+        "verdipapirhandelloven"
+      ],
+      "ordninger": [
+        "MiFID"
+      ],
+      "begreper": [
+        "verdipapirforetak*",
+        "investeringsrådgivning*"
+      ]
+    },
+    {
+      "lisens": "Forvaltningsselskap for verdipapirfond",
+      "lover": [
+        "verdipapirfondloven"
+      ],
+      "ordninger": [
+        "UCITS",
+        "aksjesparekonto*"
+      ],
+      "begreper": [
+        "verdipapirfond*",
+        "fondsforvalt*"
+      ]
+    },
+    {
+      "lisens": "Forvalter av alternative investeringsfond",
+      "lover": [
+        "AIF-loven"
+      ],
+      "ordninger": [],
+      "begreper": [
+        "alternative investeringsfond*"
+      ]
+    },
+    {
+      "lisens": "Eiendomsmegling",
+      "lover": [
+        "eiendomsmeglingsloven",
+        "avhendingslova"
+      ],
+      "ordninger": [],
+      "begreper": [
+        "eiendomsmegl*"
+      ]
+    },
+    {
+      "lisens": "Regnskapsførerselskap",
+      "lover": [
+        "regnskapsførerloven"
+      ],
+      "ordninger": [],
+      "begreper": []
+    },
+    {
+      "lisens": "Revisjonsselskap",
+      "lover": [
+        "revisorloven"
+      ],
+      "ordninger": [
+        "revisjonsplikt*"
+      ],
+      "begreper": [
+        "revisjonsplikt*"
+      ]
+    }
+  ]
+}

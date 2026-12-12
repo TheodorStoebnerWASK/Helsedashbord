@@ -166,7 +166,8 @@ export function finnSignaler(dok, avsnitt, { maks = 40 } = {}) {
       const negert = NEGASJON.test(s);
       const avvist = negert && AVVIST.test(s);
       const forbehold = FORBEHOLD.filter(([, rx]) => rx.test(s)).map(([n]) => n);
-      const bransjer = BRANSJER.filter(([, , , rx]) => rx.test(kontekst) || rx.test(dok.tittel || '')).map(([id]) => id);
+      // Bransje bare fra selve signalsetningen (nabosetninger og dokumenttittel ga altfor brede bransjer)
+      const bransjer = BRANSJER.filter(([, , , rx]) => rx.test(s)).map(([id]) => id);
       const dimsKontekst = [...new Set([...dims, ...DIMENSJONER.filter(([, , rx]) => rx.test(lc(kontekst))).map(([id]) => id)])];
       const etter = s.slice(s.toLowerCase().indexOf(treff.toLowerCase()) + treff.length).replace(/^[\s,:–-]+/, '');
       const iDag = a.tekst !== s ? setninger(a.tekst).find((x) => x !== s && /(?<![\p{L}])(i dag|gjeldende|dagens|etter gjeldende rett|nåværende)(?![\p{L}])/iu.test(x)) : undefined;

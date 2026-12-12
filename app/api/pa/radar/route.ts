@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { ALLE_PERSONER, finnTeam, TEAMS } from '@/lib/team';
 import { brukerFraCookie, COOKIE_BRUKER } from '@/lib/overvaking/lager';
 import { endreKunder, kunderAktivert, type KundeSektor } from '@/lib/kundeLager';
-import { bygg, endreRadar, kortSignal, kundeoppfolging, lesRadar, muligheter } from '@/lib/radar/visning';
+import { analyseFor, bygg, endreRadar, kortSignal, kundeoppfolging, lesRadar, muligheter } from '@/lib/radar/visning';
 import { hentBrreg, hentFinanstilsynet, SEKTORNAVN } from '@/lib/radar/selskaper';
 import { lagRapport, periode, type RapportArt } from '@/lib/radar/rapport';
 import { radarData } from '@/lib/radar/data';
@@ -43,7 +43,7 @@ export async function GET(req: NextRequest) {
     const d = dokumenter[s.dok];
     const k = koblinger.get(s.id) || { liste: [], muligTotalt: 0 };
     const opprinnelig = s.gjentakelse ? radarData().perId.get(s.gjentakelse.av) : undefined;
-    const fraSammeDok = aktuelle.filter((x) => x.dok === s.dok && x.id !== s.id).sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, 15).map((x) => kortSignal(x, d));
+    const fraSammeDok = aktuelle.filter((x) => x.dok === s.dok && x.id !== s.id).sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt).slice(0, 15).map((x) => kortSignal(x, d));
     return Response.json({
       signal: { ...kortSignal(s, d), kontekst: s.kontekst, utdrag: s.utdrag, ki: s.ki }, dok: d ? { ...d, nevnte: d.nevnte?.slice(0, 15) } : null,
       koblinger: meg ? k.liste : k.liste.filter((x) => !x.kunde).map((x) => ({ ...x, ansvarlig: undefined, sektorer: [] })), muligTotalt: k.muligTotalt,
@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
   if (del === 'selskap') {
     const orgnr = q.get('orgnr') || '';
     const x = selskaper.find((s) => s.orgnr === orgnr);
-    const signaler = aktuelle.filter((s) => koblinger.get(s.id)?.liste.some((k) => k.orgnr === orgnr && k.niva !== 'mulig')).sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, 40)
+    const signaler = aktuelle.filter((s) => koblinger.get(s.id)?.liste.some((k) => k.orgnr === orgnr && k.niva !== 'mulig')).sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt).slice(0, 40)
       .map((s) => ({ ...kortSignal(s, dokumenter[s.dok]), kobling: koblinger.get(s.id)!.liste.find((k) => k.orgnr === orgnr) }));
     const bransjeSignaler = aktuelle.filter((s) => koblinger.get(s.id)?.liste.some((k) => k.orgnr === orgnr && k.niva === 'mulig')).length;
     return Response.json({ selskap: x ? { ...x, kunde: meg ? x.kunde : [] } : null, profil: radar.profiler[orgnr] || null, signaler, bransjeSignaler });
@@ -79,7 +79,8 @@ export async function GET(req: NextRequest) {
   const kundeListe = meg ? kundeoppfolging(aktuelle, koblinger, radar) : [];
   const brukt = new Set([...muligeListe.map((m) => m.signal), ...kundeListe.map((k) => k.signal), ...Object.keys(radar.vurderinger)]);
   // Listen begrenses til signaler med en viss prioritet (eller som er brukt/vurdert); resten finnes via søk i dokumentene
-  const utvalg = aktuelle.filter((s) => s.prioritet.total >= 35 || brukt.has(s.id)).sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, 2500);
+  // Råtreff lagres, men sendes bare med når de er vurdert eller brukt (eller filteret «vis råtreff» er på i grensesnittet)
+  const utvalg = aktuelle.filter((s) => analyseFor(s).niva !== 'ratreff' || brukt.has(s.id)).sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt).slice(0, 2500);
   const signaler = utvalg.map((s) => {
     const k = koblinger.get(s.id);
     const { dagens: _d, nytt: _n, regel: _r, retning: _re, kiVurdering: _k, ...lett } = kortSignal(s, dokumenter[s.dok]); // detaljene hentes ved åpning
@@ -89,6 +90,12 @@ export async function GET(req: NextRequest) {
   for (const d of Object.values(dokumenter)) { if (d.status === 'analysert') dokStat.analysert++; else if (d.status === 'feilet') dokStat.feilet++; else if (d.status === 'venter') dokStat.venter++; else dokStat.iKo++; }
   const ikkeAnalysert = Object.entries(dokumenter).filter(([, d]) => d.status !== 'analysert').sort((a, b) => String(b[1].dato || '').localeCompare(String(a[1].dato || ''))).slice(0, 300)
     .map(([id, d]) => ({ id, tittel: d.tittel, kilde: d.kilde, dokType: d.dokType, dato: d.dato, url: d.url, status: d.status, grunn: d.grunn, forsok: d.forsok }));
+  // Analysestatus (Kilder og kjøringer): nivåer, KI-dekning, fulltekst og KI-kostnad denne måneden
+  const analyseStat = { ratreff: 0, politisk: 0, kommersiell: 0, kiAnalysert: 0, venterPaKi: 0, fulltekst: 0, bareMetadata: 0, kiKostnadMnd: 0, kiGrunn: logg[0]?.ki?.grunn as string | undefined };
+  for (const s of aktuelle) { const a = analyseFor(s); analyseStat[a.niva]++; if (s.ki) analyseStat.kiAnalysert++; else if (a.niva === 'kommersiell') analyseStat.venterPaKi++; }
+  for (const d of Object.values(dokumenter)) if (d.status === 'analysert') { if (d.fulltekst) analyseStat.fulltekst++; else analyseStat.bareMetadata++; }
+  const mnd = new Date().toISOString().slice(0, 7);
+  analyseStat.kiKostnadMnd = Math.round(logg.filter((l) => l.tid.startsWith(mnd)).reduce((a, l) => a + (l.ki?.kostnad || 0), 0) * 100) / 100;
   const pa = TEAMS.pa.map((p) => p.id);
   // Logo og sektor for selskapene i salgsmuligheter og kundeoppfølging (fra markedsregisteret)
   const U = univers();
@@ -96,6 +103,7 @@ export async function GET(req: NextRequest) {
   for (const o of new Set([...muligeListe.map((m) => m.orgnr), ...kundeListe.map((k) => k.orgnr)])) { const x = U.per.get(o); selskapInfo[o] = { logo: x?.logo, hoved: x?.hoved || [] }; }
   return Response.json({
     selskapInfo,
+    analyseStat,
     meg, oppdatert: logg[0]?.tid, kilder: Object.fromEntries(Object.entries(kilder).filter(([id]) => !id.startsWith('_'))), logg: logg.slice(0, 20), dokStat, ikkeAnalysert, totalt: aktuelle.length,
     signaler, muligheter: muligeListe.map((m) => ({ ...m, tilstand: radar.muligheter[m.id] || null, ansvarligKunde: meg ? m.ansvarligKunde : undefined })),
     kunder: kundeListe, varsling: meg ? radar.varsling[meg] || null : null, rapportLogg: meg ? radar.rapporter.slice(0, 30) : [],
@@ -217,7 +225,7 @@ export async function POST(req: NextRequest) {
       if (ft) p.finanstilsynet = ft;
       if (b.nytt && !p.lagtTil) p.lagtTil = { av: meg, dato: nå() };
       for (const n of ['produkter', 'forretningsmodell', 'markeder', 'regulatorisk'] as const) if (f[n] !== undefined) p[n] = tekst(f[n], 1200) || undefined;
-      for (const n of ['lover', 'ordninger', 'konsesjoner', 'myndigheter', 'begreper', 'nace'] as const) if (f[n] !== undefined) p[n] = liste(f[n]);
+      for (const n of ['lover', 'ordninger', 'konsesjoner', 'myndigheter', 'begreper', 'nace', 'utelat'] as const) if (f[n] !== undefined) p[n] = liste(f[n]);
       if (f.bransjer !== undefined) p.bransjer = liste(f.bransjer, 10);
       if (f.navn !== undefined) p.navn = tekst(f.navn, 160) || p.navn;
       if (!p.bransjer?.length && p.nace?.length) p.bransjer = bransjerForNace(p.nace);

@@ -1,7 +1,7 @@
 // Leser radarens offentlige data (data/pa/radar) én gang per serverinstans. Dataene følger med hver publisering.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DokInfo, KildeInfo, Kjoring, Signal, SignalVurdering } from './typer';
+import { BRANSJER, type DokInfo, type KildeInfo, type Kjoring, type Signal, type SignalVurdering } from './typer';
 
 const MAPPE = join(process.cwd(), 'data/pa/radar');
 const les = <T,>(f: string, d: T): T => { try { return existsSync(join(MAPPE, f)) ? JSON.parse(readFileSync(join(MAPPE, f), 'utf8')) : d; } catch { return d; } };
@@ -12,6 +12,9 @@ export function radarData() {
   const signaler: Signal[] = [];
   const mappe = join(MAPPE, 'signaler');
   if (existsSync(mappe)) for (const f of readdirSync(mappe).filter((x) => x.endsWith('.json')).sort()) signaler.push(...les<Signal[]>(`signaler/${f}`, []));
+  // Bransjer regnes på nytt fra selve signalsetningen med dagens ordliste (eldre signaler fikk bransje fra
+  // nabosetninger og dokumenttittel, f.eks. «behandling av begjæringer om tvangssalg» → helse)
+  for (const s of signaler) s.bransjer = BRANSJER.filter((b) => b.rx.test(s.utdrag)).map((b) => b.id);
   signaler.sort((a, b) => String(b.dato || '').localeCompare(String(a.dato || '')) || b.prioritet.total - a.prioritet.total);
   cache = { signaler, perId: new Map(signaler.map((s) => [s.id, s])), dokumenter: les('dokumenter.json', {}), kilder: les('kilder.json', {}), logg: les('logg.json', []) };
   return cache;

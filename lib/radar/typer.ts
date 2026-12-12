@@ -15,6 +15,9 @@ export interface Milepael { tekst: string; dato?: string; omtrentlig?: boolean }
 export interface KiVurdering {
   modell: string; dato: string; signal: boolean; tittel: string; hvaEndres: string; dagens?: string; nytt?: string; type: SignalType;
   negert: boolean; avvist: boolean; forbehold: string[]; konsekvenser: { art: 'risiko' | 'mulighet'; tekst: string }[]; bransjer: string[]; vurdering: string;
+  /** Utvidet analyse (oppdraget punkt 11): kommersiell betydning, rammevilkår, hva som berøres og hvordan */
+  kommersiell?: 'ingen' | 'lav' | 'middels' | 'høy'; historiskReferanse?: boolean; rammevilkar?: string; berorer?: string[]; hvordan?: string;
+  avhengigheter?: string[]; behov?: string; milepael?: string;
   dyp?: { modell: string; konsekvenser: { dimensjon: string; art: 'risiko' | 'mulighet'; tekst: string; hvem: string }[]; radgivningsbehov: string; forretningsmodeller: string[]; usikkerhet: string };
 }
 export interface Signal {
@@ -62,6 +65,8 @@ export interface Profil {
   orgnr: string; navn?: string;
   nace?: string[]; bransjer?: string[]; produkter?: string; forretningsmodell?: string; markeder?: string;
   regulatorisk?: string; lover?: string[]; ordninger?: string[]; konsesjoner?: string[]; myndigheter?: string[]; begreper?: string[];
+  /** Begreper fra grunnprofilen som rådgiveren har tatt bort for dette selskapet */
+  utelat?: string[];
   /** Hva som er hentet automatisk (og fra hvor) */
   brreg?: { navn: string; nace: string[]; naceTekst?: string[]; formaal?: string; ansatte?: number; hjemmeside?: string; hentet: string };
   finanstilsynet?: { lisenser: string[]; hentet: string };
@@ -84,7 +89,13 @@ export interface RadarSelskap {
   kunde: { sektor: string; status?: string; ansvarlig?: string }[]; profil?: Profil; bransjer: string[];
   /** Organisasjonsform (fra markedsregisteret), brukes til strengere navnetreff for aksjeselskaper */
   form?: string;
+  /** Undersektorer (næringskode, mest presise først) og konsesjoner hos Finanstilsynet fra markedsregisteret */
+  under?: string[]; lisenser?: string[];
+  /** Offentlig eller administrativ aktør (helseforetak, direktorat, kommune): kan kobles, men blir aldri salgsmulighet */
+  offentlig?: boolean;
 }
 export type KoblingNiva = 'dokumentert' | 'sannsynlig' | 'mulig';
-export const KOBLINGNAVN: Record<KoblingNiva, string> = { dokumentert: 'Dokumentert kobling', sannsynlig: 'Sannsynlig (konkret eksponering)', mulig: 'Mulig (bransje, bør vurderes)' };
-export interface Kobling { orgnr: string; navn: string; niva: KoblingNiva; grunn: string[]; kunde: boolean; ansvarlig?: string; sektorer: string[] }
+/** dokumentert = dokumentert selskapseksponering, sannsynlig = begrunnet mulig eksponering, mulig = generell bransjerelevans.
+ *  Bare de to første kan gi salgsmuligheter, kundeoppfølging og varsler. */
+export const KOBLINGNAVN: Record<KoblingNiva, string> = { dokumentert: 'Dokumentert eksponering', sannsynlig: 'Begrunnet mulig eksponering', mulig: 'Generell bransjerelevans' };
+export interface Kobling { orgnr: string; navn: string; niva: KoblingNiva; grunn: string[]; kunde: boolean; ansvarlig?: string; sektorer: string[]; offentlig?: boolean; /** Koblingen bygger bare på den automatiske grunnprofilen (næringskode) */ grunnprofil?: boolean; /** Antall virksomheter som deler begrepet */ bredde?: number; /** Begrepet kommer fra en konsesjon hos Finanstilsynet */ lisens?: boolean }

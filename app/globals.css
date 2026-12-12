@@ -2217,3 +2217,21 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   .rd-rapportfelt, .pa-profil .fakta { grid-template-columns: 1fr; }
 }
+
+/* Radar: signalrad og signalprofil (analysenivåer) */
+.rd-rad-besk { display: block; font: var(--type-body-sm); color: var(--text-secondary); margin: 2px 0 4px; max-width: 80ch; }
+.rd-frist { display: inline-block; font: var(--type-caption); font-size: 11.5px; padding: 1px 6px; border: 1px solid var(--border-hairline); white-space: nowrap; }
+.rd-kat-venter { border-style: dashed; }
+.rd-signalprofil { display: flex; flex-direction: column; gap: var(--space-4); }
+.rd-signalprofil > section { display: flex; flex-direction: column; gap: 4px; }
+.rd-signalprofil > section h4 { margin: 0; font: var(--type-label); }
+.rd-analysegrunnlag { border-top: 1px solid var(--border-hairline); padding-top: var(--space-3); }
+.rd-analysegrunnlag summary { cursor: pointer; font: var(--type-body-sm); color: var(--text-secondary); }
+.ov-to-lik { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .ov-to-lik { grid-template-columns: minmax(0, 1fr); } }
+.sektor-chips { margin-bottom: var(--space-3); }
+.sektor-chips.under { padding-left: var(--space-3); border-left: 2px solid var(--border-hairline); }
+.sektor-chips .chip .dempet { font-size: 11.5px; }
+.chip.på .dempet { color: inherit; opacity: 0.7; }
+.eks-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.eks-liste li.ute { text-decoration: line-through; color: var(--text-secondary); }

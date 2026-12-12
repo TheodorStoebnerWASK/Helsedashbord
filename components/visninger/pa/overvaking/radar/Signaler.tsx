@@ -11,7 +11,7 @@ export function PolitiskeSignaler() {
   return <MedRadar>{(r) => <Innhold r={r} />}</MedRadar>;
 }
 
-const RANG = { raskt: 0, oppfolging: 1, folg: 2 } as const;
+const RANG = { raskt: 0, venter: 1, oppfolging: 2, folg: 3 } as const;
 
 function Innhold({ r }: { r: RTilstand }) {
   const start = useRadarStart('ovsignaler');
@@ -22,7 +22,7 @@ function Innhold({ r }: { r: RTilstand }) {
   const [antall, setAntall] = useState(40);
   useEffect(() => { if (start?.id) { setAapen(start.id); setVisning('liste'); } if (start?.hoved) sett({ hoved: start.hoved }); }, [start]); // eslint-disable-line react-hooks/exhaustive-deps
   const liste = r.signaler.filter((s) => passerFilter(s, f) || s.id === aapen)
-    .sort((a, b) => sorter === 'kategori' ? RANG[a.kategori] - RANG[b.kategori] || b.prioritet.total - a.prioritet.total : sorter === 'dato' ? String(b.dato || '').localeCompare(String(a.dato || '')) : b.funnet.localeCompare(a.funnet) || b.prioritet.total - a.prioritet.total);
+    .sort((a, b) => sorter === 'kategori' ? RANG[a.kategori] - RANG[b.kategori] || b.vekt - a.vekt : sorter === 'dato' ? String(b.dato || '').localeCompare(String(a.dato || '')) : b.funnet.localeCompare(a.funnet) || b.vekt - a.vekt);
   const forst = aapen ? [...liste.filter((s) => s.id === aapen), ...liste.filter((s) => s.id !== aapen)] : liste;
   // Gruppering: samme politiske prosess (sak, melding, høring) eller samme dokument
   const grupper = useMemo(() => {
@@ -41,7 +41,7 @@ function Innhold({ r }: { r: RTilstand }) {
         <Segment etikett="Sorter" verdi={sorter} sett={setSorter} valg={[{ id: 'kategori', navn: 'Viktigst' }, { id: 'dato', navn: 'Dokumentdato' }, { id: 'funnet', navn: 'Nyeste funn' }]} />
       </>}>
         <Filterlinje f={f} sett={sett} hovedsektorer={r.hovedsektorer} />
-        <p className="dempet liten-tekst">{liste.length} av {r.signaler.length} signaler. Bare myndighetenes egne dokumenter (regjeringen, departementene, Stortinget, direktoratene); høringssvar og innspill fra selskaper og organisasjoner er ikke signaler. Historiske referanser er skjult som standard.</p>
+        <p className="dempet liten-tekst">{liste.length} av {r.signaler.length} politiske signaler. Råtreff (historiske referanser, budsjettlinjer, gjentakelser og nektende setninger) lagres, men vises ikke her.</p>
         {liste.length === 0 ? <p className="tomt">Ingen signaler med disse filtrene.</p> : visning === 'liste' ? (
           <ul className="rd-liste">{forst.slice(0, antall).map((s) => <SignalRad key={s.id} s={s} r={r} aapen={aapen === s.id} sett={setAapen} />)}</ul>
         ) : (

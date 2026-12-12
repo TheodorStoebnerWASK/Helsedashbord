@@ -23,7 +23,7 @@ export function Selskapsprofiler() {
 // Ett kort per selskap (som Salgsmuligheter i WA Helse), med den beste muligheten øverst og resten under «Vis flere».
 // Automatiske kandidater skilles fra muligheter en rådgiver har vurdert. Ingenting sendes, avtales eller endres i CRM-et
 // uten at en rådgiver trykker på knappen.
-const RANG = { raskt: 0, oppfolging: 1, folg: 2 } as const;
+const RANG = { raskt: 0, venter: 1, oppfolging: 2, folg: 3 } as const;
 function Muligheter({ r }: { r: RTilstand }) {
   const start = useRadarStart('ovmuligheter');
   const [status, setStatus] = useState<'apne' | 'vurdert' | 'avvist' | 'overfort' | 'alle'>('apne');
@@ -38,7 +38,7 @@ function Muligheter({ r }: { r: RTilstand }) {
   const hoved = (m: RMulighet) => (r.selskapInfo?.[m.orgnr]?.hoved?.length ? r.selskapInfo[m.orgnr].hoved : perId.get(m.signal)?.hoved || []);
   const passer = (m: RMulighet) => (status === 'alle' || (status === 'apne' ? ['ny', 'lagret', 'vurdert'].includes(st(m)) : st(m) === status))
     && (!ansvarlig || (ansvarlig === 'uten' ? !m.tilstand?.ansvarlig : m.tilstand?.ansvarlig === ansvarlig)) && (!niva || m.niva === niva) && (!sektorValg || hoved(m).includes(sektorValg));
-  const verdi = (m: RMulighet) => { const s = perId.get(m.signal); return s ? RANG[s.kategori] * 1000 - s.prioritet.total - (m.niva === 'dokumentert' ? 5 : 0) : 9999; };
+  const verdi = (m: RMulighet) => { const s = perId.get(m.signal); return s ? RANG[s.kategori] * 1000 - s.vekt - (m.niva === 'dokumentert' ? 5 : 0) : 9999; };
   const perSelskap = new Map<string, RMulighet[]>();
   for (const m of r.muligheter) if (passer(m) || m.id === fokus) perSelskap.set(m.orgnr, [...(perSelskap.get(m.orgnr) || []), m]);
   const kort = [...perSelskap.entries()].map(([orgnr, l]) => ({ orgnr, liste: l.sort((a, b) => Number(b.id === fokus) - Number(a.id === fokus) || verdi(a) - verdi(b)) }))
@@ -93,14 +93,14 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
             <span>Ansvarlig: {t?.ansvarlig ? navnPaa(r, t.ansvarlig) : <span className="dempet">ikke tildelt</span>}</span>
           </span>
         </div>
-        {s && <KategoriMerke k={s.kategori} />}
+        {s && <KategoriMerke k={s.kategori} tidskritisk={s.tidskritisk} />}
       </div>
       <dl className="salgskort-punkter">
         <div><dt>Hva har skjedd</dt><dd>{ki?.nytt || s?.tittel || m.signal}{s && <span className="dempet"> · {s.avsender}{s.dato ? `, ${dato(s.dato)}` : ''}</span>}</dd></div>
         <div><dt>Hvorfor relevant</dt><dd>{ki?.hvorfor || m.grunn.join('; ')}{ki?.avhengighet ? <><br /><span className="dempet">Kommersiell avhengighet: {ki.avhengighet}</span></> : null}</dd></div>
         <div><dt>Mulig rådgivningsbehov</dt><dd>{t?.behov || ki?.behov || s?.radgivningsbehov || <span className="dempet">Ikke vurdert ennå</span>}</dd></div>
         <div><dt>Neste milepæl</dt><dd>{ki?.milepael || (s?.milepael ? milepaelTekst(s.milepael) : <span className="dempet">Ikke oppgitt i kilden</span>)}</dd></div>
-        <div><dt>Kildegrunnlag</dt><dd>{s ? <>{s.dokUrl ? <a href={s.dokUrl} target="_blank" rel="noreferrer">{s.dokTittel}</a> : s.dokTittel}{sted(s) ? `, ${sted(s)}` : ''} · <TypeMerke type={s.type} /> · {m.niva === 'dokumentert' ? 'selskapet er nevnt i kilden' : m.niva === 'sannsynlig' ? 'konkret eksponering i selskapsprofilen' : 'lagt til manuelt'}</> : m.signal}</dd></div>
+        <div><dt>Kildegrunnlag</dt><dd>{s ? <>{s.dokUrl ? <a href={s.dokUrl} target="_blank" rel="noreferrer">{s.dokTittel}</a> : s.dokTittel}{sted(s) ? `, ${sted(s)}` : ''} · <TypeMerke type={s.type} /> · {m.niva === 'dokumentert' ? 'selskapet er nevnt i kilden' : m.niva === 'sannsynlig' ? 'begrunnet eksponering i selskapsprofilen' : 'lagt til manuelt'}{m.flere?.length ? <span className="dempet"> · samme prosess i {m.flere.length} andre dokument{m.flere.length === 1 ? '' : 'er'}</span> : null}</> : m.signal}</dd></div>
       </dl>
       {ki && (
         <details className="salgskort-flere"><summary>KI-vurdering ({dato(ki.dato)}){ki.relevant ? '' : ': vurdert som ikke relevant'}</summary>
@@ -214,7 +214,7 @@ function Kunder({ r }: { r: RTilstand }) {
     const g = grupper.get(k.orgnr) || { navn: k.navn, ansvarlig: k.ansvarlig, sektorer: k.sektorer, rader: [] };
     g.rader.push(k); grupper.set(k.orgnr, g);
   }
-  const liste = [...grupper.entries()].sort((a, b) => Math.max(...b[1].rader.map((x) => perId.get(x.signal)?.prioritet.total || 0)) - Math.max(...a[1].rader.map((x) => perId.get(x.signal)?.prioritet.total || 0)));
+  const liste = [...grupper.entries()].sort((a, b) => Math.max(...b[1].rader.map((x) => perId.get(x.signal)?.vekt || 0)) - Math.max(...a[1].rader.map((x) => perId.get(x.signal)?.vekt || 0)));
   return (
     <div className="ov rd">
       <Seksjon tittel="Kundeoppfølging">

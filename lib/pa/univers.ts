@@ -10,6 +10,10 @@ export interface UniversSelskap {
   kommune?: string; fylke?: string; hjemmeside?: string; stiftet?: string; konsern?: boolean; formaal?: string;
   under: string[]; hoved: string[]; registre: string[];
   regnskap?: Aar[]; konsernRegnskap?: Aar[]; regnskapHentet?: string; omsetningNok: number | null; logo?: string;
+  lisenser?: string[];
+  /** Konsern: juridiske enheter med samme nettdomene som begge er registrert i konsern. Den største er konsernspiss
+   *  i registeret; de andre peker på den og telles ikke i summene når spissen har konsernregnskap. */
+  medlemAv?: string; medlemmer?: string[];
 }
 
 const SMÅ = new Set(['AS', 'ASA', 'SA', 'NUF', 'BA', 'DA', 'ANS', 'KS', 'SF', 'HF', 'RHF', 'IKS', 'KF', 'AB', 'AG', 'ASA.', 'II', 'III', 'IV']);
@@ -34,7 +38,18 @@ export function univers() {
   const fil = join(process.cwd(), 'data/pa/marked.json');
   let d: { oppdatert?: string; selskaper: UniversSelskap[] } = { selskaper: [] };
   try { if (existsSync(fil)) d = JSON.parse(readFileSync(fil, 'utf8')); } catch { /* tomt univers */ }
-  const liste = d.selskaper.map((s) => ({ ...s, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune }));
+  const liste: UniversSelskap[] = d.selskaper.map((s) => ({ ...s, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune }));
+  // Samme virksomhet gjennom flere juridiske enheter: grupperes på nettdomene når enhetene er i konsern
+  const domene = (h?: string) => { if (!h) return ''; const d = h.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0]; const del = d.split('.'); return del.length >= 2 ? del.slice(-2).join('.') : ''; };
+  const grupper = new Map<string, UniversSelskap[]>();
+  for (const s of liste) { const dm = domene(s.hjemmeside); if (dm && s.konsern) grupper.set(dm, [...(grupper.get(dm) || []), s]); }
+  for (const g of grupper.values()) {
+    if (g.length < 2) continue;
+    g.sort((a, b) => (b.konsernRegnskap?.length ? 1 : 0) - (a.konsernRegnskap?.length ? 1 : 0) || (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1) || (b.ansatte ?? 0) - (a.ansatte ?? 0));
+    const [spiss, ...rest] = g;
+    spiss.medlemmer = rest.map((x) => x.orgnr);
+    for (const x of rest) x.medlemAv = spiss.orgnr;
+  }
   CACHE = { tid: Date.now(), oppdatert: d.oppdatert, liste, per: new Map(liste.map((s) => [s.orgnr, s])) };
   return CACHE;
 }

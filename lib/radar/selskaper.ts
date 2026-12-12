@@ -11,6 +11,7 @@ import { lesEkstra, type EkstraSektor } from '@/lib/markedEkstra';
 import type { KundeInfo, Selskap } from '@/lib/types';
 import { bransjerForNace, type Profil, type RadarSelskap } from './typer';
 import { univers } from '@/lib/pa/univers';
+import { underForNace } from './sektorer';
 
 type CfgSelskap = { id: string; navn: string; orgnr?: string; om?: string };
 type Tall = { selskaper: { id: string; orgnr?: string; bransje?: string; offisieltNavn?: string }[] };
@@ -34,9 +35,19 @@ function faste() {
     for (const s of (cfg as unknown as { selskaper: CfgSelskap[] }).selskaper) legg(s.orgnr, s.navn, navn, t.get(s.id)?.bransje, s.om);
   }
   // Markedsregisteret i WA Public Affairs (bredt univers fra Brønnøysund). Bare navn og næring; ingen kundestatus.
-  for (const s of univers().liste) { legg(s.orgnr, s.navn, 'Markedsregisteret', s.nace ? `${s.nace} ${s.naceTekst || ''}`.trim() : undefined, s.formaal); const x = ut.get(s.orgnr); if (x) x.form = s.form; }
+  for (const s of univers().liste) {
+    legg(s.orgnr, s.navn, 'Markedsregisteret', s.nace ? `${s.nace} ${s.naceTekst || ''}`.trim() : undefined, s.formaal);
+    const x = ut.get(s.orgnr); if (x) { x.form = s.form; x.under = s.under; x.lisenser = s.lisenser; }
+  }
+  // Offentlige og administrative aktører (helseforetak, direktorater, kommuner) er med i de andre registrene, men er
+  // ikke en del av markedsuniverset og skal aldri bli automatiske salgsmuligheter
+  const iUnivers = new Set(univers().liste.map((s) => s.orgnr));
+  for (const x of ut.values()) if (!iUnivers.has(x.orgnr) && erOffentlig(x.navn, x.nace)) x.offentlig = true;
   return ut;
 }
+/** Offentlig forvaltning ut fra navn og næringskode (for selskaper som ikke står i markedsregisteret) */
+export const erOffentlig = (navn: string, nace: string[] = []) =>
+  nace.some((k) => k.startsWith('84')) || /(?<![\p{L}])(?:R?HF|helseforetak|sykehuset?|universitetssykehus|kommune|fylkeskommune|direktorat(?:et)?|tilsynet|departement(?:et)?|etaten|statsforvalter(?:en)?|Statens [\p{L}]+|Nav)(?![\p{L}])/iu.test(navn) && !/apotek/i.test(navn);
 let FASTE: Map<string, RadarSelskap> | null = null;
 /** Nøkkel i CRM-et → org.nr. (WA Helse bruker org.nr. som nøkkel; Maritim og Kritisk bruker id fra selskapslisten) */
 let NOKKEL: Map<string, string> | null = null;
@@ -94,7 +105,11 @@ export async function alleSelskaper(profiler: Record<string, Profil>): Promise<R
     if (!x.formaal && p.brreg?.formaal) x.formaal = p.brreg.formaal;
     ut.set(p.orgnr, x);
   }
-  for (const x of ut.values()) x.bransjer = x.profil?.bransjer?.length ? x.profil.bransjer : bransjerForNace(x.nace);
+  for (const x of ut.values()) {
+    x.bransjer = x.profil?.bransjer?.length ? x.profil.bransjer : bransjerForNace(x.nace);
+    if (!x.under?.length) x.under = underForNace(x.nace);
+    if (x.offentlig === undefined && !x.registre.includes('Markedsregisteret') && erOffentlig(x.navn, x.nace)) x.offentlig = true;
+  }
   return [...ut.values()].sort((a, b) => a.navn.localeCompare(b.navn, 'nb'));
 }
 

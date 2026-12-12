@@ -1,5 +1,6 @@
-// Sektorer i radaren (config/pa/radar-sektorer.json). Et signal hører til en sektor når selve kildeteksten
-// (utdraget og setningene rundt) treffer et av sektorens uttrykk. Ingen kobling bygger på dokumenttittelen alene.
+// Sektorer i radaren (config/pa/radar-sektorer.json). Et signal hører til en sektor når selve signalsetningen treffer
+// et av sektorens uttrykk. Nabosetninger og dokumenttittelen teller ikke: det var de som ga f.eks. en endring i
+// bygningsloven et dusin sektorer. Samme inndeling brukes for selskapene (næringskoder) og signalene.
 import cfg from '@/config/pa/radar-sektorer.json';
 
 export interface Sektor { id: string; navn: string; beskrivelse: string }
@@ -11,8 +12,7 @@ const cache = new Map<string, string[]>();
 export function sektorerFor(s: { id: string; utdrag: string; kontekst?: string }): string[] {
   let v = cache.get(s.id);
   if (!v) {
-    const t = `${s.utdrag} ${s.kontekst || ''}`;
-    v = RX.filter((x) => x.rx.test(t)).map((x) => x.id);
+    v = RX.filter((x) => x.rx.test(s.utdrag)).map((x) => x.id);
     if (cache.size > 50_000) cache.clear();
     cache.set(s.id, v);
   }
@@ -28,3 +28,11 @@ export const HOVED_FOR: Record<string, string> = Object.fromEntries(HOVEDSEKTORE
 export const POLITIKKOMRADER = new Set(cfg.sektorer.filter((s) => (s as { tverrgaende?: boolean }).tverrgaende).map((s) => s.id));
 /** Hovedsektorene et signal hører til (via undersektorene) */
 export const hovedsektorerFor = (s: { id: string; utdrag: string; kontekst?: string }) => [...new Set(sektorerFor(s).map((u) => HOVED_FOR[u]).filter(Boolean))];
+
+/** Undersektorer ut fra næringskoder, mest presise treff først (det første er virksomhetens primære) */
+const NACE = cfg.sektorer.filter((s) => (s as { nace?: string[] }).nace?.length).map((s) => ({ id: s.id, nace: (s as { nace: string[] }).nace }));
+export function underForNace(koder: string[]): string[] {
+  const ut: { id: string; l: number; i: number }[] = [];
+  koder.forEach((k, i) => { for (const s of NACE) { const l = Math.max(-1, ...s.nace.filter((p) => k.startsWith(p)).map((p) => p.length)); if (l >= 0) ut.push({ id: s.id, l, i }); } });
+  return [...new Set(ut.sort((a, b) => a.i - b.i || b.l - a.l).map((x) => x.id))];
+}

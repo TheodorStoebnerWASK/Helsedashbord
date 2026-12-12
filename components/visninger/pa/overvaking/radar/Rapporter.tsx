@@ -151,6 +151,22 @@ function Kilder({ r }: { r: RTilstand }) {
         <Stat tall={r.dokStat.feilet} etikett="feilet" />
         <Stat tall={r.totalt} etikett="signaler siste 18 måneder" />
       </div>
+      {r.analyseStat && (
+        <Seksjon tittel="Analyse">
+          <div className="stats kompakt">
+            <Stat tall={r.analyseStat.ratreff} etikett="råtreff" hint="lagret, vises ikke" />
+            <Stat tall={r.analyseStat.politisk} etikett="politiske signaler" />
+            <Stat tall={r.analyseStat.kommersiell} etikett="kommersielt relevante" />
+            <Stat tall={r.analyseStat.kiAnalysert} etikett="KI-analysert" />
+            <Stat tall={r.analyseStat.venterPaKi} etikett="venter på KI-analyse" />
+          </div>
+          <p className="dempet liten-tekst">
+            Fulltekst: {r.analyseStat.fulltekst} dokumenter · bare metadata: {r.analyseStat.bareMetadata}.
+            {' '}KI-analyse: {r.analyseStat.kiGrunn ? `kjører ikke (${r.analyseStat.kiGrunn})` : 'aktiv'}{r.analyseStat.kiKostnadMnd != null ? ` · kostnad denne måneden ca. ${r.analyseStat.kiKostnadMnd.toFixed(2)} USD` : ''}.
+            {' '}Uten KI-analyse prioriteres signaler regelbasert, og de viktigste får status «Venter på analyse».
+          </p>
+        </Seksjon>
+      )}
       <Seksjon tittel="Kilderegister">
         <p className="dempet liten-tekst">Radaren leser fulltekst der kildene tillater det. Dokumenter som ikke er hentet eller analysert, vises nedenfor og regnes aldri som analysert.</p>
         <div className="tabell-wrap"><table className="tabell">

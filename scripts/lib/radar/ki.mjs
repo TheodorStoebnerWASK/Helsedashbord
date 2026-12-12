@@ -16,7 +16,16 @@ Regler:
 - Ikke finn på sitater, frister, beløp, aktører eller intensjoner. Er du usikker, si det i vurderingen.
 - Registrer negasjoner, forbehold og forslag som avvises.
 - Konsekvenser er mulige følger for virksomheter (risiko eller mulighet), formulert som vurderinger («kan …»), ikke som fakta.
-- Skriv kort og konkret på norsk bokmål. Ingen lange tankestreker.`;
+- Skill mellom politisk intensjon, faglig anbefaling, opposisjonsforslag, regjeringens formelle forslag og vedtatt endring.
+- Skill nye signaler fra historiske referanser (omtale av eldre forslag, vedtak eller dokumenter i et nytt dokument).
+- Er det ingen konkret kommersiell konsekvens, sett kommersiell til «ingen» eller «lav». Bransjetilhørighet alene er ikke en konsekvens.
+- Tittelen skal beskrive den konkrete endringen (f.eks. «Forslag om redusert gebyr ved begjæring om tvangssalg»), ikke gjengi setningen.
+- Skriv kort og konkret på norsk bokmål. Ingen lange tankestreker.
+
+For hvert utdrag besvarer du: 1) hva er faktisk nytt, 2) hva vurderes, foreslås eller besluttes endret, 3) hvem står bak,
+4) hvilke eksisterende rammevilkår kan påvirkes, 5) hvilke produkter, tjenester eller forretningsmodeller kan berøres,
+6) hvordan de konkret kan berøres, 7) hvilke typer virksomheter som har de aktuelle avhengighetene, 8) mulig rådgivningsbehov,
+9) neste dokumenterte milepæl (bare hvis den står i teksten).`;
 
 export async function kiAnalyse(signaler, dokumenter, { budsjettKjoring = 0.5, budsjettIgjen = 10, maksBillig = 150, maksGrundig = 8, logg = console.log } = {}) {
   const status = { kjørt: false, billig: 0, grundig: 0, kostnad: 0, feil: [] };
@@ -35,10 +44,14 @@ export async function kiAnalyse(signaler, dokumenter, { budsjettKjoring = 0.5, b
     type: z.enum(TYPER), negert: z.boolean(), avvist: z.boolean(), forbehold: z.array(z.string()),
     konsekvenser: z.array(z.object({ art: z.enum(['risiko', 'mulighet']), tekst: z.string() })),
     bransjer: z.array(z.string()), vurdering: z.string(),
+    kommersiell: z.enum(['ingen', 'lav', 'middels', 'høy']), historiskReferanse: z.boolean(), rammevilkar: z.string(),
+    berorer: z.array(z.string()), hvordan: z.string(), avhengigheter: z.array(z.string()), behov: z.string(), milepael: z.string(),
   })) });
 
   // Trinn 1: rimelig gjennomgang i bunker
-  const kandidater = signaler.filter((s) => !s.ki).sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, maksBillig);
+  // Bare potensielt relevante politiske signaler: ikke nektende setninger, gjentakelser eller treff uten kommersiell dimensjon
+  const kandidater = signaler.filter((s) => !s.ki && !(s.negert && !s.avvist) && s.gjentakelse?.art !== 'gjentatt' && s.dimensjoner?.length && s.type !== 'innspill')
+    .sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, maksBillig);
   for (let i = 0; i < kandidater.length && status.kostnad < tak; i += 15) {
     const del = kandidater.slice(i, i + 15);
     const input = del.map((s) => { const d = dokumenter[s.dok] || {}; return { id: s.id, dokument: `${d.dokType || ''}: ${d.tittel || ''}`, avsender: d.avsender, dato: (d.dato || '').slice(0, 10), utdrag: s.utdrag, kontekst: s.kontekst || '' }; });
@@ -53,7 +66,9 @@ export async function kiAnalyse(signaler, dokumenter, { budsjettKjoring = 0.5, b
       if (svar.stop_reason === 'refusal' || !svar.parsed_output) { status.feil.push(`bunke uten svar (${svar.stop_reason})`); continue; }
       for (const r of svar.parsed_output.resultater) {
         const s = del.find((x) => x.id === r.id); if (!s) continue;
-        s.ki = { modell: svar.model, dato: new Date().toISOString().slice(0, 10), signal: r.signal, tittel: r.tittel.slice(0, 140), hvaEndres: r.hvaEndres.slice(0, 400), dagens: r.dagens.slice(0, 400) || undefined, nytt: r.nytt.slice(0, 400) || undefined, type: r.type, negert: r.negert, avvist: r.avvist, forbehold: r.forbehold.slice(0, 4), konsekvenser: r.konsekvenser.slice(0, 5), bransjer: r.bransjer.slice(0, 5), vurdering: r.vurdering.slice(0, 500) };
+        s.ki = { modell: svar.model, dato: new Date().toISOString().slice(0, 10), signal: r.signal, tittel: r.tittel.slice(0, 140), hvaEndres: r.hvaEndres.slice(0, 400), dagens: r.dagens.slice(0, 400) || undefined, nytt: r.nytt.slice(0, 400) || undefined, type: r.type, negert: r.negert, avvist: r.avvist, forbehold: r.forbehold.slice(0, 4), konsekvenser: r.konsekvenser.slice(0, 5), bransjer: r.bransjer.slice(0, 5), vurdering: r.vurdering.slice(0, 500),
+          kommersiell: r.kommersiell, historiskReferanse: r.historiskReferanse || undefined, rammevilkar: r.rammevilkar.slice(0, 300) || undefined, berorer: r.berorer.slice(0, 6), hvordan: r.hvordan.slice(0, 500) || undefined,
+          avhengigheter: r.avhengigheter.slice(0, 6), behov: r.behov.slice(0, 400) || undefined, milepael: r.milepael.slice(0, 200) || undefined };
         status.billig++;
       }
     } catch (e) {
@@ -64,7 +79,7 @@ export async function kiAnalyse(signaler, dokumenter, { budsjettKjoring = 0.5, b
 
   // Trinn 2: grundig analyse av de viktigste (reelle) signalene
   const Dyp = z.object({ konsekvenser: z.array(z.object({ dimensjon: z.string(), art: z.enum(['risiko', 'mulighet']), tekst: z.string(), hvem: z.string() })), radgivningsbehov: z.string(), forretningsmodeller: z.array(z.string()), usikkerhet: z.string() });
-  const topp = signaler.filter((s) => s.ki?.signal && !s.ki.dyp).sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, maksGrundig);
+  const topp = signaler.filter((s) => s.ki?.signal && !s.ki.dyp && ['middels', 'høy'].includes(s.ki.kommersiell) && !s.ki.historiskReferanse).sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, maksGrundig);
   for (const s of topp) {
     if (status.kostnad >= tak) break;
     const d = dokumenter[s.dok] || {};

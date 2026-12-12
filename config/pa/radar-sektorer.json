@@ -1,975 +1,1130 @@
 {
- "_kommentar": "Sektorer i WA Public Affairs. Hovedsektorer samler undersektorene. Undersektorene brukes både for selskaper (næringskoder, 'nace' er prefiks på hovednæringskoden i Enhetsregisteret) og for politiske signaler ('ord' er regulære uttrykk mot kildeteksten). Skatt og avgift er et tverrgående politikkområde, ikke en næringssektor. Ingen kategorier er slettet; 'bransjer' kobler de eldre radarbransjene til hovedsektorene.",
- "sektorer": [
-  {
-   "id": "fintech",
-   "navn": "Fintech og betaling",
-   "beskrivelse": "Betalingstjenester, e-penger, kryptoeiendeler, låneformidling, gjeldsinformasjon og digitale finansielle tjenester.",
-   "ord": [
-    "fintech",
-    "betalingstjenest",
-    "betalingsforetak",
-    "betalingsløsning",
-    "betalingssystem",
-    "betalingsformidling",
-    "e-penge",
-    "kryptoeiendel",
-    "kryptovaluta",
-    "virtuell valuta",
-    "MiCA",
-    "PSD ?[23]",
-    "åpen bank",
-    "open banking",
-    "låneformidl",
-    "gjeldsinformasjon",
-    "gjeldsregister",
-    "kjøp nå,? betal senere",
-    "forbrukslån",
-    "forbrukskreditt",
-    "kredittkort",
-    "inkasso",
-    "digital(?:e)? identitet",
-    "BankID",
-    "Vipps",
-    "kontanttjeneste",
-    "kontant(?:er|betaling|tilgang)",
-    "sandkasse"
-   ],
-   "nace": [
-    "64.92",
-    "64.99",
-    "66.19",
-    "82.91"
-   ],
-   "minAnsatte": 5
-  },
-  {
-   "id": "bank",
-   "navn": "Bank",
-   "beskrivelse": "Banker og kredittinstitusjoner: kapitalkrav, utlån, boliglån, innskudd og banknæringens rammevilkår.",
-   "ord": [
-    "bank(?:er|ene|en|virksomhet|næring|sektor|tjeneste|kund|kontor|lån|innskudd|skatt)?(?![\\p{L}])",
-    "sparebank",
-    "finansforetak",
-    "finansieringsforetak",
-    "kredittinstitusjon",
-    "kapitalkrav",
-    "systemrisikobuffer",
-    "motsyklisk",
-    "utlånsforskrift",
-    "boliglånsforskrift",
-    "boliglån",
-    "egenkapitalbevis",
-    "innskuddsgaranti",
-    "bankenes sikringsfond",
-    "finansskatt",
-    "rentetak",
-    "IRB"
-   ],
-   "nace": [
-    "64.19",
-    "64.11"
-   ],
-   "minAnsatte": 5,
-   "instsektor": [
-    "3200",
-    "3500"
-   ]
-  },
-  {
-   "id": "forsikring",
-   "navn": "Forsikring og pensjon",
-   "beskrivelse": "Skade- og livsforsikring, tjenestepensjon og pensjonsleverandører.",
-   "ord": [
-    "forsikring",
-    "forsikringsselskap",
-    "tjenestepensjon",
-    "pensjonskasse",
-    "pensjonsleverandør",
-    "egen pensjonskonto",
-    "innskuddspensjon",
-    "IPS",
-    "OTP",
-    "Solvens"
-   ],
-   "nace": [
-    "65",
-    "66.2"
-   ],
-   "minAnsatte": 5,
-   "instsektor": [
-    "4100",
-    "4300",
-    "4500"
-   ]
-  },
-  {
-   "id": "kapital",
-   "navn": "Kapitalmarked og investering",
-   "beskrivelse": "Verdipapirmarkedet, fond, forvaltning, børs og investeringsrammer.",
-   "ord": [
-    "verdipapir",
-    "verdipapirfond",
-    "aksjefond",
-    "fondsforvalt",
-    "kapitalforvalt",
-    "børs",
-    "Oslo Børs",
-    "investeringsfond",
-    "alternative investeringsfond",
-    "aksjesparekonto",
-    "obligasjon",
-    "prospekt",
-    "emisjon",
-    "Folketrygdfondet"
-   ],
-   "nace": [
-    "64.3",
-    "66.1",
-    "66.3"
-   ],
-   "minAnsatte": 5
-  },
-  {
-   "id": "mat",
-   "navn": "Mat og drikke",
-   "beskrivelse": "Næringsmidler, meieri, kjøtt, drikkevarer, tollvern, matmoms, merking og prisregulering.",
-   "ord": [
-    "mat(?:en|vare|varer|varene|vareproduksjon|produksjon|industri|merking|moms|sikkerhet|tilsyn|kjede|kjeden|svinn|politikk|priser|pris)?(?![\\p{L}])",
-    "næringsmiddel",
-    "næringsmidl",
-    "meieri",
-    "melk",
-    "ost(?:er)?(?![\\p{L}])",
-    "prisutjevning",
-    "kjøtt",
-    "fjørfe",
-    "egg(?![\\p{L}])",
-    "drikkevare",
-    "drikke(?:r)?(?![\\p{L}])",
-    "brus",
-    "mineralvann",
-    "øl(?![\\p{L}])",
-    "vin(?:monopol)?(?![\\p{L}])",
-    "alkohol",
-    "sukkeravgift",
-    "sjokolade",
-    "RÅK",
-    "tollvern",
-    "tollsats",
-    "importvern",
-    "Mattilsynet",
-    "Nyt Norge",
-    "Nøkkelhull",
-    "økologisk"
-   ],
-   "nace": [
-    "10",
-    "11"
-   ],
-   "minAnsatte": 20
-  },
-  {
-   "id": "landbruk",
-   "navn": "Landbruk",
-   "beskrivelse": "Jordbruksoppgjøret, produksjonstilskudd, jordvern og landbrukets rammevilkår.",
-   "ord": [
-    "landbruk",
-    "jordbruk",
-    "jordbruksoppgjør",
-    "jordbruksavtale",
-    "bonde",
-    "bønder",
-    "gårdbruker",
-    "produksjonstilskudd",
-    "jordvern",
-    "matjord",
-    "husdyr",
-    "konsesjonsloven",
-    "odelslov",
-    "kornproduksjon",
-    "skogbruk"
-   ],
-   "nace": [
-    "01",
-    "02",
-    "46.2"
-   ],
-   "minAnsatte": 10
-  },
-  {
-   "id": "dagligvare",
-   "navn": "Dagligvare og handel",
-   "beskrivelse": "Dagligvarekjeder, varehandel, konkurranse i leverandørkjeden og forbrukerregler.",
-   "ord": [
-    "dagligvare",
-    "matkjede",
-    "kjedemakt",
-    "lov om god handelsskikk",
-    "god handelsskikk",
-    "Dagligvaretilsynet",
-    "varehandel",
-    "detaljhandel",
-    "netthandel",
-    "butikk",
-    "Konkurransetilsynet",
-    "markedsføringsloven",
-    "forbrukerkjøp",
-    "angrerett"
-   ],
-   "nace": [
-    "47.11",
-    "46.3",
-    "47.2"
-   ],
-   "minAnsatte": 20
-  },
-  {
-   "id": "havn",
-   "navn": "Havn",
-   "beskrivelse": "Havner, havne- og farvannsloven, kaier, farleder, losing og havneavgifter.",
-   "ord": [
-    "havn(?:en|ene|er|ekapital|ekasse|eavgift|esamarbeid|evesen|eområde|estruktur|eselskap|eanlegg|epolitikk|ene)?(?![\\p{L}])",
-    "havne- og farvann",
-    "farvannslov",
-    "fiskerihavn",
-    "stamnetthavn",
-    "trafikkhavn",
-    "kaiplass",
-    "farled",
-    "losplikt",
-    "losavgift",
-    "losing",
-    "kystverket",
-    "terminal",
-    "landstrøm",
-    "kaianlegg",
-    "kaikapasitet"
-   ],
-   "nace": [
-    "52.22",
-    "52.24"
-   ],
-   "minAnsatte": 5
-  },
-  {
-   "id": "sjomat",
-   "navn": "Sjømat og havbruk",
-   "beskrivelse": "Fiskeri, kvoter, havbruk, lakseskatt og sjømatnæringen.",
-   "ord": [
-    "sjømat",
-    "havbruk",
-    "oppdrett",
-    "lakse",
-    "laks(?![\\p{L}])",
-    "grunnrenteskatt på havbruk",
-    "produksjonsavgift",
-    "trafikklys",
-    "fiskeri",
-    "fiskeflåte",
-    "kvote",
-    "kvotemeldingen",
-    "deltakerlov",
-    "havressurslov",
-    "fiskekvote",
-    "torsk",
-    "Fiskeridirektoratet"
-   ],
-   "nace": [
-    "03",
-    "10.2",
-    "46.38"
-   ],
-   "minAnsatte": 10
-  },
-  {
-   "id": "maritim",
-   "navn": "Shipping og maritim",
-   "beskrivelse": "Rederier, skipsfart, tonnasjeskatt, sjøfolk og maritime rammevilkår.",
-   "ord": [
-    "skipsfart",
-    "rederi",
-    "redere",
-    "shipping",
-    "tonnasjeskatt",
-    "nettolønnsordning",
-    "sjøfolk",
-    "skip(?:et|ene|s)?(?![\\p{L}])",
-    "maritim",
-    "verft",
-    "NIS(?![\\p{L}])",
-    "Sjøfartsdirektoratet",
-    "sjøtransport",
-    "kystrute",
-    "ferje",
-    "ferge",
-    "hurtigbåt",
-    "cruise"
-   ],
-   "nace": [
-    "50",
-    "30.1"
-   ],
-   "minAnsatte": 10
-  },
-  {
-   "id": "energi",
-   "navn": "Energi og kraft",
-   "beskrivelse": "Kraftproduksjon, nett, strømpriser, havvind, fornybar energi og energiavgifter.",
-   "ord": [
-    "kraft(?:verk|produksjon|marked|pris|priser|nett|selskap|kabel|utveksling|forsyning|krevende|intensiv)?(?![\\p{L}])",
-    "strøm",
-    "elavgift",
-    "nettleie",
-    "strømstøtte",
-    "norgespris",
-    "havvind",
-    "vindkraft",
-    "solkraft",
-    "vannkraft",
-    "fornybar",
-    "energi(?:loven|lov|politikk|forsyning|sikkerhet|effektivisering|omlegging)?(?![\\p{L}])",
-    "Statnett",
-    "RME",
-    "NVE",
-    "hydrogen",
-    "elsertifikat",
-    "grunnrenteskatt på (?:vann|vind)kraft",
-    "Enova"
-   ],
-   "nace": [
-    "35"
-   ],
-   "minAnsatte": 10
-  },
-  {
-   "id": "petroleum",
-   "navn": "Olje og gass",
-   "beskrivelse": "Petroleumsvirksomhet, sokkelen, leting, CO2-avgift og leverandørindustrien.",
-   "ord": [
-    "petroleum",
-    "olje",
-    "gass(?![\\p{L}])",
-    "sokkel",
-    "leteaktivitet",
-    "letevirksomhet",
-    "konsesjonsrunde",
-    "TFO",
-    "elektrifisering av sokkelen",
-    "Sokkeldirektoratet",
-    "CO2-håndtering",
-    "karbonfangst",
-    "CCS",
-    "Equinor"
-   ],
-   "nace": [
-    "06",
-    "09.1",
-    "19"
-   ],
-   "minAnsatte": 5
-  },
-  {
-   "id": "transport",
-   "navn": "Transport og logistikk",
-   "beskrivelse": "Vei, jernbane, luftfart, godstransport, bompenger og samferdselsinvesteringer.",
-   "ord": [
-    "samferdsel",
-    "transport",
-    "logistikk",
-    "jernbane",
-    "tog(?:et|ene|tilbud)?(?![\\p{L}])",
-    "bompeng",
-    "bomring",
-    "veg(?:en|er|ene|prosjekt|utbygging|vedlikehold)?(?![\\p{L}])",
-    "vei(?:en|er|ene|prosjekt|utbygging|vedlikehold)?(?![\\p{L}])",
-    "luftfart",
-    "flyplass",
-    "lufthavn",
-    "Avinor",
-    "flypassasjeravgift",
-    "godstransport",
-    "lastebil",
-    "drosje",
-    "taxi",
-    "kollektiv",
-    "Nasjonal transportplan",
-    "NTP",
-    "Bane NOR",
-    "Nye Veier",
-    "veibruksavgift",
-    "elbil"
-   ],
-   "nace": [
-    "49",
-    "51",
-    "52.1",
-    "52.21",
-    "52.23",
-    "53"
-   ],
-   "minAnsatte": 40
-  },
-  {
-   "id": "bygg",
-   "navn": "Bygg, anlegg og eiendom",
-   "beskrivelse": "Byggteknisk forskrift, plan- og bygningsloven, boligbygging og eiendomsskatt.",
-   "ord": [
-    "byggteknisk",
-    "TEK ?17",
-    "plan- og bygning",
-    "byggesak",
-    "boligbygging",
-    "boligpolitikk",
-    "bolig(?:er|marked|markedet|priser|lån)?(?![\\p{L}])",
-    "eiendomsskatt",
-    "eiendomsmegl",
-    "utleie",
-    "husleie",
-    "byggenæring",
-    "anleggsbransje",
-    "entreprenør",
-    "eierseksjon",
-    "tomtefeste",
-    "energimerk"
-   ],
-   "nace": [
-    "41",
-    "42",
-    "43",
-    "68",
-    "71.1"
-   ],
-   "minAnsatte": 60
-  },
-  {
-   "id": "helse",
-   "navn": "Helse og legemidler",
-   "beskrivelse": "Sykehus, legemidler, medisinsk utstyr, helseteknologi og private helsetjenester.",
-   "ord": [
-    "legemidl",
-    "legemiddel",
-    "sykehus",
-    "helseforetak",
-    "spesialisthelsetjenest",
-    "fastlege",
-    "helsetjeneste",
-    "helsenæring",
-    "medisinsk utstyr",
-    "helseteknologi",
-    "Nye metoder",
-    "blåresept",
-    "apotek",
-    "folkehelse",
-    "pasient",
-    "helsedata"
-   ],
-   "nace": [
-    "21",
-    "32.5",
-    "86",
-    "46.46",
-    "47.73"
-   ],
-   "minAnsatte": 25
-  },
-  {
-   "id": "omsorg",
-   "navn": "Omsorg, velferd og barnehage",
-   "beskrivelse": "Eldreomsorg, barnehager, barnevern og private velferdsleverandører.",
-   "ord": [
-    "barnehage",
-    "eldreomsorg",
-    "sykehjem",
-    "omsorgstjenest",
-    "hjemmetjenest",
-    "barnevern",
-    "velferdstjenest",
-    "private velferd",
-    "ideelle aktører",
-    "BPA",
-    "rusbehandling"
-   ],
-   "nace": [
-    "87",
-    "88"
-   ],
-   "minAnsatte": 60
-  },
-  {
-   "id": "utdanning",
-   "navn": "Utdanning og forskning",
-   "beskrivelse": "Skole, høyere utdanning, fagskole, private skoler og forskningsfinansiering.",
-   "ord": [
-    "skole(?:n|r|ne)?(?![\\p{L}])",
-    "friskole",
-    "privatskole",
-    "grunnskole",
-    "videregående",
-    "fagskole",
-    "universitet",
-    "høyskole",
-    "høgskole",
-    "studie",
-    "studenter",
-    "lærling",
-    "forskning",
-    "Forskningsrådet",
-    "SkatteFUNN"
-   ],
-   "nace": [
-    "85",
-    "72"
-   ],
-   "minAnsatte": 30
-  },
-  {
-   "id": "ikt",
-   "navn": "IKT, telekom og digitalt",
-   "beskrivelse": "Telekom, ekom, datasentre, KI, personvern, cybersikkerhet og digitale plattformer.",
-   "ord": [
-    "ekom",
-    "elektronisk kommunikasjon",
-    "telekom",
-    "bredbånd",
-    "mobilnett",
-    "5G",
-    "datasenter",
-    "datasentr",
-    "kunstig intelligens",
-    "KI(?:-forordning)?(?![\\p{L}])",
-    "AI Act",
-    "personvern",
-    "GDPR",
-    "cybersikkerhet",
-    "digitalsikkerhet",
-    "digitalisering",
-    "skytjenest",
-    "Nkom",
-    "Digdir",
-    "DSA",
-    "DMA",
-    "digitale plattform",
-    "plattformselskap",
-    "plattformarbeid",
-    "plattformøkonomi"
-   ],
-   "nace": [
-    "61",
-    "62",
-    "63",
-    "58.2"
-   ],
-   "minAnsatte": 20
-  },
-  {
-   "id": "media",
-   "navn": "Medier, kultur og spill",
-   "beskrivelse": "Mediestøtte, kringkasting, kulturpolitikk, idrett og pengespill.",
-   "ord": [
-    "mediestøtte",
-    "pressestøtte",
-    "kringkasting",
-    "NRK",
-    "mediehus",
-    "redaktør",
-    "kulturpolitikk",
-    "kunstner",
-    "pengespill",
-    "Norsk Tipping",
-    "Norsk Rikstoto",
-    "spillmonopol",
-    "lisensmodell for spill",
-    "dataspill",
-    "strømmetjenest",
-    "opphavsrett"
-   ],
-   "nace": [
-    "58.1",
-    "59",
-    "60",
-    "90",
-    "92"
-   ],
-   "minAnsatte": 15
-  },
-  {
-   "id": "reiseliv",
-   "navn": "Reiseliv og servering",
-   "beskrivelse": "Turisme, overnatting, servering, besøksbidrag og cruise.",
-   "ord": [
-    "reiseliv",
-    "turisme",
-    "turist",
-    "besøksbidrag",
-    "turistskatt",
-    "overnatting",
-    "hotell",
-    "servering",
-    "restaurant",
-    "uteliv",
-    "skjenke",
-    "Innovasjon Norge"
-   ],
-   "nace": [
-    "55",
-    "56",
-    "79"
-   ],
-   "minAnsatte": 60
-  },
-  {
-   "id": "industri",
-   "navn": "Industri og prosess",
-   "beskrivelse": "Prosessindustri, mineraler, CO2-kompensasjon og industripolitikk.",
-   "ord": [
-    "industri(?:en|bedrift|politikk|arbeidsplass)?(?![\\p{L}])",
-    "prosessindustri",
-    "mineral",
-    "gruve",
-    "bergverk",
-    "CO2-kompensasjon",
-    "batteri",
-    "metallurgi",
-    "aluminium",
-    "smelteverk",
-    "Nysnø",
-    "Eksfin",
-    "eksport(?:kreditt|finansiering|strategi)"
-   ],
-   "nace": [
-    "07",
-    "08",
-    "16",
-    "17",
-    "20",
-    "22",
-    "23",
-    "24",
-    "25",
-    "26",
-    "27",
-    "28",
-    "29"
-   ],
-   "minAnsatte": 60
-  },
-  {
-   "id": "miljo",
-   "navn": "Avfall, gjenvinning og miljø",
-   "beskrivelse": "Avfall, emballasje, sirkulær økonomi, klimakvoter og miljøavgifter.",
-   "ord": [
-    "avfall",
-    "gjenvinning",
-    "resirkuler",
-    "emballasje",
-    "sirkulær",
-    "produsentansvar",
-    "plast",
-    "klimakvote",
-    "kvoteplikt",
-    "CO2-avgift",
-    "klimaavgift",
-    "miljøavgift",
-    "NOx",
-    "utslipp",
-    "taksonomi",
-    "bærekraftsrapportering",
-    "CSRD"
-   ],
-   "nace": [
-    "37",
-    "38",
-    "39"
-   ],
-   "minAnsatte": 15
-  },
-  {
-   "id": "forsvar",
-   "navn": "Forsvar og sikkerhet",
-   "beskrivelse": "Forsvarsanskaffelser, beredskap, sikkerhetsloven og forsvarsindustri.",
-   "ord": [
-    "forsvar(?:et|ssektor|sindustri|sanskaff|sbudsjett|sevne)?(?![\\p{L}])",
-    "Forsvarsmateriell",
-    "totalberedskap",
-    "sikkerhetsloven",
-    "nasjonal sikkerhet",
-    "skjermingsverdig",
-    "eksportkontroll",
-    "NATO",
-    "Heimevernet",
-    "sivil beredskap",
-    "forsyningsberedskap"
-   ],
-   "nace": [
-    "25.4",
-    "30.3",
-    "30.4",
-    "80"
-   ],
-   "minAnsatte": 20
-  },
-  {
-   "id": "arbeidsliv",
-   "navn": "Arbeidsliv og bemanning",
-   "beskrivelse": "Innleie, arbeidsmiljøloven, allmenngjøring, sykepenger og arbeidsgiveravgift.",
-   "ord": [
-    "innleie",
-    "bemanningsforetak",
-    "bemanningsbransje",
-    "arbeidsmiljøloven",
-    "allmenngjør",
-    "midlertidig ansett",
-    "sykepenge",
-    "arbeidsgiverperiode",
-    "arbeidsgiveravgift",
-    "tariff",
-    "Arbeidstilsynet",
-    "sosial dumping",
-    "arbeidsinnvandr",
-    "minstelønn"
-   ],
-   "nace": [
-    "78"
-   ],
-   "minAnsatte": 25
-  },
-  {
-   "id": "skatt",
-   "navn": "Skatt og avgift (generelt)",
-   "beskrivelse": "Selskapsskatt, formuesskatt, moms og andre tverrgående skatte- og avgiftsendringer.",
-   "ord": [
-    "selskapsskatt",
-    "formuesskatt",
-    "utbytteskatt",
-    "merverdiavgift",
-    "mva(?![\\p{L}])",
-    "moms(?![\\p{L}])",
-    "skattesats",
-    "skattefradrag",
-    "avskrivning",
-    "skattelov",
-    "skatteforvaltning",
-    "fritaksmetoden",
-    "exit-skatt",
-    "utflyttingsskatt"
-   ],
-   "nace": [],
-   "minAnsatte": 0,
-   "tverrgaende": true
-  },
-  {
-   "id": "handel",
-   "navn": "Engros- og varehandel",
-   "beskrivelse": "Store engros- og detaljhandelsselskaper utenom dagligvare.",
-   "ord": [
-    "engroshandel",
-    "varehandel",
-    "importør",
-    "grossist",
-    "handelsnæring"
-   ],
-   "nace": [
-    "46",
-    "47"
-   ],
-   "minAnsatte": 150
-  },
-  {
-   "id": "radgivning",
-   "navn": "Rådgivning og forretningstjenester",
-   "beskrivelse": "Advokat, revisjon, konsulent, kommunikasjon og andre forretningstjenester.",
-   "ord": [
-    "revisor",
-    "revisjon",
-    "advokat",
-    "konsulent",
-    "rådgivningsbransje",
-    "regnskapsfører"
-   ],
-   "nace": [
-    "69",
-    "70.2",
-    "73",
-    "74"
-   ],
-   "minAnsatte": 60
-  },
-  {
-   "id": "organisasjoner",
-   "navn": "Bransje- og interesseorganisasjoner",
-   "beskrivelse": "Næringslivs- og arbeidsgiverorganisasjoner, fagforeninger og andre interesseorganisasjoner.",
-   "ord": [
-    "bransjeorganisasjon",
-    "arbeidsgiverorganisasjon",
-    "interesseorganisasjon",
-    "hovedorganisasjon"
-   ],
-   "nace": [
-    "94.11",
-    "94.12",
-    "94.2",
-    "94.99"
-   ],
-   "minAnsatte": 5
-  }
- ],
- "hovedsektorer": [
-  {
-   "id": "helse",
-   "navn": "Helse og life science",
-   "under": [
-    "helse"
-   ],
-   "bransjer": [
-    "helse"
-   ]
-  },
-  {
-   "id": "finans",
-   "navn": "Finans",
-   "under": [
-    "bank",
-    "fintech",
-    "forsikring",
-    "kapital"
-   ],
-   "bransjer": [
-    "finans"
-   ]
-  },
-  {
-   "id": "energi",
-   "navn": "Energi",
-   "under": [
-    "energi",
-    "petroleum"
-   ],
-   "bransjer": [
-    "energi"
-   ]
-  },
-  {
-   "id": "maritim",
-   "navn": "Maritim og hav",
-   "under": [
-    "maritim",
-    "havn",
-    "sjomat"
-   ],
-   "bransjer": [
-    "maritim",
-    "sjomat"
-   ]
-  },
-  {
-   "id": "teknologi",
-   "navn": "Teknologi",
-   "under": [
-    "ikt"
-   ],
-   "bransjer": [
-    "ikt"
-   ]
-  },
-  {
-   "id": "industri",
-   "navn": "Industri",
-   "under": [
-    "industri"
-   ],
-   "bransjer": [
-    "industri"
-   ]
-  },
-  {
-   "id": "bygg",
-   "navn": "Bygg og eiendom",
-   "under": [
-    "bygg"
-   ],
-   "bransjer": [
-    "bygg"
-   ]
-  },
-  {
-   "id": "handel",
-   "navn": "Handel og forbruk",
-   "under": [
-    "dagligvare",
-    "handel",
-    "reiseliv"
-   ],
-   "bransjer": [
-    "dagligvare",
-    "reiseliv"
-   ]
-  },
-  {
-   "id": "landbruk",
-   "navn": "Landbruk og mat",
-   "under": [
-    "mat",
-    "landbruk"
-   ],
-   "bransjer": [
-    "landbruk-mat"
-   ]
-  },
-  {
-   "id": "transport",
-   "navn": "Transport og logistikk",
-   "under": [
-    "transport"
-   ],
-   "bransjer": [
-    "transport"
-   ]
-  },
-  {
-   "id": "forsvar",
-   "navn": "Forsvar og sikkerhet",
-   "under": [
-    "forsvar"
-   ],
-   "bransjer": [
-    "forsvar"
-   ]
-  },
-  {
-   "id": "velferd",
-   "navn": "Velferd og arbeidsliv",
-   "under": [
-    "omsorg",
-    "utdanning",
-    "arbeidsliv"
-   ],
-   "bransjer": [
-    "omsorg",
-    "utdanning",
-    "arbeidsliv"
-   ]
-  },
-  {
-   "id": "tjenester",
-   "navn": "Tjenester og øvrig næringsliv",
-   "under": [
-    "radgivning",
-    "media",
-    "miljo",
-    "organisasjoner"
-   ],
-   "bransjer": [
-    "media",
-    "miljo"
-   ]
-  }
- ],
- "politikkomrader": [
-  {
-   "id": "skatt",
-   "navn": "Skatt og avgift",
-   "beskrivelse": "Tverrgående: berører alle sektorer."
-  }
- ]
+  "_kommentar": "Sektorer i WA Public Affairs. Hovedsektorer samler undersektorene. Undersektorene brukes både for selskaper (næringskoder, 'nace' er prefiks på hovednæringskoden i Enhetsregisteret) og for politiske signaler ('ord' er regulære uttrykk mot kildeteksten). Skatt og avgift er et tverrgående politikkområde, ikke en næringssektor. Ingen kategorier er slettet; 'bransjer' kobler de eldre radarbransjene til hovedsektorene.",
+  "sektorer": [
+    {
+      "id": "fintech",
+      "navn": "Fintech og betaling",
+      "beskrivelse": "Betalingstjenester, e-penger, kryptoeiendeler, låneformidling, gjeldsinformasjon og digitale finansielle tjenester.",
+      "ord": [
+        "fintech",
+        "betalingstjenest",
+        "betalingsforetak",
+        "betalingsløsning",
+        "betalingssystem",
+        "betalingsformidling",
+        "e-penge",
+        "kryptoeiendel",
+        "kryptovaluta",
+        "virtuell valuta",
+        "MiCA",
+        "PSD ?[23]",
+        "åpen bank",
+        "open banking",
+        "låneformidl",
+        "gjeldsinformasjon",
+        "gjeldsregister",
+        "kjøp nå,? betal senere",
+        "forbrukslån",
+        "forbrukskreditt",
+        "kredittkort",
+        "inkasso",
+        "digital(?:e)? identitet",
+        "BankID",
+        "Vipps",
+        "kontanttjeneste",
+        "kontant(?:er|betaling|tilgang)",
+        "sandkasse"
+      ],
+      "nace": [
+        "64.92",
+        "64.99",
+        "66.19",
+        "82.91"
+      ],
+      "minAnsatte": 5
+    },
+    {
+      "id": "bank",
+      "navn": "Bank",
+      "beskrivelse": "Banker og kredittinstitusjoner: kapitalkrav, utlån, boliglån, innskudd og banknæringens rammevilkår.",
+      "ord": [
+        "bank(?:er|ene|en|virksomhet|næring|sektor|tjeneste|kund|kontor|lån|innskudd|skatt)?(?![\\p{L}])",
+        "sparebank",
+        "finansforetak",
+        "finansieringsforetak",
+        "kredittinstitusjon",
+        "kapitalkrav",
+        "systemrisikobuffer",
+        "motsyklisk",
+        "utlånsforskrift",
+        "boliglånsforskrift",
+        "boliglån",
+        "egenkapitalbevis",
+        "innskuddsgaranti",
+        "bankenes sikringsfond",
+        "finansskatt",
+        "rentetak",
+        "IRB"
+      ],
+      "nace": [
+        "64.19",
+        "64.11"
+      ],
+      "minAnsatte": 5,
+      "instsektor": [
+        "3200",
+        "3500"
+      ]
+    },
+    {
+      "id": "forsikring",
+      "navn": "Forsikring og pensjon",
+      "beskrivelse": "Skade- og livsforsikring, tjenestepensjon og pensjonsleverandører.",
+      "ord": [
+        "forsikring",
+        "forsikringsselskap",
+        "tjenestepensjon",
+        "pensjonskasse",
+        "pensjonsleverandør",
+        "egen pensjonskonto",
+        "innskuddspensjon",
+        "IPS",
+        "OTP",
+        "Solvens"
+      ],
+      "nace": [
+        "65",
+        "66.2"
+      ],
+      "minAnsatte": 5,
+      "instsektor": [
+        "4100",
+        "4300",
+        "4500"
+      ]
+    },
+    {
+      "id": "kapital",
+      "navn": "Kapitalmarked og investering",
+      "beskrivelse": "Verdipapirmarkedet, fond, forvaltning, børs og investeringsrammer.",
+      "ord": [
+        "verdipapir",
+        "verdipapirfond",
+        "aksjefond",
+        "fondsforvalt",
+        "kapitalforvalt",
+        "børs",
+        "Oslo Børs",
+        "investeringsfond",
+        "alternative investeringsfond",
+        "aksjesparekonto",
+        "obligasjon",
+        "prospektplikt",
+        "emisjon",
+        "Folketrygdfondet"
+      ],
+      "nace": [
+        "64.3",
+        "66.1",
+        "66.3"
+      ],
+      "minAnsatte": 5
+    },
+    {
+      "id": "mat",
+      "navn": "Mat og drikke",
+      "beskrivelse": "Næringsmidler, meieri, kjøtt, drikkevarer, tollvern, matmoms, merking og prisregulering.",
+      "ord": [
+        "mat(?:en|vare|varer|varene|vareproduksjon|produksjon|industri|merking|moms|sikkerhet|tilsyn|kjede|kjeden|svinn|politikk|priser|pris)?(?![\\p{L}])",
+        "næringsmiddel",
+        "næringsmidl",
+        "meieri",
+        "melk",
+        "ost(?:er)?(?![\\p{L}])",
+        "prisutjevning",
+        "kjøtt",
+        "fjørfe",
+        "egg(?![\\p{L}])",
+        "drikkevare",
+        "drikke(?:r)?(?![\\p{L}])",
+        "brus",
+        "mineralvann",
+        "øl(?![\\p{L}])",
+        "vin(?:monopol)?(?![\\p{L}])",
+        "alkohol",
+        "sukkeravgift",
+        "sjokolade",
+        "RÅK",
+        "tollvern",
+        "tollsats",
+        "importvern",
+        "Mattilsynet",
+        "Nyt Norge",
+        "Nøkkelhull",
+        "økologisk"
+      ],
+      "nace": [
+        "10",
+        "11"
+      ],
+      "minAnsatte": 20
+    },
+    {
+      "id": "landbruk",
+      "navn": "Landbruk",
+      "beskrivelse": "Jordbruksoppgjøret, produksjonstilskudd, jordvern og landbrukets rammevilkår.",
+      "ord": [
+        "landbruk",
+        "jordbruk",
+        "jordbruksoppgjør",
+        "jordbruksavtale",
+        "bonde",
+        "bønder",
+        "gårdbruker",
+        "produksjonstilskudd",
+        "jordvern",
+        "matjord",
+        "husdyr",
+        "konsesjonsloven",
+        "odelslov",
+        "kornproduksjon",
+        "skogbruk"
+      ],
+      "nace": [
+        "01",
+        "02",
+        "46.2"
+      ],
+      "minAnsatte": 10
+    },
+    {
+      "id": "dagligvare",
+      "navn": "Dagligvare og handel",
+      "beskrivelse": "Dagligvarekjeder, varehandel, konkurranse i leverandørkjeden og forbrukerregler.",
+      "ord": [
+        "dagligvare",
+        "matkjede",
+        "kjedemakt",
+        "lov om god handelsskikk",
+        "god handelsskikk",
+        "Dagligvaretilsynet",
+        "varehandel",
+        "detaljhandel",
+        "netthandel",
+        "butikk",
+        "forbrukerkjøp",
+        "angrerett"
+      ],
+      "nace": [
+        "47.11",
+        "46.3",
+        "47.2"
+      ],
+      "minAnsatte": 20
+    },
+    {
+      "id": "havn",
+      "navn": "Havn",
+      "beskrivelse": "Havner, havne- og farvannsloven, kaier, farleder, losing og havneavgifter.",
+      "ord": [
+        "havn(?:en|ene|er|ekapital|ekasse|eavgift|esamarbeid|evesen|eområde|estruktur|eselskap|eanlegg|epolitikk|ene)?(?![\\p{L}])",
+        "havne- og farvann",
+        "farvannslov",
+        "fiskerihavn",
+        "stamnetthavn",
+        "trafikkhavn",
+        "kaiplass",
+        "farled",
+        "losplikt",
+        "losavgift",
+        "losing",
+        "kystverket",
+        "terminal",
+        "landstrøm",
+        "kaianlegg",
+        "kaikapasitet"
+      ],
+      "nace": [
+        "52.22",
+        "52.24"
+      ],
+      "minAnsatte": 5
+    },
+    {
+      "id": "sjomat",
+      "navn": "Sjømat og havbruk",
+      "beskrivelse": "Fiskeri, kvoter, havbruk, lakseskatt og sjømatnæringen.",
+      "ord": [
+        "sjømat",
+        "havbruk",
+        "oppdrett",
+        "lakse",
+        "laks(?![\\p{L}])",
+        "grunnrenteskatt på havbruk",
+        "produksjonsavgift",
+        "trafikklys",
+        "fiskeri",
+        "fiskeflåte",
+        "kvote",
+        "kvotemeldingen",
+        "deltakerlov",
+        "havressurslov",
+        "fiskekvote",
+        "torsk",
+        "Fiskeridirektoratet"
+      ],
+      "nace": [
+        "03",
+        "10.2",
+        "46.38"
+      ],
+      "minAnsatte": 10
+    },
+    {
+      "id": "maritim",
+      "navn": "Shipping og maritim",
+      "beskrivelse": "Rederier, skipsfart, tonnasjeskatt, sjøfolk og maritime rammevilkår.",
+      "ord": [
+        "skipsfart",
+        "rederi",
+        "redere",
+        "shipping",
+        "tonnasjeskatt",
+        "nettolønnsordning",
+        "sjøfolk",
+        "skip(?:et|ene|s)?(?![\\p{L}])",
+        "maritim",
+        "verft",
+        "NIS(?![\\p{L}])",
+        "Sjøfartsdirektoratet",
+        "sjøtransport",
+        "kystrute",
+        "ferje",
+        "ferge",
+        "hurtigbåt",
+        "cruise"
+      ],
+      "nace": [
+        "50",
+        "30.1"
+      ],
+      "minAnsatte": 10
+    },
+    {
+      "id": "energi",
+      "navn": "Energi og kraft",
+      "beskrivelse": "Kraftproduksjon, nett, strømpriser, havvind, fornybar energi og energiavgifter.",
+      "ord": [
+        "kraft(?:verk|produksjon|marked|pris|priser|nett|selskap|kabel|utveksling|forsyning|krevende|intensiv)?(?![\\p{L}])",
+        "strøm",
+        "elavgift",
+        "nettleie",
+        "strømstøtte",
+        "norgespris",
+        "havvind",
+        "vindkraft",
+        "solkraft",
+        "vannkraft",
+        "fornybar",
+        "energi(?:loven|lov|politikk|forsyning|sikkerhet|effektivisering|omlegging)?(?![\\p{L}])",
+        "Statnett",
+        "RME",
+        "NVE",
+        "hydrogen",
+        "elsertifikat",
+        "grunnrenteskatt på (?:vann|vind)kraft",
+        "Enova"
+      ],
+      "nace": [
+        "35"
+      ],
+      "minAnsatte": 10
+    },
+    {
+      "id": "petroleum",
+      "navn": "Olje og gass",
+      "beskrivelse": "Petroleumsvirksomhet, sokkelen, leting, CO2-avgift og leverandørindustrien.",
+      "ord": [
+        "petroleum",
+        "olje",
+        "gass(?![\\p{L}])",
+        "sokkel",
+        "leteaktivitet",
+        "letevirksomhet",
+        "konsesjonsrunde",
+        "TFO",
+        "elektrifisering av sokkelen",
+        "Sokkeldirektoratet",
+        "CO2-håndtering",
+        "karbonfangst",
+        "CCS",
+        "Equinor"
+      ],
+      "nace": [
+        "06",
+        "09.1",
+        "19"
+      ],
+      "minAnsatte": 5
+    },
+    {
+      "id": "transport",
+      "navn": "Transport og logistikk",
+      "beskrivelse": "Vei, jernbane, luftfart, godstransport, bompenger og samferdselsinvesteringer.",
+      "ord": [
+        "samferdsel",
+        "transport",
+        "logistikk",
+        "jernbane",
+        "tog(?:et|ene|tilbud)?(?![\\p{L}])",
+        "bompeng",
+        "bomring",
+        "veg(?:en|er|ene|prosjekt|utbygging|vedlikehold)?(?![\\p{L}])",
+        "vei(?:en|er|ene|prosjekt|utbygging|vedlikehold)?(?![\\p{L}])",
+        "luftfart",
+        "flyplass",
+        "lufthavn",
+        "Avinor",
+        "flypassasjeravgift",
+        "godstransport",
+        "lastebil",
+        "drosje",
+        "taxi",
+        "kollektiv",
+        "Nasjonal transportplan",
+        "NTP",
+        "Bane NOR",
+        "Nye Veier",
+        "veibruksavgift",
+        "elbil"
+      ],
+      "nace": [
+        "49",
+        "51",
+        "52.1",
+        "52.21",
+        "52.23",
+        "53"
+      ],
+      "minAnsatte": 40
+    },
+    {
+      "id": "bygg",
+      "navn": "Bygg, anlegg og eiendom",
+      "beskrivelse": "Byggteknisk forskrift, plan- og bygningsloven, boligbygging og eiendomsskatt.",
+      "ord": [
+        "byggteknisk",
+        "TEK ?17",
+        "plan- og bygning",
+        "byggesak",
+        "boligbygging",
+        "boligpolitikk",
+        "bolig(?:er|marked|markedet|priser|lån)?(?![\\p{L}])",
+        "eiendomsskatt",
+        "eiendomsmegl",
+        "utleie",
+        "husleie",
+        "byggenæring",
+        "anleggsbransje",
+        "entreprenør",
+        "eierseksjon",
+        "tomtefeste",
+        "energimerk"
+      ],
+      "nace": [
+        "41",
+        "42",
+        "43",
+        "68",
+        "71.1"
+      ],
+      "minAnsatte": 60
+    },
+    {
+      "id": "helse",
+      "navn": "Helse og legemidler",
+      "beskrivelse": "Sykehus, legemidler, medisinsk utstyr, helseteknologi og private helsetjenester. (Selskapene fordeles på legemidler, medisinsk teknologi, helsetjenester og apotek.)",
+      "ord": [
+        "legemidl",
+        "legemiddel",
+        "sykehus",
+        "helseforetak",
+        "spesialisthelsetjenest",
+        "fastlege",
+        "helsetjeneste",
+        "helsenæring",
+        "medisinsk utstyr",
+        "helseteknologi",
+        "Nye metoder",
+        "blåresept",
+        "apotek",
+        "folkehelse",
+        "pasient",
+        "helsedata"
+      ],
+      "nace": [],
+      "minAnsatte": 25
+    },
+    {
+      "id": "legemidler",
+      "navn": "Legemidler og biotek",
+      "beskrivelse": "Legemiddelindustri, biotek og grossister",
+      "ord": [
+        "legemidl",
+        "legemiddel",
+        "bioteknologi",
+        "biotek",
+        "blåresept",
+        "Nye metoder",
+        "legemiddelverket"
+      ],
+      "nace": [
+        "21",
+        "46.46",
+        "72.11"
+      ],
+      "minAnsatte": 20
+    },
+    {
+      "id": "medtek",
+      "navn": "Medisinsk teknologi",
+      "beskrivelse": "Medisinsk utstyr og helseteknologi",
+      "ord": [
+        "medisinsk utstyr",
+        "medisinsk teknologi",
+        "helseteknologi",
+        "MDR(?![\\p{L}])",
+        "IVDR"
+      ],
+      "nace": [
+        "32.5",
+        "26.6"
+      ],
+      "minAnsatte": 20
+    },
+    {
+      "id": "helsetjenester",
+      "navn": "Private helsetjenester",
+      "beskrivelse": "Private helsetjenester, klinikker og laboratorier",
+      "ord": [
+        "private helsetjenest",
+        "private sykehus",
+        "fritt behandlingsvalg",
+        "private klinikk",
+        "avtalespesialist"
+      ],
+      "nace": [
+        "86"
+      ],
+      "minAnsatte": 25
+    },
+    {
+      "id": "apotek",
+      "navn": "Apotek",
+      "beskrivelse": "Apotekkjeder og legemiddelgrossister i detalj",
+      "ord": [
+        "apotek",
+        "apotekloven",
+        "apotekavanse"
+      ],
+      "nace": [
+        "47.73"
+      ],
+      "minAnsatte": 25
+    },
+    {
+      "id": "omsorg",
+      "navn": "Omsorg, velferd og barnehage",
+      "beskrivelse": "Eldreomsorg, barnehager, barnevern og private velferdsleverandører.",
+      "ord": [
+        "barnehage",
+        "eldreomsorg",
+        "sykehjem",
+        "omsorgstjenest",
+        "hjemmetjenest",
+        "barnevern",
+        "velferdstjenest",
+        "private velferd",
+        "ideelle aktører",
+        "BPA",
+        "rusbehandling"
+      ],
+      "nace": [
+        "87",
+        "88"
+      ],
+      "minAnsatte": 60
+    },
+    {
+      "id": "utdanning",
+      "navn": "Universiteter, høyskoler og utdanning",
+      "beskrivelse": "Skole, høyere utdanning, fagskole, private skoler og forskningsfinansiering.",
+      "ord": [
+        "skole(?:n|r|ne)?(?![\\p{L}])",
+        "friskole",
+        "privatskole",
+        "grunnskole",
+        "videregående",
+        "fagskole",
+        "universitet",
+        "høyskole",
+        "høgskole",
+        "studiestøtte|studieplass",
+        "studenter",
+        "lærling",
+        "forskning",
+        "Forskningsrådet",
+        "SkatteFUNN"
+      ],
+      "nace": [
+        "85"
+      ],
+      "minAnsatte": 30
+    },
+    {
+      "id": "forskning",
+      "navn": "Forskningsinstitutter",
+      "beskrivelse": "Forskningsinstitutter og forskning og utvikling",
+      "ord": [
+        "forskningsinstitutt",
+        "instituttsektor",
+        "basisbevilgning",
+        "Forskningsrådet",
+        "forskningsmidl"
+      ],
+      "nace": [
+        "72"
+      ],
+      "minAnsatte": 20
+    },
+    {
+      "id": "ikt",
+      "navn": "IKT, telekom og digitalt",
+      "beskrivelse": "Telekom, ekom, datasentre, KI, personvern, cybersikkerhet og digitale plattformer.",
+      "ord": [
+        "ekom",
+        "elektronisk kommunikasjon",
+        "telekom",
+        "bredbånd",
+        "mobilnett",
+        "5G",
+        "datasenter",
+        "datasentr",
+        "kunstig intelligens",
+        "KI(?:-forordning)?(?![\\p{L}])",
+        "AI Act",
+        "GDPR",
+        "cybersikkerhet",
+        "digitalsikkerhet",
+        "digitalisering",
+        "skytjenest",
+        "Nkom",
+        "Digdir",
+        "DSA",
+        "DMA",
+        "digitale plattform",
+        "plattformselskap",
+        "plattformarbeid",
+        "plattformøkonomi"
+      ],
+      "nace": [
+        "61",
+        "62",
+        "63",
+        "58.2"
+      ],
+      "minAnsatte": 20
+    },
+    {
+      "id": "media",
+      "navn": "Medier, kultur og spill",
+      "beskrivelse": "Mediestøtte, kringkasting, kulturpolitikk, idrett og pengespill.",
+      "ord": [
+        "mediestøtte",
+        "pressestøtte",
+        "kringkasting",
+        "NRK",
+        "mediehus",
+        "redaktør",
+        "kulturpolitikk",
+        "kunstner",
+        "pengespill",
+        "Norsk Tipping",
+        "Norsk Rikstoto",
+        "spillmonopol",
+        "lisensmodell for spill",
+        "dataspill",
+        "strømmetjenest",
+        "opphavsrett"
+      ],
+      "nace": [
+        "58.1",
+        "59",
+        "60",
+        "90",
+        "92"
+      ],
+      "minAnsatte": 15
+    },
+    {
+      "id": "reiseliv",
+      "navn": "Reiseliv og servering",
+      "beskrivelse": "Turisme, overnatting, servering, besøksbidrag og cruise.",
+      "ord": [
+        "reiseliv",
+        "turisme",
+        "turist",
+        "besøksbidrag",
+        "turistskatt",
+        "overnatting",
+        "hotell",
+        "servering",
+        "restaurant",
+        "uteliv",
+        "skjenke"
+      ],
+      "nace": [
+        "55",
+        "56",
+        "79"
+      ],
+      "minAnsatte": 60
+    },
+    {
+      "id": "industri",
+      "navn": "Industri og prosess",
+      "beskrivelse": "Prosessindustri, mineraler, CO2-kompensasjon og industripolitikk.",
+      "ord": [
+        "industri(?:en|bedrift|politikk|arbeidsplass)?(?![\\p{L}])",
+        "prosessindustri",
+        "mineral",
+        "gruve",
+        "bergverk",
+        "CO2-kompensasjon",
+        "batteri",
+        "metallurgi",
+        "aluminium",
+        "smelteverk",
+        "Nysnø",
+        "Eksfin",
+        "eksport(?:kreditt|finansiering|strategi)"
+      ],
+      "nace": [
+        "07",
+        "08",
+        "16",
+        "17",
+        "20",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "minAnsatte": 60
+    },
+    {
+      "id": "miljo",
+      "navn": "Avfall, gjenvinning og miljø",
+      "beskrivelse": "Avfall, emballasje, sirkulær økonomi, klimakvoter og miljøavgifter.",
+      "ord": [
+        "avfall",
+        "gjenvinning",
+        "resirkuler",
+        "emballasje",
+        "sirkulær",
+        "produsentansvar",
+        "plast",
+        "klimakvote",
+        "kvoteplikt",
+        "CO2-avgift",
+        "klimaavgift",
+        "miljøavgift",
+        "NOx",
+        "utslipp",
+        "taksonomi",
+        "bærekraftsrapportering",
+        "CSRD"
+      ],
+      "nace": [
+        "37",
+        "38",
+        "39"
+      ],
+      "minAnsatte": 15
+    },
+    {
+      "id": "forsvar",
+      "navn": "Forsvar og sikkerhet",
+      "beskrivelse": "Forsvarsanskaffelser, beredskap, sikkerhetsloven og forsvarsindustri.",
+      "ord": [
+        "forsvar(?:et|ssektor|sindustri|sanskaff|sbudsjett|sevne)?(?![\\p{L}])",
+        "Forsvarsmateriell",
+        "totalberedskap",
+        "sikkerhetsloven",
+        "nasjonal sikkerhet",
+        "skjermingsverdig",
+        "eksportkontroll",
+        "NATO",
+        "Heimevernet",
+        "sivil beredskap",
+        "forsyningsberedskap"
+      ],
+      "nace": [
+        "25.4",
+        "30.3",
+        "30.4",
+        "80"
+      ],
+      "minAnsatte": 20
+    },
+    {
+      "id": "arbeidsliv",
+      "navn": "Arbeidsliv og bemanning",
+      "beskrivelse": "Innleie, arbeidsmiljøloven, allmenngjøring, sykepenger og arbeidsgiveravgift.",
+      "ord": [
+        "innleie",
+        "bemanningsforetak",
+        "bemanningsbransje",
+        "arbeidsmiljøloven",
+        "allmenngjør",
+        "midlertidig ansett",
+        "sykepenge",
+        "arbeidsgiverperiode",
+        "arbeidsgiveravgift",
+        "tariff",
+        "Arbeidstilsynet",
+        "sosial dumping",
+        "arbeidsinnvandr",
+        "minstelønn"
+      ],
+      "nace": [
+        "78"
+      ],
+      "minAnsatte": 25
+    },
+    {
+      "id": "skatt",
+      "navn": "Skatt og avgift (generelt)",
+      "beskrivelse": "Selskapsskatt, formuesskatt, moms og andre tverrgående skatte- og avgiftsendringer.",
+      "ord": [
+        "selskapsskatt",
+        "formuesskatt",
+        "utbytteskatt",
+        "merverdiavgift",
+        "mva(?![\\p{L}])",
+        "moms(?![\\p{L}])",
+        "skattesats",
+        "skattefradrag",
+        "avskrivning",
+        "skattelov",
+        "skatteforvaltning",
+        "fritaksmetoden",
+        "exit-skatt",
+        "utflyttingsskatt"
+      ],
+      "nace": [],
+      "minAnsatte": 0,
+      "tverrgaende": true
+    },
+    {
+      "id": "handel",
+      "navn": "Engros- og varehandel",
+      "beskrivelse": "Store engros- og detaljhandelsselskaper utenom dagligvare.",
+      "ord": [
+        "engroshandel",
+        "varehandel",
+        "importør",
+        "grossist",
+        "handelsnæring"
+      ],
+      "nace": [
+        "46",
+        "47"
+      ],
+      "minAnsatte": 150
+    },
+    {
+      "id": "radgivning",
+      "navn": "Rådgivning og forretningstjenester",
+      "beskrivelse": "Advokat, revisjon, konsulent, kommunikasjon og andre forretningstjenester.",
+      "ord": [
+        "revisor",
+        "revisjon",
+        "advokat",
+        "konsulent",
+        "rådgivningsbransje",
+        "regnskapsfører"
+      ],
+      "nace": [
+        "69",
+        "70.2",
+        "73",
+        "74"
+      ],
+      "minAnsatte": 60
+    },
+    {
+      "id": "organisasjoner",
+      "navn": "Bransje- og interesseorganisasjoner",
+      "beskrivelse": "Næringslivs- og arbeidsgiverorganisasjoner, fagforeninger og andre interesseorganisasjoner.",
+      "ord": [
+        "bransjeorganisasjon",
+        "arbeidsgiverorganisasjon",
+        "interesseorganisasjon",
+        "hovedorganisasjon"
+      ],
+      "nace": [
+        "94.11",
+        "94.12",
+        "94.2",
+        "94.99"
+      ],
+      "minAnsatte": 5
+    },
+    {
+      "id": "anskaffelser",
+      "navn": "Offentlige anskaffelser",
+      "beskrivelse": "Tverrgående politikkområde",
+      "ord": [
+        "offentlige anskaffelser",
+        "anskaffelsesloven",
+        "anskaffelsesforskrift",
+        "anskaffelsesregelverk"
+      ],
+      "tverrgaende": true
+    },
+    {
+      "id": "personvern",
+      "navn": "Personvern og data",
+      "beskrivelse": "Tverrgående politikkområde",
+      "ord": [
+        "personvern",
+        "personopplysningsloven",
+        "GDPR",
+        "personvernforordning"
+      ],
+      "tverrgaende": true
+    }
+  ],
+  "hovedsektorer": [
+    {
+      "id": "finans",
+      "navn": "Finans",
+      "under": [
+        "bank",
+        "fintech",
+        "forsikring",
+        "kapital"
+      ],
+      "bransjer": [
+        "finans"
+      ]
+    },
+    {
+      "id": "energi",
+      "navn": "Energi",
+      "under": [
+        "energi",
+        "petroleum"
+      ],
+      "bransjer": [
+        "energi"
+      ]
+    },
+    {
+      "id": "helse",
+      "navn": "Helse og life science",
+      "under": [
+        "helse",
+        "legemidler",
+        "medtek",
+        "helsetjenester",
+        "apotek"
+      ],
+      "bransjer": [
+        "helse"
+      ]
+    },
+    {
+      "id": "maritim",
+      "navn": "Maritim",
+      "under": [
+        "maritim",
+        "havn"
+      ],
+      "bransjer": [
+        "maritim"
+      ]
+    },
+    {
+      "id": "sjomat",
+      "navn": "Sjømat og havbruk",
+      "under": [
+        "sjomat"
+      ],
+      "bransjer": [
+        "sjomat"
+      ]
+    },
+    {
+      "id": "teknologi",
+      "navn": "Teknologi",
+      "under": [
+        "ikt"
+      ],
+      "bransjer": [
+        "ikt"
+      ]
+    },
+    {
+      "id": "industri",
+      "navn": "Industri",
+      "under": [
+        "industri"
+      ],
+      "bransjer": [
+        "industri"
+      ]
+    },
+    {
+      "id": "bygg",
+      "navn": "Bygg og eiendom",
+      "under": [
+        "bygg"
+      ],
+      "bransjer": [
+        "bygg"
+      ]
+    },
+    {
+      "id": "handel",
+      "navn": "Handel og forbruk",
+      "under": [
+        "dagligvare",
+        "handel"
+      ],
+      "bransjer": [
+        "dagligvare"
+      ]
+    },
+    {
+      "id": "landbruk",
+      "navn": "Landbruk og mat",
+      "under": [
+        "mat",
+        "landbruk"
+      ],
+      "bransjer": [
+        "landbruk-mat"
+      ]
+    },
+    {
+      "id": "transport",
+      "navn": "Transport og logistikk",
+      "under": [
+        "transport"
+      ],
+      "bransjer": [
+        "transport"
+      ]
+    },
+    {
+      "id": "forsvar",
+      "navn": "Forsvar og sikkerhet",
+      "under": [
+        "forsvar"
+      ],
+      "bransjer": [
+        "forsvar"
+      ]
+    },
+    {
+      "id": "miljo",
+      "navn": "Miljø og gjenvinning",
+      "under": [
+        "miljo"
+      ],
+      "bransjer": [
+        "miljo"
+      ]
+    },
+    {
+      "id": "velferd",
+      "navn": "Velferd og arbeidsliv",
+      "under": [
+        "omsorg",
+        "arbeidsliv"
+      ],
+      "bransjer": [
+        "omsorg",
+        "arbeidsliv"
+      ]
+    },
+    {
+      "id": "reiseliv",
+      "navn": "Reiseliv og opplevelser",
+      "under": [
+        "reiseliv"
+      ],
+      "bransjer": [
+        "reiseliv"
+      ]
+    },
+    {
+      "id": "media",
+      "navn": "Medier og kultur",
+      "under": [
+        "media"
+      ],
+      "bransjer": [
+        "media"
+      ]
+    },
+    {
+      "id": "utdanning",
+      "navn": "Utdanning og forskning",
+      "under": [
+        "utdanning",
+        "forskning"
+      ],
+      "bransjer": [
+        "utdanning"
+      ]
+    },
+    {
+      "id": "organisasjoner",
+      "navn": "Organisasjoner",
+      "under": [
+        "organisasjoner"
+      ]
+    },
+    {
+      "id": "tjenester",
+      "navn": "Rådgivning og forretningstjenester",
+      "under": [
+        "radgivning"
+      ]
+    }
+  ],
+  "politikkomrader": [
+    {
+      "id": "skatt",
+      "navn": "Skatt og avgift",
+      "beskrivelse": "Tverrgående: berører alle sektorer."
+    },
+    {
+      "id": "anskaffelser",
+      "navn": "Offentlige anskaffelser",
+      "beskrivelse": "Tverrgående: berører alle sektorer."
+    },
+    {
+      "id": "personvern",
+      "navn": "Personvern og data",
+      "beskrivelse": "Tverrgående: berører alle sektorer."
+    }
+  ]
 }

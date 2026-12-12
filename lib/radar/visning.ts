@@ -5,16 +5,23 @@ import { radarData, justerMedTilbakemelding } from './data';
 import { alleSelskaper } from './selskaper';
 import { koblinger, lagIndeks } from './kobling';
 import { sektorerFor, hovedsektorerFor } from './sektorer';
-import { budsjett, historisk, kategori, lagTittel, prosess } from './kvalitet';
+import { budsjett, historisk, lagTittel, prosess } from './kvalitet';
+import { analyser, type Analyse } from './analyse';
 import { tomRadar, type DokInfo, type Kobling, type RadarFil, type RadarSelskap, type Signal } from './typer';
 
 export const lesRadar = () => lesFil<RadarFil>('radar', tomRadar);
 export const endreRadar = <R,>(f: (d: RadarFil) => R) => endreFil<RadarFil, R>('radar', tomRadar, f);
 
+/** Analysen per signal (fylles av bygg(), der koblingene er kjent) */
+const ANALYSE = new Map<string, Analyse>();
+export const analyseFor = (s: Signal) => ANALYSE.get(s.id) ?? analyser(s);
+
 /** Signalet slik det sendes til nettleseren (uten lange felt som ikke trengs i listene) */
 export function kortSignal(s: Signal, d?: DokInfo) {
+  const a = analyseFor(s);
   return {
-    id: s.id, dok: s.dok, dato: s.dato, kilde: s.kilde, funnet: s.funnet, tittel: lagTittel(s), hist: historisk(s) || undefined, budsjett: budsjett(s) || undefined, prosess: prosess(s), kategori: kategori({ prioritet: s.prioritet, historisk: historisk(s), budsjett: budsjett(s) }), type: s.ki?.type || s.type, avsender: s.avsender,
+    niva: a.niva, venter: a.venter || undefined, tidskritisk: a.tidskritisk || undefined, dagerTilFrist: a.dagerTilFrist, betydning: a.betydning, begrunnede: a.begrunnede, vekt: a.vekt, grunnlag: a.grunnlag,
+    id: s.id, dok: s.dok, dato: s.dato, kilde: s.kilde, funnet: s.funnet, tittel: lagTittel(s), hist: historisk(s) || undefined, budsjett: budsjett(s) || undefined, prosess: prosess(s), kategori: a.kategori, type: s.ki?.type || s.type, avsender: s.avsender,
     utdrag: s.utdrag.length > 700 ? s.utdrag.slice(0, 700) + '…' : s.utdrag, sted: s.sted, endring: s.ki?.hvaEndres || (s.endring && s.endring.length >= 40 && /\p{L}{4,}\s+\p{L}{4,}/u.test(s.endring) ? s.endring : undefined), dagens: s.ki?.dagens ?? s.dagens, nytt: s.ki?.nytt ?? s.nytt,
     retning: s.retning, dimensjoner: s.dimensjoner, sektorer: sektorerFor(s), hoved: hovedsektorerFor(s), bransjer: [...new Set([...s.bransjer, ...(s.ki?.bransjer || [])])],
     negert: s.ki ? s.ki.negert : s.negert, avvist: s.ki ? s.ki.avvist : s.avvist, forbehold: s.ki?.forbehold?.length ? s.ki.forbehold : s.forbehold,
@@ -40,29 +47,50 @@ export async function bygg(radar: RadarFil) {
     const selskaper = await alleSelskaper(radar.profiler);
     const indeks = lagIndeks(selskaper);
     const per = new Map<string, { liste: Kobling[]; muligTotalt: number }>();
-    for (const s of aktuelle) if (s.prioritet.total >= 30 || radar.vurderinger[s.id]) per.set(s.id, koblinger(s, dokumenter[s.dok], indeks));
+    ANALYSE.clear();
+    for (const s of aktuelle) {
+      const uten = analyser(s);
+      if (uten.niva !== 'ratreff' || radar.vurderinger[s.id]) per.set(s.id, koblinger(s, dokumenter[s.dok], indeks));
+      ANALYSE.set(s.id, per.has(s.id) ? analyser(s, per.get(s.id)!.liste) : uten);
+    }
     koblingCache = { nøkkel, tid: Date.now(), per, selskaper };
   }
   return { aktuelle, dokumenter, kilder, logg, koblinger: koblingCache.per, selskaper: koblingCache.selskaper };
 }
 
-/** Salgsmuligheter: dokumenterte og sannsynlige koblinger til selskaper som ikke er kunder, på signaler med kommersiell betydning.
- *  Mulige koblinger (bare bransje) blir ikke salgsmuligheter automatisk, men kan løftes fram manuelt fra signalet. */
+/** Salgsmuligheter: kommersielt relevante signaler med begrunnet selskapseksponering hos virksomheter som ikke er kunder.
+ *  - Bransjerelevans alene gir aldri salgsmulighet.
+ *  - At en virksomhet er nevnt i dokumentet er ikke nok: signalet må også ha egen kommersiell betydning.
+ *  - Offentlige og administrative aktører (helseforetak, direktorater, kommuner) blir aldri salgsmuligheter.
+ *  - Samme politiske prosess gir én mulighet per virksomhet, ikke én per dokument der intensjonen gjentas. */
 export function muligheter(aktuelle: Signal[], per: Map<string, { liste: Kobling[] }>, radar: RadarFil) {
-  const ut: { id: string; signal: string; orgnr: string; navn: string; niva: Kobling['niva']; grunn: string[]; kunde: boolean; ansvarligKunde?: string; manuell?: boolean }[] = [];
+  const ut: { id: string; signal: string; orgnr: string; navn: string; niva: Kobling['niva']; grunn: string[]; kunde: boolean; ansvarligKunde?: string; manuell?: boolean; prosess?: string; flere?: string[] }[] = [];
   const sett = new Set<string>();
-  for (const s of aktuelle) {
-    if (radar.vurderinger[s.id]?.status === 'irrelevant' || s.prioritet.total < 45 || s.prioritet.kommersiell < 8) continue;
-    if ((s.negert && !s.avvist) || s.gjentakelse?.art === 'gjentatt') continue;
-    // Omtale av eldre forslag og ordinære budsjettbevilgninger er ikke nye rådgivningsmuligheter
-    if (historisk(s) || budsjett(s)) continue;
-    for (const k of per.get(s.id)?.liste || []) {
-      if (k.niva === 'mulig' || k.kunde) continue;
-      const id = `${s.id}~${k.orgnr}`; sett.add(id);
-      ut.push({ id, signal: s.id, orgnr: k.orgnr, navn: k.navn, niva: k.niva, grunn: k.grunn, kunde: false, ansvarligKunde: k.ansvarlig });
+  const perProsess = new Map<string, (typeof ut)[number]>();
+  // Automatiske kandidater bare fra nyere signaler (et halvt år); eldre saker ligger i signallisten og på profilene
+  const grense = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10);
+  const kandidater = aktuelle.filter((s) => radar.vurderinger[s.id]?.status !== 'irrelevant' && analyseFor(s).niva === 'kommersiell' && (s.dato?.slice(0, 10) || s.funnet) >= grense)
+    .sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt);
+  for (const s of kandidater) {
+    const a = analyseFor(s);
+    const p = prosess(s) || s.dok;
+    const liste = per.get(s.id)?.liste || [];
+    // Koblinger som bare bygger på næringskoden (grunnprofilen), gir kandidater kun når signalet er blant de viktigste.
+    // Begrepet må treffe en avgrenset gruppe (inntil 12), eller komme fra en konkret konsesjon (inntil 40 virksomheter)
+    const viktig = a.kategori === 'raskt' || a.kategori === 'venter';
+    for (const k of liste) {
+      if (k.niva === 'mulig' || k.kunde || k.offentlig) continue;
+      if (k.grunnprofil && !(viktig && ((k.bredde ?? 99) <= 12 || (k.lisens && (k.bredde ?? 99) <= 40)))) continue;
+      if (k.niva === 'dokumentert' && !a.egenRelevans && !k.grunn.some((g) => g.startsWith('Signalet nevner'))) continue;
+      const id = `${s.id}~${k.orgnr}`;
+      const nøkkel = `${k.orgnr}|${p}`;
+      const før = perProsess.get(nøkkel);
+      if (før) { (før.flere ||= []).push(s.id); continue; }
+      const m = { id, signal: s.id, orgnr: k.orgnr, navn: k.navn, niva: k.niva, grunn: k.grunn, kunde: false, ansvarligKunde: k.ansvarlig, prosess: prosess(s) };
+      perProsess.set(nøkkel, m); sett.add(id); ut.push(m);
     }
   }
-  // Muligheter rådgiverne har lagt til manuelt fra et signal (også fra mulige koblinger)
+  // Muligheter rådgiverne har lagt til eller behandlet manuelt beholdes alltid
   for (const [id, m] of Object.entries(radar.muligheter)) {
     if (sett.has(id)) continue;
     const [sid, orgnr] = id.split('~');
@@ -76,7 +104,7 @@ export function muligheter(aktuelle: Signal[], per: Map<string, { liste: Kobling
 export function kundeoppfolging(aktuelle: Signal[], per: Map<string, { liste: Kobling[] }>, radar: RadarFil) {
   const ut: { id: string; signal: string; orgnr: string; navn: string; niva: Kobling['niva']; grunn: string[]; ansvarlig?: string; sektorer: string[] }[] = [];
   for (const s of aktuelle) {
-    if (radar.vurderinger[s.id]?.status === 'irrelevant' || s.gjentakelse?.art === 'gjentatt' || historisk(s)) continue;
+    if (radar.vurderinger[s.id]?.status === 'irrelevant' || analyseFor(s).niva === 'ratreff') continue;
     for (const k of per.get(s.id)?.liste || []) {
       // Bare konkret og begrunnet sammenheng: kunden er nevnt, eller profilens regelverk, ordning eller lisens er nevnt.
       // Bransjetilhørighet alene er ikke nok (det var dette som koblet f.eks. plan- og bygningsloven til legemiddelselskaper).

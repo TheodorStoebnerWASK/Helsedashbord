@@ -38,6 +38,12 @@ export function lagTittel(s: Signal): string {
   // «Stortinget ber regjeringen …»: selve anmodningen er den beste tittelen
   const ber = /ber regjering(?:en|a) (?:om å )?(.{10,})/i.exec(t);
   if (ber) return kutt(`Stortinget ber regjeringen ${ber[1].replace(/[.»]+$/, '')}`, 120);
+  // «… lovforslaget inneholder forslag til nedjustering av gebyret for …» → «Forslag om nedjustering av gebyret for …»
+  const fs = /(?:^|\s)forslag (?:til|om) (?!lovendringer som|endringer i loven som)(.{12,})/iu.exec(t);
+  if (fs) {
+    const np = fs[1].split(/,|;| etter (?=[\p{L}-]+(?:loven|lova|forskriften))| som følge av | slik at | med sikte på |\.\s/u)[0].replace(/[.»]+$/, '').trim();
+    if (np.length >= 12) return kutt(`Forslag om ${np}`, 110);
+  }
   const sub = SUBJEKT.exec(t);
   const hvem = sub && MYNDIG.test(sub[1]) ? sub[1] : s.type === 'komitemerknad' ? 'Komiteen' : s.type === 'opposisjon' ? 'Opposisjonen' : s.type === 'vedtatt' ? 'Stortinget' : /departement|regjering/i.test(s.avsender || '') ? s.avsender.replace(/\s*\(.*\)$/, '') : s.type === 'utredning' || s.type === 'anbefaling' ? 'Utredningen' : 'Regjeringen';
   const obj = objekt(s);
@@ -94,10 +100,7 @@ export function prosess(s: Signal): string | undefined {
   return o ? o.toLowerCase().replace(/^lov om /, 'lov om ').replace(/(?:en|a|et)$/, '') : undefined;
 }
 
-export type Kategori = 'raskt' | 'oppfolging' | 'folg';
-export const KATEGORINAVN: Record<Kategori, string> = { raskt: 'Bør vurderes raskt', oppfolging: 'Relevant for oppfølging', folg: 'Følg utviklingen' };
-export function kategori(s: Pick<Signal, 'prioritet'> & { historisk?: unknown; budsjett?: boolean }): Kategori {
-  if (s.historisk) return 'folg';
-  const p = s.prioritet.total - (s.budsjett ? 15 : 0);
-  return p >= 65 ? 'raskt' : p >= 48 ? 'oppfolging' : 'folg';
-}
+/** Kategoriene i grensesnittet. «Venter på analyse» brukes for signaler som kan være viktige, men der den
+ *  kontekstuelle analysen ikke er gjort: de skal ikke merkes «Bør vurderes raskt» på regelgrunnlag alene. */
+export type Kategori = 'raskt' | 'oppfolging' | 'folg' | 'venter';
+export const KATEGORINAVN: Record<Kategori, string> = { raskt: 'Bør vurderes raskt', oppfolging: 'Relevant for oppfølging', folg: 'Følg utviklingen', venter: 'Venter på analyse' };
