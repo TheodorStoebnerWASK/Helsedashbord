@@ -1,5 +1,20 @@
 [
  {
+  "tid": "2026-12-12T10:32:24.981Z",
+  "sekunder": 108,
+  "kandidater": 2236,
+  "ko": 0,
+  "behandlet": 0,
+  "feilet": 0,
+  "venter": 0,
+  "iKo": 0,
+  "nyeSignaler": 0,
+  "signaler": 7163,
+  "ki": {
+   "grunn": "mangler ANTHROPIC_API_KEY"
+  }
+ },
+ {
   "tid": "2026-12-12T06:33:26.861Z",
   "sekunder": 104,
   "kandidater": 2247,
