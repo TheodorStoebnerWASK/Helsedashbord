@@ -67,7 +67,7 @@ function SisteMaling() {
     <section className="pa-kort">
       <div className="pa-kort-hode">
         <h3 className="pa-kort-tittel">Siste meningsmåling</h3>
-        <a className="lenkeknapp" href="#malinger/msammendrag">Målinger</a>
+        <a className="lenkeknapp" href="#opinion/msammendrag">Målinger</a>
       </div>
       <p className="dempet liten-tekst">{siste.b}{siste.o ? ` for ${siste.o}` : ''}, {dato(siste.d)}. Endring fra forrige {siste.b}-måling{forrige ? ` (${dato(forrige.d)})` : ''}.</p>
       <ul className="maling-staver">
@@ -85,10 +85,10 @@ function SisteMaling() {
   );
 }
 
-function Sammensetning() {
+/** Faktiske mandater (representantene nå), regjeringspartiene og Poll of polls sin siste mandatberegning. */
+export function useMandatGrunnlag() {
   const { data } = useData();
   const { d } = useMalinger();
-  const [vis, setVis] = useState<'faktisk' | 'beregnet'>('faktisk');
   const faktisk = useMemo(() => {
     const m: Record<string, number> = {};
     for (const p of Object.values(data.personer)) if (p.aktiv && !p.vara && p.parti) m[p.parti] = (m[p.parti] || 0) + 1;
@@ -105,6 +105,12 @@ function Sammensetning() {
     for (const [p, v] of Object.entries(s.m)) { const id = partiId(p); if (id && v) m[id] = v; }
     return { m, mnd: s.mnd };
   }, [d]);
+  return { faktisk, regjering, beregnet };
+}
+
+function Sammensetning() {
+  const [vis, setVis] = useState<'faktisk' | 'beregnet'>('faktisk');
+  const { faktisk, regjering, beregnet } = useMandatGrunnlag();
   const mandater = vis === 'beregnet' && beregnet ? beregnet.m : faktisk;
   const sum = Object.values(mandater).reduce((a, b) => a + b, 0);
   const regSum = [...regjering].reduce((a, p) => a + (mandater[p] || 0), 0);
@@ -113,7 +119,7 @@ function Sammensetning() {
     <section className="pa-kort">
       <div className="pa-kort-hode">
         <h3 className="pa-kort-tittel">Stortingets sammensetning</h3>
-        <a className="lenkeknapp" href="#malinger/mmandat">Mandater og flertall</a>
+        <a className="lenkeknapp" href="#opinion/mmandat">Mandater og flertall</a>
       </div>
       {beregnet && <Segment verdi={vis} sett={setVis} valg={[{ id: 'faktisk', navn: 'Faktisk' }, { id: 'beregnet', navn: `Beregnet (${mndNavn(beregnet.mnd)})` }]} />}
       <Halvsirkel mandater={mandater} regjering={regjering} />
@@ -122,6 +128,26 @@ function Sammensetning() {
         {' '}Flertall krever {flertall} mandater. Regjeringen ({[...regjering].map((p) => PARTIER[p]?.kort === 'A' ? 'Ap' : PARTIER[p]?.kort || p).join(', ') || 'ukjent'}) har {regSum}{regSum >= flertall ? ', som er flertall.' : `, ${flertall - regSum} fra flertall.`}
       </p>
     </section>
+  );
+}
+
+/** Faktisk mandatfordeling og mandatene beregnet fra målingene, side om side. */
+export function FaktiskOgBeregnet() {
+  const { faktisk, regjering, beregnet } = useMandatGrunnlag();
+  const flertall = Math.floor(169 / 2) + 1;
+  const linje = (m: Record<string, number>) => { const r = [...regjering].reduce((a, p) => a + (m[p] || 0), 0); return `Regjeringen har ${r}${r >= flertall ? ', flertall.' : `, ${flertall - r} fra flertall.`}`; };
+  return (
+    <div className="rutenett-2">
+      <section className="pa-kort">
+        <div className="pa-kort-hode"><h3 className="pa-kort-tittel">Faktisk mandatfordeling</h3></div>
+        <Halvsirkel mandater={faktisk} regjering={regjering} />
+        <p className="liten-tekst sammensetning-tekst">Representantene på Stortinget nå. {linje(faktisk)}</p>
+      </section>
+      <section className="pa-kort">
+        <div className="pa-kort-hode"><h3 className="pa-kort-tittel">Beregnet fra målingene{beregnet ? ` (${mndNavn(beregnet.mnd)})` : ''}</h3></div>
+        {beregnet ? <><Halvsirkel mandater={beregnet.m} regjering={regjering} /><p className="liten-tekst sammensetning-tekst">Poll of polls sin beregning fra månedssnittet. {linje(beregnet.m)}</p></> : <p className="dempet">Henter målingene …</p>}
+      </section>
+    </div>
   );
 }
 

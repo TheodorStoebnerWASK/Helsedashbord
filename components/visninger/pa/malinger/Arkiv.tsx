@@ -31,7 +31,7 @@ export function Arkiv() {
   const [huket, setHuket] = useState<Rad[]>([]);
   const [visGraf, setVisGraf] = useState(false);
   // Åpnet fra Sammendrag: en bestemt måling (dato og institutt) eller en valgtype
-  const start = usePaStart('malinger/markiv');
+  const start = usePaStart('opinion/markiv');
 
   const alle: Rad[] = useMemo(() => {
     if (!d) return [];

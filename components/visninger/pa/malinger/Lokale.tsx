@@ -3,7 +3,7 @@
 // lokalvalget 2023, kommuner og fylker med størst endring, sammenligning av selvvalgte enheter, en samlet oversikt per
 // kommune eller fylke, nasjonal mot lokal oppslutning og de sist publiserte målingene. Gamle målinger merkes tydelig.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { usePaStart } from '../oversikt/felles';
+import { usePaStart, paGaTil } from '../oversikt/felles';
 import * as echarts from 'echarts/core';
 import { MapChart } from 'echarts/charts';
 import { TooltipComponent, VisualMapComponent } from 'echarts/components';
@@ -42,16 +42,17 @@ const res23 = (e: Enhet | undefined, type: Type, p: string) => (type === 'kommun
 const storstI = (m: Maling) => Object.entries(m.p).filter(([k]) => k !== 'Andre').sort((a, b) => (b[1] || 0) - (a[1] || 0))[0];
 const alder = (m?: Maling) => (m ? dagerMellom(m.d, idag()) : 9999);
 
-export function Lokale() {
+export function Lokale({ fast }: { fast?: Type } = {}) {
   const { d, feil } = useMalinger();
   const lokal = useLokal();
-  const [type, setType] = useState<Type>('kommune');
+  const [typeValg, setType] = useState<Type>(fast || 'kommune');
+  const type = fast || typeValg;
   const [fersk, setFersk] = useState<Ferskhet>('365');
   const [modus, setModus] = useState<'storst' | 'endring' | 'alder'>('storst');
   const [parti, setParti] = useState('Ap');
   const [valgt, setValgt] = useState('');
   // Åpnet fra Sammendrag med en bestemt kommune eller et fylke
-  const start = usePaStart('malinger/mlokal');
+  const start = usePaStart(fast === 'fylke' ? 'opinion/mfylke' : 'opinion/mlokal');
   useEffect(() => {
     if (!start?.nr) return;
     setType(start.type === 'fylke' ? 'fylke' : 'kommune'); setFersk('alle'); setValgt(String(start.nr));
@@ -64,7 +65,7 @@ export function Lokale() {
   return (
     <>
       <div className="lokale-filtre">
-        <Segment etikett="Valg" verdi={type} sett={settType} valg={[{ id: 'kommune', navn: `Kommunestyrevalg (${Object.keys(d.lokalt.kommuner || {}).length} kommuner)` }, { id: 'fylke', navn: `Fylkestingsvalg (${Object.keys(d.lokalt.fylker || {}).length} fylker)` }]} />
+        {!fast && <Segment etikett="Valg" verdi={type} sett={settType} valg={[{ id: 'kommune', navn: `Kommunestyrevalg (${Object.keys(d.lokalt.kommuner || {}).length} kommuner)` }, { id: 'fylke', navn: `Fylkestingsvalg (${Object.keys(d.lokalt.fylker || {}).length} fylker)` }]} />}
         <Segment etikett="Siste måling innen" verdi={fersk} sett={setFersk} valg={FERSK} />
       </div>
       <div className="stats kompakt">
@@ -81,7 +82,7 @@ export function Lokale() {
       </div>
       <Sammenlign type={type} d={d} lokal={lokal} />
       <NasjonalMotLokal d={d} />
-      <SisteLokale d={d} lokal={lokal} velg={(t, nr) => { setType(t); setValgt(nr); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+      <SisteLokale d={d} lokal={lokal} velg={(t, nr) => { if (fast && t !== fast) { paGaTil(t === 'fylke' ? 'opinion/mfylke' : 'opinion/mlokal', { type: t, nr }); return; } setType(t); setValgt(nr); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <PopLokaltSnitt d={d} type={type} />
       {d.lokalt.land?.[type]?.malinger.length ? <MalingTabell malinger={d.lokalt.land[type].malinger} partier={d.lokalt.land[type].partier} /> : null}
       <Metode />

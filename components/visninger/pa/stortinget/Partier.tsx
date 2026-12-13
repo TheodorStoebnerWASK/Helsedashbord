@@ -110,7 +110,7 @@ function PartiListe({ apne }: { apne: (id: string) => void }) {
         <Graf spec={sammenlign} />
         {rader.some((r) => r.flertall != null) ? <Graf spec={flertall} /> : <p className="dempet liten-tekst">Andelen med flertallet vises når voteringsresultatene (vedtatt eller forkastet) er hentet ved neste daglige oppdatering.</p>}
       </div>
-      <p className="dempet liten-tekst">Partiprogrammer, politiske uttalelser og talspersoner er ikke åpne data og er ikke hentet. Oppslutning og velgere: <a href="#malinger/mparti">Målinger</a> og <a href="#velgere/vprofil">Velgerne</a>.</p>
+      <p className="dempet liten-tekst">Partiprogrammer, politiske uttalelser og talspersoner er ikke åpne data og er ikke hentet. Oppslutning og velgere: <a href="#opinion/mparti">Målinger</a> og <a href="#opinion/vprofil">Velgerne</a>.</p>
     </>
   );
 }
@@ -158,7 +158,7 @@ function PartiProfil({ id, tilbake }: { id: string; tilbake: () => void }) {
         <Stat tall={sp.length} etikett="spørsmål til regjeringen" />
         <Stat tall={egneVot.length} etikett="voteringer med standpunkt" />
       </div>
-      <p className="liten-tekst">Se også: <a href="#malinger/mparti">oppslutning i Målinger</a> · <a href="#velgere/vprofil">velgerne i Velgerne</a> · <a href="#okonomi/budsjett">statsbudsjettet i Økonomi</a>{NETTSIDE[id] ? <> · <a href={NETTSIDE[id]} target="_blank" rel="noreferrer">partiets nettside og program ↗</a></> : null}</p>
+      <p className="liten-tekst">Se også: <a href="#opinion/mparti">oppslutning i Målinger</a> · <a href="#opinion/vprofil">velgerne i Velgerne</a> · <a href="#okonomi/budsjett">statsbudsjettet i Økonomi</a>{NETTSIDE[id] ? <> · <a href={NETTSIDE[id]} target="_blank" rel="noreferrer">partiets nettside og program ↗</a></> : null}</p>
       <div className="rutenett-2">
         <Seksjon tittel="Parlamentarisk ledelse">
           {ledelse.length ? <ul className="medlemsliste ledelse">{ledelse.map(({ m, v }) => <li key={m}><span className="rolle-etikett">{v.join(', ')}</span> <PersonLenke id={m} /></li>)}</ul> : <p className="dempet">{st ? 'Ingen verv i gruppestyret registrert i Stortingets data.' : 'Henter …'}</p>}

@@ -7,6 +7,7 @@ import { Seksjon, Segment, Stat } from '../../../felles';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
 import { BlokkerOgRegjering, MandatMetode } from '../MalingAnalyse';
+import { FaktiskOgBeregnet } from '../oversikt/Sammendrag';
 import {
   useMalinger, Laster, usePeriode, PeriodeFilter, PartiVelger, vinduSnitt, maalt, kortNavn, farge, fmt, rund, dato, mndNavn, mndLang, leggTilDager, idag,
   POP, KILDE_EGEN, FLERTALL, KONSTELLASJONER, TYPE_NAVN, partiId, type MalingData, type Konstellasjon,
@@ -20,6 +21,7 @@ export function Mandater() {
   if (!d?.snitt?.length) return <Laster d={d} feil={feil} />;
   return (
     <>
+      <Seksjon tittel="Faktiske og beregnede mandater"><FaktiskOgBeregnet /></Seksjon>
       <Fordeling d={d} partier={partier} />
       <Kalkulator d={d} partier={partier} />
       <Sperregrense d={d} partier={partier} />
@@ -61,7 +63,7 @@ function Fordeling({ d, partier }: { d: MalingData; partier: string[] }) {
   };
   const kombi = KONSTELLASJONER.map((k) => ({ k, sum: sumMandater(g.m, partier, k.partier) })).sort((a, b) => b.sum - a.sum);
   return (
-    <Seksjon tittel="Mandatfordeling og flertall nå" hoyre={g.velger}>
+    <Seksjon tittel="Beregnede mandater og flertall" hoyre={g.velger}>
       <Graf spec={stripe} hoyde={150} />
       <div className="rutenett-2">
         <Graf spec={stolper} />

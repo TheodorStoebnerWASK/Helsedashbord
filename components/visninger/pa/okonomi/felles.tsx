@@ -151,35 +151,11 @@ export function TidsGraf({ id, tittel, undertittel, kilde, linjer, enhet, stolpe
 }
 
 // ---------- Begreper ----------
-/** Et begrep som kan klikkes for en kort forklaring på siden. */
+// Begrepsforklaringene er fjernet: plattformen er for rådgivere som kjenner begrepene. Navnet vises som vanlig tekst.
 export function Begrep({ id, children }: { id: string; children?: React.ReactNode }) {
-  const b = BEGREPER.find((x) => x.id === id);
-  const [apen, setApen] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (!apen) return;
-    const lukk = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setApen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setApen(false); };
-    document.addEventListener('mousedown', lukk); document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', lukk); document.removeEventListener('keydown', esc); };
-  }, [apen]);
-  if (!b) return <>{children}</>;
-  return (
-    <span className="begrep" ref={ref}>
-      <button type="button" className="begrep-knapp" onClick={() => setApen((x) => !x)} aria-expanded={apen}>{children || b.navn}</button>
-      {apen && (
-        <span className="begrep-boble" role="dialog" aria-label={b.navn}>
-          <strong>{b.navn}</strong>
-          <span>{b.kort}</span>
-
-        </span>
-      )}
-    </span>
-  );
+  return <>{children || BEGREPER.find((x) => x.id === id)?.navn || null}</>;
 }
-export function BegrepLinje({ ider }: { ider: string[] }) {
-  return <p className="begrep-linje"><span className="dempet">Begreper:</span> {ider.map((id) => <Begrep key={id} id={id} />)}</p>;
-}
+export function BegrepLinje(_: { ider: string[] }) { return null; }
 
 /** Kort kildelinje med siste oppdatering. */
 export function KildeNote({ kilde, oppdatert }: { kilde: string; oppdatert?: string | null }) {

@@ -88,7 +88,7 @@ const VALGNAVN = { st: 'Stortingsvalg', ko: 'Kommunestyrevalg', fy: 'Fylkestings
 // ---------- Sammendrag ----------
 /** Lenke fra en graf på forsiden til underfanen med hele analysen. */
 function Videre({ til, tekst }: { til: string; tekst: string }) {
-  return <a className="velger-videre" href={`#velgere/${til}`}>{tekst} →</a>;
+  return <a className="velger-videre" href={`#opinion/${til}`}>{tekst} →</a>;
 }
 function Sammendrag({ t }: P) {
   const n = VELGER_NOKKEL;

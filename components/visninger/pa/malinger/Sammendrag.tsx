@@ -8,6 +8,7 @@ import type { GrafSpec } from '@/lib/graf';
 import { partiLogo } from '@/lib/parti';
 import { PopKommentarer } from '../PopKommentarer';
 import { paGaTil } from '../oversikt/felles';
+import { sakSpecs } from '../Velgere';
 import {
   useMalinger, Laster, vinduSnitt, kortNavn, farge, fmt, pp, rund, dato, datoKort, mndLang, leggTilDager, idag, maalt,
   lagTidsserie, usePeriode, PeriodeFilter, PartiVelger, Metodeboks,
@@ -41,17 +42,28 @@ export function MalingSammendrag() {
         <SisteLokale d={d} type="kommune" />
         <SisteLokale d={d} type="fylke" />
       </div>
+      <Prioriteringer />
       <Metodeboks tittel="Om tallene">
         <ul className="enkel-liste">
           <li><strong>Målingssnitt:</strong> enkelt gjennomsnitt av alle nasjonale stortingsmålinger publisert de siste 30 dagene, sammenlignet med de 30 dagene før. Egen beregning.</li>
           <li><strong>Enkeltmålinger:</strong> tallene slik instituttet publiserte dem. Endringen er mot forrige måling fra samme institutt.</li>
-          <li><strong>Mandater:</strong> Poll of polls sin beregning med månedssnittet. Når inneværende måned har færre enn fire målinger, brukes forrige måned. Blokkene er en forenkling; regjerings- og samarbeidsalternativer finnes under <a href="#malinger/mmandat">Mandater og flertall</a>.</li>
+          <li><strong>Mandater:</strong> Poll of polls sin beregning med månedssnittet. Når inneværende måned har færre enn fire målinger, brukes forrige måned. Blokkene er en forenkling; regjerings- og samarbeidsalternativer finnes under <a href="#opinion/mmandat">Mandater og flertall</a>.</li>
           <li><strong>Usikkerhet:</strong> med om lag 1000 spurte er feilmarginen rundt ±3 poeng for et parti på 30 prosent og ±1,2 poeng for et parti på 4 prosent. Endringer under ett poeng i én måling er sjelden mer enn støy; snittet er sikrere enn enkeltmålinger.</li>
-          <li><strong>Lokale målinger:</strong> kommunestyre- og fylkestingsmålinger gjelder lokalvalg og kan ikke sammenlignes direkte med stortingsmålinger. Målinger av lokalvalg for hele landet står i <a href="#malinger/markiv">Målingsarkivet</a>.</li>
+          <li><strong>Lokale målinger:</strong> kommunestyre- og fylkestingsmålinger gjelder lokalvalg og kan ikke sammenlignes direkte med stortingsmålinger. Målinger av lokalvalg for hele landet står i <a href="#opinion/markiv">Målingsarkivet</a>.</li>
         </ul>
         <p className="dempet liten-tekst">Kilde: <a href="https://www.pollofpolls.no/" target="_blank" rel="noreferrer">pollofpolls.no</a>, hentes hver dag. Sist oppdatert {dato(d.oppdatert.slice(0, 10))}.</p>
       </Metodeboks>
     </div>
+  );
+}
+
+// ---------- Nederst: velgernes viktigste saker og endringen siden forrige valg ----------
+function Prioriteringer() {
+  const x = sakSpecs();
+  return (
+    <Seksjon tittel="Velgernes prioriteringer" hoyre={<a className="dempet liten-tekst" href="#opinion/vsaker">Saker og sakseierskap</a>}>
+      <div className="rutenett-2"><Graf spec={x.viktig} /><Graf spec={x.endring} /></div>
+    </Seksjon>
   );
 }
 
@@ -75,6 +87,10 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
     .sort((a, b) => (iBlokk(a) - iBlokk(b)) || ((s.m[b] || 0) - (s.m[a] || 0)));
   const kat = [...blokker.map((k) => k.navn), ...(mPartier.some((p) => iBlokk(p) < 0) ? ['Andre'] : [])];
   const sumBlokk = kat.map((_, i) => mPartier.filter((p) => (i < blokker.length ? iBlokk(p) === i : iBlokk(p) < 0)).reduce((a, p) => a + (s.m[p] || 0), 0));
+
+  const mulige = KONSTELLASJONER.filter((k) => k.type !== 'blokk')
+    .map((k) => ({ k, sum: mPartier.filter((p) => k.partier.includes(partiId(p) || '')).reduce((a, p) => a + (s.m[p] || 0), 0) }))
+    .filter((x) => x.sum >= FLERTALL).sort((a, b) => b.sum - a.sum).slice(0, 4);
 
   const snitt: GrafSpec = {
     id: 'pa-m-sammendrag-snitt', tittel: 'Målingssnitt, siste 30 dager',
@@ -110,6 +126,7 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
           <div className="maling-endringer">
             {mPartier.map((p) => <span key={p}><Logo p={p} /> <strong>{s.m[p]}</strong></span>)}
           </div>
+          <p className="liten-tekst maling-flertall"><span className="dempet">Mulige flertall:</span> {mulige.length ? mulige.map((x, i) => <span key={x.k.id}>{i ? ' · ' : ''}{x.k.navn.replace(/ \(.*\)$/, '')} <strong>{x.sum}</strong></span>) : 'ingen av de kjente konstellasjonene'}. <a href="#opinion/mmandat">Flertallskalkulator</a></p>
         </div>
       </div>
   );
@@ -119,9 +136,9 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
 function SisteNasjonale({ d, partier }: { d: MalingData; partier: string[] }) {
   const siste = d.malinger.slice(-5).reverse();
   const forrige = (m: Maling) => { const i = d.malinger.indexOf(m); for (let j = i - 1; j >= 0; j--) if (d.malinger[j].b === m.b) return d.malinger[j]; return null; };
-  const apne = (m: Maling) => paGaTil('malinger/markiv', { dato: m.d, byra: m.b });
+  const apne = (m: Maling) => paGaTil('opinion/markiv', { dato: m.d, byra: m.b });
   return (
-    <Seksjon tittel="Siste nasjonale målinger" hoyre={<a className="dempet liten-tekst" href="#malinger/markiv">Målingsarkivet</a>}>
+    <Seksjon tittel="Siste nasjonale målinger" hoyre={<a className="dempet liten-tekst" href="#opinion/markiv">Målingsarkivet</a>}>
       <div className="tabell-rull">
         <table className="pa-tabell maling-tabell">
           <thead><tr><th>Dato</th><th>Institutt</th><th>Oppdragsgiver</th>{partier.map((p) => <th key={p} className="tall"><Logo p={p} /></th>)}</tr></thead>
@@ -151,7 +168,7 @@ function SisteLokale({ d, type }: { d: MalingData; type: 'kommune' | 'fylke' }) 
         <div className="tabell-rull"><table className="pa-tabell maling-lokal">
           <thead><tr><th>{type === 'kommune' ? 'Kommune' : 'Fylke'}</th><th>Dato</th><th>Institutt</th><th>Oppslutning</th></tr></thead>
           <tbody>{liste.map((x) => { const st = Object.entries(x.m.p).filter(([k, v]) => k !== 'Andre' && (v || 0) > 0).sort((a, b) => (b[1] || 0) - (a[1] || 0)); return (
-            <tr key={`${x.nr}-${x.m.d}-${x.m.b}`} className="klikkbar" onClick={() => paGaTil('malinger/mlokal', { type, nr: x.nr })} title={`Åpne ${x.navn}`}>
+            <tr key={`${x.nr}-${x.m.d}-${x.m.b}`} className="klikkbar" onClick={() => paGaTil(type === 'fylke' ? 'opinion/mfylke' : 'opinion/mlokal', { type, nr: x.nr })} title={`Åpne ${x.navn}`}>
               <td><strong>{x.navn}</strong></td><td>{datoKort(x.m.d)}</td><td>{x.m.b}{x.m.o ? <span className="dempet"> / {x.m.o}</span> : null}</td>
               <td>
                 <span className="partifordeling" title={st.map(([k, v]) => `${kortNavn(k)} ${fmt(v)}`).join(', ')}>
@@ -164,7 +181,7 @@ function SisteLokale({ d, type }: { d: MalingData; type: 'kommune' | 'fylke' }) 
       ) : <p className="dempet">Ingen målinger.</p>}
       <p className="dempet liten-tekst">
         Klikk for kart og hele målingen.{' '}
-        {nasjonal ? <>Siste nasjonale måling av {valg.toLowerCase()}: {datoKort(nasjonal.d)}, {nasjonal.b} (<a href="#malinger/markiv" onClick={(e) => { e.preventDefault(); paGaTil('malinger/markiv', { type: type === 'kommune' ? 'kon' : 'fyn' }); }}>arkivet</a>).</> : null}
+        {nasjonal ? <>Siste nasjonale måling av {valg.toLowerCase()}: {datoKort(nasjonal.d)}, {nasjonal.b} (<a href="#opinion/markiv" onClick={(e) => { e.preventDefault(); paGaTil('opinion/markiv', { type: type === 'kommune' ? 'kon' : 'fyn' }); }}>arkivet</a>).</> : null}
       </p>
     </Seksjon>
   );

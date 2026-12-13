@@ -52,7 +52,6 @@ import { Finanspolitikk } from './visninger/pa/okonomi/Finanspolitikk';
 import { Skatt } from './visninger/pa/okonomi/Skatt';
 import { Naering } from './visninger/pa/okonomi/Naering';
 import { Nokkeltall } from './visninger/pa/okonomi/Nokkeltall';
-import { Begreper } from './visninger/pa/okonomi/Begreper';
 import { MalingSammendrag } from './visninger/pa/malinger/Sammendrag';
 import { Partiutvikling } from './visninger/pa/malinger/Partiutvikling';
 import { Mandater } from './visninger/pa/malinger/Mandater';
@@ -190,7 +189,7 @@ const FANER_MARITIM = [
 const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[3], FANER_MARITIM[4]] as const;
 // WA Public Affairs: hele norsk politikk, uten kunder og marked
 // Hovednavigasjonen i WA Public Affairs i tre grupper: arbeidsverktøy, politisk informasjon og politisk analyse
-const GRUPPESTART = new Set(['nyheter', 'malinger']);
+const GRUPPESTART = new Set(['nyheter', 'opinion']);
 const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
   { id: 'pamarked', navn: 'Marked', under: [
@@ -235,21 +234,13 @@ const FANER_PA = [
     { id: 'naering', navn: 'Næringsliv' },
     { id: 'nokkeltall', navn: 'Norsk økonomi', deler: [{ id: 'nokkeltall', navn: 'Konjunkturer' }, { id: 'noff', navn: 'Offentlige finanser' }, { id: 'nhus', navn: 'Husholdninger' }, { id: 'narbeid', navn: 'Arbeidsmarked' }, { id: 'nnaering', navn: 'Næringsliv' }, { id: 'nlang', navn: 'Langsiktige utviklingstrekk' }, { id: 'nint', navn: 'Internasjonalt' }, { id: 'nprognose', navn: 'Prognoser' }] },
   ] },
-  { id: 'malinger', navn: 'Målinger', under: [
+  { id: 'opinion', navn: 'Opinion', under: [
     { id: 'msammendrag', navn: 'Sammendrag' },
-    { id: 'mparti', navn: 'Partiutvikling' },
+    { id: 'mparti', navn: 'Målinger', deler: [{ id: 'mparti', navn: 'Nasjonalt' }, { id: 'mlokal', navn: 'Kommune' }, { id: 'mfylke', navn: 'Fylke' }, { id: 'markiv', navn: 'Målingsarkiv' }] },
     { id: 'mmandat', navn: 'Mandater og flertall' },
-    { id: 'mhistorisk', navn: 'Historiske analyser' },
-    { id: 'mlokal', navn: 'Lokale målinger' },
-    { id: 'markiv', navn: 'Målingsarkiv' },
-  ] },
-  { id: 'velgere', navn: 'Velgerne', under: [
-    { id: 'vsammendrag', navn: 'Sammendrag' },
-    { id: 'vvandring', navn: 'Velgervandringer' },
-    { id: 'vprofil', navn: 'Velgerprofiler' },
+    { id: 'vvandring', navn: 'Velgeratferd', deler: [{ id: 'vvandring', navn: 'Velgervandringer' }, { id: 'vprofil', navn: 'Velgerprofiler' }, { id: 'vholdning', navn: 'Holdninger og tillit' }] },
     { id: 'vsaker', navn: 'Saker og sakseierskap' },
-    { id: 'vholdning', navn: 'Holdninger og tillit' },
-    { id: 'vhistorikk', navn: 'Valghistorikk' },
+    { id: 'vhistorikk', navn: 'Historikk', deler: [{ id: 'vhistorikk', navn: 'Valgresultater' }, { id: 'mhistorisk', navn: 'Målinger og valgkamper' }] },
   ] },
   { id: 'lokal', navn: 'Lokalpolitikk', under: [
     { id: 'kommuner', navn: 'Kommunene' },
@@ -431,7 +422,6 @@ const introSektor = (): Record<string, string> => {
       nlang: 'Forsørgerbrøken, produktivitetsveksten og BNP over tid.',
       nint: 'Norge mot Sverige, Danmark, Finland og EU.',
       nprognose: 'SSBs prognoser, adskilt fra observerte tall.',
-      begreper: 'Forklaringer på begrepene og mekanismene i norsk økonomisk politikk: hva det er, hvordan det virker og hvorfor det er relevant, med graf og lenker til offisielle kilder. Begreper som er understreket i grafene, lenker hit.',
       malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Nå viser snittet, endringene og mandatene i dag; Over tid viser utviklingen med valg, regjeringsskifter og andre hendelser, blokkene og valgkampene; Byråer viser forskjellene mellom byråene og hvor godt målingene traff valgresultatet. Dataene oppdateres hver dag.',
       msammendrag: '',
       mparti: 'Partienes oppslutning over tid med felles filtre: periode, månedssnitt, glidende snitt eller enkeltmålinger, partier, institutt og oppdragsgiver, og en valgfri politisk tidslinje. Under finner du endringer, ett partis samlede historikk, sammenligning av to partier og forskjellene mellom instituttene.',
@@ -500,11 +490,11 @@ const INTRO_PA: Record<string, string> = {
   mparti: 'Partienes oppslutning over tid.',
   mmandat: 'Mandatfordeling, flertallskalkulator og sperregrensen.',
   mhistorisk: 'Målingshistorikken siden 2008 og målingene mot valgresultatene.',
-  mlokal: 'Kommunestyre- og fylkestingsmålinger i kart.',
+  mlokal: 'Kommunestyremålinger i kart.',
+  mfylke: 'Fylkestingsmålinger i kart.',
   markiv: 'Alle enkeltmålinger for storting, kommunestyre og fylkesting.',
   kommuner: 'Kommunestyrene etter valget i 2023, ordførere og lokale målinger.',
   fylker: 'Fylkestingene etter valget i 2023, fylkesordførere og lokale målinger.',
-  begreper: 'Begrepene i norsk økonomisk politikk, med kilder.',
   kalender: 'Kommende behandlinger, høringer og frister.',
 };
 
@@ -531,8 +521,10 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
     const lesHash = () => {
       // Gamle adresser til Velgerne (før den tematiske inndelingen) peker til de nye underfanene
       // Gamle adresser til Statistikk i Public Affairs peker til Politisk analyse
-      const GAMMEL: Record<string, string> = { velg25: 'vsammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer', kundeoversikt: 'pitch', kundekort: 'kontakter', radar: 'kontakter', pitch: 'pitch', lopet: 'beslutning' };
-      const [a, b0] = location.hash.slice(1).split('/');
+      const GAMMEL: Record<string, string> = { vsammendrag: 'msammendrag', velg25: 'msammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer', kundeoversikt: 'pitch', kundekort: 'kontakter', radar: 'kontakter', pitch: 'pitch', lopet: 'beslutning' };
+      const [a0, b0] = location.hash.slice(1).split('/');
+      // Målinger og Velgerne er slått sammen til Opinion; gamle lenker (#malinger/…, #velgere/…) virker fortsatt
+      const a = sektor === 'pa' && (a0 === 'malinger' || a0 === 'velgere') ? 'opinion' : a0;
       // WA Helse › Politikk: de gamle undervisningene ligger nå inne i de fem fanene
       const gh = sektor !== 'pa' && b0 && !FORELDER[b0] ? GAMMEL_HELSE[b0] : undefined;
       if (gh) { history.replaceState(null, '', `#politikk/${gh[0]}${gh[1] ? '/' + gh[1] : ''}`); setHoved('politikk'); setUnder((x) => ({ ...x, politikk: gh[0] })); return; }
@@ -860,12 +852,12 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('skatt') && <Skatt />}
           {vis('naering') && <Naering />}
           {(['noff', 'nhus', 'narbeid', 'nnaering', 'nlang', 'nint', 'nprognose'] as const).map((t) => vis(t) && <Nokkeltall key={t} tema={t} />)}
-          {vis('begreper') && <Begreper />}
           {vis('msammendrag') && <MalingSammendrag />}
           {vis('mparti') && <Partiutvikling />}
           {vis('mmandat') && <Mandater />}
           {vis('mhistorisk') && <Historisk />}
-          {vis('mlokal') && <Lokale />}
+          {vis('mlokal') && <Lokale fast="kommune" />}
+          {vis('mfylke') && <Lokale fast="fylke" />}
           {vis('markiv') && <Arkiv />}
           {(vis('kommuner') || vis('fylker')) && <Lokalpolitikk key={aktivUnder} niva={aktivUnder === 'fylker' ? 'fylker' : 'kommuner'} />}
         </main>

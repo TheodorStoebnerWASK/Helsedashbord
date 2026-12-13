@@ -24,7 +24,7 @@ export function Historisk() {
       <MalingMotResultat d={d} partier={partier} />
       <Treffsikkerhet d={d} partier={partier} />
       <Rekorder d={d} partier={partier} />
-      <p className="dempet liten-tekst">Blokkenes og regjeringspartienes oppslutning og mandater over tid ligger under <a href="#malinger/mmandat">Mandater og flertall</a>. Partienes historikk med valg, regjeringsskifter og partilederbytter langs tidsaksen ligger under <a href="#malinger/mparti">Partiutvikling</a>.</p>
+      <p className="dempet liten-tekst">Blokkenes og regjeringspartienes oppslutning og mandater over tid ligger under <a href="#opinion/mmandat">Mandater og flertall</a>. Partienes historikk med valg, regjeringsskifter og partilederbytter langs tidsaksen ligger under <a href="#opinion/mparti">Partiutvikling</a>.</p>
     </>
   );
 }
