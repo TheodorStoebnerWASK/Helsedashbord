@@ -4,6 +4,7 @@
 //        node scripts/update-data.mjs --ki   (KI via Claude; krever ANTHROPIC_API_KEY)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { rettKategori } from '../lib/pa/nyhetKlasse.mjs';
+import { rettProsessKategori } from './lib/paProsessKategori.mjs';
 import { existsSync } from 'node:fs';
 import { XMLParser } from 'fast-xml-parser';
 import { lagRegler, regelKlassifiser, kiKlassifiser, hashTekst, finnUndertemaer } from './lib/klassifiser.mjs';
@@ -704,5 +705,6 @@ const ut = {
   personer: personerUt,
   elementer,
 };
+if (ALT && ut.elementer) logg(`Samme prosess, samme politikkområde: ${rettProsessKategori(ut.elementer)} stortingssaker rettet`);
 await writeFile(DATA + 'dashboard.json', JSON.stringify(ut));
 logg(`Ferdig: ${elementer.length} elementer`, ut.meta.antall, `KI: ${kiStatus}`);

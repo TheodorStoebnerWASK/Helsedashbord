@@ -93,7 +93,10 @@ export function Graf({ spec, hoyde, kontroller, onPunkt }: { spec: GrafSpec; hoy
           </table>
         </div>
       )}
-      {(spec.merknad || spec.datatype) && <figcaption className="graf-fot">{spec.kilde && <span>Kilde: {spec.kilde.replace(/^Kilde:\s*/, '')}</span>}{spec.merknad && <span> {spec.merknad}</span>}</figcaption>}
+      {(spec.merknad || spec.datatype) && (S().id === 'pa'
+        // WA Public Affairs: kort kilde under grafen, metode og forbehold under «Om tallene»
+        ? <figcaption className="graf-fot">{spec.kilde && <span>Kilde: {spec.kilde.replace(/^Kilde:\s*/, '').split(/\.\s+(?=[A-ZÆØÅ])/)[0].replace(/\.$/, '')}.</span>}{(spec.merknad || /\.\s+[A-ZÆØÅ]/.test(spec.kilde || '')) && <details className="om-tallene"><summary>Om tallene</summary>{spec.kilde && /\.\s+[A-ZÆØÅ]/.test(spec.kilde) && <span>{spec.kilde.replace(/^Kilde:\s*/, '')} </span>}{spec.merknad}</details>}</figcaption>
+        : <figcaption className="graf-fot">{spec.kilde && <span>Kilde: {spec.kilde.replace(/^Kilde:\s*/, '')}</span>}{spec.merknad && <span> {spec.merknad}</span>}</figcaption>)}
       {melding && <div className="toast" role="status">{melding}</div>}
     </figure>
   );

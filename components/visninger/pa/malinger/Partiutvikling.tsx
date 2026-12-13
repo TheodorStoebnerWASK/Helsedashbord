@@ -104,7 +104,7 @@ function Endringer({ d, partier }: { d: MalingData; partier: string[] }) {
   const spec: GrafSpec = {
     id: `pa-m-endring-${h}`, tittel: `Endring ${navn[h]}`,
     undertittel: h === 'valg' ? `Snittet av målingene de siste 30 dagene minus valgresultatet ${dato(SISTE_VALG[1])}. Prosentpoeng` : `Snittet av målingene de siste 30 dagene minus snittet i 30-dagersperioden for ${h} dager siden. Prosentpoeng`,
-    kilde: h === 'valg' ? `${KILDE_EGEN}. ${VALGDIR}` : KILDE_EGEN, datatype: 'egen', form: 'stolpe', enhet: 'pp', desimaler: 1,
+    kilde: h === 'valg' ? `${KILDE_EGEN}. ${VALGDIR}` : KILDE_EGEN, datatype: 'egen', form: 'liggende', enhet: 'pp', desimaler: 1,
     kategorier: sortert.map((r) => kortNavn(r.p)), serier: [{ navn: 'Endring', data: sortert.map(felt), fargerPerPunkt: sortert.map((r) => farge(r.p)) }],
     merknad: `Snittet nå bygger på ${rader[0]?.naa.n ?? 0} målinger. Endringer på 1-2 prosentpoeng er innenfor det målingene vanligvis varierer, særlig for små partier. Endringen er ikke en statistisk test.`,
   };

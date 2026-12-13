@@ -2362,3 +2362,9 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .pa-app .rep-tabell .komite-verv + .komite-verv::before { content: ' · '; color: var(--text-secondary); }
 .pa-app .st-filter .flere-filtre { flex-basis: 100%; }
 .pa-app .st-filter .flere-filtre .st-filter { margin-top: var(--space-2); }
+
+/* PA: metode under grafen bak «Om tallene» */
+.graf-fot .om-tallene { display: inline; }
+.graf-fot .om-tallene > summary { display: inline; cursor: pointer; margin-left: 6px; text-decoration: underline; text-decoration-color: var(--border-hairline); list-style: none; }
+.graf-fot .om-tallene > summary::-webkit-details-marker { display: none; }
+.graf-fot .om-tallene[open] { display: block; margin-top: 4px; }

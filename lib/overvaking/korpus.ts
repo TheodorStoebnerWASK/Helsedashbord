@@ -11,7 +11,7 @@ import { teksterFor, type Tekster } from './sok';
 
 type Dash = { elementer: Element[]; personer: Record<string, Person>; komiteNavn: Record<string, string>; nyhetskilder: { id: string; navn: string; gruppe?: string }[]; kalender?: { salen?: { dato: string; sakId?: number; tekst: string }[] }; meta: { oppdatert: string } };
 type Post = { dep?: number; tittel: string; beskrivelse?: string; lenke: string; dato: string; type: string; feed?: string };
-type Nyhet = { k: string; t: string; i?: string; d: string; kat?: string; tem?: string[] };
+type Nyhet = { k: string; t: string; i?: string; d: string; kat?: string | null; tem?: string[] };
 const D = dash as unknown as Dash;
 
 // ---------- Departementer ----------
@@ -95,7 +95,7 @@ export function korpus(): Korpus {
   }
   const kildeNavn = new Map(D.nyhetskilder.map((k) => [k.id, k.navn]));
   for (const [url, n] of Object.entries(nyheter as Record<string, Nyhet>)) {
-    leggTil({ id: `nyhet-${hash(renUrl(url))}`, kilde: 'media', utgiver: kildeNavn.get(n.k) || n.k, typer: ['artikkel'], typeNavn: 'Nyhetsartikkel', dato: n.d, tittel: n.t, ingress: n.i, url, kat: n.kat, fylker: AVIS_FYLKE[n.k] });
+    leggTil({ id: `nyhet-${hash(renUrl(url))}`, kilde: 'media', utgiver: kildeNavn.get(n.k) || n.k, typer: ['artikkel'], typeNavn: 'Nyhetsartikkel', dato: n.d, tittel: n.t, ingress: n.i, url, kat: n.kat ?? undefined, fylker: AVIS_FYLKE[n.k] });
   }
   ut.sort((a, b) => b.dato.localeCompare(a.dato));
   cache = { dok: ut, tekst: new Map(ut.map((d) => [d.id, teksterFor(d)])), perId: new Map(ut.map((d) => [d.id, d])), oppdatert: D.meta.oppdatert };
