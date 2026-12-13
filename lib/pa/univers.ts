@@ -60,7 +60,7 @@ export function visNavn(n: string): string {
 }
 
 // Førsteord som ikke sier noe om hvilken virksomhet det er
-const GENERISKE_ORD = new Set(['norsk', 'norske', 'norges', 'nordic', 'norway', 'norge', 'nord', 'stiftelsen', 'selskapet', 'gruppen', 'group', 'holding', 'international', 'scandinavian', 'skandinavisk', 'vest', 'øst', 'sør', 'midt', 'oslo', 'bergen', 'stavanger', 'trondheim', 'tromsø', 'statens', 'fylkes', 'felles', 'første', 'global', 'nasjonal', 'nasjonale', 'brødrene', 'eiendom', 'eiendomsselskap', 'service', 'consult', 'invest', 'energi', 'kraft', 'transport', 'bygg', 'entreprenør']);
+const GENERISKE_ORD = new Set(['norsk', 'norske', 'norges', 'nordic', 'norway', 'norge', 'nord', 'stiftelsen', 'selskapet', 'gruppen', 'group', 'holding', 'international', 'scandinavian', 'skandinavisk', 'vest', 'øst', 'sør', 'midt', 'oslo', 'bergen', 'stavanger', 'trondheim', 'tromsø', 'statens', 'fylkes', 'felles', 'første', 'global', 'nasjonal', 'nasjonale', 'brødrene', 'eiendom', 'eiendomsselskap', 'service', 'consult', 'invest', 'energi', 'kraft', 'transport', 'bygg', 'entreprenør', 'atlantic', 'arctic', 'polar', 'nordisk', 'viking', 'ocean', 'coast', 'fjord', 'seafood', 'havbruk', 'fiskeri', 'marine', 'maritime', 'shipping', 'rederi', 'helse', 'medical', 'pharma', 'data', 'digital', 'teknikk', 'technology', 'solutions', 'partner', 'partners', 'capital', 'finans', 'forsikring', 'sparebank', 'sparebanken', 'landbruk', 'agro', 'food', 'mat', 'media', 'elektro', 'industri', 'industrier', 'produkter', 'systems', 'nordland', 'troms', 'finnmark', 'rogaland', 'agder', 'innlandet', 'viken', 'vestland', 'hordaland', 'møre', 'trøndelag', 'akershus', 'buskerud', 'østfold', 'vestfold', 'telemark', 'hedmark', 'oppland', 'advokatfirmaet', 'advokatfirma', 'studentsamskipnaden', 'institutt', 'instituttet', 'baker', 'bakeri', 'hotelldrift', 'hotell', 'hotel', 'north', 'south', 'west', 'east', 'island', 'klinikk', 'tannlege', 'legesenter', 'barnehage', 'skole', 'stiftelse', 'kommunale', 'interkommunalt', 'sykehus', 'senter', 'revisjon', 'regnskap', 'eiendomsmegler', 'megler', 'rørlegger', 'elektriker', 'maskin', 'auto', 'bil', 'båt', 'fisk', 'laks', 'salmon', 'sea', 'blue', 'green', 'nova', 'nordre', 'søndre', 'øvre', 'nedre', 'store', 'lille', 'nye', 'gamle', 'aker', 'hovedorganisasjonen', 'kpmg']);
 let CACHE: { tid: number; oppdatert?: string; liste: UniversSelskap[]; per: Map<string, UniversSelskap> } | null = null;
 export function univers() {
   if (CACHE && Date.now() - CACHE.tid < 10 * 60_000) return CACHE;
@@ -90,17 +90,35 @@ export function univers() {
     spiss.medlemmer = rest.map((x) => x.orgnr);
     for (const x of rest) x.medlemAv = spiss.orgnr;
   }
-  // Logo arves innen samme virksomhet: fra morselskapet / samme nettdomene, og fra et selskap i samme konsern og
-  // hovedsektor med samme særpregede førsteord i navnet («Mowi Markets Norway AS» får logoen til «Mowi ASA»)
+  // Samme konsern under flere navn («Mowi ASA», «Mowi Markets Norway AS», «Mowi Feed AS»): selskapene med samme
+  // særpregede førsteord samles under konsernspissen, slik at listene viser ett morselskap. Spissen er den med
+  // konsernregnskap (størst konsernomsetning), ellers den som heter bare «<navn> AS/ASA». Datterselskapene telles ikke
+  // i summene når spissen har konsernregnskap, og vises bare når man ber om alle selskaper i konsern eller søker.
   const perOrg = new Map(liste.map((s) => [s.orgnr, s]));
+  const ord1 = (n: string) => { const w = n.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').split(/\s+/)[0] || ''; return w.length >= 4 && !GENERISKE_ORD.has(w) ? w : ''; };
+  const konsernOms = (s: UniversSelskap) => s.konsernRegnskap?.[0]?.omsetning ?? -1;
+  const familie = new Map<string, UniversSelskap>();
+  const kandidater = liste.filter((s) => ord1(s.navn) && (s.konsernRegnskap?.length || /^\S+\s+(?:AS|ASA)$/iu.test(s.navn.trim())))
+    .sort((a, b) => Number(!!b.konsernRegnskap?.length) - Number(!!a.konsernRegnskap?.length) || konsernOms(b) - konsernOms(a) || (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1));
+  for (const s of kandidater) { const w = ord1(s.navn); if (!familie.has(w)) familie.set(w, s); }
+  const bart = (n: string) => /^\S+\s+(?:AS|ASA)$/iu.test(n.trim());
+  for (const s of liste) {
+    const f = familie.get(ord1(s.navn));
+    if (!f || f === s) continue;
+    // Samvirker (SA) er selvstendige, selv om navnet er felles («Coop Øst SA»)
+    if (s.form === 'SA' || f.form === 'SA') continue;
+    // Samme hovedsektor, eller et datterselskap i konsern under et morselskap som heter bare «Mowi ASA» og har konsernregnskap
+    const samme = f.hoved[0] === s.hoved[0];
+    if (!samme && !(s.konsern && f.konsernRegnskap?.length && bart(f.navn))) continue;
+    s.medlemAv = f.orgnr;
+  }
+  // Kjeder (datter av et selskap som selv er datter) peker til øverste spiss; medlemslistene bygges på nytt
+  const rot = (s: UniversSelskap, n = 0): UniversSelskap => (s.medlemAv && n < 5 && perOrg.get(s.medlemAv) && perOrg.get(s.medlemAv) !== s ? rot(perOrg.get(s.medlemAv)!, n + 1) : s);
+  for (const s of liste) { delete s.medlemmer; }
+  for (const s of liste) { if (!s.medlemAv) continue; const r = rot(s); if (r === s) { delete s.medlemAv; continue; } s.medlemAv = r.orgnr; (r.medlemmer ||= []).push(s.orgnr); }
+  // Logo arves fra morselskapet og innen samme nettdomene
   for (const g of grupper.values()) { const l = g.find((x) => x.logo)?.logo; if (l) for (const x of g) if (!x.logo) x.logo = l; }
   for (const s of liste) if (!s.logo && s.medlemAv) s.logo = perOrg.get(s.medlemAv)?.logo;
-  const ord1 = (n: string) => { const w = n.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').split(/\s+/)[0] || ''; return w.length >= 4 && !GENERISKE_ORD.has(w) ? w : ''; };
-  const familie = new Map<string, UniversSelskap>();
-  for (const s of [...liste].sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1))) { const w = ord1(s.navn); if (w && (s.konsernRegnskap?.length || /^\S+\s+(?:AS|ASA)$/iu.test(s.navn.trim())) && !familie.has(w)) familie.set(w, s); }
-  // Den største konsernspissen per navn er kilden; har den ingen logo, arves ingenting.
-  // Kilden må være konsernspissen (konsernregnskap) eller hete bare «<navn> AS/ASA», ikke et søsterselskap med eget merke
-  for (const s of liste) { if (s.logo) continue; const f = familie.get(ord1(s.navn)); if (f?.logo && (s.konsern || f.hoved[0] === s.hoved[0])) s.logo = f.logo; }
   CACHE = { tid: Date.now(), oppdatert: d.oppdatert, liste, per: perOrg };
   return CACHE;
 }

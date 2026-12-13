@@ -41,19 +41,22 @@ const STR = [[5, 49, '5–49'], [50, 249, '50–249'], [250, 999, '250–999'], 
 const OMS = [[0, 1e8, 'Under 100 mill.'], [1e8, 1e9, '100 mill. – 1 mrd.'], [1e9, 1e10, '1–10 mrd.'], [1e10, Infinity, 'Over 10 mrd.']] as const;
 
 function rad(s: UniversSelskap, g: Awaited<ReturnType<typeof grunnlag>>) {
-  const r = s.regnskap?.[0];
+  // Morselskap med konsernregnskap vises med konserntallene, slik at ett selskap representerer hele konsernet
+  const kons = !!s.konsernRegnskap?.[0]?.omsetning;
+  const egen = s.regnskap?.[0];
   // Regnskap i utenlandsk valuta (f.eks. USD) regnes om med samme kurs som omsetningen
-  const kurs = r?.omsetning && s.omsetningNok != null && r.valuta !== 'NOK' ? s.omsetningNok / r.omsetning : 1;
+  const kurs = egen?.omsetning && s.omsetningNok != null && egen.valuta !== 'NOK' ? s.omsetningNok / egen.omsetning : 1;
+  const r = kons ? s.konsernRegnskap![0] : egen;
   const nok = (x?: number | null) => (x == null ? null : Math.round(x * kurs));
   const k = g.kunde.get(s.orgnr);
   const e = g.eks.get(s.orgnr);
   // Endring i omsetning fra året før, bare når begge årene er i samme valuta og har positiv omsetning
-  const r1 = s.regnskap?.[1];
+  const r1 = kons ? s.konsernRegnskap?.[1] : s.regnskap?.[1];
   const vekst = r?.omsetning && r1?.omsetning && r.omsetning > 0 && r1.omsetning > 0 && r.valuta === r1.valuta && r.aar - r1.aar === 1 ? r.omsetning / r1.omsetning - 1 : null;
   return {
     vekst, valuta: r?.valuta,
     orgnr: s.orgnr, navn: s.navn, logo: s.logo, hoved: s.hoved, under: s.under, fylke: s.fylke, kommune: s.kommune, ansatte: s.ansatte,
-    omsetning: s.omsetningNok, aar: r?.aar, driftsresultat: nok(r?.driftsresultat), resultat: nok(r?.resultat), konsern: !!s.konsern,
+    omsetning: kons ? Math.round(r!.omsetning! * kurs) : s.omsetningNok, aar: r?.aar, konsernTall: kons || undefined, driftsresultat: nok(r?.driftsresultat), resultat: nok(r?.resultat), konsern: !!s.konsern,
     medlemAv: s.medlemAv, medlemAvNavn: s.medlemAv ? univers().per.get(s.medlemAv)?.navn : undefined, medlemmer: s.medlemmer?.length || 0,
     signaler: (e?.dok || 0) + (e?.sann || 0), dokumentert: e?.dok || 0,
     relasjon: relasjon(k), kunde: k?.map((x) => ({ sektor: SEKTORNAVN[x.sektor] || x.sektor, status: x.status, ansvarlig: finnTeam(x.ansvarlig || '')?.navn || x.ansvarlig })),
@@ -133,9 +136,10 @@ export async function GET(req: NextRequest) {
     if (!h) return Response.json({ feil: 'Ukjent sektor' }, { status: 404 });
     const liste = U.liste.filter((s) => s.hoved[0] === h.id);
     const under = h.under.map((u) => ({ id: u, navn: SEKTORNAVN_RADAR[u] || u, ...sektorSum(liste.filter((s) => s.under[0] === u)) })).filter((u) => u.antall > 0);
-    const iListe = new Set(liste.map((s) => s.orgnr));
-    const storste = liste.filter((s) => s.omsetningNok != null && !(s.medlemAv && iListe.has(s.medlemAv))).sort((a, b) => b.omsetningNok! - a.omsetningNok!).slice(0, 15).map((s) => rad(s, g));
-    const flestAnsatte = [...liste].sort((a, b) => (b.ansatte || 0) - (a.ansatte || 0)).slice(0, 10).map((s) => rad(s, g));
+    // Ett morselskap per konsern: datterselskaper vises ikke når morselskapet er i registeret
+    const morsListe = liste.filter((s) => !(s.medlemAv && U.per.has(s.medlemAv)));
+    const storste = morsListe.map((s) => rad(s, g)).filter((r) => r.omsetning != null).sort((a, b) => b.omsetning! - a.omsetning!).slice(0, 15);
+    const flestAnsatte = [...morsListe].sort((a, b) => (b.ansatte || 0) - (a.ansatte || 0)).slice(0, 10).map((s) => rad(s, g));
     const fylker = Object.entries(liste.reduce<Record<string, number>>((a, s) => { if (s.fylke) a[s.fylke] = (a[s.fylke] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 8);
     // Politiske rammevilkår: de viktigste signalene som treffer sektoren (ikke historiske referanser eller budsjettlinjer)
     const signaler = g.data.aktuelle.filter((s) => hovedsektorerFor(s).includes(h.id)).map((s) => kortSignal(s, g.data.dokumenter[s.dok]))
@@ -165,7 +169,8 @@ export async function GET(req: NextRequest) {
     if (ansvarlig) rader = rader.filter((r) => r.kunde?.some((k) => k.ansvarlig === ansvarlig));
     // Konsern: datterselskaper skjules når morselskapet er med i utvalget (med mindre man ber om alle eller søker)
     let skjulteDatter = 0;
-    if (!alleKonsern && !sok) { const med = new Set(rader.map((r) => r.orgnr)); const for0 = rader.length; rader = rader.filter((r) => !r.medlemAv || !med.has(r.medlemAv)); skjulteDatter = for0 - rader.length; }
+    // Ett morselskap per konsern: datterselskaper skjules når morselskapet finnes i registeret
+    if (!alleKonsern && !sok) { const for0 = rader.length; rader = rader.filter((r) => !r.medlemAv || !U.per.has(r.medlemAv)); skjulteDatter = for0 - rader.length; }
     if (fylke) rader = rader.filter((r) => r.fylke === fylke);
     if (str) { const b = STR.find((x) => x[2] === str); if (b) rader = rader.filter((r) => r.ansatte != null && r.ansatte >= b[0] && r.ansatte <= b[1]); }
     if (oms) { const b = OMS.find((x) => x[2] === oms); if (b) rader = rader.filter((r) => r.omsetning != null && r.omsetning >= b[0] && r.omsetning < b[1]); }
