@@ -97,9 +97,10 @@ export function univers() {
   for (const s of liste) if (!s.logo && s.medlemAv) s.logo = perOrg.get(s.medlemAv)?.logo;
   const ord1 = (n: string) => { const w = n.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').split(/\s+/)[0] || ''; return w.length >= 4 && !GENERISKE_ORD.has(w) ? w : ''; };
   const familie = new Map<string, UniversSelskap>();
-  for (const s of [...liste].sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1))) { const w = ord1(s.navn); if (w && s.logo && (s.konsernRegnskap?.length || s.medlemmer?.length || s.konsern) && !familie.has(w)) familie.set(w, s); }
-  // Konsernspissen må ha konsernregnskap; selskapet må være i konsern eller i samme hovedsektor
-  for (const s of liste) { if (s.logo) continue; const f = familie.get(ord1(s.navn)); if (f && (s.konsern || f.hoved[0] === s.hoved[0])) s.logo = f.logo; }
+  for (const s of [...liste].sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1))) { const w = ord1(s.navn); if (w && (s.konsernRegnskap?.length || /^\S+\s+(?:AS|ASA)$/iu.test(s.navn.trim())) && !familie.has(w)) familie.set(w, s); }
+  // Den største konsernspissen per navn er kilden; har den ingen logo, arves ingenting.
+  // Kilden må være konsernspissen (konsernregnskap) eller hete bare «<navn> AS/ASA», ikke et søsterselskap med eget merke
+  for (const s of liste) { if (s.logo) continue; const f = familie.get(ord1(s.navn)); if (f?.logo && (s.konsern || f.hoved[0] === s.hoved[0])) s.logo = f.logo; }
   CACHE = { tid: Date.now(), oppdatert: d.oppdatert, liste, per: perOrg };
   return CACHE;
 }
