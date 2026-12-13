@@ -2235,3 +2235,107 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .chip.på .dempet { color: inherit; opacity: 0.7; }
 .eks-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .eks-liste li.ute { text-decoration: line-through; color: var(--text-secondary); }
+
+/* ==========================================================================
+   WA Public Affairs på mobil (iPhone). Avgrenset til .pa-app (settes på <body> i PA),
+   slik at WA Helse, Maritim og Kritisk ikke endres.
+   ========================================================================== */
+@media (max-width: 720px) {
+  /* Toppen: én rad med logo, dashbord og logg ut; søk under; menyene som én rullbar rad hver */
+  body.pa-app .topp { position: static; box-shadow: none; }
+  body.pa-app .topp-indre { padding: calc(var(--space-3) + env(safe-area-inset-top, 0px)) var(--marg) var(--space-2); gap: var(--space-2) var(--space-3); flex-wrap: wrap; }
+  body.pa-app .topp-logo img { height: 13px; }
+  body.pa-app button.topp-produkt { font-size: 14px; padding-left: var(--space-3); }
+  body.pa-app .topp-hoyre { gap: var(--space-2); margin-left: auto; }
+  body.pa-app .topp-hoyre .samling { display: none; }
+  body.pa-app .topp-hoyre .knapp { padding: 6px 9px; font-size: 10.5px; letter-spacing: 0.08em; }
+  body.pa-app .topp-hoyre .knapp--naken { padding: 6px 0; }
+  body.pa-app .globalsok { order: 3; flex-basis: 100%; max-width: none; }
+  body.pa-app .globalsok input { padding-top: 8px; padding-bottom: 8px; }
+  body.pa-app .faner, body.pa-app .underfaner-indre { padding: 0; }
+  body.pa-app .faner-indre, body.pa-app .underfaner-indre {
+    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    gap: 0 var(--space-4); padding: 0 var(--marg); scroll-padding: 0 var(--marg);
+  }
+  body.pa-app .faner-indre::-webkit-scrollbar, body.pa-app .underfaner-indre::-webkit-scrollbar { display: none; }
+  body.pa-app .faner button, body.pa-app .underfaner button { flex: 0 0 auto; }
+  body.pa-app .faner button { padding: var(--space-2) 0; }
+  body.pa-app .underfaner button { padding: 10px 0; }
+  /* Underfanene følger med når man ruller, så man alltid kan bytte visning */
+  body.pa-app .underfaner { position: sticky; top: 0; z-index: 39; background: var(--surface-page); box-shadow: var(--shadow-1); }
+
+  /* Knapperader og segmenter: én rullbar rad i stedet for mange brutte linjer */
+  body.pa-app .segment { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  body.pa-app .segment::-webkit-scrollbar { display: none; }
+  body.pa-app .segment button { flex: 0 0 auto; white-space: nowrap; padding: 8px 12px; }
+  body.pa-app .chips.sektor-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: calc(-1 * var(--marg)); margin-right: calc(-1 * var(--marg)); padding: 0 var(--marg) 2px; }
+  body.pa-app .chips.sektor-chips::-webkit-scrollbar { display: none; }
+  body.pa-app .chips.sektor-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+  body.pa-app .sektor-chips.under { border-left: 0; padding-left: var(--marg); }
+
+  /* Skjema: 16 px hindrer at iPhone zoomer inn ved fokus; felt i full bredde */
+  body.pa-app input:not([type=checkbox]):not([type=radio]), body.pa-app select, body.pa-app textarea { font-size: 16px; }
+  body.pa-app .lokale-filtre { flex-wrap: wrap; gap: var(--space-2); }
+  body.pa-app .lokale-filtre > input, body.pa-app .lokale-filtre .sokefelt { flex: 1 1 100%; min-width: 0; }
+  body.pa-app .lokale-filtre select { flex: 1 1 140px; min-width: 0; max-width: 100%; }
+  body.pa-app .filterrad-kompakt > * { flex: 1 1 100%; min-width: 0; }
+  body.pa-app .filterrad-kompakt select { width: 100%; }
+
+  /* Berøringsflater */
+  body.pa-app .lenkeknapp, body.pa-app .chip, body.pa-app .knapp { min-height: 36px; }
+  body.pa-app .lenkeknapp { display: inline-flex; align-items: center; }
+
+  /* Tabeller rulles sidelengs inne i kortet; tallkolonner holdes på én linje */
+  body.pa-app .tabell-wrap, body.pa-app .pitch-rull { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-left: calc(-1 * var(--marg)); margin-right: calc(-1 * var(--marg)); padding: 0 var(--marg); }
+  body.pa-app .tabell.register { min-width: 560px; }
+
+  /* Overskrifter og luft */
+  body.pa-app .hero h1 { font-size: 34px; line-height: 1.08; }
+  body.pa-app .ov-to, body.pa-app .ov-to-lik, body.pa-app .rd-profiler { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  body.pa-app .rd-rad-meta, body.pa-app .salgskort-meta { flex-wrap: wrap; row-gap: 4px; }
+  body.pa-app .salgskort-punkter > div { grid-template-columns: minmax(0, 1fr); }
+  body.pa-app .profil-topp { gap: var(--space-3); }
+  body.pa-app .fakta { grid-template-columns: minmax(0, 1fr); }
+  body.pa-app .fakta dt { margin-top: var(--space-3); }
+}
+
+/* Toppbar i WA Public Affairs: menygrupper, kompakt presentasjon og profilmeny */
+.faner button.gruppe-start { margin-left: var(--space-5); position: relative; }
+.faner button.gruppe-start::before { content: ''; position: absolute; left: calc(-1 * var(--space-5)); top: 30%; height: 40%; border-left: 1px solid var(--border-hairline); }
+.samling-kompakt { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 9px; border: 1px solid var(--border-hairline); background: var(--surface-card); color: var(--text-secondary); cursor: pointer; }
+.samling-kompakt:hover { color: var(--text-primary); border-color: var(--wa-black); }
+.profilmeny { position: relative; }
+.profil-ikon { position: relative; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-hairline); background: var(--surface-card); color: var(--text-primary); font: var(--type-label); font-size: 11px; letter-spacing: 0.04em; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.profil-ikon:hover { border-color: var(--wa-black); }
+.profil-prikk { position: absolute; top: -1px; right: -1px; width: 9px; height: 9px; border-radius: 50%; background: var(--wa-blue, #3D99C7); border: 2px solid var(--surface-page); }
+.profilmeny-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: var(--surface-card); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-3); padding: var(--space-2) 0; z-index: 60; display: flex; flex-direction: column; }
+.profilmeny-navn { margin: 0; padding: var(--space-2) var(--space-4) var(--space-3); font: var(--type-body-sm); color: var(--text-secondary); border-bottom: 1px solid var(--border-hairline); }
+.profilmeny-panel button { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); text-align: left; border: 0; background: none; padding: 9px var(--space-4); font: var(--type-body-sm); color: var(--text-primary); cursor: pointer; }
+.profilmeny-panel button:hover { background: var(--surface-raised, #f3f1ec); }
+.profilmeny-ut { border-top: 1px solid var(--border-hairline) !important; margin-top: var(--space-1); }
+@media (max-width: 720px) { body.pa-app .faner button.gruppe-start { margin-left: var(--space-4); } body.pa-app .faner button.gruppe-start::before { left: calc(-0.5 * var(--space-4)); } }
+/* Oversikt: grupperte milepæler og funn fra Overvåking */
+.pa-kal-gruppe summary { cursor: pointer; font: var(--type-body-sm); color: var(--text-primary); }
+.pa-kal-gruppe ul { margin: 4px 0 0; padding-left: 16px; font: var(--type-body-sm); }
+.pa-kal-gruppe li { margin: 2px 0; }
+.pa-funn { list-style: none; margin: 0; padding: 0; }
+.pa-funn li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-3); padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
+.pa-funn .lenkeknapp.pa-funn-tittel { display: block; text-align: left; font: var(--type-body); font-weight: 500; text-transform: none; letter-spacing: normal; color: var(--text-primary); padding: 0; min-height: 0; }
+.pa-funn .lenkeknapp.pa-funn-tittel:hover { text-decoration: underline; }
+.pa-funn-meta { display: block; margin-top: 2px; }
+/* PA: lav introduksjon og teamrad (Oversikt) */
+.hero--kompakt { padding: var(--space-5) 0 var(--space-3); }
+.hero--kompakt h1 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; margin: 0 0 var(--space-2); max-width: none; }
+.hero--kompakt .hero-tekst { margin-bottom: var(--space-1); }
+.hero--kompakt .hero-indre { gap: var(--space-6); }
+.hero--kompakt .hero-team { max-width: none; }
+.hero--kompakt .hero-team .eyebrow { margin: 0; }
+.hero--kompakt .hero-team--rutenett ul { display: flex; gap: var(--space-4); margin-top: var(--space-2); }
+.hero--kompakt .hero-team li { width: 72px; font-size: 12px; gap: 4px; }
+.hero--kompakt .hero-team img, .hero--kompakt .hero-team .avatar { width: 52px !important; height: 52px !important; font-size: 18px !important; }
+@media (max-width: 720px) {
+  .hero--kompakt .hero-indre { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .hero--kompakt .hero-team li { width: 64px; font-size: 11px; }
+  .hero--kompakt .hero-team img, .hero--kompakt .hero-team .avatar { width: 44px !important; height: 44px !important; }
+  body.pa-app .hero--kompakt h1 { font-size: 28px; }
+}

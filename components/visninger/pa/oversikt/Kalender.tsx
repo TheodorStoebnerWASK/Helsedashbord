@@ -112,6 +112,33 @@ export function KalRadKompakt({ h }: { h: KalHendelse }) {
   );
 }
 
+/** Kompakt kalender der hendelser i samme behandling (samme dag, type og tid) slås sammen til én rad som kan åpnes. */
+export function KalGrupperKompakt({ liste, maks = 5 }: { liste: KalHendelse[]; maks?: number }) {
+  const grupper: KalHendelse[][] = [];
+  for (const h of liste) {
+    const g = grupper.find((x) => x[0].type === h.type && x[0].dato.slice(0, 16) === h.dato.slice(0, 16) && x[0].type !== 'budsjett');
+    if (g) g.push(h); else grupper.push([h]);
+  }
+  const vist = grupper.slice(0, maks);
+  const rest = grupper.slice(maks).reduce((a, g) => a + g.length, 0);
+  return <>
+    <ul className="pa-kal-kompakt">
+      {vist.map((g) => g.length === 1 ? <KalRadKompakt key={g[0].id} h={g[0]} /> : (
+        <li key={g[0].id} className={`pa-kal-rad pa-kal-${g[0].type}`}>
+          <DatoBlokk h={g[0]} />
+          <span>
+            <span className="pa-kal-type">{KAL_NAVN[g[0].type]}{g[0].harTid ? ` · kl. ${kl(g[0].dato)}` : ''}</span>
+            <details className="pa-kal-gruppe"><summary>{g.length} saker</summary>
+              <ul>{g.map((h) => <li key={h.id}>{h.url ? <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a> : h.tittel}</li>)}</ul>
+            </details>
+          </span>
+        </li>
+      ))}
+    </ul>
+    {rest > 0 && <p className="dempet liten-tekst">{rest} hendelser til i perioden.</p>}
+  </>;
+}
+
 function KalRad({ h }: { h: KalHendelse }) {
   const { data } = useData();
   return (

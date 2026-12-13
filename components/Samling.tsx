@@ -38,16 +38,23 @@ export function SamlingProvider({ children }: { children: ReactNode }) {
 
 export const useSamling = () => useContext(SamlingCtx)!;
 
-export function SamlingKnapp() {
+export function SamlingKnapp({ kompakt }: { kompakt?: boolean } = {}) {
   const { specs, fjern, tom } = useSamling();
   const [apen, setApen] = useState(false);
   const [jobber, setJobber] = useState(false);
   const [navn, setNavn] = useState(S().id === 'helse' ? 'Helsepolitisk oversikt' : `${S().navn.replace('WA ', '')}: politisk oversikt`);
   return (
     <div className="samling">
-      <button className="knapp knapp-lys" onClick={() => setApen(!apen)} aria-expanded={apen}>
-        Presentasjon <span className="teller">{specs.length}</span>
-      </button>
+      {kompakt ? (
+        <button className="samling-kompakt" onClick={() => setApen(!apen)} aria-expanded={apen} title="Presentasjon: grafer samlet til PowerPoint" aria-label={`Presentasjon, ${specs.length} grafer`}>
+          <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden><rect x="1" y="1" width="14" height="9" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M8 10v3M5 13h6" stroke="currentColor" strokeWidth="1.3" /></svg>
+          {specs.length > 0 && <span className="teller">{specs.length}</span>}
+        </button>
+      ) : (
+        <button className="knapp knapp-lys" onClick={() => setApen(!apen)} aria-expanded={apen}>
+          Presentasjon <span className="teller">{specs.length}</span>
+        </button>
+      )}
       {apen && (
         <div className="samling-panel" role="dialog" aria-label="Presentasjon">
           <div className="samling-topp">

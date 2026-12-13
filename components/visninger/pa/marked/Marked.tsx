@@ -234,6 +234,11 @@ const lagreValgte = (v: string[]) => { try { sessionStorage.setItem(SAMMENLIGN, 
 
 export function PaSelskaper() { return <Selskapsregister />; }
 
+type RegTilstand = { f: Record<string, string> & { q: string; sektor: string; under: string; sorter: string }; side: number; flere: boolean };
+const tilstandNokkel = (sektor?: string) => `wa-pa-register:${sektor || 'alle'}`;
+function lesTilstand(sektor?: string): RegTilstand | null { try { return JSON.parse(sessionStorage.getItem(tilstandNokkel(sektor)) || 'null'); } catch { return null; } }
+function lagreTilstand(sektor: string | undefined, t: RegTilstand) { try { sessionStorage.setItem(tilstandNokkel(sektor), JSON.stringify(t)); } catch { /* ok */ } }
+
 /** «Følg selskap»: et personlig overvåkingssøk på selskapsnavnet (samme mekanisme som Egne overvåkingssøk) */
 function useFolgSelskap() {
   const [fulgt, setFulgt] = useState<Set<string>>(new Set());
@@ -252,14 +257,17 @@ function useFolgSelskap() {
 }
 
 function Selskapsregister({ fast }: { fast?: { sektor?: string } }) {
-  const [f, setF] = useState({ q: '', sektor: fast?.sektor || '', under: '', fylke: '', storrelse: '', omsetning: '', okonomi: '', relasjon: '', ansvarlig: '', eksponering: '', konsern: '', sorter: 'omsetning' });
+  // Søk, filtre, sektor og side huskes i økten, slik at de er der når man går tilbake fra en selskapsprofil
+  const lagret = useMemo(() => lesTilstand(fast?.sektor), [fast?.sektor]);
+  const [f, setF] = useState(lagret?.f || { q: '', sektor: fast?.sektor || '', under: '', fylke: '', storrelse: '', omsetning: '', okonomi: '', relasjon: '', ansvarlig: '', eksponering: '', konsern: '', sorter: 'omsetning' });
   const folg = useFolgSelskap();
-  const [side, setSide] = useState(1);
-  const [q, setQ] = useState('');
-  const [flere, setFlere] = useState(false);
+  const [side, setSide] = useState(lagret?.side || 1);
+  const [q, setQ] = useState(lagret?.f.q || '');
+  const [flere, setFlere] = useState(!!lagret?.flere);
+  useEffect(() => { lagreTilstand(fast?.sektor, { f, side, flere }); }, [f, side, flere, fast?.sektor]);
   const [valgte, setValgte] = useState<string[]>([]);
   useEffect(() => { setValgte(lesValgte()); }, []);
-  useEffect(() => { const t = setTimeout(() => { setF((x) => ({ ...x, q })); setSide(1); }, 300); return () => clearTimeout(t); }, [q]);
+  useEffect(() => { if (q === f.q) return; const t = setTimeout(() => { setF((x) => ({ ...x, q })); setSide(1); }, 300); return () => clearTimeout(t); }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
   const url = `/api/pa/marked?del=selskaper&${new URLSearchParams({ ...Object.fromEntries(Object.entries(f).filter(([, v]) => v)), side: String(side), per: '50' })}`;
   const { d, feil, laster } = useJson<Register>(url);
   if (d) for (const s of d.valg.sektorer) for (const u of s.under) UNDERNAVN[u.id] = u.navn;

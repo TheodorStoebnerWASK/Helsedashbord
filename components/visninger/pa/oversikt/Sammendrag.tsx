@@ -1,14 +1,15 @@
 'use client';
 // WA Public Affairs › Oversikt › Sammendrag: inngangssiden. Et raskt bilde av den politiske situasjonen og det som
 // skjer fremover, uten å gjengi alt innholdet fra de andre fanene.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useData, Seksjon, Stat, Segment, PartiMerke } from '../../../felles';
 import { mndNavn } from '@/lib/analyse';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { useMalinger, partiId, POP } from '../malinger/felles';
-import { kalenderPa, KalType, KAL_NAVN, KalRadKompakt } from './Kalender';
+import { kalenderPa, KalGrupperKompakt } from './Kalender';
+import { tilRadar, useRadar } from '../overvaking/radar/felles';
 import {
-  utvikling, UTVIKLING_NAVN, UTVIKLING_FLERTALL, ansvarlig, kildeNavn, apneHoringer, kortTittel, paGaTil, dagerSiden, type Utvikling,
+  utvikling, UTVIKLING_NAVN, ansvarlig, kildeNavn, apneHoringer, kortTittel, paGaTil, dagerSiden, grupperProsess, utenRef,
 } from './felles';
 
 export function PaSammendrag() {
@@ -27,10 +28,10 @@ export function PaSammendrag() {
   return (
     <div className="pa-forside">
       <div className="stats">
-        <Stat tall={tall.nye7.length} etikett="nye politiske saker siste 7 dager" hint="Forslag, høringer, vedtak og regelendringer" onClick={() => paGaTil('oversikt/endringer', { periode: '7', store: false })} />
-        <Stat tall={tall.store30.length} etikett="store endringer siste 30 dager" hint="Automatisk vurdert ut fra innholdet" onClick={() => paGaTil('oversikt/endringer', { periode: '30', store: true })} />
-        <Stat tall={tall.horinger.length} etikett="åpne høringer" hint={`Med kjent frist. ${tall.horinger.filter((e) => e.type === 'horing').length} i Stortinget, ${tall.horinger.filter((e) => e.type === 'regjering').length} fra departementene. I tillegg ${tall.depNye.length} nye fra departementene siste 30 dager uten oppgitt frist`} onClick={() => paGaTil('oversikt/kalender', { type: 'frist' })} />
-        <Stat tall={tall.tilBeh.length} etikett="saker til behandling på Stortinget" hint="I sesjonen nå" onClick={() => paGaTil('stortinget/saker', { status: 'Til behandling' })} />
+        <Stat tall={tall.nye7.length} etikett="nye politiske saker" hint="siste 7 dager" onClick={() => paGaTil('oversikt/endringer', { periode: '7', store: false })} />
+        <Stat tall={tall.store30.length} etikett="store endringer" hint="siste 30 dager" onClick={() => paGaTil('oversikt/endringer', { periode: '30', store: true })} />
+        <Stat tall={tall.horinger.length} etikett="åpne høringer" hint={tall.depNye.length ? `med kjent frist, ${tall.depNye.length} til uten oppgitt frist` : 'med kjent frist'} onClick={() => paGaTil('oversikt/kalender', { type: 'frist' })} />
+        <Stat tall={tall.tilBeh.length} etikett="saker til behandling" hint="på Stortinget" onClick={() => paGaTil('stortinget/saker', { status: 'Til behandling' })} />
       </div>
 
       <div className="rutenett-2 pa-bilde">
@@ -40,8 +41,10 @@ export function PaSammendrag() {
 
       <div className="pa-to-kolonner">
         <SisteUtvikling />
-        <Neste14 />
+        <Milepaler />
       </div>
+
+      <OvervakingFunn />
 
     </div>
   );
@@ -66,7 +69,7 @@ function SisteMaling() {
         <h3 className="pa-kort-tittel">Siste meningsmåling</h3>
         <a className="lenkeknapp" href="#malinger/msammendrag">Målinger</a>
       </div>
-      <p className="dempet liten-tekst">{siste.b}{siste.o ? ` for ${siste.o}` : ''}, publisert {dato(siste.d)}. Endring fra forrige måling fra {siste.b}{forrige ? ` (${dato(forrige.d)})` : ''}.</p>
+      <p className="dempet liten-tekst">{siste.b}{siste.o ? ` for ${siste.o}` : ''}, {dato(siste.d)}. Endring fra forrige {siste.b}-måling{forrige ? ` (${dato(forrige.d)})` : ''}.</p>
       <ul className="maling-staver">
         {rader.map((r) => (
           <li key={r.p}>
@@ -77,7 +80,7 @@ function SisteMaling() {
           </li>
         ))}
       </ul>
-      <p className="dempet liten-tekst">Kilde: {POP}. Enkeltmålinger har feilmargin på opptil 3 prosentpoeng; se snittet under Målinger.</p>
+      <p className="dempet liten-tekst">Kilde: {POP}.</p>
     </section>
   );
 }
@@ -112,10 +115,10 @@ function Sammensetning() {
         <h3 className="pa-kort-tittel">Stortingets sammensetning</h3>
         <a className="lenkeknapp" href="#malinger/mmandat">Mandater og flertall</a>
       </div>
-      {beregnet && <Segment etikett="Vis" verdi={vis} sett={setVis} valg={[{ id: 'faktisk', navn: 'Faktisk fordeling' }, { id: 'beregnet', navn: `Beregnet fra målingene (${mndNavn(beregnet.mnd)})` }]} />}
+      {beregnet && <Segment verdi={vis} sett={setVis} valg={[{ id: 'faktisk', navn: 'Faktisk' }, { id: 'beregnet', navn: `Beregnet (${mndNavn(beregnet.mnd)})` }]} />}
       <Halvsirkel mandater={mandater} regjering={regjering} />
       <p className="liten-tekst sammensetning-tekst">
-        <b>{vis === 'faktisk' ? 'Faktisk mandatfordeling' : 'Beregnet mandatfordeling'}</b>{vis === 'faktisk' ? `: ${sum} representanter på Stortinget nå.` : `: Poll of polls sin beregning fra snittet av målingene i ${mndNavn(beregnet!.mnd)}. Ikke et valgresultat.`}
+        {vis === 'faktisk' ? `${sum} representanter.` : `Beregnet av Poll of polls fra snittet i ${mndNavn(beregnet!.mnd)}.`}
         {' '}Flertall krever {flertall} mandater. Regjeringen ({[...regjering].map((p) => PARTIER[p]?.kort === 'A' ? 'Ap' : PARTIER[p]?.kort || p).join(', ') || 'ukjent'}) har {regSum}{regSum >= flertall ? ', som er flertall.' : `, ${flertall - regSum} fra flertall.`}
       </p>
     </section>
@@ -167,21 +170,20 @@ export function Halvsirkel({ mandater, regjering }: { mandater: Record<string, n
 }
 
 // ---------- Siste politiske utvikling ----------
+// Samme lovforslag hos regjeringen og på Stortinget vises én gang (gruppert på dokumentreferansen).
 function SisteUtvikling() {
   const { data, katNavn, katFarge } = useData();
-  const [type, setType] = useState<'' | Utvikling>('');
-  const liste = useMemo(() => data.elementer
-    .filter((e) => { const u = utvikling(e); return u && (!type || u === type) && dagerSiden(e.dato) >= -1 && dagerSiden(e.dato) <= 60; })
+  const grupper = useMemo(() => grupperProsess(data.elementer
+    .filter((e) => utvikling(e) && dagerSiden(e.dato) >= -1 && dagerSiden(e.dato) <= 60)
     // Store endringer først innenfor samme dag, ellers nyeste først
-    .sort((a, b) => (b.dato || '').slice(0, 10).localeCompare((a.dato || '').slice(0, 10)) || Number(!!b.storEndring) - Number(!!a.storEndring)),
-  [data, type]);
+    .sort((a, b) => (b.dato || '').slice(0, 10).localeCompare((a.dato || '').slice(0, 10)) || Number(!!b.storEndring) - Number(!!a.storEndring))),
+  [data]);
   const dato = (s?: string) => (s ? new Date(s).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : '');
   return (
-    <Seksjon tittel="Siste politiske utvikling" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/endringer', { periode: '30', store: false, type })}>Se alle</button>}>
-      <Segment etikett="Type" verdi={type} sett={setType} valg={[{ id: '', navn: 'Alle' }, ...(Object.keys(UTVIKLING_FLERTALL) as Utvikling[]).map((u) => ({ id: u, navn: UTVIKLING_FLERTALL[u] }))]} />
-      {liste.length === 0 ? <p className="tomt">Ingen saker av denne typen siste 60 dager.</p> : (
+    <Seksjon tittel="Siste politiske utvikling" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/endringer', { periode: '30', store: false })}>Se alle</button>}>
+      {grupper.length === 0 ? <p className="tomt">Ingen nye saker siste 60 dager.</p> : (
         <ul className="pa-utvikling">
-          {liste.slice(0, 6).map((e) => (
+          {grupper.slice(0, 5).map(({ e, andre }) => (
             <li key={e.id}>
               <span className="pa-dato">{dato(e.dato)}</span>
               <span className="pa-utv-innhold">
@@ -190,10 +192,10 @@ function SisteUtvikling() {
                   {e.storEndring && <span className="utv-stor">Stor endring</span>}
                   <span className="dempet">{ansvarlig(e, data)}</span>
                 </span>
-                <a href={e.url} target="_blank" rel="noreferrer" className="pa-utv-tittel">{kortTittel(e.tittel)}</a>
+                <a href={e.url} target="_blank" rel="noreferrer" className="pa-utv-tittel">{kortTittel(utenRef(e.tittel))}</a>
                 <span className="pa-utv-fot">
                   {e.kategori && <span className="merke"><i className="prikk" style={{ background: katFarge(e.kategori) }} />{katNavn(e.kategori)}</span>}
-                  <span className="dempet">{kildeNavn(e)}</span>
+                  {[e, ...andre].map((x) => x.url ? <a key={x.id} className="dempet" href={x.url} target="_blank" rel="noreferrer">{kildeNavn(x)}</a> : <span key={x.id} className="dempet">{kildeNavn(x)}</span>)}
                 </span>
               </span>
             </li>
@@ -204,22 +206,50 @@ function SisteUtvikling() {
   );
 }
 
-// ---------- De neste 14 dagene ----------
-function Neste14() {
+// ---------- Kommende milepæler ----------
+// Hendelser i samme behandling (samme dag, type og klokkeslett, f.eks. åtte lovsaker til votering) vises som én rad.
+function Milepaler() {
   const { data } = useData();
   const liste = useMemo(() => {
     const nå = Date.now();
-    return kalenderPa(data).filter((h) => !h.omtrentlig && new Date(h.dato).getTime() >= nå - 864e5 / 2 && new Date(h.dato).getTime() <= nå + 14 * 864e5)
+    return kalenderPa(data).filter((h) => !h.omtrentlig && new Date(h.dato).getTime() >= nå - 864e5 / 2 && new Date(h.dato).getTime() <= nå + 21 * 864e5)
       .sort((a, b) => a.dato.localeCompare(b.dato));
   }, [data]);
-  const typer = new Set<KalType>(liste.map((h) => h.type));
   return (
-    <Seksjon tittel="De neste 14 dagene" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/kalender')}>Hele kalenderen</button>}>
-      {liste.length === 0 ? <p className="tomt">Ingen kjente hendelser de neste 14 dagene.</p> : (
-        <>
-          <ul className="pa-kal-kompakt">{liste.slice(0, 8).map((h) => <KalRadKompakt key={h.id} h={h} />)}</ul>
-          {liste.length > 8 && <p className="dempet liten-tekst">{liste.length - 8} hendelser til i perioden ({[...typer].map((t) => KAL_NAVN[t].toLowerCase()).join(', ')}).</p>}
-        </>
+    <Seksjon tittel="Kommende milepæler" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/kalender')}>Kalender</button>}>
+      {liste.length === 0 ? <p className="tomt">Ingen kjente hendelser de neste tre ukene.</p> : <KalGrupperKompakt liste={liste} maks={5} />}
+    </Seksjon>
+  );
+}
+
+// ---------- Fra Overvåking ----------
+type RadarKort = { id: string; tittel: string; niva?: string; kategori: string; vekt: number; prosess?: string; dok: string; dato?: string; funnet: string; avsender: string; begrunnede?: number; tidskritisk?: boolean };
+function OvervakingFunn() {
+  const { r, feil: rf } = useRadar();
+  const d = (r?.signaler as unknown as RadarKort[] | undefined) || null;
+  const feil = !r && rf ? 'Overvåkingen svarte ikke. Prøv igjen senere eller åpne Overvåking.' : '';
+  const funn = useMemo(() => {
+    if (!d) return [];
+    const grense = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const R: Record<string, number> = { raskt: 0, venter: 1, oppfolging: 2, folg: 3 };
+    const sett = new Set<string>();
+    return d.filter((s) => s.niva === 'kommersiell' && (s.dato?.slice(0, 10) || s.funnet) >= grense)
+      .sort((a, b) => (R[a.kategori] ?? 9) - (R[b.kategori] ?? 9) || b.vekt - a.vekt)
+      .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; }).slice(0, 5);
+  }, [d]);
+  const dato = (s?: string) => (s ? new Date(s).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : '');
+  return (
+    <Seksjon tittel="Nye funn fra Overvåking" hoyre={<a className="lenkeknapp" href="#overvak/ovsammendrag">Overvåking</a>}>
+      {feil ? <p className="tomt">{feil}</p> : !d ? <p className="tomt"><span className="spinner" /> Henter …</p> : funn.length === 0 ? <p className="tomt">Ingen nye kommersielt relevante signaler siste to uker.</p> : (
+        <ul className="pa-funn">
+          {funn.map((s) => (
+            <li key={s.id}>
+              <span className="pa-dato">{dato(s.dato || s.funnet)}</span>
+              <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilRadar('ovsignaler', { id: s.id })}>{s.tittel}</button>
+                <span className="dempet liten-tekst pa-funn-meta">{s.avsender}{s.begrunnede ? ` · ${s.begrunnede} berørte virksomheter` : ''}</span></span>
+            </li>
+          ))}
+        </ul>
       )}
     </Seksjon>
   );

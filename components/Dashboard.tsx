@@ -70,7 +70,7 @@ import { MinOvervaking } from './visninger/pa/overvaking/MinOvervaking';
 import { SakerJegFolger } from './visninger/pa/overvaking/Saker';
 import { LagredeSok } from './visninger/pa/overvaking/LagredeSok';
 import { FellesOvervaking } from './visninger/pa/overvaking/FellesOvervaking';
-import { Varsler } from './visninger/pa/overvaking/felles';
+import { ProfilMeny } from './visninger/pa/overvaking/felles';
 import { PaMarkedsoversikt, PaSelskaper, PaSammenlign, PaSelskapsprofil } from './visninger/pa/marked/Marked';
 import { PolitiskeSignaler } from './visninger/pa/overvaking/radar/Signaler';
 import { RadarMuligheter, Kundeoppfolging, Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
@@ -189,6 +189,8 @@ const FANER_MARITIM = [
 ] as const;
 const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { id: 'anbud', navn: 'Anbud', under: [] }, FANER_MARITIM[3], FANER_MARITIM[4]] as const;
 // WA Public Affairs: hele norsk politikk, uten kunder og marked
+// Hovednavigasjonen i WA Public Affairs i tre grupper: arbeidsverktøy, politisk informasjon og politisk analyse
+const GRUPPESTART = new Set(['nyheter', 'malinger']);
 const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
   { id: 'pamarked', navn: 'Marked', under: [
@@ -593,6 +595,13 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   }, [data, filtreAktive, filtrert, byttFane, sektor]);
   const vis = (id: string) => (aktivFane.under.length ? aktivUnder === id : hoved === id);
   const pa = sektor === 'pa' && hoved === 'stortinget';
+  // Mobiltilpasning for WA Public Affairs (CSS under «.pa-app» i globals.css); de andre dashbordene berøres ikke
+  useEffect(() => { document.body.classList.toggle('pa-app', sektor === 'pa'); return () => document.body.classList.remove('pa-app'); }, [sektor]);
+  // Hold aktiv fane synlig i de horisontalt rullbare menyene på mobil
+  useEffect(() => {
+    if (sektor !== 'pa') return;
+    for (const el of document.querySelectorAll<HTMLElement>('.faner-indre button.på, .underfaner-indre button.på')) el.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [sektor, hoved, aktivUnder]);
   if (feil) return <div className="laster">{feil}</div>;
   if (!data || !ctx) return <div className="laster"><span className="spinner" /> Laster {S().navn} …</div>;
 
@@ -608,15 +617,19 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             <GlobalSok sider={SIDER} gaTil={(id) => byttFane(id as Visning)} />
             <div className="topp-hoyre">
               {sektor !== 'pa' && <Snarveier />}
-              {sektor === 'pa' && <Varsler />}
-              <SamlingKnapp />
-              <button className="knapp knapp--naken" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
+              {sektor === 'pa' ? <>
+                <SamlingKnapp kompakt />
+                <ProfilMeny />
+              </> : <>
+                <SamlingKnapp />
+                <button className="knapp knapp--naken" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
+              </>}
             </div>
           </div>
           <nav className="faner" aria-label="Hovedfaner">
             <div className="faner-indre">
               {FANER_AKTIV.map((f) => (
-                <button key={f.id} className={hoved === f.id ? 'på' : ''} aria-current={hoved === f.id ? 'page' : undefined} onClick={() => byttFane(f.id)}>
+                <button key={f.id} className={[hoved === f.id ? 'på' : '', sektor === 'pa' && GRUPPESTART.has(f.id) ? 'gruppe-start' : ''].filter(Boolean).join(' ') || undefined} aria-current={hoved === f.id ? 'page' : undefined} onClick={() => byttFane(f.id)}>
                   {f.navn}
                 </button>
               ))}
@@ -639,9 +652,9 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           )}
         </header>
         {hoved === 'oversikt' && aktivUnder === 'sammendrag' && (
-          <div className="hero">
+          <div className={`hero${sektor === 'pa' ? ' hero--kompakt' : ''}`}>
             <div className="innhold hero-indre"><div className="hero-tekstdel">
-              <p className="eyebrow">{sektor !== 'pa' ? `${S().navn} · Salg og kunder` : `${S().komite} · Stortingsperioden ${data.meta.periode.replace('-', '–')}`}</p>
+              {sektor !== 'pa' && <p className="eyebrow">{`${S().navn} · Salg og kunder`}</p>}
               <h1>{S().slagord[0]}<em>{S().slagord[1]}</em></h1>
               <p className="hero-tekst">
                 {sektor === 'helse' ? <>
@@ -649,7 +662,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                 </> : sektor === 'maritim' ? <>
                   WA Maritim samler den maritime politikken og markedet på ett sted: {S().komite.toLowerCase()}, {S().ministeren} og {S().dep}, etatene, og rederiene, verftene, leverandørene, havnene og havbruks- og sjømatselskapene.
                 </> : sektor === 'pa' ? <>
-                  WA Public Affairs gir deg oversikt over den politiske utviklingen i Norge. Følg saker på Stortinget og i regjeringen, finn relevante beslutningstakere og identifiser muligheter for påvirkning.
+                  Daglig politisk briefing: det viktigste fra Stortinget, regjeringen og Overvåking.
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}

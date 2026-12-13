@@ -74,6 +74,24 @@ export function apneHoringer(data: Data) {
 }
 
 /** Kort, lesbar tittel: «Høring - NOU 2026:12 …» blir «NOU 2026:12 …». */
+/** Nøkkel for samme politiske prosess: dokumentreferansen (Prop. 37 L (2026–2027), Meld. St., Dokument 8) fra
+ *  regjeringen eller Stortinget, ellers tittelen uten referanse. Brukes til å vise et lovforslag én gang selv om det
+ *  finnes både hos regjeringen og på Stortinget. */
+const REF = /(Prop\.|Meld\. St\.|Dokument 8:|Innst\.)\s*(\d+)\s*([A-Z]{0,3})\s*\((\d{4})[–-](\d{4})\)/;
+export function prosessNokkel(e: { tittel: string; henvisning?: string }): string {
+  const m = REF.exec(e.henvisning || '') || REF.exec(e.tittel);
+  if (m && m[1] !== 'Innst.') return `${m[1]}${m[2]}${m[3]}-${m[4]}`.toLowerCase();
+  return kortTittel(e.tittel.replace(REF, '').replace(/^\s*[-–:]\s*/, '')).toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim().slice(0, 90);
+}
+/** Slår sammen elementer i samme prosess. Første element (etter rekkefølgen inn) vises; de andre følger med. */
+export function grupperProsess<T extends { tittel: string; henvisning?: string }>(liste: T[]): { e: T; andre: T[] }[] {
+  const per = new Map<string, { e: T; andre: T[] }>();
+  for (const e of liste) { const k = prosessNokkel(e); const g = per.get(k); if (g) g.andre.push(e); else per.set(k, { e, andre: [] }); }
+  return [...per.values()];
+}
+/** Tittel uten «Prop. 37 L (2026–2027) –»-prefiks */
+export const utenRef = (t: string) => t.replace(REF, '').replace(/^\s*[-–:]\s*/, '').trim() || t;
+
 export function kortTittel(t: string) {
   const r = t.replace(/^h[øo]y?ring\s*[-–:]?\s*/i, '').replace(/^(om|av)\s+/i, '').trim();
   return r.charAt(0).toUpperCase() + r.slice(1);

@@ -28,10 +28,13 @@ let feilmelding = '';
 let henter: Promise<void> | null = null;
 const lyttere = new Set<() => void>();
 export function lastRadar() {
-  henter ??= fetch('/api/pa/radar', { cache: 'no-store' })
-    .then(async (r) => { const j = await r.json(); if (!r.ok) throw new Error(j.feil || `Feil ${r.status}`); cache = j; feilmelding = ''; })
-    .catch((e) => { feilmelding = (e as Error).message; })
-    .finally(() => { henter = null; lyttere.forEach((f) => f()); });
+  if (henter) return henter;
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), 90000);
+  henter = fetch('/api/pa/radar', { cache: 'no-store', signal: ac.signal })
+    .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.feil || `Feil ${r.status}`); cache = j; feilmelding = ''; })
+    .catch((e) => { feilmelding = ac.signal.aborted ? 'Overvåkingen svarte ikke innen 90 sekunder.' : (e as Error).message || 'Ukjent feil'; })
+    .finally(() => { clearTimeout(t); henter = null; lyttere.forEach((f) => f()); });
   return henter;
 }
 export function useRadar() {
@@ -49,7 +52,7 @@ export async function gjorRadar(handling: string, data: Record<string, unknown> 
 export function MedRadar({ children }: { children: (r: RTilstand) => ReactNode }) {
   const { r, feil } = useRadar();
   if (!r && !feil) return <p className="laster"><span className="spinner" /> Henter radaren …</p>;
-  if (!r) return <p className="advarsel">Kunne ikke hente radaren: {feil}</p>;
+  if (!r) return <p className="advarsel">Kunne ikke hente Overvåking: {feil} <button className="lenkeknapp" onClick={() => { feilmelding = ''; lyttere.forEach((f) => f()); lastRadar(); }}>Prøv igjen</button></p>;
   return <>{children(r)}</>;
 }
 
