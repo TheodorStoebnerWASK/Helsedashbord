@@ -9,6 +9,7 @@
 //   node scripts/pa-selskaper.mjs [--maks=3000] [--regnskap-dager=30] [--bare-utvalg]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { hentLogo, domeneFra } from './lib/selskaper.mjs';
 
 const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.split('=')[1] : process.argv.includes(`--${n}`) ? true : d; };
 const MAKS = Number(arg('maks', 3300));
@@ -155,6 +156,13 @@ const lesRegnskap = (r) => {
   return { aar: Number(r.regnskapsperiode?.tilDato?.slice(0, 4)), valuta: r.valuta || 'NOK', type: r.regnskapstype === 'KONSERN' ? 'konsern' : 'selskap',
     omsetning: drift.driftsinntekter?.sumDriftsinntekter ?? null, driftsresultat: drift.driftsresultat ?? null, resultat: res.aarsresultat ?? null };
 };
+// Logoer som allerede finnes: egen fil per orgnr, ellers samme selskap i WA Helse, Maritim eller Kritisk infrastruktur
+const andreLogoer = new Map();
+for (const f of ['data/marked.json', 'data/maritim/marked.json', 'data/kritisk/marked.json']) {
+  const d = await lesJson(ROT + f, { selskaper: [] });
+  for (const x of d.selskaper || []) if (x.orgnr && x.logo && existsSync(`${ROT}public${x.logo}`)) andreLogoer.set(String(x.orgnr), x.logo);
+}
+const finnLogo = (o) => ['svg', 'png', 'ico', 'webp', 'jpg'].map((x) => `/logo/${o}.${x}`).find((f) => existsSync(`${ROT}public${f}`)) || andreLogoer.get(o);
 let hentet = 0, feil = 0, lisensHentet = 0;
 const ut = [];
 await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
@@ -199,9 +207,33 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
     under: u, hoved, registre: [...new Set([...(andre.get(o) || []), ...(kilder.has('radar') ? ['Nevnt i myndighetsdokumenter'] : [])])],
     regnskap, konsernRegnskap, regnskapHentet, lisenser, lisenserHentet,
     omsetningNok: siste?.omsetning != null ? Math.round(siste.omsetning * (KURS[siste.valuta] || 1)) : null,
-    logo: ['svg', 'png', 'ico', 'webp', 'jpg'].map((x) => `/logo/${o}.${x}`).find((f) => existsSync(`${ROT}public${f}`)),
+    logo: finnLogo(o), logoForsok: før?.logoForsok,
   });
 });
+// ---------- Logoer ----------
+// Fra selskapets eget nettsted (største ikon: apple-touch-icon eller favicon), lagret som public/logo/<orgnr>.<ext>.
+// Samme nettdomene deler logo. Et forsøk som ikke ga logo prøves igjen etter 60 dager. Tidsbudsjett per kjøring,
+// slik at jobben blir ferdig; resten hentes neste gang.
+{
+  const LOGO_MIN = Number(arg('logo-minutter', 25));
+  const stopp = Date.now() + LOGO_MIN * 60_000;
+  const igjen = new Date(Date.now() - 60 * 864e5).toISOString();
+  const perDomene = new Map();
+  for (const x of ut) { const d = domeneFra(x.hjemmeside); if (d && x.logo) perDomene.set(d, x.logo); }
+  for (const x of ut) { const d = domeneFra(x.hjemmeside); if (!x.logo && d && perDomene.has(d)) x.logo = perDomene.get(d); }
+  const kø = ut.filter((x) => !x.logo && x.hjemmeside && (!x.logoForsok || x.logoForsok < igjen))
+    .sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1));
+  let nye = 0, forsøkt = 0;
+  await parallell(kø, 8, async (x) => {
+    if (Date.now() > stopp) return;
+    const d = domeneFra(x.hjemmeside);
+    if (perDomene.has(d)) { x.logo = perDomene.get(d); return; }
+    forsøkt++;
+    const l = await hentLogo({ nokkel: x.orgnr, navn: x.navn, domene: d }, `${ROT}public/logo`, null).catch(() => null);
+    if (l) { x.logo = l; perDomene.set(d, l); nye++; delete x.logoForsok; } else x.logoForsok = new Date().toISOString();
+  });
+  logg(`Logoer: ${nye} nye av ${forsøkt} forsøkt (${kø.length} i kø), ${ut.filter((x) => x.logo).length} av ${ut.length} har logo`);
+}
 ut.sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1) || (b.ansatte ?? 0) - (a.ansatte ?? 0));
 await mkdir(ROT + 'data/pa', { recursive: true });
 // Én virksomhet per linje holder endringene i git små

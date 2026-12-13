@@ -35,8 +35,11 @@ export async function hentLogo(s, dir, logg) {
   const fil = (ext) => `${dir}/${s.nokkel}.${ext}`;
   for (const ext of ['svg', 'png', 'ico']) if (existsSync(fil(ext))) return `/logo/${s.nokkel}.${ext}`;
   try {
-    const base = `https://${domene.startsWith('www.') ? domene : 'www.' + domene}`;
-    const html = await hentTekst(base, { forsøk: 1, tidsavbrudd: 15000 });
+    // Prøv med og uten «www.»: mange nettsteder svarer bare på den ene
+    let base = `https://${domene.startsWith('www.') ? domene : 'www.' + domene}`;
+    let html;
+    try { html = await hentTekst(base, { forsøk: 1, tidsavbrudd: 15000 }); }
+    catch { base = `https://${domene.replace(/^www\./, '')}`; html = await hentTekst(base, { forsøk: 1, tidsavbrudd: 15000 }); }
     // Foretrekk apple-touch-icon (høy oppløsning), så ikon i størst mulig størrelse
     const lenker = [...html.matchAll(/<link[^>]+rel=["']([^"']*icon[^"']*)["'][^>]*>/gi)].map((m) => {
       const href = /href=["']([^"']+)["']/i.exec(m[0])?.[1];

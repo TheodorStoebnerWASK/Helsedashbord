@@ -59,6 +59,8 @@ export function visNavn(n: string): string {
   }).join('');
 }
 
+// Førsteord som ikke sier noe om hvilken virksomhet det er
+const GENERISKE_ORD = new Set(['norsk', 'norske', 'norges', 'nordic', 'norway', 'norge', 'nord', 'stiftelsen', 'selskapet', 'gruppen', 'group', 'holding', 'international', 'scandinavian', 'skandinavisk', 'vest', 'øst', 'sør', 'midt', 'oslo', 'bergen', 'stavanger', 'trondheim', 'tromsø', 'statens', 'fylkes', 'felles', 'første', 'global', 'nasjonal', 'nasjonale', 'brødrene', 'eiendom', 'eiendomsselskap', 'service', 'consult', 'invest', 'energi', 'kraft', 'transport', 'bygg', 'entreprenør']);
 let CACHE: { tid: number; oppdatert?: string; liste: UniversSelskap[]; per: Map<string, UniversSelskap> } | null = null;
 export function univers() {
   if (CACHE && Date.now() - CACHE.tid < 10 * 60_000) return CACHE;
@@ -88,6 +90,16 @@ export function univers() {
     spiss.medlemmer = rest.map((x) => x.orgnr);
     for (const x of rest) x.medlemAv = spiss.orgnr;
   }
-  CACHE = { tid: Date.now(), oppdatert: d.oppdatert, liste, per: new Map(liste.map((s) => [s.orgnr, s])) };
+  // Logo arves innen samme virksomhet: fra morselskapet / samme nettdomene, og fra et selskap i samme konsern og
+  // hovedsektor med samme særpregede førsteord i navnet («Mowi Markets Norway AS» får logoen til «Mowi ASA»)
+  const perOrg = new Map(liste.map((s) => [s.orgnr, s]));
+  for (const g of grupper.values()) { const l = g.find((x) => x.logo)?.logo; if (l) for (const x of g) if (!x.logo) x.logo = l; }
+  for (const s of liste) if (!s.logo && s.medlemAv) s.logo = perOrg.get(s.medlemAv)?.logo;
+  const ord1 = (n: string) => { const w = n.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').split(/\s+/)[0] || ''; return w.length >= 4 && !GENERISKE_ORD.has(w) ? w : ''; };
+  const familie = new Map<string, UniversSelskap>();
+  for (const s of [...liste].sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1))) { const w = ord1(s.navn); if (w && s.logo && (s.konsernRegnskap?.length || s.medlemmer?.length || s.konsern) && !familie.has(w)) familie.set(w, s); }
+  // Konsernspissen må ha konsernregnskap; selskapet må være i konsern eller i samme hovedsektor
+  for (const s of liste) { if (s.logo) continue; const f = familie.get(ord1(s.navn)); if (f && (s.konsern || f.hoved[0] === s.hoved[0])) s.logo = f.logo; }
+  CACHE = { tid: Date.now(), oppdatert: d.oppdatert, liste, per: perOrg };
   return CACHE;
 }
