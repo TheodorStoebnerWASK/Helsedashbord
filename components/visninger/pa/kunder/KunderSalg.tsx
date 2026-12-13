@@ -12,13 +12,13 @@ import { Notater } from '../../kunder';
 import { useHusk } from '../../../husk';
 
 const FASE: Record<RSak['fase'], string> = { tidlig: 'Tidlig signal', forslag: 'Til behandling', vedtatt: 'Vedtatt' };
-const STATUS: Record<string, string> = { bekreftet: 'Bekreftet', sannsynlig: 'Sannsynlig', uavklart: 'Uavklart' };
+const STATUS: Record<string, string> = { bekreftet: 'Direkte berørt', sannsynlig: 'Mulig berørt', uavklart: 'Bransjetreff' };
 const profil = (orgnr: string) => `#kunder/pprofil/${orgnr}`;
 const kortNavn = (n: string) => n.replace(/\s+(?:AS|ASA|SA|ANS|DA|BA|SF|KF|IKS)$/u, '');
-const nylig = (s: RSak, dager: number) => (s.sist || s.dato || '') >= new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);
-/** Typisk rådgivningsbehov ut fra fasen, når saken ikke er analysert */
-const behovFor = (s: RSak) => s.behov || (s.fase === 'tidlig' ? 'Innspill mens saken utformes: kartlegge konsekvenser og posisjonere virksomhetene tidlig.'
-  : s.fase === 'forslag' ? 'Høringsinnspill eller dialog med komiteen og departementet før vedtak.' : 'Tilpasning til vedtaket: konsekvensanalyse og dialog med forvaltningen om gjennomføringen.');
+const grenseFor = (dager: number) => new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);
+/** Siste reelle utvikling: datoen på det nyeste dokumentet i saken (ikke når systemet fant eller analyserte det) */
+const nylig = (s: RSak, dager: number) => (s.dato || '') >= grenseFor(dager);
+const forsteSetning = (t: string) => (t.match(/^.+?[.!?](?=\s+\p{Lu}|$)/u)?.[0] || t).trim();
 
 // ---------- Byggeklosser ----------
 export function PaLogo({ navn, logo, str = 28 }: { navn: string; logo?: string; str?: number }) {
@@ -35,7 +35,7 @@ export function LogoRad({ selskaper, antall, max = 6, flere }: { selskaper: { or
   return (
     <ul className="ks-logoer">
       {selskaper.slice(0, max).map((x) => (
-        <li key={x.orgnr} className={x.status === 'uavklart' ? 'uavklart' : ''} title={`${x.navn}${x.kunde ? ' (kunde)' : ''}${x.status ? ` · ${STATUS[x.status] || x.status}` : ''}`}>
+        <li key={x.orgnr} className={x.status === 'sannsynlig' ? 'mulig' : ''} title={`${x.navn}${x.kunde ? ' (kunde)' : ''}${x.status ? ` · ${STATUS[x.status] || x.status}` : ''}`}>
           <a href={profil(x.orgnr)} onClick={(e) => e.stopPropagation()}><PaLogo navn={x.navn} logo={x.logo} /><span>{kortNavn(x.navn)}</span></a>
           {x.kunde && <i className="ks-kunde-prikk" aria-label="kunde" />}
         </li>
@@ -51,24 +51,47 @@ function Frist({ s }: { s: RSak }) {
   return <span className={`ks-frist${d != null && d <= 14 ? ' snart' : ''}`}>{d != null && d >= 0 ? `${/frist/i.test(s.frist.tekst) ? 'Frist' : 'Neste steg'} om ${d} ${d === 1 ? 'dag' : 'dager'}` : s.frist.tekst}</span>;
 }
 
-/** Kompakt sakskort: type og fase, redaksjonell tittel, én vurdering og logoene til de berørte virksomhetene */
-export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad }: { s: RSak; side?: string; visBehov?: boolean; bareSalg?: boolean; merknad?: string }) {
+/** Lite bokmerke for å følge saken (lagres per rådgiver) */
+export function Bokmerke({ id, r }: { id: string; r?: RTilstand }) {
+  const [pa, setPa] = useState(() => !!r?.folger.includes(id));
+  useEffect(() => { setPa(!!r?.folger.includes(id)); }, [r?.folger, id]);
+  if (!r?.meg) return null;
+  const bytt = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const ny = !pa; setPa(ny);
+    try { await gjorRadar('folgSak', { id, pa: ny }, { last: false }); if (ny) r.folger.push(id); else r.folger.splice(r.folger.indexOf(id), 1); } catch { setPa(!ny); }
+  };
+  return (
+    <button className={`ks-bokmerke${pa ? ' pa' : ''}`} onClick={bytt} aria-pressed={pa} aria-label={pa ? 'Slutt å følge saken' : 'Følg saken'} title={pa ? 'Du følger saken' : 'Følg saken'}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden><path d="M4 2.5h8v11l-4-2.8-4 2.8z" /></svg>
+    </button>
+  );
+}
+
+/** Kompakt sakskort: redaksjonell tittel, én setning om hva som foreslås, logoer og diskret metadata */
+export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad, r }: { s: RSak; side?: string; visBehov?: boolean; bareSalg?: boolean; merknad?: string; r?: RTilstand }) {
   const selskaper = bareSalg ? s.selskaper.filter((x) => !x.kunde && x.status !== 'uavklart') : s.selskaper.filter((x) => x.status !== 'uavklart');
+  const direkte = selskaper.filter((x) => x.status === 'bekreftet').length;
   return (
     <li className={`ks-sak ks-fase-${s.fase}`} onClick={() => tilSak(s.id, side)}>
+      <div className="ks-sak-hode">
+        <h3 className={`ks-sak-tittel${s.tittelGod ? '' : ' ks-kildetittel'}`} title={s.tittelGod ? undefined : 'Kildesetning: saken har ikke fått en redaksjonell overskrift ennå'}><button className="lenkeknapp" onClick={(e) => { e.stopPropagation(); tilSak(s.id, side); }}>{s.tittel}</button></h3>
+        <Bokmerke id={s.id} r={r} />
+      </div>
+      <p className="ks-sak-tekst ks-klipp">{forsteSetning(s.hva)}</p>
+      {visBehov && <p className="ks-sak-tekst"><b>Mulig rådgivningsbehov:</b> {s.behov}</p>}
+      {merknad && <p className="ks-sak-tekst dempet liten-tekst">{merknad}</p>}
+      <LogoRad selskaper={selskaper} />
       <p className="ks-sak-meta">
-        <span className={`ks-fase ks-fase-${s.fase}`}>{FASE[s.fase]}</span>
+        <span className={`ks-fase ks-fase-${s.fase}`}><i aria-hidden />{FASE[s.fase]}</span>
         <span>{s.type}</span>
-        <span className="dempet">{s.avsender.replace(/\s*\(.*\)$/, '')}</span>
-        {(s.sist || s.dato) && <span className="dempet">{dato(s.sist || s.dato!)}</span>}
+        {s.avsender && <span>{s.avsender}</span>}
+        {s.dato && <span>{dato(s.dato)}</span>}
         <Frist s={s} />
         {s.prioritet === 'høy' && <span className="ks-prio">Høy prioritet</span>}
+        {!bareSalg && !selskaper.length && (s.bransjetreff || 0) > 0 && <span>{s.bransjetreff} bransjetreff, ingen direkte koblet</span>}
+        {!bareSalg && selskaper.length > 0 && !direkte && <span>Mulige koblinger</span>}
       </p>
-      <h3 className="ks-sak-tittel"><button className="lenkeknapp" onClick={(e) => { e.stopPropagation(); tilSak(s.id, side); }}>{s.tittel}</button></h3>
-      <p className="ks-sak-tekst">{s.vurdering}</p>
-      {visBehov && <p className="ks-sak-tekst"><b>Rådgivningsbehov:</b> {behovFor(s)}</p>}
-      {merknad && <p className="ks-sak-tekst dempet liten-tekst">{merknad}</p>}
-      <LogoRad selskaper={selskaper} antall={bareSalg ? selskaper.length : Math.max(selskaper.length, s.antallSelskaper - s.selskaper.filter((x) => x.status === 'uavklart').length)} />
     </li>
   );
 }
@@ -78,16 +101,17 @@ function Mer({ n, vist, sett }: { n: number; vist: number; sett: (n: number) => 
 }
 
 // ---------- Saksprofil ----------
+// Fast struktur: overskrift, hva som vurderes, mulig betydning, mulig rådgivningsbehov, saksgang, selskaper og kilder.
 type SakSvar = { sak: RSak; folger: boolean };
+const kilde = (u: { side?: number; avsnitt?: number; kapittel?: string }) => [u.kapittel ? `kap. ${u.kapittel}` : '', u.side ? `s. ${u.side}` : '', u.avsnitt ? `avsnitt ${u.avsnitt}` : ''].filter(Boolean).join(', ');
 export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: string }) {
   const [d, setD] = useState<SakSvar | null>(null);
   const [feil, setFeil] = useState('');
-  const [folger, setFolger] = useState(false);
   const [aapen, setAapen] = useState<string | null>(null);
   const [visSignal, setVisSignal] = useState(false);
   useEffect(() => {
     let av = false; setD(null); setFeil(''); window.scrollTo({ top: 0 });
-    fetch(`/api/pa/radar?del=sak&id=${encodeURIComponent(id)}`).then(async (x) => { const j = await x.json(); if (!x.ok) throw new Error(j.feil || `Feil ${x.status}`); if (!av) { setD(j); setFolger(j.folger); } })
+    fetch(`/api/pa/radar?del=sak&id=${encodeURIComponent(id)}`).then(async (x) => { const j = await x.json(); if (!x.ok) throw new Error(j.feil || `Feil ${x.status}`); if (!av) setD(j); })
       .catch((e) => { if (!av) setFeil((e as Error).message); });
     return () => { av = true; };
   }, [id]);
@@ -95,61 +119,91 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
   if (feil) return <>{tilbake}<p className="advarsel">Kunne ikke hente saken: {feil}</p></>;
   if (!d) return <>{tilbake}<p className="laster"><span className="spinner" /> Henter saken …</p></>;
   const s = d.sak;
-  const folg = async () => { try { await gjorRadar('folgSak', { id: s.id, pa: !folger }, { last: false }); setFolger(!folger); } catch (e) { setFeil((e as Error).message); } };
   const perMulighet = new Map(r.muligheter.map((m) => [m.id, m]));
   const perSignal = new Map(r.signaler.map((x) => [x.id, x]));
-  const grupper = (['bekreftet', 'sannsynlig', 'uavklart'] as const).map((st) => [st, s.selskaper.filter((x) => x.status === st)] as const).filter(([, l]) => l.length);
+  const direkte = s.selskaper.filter((x) => x.status === 'bekreftet');
+  const mulige = s.selskaper.filter((x) => x.status === 'sannsynlig');
+  const bransje = s.selskaper.filter((x) => x.status === 'uavklart');
+  const siste = s.hendelser[s.hendelser.length - 1];
+  const gammelFunnet = s.funnet && s.dato && s.funnet > s.dato && (new Date(s.funnet).getTime() - new Date(s.dato).getTime()) / 864e5 > 14;
+  const selskapListe = (l: typeof s.selskaper) => (
+    <ul className="ks-selskaper">{l.map((x) => {
+      const m = x.mulighet ? perMulighet.get(x.mulighet) : undefined;
+      return (
+        <li key={x.orgnr}>
+          <div className="ks-sel-rad">
+            <a href={profil(x.orgnr)}><PaLogo navn={x.navn} logo={x.logo} /></a>
+            <span className="ks-sel-navn"><a href={profil(x.orgnr)}><b>{x.navn}</b></a>{x.kunde && <span className="status-merke" style={{ ['--sf' as string]: '#2E9E6E' }}>Kunde</span>}<span className="dempet liten-tekst">{x.grunn}{x.ansvarlig ? ` · ansvarlig ${navnPaa(r, x.ansvarlig)}` : ''}</span></span>
+            {m && r.meg && x.status !== 'uavklart' && <button className="lenkeknapp liten-tekst" onClick={() => setAapen(aapen === m.id ? null : m.id)}>{aapen === m.id ? 'Lukk' : 'Følg opp'}</button>}
+          </div>
+          {m && aapen === m.id && <ul className="rd-liste"><MulighetRad m={m} s={perSignal.get(m.signal)} r={r} aapen sett={() => setAapen(null)} /></ul>}
+        </li>
+      );
+    })}</ul>
+  );
   return (
     <div className="ks ks-profil">
       {tilbake}
-      <p className="ks-sak-meta"><span className={`ks-fase ks-fase-${s.fase}`}>{FASE[s.fase]}</span><span>{s.type}</span><span className="dempet">{s.avsender}</span>{s.dato && <span className="dempet">{dato(s.dato)}</span>}<Frist s={s} /></p>
-      <h2 className="sidetittel ks-profil-tittel">{s.tittel}</h2>
-      <div className="ov-knapper">
-        {r.meg && <button className={`knapp knapp--stille${folger ? ' aktiv' : ''}`} onClick={folg}>{folger ? '✓ Følger saken' : 'Følg saken'}</button>}
-        {s.dokUrl && <a className="knapp knapp--stille" href={s.dokUrl} target="_blank" rel="noreferrer">Åpne dokumentet</a>}
+      <div className="ks-profil-hode">
+        <h2 className="sidetittel ks-profil-tittel">{s.tittel}</h2>
+        <Bokmerke id={s.id} r={r} />
       </div>
-      <dl className="ks-felt">
-        <div><dt>Hva saken gjelder</dt><dd>{s.hva}</dd></div>
-        <div><dt>Vurdering</dt><dd>{s.vurdering}</dd></div>
-        <div><dt>Rådgivningsbehov</dt><dd>{behovFor(s)}{!s.behov && <span className="dempet liten-tekst"> (typisk for fasen, ikke analysert)</span>}</dd></div>
-        {s.frist && <div><dt>Neste frist eller milepæl</dt><dd>{s.frist.tekst}{s.frist.dato ? ` (${dato(s.frist.dato)}${s.frist.omtrentlig ? ', omtrentlig' : ''})` : ''}</dd></div>}
-        {s.merknad && <div><dt>Merknad fra kontekstkontrollen</dt><dd>{s.merknad}</dd></div>}
-      </dl>
+      <p className="ks-sak-meta"><span className={`ks-fase ks-fase-${s.fase}`}><i aria-hidden />{FASE[s.fase]}</span><span>{s.type}</span>{s.avsender && <span>{s.avsender}</span>}{s.prioritet === 'høy' && <span className="ks-prio">Høy prioritet</span>}</p>
+      <ul className="ks-datoer">
+        {s.publisert && <li><span>Publisert</span>{dato(s.publisert)}</li>}
+        {s.dato && s.dato !== s.publisert && <li><span>Siste utvikling</span>{dato(s.dato)}</li>}
+        {s.frist && <li><span>{s.frist.dato ? 'Neste frist' : 'Neste steg'}</span>{s.frist.dato ? `${dato(s.frist.dato)}${s.frist.omtrentlig ? ' (omtrentlig)' : ''}` : s.frist.tekst}</li>}
+        {s.funnet && <li className="dempet"><span>Funnet av systemet</span>{dato(s.funnet)}{gammelFunnet ? ' (eldre dokument)' : ''}</li>}
+      </ul>
 
-      <Seksjon tittel={`Berørte virksomheter (${s.antallSelskaper})`}>
-        {!grupper.length ? <p className="tomt">Ingen virksomheter er koblet til saken med god nok begrunnelse. Bransjetilhørighet alene gir ingen kobling.</p> : grupper.map(([st, l]) => (
-          <div key={st} className="ks-gruppe">
-            <p className="eyebrow">{STATUS[st]} ({l.length}){st === 'uavklart' ? ': koblingen må vurderes av en rådgiver' : st === 'sannsynlig' ? ': konkret regelverk, ordning eller omtale i kilden' : ': vurdert av rådgiver eller analysert'}</p>
-            <ul className="ks-selskaper">{l.map((x) => {
-              const m = x.mulighet ? perMulighet.get(x.mulighet) : undefined;
-              return (
-                <li key={x.orgnr}>
-                  <div className="ks-sel-rad">
-                    <a href={profil(x.orgnr)}><PaLogo navn={x.navn} logo={x.logo} /></a>
-                    <span className="ks-sel-navn"><a href={profil(x.orgnr)}><b>{x.navn}</b></a>{x.kunde && <span className="status-merke" style={{ ['--sf' as string]: '#2E9E6E' }}>Kunde</span>}<span className="dempet liten-tekst">{x.grunn}{x.ansvarlig ? ` · ansvarlig ${navnPaa(r, x.ansvarlig)}` : ''}</span></span>
-                    {m && r.meg && <button className="lenkeknapp liten-tekst" onClick={() => setAapen(aapen === m.id ? null : m.id)}>{aapen === m.id ? 'Lukk' : 'Følg opp'}</button>}
-                  </div>
-                  {m && aapen === m.id && <ul className="rd-liste"><MulighetRad m={m} s={perSignal.get(m.signal)} r={r} aapen sett={() => setAapen(null)} /></ul>}
-                </li>
-              );
-            })}</ul>
-          </div>
+      <dl className="ks-felt">
+        <div><dt>Hva er under vurdering?</dt><dd>{s.hva}</dd></div>
+        <div><dt>Mulig betydning for næringslivet</dt><dd>{s.betydning || <span className="dempet">Ikke vurdert. Kilden sier ikke noe konkret om konsekvenser for virksomheter.</span>}</dd></div>
+        <div><dt>Mulig rådgivningsbehov</dt><dd>{s.behov}{!s.behovAnalysert && <span className="dempet liten-tekst"> (typisk for denne fasen)</span>}</dd></div>
+      </dl>
+      {s.merknad && <p className="dempet liten-tekst">Merknad: {s.merknad}</p>}
+
+      <Seksjon tittel="Politisk saksgang">
+        <ol className="ks-tidslinje">{s.hendelser.map((h) => (
+          <li key={h.id} className={`ks-steg ks-fase-${h.fase}${h === siste ? ' na' : ''}`}>
+            <span className="ks-steg-dato">{h.dato ? dato(h.dato) : ''}</span>
+            <span className="ks-steg-innhold"><b>{h.type}</b>{h.avsender ? <span className="dempet"> · {h.avsender}</span> : null}{h.dokumenter > 1 ? <span className="dempet"> · {h.dokumenter} dokumenter</span> : null}<br />
+              {h.url ? <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a> : h.tittel}</span>
+          </li>
         ))}
-        {s.antallSelskaper > s.selskaper.length && <p className="dempet liten-tekst">Viser {s.selskaper.length} av {s.antallSelskaper}.</p>}
+          <li className={`ks-steg ks-neste${s.frist ? '' : ' ukjent'}`}>
+            <span className="ks-steg-dato">{s.frist?.dato ? dato(s.frist.dato) : ''}</span>
+            <span className="ks-steg-innhold"><b>Neste steg</b><br />{s.frist ? s.frist.tekst : 'Ikke dokumentert i kildene.'}</span>
+          </li>
+        </ol>
+        <p className="liten-tekst ks-status">Status nå: <b>{siste?.type || s.type}</b>{siste?.dato ? ` (${dato(siste.dato)})` : ''}.{s.ikraft && <> {s.ikraft.vedtatt ? 'Vedtatt ikrafttredelse' : 'Foreslått ikrafttredelse'}: {s.ikraft.tekst}.</>}</p>
       </Seksjon>
 
-      <Seksjon tittel="Saksgang og kilder">
-        <ol className="ks-hendelser">{s.hendelser.map((h) => (
+      <Seksjon tittel="Relevante selskaper">
+        {!direkte.length && !mulige.length && <p className="tomt">Ingen virksomheter er koblet til saken med god nok begrunnelse. Bransje eller næringskode alene gir ingen kobling.</p>}
+        {direkte.length > 0 && <div className="ks-gruppe"><p className="eyebrow">Direkte berørt ({direkte.length})</p>{selskapListe(direkte)}</div>}
+        {mulige.length > 0 && <div className="ks-gruppe"><p className="eyebrow">Mulig berørt ({mulige.length}): nevnt i kilden eller med en konkret konsesjon</p>{selskapListe(mulige)}</div>}
+        {bransje.length > 0 && (
+          <details className="ks-detaljer">
+            <summary>Mulige koblinger uten nok begrunnelse ({s.antallSelskaper - direkte.length - mulige.length})</summary>
+            <p className="dempet liten-tekst">Bransjetreff ut fra næringskode eller sektor. De gir ikke salgsmuligheter før en rådgiver har vurdert dem.</p>
+            {selskapListe(bransje)}
+          </details>
+        )}
+      </Seksjon>
+
+      <Seksjon tittel="Originaldokumenter og kildeutdrag">
+        <ul className="ks-kilder">{[...s.hendelser].reverse().map((h) => (
           <li key={h.id}>
-            <span className="pa-dato">{h.dato ? dato(h.dato) : ''}</span>
-            <span><b>{h.type}</b>: {h.tittel}<br /><span className="dempet liten-tekst">{h.url ? <a href={h.url} target="_blank" rel="noreferrer">{h.dok || 'Kilde'}</a> : h.dok}{h.kapittel ? `, kap. ${h.kapittel}` : ''}{h.side ? `, s. ${h.side}` : ''}{h.avsnitt ? `, avsnitt ${h.avsnitt}` : ''}</span></span>
+            <p className="ks-kilde-dok">{h.url ? <a href={h.url} target="_blank" rel="noreferrer"><b>{h.dok || h.tittel}</b></a> : <b>{h.dok || h.tittel}</b>}<span className="dempet liten-tekst"> · {h.type}{h.dato ? ` · ${dato(h.dato)}` : ''}</span></p>
+            {h.utdrag.map((u) => <blockquote key={u.id} className="ks-utdrag">{u.tekst}{kilde(u) && <cite>{kilde(u)}</cite>}</blockquote>)}
+            {h.flere > 0 && <p className="dempet liten-tekst">{h.flere} utdrag til i dokumentet.</p>}
           </li>
-        ))}</ol>
-        {s.signaler > s.hendelser.length && <p className="dempet liten-tekst">{s.signaler} signaler i saken; de nyeste vises.</p>}
+        ))}</ul>
       </Seksjon>
 
       <details className="ks-detaljer" open={visSignal} onToggle={(e) => setVisSignal((e.target as HTMLDetailsElement).open)}>
-        <summary>Kildeutdrag, analyse og tekniske vurderinger</summary>
+        <summary>Teknisk analyse av hovedsignalet</summary>
         {visSignal && <SignalDetalj id={s.signal} r={r} />}
       </details>
     </div>
@@ -163,14 +217,14 @@ export function KsSammendrag() {
 function Sammendrag({ r }: { r: RTilstand }) {
   const [id] = useUnderside();
   const m = useMemo(() => {
-    const salg = r.saker.filter((s) => s.salg && s.kategori !== 'folg');
-    const nye = r.saker.filter((s) => nylig(s, 14) && s.analyse !== 'uavklart' && s.kategori !== 'folg');
+    const salg = r.saker.filter((s) => s.salg && s.tittelGod);
+    const nye = r.saker.filter((s) => nylig(s, 14) && s.prioritert);
     // Tidlige signaler først blant de nye
-    const nyeSortert = [...nye].sort((a, b) => Number(b.fase === 'tidlig') - Number(a.fase === 'tidlig') || b.vekt - a.vekt);
+    const nyeSortert = [...nye].sort((a, b) => b.vekt - a.vekt);
     const kundeSaker = new Map<string, RSak[]>();
     for (const s of r.saker) if (nylig(s, 14)) for (const x of s.selskaper) if (x.kunde && x.status !== 'uavklart') kundeSaker.set(x.orgnr, [...(kundeSaker.get(x.orgnr) || []), s]);
     const kunder = r.kundeliste.filter((k) => kundeSaker.has(k.orgnr)).sort((a, b) => kundeSaker.get(b.orgnr)![0].vekt - kundeSaker.get(a.orgnr)![0].vekt);
-    const frister = r.saker.filter((s) => s.frist?.dager != null && s.frist.dager >= 0 && s.frist.dager <= 60 && s.kategori !== 'folg').sort((a, b) => a.frist!.dager! - b.frist!.dager!);
+    const frister = r.saker.filter((s) => s.frist?.dager != null && s.frist.dager >= 0 && s.frist.dager <= 60 && s.tittelGod && s.prioritet !== 'lav').sort((a, b) => a.frist!.dager! - b.frist!.dager!);
     return { salg, nye: nyeSortert, kunder, kundeSaker, frister };
   }, [r]);
   if (id) return <SaksProfil id={id} r={r} side="ovsammendrag" />;
@@ -182,15 +236,15 @@ function Sammendrag({ r }: { r: RTilstand }) {
     <div className="ks">
       <div className="stats kompakt">
         <Stat tall={m.salg.length} etikett="saker med salgsmuligheter" onClick={() => tilRadar('ovmuligheter')} />
-        <Stat tall={m.nye.length} etikett="nye politiske signaler" hint="siste 14 dager" onClick={() => tilRadar('ovsignaler')} />
+        <Stat tall={m.nye.length} etikett="prioriterte saker med ny utvikling" hint="siste 14 dager" onClick={() => tilRadar('ovsignaler')} />
         {r.meg && <Stat tall={m.kunder.length} etikett="kunder med oppdateringer" hint="siste 14 dager" onClick={() => tilRadar('ovkunder')} />}
         <Stat tall={m.frister.filter((s) => s.frist!.dager! <= 30).length} etikett="frister neste 30 dager" />
       </div>
       <Seksjon tittel="Aktuelle salgsmuligheter" hoyre={<a className="lenkeknapp" href="#kunder/ovmuligheter">Alle</a>}>
-        {salg.length ? <ul className="ks-saker">{salg.map((s) => <SakKort key={s.id} s={s} side="ovsammendrag" bareSalg />)}</ul> : <p className="tomt">Ingen åpne salgsmuligheter.</p>}
+        {salg.length ? <ul className="ks-saker">{salg.map((s) => <SakKort key={s.id} s={s} side="ovsammendrag" bareSalg r={r} />)}</ul> : <p className="tomt">Ingen åpne salgsmuligheter.</p>}
       </Seksjon>
       <Seksjon tittel="Viktigste nye politiske signaler" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Alle</a>}>
-        {nye.length ? <ul className="ks-saker">{nye.map((s) => <SakKort key={s.id} s={s} side="ovsammendrag" />)}</ul> : <p className="tomt">Ingen nye signaler de siste 14 dagene.</p>}
+        {nye.length ? <ul className="ks-saker">{nye.map((s) => <SakKort key={s.id} s={s} side="ovsammendrag" r={r} />)}</ul> : <p className="tomt">Ingen nye signaler de siste 14 dagene.</p>}
       </Seksjon>
       {r.meg && (
         <Seksjon tittel="Oppdateringer for eksisterende kunder" hoyre={<a className="lenkeknapp" href="#kunder/ovkunder">Kundeoppfølging</a>}>
@@ -218,50 +272,70 @@ function Sammendrag({ r }: { r: RTilstand }) {
 }
 
 // ---------- Politiske signaler ----------
-export function KsSignaler() {
-  return <MedRadar>{(r) => <Signaler r={r} />}</MedRadar>;
+// Prioriterte saker: de mest relevante endringene i perioden (7, 30 eller 90 dager etter siste reelle utvikling), og
+// eldre saker som fortsatt er aktuelle fordi de har en kommende frist. Alle saker: hele databasen med filtre.
+export function KsSignaler({ alle }: { alle?: boolean }) {
+  return <MedRadar>{(r) => <Signaler r={r} alle={alle} />}</MedRadar>;
 }
-function Signaler({ r }: { r: RTilstand }) {
+function Signaler({ r, alle }: { r: RTilstand; alle?: boolean }) {
   const [id] = useUnderside();
-  const [q, setQ] = useHusk('ks/signaler:q', '');
-  const [fase, setFase] = useHusk<'' | RSak['fase']>('ks/signaler:fase', '');
-  const [sektor, setSektor] = useHusk('ks/signaler:sektor', '');
-  const [type, setType] = useHusk('ks/signaler:type', '');
-  const [flere, setFlere] = useHusk('ks/signaler:flere', false);
-  const [prio, setPrio] = useHusk('ks/signaler:prio', '');
-  const [kun, setKun] = useHusk('ks/signaler:kun', '');
+  const n = alle ? 'ks/alle' : 'ks/prio';
+  const [q, setQ] = useHusk(`${n}:q`, '');
+  const [periode, setPeriode] = useHusk(`${n}:periode`, alle ? '0' : '7');
+  const [fase, setFase] = useHusk<'' | RSak['fase']>(`${n}:fase`, '');
+  const [sektor, setSektor] = useHusk(`${n}:sektor`, '');
+  const [type, setType] = useHusk(`${n}:type`, '');
+  const [flere, setFlere] = useHusk(`${n}:flere`, false);
+  const [prio, setPrio] = useHusk(`${n}:prio`, '');
+  const [kun, setKun] = useHusk(`${n}:kun`, '');
   const [vist, setVist] = useState(25);
   const typer = useMemo(() => [...new Set(r.saker.map((s) => s.type))].sort(), [r.saker]);
   const folger = useMemo(() => new Set(r.folger), [r.folger]);
-  const liste = useMemo(() => {
+  const side = alle ? 'ovalle' : 'ovsignaler';
+  const { liste, eldre } = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return r.saker.filter((s) => (!t || `${s.tittel} ${s.hva} ${s.avsender}`.toLowerCase().includes(t)) && (!fase || s.fase === fase) && (!sektor || s.sektorer.includes(sektor)) && (!type || s.type === type)
-      && (!prio || s.prioritet === prio) && (kun !== 'selskaper' || s.selskaper.some((x) => x.status !== 'uavklart')) && (kun !== 'folger' || folger.has(s.id)) && (kun !== 'kunder' || s.kunder > 0));
-  }, [r.saker, q, fase, sektor, type, prio, kun, folger]);
-  useEffect(() => { setVist(25); }, [q, fase, sektor, type, prio, kun]);
-  if (id) return <SaksProfil id={id} r={r} side="ovsignaler" />;
-  const antallFiltre = [prio, kun].filter(Boolean).length;
+    const grense = Number(periode) ? grenseFor(Number(periode)) : '';
+    const passer = (s: RSak) => (!t || `${s.tittel} ${s.hva} ${s.avsender} ${s.dokTittel || ''}`.toLowerCase().includes(t)) && (!fase || s.fase === fase) && (!sektor || s.sektorer.includes(sektor)) && (!type || s.type === type)
+      && (!prio || s.prioritet === prio) && (kun !== 'selskaper' || s.selskaper.some((x) => x.status !== 'uavklart')) && (kun !== 'folger' || folger.has(s.id)) && (kun !== 'kunder' || s.kunder > 0);
+    const grunn = r.saker.filter((s) => (alle || s.prioritert) && passer(s));
+    const iPerioden = grunn.filter((s) => !grense || (s.dato || '') >= grense);
+    const sortert = alle ? [...iPerioden].sort((a, b) => String(b.dato || '').localeCompare(String(a.dato || '')) || b.vekt - a.vekt) : iPerioden;
+    // Eldre prosesser som fortsatt er aktive: kommende frist innen 60 dager
+    const eldre = alle || !grense ? [] : grunn.filter((s) => (s.dato || '') < grense && s.frist?.dager != null && s.frist.dager >= 0 && s.frist.dager <= 60).sort((a, b) => a.frist!.dager! - b.frist!.dager!).slice(0, 8);
+    return { liste: sortert, eldre };
+  }, [r.saker, q, periode, fase, sektor, type, prio, kun, folger, alle]);
+  useEffect(() => { setVist(25); }, [q, periode, fase, sektor, type, prio, kun]);
+  if (id) return <SaksProfil id={id} r={r} side={side} />;
+  const antallFiltre = [fase, type, prio, kun].filter(Boolean).length;
+  const perioder = [{ id: '7', navn: '7 dager' }, { id: '30', navn: '30 dager' }, { id: '90', navn: '90 dager' }, ...(alle ? [{ id: '0', navn: 'Alle' }] : [])];
   return (
     <div className="ks">
       <div className="lokale-filtre">
-        <Segment etikett="Fase" verdi={fase} sett={setFase} valg={[{ id: '', navn: 'Alle' }, { id: 'tidlig', navn: 'Tidlige signaler' }, { id: 'forslag', navn: 'Til behandling' }, { id: 'vedtatt', navn: 'Vedtatt' }]} />
-      </div>
-      <div className="lokale-filtre">
+        <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={perioder} />
         <input className="sokefelt" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søk i sakene" aria-label="Søk i sakene" />
         <select value={sektor} onChange={(e) => setSektor(e.target.value)} aria-label="Sektor"><option value="">Alle sektorer</option>{r.hovedsektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
-        <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Sakstype"><option value="">Alle sakstyper</option>{typer.map((x) => <option key={x} value={x}>{x}</option>)}</select>
         <button className={`knapp knapp--stille${flere ? ' aktiv' : ''}`} onClick={() => setFlere(!flere)} aria-expanded={flere}>{flere ? 'Skjul filtre' : `Flere filtre${antallFiltre ? ` (${antallFiltre})` : ''}`}</button>
         <a className="knapp knapp--stille" href="#kunder/ovsok">+ Ny overvåking</a>
       </div>
       {flere && (
         <div className="filterrad-kompakt">
+          <label className="velger"><span className="eyebrow">Fase</span><select value={fase} onChange={(e) => setFase(e.target.value as '' | RSak['fase'])}><option value="">Alle</option><option value="tidlig">Tidlige signaler</option><option value="forslag">Til behandling</option><option value="vedtatt">Vedtatt</option></select></label>
+          <label className="velger"><span className="eyebrow">Sakstype</span><select value={type} onChange={(e) => setType(e.target.value)}><option value="">Alle</option>{typer.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
           <label className="velger"><span className="eyebrow">Prioritet</span><select value={prio} onChange={(e) => setPrio(e.target.value)}><option value="">Alle</option><option value="høy">Høy</option><option value="middels">Middels</option><option value="lav">Lav</option></select></label>
           <label className="velger"><span className="eyebrow">Vis</span><select value={kun} onChange={(e) => setKun(e.target.value)}><option value="">Alle saker</option><option value="selskaper">Med berørte virksomheter</option><option value="kunder">Berører kunder</option>{r.meg && <option value="folger">Saker jeg følger</option>}</select></label>
         </div>
       )}
-      <p className="dempet liten-tekst">{liste.length} saker</p>
-      {liste.length ? <ul className="ks-saker">{liste.slice(0, vist).map((s) => <SakKort key={s.id} s={s} />)}</ul> : <p className="tomt">Ingen saker med disse valgene.</p>}
+      <p className="dempet liten-tekst">{alle ? `${liste.length} saker i databasen${Number(periode) ? ` med utvikling siste ${periode} dager` : ''}. Sortert etter siste utvikling.` : `${liste.length} prioriterte saker med ny utvikling siste ${periode} dager. Sortert etter politisk betydning og kommersiell relevans.`}</p>
+      {liste.length ? <ul className="ks-saker">{liste.slice(0, vist).map((s) => <SakKort key={s.id} s={s} side={side} r={r} />)}</ul>
+        : <p className="tomt">{alle ? 'Ingen saker med disse valgene.' : <>Ingen prioriterte saker med ny utvikling i perioden. {periode !== '90' && <button className="lenkeknapp" onClick={() => setPeriode(periode === '7' ? '30' : '90')}>Utvid til {periode === '7' ? '30' : '90'} dager</button>}</>}</p>}
       <Mer n={liste.length} vist={vist} sett={setVist} />
+      {eldre.length > 0 && (
+        <Seksjon tittel="Eldre saker som fortsatt er aktuelle">
+          <p className="dempet liten-tekst">Ingen ny utvikling i perioden, men en kommende frist eller milepæl.</p>
+          <ul className="ks-saker">{eldre.map((s) => <SakKort key={s.id} s={s} side={side} r={r} />)}</ul>
+        </Seksjon>
+      )}
+      {!alle && <p className="ks-diskret">Hele databasen ligger under <a href="#kunder/ovalle">Alle saker</a>.</p>}
     </div>
   );
 }
@@ -292,10 +366,10 @@ function Salg({ r }: { r: RTilstand }) {
         <div className="lokale-filtre">
           <select value={sektor} onChange={(e) => setSektor(e.target.value)} aria-label="Sektor"><option value="">Alle sektorer</option>{r.hovedsektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select>
           <select value={ansvarlig} onChange={(e) => setAnsvarlig(e.target.value)} aria-label="Ansvarlig rådgiver"><option value="">Alle rådgivere</option><option value="uten">Uten ansvarlig</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
-          <label className="liten-tekst ks-avkrysning"><input type="checkbox" checked={uavklarte} onChange={(e) => setUavklarte(e.target.checked)} /> Vis uavklarte koblinger</label>
+          <label className="liten-tekst ks-avkrysning"><input type="checkbox" checked={uavklarte} onChange={(e) => setUavklarte(e.target.checked)} /> Vis også saker med usikker kontekst</label>
         </div>
         <p className="dempet liten-tekst">{liste.length} saker. Åpne en sak for å tildele, vurdere, avvise eller overføre per selskap. Ingen kontaktes automatisk.</p>
-        {liste.length ? <ul className="ks-saker">{liste.slice(0, vist).map((s) => <SakKort key={s.id} s={s} side="ovmuligheter" visBehov bareSalg={!uavklarte} />)}</ul> : <p className="tomt">Ingen salgsmuligheter med disse valgene.</p>}
+        {liste.length ? <ul className="ks-saker">{liste.slice(0, vist).map((s) => <SakKort key={s.id} s={s} side="ovmuligheter" visBehov bareSalg={!uavklarte} r={r} />)}</ul> : <p className="tomt">Ingen salgsmuligheter med disse valgene.</p>}
         <Mer n={liste.length} vist={vist} sett={setVist} />
       </>}
     </div>
@@ -352,7 +426,7 @@ function KundeDetalj({ k, saker, r }: { k: RKundeRad; saker: RSak[]; r: RTilstan
   return (
     <div className="ks-kunde-detalj">
       <Segment verdi={del} sett={setDel} valg={[{ id: 'saker', navn: `Saker (${saker.length})` }, { id: 'temaer', navn: 'Saker, prosesser og nøkkelord som følges' }, { id: 'notater', navn: 'Notater' }]} />
-      {del === 'saker' && (saker.length ? <ul className="ks-saker">{saker.slice(0, 8).map((s) => <SakKort key={s.id} s={s} side="ovkunder" />)}</ul> : <p className="tomt">Ingen aktuelle saker er koblet til kunden. Legg til prosesser, lover og nøkkelord under «Saker, prosesser og nøkkelord som følges».</p>)}
+      {del === 'saker' && (saker.length ? <ul className="ks-saker">{saker.slice(0, 8).map((s) => <SakKort key={s.id} s={s} side="ovkunder" r={r} />)}</ul> : <p className="tomt">Ingen aktuelle saker er koblet til kunden. Legg til prosesser, lover og nøkkelord under «Saker, prosesser og nøkkelord som følges».</p>)}
       {del === 'temaer' && <ProfilDetalj orgnr={k.orgnr} r={r} />}
       {del === 'notater' && <Notater nokkel={k.orgnr} />}
     </div>

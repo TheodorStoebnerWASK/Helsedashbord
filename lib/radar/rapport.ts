@@ -72,8 +72,8 @@ export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktue
   const alleMul = muligheter(data.aktuelle, data.koblinger, radar);
   const alleKunder = medKunder ? kundeoppfolging(data.aktuelle, data.koblinger, radar) : [];
   const sakene = byggSaker(data.aktuelle.filter(passer), data.koblinger, data.dokumenter, radar, alleMul, alleKunder, { medKunder });
-  const sakIPer = (x: Sak) => x.hendelser.some((h) => iPer.has(h.id));
-  const aktive = sakene.filter((x) => sakIPer(x) && x.niva === 'kommersiell');
+  const sakIPer = (x: Sak) => x.ider.some((h) => iPer.has(h));
+  const aktive = sakene.filter((x) => sakIPer(x) && x.niva === 'kommersiell' && x.tittelGod);
   const grense = art === 'umiddelbar' ? 4 : art === 'daglig' ? 10 : 5;
   const ukensSaker = (art === 'umiddelbar' ? aktive.filter((x) => x.prioritet === 'høy' && x.tidskritisk && x.selskaper.some((y) => y.status !== 'uavklart')) : aktive.filter((x) => x.fase !== 'tidlig' || x.prioritet === 'høy')).slice(0, grense);
   const brukt = new Set(ukensSaker.map((x) => x.id));
@@ -85,7 +85,7 @@ export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktue
     const per = new Map<string, { orgnr: string; navn: string; logo?: string; ansvarlig?: string; saker: { id: string; tittel: string; vurdering: string }[] }>();
     for (const k of alleKunder) {
       if (!iPer.has(k.signal) || (radgiver && finnTeam(k.ansvarlig)?.id !== radgiver.id) || (filter.team && !k.sektorer.includes(filter.team))) continue;
-      const sak = sakene.find((x) => x.hendelser.some((h) => h.id === k.signal));
+      const sak = sakene.find((x) => x.ider.includes(k.signal));
       if (!sak) continue;
       const y = per.get(k.orgnr) || { orgnr: k.orgnr, navn: sak.selskaper.find((z) => z.orgnr === k.orgnr)?.navn || k.navn, logo: sak.selskaper.find((z) => z.orgnr === k.orgnr)?.logo, ansvarlig: k.ansvarlig, saker: [] };
       if (!y.saker.some((z) => z.id === sak.id)) y.saker.push({ id: sak.id, tittel: sak.tittel, vurdering: sak.vurdering });

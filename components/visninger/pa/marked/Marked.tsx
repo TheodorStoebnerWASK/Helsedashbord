@@ -614,12 +614,21 @@ export function PaSelskapsprofil() {
 /** Politiske saker fra den felles saksmodellen: alle sakene selskapet er koblet til, hentet for akkurat dette selskapet */
 function ProfilSaker({ orgnr, reserve }: { orgnr: string; reserve: ProfilData['signaler'] }) {
   const { d, feil } = useJson<{ saker: (RSak & { egen: RSak['selskaper'][number] | null })[] }>(`/api/pa/radar?del=selskapSaker&orgnr=${orgnr}`);
+  const merk = (x: RSak & { egen: RSak['selskaper'][number] | null }) => (x.egen ? `${x.egen.status === 'bekreftet' ? 'Direkte berørt' : x.egen.status === 'sannsynlig' ? 'Mulig berørt' : 'Bransjetreff'}: ${x.egen.grunn}` : undefined);
+  const begrunnet = d ? d.saker.filter((x) => x.egen?.status !== 'uavklart') : [];
+  const bransje = d ? d.saker.filter((x) => x.egen?.status === 'uavklart') : [];
   return (
-    <Seksjon tittel={d ? `Politiske saker (${d.saker.length})` : 'Politiske saker'}>
-      {d ? (d.saker.length ? <ul className="ks-saker">{d.saker.map((x) => (
-        <SakKort key={x.id} s={x} merknad={x.egen ? `${x.egen.status === 'bekreftet' ? 'Bekreftet' : x.egen.status === 'sannsynlig' ? 'Sannsynlig' : 'Uavklart'} kobling: ${x.egen.grunn}` : undefined} />
-      ))}</ul> : <p className="tomt">Ingen aktuelle saker koblet til selskapet.</p>)
-        : feil ? <SignalListe liste={reserve} tom="Ingen aktuelle saker koblet til selskapet." /> : <Laster />}
+    <Seksjon tittel="Politiske saker">
+      {d ? <>
+        {begrunnet.length ? <ul className="ks-saker">{begrunnet.map((x) => <SakKort key={x.id} s={x} merknad={merk(x)} />)}</ul> : <p className="tomt">Ingen saker der selskapet er direkte eller mulig berørt.</p>}
+        {bransje.length > 0 && (
+          <details className="ks-detaljer">
+            <summary>Bransjetreff uten nok begrunnelse ({bransje.length})</summary>
+            <p className="dempet liten-tekst">Saker som gjelder bransjen eller næringskoden, men der kilden ikke viser at akkurat dette selskapet er berørt.</p>
+            <ul className="ks-saker">{bransje.map((x) => <SakKort key={x.id} s={x} merknad={merk(x)} />)}</ul>
+          </details>
+        )}
+      </> : feil ? <SignalListe liste={reserve} tom="Ingen aktuelle saker koblet til selskapet." /> : <Laster />}
     </Seksjon>
   );
 }

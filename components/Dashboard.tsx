@@ -197,7 +197,7 @@ const FANER_PA = [
     { id: 'ovsammendrag', navn: 'Sammendrag' },
     { id: 'pselskaper', navn: 'Pitchliste' },
     { id: 'ovmuligheter', navn: 'Salgsmuligheter' },
-    { id: 'ovsignaler', navn: 'Politiske signaler', deler: [{ id: 'ovsignaler', navn: 'Alle saker' }, { id: 'ovmin', navn: 'Min overvåking' }, { id: 'ovsaker', navn: 'Saker jeg følger', i: 'ovmin' }, { id: 'ovsok', navn: 'Overvåkingssøk', i: 'ovmin' }, { id: 'ovfelles', navn: 'Felles overvåking' }] },
+    { id: 'ovsignaler', navn: 'Politiske signaler', deler: [{ id: 'ovsignaler', navn: 'Prioriterte saker' }, { id: 'ovalle', navn: 'Alle saker' }, { id: 'ovmin', navn: 'Min overvåking' }, { id: 'ovsaker', navn: 'Saker jeg følger', i: 'ovmin' }, { id: 'ovsok', navn: 'Overvåkingssøk', i: 'ovmin' }, { id: 'ovfelles', navn: 'Felles overvåking' }] },
     { id: 'ovkunder', navn: 'Kundeoppfølging' },
     { id: 'pprofil', navn: 'Selskapsprofil', skjult: true, fane: 'pselskaper' },
     { id: 'psammenlign', navn: 'Sammenlign', skjult: true, fane: 'pselskaper' },
@@ -819,6 +819,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('ovfelles') && <FellesOvervaking />}
           {vis('ovsammendrag') && <KsSammendrag />}
           {vis('ovsignaler') && <KsSignaler />}
+          {vis('ovalle') && <KsSignaler alle />}
           {vis('ovmuligheter') && <KsSalgsmuligheter />}
           {vis('ovkunder') && <KsKundeoppfolging />}
           {vis('ovselskaper') && <Selskapsprofiler />}

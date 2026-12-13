@@ -4,7 +4,7 @@
 //  - budsjettbevilgning: ordinære bevilgninger uten endring i regelverk eller ordning er ikke salgsmuligheter
 //  - prosess: signaler om samme lov, forskrift eller ordning samles
 //  - kategori: poengsummen vises som «Bør vurderes raskt», «Relevant for oppfølging» eller «Følg utviklingen»
-import type { Signal } from './typer';
+import type { DokInfo, Signal } from './typer';
 
 const MND: Record<string, string> = { januar: '01', februar: '02', mars: '03', april: '04', mai: '05', juni: '06', juli: '07', august: '08', september: '09', oktober: '10', november: '11', desember: '12' };
 
@@ -206,3 +206,149 @@ export function prosess(s: Signal): string | undefined {
  *  kontekstuelle analysen ikke er gjort: de skal ikke merkes «Bør vurderes raskt» på regelgrunnlag alene. */
 export type Kategori = 'raskt' | 'oppfolging' | 'folg' | 'venter';
 export const KATEGORINAVN: Record<Kategori, string> = { raskt: 'Bør vurderes raskt', oppfolging: 'Relevant for oppfølging', folg: 'Følg utviklingen', venter: 'Venter på analyse' };
+
+// ---------- Saksoverskrifter ----------
+// En sak skal ha en kort, redaksjonell overskrift som beskriver den konkrete politiske endringen. Overskriften lages
+// fra kilden (KI-tittel, dokumenttittel, ingress eller kildesetningen), aldri ved å konstruere en endring kilden ikke
+// gir grunnlag for. Overskrifter som er avkortede setninger, kildespråk («Departementet mener …») eller henvisninger
+// godkjennes ikke: saken får da dokumenttittelen og regnes ikke som prioritert før den er analysert.
+
+/** Dokumenter som i seg selv er én politisk sak (høring, lovproposisjon, representantforslag, utredning …) */
+export function fokusert(d?: DokInfo): boolean {
+  if (!d) return false;
+  if (/^(?:Høringsnotat|Representantforslag|Journalpost|Studie|Evaluering|Kartlegging|Forhåndsutredning|Kunnskapsoppsummering|Veileder|Retningslinjer|KVU\/KS1\/KS2|Skriftlig spørsmål og svar)$/u.test(d.dokType)) return true;
+  if (d.dokType === 'Proposisjon til Stortinget') return /\d+\s+LS?\b/u.test(d.tittel);
+  if (d.dokType === 'Innstilling') return !BREDT.test(d.ingress || d.tittel) && !/\d+\s+S\b/u.test(d.tittel) || /\d+\s+LS?\b/u.test(d.tittel);
+  return false;
+}
+const BREDT = /bevilgninger på statsbudsjettet|statsbudsjettet for|nasjonalbudsjettet|revidert nasjonalbudsjett|tilleggsbevilgninger|omprioriteringer/iu;
+
+/** Formell status for ett dokument: hvor langt saken har kommet, uten å anta faser */
+export type Art = 'Utkast til høring' | 'Innstilling' | 'Lovforslag' | 'Høringsforslag' | 'Representantforslag' | 'Verbalforslag' | 'Anmodningsvedtak' | 'Komitémerknad' | 'Forslag fra regjeringen' | 'Utvalg og mandat' | 'Faglig anbefaling' | 'Utredning' | 'Politisk intensjon' | 'Oppdrag til etat' | 'Svar fra statsråd' | 'Riksrevisjonen' | 'Vedtatt' | 'Gjennomføring' | 'Høringsinnspill';
+export function artFor(s: Signal, d?: DokInfo): Art {
+  const t = s.ki?.type || s.type;
+  const dt = d?.dokType || '';
+  if (dt === 'Representantforslag') return 'Representantforslag';
+  // Journalposter i eInnsyn: et utkast til høringsnotat er et tidlig, konkret varsel; et høringsbrev er selve høringen
+  if (dt === 'Journalpost') {
+    if (/utkast til (?:høringsnotat|lovforslag|forskrift|proposisjon)|departementsforeleggelse|foreleggelse/iu.test(d?.tittel || '')) return 'Utkast til høring';
+    if (/^(?:\p{Lu}{2,5}\s+)?høring|høringsbrev|på høring|[-–]\s*høring$/iu.test(d?.tittel || '')) return /høringssvar|høringsuttalelse|høringsinnspill/iu.test(d?.tittel || '') ? 'Høringsinnspill' : 'Høringsforslag';
+  }
+  // En innstilling er komiteens tilråding: «Stortinget vedtar …» der er et forslag til vedtak, ikke et vedtak
+  if (s.regel === 'anmodning' || /anmodningsvedtak|verbalforslag/iu.test(s.utdrag)) return t === 'vedtatt' && dt !== 'Innstilling' ? 'Anmodningsvedtak' : 'Verbalforslag';
+  if (dt === 'Innstilling') return t === 'opposisjon' ? 'Representantforslag' : t === 'vedtatt' || t === 'forslag' ? 'Innstilling' : 'Komitémerknad';
+  // I proposisjoner, høringer og representantforslag viser «vedtatt» til gjeldende regler, ikke til en ny utvikling
+  if (t === 'vedtatt' && !/^(?:Proposisjon til Stortinget|Høringsnotat|Representantforslag)$/u.test(dt)) return 'Vedtatt';
+  if (dt === 'Høringsnotat' || /^Høring/iu.test(d?.tittel || '')) return t === 'innspill' ? 'Høringsinnspill' : 'Høringsforslag';
+  if (dt === 'Proposisjon til Stortinget' && /\d+\s+LS?\b/u.test(d?.tittel || '')) return 'Lovforslag';
+  if (dt === 'Representantforslag') return 'Representantforslag';
+  if (/\b(?:nytt?|nedsette|nedsetter|oppnevne|oppnevnt)\s+(?:et\s+)?(?:offentlig\s+|regjeringsoppnevnt\s+)?(?:utvalg|ekspertgruppe|ekspertutvalg)|\bmandat(?:et)?\s+for\s+(?:utvalget|ekspertgruppen|arbeidet)/iu.test(s.utdrag)) return 'Utvalg og mandat';
+  if (/^(?:NOU|Studie|Evaluering|Kartlegging|Forhåndsutredning|Kunnskapsoppsummering|KVU\/KS1\/KS2)$/u.test(dt)) return t === 'anbefaling' ? 'Faglig anbefaling' : 'Utredning';
+  if (dt === 'Riksrevisjonsrapport') return 'Riksrevisjonen';
+  if (/^(?:Tildelingsbrev|Instruks|Tilskuddsbrev)$/u.test(dt)) return 'Oppdrag til etat';
+  if (dt === 'Skriftlig spørsmål og svar') return 'Svar fra statsråd';
+  if (t === 'administrativ') return 'Gjennomføring';
+  if (t === 'horing') return 'Høringsforslag';
+  if (t === 'forslag') return 'Forslag fra regjeringen';
+  if (t === 'opposisjon') return 'Representantforslag';
+  if (t === 'komitemerknad') return 'Komitémerknad';
+  if (t === 'anbefaling') return 'Faglig anbefaling';
+  if (t === 'utredning') return 'Utredning';
+  if (t === 'innspill') return 'Høringsinnspill';
+  return 'Politisk intensjon';
+}
+/** Fasen dokumentet representerer. Et formelt lovforslag, en høring eller et representantforslag er aldri et tidlig signal. */
+export const ARTFASE: Record<Art, 'tidlig' | 'forslag' | 'vedtatt'> = {
+  'Utkast til høring': 'tidlig', Innstilling: 'forslag', Lovforslag: 'forslag', Høringsforslag: 'forslag', Representantforslag: 'forslag', Verbalforslag: 'forslag', Anmodningsvedtak: 'vedtatt', Komitémerknad: 'forslag', 'Forslag fra regjeringen': 'forslag',
+  'Utvalg og mandat': 'tidlig', 'Faglig anbefaling': 'tidlig', Utredning: 'tidlig', 'Politisk intensjon': 'tidlig', 'Oppdrag til etat': 'tidlig', 'Svar fra statsråd': 'tidlig', Riksrevisjonen: 'tidlig',
+  Vedtatt: 'vedtatt', Gjennomføring: 'vedtatt', Høringsinnspill: 'tidlig',
+};
+/** Hvor sikker og formell kilden er (brukes i prioriteringen) */
+export const FORMALITET: Record<Art, number> = {
+  'Utkast til høring': 20, Innstilling: 28, Lovforslag: 30, Høringsforslag: 28, Vedtatt: 26, Anmodningsvedtak: 26, Gjennomføring: 18, Verbalforslag: 20, 'Forslag fra regjeringen': 18, 'Utvalg og mandat': 22, 'Faglig anbefaling': 16, Utredning: 12,
+  'Politisk intensjon': 14, Komitémerknad: 10, Representantforslag: 10, 'Oppdrag til etat': 10, 'Svar fra statsråd': 8, Riksrevisjonen: 6, Høringsinnspill: 4,
+};
+
+const UTEN_ART = (t: string) => t.replace(/^(?:en|et|ei|eit|ein)\s+/u, '');
+/** Kort overskrift uten avkorting: kutter ved en leddsetning når teksten er for lang, ellers beholdes hele frasen */
+export function kortFrase(t: string, maks = 100): string {
+  let x = t.replace(/\s+/g, ' ').replace(/[.;:,\s]+$/u, '').trim();
+  if (x.length <= maks) return x;
+  for (const rx of [/\s(?:for å|slik at|med sikte på|med formål om|ved å|gjennom|herunder|blant annet|som følge av|og samtidig)\s/u, /,\s/u, /\s(?:og|samt)\s/u]) {
+    const m = new RegExp(rx.source, 'gu');
+    let i = -1;
+    for (let r = m.exec(x); r; r = m.exec(x)) if (r.index >= 30 && r.index <= maks && x[r.index - 1] !== '-') { i = r.index; break; }
+    if (i > 0) { x = x.slice(0, i); break; }
+  }
+  // Paragrafhenvisninger uten nummer («politiloven § d») hører ikke hjemme i en overskrift
+  return x.replace(/\s+§\s*\p{L}{0,3}$/u, '').replace(/[.;:,\s]+$/u, '');
+}
+/** Overskrift fra dokumentet (tittel eller ingress) for dokumenter som i seg selv er én sak */
+export function tittelFraDok(d?: DokInfo): string | undefined {
+  if (!d) return undefined;
+  const t = d.tittel.replace(/\s+/g, ' ').trim();
+  const ing = (d.ingress || '').replace(/\s+/g, ' ').trim();
+  const forslag = (x: string) => {
+    x = x.replace(/^(?:om\s+)?/u, '').replace(/^(?:regjeringens|regjeringas|departementets)\s+(?:forslag|framlegg)\s+(?:om|til)\s+/iu, '');
+    if (/^(?:forslag|framlegg)\s+(?:om|til)\s+/iu.test(x)) x = x.replace(/^(?:forslag|framlegg)\s+(?:om|til)\s+/iu, '');
+    return `Forslag om ${UTEN_ART(x)}`;
+  };
+  if (d.dokType === 'Høringsnotat' || (d.dokType === 'Journalpost' && /^(?:\p{Lu}{2,5}\s+)?Høring/iu.test(t))) {
+    const r = t.replace(/^(?:\p{Lu}{2,5}\s+)?(?:Høring(?:snotat|sbrev)?|Høyring)(?![\p{L}])\s*(?:[-–:]\s*|om\s+|av\s+|til\s+|på\s+|-\s+)?/iu, '').replace(/\s*[-–]\s*(?:høring|høyring)$/iu, '').trim();
+    if (r.length < 12) return undefined;
+    if (/^(?:forslag|framlegg)\s/iu.test(r)) return kortFrase(stor(forslag(r)));
+    if (/^(?:endring|endringer|endringar|ny|nye|nytt|oppheving|innføring|utvidelse|forenkling|gjennomføring|implementering|regulering)/iu.test(r)) return kortFrase(/^endring/iu.test(r) ? `Forslag om ${r.charAt(0).toLowerCase()}${r.slice(1)}` : stor(r));
+    return kortFrase(stor(r));
+  }
+  if (d.dokType === 'Representantforslag') {
+    const m = /\bo[mn]\s+(.{12,})$/u.exec(t.replace(/^Representantforslag (?:fra|frå) [^]+? o([mn])\s/u, 'om '));
+    const r = m ? m[1] : t.replace(/^Representantforslag\s*/u, '');
+    return r.length >= 12 ? kortFrase(`Forslag om ${UTEN_ART(r)}`) : undefined;
+  }
+  if (d.dokType === 'Proposisjon til Stortinget' || d.dokType === 'Innstilling') {
+    // «Proposisjonen foreslår endringer i plan- og bygningsloven for å …»
+    const m = /(?:Proposisjonen|Departementet|Regjeringen|Regjeringa|\p{Lu}\p{L}*departementet)\s+(?:legger\s+(?:fram|frem)|foreslår|fremmer|gjer framlegg om|legg fram)\s+(?:i\s+(?:denne\s+)?proposisjonen\s+)?(?:et\s+|eit\s+)?(?:forslag\s+(?:om|til)\s+)?(.{12,}?)(?:\.\s|\.$|$)/u.exec(ing);
+    if (m && !BREDT.test(m[1])) return kortFrase(forslag(m[1]));
+    const inn = /^Innstilling fr[aå] [^]+?komiteen om\s+(.{12,}?)(?:\s*\((?:lovvedtak|\d)|\.\s|$)/u.exec(ing);
+    if (inn && !BREDT.test(inn[1])) {
+      const r = inn[1].replace(/^Representantforslag (?:fra|frå) [^]+? o[mn]\s+/u, '');
+      return kortFrase(/^Representantforslag/u.test(inn[1]) ? `Forslag om ${UTEN_ART(r)}` : stor(r));
+    }
+    return undefined;
+  }
+  if (/^(?:Studie|Evaluering|Kartlegging|Forhåndsutredning|Kunnskapsoppsummering|KVU\/KS1\/KS2)$/u.test(d.dokType) && t.length >= 15 && !/^(?:Rapport|Notat|Sluttrapport)\b/iu.test(t)) {
+    return kortFrase(`Utredning om ${t.charAt(0).toLowerCase()}${t.slice(1)}`.replace(/^Utredning om (?:utredning|en utredning) (?:om|av)\s+/iu, 'Utredning om '));
+  }
+  return undefined;
+}
+
+// Starten på en overskrift som er kildespråk eller en løs setning, ikke en beskrivelse av en endring
+const KILDESPRAK = /^(?:Departementet|Departementa|Komiteen|Komiteens|Statsråden|Utvalget mener|Flertallet|Mindretallet|Medlemmene|Disse medlemmer|Dette medlem|Det |Dette |Disse |Denne |De |Den |Samme |Slik |For enkelthets|Et sentralt|Et viktig|Ulike|I |Som |Når |Ved |Etter |Jeg |Vi |Han |Hun |Her |Der |Også |Videre |Samtidig |Dessuten |Mange |Flere |Noen |Andre |Både |Hvis |Dersom |Fordi |Selv |Men |Og |Regjeringen har som mål|Regjeringen viser|[\p{Lu}][\p{L}]+ [\p{Lu}][\p{L}]+:)/u;
+/** Om en overskrift kan brukes som redaksjonell saksoverskrift */
+export function tittelOk(t?: string): boolean {
+  if (!t || t.length < 14 || t.length > 105) return false;
+  if (/…|\.\.\.$/u.test(t)) return false;
+  if (KILDESPRAK.test(t)) return false;
+  if (/\bjf\.|\bpkt\.|\bkap\.\s*\d|\bpost\s+\d{2}\b|\(TB\d|\bnr\.\s*\d|\bmv\.$/iu.test(t)) return false;
+  // Slutter på et småord: setningen er kuttet
+  if (/\s(?:og|i|på|av|for|til|med|om|at|som|eller|fra|en|et|ei|de|den|det|å|ved|under|over|mot|der|hvor|samt|både)$|-$|§\s*\p{L}?$|\s\d{1,2}$|\bnr$|^»/iu.test(t)) return false;
+  // Hele setninger med punktum, eller to setninger, er ikke overskrifter
+  if (/[.!?]\s+\p{Lu}/u.test(t)) return false;
+  // Uten et konkret innhold: bare «Endring i X» der X er et generelt ord
+  if (/^(?:Ny regulering:|Endring i|Utvidelse av|Innstramming i|Avvikling av|Gjennomgang av)\s+(?:\p{L}+\s?){1,2}$/u.test(t) && !/(?:loven|lova|forskriften|forskrifta|ordningen|ordninga|avgiften|direktivet|forordningen)$/u.test(t)) return false;
+  return true;
+}
+/** Overskrift fra kildesetningen: substantivform av et navngitt regelverk når setningen er for lang eller kildepreget */
+export function tittelFraSignal(s: Signal, fase: 'tidlig' | 'forslag' | 'vedtatt'): string | undefined {
+  if (s.ki?.tittel && tittelOk(s.ki.tittel)) return s.ki.tittel;
+  const t = lagTittel(s);
+  // Substantivformene fra regelmotoren («Innstramming i X», «Ny regulering: X») påstår en retning kilden ikke alltid
+  // gir grunnlag for; de erstattes av en nøytral formulering ut fra fasen
+  if (tittelOk(t) && !/^(?:Ny regulering:|Endring i|Utvidelse av|Innstramming i|Avvikling av|Gjennomføring av EU-regler i|Gjennomgang av|Arbeidet med)\s/u.test(t)) return t;
+  const o = objekt(s);
+  if (o && !GENERELL.test(o.toLowerCase().replace(/(?:en|a|et)$/, ''))) {
+    const navn = o.charAt(0).toLowerCase() + o.slice(1);
+    return `${fase === 'vedtatt' ? 'Vedtatte endringer i' : fase === 'forslag' ? 'Forslag om endringer i' : 'Mulige endringer i'} ${navn}`;
+  }
+  return undefined;
+}

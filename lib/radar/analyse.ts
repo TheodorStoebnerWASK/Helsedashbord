@@ -52,7 +52,9 @@ export function analyser(s: Signal, kob: Kobling[] = [], iDag = new Date()): Ana
   if (s.avvist && !s.ki) rå.push('forslaget avvises eller anbefales ikke');
   if (bud) rå.push('ordinær budsjettbevilgning');
   if (s.negert && !s.avvist) rå.push('nektende setning');
-  if (s.gjentakelse?.art === 'gjentatt') rå.push('gjentar en kjent intensjon');
+  // Et nytt formelt steg (utkast, høring, representantforslag) med samme tittel som et tidligere dokument er ny utvikling
+  // i saken, ikke en gjentakelse. Slike dokumenter samles i samme sak i saksmodellen i stedet for å forkastes.
+  if (s.gjentakelse?.art === 'gjentatt' && !s.metadata && !['horing', 'dok8'].includes(s.kilde)) rå.push('gjentar en kjent intensjon');
   if (s.type === 'innspill') rå.push('synspunkt fra høringsinstans');
   // Administrative setninger: hvem høringen er sendt til, adresselister, saksbehandling
   if (/sendt (?:direkte )?til (?:følgende|disse) (?:høringsinstanser|instanser|mottakere)|høringsinstanser(?:ne)?:|høringslisten|adresselisten/i.test(s.utdrag)) rå.push('administrativ setning (høringsliste)');

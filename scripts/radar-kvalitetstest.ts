@@ -13,7 +13,10 @@ import { sektorerFor, hovedsektorerFor } from '../lib/radar/sektorer';
 import { aktorType, stortingsstatus } from '../lib/radar/rens';
 import { alleSelskaper } from '../lib/radar/selskaper';
 import { koblinger, lagIndeks } from '../lib/radar/kobling';
-import { prosess, historisk } from '../lib/radar/kvalitet';
+import { prosess, historisk, tittelOk, tittelFraDok } from '../lib/radar/kvalitet';
+import { bygg, muligheter } from '../lib/radar/visning';
+import { byggSaker, type Sak } from '../lib/radar/sak';
+import { tomRadar } from '../lib/radar/typer';
 import { finnSignaler } from './lib/radar/signaler.mjs';
 import { avsnittFraStortingXml } from './lib/radar/tekst.mjs';
 import { rensSignal } from '../lib/radar/rens';
@@ -21,7 +24,7 @@ import { readFileSync } from 'node:fs';
 import type { Signal } from '../lib/radar/typer';
 
 type Sjekk = [string, boolean];
-interface Test { navn: string; art: 'analyse' | 'kobling' | 'historisk'; id?: string; sjekk: (s: Signal) => Sjekk[] }
+interface Test { navn: string; art: 'analyse' | 'kobling' | 'historisk' | 'saksmodell'; id?: string; sjekk: (s: Signal) => Sjekk[] }
 
 const { signaler, dokumenter } = radarData();
 const perId = new Map(signaler.map((s) => [s.id, s]));
@@ -143,6 +146,39 @@ TESTER.push(
   TESTER.push({ navn: 'Tekstuttrekk: eldre XML-format (<a>, <tit>) gir avsnitt med kapittel', art: 'historisk', sjekk: () => [['avsnitt funnet', gml.length === 1], ['kapittel funnet', gml[0]?.kapittel === 'Merknader fra komiteen']] });
 }
 
+// ---------- Saksmodell: overskrifter, fase, koblingsnivåer og prioritet ----------
+// Historiske prosesser: ville systemet fanget saken ved første publisering, hvilke selskaper ville det koblet, og
+// gir saken en salgsmulighet bare når koblingen er begrunnet?
+{
+  for (const [t, forvent] of [['Departementet mener at ordningen bør endres', false], ['Et sentralt punkt i proposisjonen er at dagens', false], ['Jens Stoltenberg: Finansdepartementet ga 26', false],
+    ['Utvidelse av kompetansekravene', false], ['Behov for å støtte kommunenes arbeid med å etablere flere utleieboliger til …', false], ['Forslag om endringer i CO2-kompensasjonsordningen for fiskeflåten', true],
+    ['Forslag om endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften', true]] as const) {
+    TESTER.push({ navn: `Overskrift: «${t}»`, art: 'saksmodell', sjekk: () => [[forvent ? 'godkjent som saksoverskrift' : 'avvist som saksoverskrift', tittelOk(t) === forvent]] });
+  }
+  const co2 = dokumenter['horing-3180079'];
+  if (co2) TESTER.push({ navn: 'Overskrift fra høringstittel (CO2-kompensasjon)', art: 'saksmodell', sjekk: () => [['redaksjonell form', /^Forslag om endringer i CO2-kompensasjonsordningen for fiskeflåten$/.test(tittelFraDok(co2) || '')]] });
+  const radar = tomRadar();
+  const data = await bygg(radar);
+  const saker = byggSaker(data.aktuelle, data.koblinger, data.dokumenter, radar, muligheter(data.aktuelle, data.koblinger, radar), [], { iDag: new Date('2026-12-13') });
+  const finn = (rx: RegExp) => saker.find((x) => rx.test(x.tittel));
+  const sak = (navn: string, rx: RegExp, f: (x: Sak) => Sjekk[]) => TESTER.push({ navn, art: 'saksmodell', sjekk: () => { const x = finn(rx); return x ? f(x) : [['saken finnes', false]]; } });
+  sak('Gjeldsinformasjon (tredjepartstilgang): høring 4. desember', /gjeldsinformasjonsloven og gjeldsinformasjonsforskriften/, (x) => [
+    ['fanget og prioritert', x.prioritert], ['høringen er ikke et tidlig signal', x.fase === 'forslag'],
+    ['tidlig varsel: utkast til høringsnotat i eInnsyn før høringen', x.hendelser[0].type === 'Utkast til høring' && (x.hendelser[0].dato || '') <= '2026-11-19'],
+    ['långivere er bare bransjetreff (ingen salgsmulighet)', !x.salg && x.selskaper.every((y) => y.status === 'uavklart')]]);
+  sak('Melk: innfraktordningen og prisutjevningen', /innfraktordningen for melk/, (x) => [
+    ['tidlig fase (utredning)', x.fase === 'tidlig'], ['Tine koblet med begrunnelse', x.selskaper.some((y) => /Tine/.test(y.navn) && y.status !== 'uavklart')],
+    ['bare meierier koblet', x.selskaper.filter((y) => y.status !== 'uavklart').every((y) => /meieri|Tine|Kavli|Synnøve|Q-/i.test(y.navn))]]);
+  sak('Legemidler: tidlig tilgang (godkjenningsfritak), ingen salgsmulighet fra bransjetreff', /tidlig tilgang til legemidler for alvorlig syke/i, (x) => [
+    ['ingen salgsmulighet', !x.salg], ['legemiddelselskapene er bransjetreff', x.selskaper.length > 0 && x.selskaper.every((y) => y.status === 'uavklart')]]);
+  sak('Byggesaker: lovproposisjon er ikke et tidlig signal', /plan- og bygningsloven$/, (x) => [['fase forslag', x.fase === 'forslag'], ['type lovforslag', x.type === 'Lovforslag']]);
+  sak('Petroleumsskatt: lovteknisk revisjon prioriteres ikke', /lovteknisk revisjon av petroleumsskatt/i, (x) => [['lav prioritet', x.prioritet === 'lav'], ['ingen salgsmulighet', !x.salg]]);
+  TESTER.push({ navn: 'Prioritering: høy prioritet er sjelden', art: 'saksmodell', sjekk: () => {
+    const p = saker.filter((x) => x.prioritert);
+    return [['under 15 % av de prioriterte sakene har høy prioritet', p.filter((x) => x.prioritet === 'høy').length <= p.length * 0.15], ['alle prioriterte saker har godkjent overskrift', p.every((x) => tittelOk(x.tittel))]];
+  } });
+}
+
 // Konstruerte setninger for regelmotoren (finnSignaler), kjørt som egne små dokumenter
 const SETNINGER: { tekst: string; forvent: 'ingen' | 'negert' | 'signal'; navn: string }[] = [
   { navn: 'Komiteen viser til (omtale)', tekst: 'Komiteen viser til at dette omfatter refusjoner fra NATO knyttet til investeringsprogrammet.', forvent: 'ingen' },
@@ -152,7 +188,7 @@ const SETNINGER: { tekst: string; forvent: 'ingen' | 'negert' | 'signal'; navn: 
 ];
 
 let ok = 0, tot = 0;
-const per: Record<string, [number, number]> = { analyse: [0, 0], kobling: [0, 0], historisk: [0, 0], regelmotor: [0, 0] };
+const per: Record<string, [number, number]> = { analyse: [0, 0], kobling: [0, 0], historisk: [0, 0], saksmodell: [0, 0], regelmotor: [0, 0] };
 for (const t of TESTER) {
   const s = t.id ? perId.get(t.id) : ({} as Signal);
   if (t.id && !s) { console.log(`?  ${t.navn}: signalet ${t.id} finnes ikke lenger i korpuset`); continue; }

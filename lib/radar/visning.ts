@@ -83,11 +83,11 @@ export function muligheter(aktuelle: Signal[], per: Map<string, { liste: Kobling
     const p = prosess(s) || s.dok;
     const liste = per.get(s.id)?.liste || [];
     // Koblinger som bare bygger på næringskoden (grunnprofilen), gir kandidater kun når signalet er blant de viktigste.
-    // Begrepet må treffe en avgrenset gruppe (inntil 12), eller komme fra en konkret konsesjon (inntil 40 virksomheter)
+    // Begrepet må treffe en svært avgrenset gruppe (inntil 5), eller komme fra en konkret konsesjon (inntil 8 virksomheter). Bransjetreff gir aldri salgsmulighet.
     const viktig = a.kategori === 'raskt' || a.kategori === 'venter';
     for (const k of liste) {
       if (k.niva === 'mulig' || k.kunde || k.offentlig) continue;
-      if (k.grunnprofil && !(viktig && ((k.bredde ?? 99) <= 12 || (k.lisens && (k.bredde ?? 99) <= 40)))) continue;
+      if (k.grunnprofil && !(viktig && ((k.bredde ?? 99) <= 5 || (k.lisens && (k.bredde ?? 99) <= 8)))) continue;
       if (k.niva === 'dokumentert' && !a.egenRelevans && !k.grunn.some((g) => g.startsWith('Signalet nevner'))) continue;
       const id = `${s.id}~${k.orgnr}`;
       const nøkkel = `${k.orgnr}|${p}`;
