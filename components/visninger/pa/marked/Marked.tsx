@@ -38,7 +38,27 @@ function useJson<T>(url: string | null) {
 }
 const Laster = ({ feil }: { feil?: string }) => (feil ? <p className="advarsel">Kunne ikke hente data: {feil}</p> : <p className="laster"><span className="spinner" /> Laster …</p>);
 
-interface Sum { antall: number; omsetning: number; ansatte: number; medRegnskap: number; vekst: number | null; vekstAar?: [number, number] }
+interface Kontroll { referanseaar: number; eldreRegnskap: number; utenRegnskap: number; utenlandskValuta: number; konserntall: number; iKonsernMedSpiss: number; annetRegnskapsaar: number }
+interface Sum { antall: number; omsetning: number; ansatte: number; medRegnskap: number; vekst: number | null; vekstAar?: [number, number]; kontroll?: Kontroll }
+const OM_TALLENE = 'For morselskap med konsernregnskap brukes konserntallet, og datterselskapene i registeret telles ikke i tillegg. Konsernregnskapet eliminerer handel innad i hvert konsern, men handel mellom ulike virksomheter i registeret er ikke eliminert. Konserntall kan også omfatte virksomhet i utlandet og i andre sektorer. Hver virksomhet telles i én hovedsektor.';
+/** Datakontrollen bak summene: regnskapsår, valuta og konsern */
+function Datakontroll({ k }: { k?: Kontroll }) {
+  if (!k) return null;
+  return (
+    <details className="pa-datakontroll liten-tekst">
+      <summary>Om tallene og datakontroll</summary>
+      <ul>
+        <li>Regnskapsår: summene bygger på regnskap for {k.referanseaar} og {k.referanseaar - 1}{k.annetRegnskapsaar ? ` (${tall(k.annetRegnskapsaar)} virksomheter har ${k.referanseaar - 1} eller avvikende regnskapsår som siste regnskap)` : ''}.</li>
+        {k.eldreRegnskap > 0 && <li>{tall(k.eldreRegnskap)} virksomheter har bare eldre regnskap og er holdt utenfor omsetningssummen.</li>}
+        {k.utenRegnskap > 0 && <li>{tall(k.utenRegnskap)} virksomheter har ikke regnskap med omsetning i Regnskapsregisteret (f.eks. banker, stiftelser og nye selskaper).</li>}
+        {k.utenlandskValuta > 0 && <li>{tall(k.utenlandskValuta)} regnskap er ført i utenlandsk valuta og regnet om til kroner med en fast, omtrentlig kurs.</li>}
+        <li>{tall(k.konserntall)} virksomheter telles med konserntall{k.iKonsernMedSpiss ? `; ${tall(k.iKonsernMedSpiss)} datterselskaper inngår i et konserntall og telles ikke på nytt` : ''}.</li>
+        <li>{OM_TALLENE}</li>
+        <li>Organisasjonsnummer er felles nøkkel mot kunderegistrene og Overvåking. Ingen dubletter på organisasjonsnummer.</li>
+      </ul>
+    </details>
+  );
+}
 interface Rad {
   orgnr: string; navn: string; logo?: string; hoved: string[]; under: string[]; fylke?: string; kommune?: string; ansatte: number | null; omsetning: number | null; aar?: number;
   driftsresultat: number | null; resultat: number | null; konsern: boolean; medlemAv?: string; medlemAvNavn?: string; medlemmer?: number; signaler: number; dokumentert: number; relasjon: string; kunde?: { sektor: string; status?: string; ansvarlig?: string }[];
@@ -67,7 +87,7 @@ function Inngang({ velg }: { velg: (id: string) => void }) {
     if (!d) return null;
     const l = [...d.sektorer].sort((a, b) => b.omsetning - a.omsetning);
     return { id: 'pa-marked-sektorer', tittel: 'Omsetning per hovedsektor', undertittel: 'Sum driftsinntekter i siste årsregnskap, milliarder kroner', form: 'liggende', enhet: 'mrd. kr', kilde: KILDE,
-      merknad: 'Selskapsregnskap (ikke konsern), slik at datterselskaper ikke telles to ganger. Et selskap kan høre til flere sektorer.',
+      merknad: 'Konserntall for morselskap med konsernregnskap; datterselskapene telles ikke i tillegg. Handel mellom ulike virksomheter er ikke eliminert. Hver virksomhet telles i én hovedsektor.',
       kategorier: l.map((s) => s.navn), serier: [{ navn: 'Omsetning', data: l.map((s) => Math.round(s.omsetning / 1e9)) }] };
   }, [d]);
   if (!d) return <Laster feil={feil} />;
@@ -75,31 +95,25 @@ function Inngang({ velg }: { velg: (id: string) => void }) {
   return (
     <div className="pa-marked">
       <div className="stats kompakt">
-        <Stat tall={tall(d.totalt.antall)} etikett="virksomheter" hint="selskaper og organisasjoner med minst 5 ansatte" />
-        <Stat tall={kr(d.totalt.omsetning)} etikett="samlet omsetning" hint={`${tall(d.totalt.medRegnskap)} med regnskap`} />
+        <Stat tall={tall(d.totalt.antall)} etikett="virksomheter" hint="virksomheter, organisasjoner og institutter (normalt minst 5 ansatte)" />
+        <Stat tall={kr(d.totalt.omsetning)} etikett="samlet omsetning" hint={`${tall(d.totalt.medRegnskap)} med regnskap for ${d.totalt.kontroll ? `${d.totalt.kontroll.referanseaar - 1}–${d.totalt.kontroll.referanseaar}` : 'siste år'}`} />
         <Stat tall={tall(d.totalt.ansatte)} etikett="ansatte" />
         <Stat tall={HOVEDANTALL(d)} etikett="hovedsektorer" />
       </div>
-      <div className="rutenett-sidepanel">
-        <Seksjon tittel="Hovedsektorer">
-          <div className="pitch-rull">
-            <table className="tabell bred">
-              <thead><tr><th>Sektor</th><th className="tall-k">Selskaper</th><th className="tall-k">Omsetning</th><th className="tall-k">Ansatte</th><th className="tall-k">Endring omsetning</th></tr></thead>
-              <tbody>
-                {d.sektorer.map((s) => (
-                  <tr key={s.id} className="klikkbar" onClick={() => velg(s.id)}>
-                    <td><button className="lenkeknapp" onClick={(e) => { e.stopPropagation(); velg(s.id); }}>{s.navn}</button></td>
-                    <td className="tall-k">{tall(s.antall)}</td><td className="tall-k">{kr(s.omsetning)}</td><td className="tall-k">{tall(s.ansatte)}</td>
-                    <td className="tall-k" title={s.vekstAar ? `${s.vekstAar[0]}–${s.vekstAar[1]}, samme selskaper begge år` : ''}>{pst(s.vekst)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="dempet liten-tekst">Skatt og avgift er et tverrgående politikkområde og ikke en egen sektor. Tall fra siste innleverte årsregnskap{d.oppdatert ? `, hentet ${new Date(d.oppdatert).toLocaleDateString('nb-NO')}` : ''}. Banker og forsikringsselskaper rapporterer ikke driftsinntekter på samme måte og har derfor ofte ikke omsetning.</p>
-        </Seksjon>
-        <aside>{spec && <Graf spec={spec} />}</aside>
-      </div>
+      <Seksjon tittel="Hovedsektorer">
+        <div className="pa-sektor-rutenett">
+          {[...d.sektorer].sort((a, b) => b.omsetning - a.omsetning).map((s) => (
+            <button key={s.id} className="pa-sektor-kort" onClick={() => velg(s.id)}>
+              <span className="pa-sektor-navn">{s.navn}</span>
+              <span className="pa-sektor-tall"><b>{tall(s.antall)}</b> virksomheter</span>
+              <span className="pa-sektor-tall dempet">{kr(s.omsetning)} kr · {tall(s.ansatte)} ansatte</span>
+              <i className="pa-sektor-stav" style={{ width: `${Math.max(2, (s.omsetning / Math.max(...d.sektorer.map((x) => x.omsetning), 1)) * 100)}%` }} />
+            </button>
+          ))}
+        </div>
+      </Seksjon>
+      {spec && <Graf spec={spec} />}
+      <Datakontroll k={d.totalt.kontroll} />
     </div>
   );
 }
@@ -131,6 +145,11 @@ function SektorSide({ id, tilbake }: { id: string; tilbake: () => void }) {
         <Segment verdi={del} sett={setDel} valg={[{ id: 'oversikt', navn: 'Markedsoversikt' }, { id: 'selskaper', navn: 'Selskaper' }, { id: 'politikk', navn: 'Politiske rammevilkår' }]} />
       </div>
       {del === 'oversikt' && <>
+        <p className="pa-sektor-lenker liten-tekst">
+          <button className="lenkeknapp" onClick={() => tilRadar('ovsignaler', { hoved: d.id })}>Politiske prosesser i sektoren ({d.antallSignaler})</button>
+          <button className="lenkeknapp" onClick={() => tilRadar('ovmuligheter', { sektor: d.id })}>Salgsmuligheter i sektoren</button>
+          <button className="lenkeknapp" onClick={() => setDel('selskaper')}>Alle selskaper</button>
+        </p>
         <div className="stats kompakt">
           <Stat tall={tall(d.sum.antall)} etikett="virksomheter" />
           <Stat tall={kr(d.sum.omsetning)} etikett="samlet omsetning" hint={`${tall(d.sum.medRegnskap)} med regnskap`} />
@@ -164,7 +183,7 @@ function SektorSide({ id, tilbake }: { id: string; tilbake: () => void }) {
           </Seksjon>
         </div>
         <Seksjon tittel="Flest ansatte"><RadTabell rader={d.flestAnsatte} /></Seksjon>
-        <p className="dempet liten-tekst">Hvert selskap telles i én hovedsektor. For konsern med konsernregnskap brukes konserntallet, og datterselskapene telles ikke i tillegg.</p>
+        <Datakontroll k={d.sum.kontroll} />
       </>}
       {del === 'selskaper' && <Selskapsregister fast={{ sektor: d.id }} />}
       {del === 'politikk' && (
@@ -278,16 +297,10 @@ function Selskapsregister({ fast }: { fast?: { sektor?: string } }) {
   const sider = d ? Math.ceil(d.totalt / d.per) : 1;
   return (
     <div className="pa-marked">
-      {!fast?.sektor && d && (
-        <div className="chips sektor-chips" role="group" aria-label="Hovedsektor">
-          <button className={`chip${!f.sektor ? ' på' : ''}`} onClick={() => sett('sektor', '')}>Alle selskaper</button>
-          {d.valg.sektorer.filter((x) => x.antall > 0).map((x) => <button key={x.id} className={`chip${f.sektor === x.id ? ' på' : ''}`} onClick={() => sett('sektor', x.id)}>{x.navn} <span className="dempet">{x.antall}</span></button>)}
-        </div>
-      )}
-      {(aktivSektor?.under.filter((u) => u.antall > 0).length || 0) > 1 && (
-        <div className="chips sektor-chips under" role="group" aria-label="Undersektor">
-          <button className={`chip${!f.under ? ' på' : ''}`} onClick={() => sett('under', '')}>Hele {aktivSektor!.navn.toLowerCase()}</button>
-          {aktivSektor!.under.filter((u) => u.antall > 0).map((u) => <button key={u.id} className={`chip${f.under === u.id ? ' på' : ''}`} onClick={() => sett('under', u.id)}>{u.navn} <span className="dempet">{u.antall}</span></button>)}
+      {d && (
+        <div className="lokale-filtre">
+          {!fast?.sektor && <Velger etikett="Hovedsektor" verdi={f.sektor} sett={(v) => sett('sektor', v)} valg={[['', `Alle hovedsektorer (${tall(d.valg.sektorer.reduce((a, x) => a + x.antall, 0))})`], ...d.valg.sektorer.filter((x) => x.antall > 0).map((x) => [x.id, `${x.navn} (${x.antall})`] as [string, string])]} />}
+          {(aktivSektor?.under.filter((u) => u.antall > 0).length || 0) > 1 && <Velger etikett="Undersektor" verdi={f.under} sett={(v) => sett('under', v)} valg={[['', `Hele ${aktivSektor!.navn.toLowerCase()}`], ...aktivSektor!.under.filter((u) => u.antall > 0).map((u) => [u.id, `${u.navn} (${u.antall})`] as [string, string])]} />}
         </div>
       )}
       <div className="lokale-filtre">

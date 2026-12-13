@@ -219,13 +219,16 @@ export async function POST(req: NextRequest) {
       if (b.nytt && !brreg) return feil(advarsler.join(' ') || 'Fant ikke selskapet');
     }
     const f = (b.felt || {}) as Record<string, unknown>;
+    let nekt = '';
     const profil = await endreRadar((r) => {
       const p: Profil = r.profiler[orgnr] || { orgnr };
+      if (h === 'profil' && p.ansvarlig && p.ansvarlig !== meg) { nekt = 'Bare ansvarlig rådgiver kan endre denne profilen.'; return p; }
       if (brreg) { p.brreg = brreg; p.navn ??= brreg.navn; }
       if (ft) p.finanstilsynet = ft;
       if (b.nytt && !p.lagtTil) p.lagtTil = { av: meg, dato: nå() };
       for (const n of ['produkter', 'forretningsmodell', 'markeder', 'regulatorisk'] as const) if (f[n] !== undefined) p[n] = tekst(f[n], 1200) || undefined;
-      for (const n of ['lover', 'ordninger', 'konsesjoner', 'myndigheter', 'begreper', 'nace', 'utelat'] as const) if (f[n] !== undefined) p[n] = liste(f[n]);
+      for (const n of ['lover', 'ordninger', 'konsesjoner', 'myndigheter', 'begreper', 'prosesser', 'nace', 'utelat'] as const) if (f[n] !== undefined) p[n] = liste(f[n]);
+      for (const n of ['ansvarlig', 'kundeteam'] as const) if (f[n] !== undefined) p[n] = tekst(f[n], 40) || undefined;
       if (f.bransjer !== undefined) p.bransjer = liste(f.bransjer, 10);
       if (f.navn !== undefined) p.navn = tekst(f.navn, 160) || p.navn;
       if (!p.bransjer?.length && p.nace?.length) p.bransjer = bransjerForNace(p.nace);
@@ -233,6 +236,7 @@ export async function POST(req: NextRequest) {
       r.profiler[orgnr] = p;
       return p;
     });
+    if (nekt) return feil(nekt);
     return Response.json({ ok: true, profil, advarsler });
   }
 

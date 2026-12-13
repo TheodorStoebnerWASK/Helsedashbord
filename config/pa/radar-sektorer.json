@@ -316,7 +316,7 @@
    "beskrivelse": "Kraftproduksjon, nett, strømpriser, havvind, fornybar energi og energiavgifter.",
    "ord": [
     "kraft(?:verk|produksjon|marked|pris|priser|nett|selskap|kabel|utveksling|forsyning|krevende|intensiv)?(?![\\p{L}])",
-    "strøm",
+    "strøm(?:pris|priser|prisen|støtte|forbruk|regning|kunde|kunder|avtale|marked|markedet|nett|produksjon|leverandør|forsyning|brudd|rasjonering)?(?![\\p{L}])",
     "elavgift",
     "nettleie",
     "strømstøtte",
@@ -476,7 +476,9 @@
     "biotek",
     "blåresept",
     "Nye metoder",
-    "legemiddelverket"
+    "legemiddelverket",
+        "vaksine",
+        "vaksiner"
    ],
    "nace": [
     "21",

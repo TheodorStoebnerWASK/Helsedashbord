@@ -55,8 +55,10 @@ const KODE = { A: 'Ap', H: 'H', FRP: 'FrP', SV: 'SV', SP: 'Sp', R: 'R', MDG: 'MD
 let REGJERINGSPARTIER = ['Ap'];
 try { const pl = JSON.parse(readFileSync(new URL('../../../config/pa/politisk-ledelse.json', import.meta.url), 'utf8')); const p = [...new Set((pl.personer || []).filter((x) => x.statsraad !== false).map((x) => KODE[String(x.parti || '').toUpperCase()]).filter(Boolean))]; if (p.length) REGJERINGSPARTIER = p; } catch { /* standard */ }
 
-const NEGASJON = ord('vil ikke|går ikke inn for|støtter ikke|foreslår ikke|anbefaler ikke|ikke aktuelt|ikke grunnlag for|ikke hensiktsmessig|ikke vil|avvis|fraråd|går imot|ble forkastet|ikke flertall|ikke ønsker|ikke prioriter|verken|ingen planer|ikke tilrår')
-const AVVIST = ord('avvis|går ikke inn for|fraråd|ikke aktuelt|forkastet|går imot|ikke flertall|ikke vil gå videre|ingen planer|ikke tilrår|anbefaler ikke|støtter ikke')
+// Nektelser: verbet kan ha inntil to småord før «ikke» («anbefaler derfor ikke nå å utvide»)
+const SMÅ = '(?:\\s+(?:derfor|nå|heller|likevel|foreløpig|lenger|per i dag|på nåværende tidspunkt|i denne omgang|på det nåværende tidspunkt)){0,2}';
+const NEGASJON = new RegExp(`(?<![\\p{L}\\d])(?:(?:vil|går|støtter|foreslår|anbefaler|tilrår|ønsker|mener|ser|finner|kan|bør|skal)${SMÅ}\\s+ikke|ikke aktuelt|ikke grunnlag for|ikke hensiktsmessig|ikke vil|avvis|fraråd|går imot|ble forkastet|ikke flertall|ikke ønsker|ikke prioriter|verken|ingen planer|ikke(?:\\s+(?:nå|derfor))?\\s+(?:å\\s+)?(?:utvide|innføre|endre|fjerne|avvikle|oppheve|skjerpe|begrense))`, 'iu');
+const AVVIST = new RegExp(`(?<![\\p{L}\\d])(?:avvis|fraråd|ikke aktuelt|forkastet|går imot|ikke flertall|ikke vil gå videre|ingen planer|(?:går|støtter|anbefaler|tilrår|foreslår)${SMÅ}\\s+ikke|ikke(?:\\s+(?:nå|derfor))?\\s+(?:å\\s+)?(?:utvide|innføre|endre))`, 'iu');
 const FORBEHOLD = [
   ['dersom', ord('dersom|hvis det|forutsatt|under forutsetning')],
   ['innenfor rammer', ord('innenfor (?:gjeldende |eksisterende |de )?(?:budsjett)?rammer|når det er (?:økonomisk )?handlingsrom|i lys av den økonomiske situasjonen')],
@@ -64,6 +66,8 @@ const FORBEHOLD = [
   ['foreløpig', ord('foreløpig|i første omgang|som en start')],
   ['vil komme tilbake', ord('vil komme tilbake|kommer tilbake til')],
 ];
+
+const BESKRIVENDE = /viser til|merker seg|registrerer|tar til orientering|har ingen merknader/i;
 
 const MÅNED = { januar: '01', februar: '02', mars: '03', april: '04', mai: '05', juni: '06', juli: '07', august: '08', september: '09', oktober: '10', november: '11', desember: '12' };
 /** Milepæler som faktisk står i teksten (ikke konstruerte). */
@@ -73,8 +77,9 @@ export function finnMilepael(tekst) {
   if ((m = /(?:trer|tre) i kraft (?:fra )?(\d{1,2})\. ?(januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember) (\d{4})/i.exec(t))) return { tekst: `Ikrafttredelse ${m[1]}. ${m[2]} ${m[3]}`, dato: `${m[3]}-${MÅNED[m[2].toLowerCase()]}-${m[1].padStart(2, '0')}` };
   if ((m = /(?:frist|innen|senest)(?: for [a-zæøå ]{3,30})? (?:den )?(\d{1,2})\. ?(januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember) (\d{4})/i.exec(t))) return { tekst: `Frist ${m[1]}. ${m[2]} ${m[3]}`, dato: `${m[3]}-${MÅNED[m[2].toLowerCase()]}-${m[1].padStart(2, '0')}` };
   if ((m = /(?:fra|med virkning fra) 1\. ?(januar|juli) (\d{4})/i.exec(t))) return { tekst: `Fra 1. ${m[1]} ${m[2]}`, dato: `${m[2]}-${MÅNED[m[1].toLowerCase()]}-01` };
-  if ((m = /(?:innen|i løpet av|før) (?:utgangen av )?(\d{4})/i.exec(t)) && +m[1] > 2000 && +m[1] < 2100) return { tekst: `Innen ${m[1]}`, dato: `${m[1]}-12-31`, omtrentlig: true };
-  if ((m = /(våren|sommeren|høsten|vinteren) (\d{4})/i.exec(t))) { const mnd = { våren: '06', sommeren: '08', høsten: '12', vinteren: '02' }[m[1].toLowerCase()]; return { tekst: `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}`, dato: `${m[2]}-${mnd}-15`, omtrentlig: true }; }
+  // Varslede tidsperioder får ingen konstruert dato («høsten 2026» er ikke 15. desember)
+  if ((m = /(?:innen|i løpet av|før) (?:utgangen av )?(\d{4})/i.exec(t)) && +m[1] > 2000 && +m[1] < 2100) return { tekst: `Innen ${m[1]}`, periode: m[1], omtrentlig: true };
+  if ((m = /(våren|sommeren|høsten|vinteren) (\d{4})/i.exec(t))) return { tekst: `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}`, periode: m[2], omtrentlig: true };
   if (/legges? (?:fram|frem) for stortinget|fremme (?:en )?(?:lov)?proposisjon|fremme forslag for stortinget/i.test(t)) return { tekst: 'Varslet framlegg for Stortinget (uten dato)' };
   if (/sendes på høring|sende på høring|høringsnotat/i.test(t)) return { tekst: 'Varslet høring (uten dato)' };
   return undefined;
@@ -157,6 +162,10 @@ export function finnSignaler(dok, avsnitt, { maks = 40 } = {}) {
       const endringsord = retninger.filter((r) => r !== 'gjennomgå');
       if (!dims.length && !endringsord.length) return;
       if (regel.type === 'intensjon' && !dims.length && endringsord.every((r) => r === 'utvide')) return; // «vil styrke …» uten konkret virkemiddel
+      // Komiteen som bare refererer («viser til at posten omfatter …», «merker seg at …») uten noe som endres
+      if (regel.id === 'komite' && !endringsord.length && BESKRIVENDE.test(treff)) return;
+      // Ordinære budsjettposter (kapittel «Post 48 …») uten endring i regelverk eller ordning
+      if (/^(?:kap\.?|post)\s*\d/i.test(a.kapittel || '') && !endringsord.length && regel.id !== 'anmodning') return;
       const kontekst = [ss[si - 1], s, ss[si + 1]].filter(Boolean).join(' ');
       const aktør = (AKTØR.find(([, rx]) => rx.test(s)) || [])[0] || (dok.kilde === 'svar' ? 'regjeringen' : undefined);
       const partier = PARTIER.filter(([, rx]) => rx.test(a.kapittel || '') || rx.test(s.slice(0, 160))).map(([p]) => p);
@@ -182,8 +191,8 @@ export function finnSignaler(dok, avsnitt, { maks = 40 } = {}) {
         regel: regel.id, handling: treff.trim(), type, avsender: avsenderRolle(dok, aktør, type) + (dok.dokType === 'Innstilling' && partier.length && partier.length < 8 ? `: ${partier.join(', ')}` : ''),
         endring: etter ? kutt(etter, 240) : undefined,
         dagens: iDag ? kutt(iDag, 300) : undefined,
-        nytt: ['forslag', 'horing', 'anbefaling', 'vedtatt'].includes(type) && !negert ? kutt(s, 300) : undefined,
-        retning: [...new Set(retninger)], dimensjoner: dimsKontekst, bransjer,
+        nytt: ['forslag', 'horing', 'anbefaling', 'vedtatt'].includes(type) && !negert && !avvist ? kutt(s, 300) : undefined,
+        retning: avvist || negert ? [] : [...new Set(retninger)], dimensjoner: dimsKontekst, bransjer,
         negert: negert || undefined, avvist: avvist || undefined, forbehold: forbehold.length ? forbehold : undefined,
         milepael, k: kjerne(s),
       });

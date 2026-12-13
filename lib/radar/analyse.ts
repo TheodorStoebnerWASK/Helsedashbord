@@ -48,6 +48,8 @@ export function analyser(s: Signal, kob: Kobling[] = [], iDag = new Date()): Ana
   let niva: Niva = 'politisk';
   const rå: string[] = [];
   if (hist) rå.push(`viser til et eldre dokument (${hist.aar})`);
+  if (s.utelatt) rå.push(s.utelatt);
+  if (s.avvist && !s.ki) rå.push('forslaget avvises eller anbefales ikke');
   if (bud) rå.push('ordinær budsjettbevilgning');
   if (s.negert && !s.avvist) rå.push('nektende setning');
   if (s.gjentakelse?.art === 'gjentatt') rå.push('gjentar en kjent intensjon');

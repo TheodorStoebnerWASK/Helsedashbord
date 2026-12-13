@@ -4,7 +4,8 @@
 // Kildeutdrag, side og analyse ligger i signalprofilen som åpnes under raden.
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment } from '../../../../felles';
-import { MedRadar, SignalRad, Filterlinje, passerFilter, useFilter, useRadarStart, type RSignal, type RTilstand } from './felles';
+import { MedRadar, SignalRad, Filterlinje, passerFilter, useFilter, useRadarStart, milepaelTekst, type RSignal, type RTilstand } from './felles';
+import { TYPENAVN } from '@/lib/radar/typer';
 import { dato } from '../felles';
 
 export function PolitiskeSignaler() {
@@ -48,15 +49,42 @@ function Innhold({ r }: { r: RTilstand }) {
           <div className="rd-prosesser">
             {grupper.slice(0, antall).map((g) => (
               <section key={g.navn} className="rd-prosess">
-                <h4>{g.navn} <span className="dempet liten-tekst">· {g.liste.length} signal{g.liste.length === 1 ? '' : 'er'}{g.liste[0].dato ? ` · ${dato(g.liste[0].dato)}` : ''}</span></h4>
-                <ul className="rd-liste">{g.liste.slice(0, 5).map((s) => <SignalRad key={s.id} s={s} r={r} aapen={aapen === s.id} sett={setAapen} />)}</ul>
-                {g.liste.length > 5 && <p className="dempet liten-tekst">og {g.liste.length - 5} til i samme prosess (bytt til liste for å se alle)</p>}
+                <ProsessHode g={g} r={r} />
+                <details className="rd-prosess-detaljer" open={g.liste.some((s) => s.id === aapen)}>
+                  <summary className="liten-tekst">{g.liste.length === 1 ? 'Vis signalet og kildeutdraget' : `Vis ${g.liste.length} hendelser og kildeutdrag`}</summary>
+                  <ul className="rd-liste">{g.liste.slice(0, 8).map((s) => <SignalRad key={s.id} s={s} r={r} aapen={aapen === s.id} sett={setAapen} />)}</ul>
+                  {g.liste.length > 8 && <p className="dempet liten-tekst">og {g.liste.length - 8} til i samme prosess (bytt til liste for å se alle)</p>}
+                </details>
               </section>
             ))}
           </div>
         )}
         {antall < (visning === 'liste' ? liste.length : grupper.length) && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 40)}>Vis flere</button>}
       </Seksjon>
+    </div>
+  );
+}
+
+/** Sammendrag av én politisk prosess: hva som skjedde sist, status, betydning, berørte sektorer og neste milepæl.
+ *  Nye hendelser i samme prosess er oppdateringer av saken, ikke nye saker. */
+function ProsessHode({ g, r }: { g: { navn: string; liste: RSignal[] }; r: RTilstand }) {
+  const etter = [...g.liste].sort((a, b) => String(b.dato || b.funnet).localeCompare(String(a.dato || a.funnet)));
+  const siste = etter[0];
+  const viktigst = [...g.liste].sort((a, b) => b.vekt - a.vekt)[0];
+  const sektorer = [...new Set(g.liste.flatMap((s) => s.hoved || []))].map((h) => r.hovedsektorer.find((x) => x.id === h)?.navn || h);
+  const milepael = g.liste.map((s) => s.milepael).filter((m): m is NonNullable<RSignal['milepael']> => !!m).sort((a, b) => String(a.dato || '9').localeCompare(String(b.dato || '9')))[0];
+  const berorte = Math.max(...g.liste.map((s) => s.begrunnede || 0));
+  const navn = g.liste.length === 1 || !siste.prosess ? viktigst.tittel : g.navn.charAt(0).toUpperCase() + g.navn.slice(1);
+  return (
+    <div className="rd-prosess-hode">
+      <h4>{navn}</h4>
+      <dl className="rd-prosess-felt liten-tekst">
+        <div><dt>Hva skjedde</dt><dd>{siste.endring || siste.tittel} <span className="dempet">· {siste.aktor || siste.avsender}{siste.dato ? `, ${dato(siste.dato)}` : ''}{g.liste.length > 1 ? ` · ${g.liste.length - 1} tidligere hendelse${g.liste.length === 2 ? '' : 'r'} i saken` : ''}</span></dd></div>
+        <div><dt>Status</dt><dd>{siste.stortingsstatus?.tekst || siste.politiskStatus || TYPENAVN[siste.type] || siste.type}{siste.analysert ? '' : <span className="dempet"> · ikke analysert</span>}</dd></div>
+        {viktigst.betydning && <div><dt>Betydning</dt><dd>{viktigst.betydning}</dd></div>}
+        <div><dt>Berørte</dt><dd>{sektorer.length ? sektorer.join(', ') : <span className="dempet">Ingen sektor identifisert</span>}{berorte ? ` · ${berorte} virksomheter med begrunnet eksponering` : ''}</dd></div>
+        <div><dt>Neste milepæl</dt><dd>{milepael ? milepaelTekst(milepael) : <span className="dempet">Ikke oppgitt i kildene</span>}</dd></div>
+      </dl>
     </div>
   );
 }

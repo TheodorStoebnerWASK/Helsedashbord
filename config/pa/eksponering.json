@@ -262,7 +262,11 @@
         "Nye metoder",
         "blåresept*",
         "trinnprismodellen",
-        "refusjon*",
+        "refusjonsvedtak*",
+        "refusjonsliste*",
+        "forhåndsgodkjent refusjon",
+        "individuell refusjon",
+        "legemiddelrefusjon*",
         "metodevurdering*",
         "prisregulering av legemidler"
       ],
@@ -329,8 +333,12 @@
         "fritt behandlingsvalg",
         "fritt sykehusvalg",
         "avtalespesialist*",
-        "takst*",
-        "egenandel*"
+        "takstsystem*",
+        "normaltariff*",
+        "refusjonstakst*",
+        "takstforskrift*",
+        "egenandelstak*",
+        "egenandeler for helse*"
       ],
       "begreper": [
         "private helsetjeneste*",
@@ -739,7 +747,9 @@
         "ekomloven"
       ],
       "ordninger": [
-        "elavgift*",
+        "elavgift for datasent*",
+        "elavgiftssats for datasent*",
+        "elavgiften for datasent*",
         "registreringsplikt for datasentre"
       ],
       "begreper": [],
@@ -1065,7 +1075,8 @@
       ],
       "ordninger": [
         "CO2-kompensasjon*",
-        "kvotesystem*",
+        "klimakvote*",
+        "kvotesystemet for klimagass*",
         "CBAM",
         "karbongrensejustering*"
       ],
@@ -1088,7 +1099,8 @@
       "ordninger": [
         "REACH",
         "CO2-kompensasjon*",
-        "kvotesystem*",
+        "klimakvote*",
+        "kvotesystemet for klimagass*",
         "CBAM"
       ],
       "begreper": [

@@ -59,15 +59,19 @@ function Rapporter({ r }: { r: RTilstand }) {
               <h3>{ARTNAVN[art]}: {art === 'ukentlig' ? `${dato(rap.periode.fra)}–${dato(rap.periode.til)}` : dato(rap.periode.til)}</h3>
               <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.sektor && r.hovedsektorer.find((x) => x.id === f.sektor)?.navn, f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. Utdrag er ordrette fra kildene; vurderingene er radarens og må kontrolleres.</p>
             </header>
-            <RapportDel tittel={art === 'umiddelbar' ? 'Signaler med høy prioritet og konkret selskapskobling' : 'Viktigste nye signaler'} liste={rap.viktigste} />
+            <RapportDel tittel={art === 'umiddelbar' ? 'Signaler med høy prioritet og konkret selskapskobling' : art === 'ukentlig' ? '1. De viktigste utviklingstrekkene' : 'Viktigste nye signaler'} liste={rap.viktigste} />
             {art === 'daglig' && Object.keys(rap.perOmrade).length > 0 && (
               <section><h4>Per område</h4>{Object.entries(rap.perOmrade).map(([o, l]) => <p key={o} className="liten-tekst"><b>{o}:</b> {l.map((s) => s.tittel).join(' · ')}</p>)}</section>
             )}
             {art !== 'umiddelbar' && <>
-              <section><h4>Nye salgsmuligheter</h4>{rap.muligheter.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.muligheter.map((m) => <li key={m.id}><b>{m.navn}</b> ({m.niva}): {m.signal?.tittel} <span className="dempet liten-tekst">· {m.grunn[0]}{m.tilstand?.ansvarlig ? ` · ansvarlig ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul>}</section>
-              <section><h4>Oppdateringer for eksisterende kunder</h4>{rap.kunder.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.kunder.map((k) => <li key={k.id}><b>{k.navn}</b>{k.ansvarlig ? ` (${k.ansvarlig})` : ''}: {k.signal?.tittel} <span className="dempet liten-tekst">· {k.grunn[0]}</span></li>)}</ul>}</section>
-              <section><h4>Kommende milepæler (60 dager)</h4>{rap.milepaler.length === 0 ? <p className="tomt">Ingen dokumenterte milepæler.</p> : <ul className="rd-enkel">{rap.milepaler.map((s) => <li key={s.id}><b>{dato(s.milepael?.dato)}</b>: {s.tittel} <span className="dempet liten-tekst">· {milepaelTekst(s.milepael)} · {s.dokTittel}</span></li>)}</ul>}</section>
-              <section><h4>Kjente saker som er ført videre</h4>{rap.videreført.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.videreført.map((s) => <li key={s.id}>{s.tittel} <span className="dempet liten-tekst">· {s.dokTittel}</span></li>)}</ul>}</section>
+              <section><h4>{art === 'ukentlig' ? '2. Salgsmuligheter (høyst ti)' : 'Nye salgsmuligheter'}</h4>{rap.muligheter.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.muligheter.map((m) => <li key={m.id}><b>{m.navn}</b> ({m.niva === 'dokumentert' ? 'nevnt i kilden' : 'begrunnet eksponering'}): {m.signal?.tittel} <span className="dempet liten-tekst">· {m.grunn[0]}{m.analysert ? '' : ' · til vurdering, ikke analysert'}{m.tilstand?.ansvarlig ? ` · ansvarlig ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul>}</section>
+              <section><h4>{art === 'ukentlig' ? '3. ' : ''}Oppdateringer for eksisterende kunder</h4>{rap.kunder.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.kunder.map((k) => <li key={k.id}><b>{k.navn}</b>{k.ansvarlig ? ` (${k.ansvarlig})` : ''}: {k.signal?.tittel} <span className="dempet liten-tekst">· {k.grunn[0]}</span></li>)}</ul>}</section>
+              <section><h4>{art === 'ukentlig' ? '4. ' : ''}Kommende milepæler (60 dager)</h4>{rap.milepaler.length === 0 ? <p className="tomt">Ingen dokumenterte milepæler.</p> : <ul className="rd-enkel">{rap.milepaler.map((s) => <li key={s.id}><b>{dato(s.milepael?.dato)}</b>: {s.tittel} <span className="dempet liten-tekst">· {milepaelTekst(s.milepael)} · {s.dokTittel}</span></li>)}</ul>}</section>
+              {art === 'ukentlig' ? (
+                <section><h4>5. Tidlige signaler</h4>{rap.tidlige.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.tidlige.map((s) => <li key={s.id}>{s.tittel} <span className="dempet liten-tekst">· {s.aktor} · {s.dokTittel}{s.milepael ? ` · ${milepaelTekst(s.milepael)}` : ''}</span></li>)}</ul>}</section>
+              ) : (
+                <section><h4>Kjente saker som er ført videre</h4>{rap.videreført.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.videreført.map((s) => <li key={s.id}>{s.tittel} <span className="dempet liten-tekst">· {s.dokTittel}</span></li>)}</ul>}</section>
+              )}
             </>}
           </article>
         )}
@@ -79,7 +83,7 @@ function Rapporter({ r }: { r: RTilstand }) {
             <button className="knapp knapp--stille" onClick={registrer}>Registrer levert</button>
             {melding && <p className="liten-tekst">{melding}</p>}
             {levert.length > 0 && <p className="dempet liten-tekst">Allerede levert for perioden: {levert.map((l) => `${l.mottakere.map((m) => navnPaa(r, m)).join(', ')} (${dato(l.laget)}, av ${navnPaa(r, l.av)})`).join('; ')}</p>}
-            <details className="liten-tekst"><summary>Utsendelseslogg ({d?.logg.length || 0})</summary>
+            <details className="liten-tekst"><summary>Leveringslogg ({d?.logg.length || 0}, registrert i dashbordet; ingen e-post er sendt)</summary>
               <ul className="rd-enkel">{(d?.logg || []).map((l, i) => <li key={i}>{dato(l.laget)}: {ARTNAVN[l.art as Art] || l.art} {l.periode} til {l.mottakere.map((m) => navnPaa(r, m)).join(', ')} <span className="dempet">(av {navnPaa(r, l.av)}, {l.antall} signaler)</span></li>)}</ul>
             </details>
           </div>

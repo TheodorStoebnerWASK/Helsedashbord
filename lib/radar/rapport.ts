@@ -30,7 +30,10 @@ export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktue
   // tidskritisk frist og begrunnet selskapseksponering: uanalyserte råtreff og svake koblinger sendes aldri ut.
   const terskel = art === 'daglig' ? 40 : 35;
   const viktigste = iPerioden.filter((s) => { const a = analyseFor(s); return a.niva === 'kommersiell' && (art === 'umiddelbar' ? a.kategori === 'raskt' && a.tidskritisk && a.begrunnede > 0 : a.vekt >= terskel); })
-    .sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt).slice(0, art === 'ukentlig' ? 10 : art === 'daglig' ? 15 : 8);
+    .sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt)
+    // Én rad per politisk prosess: samme sak i flere dokumenter er ett utviklingstrekk
+    .filter(((sett) => (s: Signal) => { const k = s.ki ? s.id : (kortSignal(s).prosess || s.dok); if (sett.has(k)) return false; sett.add(k); return true; })(new Set<string>()))
+    .slice(0, art === 'ukentlig' ? 5 : art === 'daglig' ? 15 : 8);
   const perId = new Map(data.aktuelle.map((s) => [s.id, s]));
   const iPer = new Set(iPerioden.map((s) => s.id));
   const muligeAlle = muligheter(iPerioden, data.koblinger, radar).filter((m) => iPer.has(m.signal) && radar.muligheter[m.id]?.status !== 'avvist');
@@ -38,10 +41,14 @@ export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktue
     if (!radgiver) return true;
     const t = radar.muligheter[m.id];
     return t?.ansvarlig === radgiver.id || finnTeam(m.ansvarligKunde)?.id === radgiver.id;
-  }).slice(0, 25).map((m) => ({ ...m, signal: kort(perId.get(m.signal)!), tilstand: radar.muligheter[m.id] }));
+  })
+    // Ett selskap nevnes bare én gang (med den viktigste saken), og ukesrapporten har høyst ti muligheter
+    .filter(((sett) => (m: { orgnr: string }) => { if (sett.has(m.orgnr)) return false; sett.add(m.orgnr); return true; })(new Set<string>()))
+    .slice(0, art === 'ukentlig' ? 10 : 25).map((m) => ({ ...m, signal: kort(perId.get(m.signal)!), tilstand: radar.muligheter[m.id], analysert: !!perId.get(m.signal)?.ki || !!radar.muligheter[m.id]?.ki }));
   const kunder = medKunder ? kundeoppfolging(iPerioden, data.koblinger, radar)
     .filter((k) => (!radgiver || finnTeam(k.ansvarlig)?.id === radgiver.id) && (!filter.team || k.sektorer.includes(filter.team)))
-    .slice(0, 30).map((k) => ({ ...k, signal: kort(perId.get(k.signal)!) })) : [];
+    .filter(((sett) => (k: { orgnr: string }) => { if (sett.has(k.orgnr)) return false; sett.add(k.orgnr); return true; })(new Set<string>()))
+    .slice(0, art === 'ukentlig' ? 15 : 30).map((k) => ({ ...k, signal: kort(perId.get(k.signal)!) })) : [];
   const idag = dag(new Date()), om60 = dag(new Date(Date.now() + 60 * 864e5));
   const milepaler = data.aktuelle.filter((s) => s.milepael?.dato && s.milepael.dato >= idag && s.milepael.dato <= om60 && passer(s) && analyseFor(s).niva === 'kommersiell' && radar.vurderinger[s.id]?.status !== 'irrelevant')
     .sort((a, b) => a.milepael!.dato!.localeCompare(b.milepael!.dato!));
@@ -50,9 +57,15 @@ export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktue
   const milepælListe = milepaler.filter((s) => { const n = `${s.dok}|${s.milepael!.dato}`; if (settM.has(n)) return false; settM.add(n); return true; }).slice(0, 15).map(kort);
   // Kjente intensjoner som er ført videre i nye dokumenter (bevegelse i saker vi kjenner)
   const videreført = iPerioden.filter((s) => s.gjentakelse?.art === 'videreført' && analyseFor(s).niva === 'kommersiell').slice(0, 10).map(kort);
+  // Tidlige signaler: intensjoner, bestilte utredninger og anbefalinger som ikke allerede er blant utviklingstrekkene
+  const vist = new Set(viktigste.map((s) => s.id));
+  const settT = new Set<string>();
+  const tidlige = iPerioden.filter((s) => !vist.has(s.id) && ['intensjon', 'utredning', 'anbefaling', 'tidlig'].includes(s.ki?.type || s.type) && analyseFor(s).niva !== 'ratreff' && !s.avvist && !s.negert)
+    .sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt)
+    .filter((s) => { const k = kortSignal(s).prosess || s.dok; if (settT.has(k)) return false; settT.add(k); return true; }).slice(0, 5).map(kort);
   // Daglig: gruppert per hovedsektor
   const perOmrade: Record<string, KortSignal[]> = {};
   if (art === 'daglig') for (const s of viktigste) for (const b of (hovedsektorerFor(s).length ? hovedsektorerFor(s) : ['annet'])) (perOmrade[HOVEDNAVN[b] || 'Øvrige'] ||= []).push(kort(s));
-  return { art, periode: p, filter, laget: new Date().toISOString(), antallSignaler: iPerioden.length, viktigste: viktigste.map(kort), muligheter: nyeMuligheter, kunder, milepaler: milepælListe.map(({ selskaper: _s, ...x }) => x), videreført: videreført.map(({ selskaper: _s, ...x }) => x), perOmrade };
+  return { art, periode: p, filter, laget: new Date().toISOString(), antallSignaler: iPerioden.length, viktigste: viktigste.map(kort), muligheter: nyeMuligheter, kunder, milepaler: milepælListe.map(({ selskaper: _s, ...x }) => x), videreført: videreført.map(({ selskaper: _s, ...x }) => x), tidlige: tidlige.map(({ selskaper: _s, ...x }) => x), perOmrade };
 }
 export type Rapport = ReturnType<typeof lagRapport>;

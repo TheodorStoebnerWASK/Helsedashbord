@@ -24,14 +24,16 @@ export function PaSammendrag() {
     const depNye = el.filter((e) => e.type === 'regjering' && e.dokType === 'Høring' && dagerSiden(e.dato) <= 30 && dagerSiden(e.dato) >= -1);
     return { nye7, store30, horinger, tilBeh, depNye };
   }, [el, data]);
+  const radar = useRadarTall();
 
   return (
     <div className="pa-forside">
       <div className="stats">
         <Stat tall={tall.nye7.length} etikett="nye politiske saker" hint="siste 7 dager" onClick={() => paGaTil('oversikt/endringer', { periode: '7', store: false })} />
-        <Stat tall={tall.store30.length} etikett="store endringer" hint="siste 30 dager" onClick={() => paGaTil('oversikt/endringer', { periode: '30', store: true })} />
         <Stat tall={tall.horinger.length} etikett="åpne høringer" hint={tall.depNye.length ? `med kjent frist, ${tall.depNye.length} til uten oppgitt frist` : 'med kjent frist'} onClick={() => paGaTil('oversikt/kalender', { type: 'frist' })} />
-        <Stat tall={tall.tilBeh.length} etikett="saker til behandling" hint="på Stortinget" onClick={() => paGaTil('stortinget/saker', { status: 'Til behandling' })} />
+        {radar && radar.signaler > 0 && <Stat tall={radar.signaler} etikett="relevante politiske signaler" hint={radar.analyserte ? `siste 14 dager, ${radar.analyserte} analysert` : 'siste 14 dager, regelbasert'} onClick={() => tilRadar('ovsignaler', {})} />}
+        {radar && radar.kandidater > 0 && <Stat tall={radar.kandidater} etikett="salgskandidater til vurdering" hint="analysert, ikke behandlet" onClick={() => tilRadar('ovmuligheter', {})} />}
+        {(!radar || !radar.kandidater) && <Stat tall={tall.tilBeh.length} etikett="saker til behandling" hint="på Stortinget" onClick={() => paGaTil('stortinget/saker', { status: 'Til behandling' })} />}
       </div>
 
       <div className="rutenett-2 pa-bilde">
@@ -249,7 +251,7 @@ function Milepaler() {
 }
 
 // ---------- Fra Overvåking ----------
-type RadarKort = { id: string; tittel: string; niva?: string; kategori: string; vekt: number; prosess?: string; dok: string; dato?: string; funnet: string; avsender: string; begrunnede?: number; tidskritisk?: boolean };
+type RadarKort = { id: string; tittel: string; niva?: string; analysert?: boolean; hist?: unknown; budsjett?: unknown; avvist?: boolean; negert?: boolean; kategori: string; vekt: number; prosess?: string; dok: string; dato?: string; funnet: string; avsender: string; begrunnede?: number; tidskritisk?: boolean };
 function OvervakingFunn() {
   const { r, feil: rf } = useRadar();
   const d = (r?.signaler as unknown as RadarKort[] | undefined) || null;
@@ -259,24 +261,41 @@ function OvervakingFunn() {
     const grense = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
     const R: Record<string, number> = { raskt: 0, venter: 1, oppfolging: 2, folg: 3 };
     const sett = new Set<string>();
-    return d.filter((s) => s.niva === 'kommersiell' && (s.dato?.slice(0, 10) || s.funnet) >= grense)
-      .sort((a, b) => (R[a.kategori] ?? 9) - (R[b.kategori] ?? 9) || b.vekt - a.vekt)
-      .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; }).slice(0, 5);
+    return d.filter((s) => s.niva === 'kommersiell' && !s.hist && !s.budsjett && !s.avvist && !s.negert && (s.dato?.slice(0, 10) || s.funnet) >= grense)
+      .sort((a, b) => Number(!!b.analysert) - Number(!!a.analysert) || (R[a.kategori] ?? 9) - (R[b.kategori] ?? 9) || b.vekt - a.vekt)
+      .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; }).slice(0, 3);
   }, [d]);
   const dato = (s?: string) => (s ? new Date(s).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : '');
   return (
-    <Seksjon tittel="Nye funn fra Overvåking" hoyre={<a className="lenkeknapp" href="#overvak/ovsammendrag">Overvåking</a>}>
+    <Seksjon tittel="Viktigste funn fra Overvåking" hoyre={<a className="lenkeknapp" href="#overvak/ovsammendrag">Overvåking</a>}>
       {feil ? <p className="tomt">{feil}</p> : !d ? <p className="tomt"><span className="spinner" /> Henter …</p> : funn.length === 0 ? <p className="tomt">Ingen nye kommersielt relevante signaler siste to uker.</p> : (
         <ul className="pa-funn">
           {funn.map((s) => (
             <li key={s.id}>
               <span className="pa-dato">{dato(s.dato || s.funnet)}</span>
               <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilRadar('ovsignaler', { id: s.id })}>{s.tittel}</button>
-                <span className="dempet liten-tekst pa-funn-meta">{s.avsender}{s.begrunnede ? ` · ${s.begrunnede} berørte virksomheter` : ''}</span></span>
+                <span className="dempet liten-tekst pa-funn-meta">{s.avsender}{s.begrunnede ? ` · ${s.begrunnede} berørte virksomheter` : ''}{s.analysert ? '' : ' · til vurdering, ikke analysert'}</span></span>
             </li>
           ))}
         </ul>
       )}
     </Seksjon>
   );
+}
+
+/** Tall fra Overvåking til nøkkeltallene. Bare signaler som har passert kontekstkontrollene (ikke historiske referanser,
+ *  budsjettlinjer, avviste eller nektende forslag), én per prosess. Salgskandidater telles bare når de er analysert. */
+function useRadarTall() {
+  const { r } = useRadar();
+  return useMemo(() => {
+    if (!r) return null;
+    const d = r.signaler as unknown as RadarKort[];
+    const grense = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const sett = new Set<string>();
+    const sig = d.filter((s) => s.niva === 'kommersiell' && !s.hist && !s.budsjett && !s.avvist && !s.negert && (s.dato?.slice(0, 10) || s.funnet) >= grense)
+      .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; });
+    const analysert = new Set(d.filter((s) => s.analysert).map((s) => s.id));
+    const kandidater = new Set(r.muligheter.filter((m) => (!m.tilstand || m.tilstand.status === 'ny') && (analysert.has(m.signal) || m.tilstand?.ki)).map((m) => m.orgnr)).size;
+    return { signaler: sig.length, analyserte: sig.filter((s) => s.analysert).length, kandidater };
+  }, [r]);
 }

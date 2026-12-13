@@ -20,6 +20,10 @@ Regler:
 - Skill nye signaler fra historiske referanser (omtale av eldre forslag, vedtak eller dokumenter i et nytt dokument).
 - Er det ingen konkret kommersiell konsekvens, sett kommersiell til «ingen» eller «lav». Bransjetilhørighet alene er ikke en konsekvens.
 - Tittelen skal beskrive den konkrete endringen (f.eks. «Forslag om redusert gebyr ved begjæring om tvangssalg»), ikke gjengi setningen.
+- Les sammenhengen: avsnittet rundt, kapittelet og dokumentets formål. Nøkkelordet som ga treffet er bare et søk, ikke en konklusjon.
+- «Vi anbefaler ikke å utvide …» er ingen anbefaling om utvidelse. En setning som refererer en bevilgning eller et eksisterende tiltak er ikke et nytt signal.
+- Skill mellom opposisjonsforslag (mindretall eller representantforslag), flertallsmerknad, samlet komité, komiteens tilråding og vedtatt anmodningsvedtak.
+- En virksomhet som bare omtales (for eksempel i en revisjonsrapport) er ikke berørt av en endring.
 - Skriv kort og konkret på norsk bokmål. Ingen lange tankestreker.
 
 For hvert utdrag besvarer du: 1) hva er faktisk nytt, 2) hva vurderes, foreslås eller besluttes endret, 3) hvem står bak,
@@ -46,15 +50,17 @@ export async function kiAnalyse(signaler, dokumenter, { budsjettKjoring = 0.5, b
     bransjer: z.array(z.string()), vurdering: z.string(),
     kommersiell: z.enum(['ingen', 'lav', 'middels', 'høy']), historiskReferanse: z.boolean(), rammevilkar: z.string(),
     berorer: z.array(z.string()), hvordan: z.string(), avhengigheter: z.array(z.string()), behov: z.string(), milepael: z.string(),
+    forslagsstiller: z.string(), status: z.enum(['intensjon', 'bestilt utredning', 'faglig anbefaling', 'formelt forslag', 'opposisjonsforslag', 'flertallsmerknad', 'komiteens tilråding', 'vedtak', 'ingen endring']),
   })) });
 
   // Trinn 1: rimelig gjennomgang i bunker
   // Bare potensielt relevante politiske signaler: ikke nektende setninger, gjentakelser eller treff uten kommersiell dimensjon
-  const kandidater = signaler.filter((s) => !s.ki && !(s.negert && !s.avvist) && s.gjentakelse?.art !== 'gjentatt' && s.dimensjoner?.length && s.type !== 'innspill')
+  // Kostnadseffektiv forhåndsfiltrering: nektende og avviste setninger, gjentakelser og treff uten kommersiell dimensjon sendes ikke
+  const kandidater = signaler.filter((s) => !s.ki && !s.negert && !s.avvist && s.gjentakelse?.art !== 'gjentatt' && s.dimensjoner?.length && s.type !== 'innspill')
     .sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, maksBillig);
   for (let i = 0; i < kandidater.length && status.kostnad < tak; i += 15) {
     const del = kandidater.slice(i, i + 15);
-    const input = del.map((s) => { const d = dokumenter[s.dok] || {}; return { id: s.id, dokument: `${d.dokType || ''}: ${d.tittel || ''}`, avsender: d.avsender, dato: (d.dato || '').slice(0, 10), utdrag: s.utdrag, kontekst: s.kontekst || '' }; });
+    const input = del.map((s) => { const d = dokumenter[s.dok] || {}; return { id: s.id, dokument: `${d.dokType || ''}: ${d.tittel || ''}`, formaal: d.ingress || '', avsender: d.avsender, dato: (d.dato || '').slice(0, 10), kapittel: s.sted?.kapittel || '', side: s.sted?.side, regelmotorensType: s.type, utdrag: s.utdrag, kontekst: s.kontekst || '' }; });
     try {
       const svar = await client.beta.messages.parse({
         model: BILLIG, max_tokens: 16000,
@@ -68,7 +74,8 @@ export async function kiAnalyse(signaler, dokumenter, { budsjettKjoring = 0.5, b
         const s = del.find((x) => x.id === r.id); if (!s) continue;
         s.ki = { modell: svar.model, dato: new Date().toISOString().slice(0, 10), signal: r.signal, tittel: r.tittel.slice(0, 140), hvaEndres: r.hvaEndres.slice(0, 400), dagens: r.dagens.slice(0, 400) || undefined, nytt: r.nytt.slice(0, 400) || undefined, type: r.type, negert: r.negert, avvist: r.avvist, forbehold: r.forbehold.slice(0, 4), konsekvenser: r.konsekvenser.slice(0, 5), bransjer: r.bransjer.slice(0, 5), vurdering: r.vurdering.slice(0, 500),
           kommersiell: r.kommersiell, historiskReferanse: r.historiskReferanse || undefined, rammevilkar: r.rammevilkar.slice(0, 300) || undefined, berorer: r.berorer.slice(0, 6), hvordan: r.hvordan.slice(0, 500) || undefined,
-          avhengigheter: r.avhengigheter.slice(0, 6), behov: r.behov.slice(0, 400) || undefined, milepael: r.milepael.slice(0, 200) || undefined };
+          avhengigheter: r.avhengigheter.slice(0, 6), behov: r.behov.slice(0, 400) || undefined, milepael: r.milepael.slice(0, 200) || undefined,
+          forslagsstiller: r.forslagsstiller.slice(0, 160) || undefined, status: r.status };
         status.billig++;
       }
     } catch (e) {

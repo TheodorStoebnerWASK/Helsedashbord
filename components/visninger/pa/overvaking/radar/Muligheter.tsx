@@ -32,6 +32,7 @@ function Muligheter({ r }: { r: RTilstand }) {
   const [niva, setNiva] = useHusk('overvaking/radar/Muligheter:niva', '');
   const [sektorValg, setSektorValg] = useHusk('overvaking/radar/Muligheter:sektorValg', '');
   const [antall, setAntall] = useState(20);
+  const [visning, setVisning] = useHusk<'selskap' | 'sak'>('overvaking/radar/Muligheter:visning', 'selskap');
   const [fokus, setFokus] = useState<string | null>(null);
   useEffect(() => { if (start?.id) { setFokus(start.id); setStatus('alle'); } if (start?.sektor) setSektorValg(start.sektor); }, [start]);
   const perId = new Map(r.signaler.map((s) => [s.id, s]));
@@ -53,11 +54,12 @@ function Muligheter({ r }: { r: RTilstand }) {
           <select value={ansvarlig} onChange={(e) => setAnsvarlig(e.target.value)} aria-label="Ansvarlig rådgiver"><option value="">Alle rådgivere</option><option value="uten">Uten ansvarlig</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
           <select value={niva} onChange={(e) => setNiva(e.target.value)} aria-label="Kobling"><option value="">Alle koblinger</option><option value="dokumentert">Nevnt i kilden</option><option value="sannsynlig">Konkret eksponering</option><option value="mulig">Lagt til manuelt</option></select>
         </div>
+        <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'selskap', navn: 'Per selskap' }, { id: 'sak', navn: 'Per politisk sak' }]} />
         <p className="dempet liten-tekst">Kandidater lages automatisk når et nytt signal fra myndighetene har en dokumentert eller sannsynlig kobling til et selskap som ikke er kunde. Historiske referanser, budsjettlinjer og bransjetreff alene gir ikke kandidater. En kandidat er ikke vurdert før en rådgiver har gjort det. Systemet kontakter ingen.</p>
-        {kort.length === 0 ? <p className="tomt">Ingen salgsmuligheter med disse valgene.</p> : (
+        {visning === 'sak' ? <PerSak liste={r.muligheter.filter(passer)} r={r} perId={perId} vis={(id) => { setFokus(id); setVisning('selskap'); }} /> : kort.length === 0 ? <p className="tomt">Ingen salgsmuligheter med disse valgene.</p> : (
           <ol className="salgskort">{kort.slice(0, antall).map((k, i) => <Salgskort key={k.orgnr} nr={i + 1} liste={k.liste} r={r} perId={perId} />)}</ol>
         )}
-        {antall < kort.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 20)}>Vis flere selskaper ({kort.length - antall} til)</button>}
+        {visning === 'selskap' && antall < kort.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 20)}>Vis flere selskaper ({kort.length - antall} til)</button>}
       </Seksjon>
     </div>
   );
@@ -89,7 +91,7 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
           <a className="navnlenke" href={`#pamarked/pprofil/${m.orgnr}`}><b>{m.navn}</b></a>
           <span className="salgskort-meta">
             {sektorer.length > 0 && <span>{sektorer.join(', ')}</span>}
-            <span className={`rd-status rd-status-${t?.status || 'ny'}`}>{ki && !vurdert ? 'Kandidat, KI-vurdert' : MULIGHETNAVN[t?.status || 'ny']}</span>
+            <span className={`rd-status rd-status-${t?.status || 'ny'}`}>{vurdert ? MULIGHETNAVN[t!.status] : ki || s?.analysert ? 'Kandidat, KI-vurdert' : 'Til vurdering, ikke analysert'}</span>
             {m.ansvarligKunde ? <span>Kunderelasjon: {m.ansvarligKunde}</span> : <span className="dempet">Ingen kunderelasjon</span>}
             <span>Ansvarlig: {t?.ansvarlig ? navnPaa(r, t.ansvarlig) : <span className="dempet">ikke tildelt</span>}</span>
           </span>
@@ -101,6 +103,7 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
         <div><dt>Hvorfor relevant</dt><dd>{ki?.hvorfor || m.grunn.join('; ')}{ki?.avhengighet ? <><br /><span className="dempet">Kommersiell avhengighet: {ki.avhengighet}</span></> : null}</dd></div>
         <div><dt>Mulig rådgivningsbehov</dt><dd>{t?.behov || ki?.behov || s?.radgivningsbehov || <span className="dempet">Ikke vurdert ennå</span>}</dd></div>
         <div><dt>Neste milepæl</dt><dd>{ki?.milepael || (s?.milepael ? milepaelTekst(s.milepael) : <span className="dempet">Ikke oppgitt i kilden</span>)}</dd></div>
+        <div><dt>Anbefalt neste steg</dt><dd>{nesteSteg(m, s)}</dd></div>
         <div><dt>Kildegrunnlag</dt><dd>{s ? <>{s.dokUrl ? <a href={s.dokUrl} target="_blank" rel="noreferrer">{s.dokTittel}</a> : s.dokTittel}{sted(s) ? `, ${sted(s)}` : ''} · <TypeMerke type={s.type} /> · {m.niva === 'dokumentert' ? 'selskapet er nevnt i kilden' : m.niva === 'sannsynlig' ? 'begrunnet eksponering i selskapsprofilen' : 'lagt til manuelt'}{m.flere?.length ? <span className="dempet"> · samme prosess i {m.flere.length} andre dokument{m.flere.length === 1 ? '' : 'er'}</span> : null}</> : m.signal}</dd></div>
       </dl>
       {ki && (
@@ -315,12 +318,15 @@ function Profiler({ r }: { r: RTilstand }) {
 }
 
 const FELT: { id: keyof Profil; navn: string; liste?: boolean; hjelp: string }[] = [
+  { id: 'ansvarlig', navn: 'Ansvarlig rådgiver', hjelp: '' },
+  { id: 'kundeteam', navn: 'Kundeteam', hjelp: '' },
   { id: 'produkter', navn: 'Produkter og tjenester', hjelp: 'Hva selskapet selger' },
   { id: 'forretningsmodell', navn: 'Forretningsmodell', hjelp: 'Hvordan selskapet tjener penger, viktige kunder (f.eks. offentlige innkjøp)' },
   { id: 'markeder', navn: 'Markeder', hjelp: 'Geografiske markeder og segmenter' },
   { id: 'regulatorisk', navn: 'Regulatoriske avhengigheter', hjelp: 'Fritekst: hva selskapet er avhengig av' },
   { id: 'lover', navn: 'Lover og forskrifter', liste: true, hjelp: 'Én per linje, f.eks. gjeldsinformasjonsloven' },
   { id: 'ordninger', navn: 'Støtte- og finansieringsordninger', liste: true, hjelp: 'F.eks. prisutjevningsordningen for melk' },
+  { id: 'prosesser', navn: 'Regulatoriske prosesser', liste: true, hjelp: 'Prosesser selskapet berøres av, f.eks. «revisjon av akvakulturforskriften»' },
   { id: 'konsesjoner', navn: 'Konsesjoner og tillatelser', liste: true, hjelp: 'F.eks. akvakulturtillatelse' },
   { id: 'myndigheter', navn: 'Tilsyn og myndigheter', liste: true, hjelp: 'F.eks. Finanstilsynet, Mattilsynet' },
   { id: 'begreper', navn: 'Overvåkingsbegreper', liste: true, hjelp: 'Ord som skal gi treff, f.eks. «gjeldsopplysning»' },
@@ -355,7 +361,12 @@ function ProfilDetalj({ orgnr, r }: { orgnr: string; r: RTilstand }) {
       </dl>
       {r.meg ? (
         <>
-          <div className="rd-profilfelt">{FELT.map((f) => (
+          {p?.ansvarlig && p.ansvarlig !== r.meg && <p className="dempet liten-tekst">Profilen eies av {navnPaa(r, p.ansvarlig)}. Bare ansvarlig rådgiver kan endre den.</p>}
+          <div className="rd-profilfelt">{FELT.map((f) => f.id === 'ansvarlig' ? (
+            <label key={f.id}><span className="eyebrow">{f.navn}</span><select value={felt.ansvarlig || ''} onChange={(e) => setFelt({ ...felt, ansvarlig: e.target.value })}><option value="">Ingen</option>{r.radgivere.map((x) => <option key={x.id} value={x.id}>{x.fullt}</option>)}</select></label>
+          ) : f.id === 'kundeteam' ? (
+            <label key={f.id}><span className="eyebrow">{f.navn}</span><select value={felt.kundeteam || ''} onChange={(e) => setFelt({ ...felt, kundeteam: e.target.value })}><option value="">Ingen</option><option value="helse">WA Helse</option><option value="maritim">WA Maritim</option><option value="kritisk">WA Kritisk infrastruktur</option><option value="pa">WA Public Affairs</option></select></label>
+          ) : (
             <label key={f.id}><span className="eyebrow">{f.navn}</span><textarea rows={f.liste ? 2 : 2} value={felt[f.id] || ''} onChange={(e) => setFelt({ ...felt, [f.id]: e.target.value })} placeholder={f.hjelp} /></label>
           ))}</div>
           <div className="ov-knapper">
@@ -371,5 +382,54 @@ function ProfilDetalj({ orgnr, r }: { orgnr: string; r: RTilstand }) {
         <ul className="rd-enkel">{d.signaler.map((x) => <li key={x.id}><KategoriMerke k={x.kategori} /> <TypeMerke type={x.type} /> {x.tittel} <span className="dempet liten-tekst">· {x.kobling?.grunn[0]}</span></li>)}</ul>
       )}
     </div>
+  );
+}
+
+/** Anbefalt neste steg ut fra hvor saken står og hvor godt grunnlaget er. Bare et forslag; ingen kontakt tas automatisk. */
+function nesteSteg(m: RMulighet, s?: RSignal): string {
+  const t = m.tilstand;
+  if (t?.status === 'overfort') return `Følg opp i salgsoppfølgingen${t.overfortTil ? ` (${t.overfortTil})` : ''}.`;
+  if (t?.status === 'avvist') return 'Ingen. Muligheten er avvist.';
+  if (!s) return 'Åpne kilden og vurder om selskapet faktisk berøres.';
+  if (!s.analysert && !t?.ki) return 'Les kildeutdraget og bekreft at selskapet faktisk berøres før videre arbeid. Funnet er ikke analysert.';
+  if (s.avvist || s.negert) return 'Kontroller kilden: teksten kan være nektende eller forslaget avvist.';
+  const frist = s.milepael?.dato && !s.milepael.omtrentlig ? ` før ${dato(s.milepael.dato)}` : '';
+  switch (s.type) {
+    case 'horing': return `Vurder å tilby bistand med høringssvar${frist}.`;
+    case 'forslag': case 'komitemerknad': return `Vurder om selskapet bør gi innspill til komiteen${frist}.`;
+    case 'opposisjon': return s.stortingsstatus ? `Sjekk status (${s.stortingsstatus.tekst.toLowerCase()}) før selskapet kontaktes.` : 'Følg om forslaget får flertall før selskapet kontaktes.';
+    case 'utredning': case 'intensjon': case 'anbefaling': return 'Tidlig fase: vurder å orientere selskapet og tilby innspill mens premissene legges.';
+    case 'vedtatt': return 'Vurder om selskapet trenger hjelp med tilpasning eller forskriftsarbeid som gjenstår.';
+    default: return 'Tildel en rådgiver som vurderer relevansen.';
+  }
+}
+
+/** Muligheter gruppert per politisk sak: én sak, mange selskaper */
+function PerSak({ liste, r, perId, vis }: { liste: RMulighet[]; r: RTilstand; perId: Map<string, RSignal>; vis: (id: string) => void }) {
+  const [antall, setAntall] = useState(15);
+  const saker = new Map<string, { s?: RSignal; liste: RMulighet[] }>();
+  for (const m of liste) {
+    const s = perId.get(m.signal);
+    const n = s?.prosess || s?.dok || m.signal;
+    const x = saker.get(n) || { s, liste: [] };
+    x.liste.push(m); saker.set(n, x);
+  }
+  const sortert = [...saker.entries()].sort((a, b) => (RANG[a[1].s?.kategori || 'folg'] - RANG[b[1].s?.kategori || 'folg']) || b[1].liste.length - a[1].liste.length);
+  if (!sortert.length) return <p className="tomt">Ingen salgsmuligheter med disse valgene.</p>;
+  return (
+    <>
+      <ol className="salgskort">{sortert.slice(0, antall).map(([n, { s, liste: l }]) => (
+        <li key={n} className="salgskort-kort">
+          <div className="salgskort-hode"><div className="salgskort-navn"><b>{s?.prosess || s?.tittel || n}</b><span className="salgskort-meta">{s && <TypeMerke type={s.type} />}{s?.aktor && <span>{s.aktor}</span>}<span>{l.length} selskap{l.length === 1 ? '' : 'er'}</span>{s && !s.analysert && <span className="dempet">Ikke analysert</span>}</span></div>{s && <KategoriMerke k={s.kategori} tidskritisk={s.tidskritisk} />}</div>
+          <dl className="salgskort-punkter">
+            <div><dt>Hva har skjedd</dt><dd>{s?.endring || s?.tittel}{s && <span className="dempet"> · {s.avsender}{s.dato ? `, ${dato(s.dato)}` : ''}</span>}</dd></div>
+            {s?.stortingsstatus && <div><dt>Status i Stortinget</dt><dd>{s.stortingsstatus.tekst}</dd></div>}
+            <div><dt>Neste milepæl</dt><dd>{s?.milepael ? milepaelTekst(s.milepael) : <span className="dempet">Ikke oppgitt i kilden</span>}</dd></div>
+            <div><dt>Selskaper</dt><dd><ul className="rd-enkel">{l.map((m) => <li key={m.id}><button className="lenkeknapp" onClick={() => vis(m.id)}>{m.navn}</button> <span className="dempet liten-tekst">· {m.niva === 'dokumentert' ? 'nevnt i kilden' : m.niva === 'sannsynlig' ? 'begrunnet eksponering' : 'lagt til manuelt'} · {MULIGHETNAVN[m.tilstand?.status || 'ny']}{m.tilstand?.ansvarlig ? ` · ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul></dd></div>
+          </dl>
+        </li>
+      ))}</ol>
+      {antall < sortert.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 15)}>Vis flere saker ({sortert.length - antall} til)</button>}
+    </>
   );
 }

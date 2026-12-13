@@ -9,7 +9,8 @@ import { SPORSMAL_TYPER, type Element } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
 import { depAvRss } from '../regjering/felles';
 import { kalenderPa, KalRadKompakt } from './Kalender';
-import { utvikling, UTVIKLING_NAVN, ansvarlig, kortTittel, dagerSiden, Trend, Endring, paGaTil } from './felles';
+import { utvikling, UTVIKLING_NAVN, ansvarlig, kortTittel, dagerSiden, paGaTil } from './felles';
+import { tilRadar, useRadar } from '../overvaking/radar/felles';
 
 const i90 = (e: Element) => dagerSiden(e.dato) <= 90 && dagerSiden(e.dato) >= 0;
 const f90 = (e: Element) => dagerSiden(e.dato) > 90 && dagerSiden(e.dato) <= 180;
@@ -28,28 +29,24 @@ export function PaOmrader() {
 
 function OmradeRutenett({ apne }: { apne: (id: string) => void }) {
   const { data } = useData();
-  const mnd = useMnd();
-  const naMnd = new Date().toISOString().slice(0, 7);
+  const kal = useMemo(() => kalenderPa(data).filter((h) => !h.omtrentlig && new Date(h.dato).getTime() >= Date.now() - 864e5 / 2), [data]);
   const kort = useMemo(() => data.taksonomi.kategorier.map((k) => {
     const l = data.elementer.filter((e) => e.kategori === k.id);
     return {
-      k, na: l.filter(i90).length, for: l.filter(f90).length,
-      store: l.filter((e) => i90(e) && e.storEndring && utvikling(e)).length,
-      // Inneværende måned er ikke ferdig og tas ikke med i trenden
-      trend: mnd.filter((m) => m !== naMnd).map((m) => l.filter((e) => (e.dato || '').startsWith(m)).length),
+      k,
+      prosesser: l.filter((e) => e.type === 'sak' && (e.status === 'Til behandling' || e.status === 'Varslet')).length,
+      horinger: kal.filter((h) => h.kategori === k.id && h.type === 'frist').length,
+      nye: l.filter((e) => dagerSiden(e.dato) <= 30 && dagerSiden(e.dato) >= -1 && (utvikling(e) === 'forslag' || utvikling(e) === 'lov' || utvikling(e) === 'horing')).length,
     };
-  }), [data, mnd, naMnd]);
+  }), [data, kal]);
   return (
     <>
-      <p className="dempet liten-tekst pa-forklaring">Aktivitet = saker, spørsmål og høringer på Stortinget og dokumenter fra regjeringen. Endringen er mot de 90 dagene før, og sier bare at det skjer mer eller mindre. Trendlinjen viser hver hele måned i stortingsperioden.</p>
       <div className="pa-omrade-rutenett">
-        {kort.map(({ k, na, for: f, store, trend }) => (
+        {kort.map(({ k, prosesser, horinger, nye }) => (
           <button key={k.id} className="pa-omrade-kort" style={{ ['--kf' as string]: k.farge }} onClick={() => apne(k.id)}>
             <span className="pa-omrade-navn">{k.navn}</span>
-            <span className="pa-omrade-tall"><b>{na}</b> <span className="dempet">siste 90 dager</span></span>
-            <span className="pa-omrade-endring"><Endring na={na} for={f} minimum={10} /> <span className="dempet">fra 90 dager før</span></span>
-            <span className="pa-omrade-store">{store} {store === 1 ? 'stor endring' : 'store endringer'} siste 90 dager</span>
-            <Trend data={trend} farge={k.farge} bredde={200} hoyde={30} />
+            <span className="pa-omrade-tall"><b>{prosesser}</b> <span className="dempet">saker til behandling</span></span>
+            <span className="pa-omrade-store">{horinger} åpne innspillsfrister · {nye} nye forslag og høringer siste 30 dager</span>
           </button>
         ))}
       </div>
@@ -80,17 +77,61 @@ function OmradeSide({ id, tilbake }: { id: string; tilbake: () => void }) {
     ],
     merknad: '* Inneværende måned er ikke ferdig.', kilde: 'Stortinget (data.stortinget.no) og regjeringen.no. Bearbeidet av Wergeland Apenes.',
   };
-  const n90 = l.filter(i90).length;
+  const prosesser = l.filter((e) => e.type === 'sak' && (e.status === 'Til behandling' || e.status === 'Varslet'))
+    .sort((a, b) => (a.frister?.avgivelsesfrist || '9').localeCompare(b.frister?.avgivelsesfrist || '9'));
+  const nyeForslag = l.filter((e) => i90(e) && ((e.type === 'sak' && e.sakType === 'Lovsak' && e.status !== 'Behandlet') || (e.type === 'regjering' && (e.dokType === 'Forskrift' || (e.dokType === 'Høring' && /lov|forskrift/i.test(e.tittel))))))
+    .sort((a, b) => (b.dato || '').localeCompare(a.dato || ''));
+  const milepaler = frister.filter((h) => h.type === 'innstilling' || h.type === 'salen');
+  const ordforere = [...prosesser.flatMap((e) => e.saksordforere || []).reduce((m, p) => m.set(p, (m.get(p) || 0) + 1), new Map<string, number>()).entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const urler = useMemo(() => new Set(l.map((e) => e.url).filter((u): u is string => !!u)), [l]);
   return (
     <div className="pa-omrade-side">
       <button className="lenkeknapp tilbake" onClick={tilbake}>← Alle politikkområder</button>
       <h2 className="pa-side-tittel"><i className="prikk" style={{ background: k.farge }} /> {k.navn}</h2>
       <div className="stats kompakt">
-        <Stat tall={n90} etikett="aktivitet siste 90 dager" hint={<Endring na={n90} for={l.filter(f90).length} minimum={10} />} />
-        <Stat tall={l.filter((e) => i90(e) && e.storEndring && utvikling(e)).length} etikett="store endringer siste 90 dager" onClick={() => paGaTil('oversikt/endringer', { periode: '90', store: true, kat: id })} />
+        <Stat tall={prosesser.length} etikett="aktuelle prosesser" hint="saker til behandling eller varslet" />
+        <Stat tall={nyeForslag.length} etikett="nye lov- og forskriftsforslag" hint="siste 90 dager" />
         <Stat tall={frister.filter((h) => h.type === 'frist').length} etikett="åpne innspillsfrister" onClick={() => paGaTil('oversikt/kalender', { type: 'frist' })} />
-        <Stat tall={l.filter((e) => e.type === 'sak' && (e.status === 'Til behandling' || e.status === 'Varslet')).length} etikett="saker til behandling" />
+        <Stat tall={milepaler.length} etikett="kommende milepæler" hint="innstillingsfrister og behandling i salen" />
       </div>
+      <div className="pa-to-kolonner">
+        <Seksjon tittel="Aktuelle prosesser">
+          {prosesser.length === 0 ? <p className="tomt">Ingen saker til behandling.</p> : (
+            <ul className="pa-utvikling">{prosesser.slice(0, 7).map((e) => (
+              <li key={e.id}><span className="pa-dato">{e.frister?.avgivelsesfrist ? new Date(e.frister.avgivelsesfrist).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : ''}</span>
+                <span className="pa-utv-innhold"><span className="pa-utv-meta"><span className="dempet">{e.status}{e.frister?.avgivelsesfrist ? ' · innstillingsfrist' : ''}{e.komite ? ` · ${data.komiteNavn[e.komite] || e.komite}` : ''}</span></span>
+                  <a href={e.url} target="_blank" rel="noreferrer" className="pa-utv-tittel">{kortTittel(e.tittel)}</a></span></li>
+            ))}</ul>
+          )}
+        </Seksjon>
+        <Seksjon tittel="Nye lov- og forskriftsforslag">
+          {nyeForslag.length === 0 ? <p className="tomt">Ingen nye lov- eller forskriftsforslag siste 90 dager.</p> : (
+            <ul className="pa-utvikling">{nyeForslag.slice(0, 7).map((e) => (
+              <li key={e.id}><span className="pa-dato">{e.dato ? new Date(e.dato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : ''}</span>
+                <span className="pa-utv-innhold"><span className="pa-utv-meta"><span className="dempet">{e.dokType || e.sakType || ''} · {ansvarlig(e, data)}</span></span>
+                  <a href={e.url} target="_blank" rel="noreferrer" className="pa-utv-tittel">{kortTittel(e.tittel)}</a></span></li>
+            ))}</ul>
+          )}
+        </Seksjon>
+      </div>
+      <div className="pa-to-kolonner">
+        <Seksjon tittel="Høringer og frister" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/kalender')}>Kalender</button>}>
+          {frister.filter((h) => h.type === 'frist' || h.type === 'horing').length === 0 ? <p className="tomt">Ingen kjente frister fremover.</p> : <ul className="pa-kal-kompakt">{frister.filter((h) => h.type === 'frist' || h.type === 'horing').slice(0, 6).map((h) => <KalRadKompakt key={h.id} h={h} />)}</ul>}
+        </Seksjon>
+        <Seksjon tittel="Kommende milepæler">
+          {milepaler.length === 0 ? <p className="tomt">Ingen kjente milepæler fremover.</p> : <ul className="pa-kal-kompakt">{milepaler.slice(0, 6).map((h) => <KalRadKompakt key={h.id} h={h} />)}</ul>}
+        </Seksjon>
+      </div>
+      <div className="pa-to-kolonner">
+        <Seksjon tittel="Beslutningstakere">
+          {ordforere.length === 0 && deper.length === 0 ? <p className="tomt">Ingen kjente beslutningstakere for sakene nå.</p> : <>
+            {ordforere.length > 0 && <><p className="eyebrow">Saksordførere i sakene til behandling</p><ol className="toppliste">{ordforere.map(([p, n]) => <li key={p}><PersonLenke id={p} /><span className="tall">{n}</span></li>)}</ol></>}
+            {deper.length > 0 && <><p className="eyebrow">Ansvarlige departementer</p><ol className="toppliste">{deper.map(([n, a]) => <li key={n}><span>{n}</span><span className="tall">{a}</span></li>)}</ol></>}
+          </>}
+        </Seksjon>
+        <OmradeSignaler urler={urler} />
+      </div>
+      <details className="pa-omrade-mer"><summary>Saker, underkategorier, aktivitet og graf</summary>
       <div className="pa-to-kolonner">
         <Seksjon tittel="Relevante saker" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/endringer', { periode: '90', store: false, kat: id })}>Se alle</button>}>
           {saker.length === 0 ? <p className="tomt">Ingen saker i perioden.</p> : (
@@ -134,6 +175,30 @@ function OmradeSide({ id, tilbake }: { id: string; tilbake: () => void }) {
         </Seksjon>
       </div>
       <Graf spec={tidSpec} />
+      </details>
     </div>
+  );
+}
+
+/** Signaler fra Overvåking i dokumenter som hører til politikkområdet. Bare signaler som har passert kontekstkontrollene. */
+function OmradeSignaler({ urler }: { urler: Set<string> }) {
+  const { r } = useRadar();
+  const liste = useMemo(() => {
+    if (!r) return [];
+    const sett = new Set<string>();
+    return r.signaler.filter((s) => s.niva !== 'ratreff' && !s.hist && !s.budsjett && !s.avvist && s.dokUrl && urler.has(s.dokUrl))
+      .sort((a, b) => (b.dato || b.funnet).localeCompare(a.dato || a.funnet))
+      .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; }).slice(0, 5);
+  }, [r, urler]);
+  return (
+    <Seksjon tittel="Signaler fra Overvåking" hoyre={<a className="lenkeknapp" href="#overvak/ovsignaler">Overvåking</a>}>
+      {!r ? <p className="tomt"><span className="spinner" /> Henter …</p> : liste.length === 0 ? <p className="tomt">Ingen politiske signaler i dokumentene på området.</p> : (
+        <ul className="pa-funn">{liste.map((s) => (
+          <li key={s.id}><span className="pa-dato">{s.dato ? new Date(s.dato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : ''}</span>
+            <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilRadar('ovsignaler', { id: s.id })}>{s.tittel}</button>
+              <span className="dempet liten-tekst pa-funn-meta">{s.aktor}{s.analysert ? '' : ' · ikke analysert'}</span></span></li>
+        ))}</ul>
+      )}
+    </Seksjon>
   );
 }

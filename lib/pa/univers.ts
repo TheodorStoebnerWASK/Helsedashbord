@@ -15,6 +15,20 @@ function reserveUnder(s: { orgnr: string; nace?: string }): string | undefined {
   return p ? r.nace[p] : undefined;
 }
 
+// Sektorplassering bygger ikke bare på næringskoden. For holdingselskaper, konsulent-, eiendoms- og agenturhandelskoder, som sier
+// lite om hva virksomheten faktisk driver med, leses også formålet i Enhetsregisteret. Treffer formålet tydelig én
+// sektor (minst to ulike sektorord), legges den sektoren først. Næringskoden beholdes som tilleggssektor.
+const GENERISK_NACE = /^(64\.2|64\.3|70\.1|70\.2|74\.9|82\.|46\.9|68\.2)/;
+const SEKTORORD = (sektorCfg as unknown as { sektorer: { id: string; ord: string[]; tverrgaende?: boolean }[] }).sektorer
+  .filter((x) => !x.tverrgaende && HOVED_AV[x.id])
+  .map((x) => ({ id: x.id, rx: new RegExp(`(?<![\\p{L}\\d])(?:${x.ord.join('|')})`, 'giu') }));
+export function underFraFormaal(formaal?: string): string | undefined {
+  if (!formaal || formaal.length < 20) return undefined;
+  const treff = SEKTORORD.map((x) => ({ id: x.id, n: new Set((formaal.match(x.rx) || []).map((m) => m.toLowerCase())).size })).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n);
+  if (!treff.length || (treff[1] && treff[1].n === treff[0].n)) return undefined;
+  return treff[0].id;
+}
+
 export interface Aar { aar: number; valuta: string; omsetning: number | null; driftsresultat: number | null; resultat: number | null }
 export interface UniversSelskap {
   orgnr: string; navn: string; form?: string; nace?: string; naceTekst?: string; nace2?: string; instsektor?: string; ansatte: number | null;
@@ -22,6 +36,8 @@ export interface UniversSelskap {
   under: string[]; hoved: string[]; registre: string[];
   regnskap?: Aar[]; konsernRegnskap?: Aar[]; regnskapHentet?: string; omsetningNok: number | null; logo?: string;
   lisenser?: string[];
+  /** Hvordan hovedsektoren er satt når den ikke kommer fra næringskoden: «formål» eller «reserve» */
+  sektorKilde?: string;
   /** Konsern: juridiske enheter med samme nettdomene som begge er registrert i konsern. Den største er konsernspiss
    *  i registeret; de andre peker på den og telles ikke i summene når spissen har konsernregnskap. */
   medlemAv?: string; medlemmer?: string[];
@@ -51,7 +67,14 @@ export function univers() {
   try { if (existsSync(fil)) d = JSON.parse(readFileSync(fil, 'utf8')); } catch { /* tomt univers */ }
   const liste: UniversSelskap[] = d.selskaper.map((s) => {
     const u = !s.hoved?.length ? reserveUnder(s) : undefined;
-    const kl = u && HOVED_AV[u] ? { under: [u], hoved: [HOVED_AV[u]] } : {};
+    let kl: { under?: string[]; hoved?: string[]; sektorKilde?: string } = u && HOVED_AV[u] ? { under: [u], hoved: [HOVED_AV[u]], sektorKilde: 'reserve' } : {};
+    if ((!s.hoved?.length && !u) || GENERISK_NACE.test(s.nace || '')) {
+      const f = underFraFormaal(s.formaal);
+      if (f && f !== s.under?.[0]) {
+        const under = [f, ...(kl.under || s.under || []).filter((x) => x !== f)];
+        kl = { under, hoved: [...new Set(under.map((x) => HOVED_AV[x]).filter(Boolean))], sektorKilde: 'formål' };
+      }
+    }
     return { ...s, ...kl, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune };
   });
   // Samme virksomhet gjennom flere juridiske enheter: grupperes på nettdomene når enhetene er i konsern

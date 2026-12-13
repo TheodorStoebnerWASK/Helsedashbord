@@ -2368,3 +2368,29 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .graf-fot .om-tallene > summary { display: inline; cursor: pointer; margin-left: 6px; text-decoration: underline; text-decoration-color: var(--border-hairline); list-style: none; }
 .graf-fot .om-tallene > summary::-webkit-details-marker { display: none; }
 .graf-fot .om-tallene[open] { display: block; margin-top: 4px; }
+/* PA Kalender: grupper som kan åpnes */
+.pa-kal-grupper { display: flex; flex-direction: column; gap: 6px; }
+.pa-kal-gruppe-stor { border: 1px solid var(--border-subtle, #e5e5e5); border-radius: 8px; padding: 6px 10px; }
+.pa-kal-gruppe-stor > summary { cursor: pointer; font: var(--type-body-sm); padding: 4px 0; }
+.pa-kal-gruppe-stor[open] > summary { margin-bottom: 4px; }
+.pa-omrade-mer { margin-top: 24px; }
+.pa-omrade-mer > summary { cursor: pointer; font: var(--type-body-sm); color: var(--text-secondary, #555); padding: 8px 0; }
+/* PA Marked: kompakt sektorrutenett */
+.pa-sektor-rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.pa-sektor-kort { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px 12px; border: 1px solid var(--border-subtle, #e5e5e5); border-radius: 8px; background: var(--bg-surface, #fff); cursor: pointer; position: relative; overflow: hidden; font: inherit; color: inherit; }
+.pa-sektor-kort:hover { border-color: var(--text-primary, #111); }
+.pa-sektor-navn { font-weight: 600; }
+.pa-sektor-tall { font-size: 13px; }
+.pa-sektor-stav { position: absolute; left: 0; bottom: 0; height: 3px; background: #2F86B8; }
+.pa-sektor-lenker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; }
+.pa-datakontroll { margin-top: 16px; }
+.pa-datakontroll summary { cursor: pointer; color: var(--text-secondary, #555); }
+.pa-datakontroll ul { margin: 6px 0 0; padding-left: 18px; }
+/* PA Overvåking: prosess som hovedenhet */
+.rd-prosess-hode h4 { margin: 0 0 6px; font-size: 17px; font-weight: 600; line-height: 1.3; text-transform: none; letter-spacing: 0; }
+.rd-prosess-felt { display: grid; gap: 2px; margin: 0 0 6px; }
+.rd-prosess-felt > div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+.rd-prosess-felt dt { color: var(--text-secondary, #555); }
+.rd-prosess-felt dd { margin: 0; }
+.rd-prosess-detaljer > summary { cursor: pointer; color: var(--text-secondary, #555); }
+@media (max-width: 600px) { .rd-prosess-felt > div { grid-template-columns: 1fr; gap: 0; } }

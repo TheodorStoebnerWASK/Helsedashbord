@@ -7,6 +7,7 @@ import { koblinger, lagIndeks } from './kobling';
 import { sektorerFor, hovedsektorerFor } from './sektorer';
 import { budsjett, historisk, lagTittel, prosess } from './kvalitet';
 import { analyser, type Analyse } from './analyse';
+import { aktorType, stortingsstatus } from './rens';
 import { tomRadar, type DokInfo, type Kobling, type RadarFil, type RadarSelskap, type Signal } from './typer';
 
 export const lesRadar = () => lesFil<RadarFil>('radar', tomRadar);
@@ -29,6 +30,7 @@ export function kortSignal(s: Signal, d?: DokInfo) {
     konsekvenser: s.ki?.dyp?.konsekvenser || s.ki?.konsekvenser, kiVurdering: s.ki?.vurdering, kiModell: s.ki ? (s.ki.dyp?.modell || s.ki.modell) : undefined,
     radgivningsbehov: s.ki?.dyp?.radgivningsbehov,
     dokTittel: d?.tittel, dokType: d?.dokType, dokUrl: d?.url,
+    aktor: aktorType(s, d?.dokType), stortingsstatus: stortingsstatus(s.dok), forslagsstiller: s.ki?.forslagsstiller, politiskStatus: s.ki?.status, analysert: !!s.ki,
   };
 }
 export type KortSignal = ReturnType<typeof kortSignal>;

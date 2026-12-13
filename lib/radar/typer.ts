@@ -11,13 +11,15 @@ export const TYPENAVN: Record<SignalType, string> = {
 };
 export const KILDENAVN: Record<string, string> = { kudos: 'KUDOS (DFØ)', stortinget: 'Stortinget', svar: 'Stortinget (svar)', dok8: 'Stortinget (Dok 8)', horing: 'Regjeringen (høring)', einnsyn: 'eInnsyn' };
 
-export interface Milepael { tekst: string; dato?: string; omtrentlig?: boolean }
+export interface Milepael { tekst: string; dato?: string; omtrentlig?: boolean; /** Varslet år («høsten 2026», «innen 2027»): ingen konstruert dato */ periode?: string }
 export interface KiVurdering {
   modell: string; dato: string; signal: boolean; tittel: string; hvaEndres: string; dagens?: string; nytt?: string; type: SignalType;
   negert: boolean; avvist: boolean; forbehold: string[]; konsekvenser: { art: 'risiko' | 'mulighet'; tekst: string }[]; bransjer: string[]; vurdering: string;
   /** Utvidet analyse (oppdraget punkt 11): kommersiell betydning, rammevilkår, hva som berøres og hvordan */
   kommersiell?: 'ingen' | 'lav' | 'middels' | 'høy'; historiskReferanse?: boolean; rammevilkar?: string; berorer?: string[]; hvordan?: string;
   avhengigheter?: string[]; behov?: string; milepael?: string;
+  /** Hvem som står bak, og politisk status (intensjon, bestilt utredning, formelt forslag, vedtak …) */
+  forslagsstiller?: string; status?: string;
   dyp?: { modell: string; konsekvenser: { dimensjon: string; art: 'risiko' | 'mulighet'; tekst: string; hvem: string }[]; radgivningsbehov: string; forretningsmodeller: string[]; usikkerhet: string };
 }
 export interface Signal {
@@ -36,6 +38,8 @@ export interface Signal {
   ki?: KiVurdering;
   /** Org.nr. for selskaper fra de offentlige listene som nevnes i selve signalteksten */
   selskaper?: string[];
+  /** Satt ved innlesing: hvorfor treffet ikke er et nytt politisk signal (beskrivende merknad, budsjettlinje) */
+  utelatt?: string;
 }
 export interface DokInfo {
   kilde: string; dokType: string; tittel: string; dato?: string; url?: string; avsender?: string; avsenderType?: string;
@@ -65,6 +69,10 @@ export interface Profil {
   orgnr: string; navn?: string;
   nace?: string[]; bransjer?: string[]; produkter?: string; forretningsmodell?: string; markeder?: string;
   regulatorisk?: string; lover?: string[]; ordninger?: string[]; konsesjoner?: string[]; myndigheter?: string[]; begreper?: string[];
+  /** Regulatoriske prosesser selskapet er berørt av (f.eks. «revisjon av forskrift om …») */
+  prosesser?: string[];
+  /** Ansvarlig rådgiver (team-id) og kundeteam. Bare ansvarlig rådgiver kan endre profilen når den er satt. */
+  ansvarlig?: string; kundeteam?: string;
   /** Begreper fra grunnprofilen som rådgiveren har tatt bort for dette selskapet */
   utelat?: string[];
   /** Hva som er hentet automatisk (og fra hvor) */

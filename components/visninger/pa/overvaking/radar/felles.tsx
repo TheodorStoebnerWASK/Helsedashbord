@@ -179,6 +179,8 @@ export function SignalDetalj({ id, r }: { id: string; r: RTilstand }) {
         <p>{TYPENAVN[s.type]} fra {s.avsender || 'ukjent avsender'}{s.dato ? `, ${dato(s.dato)}` : ''}.{nytt ? <> {ki ? nytt : <>Kilden sier at det {s.type === 'vedtatt' ? 'er vedtatt' : 'gjelder'}: «{nytt}»</>}</> : null}</p>
         {s.dagens && <p className="liten-tekst dempet">Dagens ordning ifølge kilden: «{s.dagens}»</p>}
         {s.hist && <p className="liten-tekst advarsel">Teksten viser til {s.hist.dato ? dato(s.hist.dato) : `et dokument fra ${s.hist.aar}`}. Dette er en historisk referanse, ikke et nytt signal.</p>}
+        <p className="liten-tekst"><b>Hvem:</b> {s.aktor}{s.forslagsstiller ? ` (${s.forslagsstiller})` : ''}{s.politiskStatus ? <> · <b>Status:</b> {s.politiskStatus}</> : null}{s.stortingsstatus ? <> · <b>I Stortinget:</b> {s.stortingsstatus.url ? <a href={s.stortingsstatus.url} target="_blank" rel="noreferrer">{s.stortingsstatus.tekst}</a> : s.stortingsstatus.tekst}</> : null}</p>
+        {!s.analysert && <p className="liten-tekst dempet">Til vurdering, ikke analysert. Funnet er basert på søkeord i teksten og er ikke en ferdig vurdert salgsmulighet.</p>}
         {(s.negert || s.avvist) && <p className="liten-tekst dempet">{s.negert ? 'Setningen er nektende (noe skal ikke gjøres). ' : ''}{s.avvist ? 'Forslaget er avvist eller fikk ikke flertall.' : ''}</p>}
       </section>
       <section>
@@ -246,7 +248,7 @@ function kildevurdering(s: RSignal, d: Detalj['dok']) {
   if (s.type === 'vedtatt' || s.type === 'forslag') deler.push('formelt dokument fra regjeringen eller Stortinget');
   else if (s.type === 'intensjon') deler.push('uttrykt politisk intensjon');
   else if (s.type === 'anbefaling') deler.push('faglig anbefaling (ikke regjeringens politikk)');
-  else if (s.type === 'opposisjon') deler.push('forslag fra opposisjonen (uten flertall)');
+  else if (s.type === 'opposisjon') deler.push(s.stortingsstatus ? `forslag fra opposisjonen; ${s.stortingsstatus.tekst.toLowerCase()}` : 'forslag fra opposisjonen (status ikke kontrollert)');
   else if (s.type === 'tidlig') deler.push('tidlig signal fra journalpost; innholdet er ikke kjent');
   else if (s.type === 'komitemerknad') deler.push('merknad i komiteen');
   if (s.metadata) deler.push('bare tittel og ingress er lest');

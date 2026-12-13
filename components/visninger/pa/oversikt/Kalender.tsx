@@ -8,16 +8,19 @@ import type { Data } from '@/lib/types';
 import { depAvRss } from '../regjering/felles';
 import { fristFor, kortTittel, usePaStart, dagerTil } from './felles';
 import { useHusk } from '../../../husk';
+import { useOvervaking } from '../overvaking/felles';
 
 export type KalType = 'horing' | 'frist' | 'innstilling' | 'salen' | 'budsjett';
-export const KAL_NAVN: Record<KalType, string> = { horing: 'Høring', frist: 'Innspillsfrist', innstilling: 'Komitébehandling', salen: 'Debatt og votering', budsjett: 'Budsjettprosess' };
+export const KAL_NAVN: Record<KalType, string> = { horing: 'Høring', frist: 'Innspillsfrist', innstilling: 'Innstillingsfrist', salen: 'Debatt og votering', budsjett: 'Budsjettprosess' };
 const KAL_FORKLARING: Record<KalType, string> = {
-  horing: 'Høring i en stortingskomité', frist: 'Siste frist for skriftlige innspill', innstilling: 'Komiteen skal avgi innstilling (siste sjanse til å påvirke i komiteen)',
+  horing: 'Høring i en stortingskomité', frist: 'Siste frist for skriftlige innspill', innstilling: 'Frist for komiteens innstilling. Ikke et møte: komiteen kan avgi innstillingen tidligere',
   salen: 'Behandling i Stortingssalen', budsjett: 'Omtrentlig milepæl i budsjettåret',
 };
 export interface KalHendelse {
   id: string; dato: string; type: KalType; tittel: string; url?: string; komite?: string; kategori?: string; detalj?: string;
   omtrentlig?: boolean; harTid?: boolean;
+  /** Overvåkingens referanse (art:ref) for «Følg sak» */
+  ref?: string;
 }
 
 const tidFra = (iso: string) => {
@@ -52,25 +55,25 @@ export function kalenderPa(data: Data): KalHendelse[] {
     if (e.type === 'horing') {
       for (const t of e.tider || []) {
         if (/skriftlig/i.test(t.sted || '')) continue; // skriftlige høringer har bare en innspillsfrist
-        ut.push({ id: `${e.id}-${t.tid}`, dato: t.tid, type: 'horing', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: t.sted, harTid: tidFra(t.tid) });
+        ut.push({ ref: `horing:${e.id.replace('horing-', '')}`, id: `${e.id}-${t.tid}`, dato: t.tid, type: 'horing', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: t.sted, harTid: tidFra(t.tid) });
       }
-      if (e.frist) ut.push({ id: `${e.id}-frist`, dato: e.frist, type: 'frist', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: e.skriftlig ? 'Skriftlige innspill til komiteen' : 'Frist for å melde seg på høringen', harTid: tidFra(e.frist) });
+      if (e.frist) ut.push({ ref: `horing:${e.id.replace('horing-', '')}`, id: `${e.id}-frist`, dato: e.frist, type: 'frist', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: e.skriftlig ? 'Skriftlige innspill til komiteen' : 'Frist for å melde seg på høringen', harTid: tidFra(e.frist) });
     }
     if (e.type === 'sak' && e.frister) {
-      if (e.frister.avgivelsesfrist) ut.push({ id: `${e.id}-innst`, dato: e.frister.avgivelsesfrist, type: 'innstilling', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: e.henvisning });
+      if (e.frister.avgivelsesfrist) ut.push({ ref: `sak:${e.id.replace('sak-', '')}`, id: `${e.id}-innst`, dato: e.frister.avgivelsesfrist, type: 'innstilling', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: e.henvisning });
       if (e.frister.horingsfrist && !sakerMedHoring.has(Number(e.id.replace('sak-', '')))) {
-        ut.push({ id: `${e.id}-hfrist`, dato: e.frister.horingsfrist, type: 'frist', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: 'Skriftlige innspill til komiteen' });
+        ut.push({ ref: `sak:${e.id.replace('sak-', '')}`, id: `${e.id}-hfrist`, dato: e.frister.horingsfrist, type: 'frist', tittel: e.tittel, url: e.url, komite: e.komite, kategori: e.kategori, detalj: 'Skriftlige innspill til komiteen' });
       }
     }
     if (e.type === 'regjering' && e.dokType === 'Høring') {
       const f = fristFor(e);
-      if (f) ut.push({ id: `${e.id}-frist`, dato: f, type: 'frist', tittel: kortTittel(e.tittel), url: e.url, kategori: e.kategori, detalj: `Høring fra ${depAvRss(e.dep)?.rent || 'departementet'}` });
+      if (f) ut.push({ ref: `regjering:${e.id.replace('regjering-', '')}`, id: `${e.id}-frist`, dato: f, type: 'frist', tittel: kortTittel(e.tittel), url: e.url, kategori: e.kategori, detalj: `Høring fra ${depAvRss(e.dep)?.rent || 'departementet'}` });
     }
   }
   for (const s of data.kalender?.salen || []) {
     if (/^referat$/i.test(s.tekst.trim())) continue; // generiske poster uten innhold
     ut.push({
-      id: `salen-${s.dato}-${s.nr}`, dato: s.dato, type: 'salen', tittel: s.tekst, komite: s.komite, kategori: s.komite ? katAvKomite[s.komite] : undefined, detalj: s.henvisning,
+      ref: s.sakId ? `sak:${s.sakId}` : undefined, id: `salen-${s.dato}-${s.nr}`, dato: s.dato, type: 'salen', tittel: s.tekst, komite: s.komite, kategori: s.komite ? katAvKomite[s.komite] : undefined, detalj: s.henvisning,
       url: s.sakId ? `https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=${s.sakId}` : undefined, harTid: tidFra(s.dato),
     });
   }
@@ -148,7 +151,7 @@ function KalRad({ h }: { h: KalHendelse }) {
       <span>
         <span className="pa-kal-type">
           {KAL_NAVN[h.type]}{h.harTid ? ` · kl. ${kl(h.dato)}` : ''}
-          <span className={`dato-merke ${h.omtrentlig ? 'omtrentlig' : 'bekreftet'}`}>{h.omtrentlig ? 'Omtrentlig' : 'Bekreftet'}</span>
+          <span className={`dato-merke ${h.omtrentlig ? 'omtrentlig' : 'bekreftet'}`}>{h.omtrentlig ? 'Varslet periode' : 'Bekreftet'}</span>
         </span>
         {h.url ? <a href={h.url} target="_blank" rel="noreferrer" className="pa-kal-tittel">{h.tittel}</a> : <span className="pa-kal-tittel">{h.tittel}</span>}
         {(h.detalj || h.komite) && <span className="dempet liten-tekst">{[h.komite ? data.komiteNavn[h.komite] : null, h.detalj].filter(Boolean).join(' · ')}</span>}
@@ -166,8 +169,12 @@ export function PaKalender() {
   const [komite, setKomite] = useHusk('oversikt/Kalender:komite', '');
   const [kat, setKat] = useHusk('oversikt/Kalender:kat', '');
   const [visning, setVisning] = useHusk<'liste' | 'maned'>('oversikt/Kalender:visning', 'liste');
+  const [gruppe, setGruppe] = useHusk<'dato' | 'type' | 'komite'>('oversikt/Kalender:gruppe', 'dato');
+  const [kunFulgte, setKunFulgte] = useHusk('oversikt/Kalender:fulgte', false);
+  const { t: ov } = useOvervaking();
+  const fulgte = useMemo(() => new Set((ov?.saker || []).filter((x) => x.aktiv).map((x) => `${x.art}:${x.ref}`)), [ov]);
   const [passerte, setPasserte] = useState(false);
-  const [antall, setAntall] = useState(40);
+  const [antall, setAntall] = useState(150);
   const [mnd, setMnd] = useState(new Date().toISOString().slice(0, 7));
   useEffect(() => { if (start?.type) setType(start.type as Valg); }, [start]);
 
@@ -175,7 +182,7 @@ export function PaKalender() {
   const nå = Date.now();
   const kommende = alle.filter((h) => new Date(h.dato).getTime() >= nå - 864e5 / 2);
   const innen = (d: number) => kommende.filter((h) => !h.omtrentlig && new Date(h.dato).getTime() <= nå + d * 864e5);
-  const utvalg = alle.filter((h) => (!type || h.type === type) && (!komite || h.komite === komite) && (!kat || h.kategori === kat))
+  const utvalg = alle.filter((h) => (!type || h.type === type) && (!komite || h.komite === komite) && (!kat || h.kategori === kat) && (!kunFulgte || (!!h.ref && fulgte.has(h.ref))))
     .filter((h) => visning === 'maned' || new Date(h.dato).getTime() >= (passerte ? nå - 30 * 864e5 : nå - 864e5 / 2))
     .filter((h) => visning === 'maned' || new Date(h.dato).getTime() <= nå + 365 * 864e5)
     .sort((a, b) => a.dato.localeCompare(b.dato));
@@ -191,7 +198,7 @@ export function PaKalender() {
         <Stat tall={innen(7).length} etikett="hendelser neste 7 dager" onClick={() => { setType(''); setVisning('liste'); }} />
         <Stat tall={innen(30).length} etikett="hendelser neste 30 dager" onClick={() => { setType(''); setVisning('liste'); }} />
         <Stat tall={kommende.filter((h) => h.type === 'frist').length} etikett="åpne innspillsfrister" hint="Stortinget og departementene" onClick={() => setType('frist')} />
-        <Stat tall={kommende.filter((h) => h.type === 'innstilling').length} etikett="kommende komitéinnstillinger" onClick={() => setType('innstilling')} />
+        <Stat tall={kommende.filter((h) => h.type === 'innstilling').length} etikett="kommende innstillingsfrister" onClick={() => setType('innstilling')} />
       </div>
       <div className="lokale-filtre pa-kal-filtre">
         <Segment etikett="Type" verdi={type} sett={setType} valg={[{ id: '', navn: 'Alle' }, ...(Object.keys(KAL_NAVN) as KalType[]).map((t) => ({ id: t, navn: KAL_NAVN[t] }))]} />
@@ -201,14 +208,16 @@ export function PaKalender() {
         <label className="velger liten"><span className="eyebrow">Komité</span>
           <select value={komite} onChange={(e) => setKomite(e.target.value)}><option value="">Alle komiteer</option>{komiteer.map((k) => <option key={k} value={k}>{data.komiteNavn[k]}</option>)}</select>
         </label>
-        <label className="velger liten"><span className="eyebrow">Politikkområde</span>
+        <label className="velger liten"><span className="eyebrow">Sektor og politikkområde</span>
           <select value={kat} onChange={(e) => setKat(e.target.value)}><option value="">Alle politikkområder</option>{data.taksonomi.kategorier.map((k) => <option key={k.id} value={k.id}>{k.navn}</option>)}</select>
         </label>
+        {ov?.meg && <label className="bryter"><input type="checkbox" checked={kunFulgte} onChange={(e) => setKunFulgte(e.target.checked)} /> Bare saker jeg følger ({fulgte.size})</label>}
+        {visning === 'liste' && <Segment etikett="Grupper etter" verdi={gruppe} sett={setGruppe} valg={[{ id: 'dato', navn: 'Dato' }, { id: 'type', navn: 'Behandlingstype' }, { id: 'komite', navn: 'Komité' }]} />}
         {visning === 'liste' && <label className="bryter"><input type="checkbox" checked={passerte} onChange={(e) => setPasserte(e.target.checked)} /> Ta med siste 30 dager</label>}
       </div>
       <p className="pa-kal-forklaring liten-tekst">
         {(Object.keys(KAL_NAVN) as KalType[]).map((t) => <span key={t} className={`pa-kal-${t}`} title={KAL_FORKLARING[t]}><i />{KAL_NAVN[t]}</span>)}
-        <span className="dempet">«Omtrentlig» er anslag ut fra hvordan budsjettåret pleier å gå. Alt annet er bekreftede datoer fra Stortinget og regjeringen.no.</span>
+        <span className="dempet">«Bekreftet» er datoer fra Stortinget og regjeringen.no. «Varslet periode» er anslag eller perioder som «høsten 2026»; de vises uten konstruert dato. Saker uten kjent dato står nederst.</span>
       </p>
       {visning === 'maned' ? <Maned hendelser={utvalg} mnd={mnd} settMnd={setMnd} /> : (
         <>
@@ -216,10 +225,11 @@ export function PaKalender() {
           {[...perMnd.entries()].map(([m, liste]) => (
             <section key={m} className="pa-kal-maned">
               <h3 className="pa-mnd-tittel">{mndNavn(m)} <span className="dempet">({liste.length})</span></h3>
-              <ul className="pa-kal-liste">{liste.map((h) => <KalRad key={h.id} h={h} />)}</ul>
+              <KalGruppert liste={liste} gruppe={gruppe} />
             </section>
           ))}
           {utvalg.length > antall && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 60)}>Se flere ({utvalg.length - antall} til)</button>}
+          {!type && <UkjentDato kat={kat} komite={komite} fulgte={kunFulgte ? fulgte : null} />}
         </>
       )}
     </div>
@@ -258,5 +268,43 @@ function Maned({ hendelser, mnd, settMnd }: { hendelser: KalHendelse[]; mnd: str
       {valgt && <ul className="pa-kal-liste">{vist.map((h) => <KalRad key={h.id} h={h} />)}</ul>}
       {!valgt && <p className="dempet liten-tekst">Klikk på en dag for å se hendelsene.</p>}
     </div>
+  );
+}
+
+/** Hendelsene i en måned, gruppert etter dato, behandlingstype eller komité. Grupper med flere hendelser kan åpnes. */
+function KalGruppert({ liste, gruppe }: { liste: KalHendelse[]; gruppe: 'dato' | 'type' | 'komite' }) {
+  const { data } = useData();
+  const nokkel = (h: KalHendelse) => gruppe === 'type' ? KAL_NAVN[h.type] : gruppe === 'komite' ? (h.komite && data.komiteNavn[h.komite]) || 'Uten komité' : h.omtrentlig ? `ca. ${mndKort(h.dato)}` : `${ukedag(h.dato)} ${dagNr(h.dato)}. ${mndKort(h.dato)}`;
+  const grupper = new Map<string, KalHendelse[]>();
+  for (const h of liste) { const k = nokkel(h); (grupper.get(k) || grupper.set(k, []).get(k)!).push(h); }
+  return (
+    <div className="pa-kal-grupper">
+      {[...grupper.entries()].map(([k, l]) => l.length < 3 ? <ul key={k} className="pa-kal-liste">{l.map((h) => <KalRad key={h.id} h={h} />)}</ul> : (
+        <details key={k} className="pa-kal-gruppe-stor" open={gruppe === 'dato' && l.length <= 4}>
+          <summary><b>{k}</b> <span className="dempet">{l.length} hendelser{gruppe !== 'type' ? `: ${[...new Set(l.map((h) => KAL_NAVN[h.type].toLowerCase()))].join(', ')}` : ''}</span></summary>
+          <ul className="pa-kal-liste">{l.map((h) => <KalRad key={h.id} h={h} />)}</ul>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/** Varslede saker uten kjent behandlingsdato. Vises uten konstruert dato. */
+function UkjentDato({ kat, komite, fulgte }: { kat: string; komite: string; fulgte: Set<string> | null }) {
+  const { data } = useData();
+  const saker = data.elementer.filter((e) => e.type === 'sak' && e.status === 'Varslet' && !e.frister?.avgivelsesfrist
+    && (!kat || e.kategori === kat) && (!komite || e.komite === komite) && (!fulgte || fulgte.has(`sak:${e.id.replace('sak-', '')}`)));
+  if (!saker.length) return null;
+  return (
+    <section className="pa-kal-maned">
+      <h3 className="pa-mnd-tittel">Varslet, dato ikke kjent <span className="dempet">({saker.length})</span></h3>
+      <p className="dempet liten-tekst">Saker Stortinget har mottatt eller varslet, uten fastsatt frist for innstilling eller behandling.</p>
+      <ul className="pa-kal-liste">{saker.map((e) => (
+        <li key={e.id} className="pa-kal-rad stor"><span className="kal-blokk omtrentlig"><b>?</b><span>ukjent</span></span>
+          <span><span className="pa-kal-type">Varslet sak <span className="dato-merke omtrentlig">Ukjent dato</span></span>
+            {e.url ? <a href={e.url} target="_blank" rel="noreferrer" className="pa-kal-tittel">{e.tittel}</a> : <span className="pa-kal-tittel">{e.tittel}</span>}
+            <span className="dempet liten-tekst">{[e.komite ? data.komiteNavn[e.komite] : null, e.henvisning].filter(Boolean).join(' · ')}</span></span></li>
+      ))}</ul>
+    </section>
   );
 }

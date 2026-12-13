@@ -63,15 +63,38 @@ const valutakurs = (s: UniversSelskap) => { const r = s.regnskap?.[0]; return r?
 function telles(s: UniversSelskap): number {
   const U = univers();
   if (s.medlemAv && U.per.get(s.medlemAv)?.konsernRegnskap?.length) return 0;
+  if (!aktuelt(s)) return 0;
   const k = s.konsernRegnskap?.[0];
   if (k?.omsetning != null) return Math.round(k.omsetning * valutakurs(s));
   return s.omsetningNok || 0;
 }
+/** Referanseåret er det regnskapsåret flest virksomheter har som siste innleverte regnskap. Regnskap som er mer enn
+ *  ett år eldre (f.eks. 2017 eller 2022 når de fleste har 2025) er ikke sammenlignbare og holdes utenfor summene. */
+let REF: { tid: number; aar: number } | null = null;
+function referanseaar(): number {
+  if (REF && Date.now() - REF.tid < 10 * 60_000) return REF.aar;
+  const n = new Map<number, number>();
+  for (const s of univers().liste) { const y = s.regnskap?.[0]?.aar; if (y) n.set(y, (n.get(y) || 0) + 1); }
+  REF = { tid: Date.now(), aar: [...n.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || new Date().getFullYear() - 1 };
+  return REF.aar;
+}
+const sisteAar = (s: UniversSelskap) => (s.konsernRegnskap?.[0] || s.regnskap?.[0])?.aar;
+const aktuelt = (s: UniversSelskap) => { const y = sisteAar(s); return !!y && y >= referanseaar() - 1; };
 function sektorSum(liste: UniversSelskap[]) {
   const n = liste.length;
   const oms = liste.reduce((a, s) => a + telles(s), 0);
   const ans = liste.reduce((a, s) => a + (s.ansatte || 0), 0);
-  const medRegnskap = liste.filter((s) => s.omsetningNok != null).length;
+  const medRegnskap = liste.filter((s) => s.omsetningNok != null && aktuelt(s)).length;
+  // Datakontroll: hvor mange som er utenfor summene eller regnet om, slik at tallene kan leses riktig
+  const kontroll = {
+    referanseaar: referanseaar(),
+    eldreRegnskap: liste.filter((s) => s.omsetningNok != null && !aktuelt(s)).length,
+    utenRegnskap: liste.filter((s) => s.omsetningNok == null).length,
+    utenlandskValuta: liste.filter((s) => aktuelt(s) && (s.konsernRegnskap?.[0] || s.regnskap?.[0])?.valuta && (s.konsernRegnskap?.[0] || s.regnskap?.[0])!.valuta !== 'NOK').length,
+    konserntall: liste.filter((s) => aktuelt(s) && !s.medlemAv && s.konsernRegnskap?.[0]?.omsetning != null).length,
+    iKonsernMedSpiss: liste.filter((s) => s.medlemAv && univers().per.get(s.medlemAv)?.konsernRegnskap?.length).length,
+    annetRegnskapsaar: liste.filter((s) => aktuelt(s) && sisteAar(s) !== referanseaar()).length,
+  };
   // Utvikling: sum per år for selskaper som har regnskap for begge de to siste årene (samme utvalg begge år)
   // Sammenligningsåret er det året flest selskaper har levert som siste regnskap (avvikende regnskapsår gir ellers
   // et lite og skjevt utvalg for det nyeste året)
@@ -85,7 +108,7 @@ function sektorSum(liste: UniversSelskap[]) {
     for (const s of liste) { const k = valutakurs(s); const y1 = s.regnskap?.find((y) => y.aar === a1)?.omsetning, y0 = s.regnskap?.find((y) => y.aar === a0)?.omsetning; if (y1 != null && y0 != null && y0 > 0) { x1 += y1 * k; x0 += y0 * k; } }
     vekst = x0 > 0 ? (x1 - x0) / x0 : null;
   }
-  return { antall: n, omsetning: oms, ansatte: ans, medRegnskap, vekst, vekstAar: a1 && a0 ? [a0, a1] : undefined };
+  return { antall: n, omsetning: oms, ansatte: ans, medRegnskap, vekst, vekstAar: a1 && a0 ? [a0, a1] : undefined, kontroll };
 }
 
 export async function GET(req: NextRequest) {

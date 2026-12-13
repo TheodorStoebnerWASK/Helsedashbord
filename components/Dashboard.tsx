@@ -470,7 +470,7 @@ function DashbordVelger() {
 
 // WA Public Affairs: korte forklaringer for Oversikt og Nyheter
 const INTRO_PA: Record<string, string> = {
-  temaer: 'Aktiviteten i hvert politikkområde de siste 90 dagene. Klikk på et område for saker, høringer, aktører og utvikling over tid.',
+  temaer: 'Politikkområdene med aktuelle prosesser, nye forslag, høringer og milepæler. Klikk på et område for beslutningstakere og signaler fra Overvåking.',
   endringer: 'Saker som kan gi store endringer, samlet per prosess fra forslag og høring til vedtak. Vurderingen er automatisk og bygger på nøkkelord.',
   nyheter: '',
   // Sammendragene forklarer seg selv
@@ -676,7 +676,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                 </> : sektor === 'maritim' ? <>
                   WA Maritim samler den maritime politikken og markedet på ett sted: {S().komite.toLowerCase()}, {S().ministeren} og {S().dep}, etatene, og rederiene, verftene, leverandørene, havnene og havbruks- og sjømatselskapene.
                 </> : sektor === 'pa' ? <>
-                  Daglig politisk briefing: det viktigste fra Stortinget, regjeringen og Overvåking.
+                  Følg den politiske utviklingen, finn relevante beslutningstakere og identifiser nye muligheter for rådgivning.
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}

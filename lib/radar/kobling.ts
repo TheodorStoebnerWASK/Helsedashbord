@@ -40,7 +40,7 @@ export function lagIndeks(selskaper: RadarSelskap[]): Indeks {
         x.hvem.push({ i, kilde: kd, grunnprofil, lisens: grunnprofil && kd.includes('konsesjon for') }); termer.set(k, x);
       }
     };
-    legg(p?.lover, 'lov i profilen'); legg(p?.ordninger, 'ordning i profilen'); legg(p?.konsesjoner, 'konsesjon i profilen'); legg(p?.begreper, 'overvåkingsbegrep i profilen');
+    legg(p?.lover, 'lov i profilen'); legg(p?.ordninger, 'ordning i profilen'); legg(p?.konsesjoner, 'konsesjon i profilen'); legg(p?.begreper, 'overvåkingsbegrep i profilen'); legg(p?.prosesser, 'regulatorisk prosess i profilen');
     // Lisenstyper fra Finanstilsynet (uten «agent for …»-delen)
     // Konsesjonsnavn som «Bank» er for generelle som søkeord; de brukes bare via grunnprofilen (konkret regelverk).
     // Rådgiverne kan likevel legge spesifikke konsesjoner inn i profilen.
@@ -72,6 +72,7 @@ const iListe = (t: string, rx: RegExp) => {
 /** Når samme grunnprofil-begrep treffer flere enn dette antallet virksomheter, er det bransjerelevans og ikke en
  *  begrunnet selskapseksponering («183 virksomheter i samme sektor er ingen selskapsanalyse») */
 const MAKS_BREDDE = 40;
+const KONTROLL = /Riksrevisjonsrapport|Revisjon|Tilsynsrapport/i;
 
 export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks, { maksMulig = 25 } = {}): { liste: Kobling[]; muligTotalt: number } {
   const sektorer = new Set(sektorerFor(sig).filter((x) => !POLITIKKOMRADER.has(x)));
@@ -84,8 +85,11 @@ export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks,
   //    oppramsing gir ingen kobling: koblingen skal bygge på det myndighetene selv skriver.
   const ord = new Set((sig.utdrag.toLowerCase().match(ORD) || []));
   indeks.selskaper.forEach(({ s, navn, forste }, i) => {
-    if (sig.utdrag.includes(s.orgnr) || (navn && ord.has(forste) && navn.test(sig.utdrag) && !iListe(sig.utdrag, navn)))
-      presis.add(i), sett(i, 'dokumentert', `Nevnt i kildeteksten: «${sitat(sig.utdrag, navn || new RegExp(s.orgnr)) || s.navn}»`);
+    if (sig.utdrag.includes(s.orgnr) || (navn && ord.has(forste) && navn.test(sig.utdrag) && !iListe(sig.utdrag, navn))) {
+      // Omtale i en revisjons- eller kontrollrapport er ikke eksponering for en politisk endring
+      if (KONTROLL.test(dok?.dokType || '') || /revisjon/i.test(dok?.tittel || '')) { sett(i, 'mulig', `Omtalt i ${dok?.dokType?.toLowerCase() || 'revisjonsrapport'}, ikke berørt av en foreslått endring`); return; }
+      presis.add(i); sett(i, 'dokumentert', `Nevnt i kildeteksten: «${sitat(sig.utdrag, navn || new RegExp(s.orgnr)) || s.navn}»`);
+    }
   });
   // 2. Regulatoriske avhengigheter nevnt i signalet
   for (const t of indeks.termer) {

@@ -95,9 +95,14 @@ export function budsjett(s: Pick<Signal, 'utdrag'>): boolean {
 }
 
 /** Nøkkel for politisk prosess: samme navngitte regelverk eller ordning */
+// Generelle ord som ikke peker ut ett konkret tiltak. To signaler om «tilskuddsordningen» kan gjelde helt ulike ordninger,
+// så de grupperes ikke på ordet alene.
+const GENERELL = /^(?:tilskudds?ordning|støtteordning|kompensasjonsordning|ordning|tilskudd|tilskot|støtte|program|system|modell|regelverk|regle|krav|avgift|skatt|direktiv|forordning|lov|forskrift|finansieringsordning|refusjonsordning|søknadsordning|ny ordning|denne ordning|dagens ordning|nåværende ordning|eksisterende ordning)$/;
 export function prosess(s: Signal): string | undefined {
   const o = objekt(s);
-  return o ? o.toLowerCase().replace(/^lov om /, 'lov om ').replace(/(?:en|a|et)$/, '') : undefined;
+  if (!o) return undefined;
+  const n = o.toLowerCase().replace(/^lov om /, 'lov om ').replace(/(?:en|a|et)$/, '');
+  return GENERELL.test(n) ? undefined : n;
 }
 
 /** Kategoriene i grensesnittet. «Venter på analyse» brukes for signaler som kan være viktige, men der den
