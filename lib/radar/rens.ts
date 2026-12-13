@@ -12,6 +12,12 @@ const NEGASJON = new RegExp(`(?<![\\p{L}\\d])(?:(?:vil|går|støtter|foreslår|a
 const AVVIST = new RegExp(`(?<![\\p{L}\\d])(?:avvis|fraråd|ikke aktuelt|forkastet|går imot|ikke flertall|ingen planer|(?:går|støtter|anbefaler|tilrår|foreslår)${SMÅ}\\s+ikke|ikke(?:\\s+(?:nå|derfor))?\\s+(?:å\\s+)?(?:utvide|innføre|endre))`, 'iu');
 const BESKRIVENDE = /^(?:komiteen|komitéen|flertallet|komiteens flertall)\s+(?:viser til|merker seg|registrerer|tar til orientering|har ingen merknader)/iu;
 
+// En konkret, navngitt ordning med sterk kommersiell dimensjon, uten beløp (f.eks. «usikkerhet om CO2-kompensasjon for industrien»)
+const ORDNING = /(?<![\p{L}])\p{L}*(?:kompensasjon|ordning|tilskudd|refusjon|avgift|konsesjon|fradrag)\p{L}*/iu;
+const STERK = new Set(['tilskudd', 'finansiering', 'konsesjon', 'skatt', 'markedstilgang']);
+const BELØP = /bevilg|løyving|mill\.|millioner|mrd|milliard|kroner/i;
+export const navngittOrdning = (t: string, dims: string[]) => ORDNING.test(t) && dims.some((d) => STERK.has(d)) && !BELØP.test(t);
+
 export function rensSignal(s: Signal): Signal {
   if (!s.ki) {
     const neg = NEGASJON.test(s.utdrag), avv = neg && AVVIST.test(s.utdrag);
@@ -28,7 +34,8 @@ export function rensSignal(s: Signal): Signal {
   if (!s.metadata && !endring.length) {
     if (s.regel === 'komite' && BESKRIVENDE.test(s.utdrag)) s.utelatt = 'komiteen refererer uten å foreslå en endring';
     // Et anmodningsvedtak («Stortinget ber regjeringen …») under en budsjettpost er likevel et politisk signal
-    else if (s.regel !== 'anmodning' && /^(?:kap\.?|post)\s*\d/i.test(s.sted?.kapittel || '')) s.utelatt = 'ordinær budsjettpost';
+    // Merknader om en konkret ordning (f.eks. CO2-kompensasjon) under et budsjettkapittel beholdes når de ikke handler om beløp
+    else if (s.regel !== 'anmodning' && /^(?:kap\.?|post)\s*\d/i.test(s.sted?.kapittel || '') && !navngittOrdning(s.utdrag, s.dimensjoner || [])) s.utelatt = 'ordinær budsjettpost';
   }
   return s;
 }

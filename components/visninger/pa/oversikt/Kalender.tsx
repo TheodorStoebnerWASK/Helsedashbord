@@ -212,7 +212,7 @@ export function PaKalender() {
           <select value={kat} onChange={(e) => setKat(e.target.value)}><option value="">Alle politikkområder</option>{data.taksonomi.kategorier.map((k) => <option key={k.id} value={k.id}>{k.navn}</option>)}</select>
         </label>
         {ov?.meg && <label className="bryter"><input type="checkbox" checked={kunFulgte} onChange={(e) => setKunFulgte(e.target.checked)} /> Bare saker jeg følger ({fulgte.size})</label>}
-        {visning === 'liste' && <Segment etikett="Grupper etter" verdi={gruppe} sett={setGruppe} valg={[{ id: 'dato', navn: 'Dato' }, { id: 'type', navn: 'Behandlingstype' }, { id: 'komite', navn: 'Komité' }]} />}
+        {visning === 'liste' && <div className="pa-kal-gruppering"><span className="eyebrow">Grupper etter</span><Segment etikett="Grupper etter" verdi={gruppe} sett={setGruppe} valg={[{ id: 'dato', navn: 'Dato' }, { id: 'type', navn: 'Behandlingstype' }, { id: 'komite', navn: 'Komité' }]} /></div>}
         {visning === 'liste' && <label className="bryter"><input type="checkbox" checked={passerte} onChange={(e) => setPasserte(e.target.checked)} /> Ta med siste 30 dager</label>}
       </div>
       <p className="pa-kal-forklaring liten-tekst">

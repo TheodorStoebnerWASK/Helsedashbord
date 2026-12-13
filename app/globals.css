@@ -2268,6 +2268,10 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
   body.pa-app .segment { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   body.pa-app .segment::-webkit-scrollbar { display: none; }
   body.pa-app .segment button { flex: 0 0 auto; white-space: nowrap; padding: 8px 12px; }
+  /* Segmenter med mange valg (f.eks. hendelsestype i Kalender) brytes over flere linjer, så ingen valg skjules utenfor skjermen */
+  body.pa-app .segment:has(> button:nth-child(3)) { flex-wrap: wrap; overflow: visible; }
+  body.pa-app .segment:has(> button:nth-child(3)) button { flex: 1 0 auto; border-left: 0; box-shadow: inset 0 0 0 0.5px var(--border-hairline); }
+  body.pa-app .pa-kal-gruppering { display: flex; flex-direction: column; gap: 4px; }
   body.pa-app .chips.sektor-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: calc(-1 * var(--marg)); margin-right: calc(-1 * var(--marg)); padding: 0 var(--marg) 2px; }
   body.pa-app .chips.sektor-chips::-webkit-scrollbar { display: none; }
   body.pa-app .chips.sektor-chips .chip { flex: 0 0 auto; white-space: nowrap; }
@@ -2394,3 +2398,24 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .rd-prosess-felt dd { margin: 0; }
 .rd-prosess-detaljer > summary { cursor: pointer; color: var(--text-secondary, #555); }
 @media (max-width: 600px) { .rd-prosess-felt > div { grid-template-columns: 1fr; gap: 0; } }
+/* iPhone: sektorrutenettet i to kolonner med kompakte kort, så alle 19 hovedsektorer får plass på få skjermhøyder */
+@media (max-width: 600px) {
+  body.pa-app .pa-sektor-rutenett { grid-template-columns: 1fr 1fr; gap: 6px; }
+  body.pa-app .pa-sektor-kort { padding: 8px 10px 10px; }
+  body.pa-app .pa-sektor-navn { font-size: 14px; line-height: 1.25; }
+  body.pa-app .pa-sektor-tall { font-size: 12px; }
+}
+@media (max-width: 600px) {
+  /* Signalfiltrene: søk over hele bredden, nedtrekkslistene i to like kolonner */
+  body.pa-app .rd-filter { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  body.pa-app .rd-filter > input:not([type="checkbox"]) { grid-column: 1 / -1; min-width: 0; width: 100%; }
+  body.pa-app .rd-filter select { width: 100%; min-width: 0; font-size: 14px; padding: 8px 6px; }
+  body.pa-app .rd-filter label { grid-column: span 1; }
+  /* Prosessene skilles tydelig fra hverandre */
+  body.pa-app .rd-prosess + .rd-prosess { border-top: 1px solid var(--border-hairline); padding-top: var(--space-3); margin-top: var(--space-3); }
+}
+/* Salgsmuligheter per sak: selskapsnavn i vanlig skrift (ikke versaler) og tettere rader */
+body.pa-app .salgskort-selskaper li, body.pa-app .salgskort-selskaper li * { line-height: 1.35; }
+body.pa-app .salgskort-selskaper li { padding: 4px 0; }
+body.pa-app .salgskort-selskaper .lenkeknapp { text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--text-primary); text-align: left; }
+body.pa-app .salgskort-flere summary { cursor: pointer; font-size: 13px; color: var(--text-secondary); margin-top: 4px; }

@@ -161,7 +161,10 @@
     "Mattilsynet",
     "Nyt Norge",
     "Nøkkelhull",
-    "økologisk"
+    "økologisk",
+    "kumelk",
+    "geitemelk",
+    "mjølk"
    ],
    "nace": [
     "10",
@@ -188,7 +191,23 @@
     "konsesjonsloven",
     "odelslov",
     "kornproduksjon",
-    "skogbruk"
+    "skogbruk",
+    "kumelk",
+    "geitemelk",
+    "mjølk",
+    "melkeprodusent",
+    "melkeproduksjon",
+    "melkebruk",
+    "melkekvote",
+    "kvoteregion",
+    "målpris",
+    "driftstilskudd",
+    "distriktstilskudd",
+    "ammeku",
+    "oppkjøpsordning for geitemelk",
+    "GSP-kvote",
+    "tollkvote",
+    "importkvote"
    ],
    "nace": [
     "01",
@@ -265,13 +284,15 @@
     "trafikklys",
     "fiskeri",
     "fiskeflåte",
-    "kvote",
+    "kvote(?=\\p{L}*\\s+(?:for|i|til) (?:fiske|torsk|sild|makrell|lodde|hyse|sei|reker|kystflåten|havfiskeflåten))",
     "kvotemeldingen",
     "deltakerlov",
     "havressurslov",
     "fiskekvote",
     "torsk",
-    "Fiskeridirektoratet"
+    "Fiskeridirektoratet",
+    "produksjonsområde",
+    "akvakultur"
    ],
    "nace": [
     "03",
@@ -333,7 +354,12 @@
     "hydrogen",
     "elsertifikat",
     "grunnrenteskatt på (?:vann|vind)kraft",
-    "Enova"
+    "Enova",
+    "vassdragsregulering",
+    "vannfall",
+    "industrikonsesjon",
+    "kraftstasjon",
+    "konsesjonskraft"
    ],
    "nace": [
     "35"
@@ -419,7 +445,7 @@
     "byggesak",
     "boligbygging",
     "boligpolitikk",
-    "bolig(?:er|marked|markedet|priser|lån)?(?![\\p{L}])",
+    "bolig(?:er|marked|markedet|priser)?(?![\\p{L}]|- og bil)",
     "eiendomsskatt",
     "eiendomsmegl",
     "utleie",
@@ -477,8 +503,13 @@
     "blåresept",
     "Nye metoder",
     "legemiddelverket",
-        "vaksine",
-        "vaksiner"
+    "vaksine",
+    "vaksiner",
+    "blå resept",
+    "individuell refusjon",
+    "refusjonskontrakt",
+    "refusjonsvilkår",
+    "CGRP"
    ],
    "nace": [
     "21",
@@ -1132,13 +1163,13 @@
  "reserve": {
   "_kommentar": "Klassifisering for virksomheter som er med fordi de finnes i et annet dashbord, men der næringskoden (ofte ny SN2025-kode) ikke treffer noen undersektor. Brukes bare til klassifisering og utvider ikke hentingen fra Brønnøysund. orgnr går foran nace.",
   "orgnr": {
-   "917445060": "transport",
-   "984040849": "transport",
-   "931693670": "sjomat",
-   "995285355": "energi",
-   "926129201": "forsikring",
    "821276632": "maritim",
-   "987644087": "helsetjenester"
+   "917445060": "transport",
+   "926129201": "forsikring",
+   "931693670": "sjomat",
+   "984040849": "transport",
+   "987644087": "helsetjenester",
+   "995285355": "energi"
   },
   "nace": {
    "33.1": "maritim",

@@ -14,7 +14,7 @@
     {
       "id": "finansiering",
       "navn": "Finansiering og refusjon",
-      "ord": "refusjon|finansieringsordning|finansieringsmodell|takst|egenandel|blå resept|innsatsstyrt|stykkpris|prisutjevning|rammefinansiering|bevilgning|basisfinansiering|tilskuddssats|stønad|trygdefinansier"
+      "ord": "refusjon|finansieringsordning|finansieringsmodell|takst|egenandel|blå resept|innsatsstyrt|stykkpris|prisutjevning|rammefinansiering|bevilgning|basisfinansiering|tilskuddssats|stønad|trygdefinansier|individuell refusjon|refusjonsvilkår|refusjonskontrakt"
     },
     {
       "id": "anskaffelser",
@@ -29,7 +29,7 @@
     {
       "id": "tilskudd",
       "navn": "Tilskudd og støtteordninger",
-      "ord": "tilskudd|støtteordning|støtte til|enova|innovasjon norge|investeringsstøtte|driftsstøtte|garantiordning|låneordning|kompensasjonsordning|co2-kompensasjon|kompensasjon for|pristilskudd|målpris|melkepris|melkekvote|kvoteordning|jordbruksavtale|distriktstilskudd|kraftstøtte"
+      "ord": "tilskudd|støtteordning|støtte til|enova|innovasjon norge|investeringsstøtte|driftsstøtte|garantiordning|låneordning|kompensasjonsordning|co2-kompensasjon|kompensasjon for|pristilskudd|målpris|melkepris|melkekvote|kvoteordning|jordbruksavtale|distriktstilskudd|kraftstøtte|\\p{L}+tilskudd|driftstilskudd|\\p{L}*melkkvote|\\p{L}*melkekvote|kvoteregion|oppkjøpsordning"
     },
     {
       "id": "konkurranse",
@@ -39,7 +39,7 @@
     {
       "id": "data",
       "navn": "Datatilgang",
-      "ord": "datatilgang|tilgang til data|tilgang til opplysninger|deling av data|datadeling|registerdata|gjeldsopplysning|personopplysning|innsynsrett|åpne data|dataforordning|kunstig intelligens|helsedata|bruk av opplysninger|bruken av opplysninger"
+      "ord": "datatilgang|tilgang til data|tilgang til opplysninger|deling av data|datadeling|registerdata|gjeldsopplysning|personopplysning|innsynsrett|åpne data|dataforordning|kunstig intelligens|helsedata|bruk av opplysninger|bruken av opplysninger|gjeldsregist|gjeldsinformasjon"
     },
     {
       "id": "produktkrav",
@@ -54,7 +54,7 @@
     {
       "id": "arbeidskraft",
       "navn": "Arbeidskraft og kompetanse",
-      "ord": "arbeidskraft|kompetanse|bemanning|rekruttering|lærling|arbeidsinnvandring|innleie|arbeidsmiljø|arbeidstid|minstelønn|allmenngjør|utdanningskapasitet"
+      "ord": "arbeidskraft|kompetanse(?!\\s+til\\s)|bemanning|rekruttering|lærling|arbeidsinnvandring|innleie|arbeidsmiljø|arbeidstid|minstelønn|allmenngjør|utdanningskapasitet"
     },
     {
       "id": "kostnad",

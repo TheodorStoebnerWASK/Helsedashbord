@@ -82,13 +82,19 @@ export function historisk(s: Pick<Signal, 'utdrag' | 'dato' | 'funnet'>): { aar:
   if (v2 && Number(v2[1]) <= dokAar - 2) return { aar: Number(v2[1]), dato: v2[1] };
   const i = /(?:^|[,;] |\bog )i ((?:19|20)\d{2}) (?:ble|vedtok|innførte|foreslo|la|kom|fikk|bestemte)/iu.exec(t) || /(?:sendte|la fram|la frem|fremmet|varslet|vedtok|innførte|foreslo|behandlet)\s+(?:\S+\s+){0,3}?i ((?:19|20)\d{2})/iu.exec(t) || /\b(?:daværende|den gang|tidligere regjering)\b[^.]{0,60}?((?:19|20)\d{2})/iu.exec(t);
   if (i && Number(i[1]) <= dokAar - 2) return { aar: Number(i[1]), dato: i[1] };
+  // Beskrivelse av noe som skjedde tidligere: «siden de ble vedtatt i 1917», «høsten 2017 … ble det gjennomført en runde»
+  const g = /(?:ble|har blitt|var|er blitt) (?:\S+\s+){0,2}?(?:gjennomført|benyttet|innført|vedtatt|etablert|tildelt|endret)\s+(?:\S+\s+){0,3}?(?:i|høsten|våren|sommeren|vinteren) ((?:18|19|20)\d{2})/iu.exec(t)
+    || /(?:i|høsten|våren|sommeren|vinteren) ((?:18|19|20)\d{2})[^.]{0,60}?(?:ble|var) (?:\S+\s+){0,3}?(?:gjennomført|benyttet|innført|vedtatt|tildelt)/iu.exec(t);
+  if (g && Number(g[1]) <= dokAar - 2) return { aar: Number(g[1]), dato: g[1] };
   return null;
 }
 
 const BEVILGNING = /(?<![\p{L}])(?:bevilg\w*|løyving\w*|kap\.\s*\d{3,4}|post\s*\d{2}(?!\p{L})|(?:mill(?:ioner|\.)?|mrd\.?|milliarder) kroner)/iu;
 const REGELVERK = /(?<![\p{L}])(?:lov(?:en|endring)?|forskrift|regelverk|krav|konsesjon|tilskuddsordning|ordning(?:en)? for|kriterier|vilkår|avgift|skatt|forbud|plikt)/iu;
 /** Ordinær budsjettbevilgning uten endring i regelverk, krav eller ordning */
-export function budsjett(s: Pick<Signal, 'utdrag'>): boolean {
+export function budsjett(s: Pick<Signal, 'utdrag'> & { regel?: string }): boolean {
+  // «Distriktstilskuddene til melk økes innenfor en ramme på 30 mill. kroner» er en endring i en ordning, ikke en bevilgningslinje
+  if (s.regel === 'endringsvedtak') return false;
   if (!BEVILGNING.test(s.utdrag)) return false;
   const uten = s.utdrag.replace(BEVILGNING, '');
   return !REGELVERK.test(uten) || /^[^.]*(?:foreslår|bevilger|øker|reduserer|viderefører)[^.]*(?:bevilgning|løyving|mill|mrd)/iu.test(s.utdrag) && !/(?:endring|ny|nytt|innføre|avvikle)\s+(?:i\s+)?(?:lov|forskrift|ordning|krav|vilkår)/iu.test(s.utdrag);

@@ -29,16 +29,19 @@ export const REGLER = [
   { id: 'forslag', type: 'forslag', rx: ord('(?:departementet|regjeringen) foreslår|det foreslås|foreslås (?:det )?(?:avviklet|endret|innført|opphevet|begrenset|utvidet|skjerpet|økt|redusert|videreført|fjernet|presisert)|lovforslaget|forslaget innebærer|forslaget går ut på|forslag til (?:ny |nye |endring|endringer)|foreslår (?:å |at )') },
   { id: 'vedtatt', type: 'vedtatt', rx: ord('stortinget har vedtatt|er nå vedtatt|ble vedtatt (?:av stortinget )?(?:den |i )|(?:skal|vil) tre i kraft|trer i kraft (?:fra |den )?\\d|endringene trer i kraft|loven trer i kraft|forskriften trer i kraft|er fastsatt og trer') },
   { id: 'anmodning', type: 'komitemerknad', rx: /stortinget ber regjering(?:en|a)/i },
-  { id: 'komite', type: 'komitemerknad', rx: ord('(?:komiteen|komitéen|flertallet|komiteens flertall|mindretallet|medlemmene fra [^,.]{3,80}?) (?:viser til|mener|ber|merker seg|understreker|støtter|er enig|vil peke på|vil påpeke|forutsetter|er bekymret|foreslår|fremmer)') },
+  { id: 'komite', type: 'komitemerknad', rx: ord('(?:komiteen|komitéen|flertallet|komiteens flertall|mindretallet|disse medlemmer|dette medlem|(?:komiteens )?medlemmene? fra [^,.]{3,80}?|komiteens medlemmer fra [^,.]{3,80}?) (?:viser til|mener|ber|merker seg|understreker|støtter|er enig|vil peke på|vil påpeke|forutsetter|er bekymret|foreslår|fremmer)') },
+  // Vedtatte eller avtalte endringer i passiv form («Målprisen på melk økes med 3 øre», «Kraftig økning av driftstilskudd til melk»),
+  // typisk i jordbruksoppgjør og budsjettavtaler. Bare når et konkret virkemiddel er subjekt.
+  { id: 'endringsvedtak', type: 'forslag', rx: ord('\\p{L}*(?:tilskudd|tilskuddet|tilskuddene|målpris|målprisen|sats|satsen|satsene|avgift|avgiften|kvote|kvoten|kvotene|refusjon|refusjonen|fradrag|fradraget|egenandel|egenandelen)(?:\\s+[^.]{0,60}?)?\\s+(?:økes|reduseres|innføres|avvikles|fjernes|heves|senkes|trappes opp|kuttes|halveres|dobles)(?![\\p{L}])|(?:økes|reduseres|heves|senkes|kuttes|trappes opp) (?:\\p{L}+ ){0,2}?\\p{L}*(?:tilskudd|målpris|sats|avgift|kvote|refusjon|fradrag|egenandel)|(?:kraftig |betydelig )?(?:økning|reduksjon|kutt) (?:av|i) \\p{L}*(?:tilskudd|målpris|sats|avgift|kvote|refusjon|fradrag|egenandel)') },
   { id: 'administrativ', type: 'administrativ', rx: ord('(?:direktoratet|tilsynet|etaten|virksomheten|[a-zæøå]+direktoratet) skal (?:i \\d{4} )?(?:utrede|vurdere|kartlegge|levere|rapportere|utarbeide|følge opp|gjennomføre|etablere|innføre|bidra)|oppdrag(?:et)?:|rapporteres (?:til departementet )?innen') },
 ];
 
 // Retningen på endringen (hva som kan skje med rammevilkåret)
 const RETNING = [
-  ['avvikle', ord('avvikl|fjerne|fjernes|oppheve|opphev|utfas|legge ned|nedlegg|avskaff|stanse|terminere')],
-  ['begrense', ord('begrens|innskrenk|stramme inn|innstramm|strengere|skjerp|forby|forbud|reduser|kutt|tak på|grense for')],
+  ['avvikle', ord('avvikl|fjerne|fjernes|oppheve|opphev|utfas|legge ned|nedlegg|avskaff|stanse|terminere|ikke (?:å )?(?:igangsette|iverksette|sette i gang)')],
+  ['begrense', ord('begrens|innskrenk|stramme inn|innstramm|strengere|skjerp|forby|forbud|reduser|kutt|tak på|grense for|senkes|halveres')],
   ['innføre', ord('innføre|innføring|etablere|etablering|nye krav|nytt krav|krav om|krav til|ny ordning|nye ordning|ny lov|påbud|plikt til|registreringsplikt|lisensplikt|konsesjonsplikt')],
-  ['utvide', ord('utvid|øke |økning|økt |styrke|lempe|lemping|forenkl|liberaliser|åpne for|åpne opp')],
+  ['utvide', ord('utvid|øke |økes|heves|trappes opp|dobles|økning|økt |styrke|lempe|lemping|forenkl|liberaliser|åpne for|åpne opp')],
   ['endre', ord('endre|endring|omlegging|legge om|reform|revider|moderniser|ny modell|ny finansieringsmodell|omstrukturer|samordn|sentraliser|desentraliser')],
   ['harmonisere', ord('harmoniser|implementer|gjennomføre direktiv|gjennomføring av direktiv|eøs-|eu-direktiv|forordning|tilpasse til eu')],
   ['gjennomgå', ord('gjennomgå|gjennomgang|evaluer|vurder|utred|kartlegg|se nærmere')],
@@ -57,8 +60,8 @@ try { const pl = JSON.parse(readFileSync(new URL('../../../config/pa/politisk-le
 
 // Nektelser: verbet kan ha inntil to småord før «ikke» («anbefaler derfor ikke nå å utvide»)
 const SMÅ = '(?:\\s+(?:derfor|nå|heller|likevel|foreløpig|lenger|per i dag|på nåværende tidspunkt|i denne omgang|på det nåværende tidspunkt)){0,2}';
-const NEGASJON = new RegExp(`(?<![\\p{L}\\d])(?:(?:vil|går|støtter|foreslår|anbefaler|tilrår|ønsker|mener|ser|finner|kan|bør|skal)${SMÅ}\\s+ikke|ikke aktuelt|ikke grunnlag for|ikke hensiktsmessig|ikke vil|avvis|fraråd|går imot|ble forkastet|ikke flertall|ikke ønsker|ikke prioriter|verken|ingen planer|ikke(?:\\s+(?:nå|derfor))?\\s+(?:å\\s+)?(?:utvide|innføre|endre|fjerne|avvikle|oppheve|skjerpe|begrense))`, 'iu');
-const AVVIST = new RegExp(`(?<![\\p{L}\\d])(?:avvis|fraråd|ikke aktuelt|forkastet|går imot|ikke flertall|ikke vil gå videre|ingen planer|(?:går|støtter|anbefaler|tilrår|foreslår)${SMÅ}\\s+ikke|ikke(?:\\s+(?:nå|derfor))?\\s+(?:å\\s+)?(?:utvide|innføre|endre))`, 'iu');
+const NEGASJON = new RegExp(`(?<![\\p{L}\\d])(?:(?:vil|går|støtter|foreslår|anbefaler|tilrår|ønsker|mener|ser|finner|kan|bør|skal)${SMÅ}\\s+ikke|ikke aktuelt|ikke grunnlag for|ikke hensiktsmessig|ikke vil|avvis|fraråd|går imot|ble forkastet|ikke flertall|ikke ønsker|ikke prioriter|verken|(?:vil være|er) galt å|ikke (?:er )?riktig å|ingen planer|ikke(?:\\s+(?:nå|derfor))?\\s+(?:å\\s+)?(?:utvide|innføre|endre|fjerne|avvikle|oppheve|skjerpe|begrense))`, 'iu');
+const AVVIST = new RegExp(`(?<![\\p{L}\\d])(?:avvis|fraråd|ikke aktuelt|forkastet|går imot|ikke flertall|ikke vil gå videre|ingen planer|(?:vil være|er) galt å|(?:går|støtter|anbefaler|tilrår|foreslår)${SMÅ}\\s+ikke|ikke(?:\\s+(?:nå|derfor))?\\s+(?:å\\s+)?(?:utvide|innføre|endre))`, 'iu');
 const FORBEHOLD = [
   ['dersom', ord('dersom|hvis det|forutsatt|under forutsetning')],
   ['innenfor rammer', ord('innenfor (?:gjeldende |eksisterende |de )?(?:budsjett)?rammer|når det er (?:økonomisk )?handlingsrom|i lys av den økonomiske situasjonen')],
@@ -66,6 +69,13 @@ const FORBEHOLD = [
   ['foreløpig', ord('foreløpig|i første omgang|som en start')],
   ['vil komme tilbake', ord('vil komme tilbake|kommer tilbake til')],
 ];
+
+// Rent lovtekniske endringer (tittel, kapittelinndeling, nummerering, språk) er ikke rammevilkårsendringer
+const LOVTEKNISK = /lovteknisk|paragrafinndeling|nummerering|lovens tittel|fra lovens tittel|deles inn i kapitler|språklige (?:endringer|justeringer|oppdateringer)|redaksjonelle endringer|språklig modernisering/i;
+
+const ORDNING = /(?<![\p{L}])\p{L}*(?:kompensasjon|ordning|tilskudd|refusjon|avgift|konsesjon|fradrag)\p{L}*/iu;
+const STERK = new Set(['tilskudd', 'finansiering', 'konsesjon', 'skatt', 'markedstilgang']);
+const navngittOrdning = (t, dims) => ORDNING.test(t) && dims.some((d) => STERK.has(d)) && !/bevilg|løyving|mill\.|millioner|mrd|milliard|kroner/i.test(t);
 
 const BESKRIVENDE = /viser til|merker seg|registrerer|tar til orientering|har ingen merknader/i;
 
@@ -160,12 +170,17 @@ export function finnSignaler(dok, avsnitt, { maks = 40 } = {}) {
       const dims = DIMENSJONER.filter(([, , rx]) => rx.test(l)).map(([id]) => id);
       // En intensjon uten noe som endres og uten kommersiell dimensjon er bare politisk prosa
       const endringsord = retninger.filter((r) => r !== 'gjennomgå');
-      if (!dims.length && !endringsord.length) return;
+      // Et anmodningsvedtak («Stortinget ber regjeringen …») er alltid et konkret signal fra Stortinget
+      if (!dims.length && !endringsord.length && regel.id !== 'anmodning') return;
+      if (LOVTEKNISK.test(s)) return;
+      // Kontrafaktiske setninger («Om lovforslaget hadde blitt vedtatt, ville …») beskriver ikke en endring
+      if (/^(?:om|hvis|dersom) [^,]{0,120}?hadde (?:blitt )?/i.test(s)) return;
       if (regel.type === 'intensjon' && !dims.length && endringsord.every((r) => r === 'utvide')) return; // «vil styrke …» uten konkret virkemiddel
       // Komiteen som bare refererer («viser til at posten omfatter …», «merker seg at …») uten noe som endres
       if (regel.id === 'komite' && !endringsord.length && BESKRIVENDE.test(treff)) return;
       // Ordinære budsjettposter (kapittel «Post 48 …») uten endring i regelverk eller ordning
-      if (/^(?:kap\.?|post)\s*\d/i.test(a.kapittel || '') && !endringsord.length && regel.id !== 'anmodning') return;
+      // (merknader om en konkret ordning, f.eks. CO2-kompensasjon under kap. 1800, beholdes når de ikke handler om beløp)
+      if (/^(?:kap\.?|post)\s*\d/i.test(a.kapittel || '') && !endringsord.length && regel.id !== 'anmodning' && !navngittOrdning(s, dims)) return;
       const kontekst = [ss[si - 1], s, ss[si + 1]].filter(Boolean).join(' ');
       const aktør = (AKTØR.find(([, rx]) => rx.test(s)) || [])[0] || (dok.kilde === 'svar' ? 'regjeringen' : undefined);
       const partier = PARTIER.filter(([, rx]) => rx.test(a.kapittel || '') || rx.test(s.slice(0, 160))).map(([p]) => p);

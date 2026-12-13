@@ -13,12 +13,15 @@ import { sektorerFor, hovedsektorerFor } from '../lib/radar/sektorer';
 import { aktorType, stortingsstatus } from '../lib/radar/rens';
 import { alleSelskaper } from '../lib/radar/selskaper';
 import { koblinger, lagIndeks } from '../lib/radar/kobling';
-import { prosess } from '../lib/radar/kvalitet';
+import { prosess, historisk } from '../lib/radar/kvalitet';
 import { finnSignaler } from './lib/radar/signaler.mjs';
+import { avsnittFraStortingXml } from './lib/radar/tekst.mjs';
+import { rensSignal } from '../lib/radar/rens';
+import { readFileSync } from 'node:fs';
 import type { Signal } from '../lib/radar/typer';
 
 type Sjekk = [string, boolean];
-interface Test { navn: string; art: 'analyse' | 'kobling'; id?: string; sjekk: (s: Signal) => Sjekk[] }
+interface Test { navn: string; art: 'analyse' | 'kobling' | 'historisk'; id?: string; sjekk: (s: Signal) => Sjekk[] }
 
 const { signaler, dokumenter } = radarData();
 const perId = new Map(signaler.map((s) => [s.id, s]));
@@ -74,6 +77,72 @@ const TESTER: Test[] = [
   } },
 ];
 
+// ---------- Eldre historiske originaldokumenter (data/pa/radar/test/historisk.json, hentet med scripts/radar-historisk.mjs) ----------
+// Regelmotoren kjøres på avsnittene slik de sto i innstillingen, med innstillingens egen dato som «i dag». Forventningene
+// beskriver hva en rådgiver ville lest ut av teksten den dagen, ikke hva som skjedde senere.
+const HIST = JSON.parse(readFileSync('data/pa/radar/test/historisk.json', 'utf8')) as { dokumenter: { id: string; tittel: string; dato: string; avsnitt: { n: number; kapittel: string; tekst: string; del?: string }[] }[] };
+const histSig = new Map<string, Signal[]>();
+for (const d of HIST.dokumenter) {
+  const liste = finnSignaler({ id: d.id, kilde: 'stortinget', dokType: 'Innstilling', tittel: d.tittel, dato: d.dato }, d.avsnitt, { maks: 200 }) as Signal[];
+  for (const s of liste) { s.dato = d.dato; s.prioritet = { total: 0 } as Signal['prioritet']; rensSignal(s); }
+  histSig.set(d.id, liste);
+}
+const hDato = (s: Signal) => new Date(s.dato || Date.now());
+const hNiva = (s: Signal) => analyser(s, [], hDato(s)).niva;
+const hFinn = (dok: string, rx: RegExp) => (histSig.get(dok) || []).find((s) => rx.test(s.utdrag));
+const H = (navn: string, dok: string, rx: RegExp, sjekk: (s: Signal) => Sjekk[], forventIngen = false): Test => ({ navn: `${navn} (${dok})`, art: 'historisk', sjekk: () => {
+  const s = hFinn(dok, rx);
+  if (forventIngen) return [['ikke registrert som signal', !s]];
+  if (!s) return [['setningen er funnet som signal', false]];
+  return [['setningen er funnet som signal', true], ...sjekk(s)];
+} });
+const sek = (s: Signal) => [...sektorerFor(s), ...hovedsektorerFor(s)];
+TESTER.push(
+  // Melkeordninger: jordbruksoppgjøret 2017
+  H('Melk: «Målprisen på melk økes» (passiv form)', 'inns-201617-445s', /Målprisen på melk økes/, (s) => [
+    ['landbruk eller mat som sektor', sek(s).some((x) => /landbruk|mat/.test(x))], ['tilskudd som dimensjon', s.dimensjoner.includes('tilskudd')], ['retning utvide', s.retning.includes('utvide')], ['ikke råtreff', hNiva(s) !== 'ratreff']]),
+  H('Melk: anmodning om å ikke igangsette oppkjøpsordning for geitemelkkvoter', 'inns-201617-445s', /ber regjeringen om å ikke igangsette en oppkjøpsordning/, (s) => [
+    ['anmodningsvedtak', /anmodning/i.test(aktorType(s, 'Innstilling'))], ['ikke merket nektende (Stortinget ber om stans)', !s.negert && !s.avvist], ['landbruk som sektor', sek(s).includes('landbruk')], ['ikke råtreff', hNiva(s) !== 'ratreff']]),
+  H('Melk: distriktstilskudd økes innenfor ramme er ikke ordinær bevilgning', 'inns-201617-445s', /økes distriktstilskuddene til melk/, (s) => [['ikke råtreff', hNiva(s) !== 'ratreff']]),
+  { navn: 'Melk: kvoteregioner for melk er ikke sjømat (inns-201617-445s)', art: 'historisk', sjekk: () => {
+    const l = (histSig.get('inns-201617-445s') || []).filter((s) => /melk/i.test(s.utdrag));
+    return [[`ingen av ${l.length} melkesignaler har sjømat`, l.length > 0 && !l.some((s) => sek(s).includes('sjomat'))]];
+  } },
+  // Tredjeparts tilgang til gjeldsopplysninger
+  H('Gjeld: plikt for finansforetak å gjøre gjeldsopplysninger tilgjengelige', 'inns-201617-356l', /plikt til å gjøre gjeldsopplysninger tilgjengelige/, (s) => [
+    ['kommersielt nivå', hNiva(s) === 'kommersiell'], ['finans eller fintech', sek(s).some((x) => /fintech|finans|bank/.test(x))], ['data som dimensjon', s.dimensjoner.includes('data')]]),
+  H('Gjeld: «vil være galt å forby» er avvisning', 'inns-201617-356l', /galt å forby/, (s) => [['merket nektende/avvist', !!(s.negert || s.avvist)], ['ingen retning', !s.retning.length]]),
+  H('Gjeld: utvide Gjeldsregisteret med pantsikret gjeld', 'inns-202122-361s', /utvide Gjeldsregisteret til å inkludere pantsikret gjeld/, (s) => [
+    ['anmodningsvedtak', /anmodning/i.test(aktorType(s, 'Innstilling'))], ['ikke bygg som sektor («bolig- og billån»)', !sek(s).includes('bygg')], ['kommersielt nivå', hNiva(s) === 'kommersiell']]),
+  H('Gjeld: kontrafaktisk «Om lovforslaget hadde blitt vedtatt»', 'inns-202122-361s', /hadde blitt vedtatt, ville/, () => [], true),
+  // Refusjons- og finansieringsordninger
+  H('Refusjon: refusjonskontrakt for legemidler', 'inns-201516-311', /kan inngå en refusjonskontrakt/, (s) => [
+    ['legemidler som sektor', sek(s).includes('legemidler')], ['finansiering som dimensjon', s.dimensjoner.includes('finansiering')], ['kommersielt nivå', hNiva(s) === 'kommersiell']]),
+  H('Refusjon: oppheve innstramming av individuell refusjon for CGRP-hemmere', 'inns-202223-037s', /ber regjeringen oppheve vedtaket om innstramming/, (s) => [
+    ['legemidler som sektor', sek(s).includes('legemidler')], ['retning avvikle/oppheve', s.retning.includes('avvikle')], ['ikke råtreff', hNiva(s) !== 'ratreff']]),
+  // Regulatoriske krav og konsesjonsvilkår
+  H('Konsesjon: endring i akvakulturloven § 9', 'inns-201819-350l', /foreslår å endre lov 17\. juni 2005 nr\. 79/, (s) => [
+    ['sjømat som sektor', sek(s).includes('sjomat')], ['konsesjon som dimensjon', s.dimensjoner.includes('konsesjon')], ['ikke råtreff', hNiva(s) !== 'ratreff']]),
+  H('Konsesjon: første trafikklysrunde høsten 2017 er historisk', 'inns-201819-350l', /ble benyttet høsten 2017/, (s) => [['ikke kommersielt nivå', hNiva(s) !== 'kommersiell'], ['historisk henvisning', !!historisk(s)]]),
+  H('Konsesjon: industrikonsesjonsloven gir energisektor', 'inns-201617-438l', /begrenset lovrevisjon av industrikonsesjonsloven/, (s) => [['energi som sektor', sek(s).includes('energi')]]),
+  H('Konsesjon: ny lovtittel er lovteknisk', 'inns-201617-438l', /lovens tittel skal lyde/, () => [], true),
+  H('Konsesjon: «fjerne ordet erverv fra lovens tittel» er lovteknisk', 'inns-201617-438l', /fjerne ordet «erverv»/, () => [], true),
+  H('Konsesjon: «siden de ble vedtatt i 1917» er ikke ny endring', 'inns-201617-438l', /siden de ble vedtatt i 1917/, (s) => [['råtreff', hNiva(s) === 'ratreff']]),
+  H('Konsesjon: forskrift for tildeling av havvindkonsesjoner', 'inns-201718-322s', /utarbeide detaljert forskrift for åpning og tildeling av konsesjoner/, (s) => [
+    ['energi som sektor', sek(s).includes('energi')], ['konsesjon som dimensjon', s.dimensjoner.includes('konsesjon')], ['kommersielt nivå', hNiva(s) === 'kommersiell']]),
+  // CO₂-kompensasjon (merknad under et budsjettkapittel)
+  H('CO₂-kompensasjon: «usikkerhet om CO2-kompensasjon for industrien»', 'inns-202021-009s', /usikkerhet om CO2-kompensasjon/, (s) => [
+    ['tilskudd/kompensasjon som dimensjon', s.dimensjoner.includes('tilskudd')], ['ikke utelatt som budsjettpost', !s.utelatt], ['ikke råtreff', hNiva(s) !== 'ratreff']]),
+);
+
+// Tekstuttrekk fra Stortingets XML: senket skrift (CO<Sub>2</Sub>) og eldre format med små tagger (<a>, <tit>)
+{
+  const ny = avsnittFraStortingXml('<Kapittel><Tittel>Kap. 1 Test</Tittel><A>Regjeringen vil endre CO<Sub>2</Sub>-kompensasjonen for industrien.</A></Kapittel>').avsnitt;
+  const gml = avsnittFraStortingXml('<kapittel><tit>Merknader fra komiteen</tit><a>Komiteen viser til at departementet foreslår endringer i legemiddelloven.</a></kapittel>').avsnitt;
+  TESTER.push({ navn: 'Tekstuttrekk: CO<Sub>2</Sub> blir «CO2»', art: 'historisk', sjekk: () => [['CO2 uten mellomrom', /CO2-kompensasjonen/.test(ny[0]?.tekst || '')]] });
+  TESTER.push({ navn: 'Tekstuttrekk: eldre XML-format (<a>, <tit>) gir avsnitt med kapittel', art: 'historisk', sjekk: () => [['avsnitt funnet', gml.length === 1], ['kapittel funnet', gml[0]?.kapittel === 'Merknader fra komiteen']] });
+}
+
 // Konstruerte setninger for regelmotoren (finnSignaler), kjørt som egne små dokumenter
 const SETNINGER: { tekst: string; forvent: 'ingen' | 'negert' | 'signal'; navn: string }[] = [
   { navn: 'Komiteen viser til (omtale)', tekst: 'Komiteen viser til at dette omfatter refusjoner fra NATO knyttet til investeringsprogrammet.', forvent: 'ingen' },
@@ -83,7 +152,7 @@ const SETNINGER: { tekst: string; forvent: 'ingen' | 'negert' | 'signal'; navn: 
 ];
 
 let ok = 0, tot = 0;
-const per: Record<string, [number, number]> = { analyse: [0, 0], kobling: [0, 0], regelmotor: [0, 0] };
+const per: Record<string, [number, number]> = { analyse: [0, 0], kobling: [0, 0], historisk: [0, 0], regelmotor: [0, 0] };
 for (const t of TESTER) {
   const s = t.id ? perId.get(t.id) : ({} as Signal);
   if (t.id && !s) { console.log(`?  ${t.navn}: signalet ${t.id} finnes ikke lenger i korpuset`); continue; }

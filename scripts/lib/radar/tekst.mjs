@@ -70,11 +70,14 @@ export function avsnittFraStortingXml(xml) {
   const ut = [];
   const sti = [];
   // Gå gjennom start/slutt-tagger i rekkefølge og hold oversikt over kapittelnivå
-  const rx = /<(\/?)(Hovedseksjon|Kapittel|Del|Seksjon|Tittel|A|Forslagsdel|Vedtak|Romertall|Tilraading|Tilråding)\b[^>]*>/g;
+  // Nyere publikasjoner bruker <Kapittel>/<Tittel>/<A>, eldre (før ca. 2017) <kapittel>/<tit>/<a>
+  const rx = /<(\/?)(Hovedseksjon|Kapittel|Del|Seksjon|Tittel|tit|A|Forslagsdel|Vedtak|Romertall|Tilraading|Tilråding)\b[^>]*>/gi;
+  const NORM = { a: 'A', tit: 'Tittel', tittel: 'Tittel', kapittel: 'Kapittel', del: 'Del', seksjon: 'Seksjon', hovedseksjon: 'Hovedseksjon', vedtak: 'Vedtak', forslagsdel: 'Forslagsdel', romertall: 'Romertall', tilraading: 'Tilraading', 'tilråding': 'Tilråding' };
   let m, inA = null, inTittel = null, nivå = 0, forslag = false;
   const titler = [];
   while ((m = rx.exec(xml))) {
-    const [hel, slutt, tag] = m;
+    const [hel, slutt, råTag] = m;
+    const tag = NORM[råTag.toLowerCase()] || råTag;
     if (!slutt) {
       if (tag === 'A' && inA === null) inA = m.index + hel.length;
       else if (tag === 'Tittel') inTittel = m.index + hel.length;
@@ -94,7 +97,8 @@ export function avsnittFraStortingXml(xml) {
   return { avsnitt: ut };
 }
 
-const renXml = (s) => avkod(String(s).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+// Innebygde tagger (senket/hevet skrift, utheving) fjernes uten mellomrom, ellers blir «CO<Sub>2</Sub>» til «CO 2»
+const renXml = (s) => avkod(String(s).replace(/<\/?(?:sub|sup|uth|em|i|b|strong|span)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 /** HTML-side → avsnitt (<p>, <li>), med nærmeste overskrift som kapittel. Brukes for Stortingets svar og representantforslag. */
 export function avsnittFraHtml(html, { fra, til } = {}) {

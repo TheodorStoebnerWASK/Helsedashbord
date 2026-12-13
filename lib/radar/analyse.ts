@@ -59,7 +59,8 @@ export function analyser(s: Signal, kob: Kobling[] = [], iDag = new Date()): Ana
   // Beskrivelse av en ordning som er avviklet eller eksisterte tidligere
   if (/\b(?:det tidligere eksisterte|eksisterte tidligere|ble avviklet (?:i|fra|med)|ble faset ut)\b/i.test(s.utdrag) && !/(?:foreslår|vil|bør|ber regjeringen)\s+(?:\S+\s+){0,4}(?:gjeninnføre|gjenopprette)/i.test(s.utdrag)) rå.push('beskriver en tidligere ordning');
   if (s.ki && !s.ki.signal) rå.push('KI-analysen fant ikke et reelt signal');
-  if (!s.retning.length && !dims.length && !s.metadata) rå.push('ingen endring eller kommersiell dimensjon');
+  // Et anmodningsvedtak er Stortingets konkrete bestilling og regnes ikke som råtreff selv uten tydelig retning
+  if (!s.retning.length && !dims.length && !s.metadata && s.regel !== 'anmodning') rå.push('ingen endring eller kommersiell dimensjon');
   if (rå.length) { niva = 'ratreff'; grunnlag.push(`Råtreff: ${rå.join(', ')}`); }
 
   // 2. Kommersiell relevans

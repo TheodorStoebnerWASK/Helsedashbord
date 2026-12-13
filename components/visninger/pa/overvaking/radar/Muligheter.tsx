@@ -4,7 +4,7 @@
 // inn i Kunder og salg som prospekt med begrunnelse og kilde.
 import { useEffect, useState } from 'react';
 import { Seksjon, Segment } from '../../../../felles';
-import { BRANSJENAVN, DIMNAVN, type Profil, type RadarSelskap } from '@/lib/radar/typer';
+import { BRANSJENAVN, DIMNAVN, TYPENAVN, type Profil, type RadarSelskap } from '@/lib/radar/typer';
 import { MedRadar, sitér, SignalDetalj, KategoriMerke, TypeMerke, gjorRadar, milepaelTekst, navnPaa, sted, useRadarStart, MULIGHETNAVN, type RMulighet, type RSignal, type RTilstand } from './felles';
 import { dato } from '../felles';
 import { Notater } from '../../../kunder';
@@ -420,16 +420,28 @@ function PerSak({ liste, r, perId, vis }: { liste: RMulighet[]; r: RTilstand; pe
     <>
       <ol className="salgskort">{sortert.slice(0, antall).map(([n, { s, liste: l }]) => (
         <li key={n} className="salgskort-kort">
-          <div className="salgskort-hode"><div className="salgskort-navn"><b>{s?.prosess || s?.tittel || n}</b><span className="salgskort-meta">{s && <TypeMerke type={s.type} />}{s?.aktor && <span>{s.aktor}</span>}<span>{l.length} selskap{l.length === 1 ? '' : 'er'}</span>{s && !s.analysert && <span className="dempet">Ikke analysert</span>}</span></div>{s && <KategoriMerke k={s.kategori} tidskritisk={s.tidskritisk} />}</div>
+          <div className="salgskort-hode"><div className="salgskort-navn"><b>{stor(s?.prosess || s?.tittel || n)}</b><span className="salgskort-meta">{s && <TypeMerke type={s.type} />}{s?.aktor && !(TYPENAVN[s.type] || "").startsWith(s.aktor) && <span>{s.aktor}</span>}<span>{l.length} selskap{l.length === 1 ? '' : 'er'}</span>{s && !s.analysert && <span className="dempet">Ikke analysert</span>}</span></div>{s && <KategoriMerke k={s.kategori} tidskritisk={s.tidskritisk} />}</div>
           <dl className="salgskort-punkter">
             <div><dt>Hva har skjedd</dt><dd>{s?.endring || s?.tittel}{s && <span className="dempet"> · {s.avsender}{s.dato ? `, ${dato(s.dato)}` : ''}</span>}</dd></div>
             {s?.stortingsstatus && <div><dt>Status i Stortinget</dt><dd>{s.stortingsstatus.tekst}</dd></div>}
             <div><dt>Neste milepæl</dt><dd>{s?.milepael ? milepaelTekst(s.milepael) : <span className="dempet">Ikke oppgitt i kilden</span>}</dd></div>
-            <div><dt>Selskaper</dt><dd><ul className="rd-enkel">{l.map((m) => <li key={m.id}><button className="lenkeknapp" onClick={() => vis(m.id)}>{m.navn}</button> <span className="dempet liten-tekst">· {m.niva === 'dokumentert' ? 'nevnt i kilden' : m.niva === 'sannsynlig' ? 'begrunnet eksponering' : 'lagt til manuelt'} · {MULIGHETNAVN[m.tilstand?.status || 'ny']}{m.tilstand?.ansvarlig ? ` · ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul></dd></div>
+            <div><dt>Selskaper</dt><dd><Selskapsliste l={l} r={r} vis={vis} /></dd></div>
           </dl>
         </li>
       ))}</ol>
       {antall < sortert.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 15)}>Vis flere saker ({sortert.length - antall} til)</button>}
+    </>
+  );
+}
+
+const stor = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** De åtte første selskapene vises direkte, resten bak «Vis alle» (lange lister ble svært høye på iPhone) */
+function Selskapsliste({ l, r, vis }: { l: RMulighet[]; r: RTilstand; vis: (id: string) => void }) {
+  const rad = (m: RMulighet) => <li key={m.id}><button className="lenkeknapp" onClick={() => vis(m.id)}>{m.navn}</button> <span className="dempet liten-tekst">· {m.niva === 'dokumentert' ? 'nevnt i kilden' : m.niva === 'sannsynlig' ? 'begrunnet eksponering' : 'lagt til manuelt'} · {MULIGHETNAVN[m.tilstand?.status || 'ny']}{m.tilstand?.ansvarlig ? ` · ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>;
+  return (
+    <>
+      <ul className="rd-enkel salgskort-selskaper">{l.slice(0, 8).map(rad)}</ul>
+      {l.length > 8 && <details className="salgskort-flere"><summary>Vis alle {l.length} selskaper</summary><ul className="rd-enkel salgskort-selskaper">{l.slice(8).map(rad)}</ul></details>}
     </>
   );
 }
