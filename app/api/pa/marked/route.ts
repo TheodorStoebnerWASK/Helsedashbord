@@ -47,7 +47,11 @@ function rad(s: UniversSelskap, g: Awaited<ReturnType<typeof grunnlag>>) {
   const nok = (x?: number | null) => (x == null ? null : Math.round(x * kurs));
   const k = g.kunde.get(s.orgnr);
   const e = g.eks.get(s.orgnr);
+  // Endring i omsetning fra året før, bare når begge årene er i samme valuta og har positiv omsetning
+  const r1 = s.regnskap?.[1];
+  const vekst = r?.omsetning && r1?.omsetning && r.omsetning > 0 && r1.omsetning > 0 && r.valuta === r1.valuta && r.aar - r1.aar === 1 ? r.omsetning / r1.omsetning - 1 : null;
   return {
+    vekst, valuta: r?.valuta,
     orgnr: s.orgnr, navn: s.navn, logo: s.logo, hoved: s.hoved, under: s.under, fylke: s.fylke, kommune: s.kommune, ansatte: s.ansatte,
     omsetning: s.omsetningNok, aar: r?.aar, driftsresultat: nok(r?.driftsresultat), resultat: nok(r?.resultat), konsern: !!s.konsern,
     medlemAv: s.medlemAv, medlemAvNavn: s.medlemAv ? univers().per.get(s.medlemAv)?.navn : undefined, medlemmer: s.medlemmer?.length || 0,

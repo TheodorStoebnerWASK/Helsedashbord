@@ -97,6 +97,31 @@ export function kortTittel(t: string) {
   return r.charAt(0).toUpperCase() + r.slice(1);
 }
 
+const LOVNAVN = /(?:lov(?:en|a)?|forskrift(?:en)?|loven)$/i;
+/**
+ * Kortere, leservennlig tittel til lister. Den offisielle tittelen endres ikke i datagrunnlaget og vises i sin helhet i
+ * detaljvisningen. Kortes bare når tittelen er lang: samlede representantforslag («A / B») vises med det første,
+ * EØS-samtykker og gjennomføringstekster etter tankestrek tas bort, og lange lovlister forkortes til første lov + «mfl.».
+ */
+export function kortSakstittel(t: string, maks = 90) {
+  let r = kortTittel(utenRef(t.replace(/&#x?[0-9a-f]+;/gi, ' ').replace(/\s+/g, ' ').trim()));
+  r = r.replace(/^(?:forslag|utkast) til\s+/i, '');
+  r = r.charAt(0).toUpperCase() + r.slice(1);
+  if (r.length <= maks) return r;
+  r = r.split(' / ')[0];
+  r = r.replace(/\s+og samtykke til\s+.*$/i, '');
+  // Tankestrek utenfor parentes («… skipsarbeidsloven – gjennomføring av direktiv …»), ikke i «(2020 – 2021)»
+  const rx = /\s[-–]\s/g; let mt: RegExpExecArray | null; let strek = -1;
+  while ((mt = rx.exec(r))) { const før = r.slice(0, mt.index); if ((før.match(/\(/g) || []).length === (før.match(/\)/g) || []).length) { strek = mt.index; break; } }
+  if (r.length > maks && strek >= 25) r = r.slice(0, strek);
+  // «Endringer i hvitvaskingsloven, finansavtaleloven og finansforetaksloven (…)» → «Endringer i hvitvaskingsloven mfl. (…)»
+  const m = /^((?:Midlertidige )?[Ee]ndring(?:er|ar) i (?:midlertidig(?:e)? lov(?:er)? om [^,(]+? i )?)([^,(]+?)((?:,\s*[^,(]+?)*\s+og\s+[^(]+?)(\s*\(.*\))?$/.exec(r);
+  if (r.length > maks && m && LOVNAVN.test(m[2].trim().replace(/\s+mv\.?$/, ''))) r = `${m[1]}${m[2].trim()} mfl.${m[4] || ''}`;
+  r = r.replace(/\s+mv\.(?=\s*\()/, '');
+  if (r.length > maks) { const kutt = r.lastIndexOf(' ', maks - 1); r = r.slice(0, kutt > maks * 0.6 ? kutt : maks - 1).replace(/[,;:\s(]+$/, '') + ' …'; }
+  return r;
+}
+
 /** Liten linjegraf (trend) uten akser. Manglende verdier tegnes ikke. */
 export function Trend({ data, farge = '#3D99C7', bredde = 120, hoyde = 28 }: { data: (number | null)[]; farge?: string; bredde?: number; hoyde?: number }) {
   const v = data.filter((x): x is number => x != null);

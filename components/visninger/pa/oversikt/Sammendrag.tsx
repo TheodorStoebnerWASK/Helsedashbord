@@ -6,10 +6,11 @@ import { useData, Seksjon, Stat, Segment, PartiMerke } from '../../../felles';
 import { mndNavn } from '@/lib/analyse';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { useMalinger, partiId, POP } from '../malinger/felles';
-import { kalenderPa, KalGrupperKompakt } from './Kalender';
+import { kalenderPa, KAL_NAVN, type KalHendelse, type KalType } from './Kalender';
+import { CalendarClock, Coins, FileText, Gavel, MessagesSquare, Scale, Send, Vote, type LucideIcon } from 'lucide-react';
 import { tilRadar, useRadar } from '../overvaking/radar/felles';
 import {
-  utvikling, UTVIKLING_NAVN, ansvarlig, kildeNavn, apneHoringer, kortTittel, paGaTil, dagerSiden, grupperProsess, utenRef,
+  utvikling, UTVIKLING_NAVN, ansvarlig, kildeNavn, apneHoringer, paGaTil, dagerSiden, grupperProsess, utenRef, kortSakstittel, type Utvikling,
 } from './felles';
 
 export function PaSammendrag() {
@@ -197,44 +198,70 @@ export function Halvsirkel({ mandater, regjering }: { mandater: Record<string, n
   );
 }
 
+// ---------- Felles rad for «Siste politiske utvikling» og «Politisk kalender» ----------
+// Samme typografi, radavstand og skillelinjer i begge seksjonene: dato i ren typografi, et lite ikon med farget tekst,
+// kort tittel i medium vekt. Den offisielle tittelen, kildene og øvrige opplysninger ligger i detaljvisningen (åpnes ved klikk).
+const IKON_UTV: Record<Utvikling, LucideIcon> = { forslag: FileText, horing: MessagesSquare, vedtak: Gavel, lov: Scale };
+const IKON_KAL: Record<KalType, LucideIcon> = { salen: Vote, innstilling: CalendarClock, horing: MessagesSquare, frist: Send, budsjett: Coins };
+const UTV_KLASSE: Record<Utvikling, string> = { forslag: 'forslag', horing: 'horing', vedtak: 'vedtak', lov: 'lov' };
+
+function FsDato({ iso, snart }: { iso?: string; snart?: boolean }) {
+  if (!iso) return <span className="pa-fs-dato" />;
+  const d = new Date(iso);
+  const ukedag = d.toLocaleDateString('nb-NO', { weekday: 'short' }).replace('.', '');
+  const mnd = d.toLocaleDateString('nb-NO', { month: 'short' }).replace('.', '');
+  return <span className={`pa-fs-dato${snart ? ' snart' : ''}`}><span className="pa-fs-ukedag">{ukedag}</span><span className="pa-fs-dag">{d.getDate()}. {mnd}</span></span>;
+}
+function FsMerke({ Ikon, tekst, klasse }: { Ikon: LucideIcon; tekst: string; klasse: string }) {
+  return <span className={`pa-fs-merke pa-fs-${klasse}`}><Ikon size={14} strokeWidth={1.75} aria-hidden="true" />{tekst}</span>;
+}
+function FsRad({ iso, snart, merke, meta, tittel, children }: { iso?: string; snart?: boolean; merke: React.ReactNode; meta?: string; tittel: string; children: React.ReactNode }) {
+  return (
+    <li className="pa-fs-rad">
+      <FsDato iso={iso} snart={snart} />
+      <div className="pa-fs-innhold">
+        <span className="pa-fs-linje">{merke}{meta && <span className="pa-fs-meta">{meta}</span>}</span>
+        <details className="pa-fs-detalj">
+          <summary className="pa-fs-tittel">{tittel}</summary>
+          <div className="pa-fs-mer">{children}</div>
+        </details>
+      </div>
+    </li>
+  );
+}
+const kl = (iso: string) => new Date(iso).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
+
 // ---------- Siste politiske utvikling ----------
 // Samme lovforslag hos regjeringen og på Stortinget vises én gang (gruppert på dokumentreferansen).
 function SisteUtvikling() {
-  const { data, katNavn, katFarge } = useData();
+  const { data, katNavn } = useData();
   const grupper = useMemo(() => grupperProsess(data.elementer
     .filter((e) => utvikling(e) && dagerSiden(e.dato) >= -1 && dagerSiden(e.dato) <= 60)
-    // Store endringer først innenfor samme dag, ellers nyeste først
+    // Store endringer først innenfor samme dag, ellers nyeste først (klassifiseringen brukes fortsatt, men vises ikke i lista)
     .sort((a, b) => (b.dato || '').slice(0, 10).localeCompare((a.dato || '').slice(0, 10)) || Number(!!b.storEndring) - Number(!!a.storEndring))),
   [data]);
-  const dato = (s?: string) => (s ? new Date(s).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : '');
   return (
     <Seksjon tittel="Siste politiske utvikling" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/endringer', { periode: '30', store: false })}>Se alle</button>}>
       {grupper.length === 0 ? <p className="tomt">Ingen nye saker siste 60 dager.</p> : (
-        <ul className="pa-utvikling">
-          {grupper.slice(0, 5).map(({ e, andre }) => (
-            <li key={e.id}>
-              <span className="pa-dato">{dato(e.dato)}</span>
-              <span className="pa-utv-innhold">
-                <span className="pa-utv-meta">
-                  <span className={`utv-merke utv-${utvikling(e)}`}>{UTVIKLING_NAVN[utvikling(e)!]}</span>
-                  {e.storEndring && <span className="utv-stor">Stor endring</span>}
-                  <span className="dempet">{ansvarlig(e, data)}</span>
-                </span>
-                <a href={e.url} target="_blank" rel="noreferrer" className="pa-utv-tittel">{kortTittel(utenRef(e.tittel))}</a>
-                <span className="pa-utv-fot">
-                  {e.kategori && <span className="merke"><i className="prikk" style={{ background: katFarge(e.kategori) }} />{katNavn(e.kategori)}</span>}
-                  {[e, ...andre].map((x) => x.url ? <a key={x.id} className="dempet" href={x.url} target="_blank" rel="noreferrer">{kildeNavn(x)}</a> : <span key={x.id} className="dempet">{kildeNavn(x)}</span>)}
-                </span>
-              </span>
-            </li>
-          ))}
+        <ul className="pa-fs-liste">
+          {grupper.slice(0, 5).map(({ e, andre }) => {
+            const u = utvikling(e)!;
+            const full = utenRef(e.tittel);
+            return (
+              <FsRad key={e.id} iso={e.dato} merke={<FsMerke Ikon={IKON_UTV[u]} tekst={UTVIKLING_NAVN[u]} klasse={UTV_KLASSE[u]} />} meta={ansvarlig(e, data)} tittel={kortSakstittel(e.tittel)}>
+                <p className="pa-fs-full">{full}</p>
+                <p className="pa-fs-info">{[ansvarlig(e, data), e.kategori ? katNavn(e.kategori) : null, e.henvisning].filter(Boolean).join(' · ')}</p>
+                <p className="pa-fs-kilder">Kilde: {[e, ...andre].map((x, i) => <span key={x.id}>{i ? ', ' : ''}{x.url ? <a href={x.url} target="_blank" rel="noreferrer">{kildeNavn(x)}</a> : kildeNavn(x)}</span>)}</p>
+              </FsRad>
+            );
+          })}
         </ul>
       )}
     </Seksjon>
   );
 }
 
-// ---------- Kommende milepæler ----------
+// ---------- Politisk kalender ----------
 // Hendelser i samme behandling (samme dag, type og klokkeslett, f.eks. åtte lovsaker til votering) vises som én rad.
 function Milepaler() {
   const { data } = useData();
@@ -243,9 +270,38 @@ function Milepaler() {
     return kalenderPa(data).filter((h) => !h.omtrentlig && new Date(h.dato).getTime() >= nå - 864e5 / 2 && new Date(h.dato).getTime() <= nå + 21 * 864e5)
       .sort((a, b) => a.dato.localeCompare(b.dato));
   }, [data]);
+  const grupper: KalHendelse[][] = [];
+  for (const h of liste) {
+    const g = grupper.find((x) => x[0].type === h.type && x[0].dato.slice(0, 16) === h.dato.slice(0, 16) && x[0].type !== 'budsjett');
+    if (g) g.push(h); else grupper.push([h]);
+  }
+  const vist = grupper.slice(0, 5);
+  const rest = grupper.slice(5).reduce((a, g) => a + g.length, 0);
+  const snart = (iso: string) => (new Date(iso).getTime() - Date.now()) / 864e5 <= 3;
   return (
-    <Seksjon tittel="Kommende milepæler" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/kalender')}>Kalender</button>}>
-      {liste.length === 0 ? <p className="tomt">Ingen kjente hendelser de neste tre ukene.</p> : <KalGrupperKompakt liste={liste} maks={5} />}
+    <Seksjon tittel="Politisk kalender" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/kalender')}>Kalender</button>}>
+      {liste.length === 0 ? <p className="tomt">Ingen kjente hendelser de neste tre ukene.</p> : <>
+        <ul className="pa-fs-liste">
+          {vist.map((g) => {
+            const h = g[0];
+            const merke = <FsMerke Ikon={IKON_KAL[h.type]} tekst={KAL_NAVN[h.type]} klasse={`kal-${h.type}`} />;
+            const meta = h.harTid ? `kl. ${kl(h.dato)}` : undefined;
+            if (g.length > 1) return (
+              <FsRad key={h.id} iso={h.dato} snart={snart(h.dato)} merke={merke} meta={meta} tittel={`${g.length} saker`}>
+                <ul className="pa-fs-saker">{g.map((x) => <li key={x.id}>{x.url ? <a href={x.url} target="_blank" rel="noreferrer">{x.tittel}</a> : x.tittel}</li>)}</ul>
+              </FsRad>
+            );
+            return (
+              <FsRad key={h.id} iso={h.dato} snart={snart(h.dato)} merke={merke} meta={meta} tittel={kortSakstittel(h.tittel)}>
+                <p className="pa-fs-full">{h.tittel}</p>
+                {(h.komite || h.detalj) && <p className="pa-fs-info">{[h.komite ? data.komiteNavn[h.komite] : null, h.detalj].filter(Boolean).join(' · ')}</p>}
+                {h.url && <p className="pa-fs-kilder">Kilde: <a href={h.url} target="_blank" rel="noreferrer">{/regjeringen/.test(h.url) ? 'regjeringen.no' : 'stortinget.no'}</a></p>}
+              </FsRad>
+            );
+          })}
+        </ul>
+        {rest > 0 && <p className="pa-fs-rest">{rest} hendelser til i perioden.</p>}
+      </>}
     </Seksjon>
   );
 }
