@@ -43,22 +43,27 @@ export async function bygg(radar: RadarFil) {
   const { signaler, dokumenter, kilder, logg } = radarData();
   const grense = new Date(Date.now() - VINDU_DAGER * 864e5).toISOString().slice(0, 10);
   const aktuelle = justerMedTilbakemelding(signaler.filter((s) => (s.dato || s.funnet) >= grense), radar.vurderinger, dokumenter);
-  // Koblinger er dyre å regne ut; gjenbrukes i ett minutt så lenge profilene ikke er endret
-  const nøkkel = JSON.stringify(Object.values(radar.profiler).map((p) => [p.orgnr, p.endret]));
-  if (!koblingCache || koblingCache.nøkkel !== nøkkel || Date.now() - koblingCache.tid > 60_000) {
+  // Koblinger er dyre å regne ut. De gjenbrukes så lenge profilene og vurderingene er de samme. Etter ti minutter
+  // regnes de ut på nytt i bakgrunnen (kunderelasjoner fra CRM-ene kan ha endret seg), mens forrige resultat brukes.
+  const nøkkel = JSON.stringify([Object.values(radar.profiler).map((p) => [p.orgnr, p.endret]), Object.keys(radar.vurderinger).length]);
+  const regn = async () => {
     const selskaper = await alleSelskaper(radar.profiler);
     const indeks = lagIndeks(selskaper);
     const per = new Map<string, { liste: Kobling[]; muligTotalt: number }>();
-    ANALYSE.clear();
+    const analyse = new Map<string, Analyse>();
     for (const s of aktuelle) {
       const uten = analyser(s);
       if (uten.niva !== 'ratreff' || radar.vurderinger[s.id]) per.set(s.id, koblinger(s, dokumenter[s.dok], indeks));
-      ANALYSE.set(s.id, per.has(s.id) ? analyser(s, per.get(s.id)!.liste) : uten);
+      analyse.set(s.id, per.has(s.id) ? analyser(s, per.get(s.id)!.liste) : uten);
     }
+    ANALYSE.clear(); for (const [k, v] of analyse) ANALYSE.set(k, v);
     koblingCache = { nøkkel, tid: Date.now(), per, selskaper };
-  }
-  return { aktuelle, dokumenter, kilder, logg, koblinger: koblingCache.per, selskaper: koblingCache.selskaper };
+  };
+  if (!koblingCache || koblingCache.nøkkel !== nøkkel) { await (pågår ||= regn().finally(() => { pågår = null; })); }
+  else if (Date.now() - koblingCache.tid > 10 * 60_000 && !pågår) { pågår = regn().catch(() => {}).finally(() => { pågår = null; }); }
+  return { aktuelle, dokumenter, kilder, logg, koblinger: koblingCache!.per, selskaper: koblingCache!.selskaper };
 }
+let pågår: Promise<void> | null = null;
 
 /** Salgsmuligheter: kommersielt relevante signaler med begrunnet selskapseksponering hos virksomheter som ikke er kunder.
  *  - Bransjerelevans alene gir aldri salgsmulighet.

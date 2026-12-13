@@ -17,9 +17,12 @@ export const maxDuration = 60;
 type Rel = 'kunde' | 'prospekt' | 'tidligere' | 'ingen';
 interface Eksponering { dok: number; sann: number; signaler: { id: string; niva: string }[] }
 
+let GRUNNLAG: { per: unknown; g: { radar: Awaited<ReturnType<typeof lesRadar>>; data: Awaited<ReturnType<typeof bygg>>; kunde: Map<string, { sektor: string; status?: string; ansvarlig?: string }[]>; eks: Map<string, Eksponering> } } | null = null;
+/** Kunderelasjoner og eksponering per selskap. Gjenbrukes så lenge radarens koblinger er de samme (se bygg()). */
 async function grunnlag() {
   const radar = kunderAktivert() ? await lesRadar() : tomRadar();
   const data = await bygg(radar);
+  if (GRUNNLAG && GRUNNLAG.per === data.koblinger) return { ...GRUNNLAG.g, radar, data };
   // Kunderelasjon fra CRM-ene (alle dashbord), per org.nr.
   const kunde = new Map<string, { sektor: string; status?: string; ansvarlig?: string }[]>();
   for (const s of data.selskaper) if (s.kunde.length) kunde.set(s.orgnr, s.kunde);
@@ -32,11 +35,13 @@ async function grunnlag() {
     e.signaler.push({ id: sid, niva: k.niva });
     eks.set(k.orgnr, e);
   }
+  GRUNNLAG = { per: data.koblinger, g: { radar, data, kunde, eks } };
   return { radar, data, kunde, eks };
 }
 const relasjon = (k?: { status?: string }[]): Rel => (!k?.length ? 'ingen' : k.some((x) => x.status === 'kunde') ? 'kunde' : k.some((x) => x.status === 'prospekt' || !x.status) ? 'prospekt' : 'tidligere');
 const REL_NAVN: Record<Rel, string> = { kunde: 'Kunde', prospekt: 'I salgsoppfølging', tidligere: 'Tidligere kunde', ingen: 'Ingen relasjon' };
 
+const FORVALTNING = /(?:direktoratet|tilsynet|departementet|helseforetak|sykehuset\b.*\bHF$|\bHF$|\bRHF$)/iu;
 const STR = [[5, 49, '5–49'], [50, 249, '50–249'], [250, 999, '250–999'], [1000, Infinity, '1 000 eller flere']] as const;
 const OMS = [[0, 1e8, 'Under 100 mill.'], [1e8, 1e9, '100 mill. – 1 mrd.'], [1e9, 1e10, '1–10 mrd.'], [1e10, Infinity, 'Over 10 mrd.']] as const;
 
@@ -161,7 +166,17 @@ export async function GET(req: NextRequest) {
     const str = q.get('storrelse') || '', oms = q.get('omsetning') || '', rel = q.get('relasjon') || '', eks = q.get('eksponering') || '', okonomi = q.get('okonomi') || '';
     const sorter = q.get('sorter') || 'omsetning', ansvarlig = q.get('ansvarlig') || '', alleKonsern = q.get('konsern') === 'alle';
     const side = Math.max(1, Number(q.get('side')) || 1), per = Math.min(100, Math.max(10, Number(q.get('per')) || 50));
-    let rader = U.liste.map((s) => rad(s, g));
+    // Pitchlisten: kommersielle virksomheter, universiteter, forskningsinstitutter og organisasjoner. Helseforetak,
+    // departementer, direktorater og tilsyn hører hjemme som politiske aktører andre steder i dashbordet.
+    let rader = U.liste.filter((s) => !FORVALTNING.test(s.navn) && !['HF', 'RHF', 'STAT', 'FYLK', 'KOMM'].includes(s.form || '')).map((s) => rad(s, g));
+    // Selskaper rådgiverne har lagt til manuelt (eller som finnes i CRM-ene), men som ikke er i markedsregisteret
+    for (const x of g.data.selskaper) {
+      if (U.per.has(x.orgnr) || !(x.profil?.lagtTil || x.kunde.length)) continue;
+      const k = g.kunde.get(x.orgnr), e = g.eks.get(x.orgnr);
+      rader.push({ vekst: null, valuta: undefined, orgnr: x.orgnr, navn: x.navn, logo: undefined, hoved: [], under: x.under || [], fylke: undefined, kommune: undefined, ansatte: x.profil?.brreg?.ansatte ?? null,
+        omsetning: null, aar: undefined, konsernTall: undefined, driftsresultat: null, resultat: null, konsern: false, medlemAv: undefined, medlemAvNavn: undefined, medlemmer: 0,
+        signaler: (e?.dok || 0) + (e?.sann || 0), dokumentert: e?.dok || 0, relasjon: relasjon(k), kunde: k?.map((y) => ({ sektor: SEKTORNAVN[y.sektor] || y.sektor, status: y.status, ansvarlig: finnTeam(y.ansvarlig || '')?.navn || y.ansvarlig })), manuell: true } as ReturnType<typeof rad> & { manuell: boolean });
+    }
     if (sok) rader = rader.filter((r) => r.navn.toLowerCase().includes(sok) || r.orgnr.includes(sok));
     const ansvarlige = [...new Set(rader.flatMap((r) => (r.kunde || []).map((k) => k.ansvarlig).filter(Boolean)))].sort() as string[];
     if (hoved) rader = rader.filter((r) => r.hoved[0] === hoved);
@@ -180,11 +195,14 @@ export async function GET(req: NextRequest) {
     if (rel) rader = rader.filter((r) => (rel === 'relasjon' ? r.relasjon !== 'ingen' : r.relasjon === rel));
     if (eks === 'signaler') rader = rader.filter((r) => r.signaler > 0);
     if (eks === 'dokumentert') rader = rader.filter((r) => r.dokumentert > 0);
+    const vv = (r: { vekst?: number | null; omsetning: number | null }) => (r.omsetning != null && r.omsetning >= 2e7 ? r.vekst ?? null : null);
     const cmp: Record<string, (a: typeof rader[number], b: typeof rader[number]) => number> = {
       omsetning: (a, b) => (b.omsetning ?? -1) - (a.omsetning ?? -1),
       ansatte: (a, b) => (b.ansatte ?? -1) - (a.ansatte ?? -1),
       resultat: (a, b) => (b.driftsresultat ?? -Infinity) - (a.driftsresultat ?? -Infinity),
       signaler: (a, b) => b.signaler - a.signaler || (b.omsetning ?? -1) - (a.omsetning ?? -1),
+      // Vekst fra et svært lavt nivå (f.eks. nye selskaper) sier lite; under 20 mill. kr i omsetning sorteres etter de andre
+      vekst: (a, b) => (vv(b) ?? -Infinity) - (vv(a) ?? -Infinity) || (b.omsetning ?? -1) - (a.omsetning ?? -1),
       navn: (a, b) => a.navn.localeCompare(b.navn, 'nb'),
     };
     rader.sort(cmp[sorter] || cmp.omsetning);
@@ -196,8 +214,19 @@ export async function GET(req: NextRequest) {
   }
 
   if (del === 'profil') {
-    const s = U.per.get(q.get('orgnr') || '');
-    if (!s) return Response.json({ feil: 'Fant ikke selskapet i markedsregisteret' }, { status: 404 });
+    const orgnr = q.get('orgnr') || '';
+    const s = U.per.get(orgnr);
+    if (!s) {
+      // Selskaper lagt inn manuelt eller bare registrert i Kunder og salg (ikke i markedsregisteret)
+      const x = g.data.selskaper.find((y) => y.orgnr === orgnr);
+      const k = g.kunde.get(orgnr);
+      if (!x && !k) return Response.json({ feil: 'Fant ikke selskapet' }, { status: 404 });
+      const navn = x?.profil?.navn || x?.navn || x?.profil?.brreg?.navn || orgnr;
+      const r0 = { orgnr, navn, logo: undefined, hoved: [], under: x?.under || [], ansatte: x?.profil?.brreg?.ansatte ?? null, omsetning: null, driftsresultat: null, resultat: null, vekst: null, konsern: false, medlemmer: 0,
+        signaler: 0, dokumentert: 0, relasjon: relasjon(k), kunde: k?.map((y) => ({ sektor: SEKTORNAVN[y.sektor] || y.sektor, status: y.status, ansvarlig: finnTeam(y.ansvarlig || '')?.navn || y.ansvarlig })) };
+      const muligheter = Object.entries(g.radar.muligheter).filter(([id]) => id.endsWith(`~${orgnr}`)).map(([id, m]) => ({ id, status: m.status, ansvarlig: finnTeam(m.ansvarlig || '')?.navn, dato: m.dato, ki: m.ki }));
+      return Response.json({ selskap: { ...r0, hovedNavn: [], underNavn: [], naceTekst: x?.profil?.brreg?.naceTekst?.[0], formaal: x?.profil?.brreg?.formaal, hjemmeside: x?.profil?.brreg?.hjemmeside, omsetningNok: null }, rad: r0, signaler: [], muligheter, profil: x?.profil || null, grunnprofil: null, lisenser: [], registre: x?.registre || ['Lagt til manuelt'] });
+    }
     const e = g.eks.get(s.orgnr);
     const perId = new Map(g.data.aktuelle.map((x) => [x.id, x]));
     const signaler = (e?.signaler || []).map(({ id, niva }) => {

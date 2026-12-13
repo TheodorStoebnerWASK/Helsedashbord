@@ -54,7 +54,7 @@ export function telling(t: Tilstand | null) {
 const START = 'wa-ov-start';
 export function tilOvervaking(side: 'ovmin' | 'ovsaker' | 'ovsok' | 'ovfelles', valg?: Record<string, string>) {
   try { sessionStorage.setItem(START, JSON.stringify({ side, valg: valg || {} })); } catch { /* ok */ }
-  location.hash = `overvak/${side}`;
+  location.hash = `kunder/${side}`;
   window.scrollTo({ top: 0 });
 }
 export function useStartValg(side: string): Record<string, string> | null {
@@ -313,7 +313,7 @@ export function ProfilMeny() {
   const sum = n.treff + n.saker;
   const meg = t?.brukere.find((b) => b.id === t.meg);
   const init = meg ? meg.fullt.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase() : '';
-  const gaa = (side: string) => { setApen(false); location.hash = `overvak/${side}`; window.scrollTo({ top: 0 }); };
+  const gaa = (side: string) => { setApen(false); location.hash = `kunder/${side}`; window.scrollTo({ top: 0 }); };
   return (
     <div className="profilmeny" ref={boks}>
       <button className="profil-ikon" aria-expanded={apen} aria-haspopup="menu" onClick={() => setApen(!apen)} title={meg ? meg.fullt : 'Profil'}>
@@ -325,7 +325,9 @@ export function ProfilMeny() {
           <p className="profilmeny-navn">{meg ? meg.fullt : 'Ikke innlogget i Overvåking'}</p>
           <button role="menuitem" onClick={() => gaa('ovmin')}>{meg ? 'Min overvåking' : 'Logg inn i Overvåking'}{sum > 0 && <span className="teller">{sum > 99 ? '99+' : sum}</span>}</button>
           {meg && <button role="menuitem" onClick={() => gaa('ovsaker')}>Saker jeg følger</button>}
-          {meg && <button role="menuitem" onClick={() => gaa('ovvarsling')}>Varsler og rapporter</button>}
+          <button role="menuitem" onClick={() => gaa('ovrapporter')}>Ukesrapport</button>
+          {meg && <button role="menuitem" onClick={() => gaa('ovvarsling')}>Varsling</button>}
+          <button role="menuitem" onClick={() => gaa('ovkilder')}>Innstillinger: kilder og kjøringer</button>
           <button role="menuitem" className="profilmeny-ut" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
         </div>
       )}

@@ -10,8 +10,8 @@ import { dato } from '../felles';
 import { Notater } from '../../../kunder';
 import { useHusk } from '../../../../husk';
 
-export function RadarMuligheter() {
-  return <MedRadar>{(r) => <Muligheter r={r} />}</MedRadar>;
+export function RadarMuligheter({ bareSelskap }: { bareSelskap?: boolean } = {}) {
+  return <MedRadar>{(r) => <Muligheter r={r} bareSelskap={bareSelskap} />}</MedRadar>;
 }
 export function Kundeoppfolging() {
   return <MedRadar>{(r) => <Kunder r={r} />}</MedRadar>;
@@ -25,7 +25,7 @@ export function Selskapsprofiler() {
 // Automatiske kandidater skilles fra muligheter en rådgiver har vurdert. Ingenting sendes, avtales eller endres i CRM-et
 // uten at en rådgiver trykker på knappen.
 const RANG = { raskt: 0, venter: 1, oppfolging: 2, folg: 3 } as const;
-function Muligheter({ r }: { r: RTilstand }) {
+function Muligheter({ r, bareSelskap }: { r: RTilstand; bareSelskap?: boolean }) {
   const start = useRadarStart('ovmuligheter');
   const [status, setStatus] = useHusk<'apne' | 'vurdert' | 'avvist' | 'overfort' | 'alle'>('overvaking/radar/Muligheter:status', 'apne');
   const [ansvarlig, setAnsvarlig] = useHusk('overvaking/radar/Muligheter:ansvarlig', '');
@@ -33,7 +33,8 @@ function Muligheter({ r }: { r: RTilstand }) {
   const [sektorValg, setSektorValg] = useHusk('overvaking/radar/Muligheter:sektorValg', '');
   const [antall, setAntall] = useState(20);
   // Standard er én rad per politisk sak (signal), med berørte selskaper under; «Per selskap» finnes fortsatt
-  const [visning, setVisning] = useHusk<'selskap' | 'sak'>('overvaking/radar/Muligheter:visning2', 'sak');
+  const [visning0, setVisning] = useHusk<'selskap' | 'sak'>('overvaking/radar/Muligheter:visning2', 'sak');
+  const visning = bareSelskap ? 'selskap' : visning0;
   const [fokus, setFokus] = useState<string | null>(null);
   useEffect(() => { if (start?.id) { setFokus(start.id); setStatus('alle'); setVisning('selskap'); } if (start?.sektor) setSektorValg(start.sektor); }, [start]);
   const perId = new Map(r.signaler.map((s) => [s.id, s]));
@@ -55,7 +56,7 @@ function Muligheter({ r }: { r: RTilstand }) {
           <select value={ansvarlig} onChange={(e) => setAnsvarlig(e.target.value)} aria-label="Ansvarlig rådgiver"><option value="">Alle rådgivere</option><option value="uten">Uten ansvarlig</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
           <select value={niva} onChange={(e) => setNiva(e.target.value)} aria-label="Kobling"><option value="">Alle koblinger</option><option value="dokumentert">Nevnt i kilden</option><option value="sannsynlig">Konkret eksponering</option><option value="mulig">Lagt til manuelt</option></select>
         </div>
-        <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'sak', navn: 'Per politisk sak' }, { id: 'selskap', navn: 'Per selskap' }]} />
+        {!bareSelskap && <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'sak', navn: 'Per politisk sak' }, { id: 'selskap', navn: 'Per selskap' }]} />}
         <details className="dempet liten-tekst rd-om"><summary>Slik lages kandidatene</summary>Kandidater lages automatisk når et nytt signal fra myndighetene har en dokumentert eller sannsynlig kobling til et selskap som ikke er kunde. Historiske referanser, budsjettlinjer og bransjetreff alene gir ikke kandidater. En kandidat er ikke vurdert før en rådgiver har gjort det. Systemet kontakter ingen.</details>
         {visning === 'sak' ? <PerSak liste={r.muligheter.filter(passer)} r={r} perId={perId} vis={(id) => { setFokus(id); setVisning('selskap'); }} /> : kort.length === 0 ? <p className="tomt">Ingen salgsmuligheter med disse valgene.</p> : (
           <ol className="salgskort">{kort.slice(0, antall).map((k, i) => <Salgskort key={k.orgnr} nr={i + 1} liste={k.liste} r={r} perId={perId} />)}</ol>
@@ -89,7 +90,7 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
         <span className="salgskort-nr">{nr}</span>
         {info?.logo ? <img className="logo" src={info.logo} alt="" width={36} height={36} /> : <span className="logo logo-init" style={{ width: 36, height: 36 }} aria-hidden>{m.navn.slice(0, 2).toUpperCase()}</span>}
         <div className="salgskort-navn">
-          <a className="navnlenke" href={`#pamarked/pprofil/${m.orgnr}`}><b>{m.navn}</b></a>
+          <a className="navnlenke" href={`#kunder/pprofil/${m.orgnr}`}><b>{m.navn}</b></a>
           <span className="salgskort-meta">
             {sektorer.length > 0 && <span>{sektorer.join(', ')}</span>}
             <span className={`rd-status rd-status-${t?.status || 'ny'}`}>{vurdert ? MULIGHETNAVN[t!.status] : ki || s?.analysert ? 'Kandidat, KI-vurdert' : 'Til vurdering, ikke analysert'}</span>
@@ -127,7 +128,7 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
       <div className="salgskort-steg">
         <div className="ov-knapper">
           <select value={t?.ansvarlig || ''} onChange={(e) => kjor('mulighet', { ansvarlig: e.target.value })} aria-label="Tildel rådgiver"><option value="">Tildel rådgiver</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
-          <a className="knapp knapp--stille" href={`#pamarked/pprofil/${m.orgnr}`}>Åpne profil</a>
+          <a className="knapp knapp--stille" href={`#kunder/pprofil/${m.orgnr}`}>Åpne profil</a>
           {t?.status !== 'lagret' && t?.status !== 'overfort' && <button className="knapp knapp--stille" disabled={!!jobber} onClick={() => kjor('mulighet', { status: 'lagret' })}>Følg sak</button>}
           {t?.status !== 'vurdert' && t?.status !== 'overfort' && <button className="knapp knapp--stille" disabled={!!jobber} onClick={() => kjor('mulighet', { status: 'vurdert' })}>Marker som vurdert</button>}
           <button className="knapp knapp--stille" disabled={!!jobber} onClick={() => kjor('kianalyse')}>{jobber === 'kianalyse' ? 'Analyserer …' : ki ? 'Ny KI-analyse' : 'KI-analyse'}</button>
@@ -144,7 +145,7 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
   );
 }
 
-function MulighetRad({ m, s, r, aapen, sett }: { m: RMulighet; s?: RSignal; r: RTilstand; aapen: boolean; sett: (id: string | null) => void }) {
+export function MulighetRad({ m, s, r, aapen, sett }: { m: RMulighet; s?: RSignal; r: RTilstand; aapen: boolean; sett: (id: string | null) => void }) {
   const [feil, setFeil] = useState('');
   const [melding, setMelding] = useState('');
   const [behov, setBehov] = useState(m.tilstand?.behov || '');
@@ -271,7 +272,7 @@ function KundeHandlinger({ orgnr, navn, rader, r, perId }: { orgnr: string; navn
       <div className="ov-knapper">
         <select value={tilstand?.ansvarlig || ''} onChange={(e) => lagre({ ansvarlig: e.target.value })} aria-label="Tildel rådgiver"><option value="">Tildel rådgiver</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
         <button className={`knapp knapp--stille${tilstand?.status === 'lagret' ? ' aktiv' : ''}`} onClick={() => lagre({ status: tilstand?.status === 'lagret' ? 'ny' : 'lagret' })}>{tilstand?.status === 'lagret' ? '✓ Følges' : 'Følg'}</button>
-        <a className="knapp knapp--stille" href={`#pamarked/pprofil/${orgnr}`}>Åpne profil</a>
+        <a className="knapp knapp--stille" href={`#kunder/pprofil/${orgnr}`}>Åpne profil</a>
         <button className="knapp knapp--stille" onClick={lagNotat}>Lag kort kundenotat</button>
       </div>
       {feil && <p className="advarsel liten-tekst">{feil}</p>}
@@ -334,7 +335,7 @@ const FELT: { id: keyof Profil; navn: string; liste?: boolean; hjelp: string }[]
   { id: 'bransjer', navn: 'Bransjer (overstyrer NACE)', liste: true, hjelp: 'Bransje-id-er, f.eks. finans, landbruk-mat' },
 ];
 
-function ProfilDetalj({ orgnr, r }: { orgnr: string; r: RTilstand }) {
+export function ProfilDetalj({ orgnr, r }: { orgnr: string; r: RTilstand }) {
   const [d, setD] = useState<{ selskap: RadarSelskap | null; profil: Profil | null; signaler: (RSignal & { kobling?: { niva: string; grunn: string[] } })[]; bransjeSignaler: number } | null>(null);
   const [felt, setFelt] = useState<Record<string, string>>({});
   const [feil, setFeil] = useState('');
@@ -516,7 +517,7 @@ function SakKort({ s, liste: l, r, kunder, vis }: { s?: RSignal; liste: RMulighe
         <ul className="sakkort-selskaper">{sortert.map((m) => (
           <li key={m.id}>
             <Logoboks orgnr={m.orgnr} navn={m.navn} r={r} />
-            <span className="sakkort-sel-navn"><a href={`#pamarked/pprofil/${m.orgnr}`}>{m.navn}</a><span className="sakkort-dempet">{m.niva === 'dokumentert' ? 'Nevnt i kilden' : m.niva === 'sannsynlig' ? 'Begrunnet eksponering' : 'Lagt til manuelt'} · {MULIGHETNAVN[m.tilstand?.status || 'ny']}{m.tilstand?.ansvarlig ? ` · ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></span>
+            <span className="sakkort-sel-navn"><a href={`#kunder/pprofil/${m.orgnr}`}>{m.navn}</a><span className="sakkort-dempet">{m.niva === 'dokumentert' ? 'Nevnt i kilden' : m.niva === 'sannsynlig' ? 'Begrunnet eksponering' : 'Lagt til manuelt'} · {MULIGHETNAVN[m.tilstand?.status || 'ny']}{m.tilstand?.ansvarlig ? ` · ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></span>
             <span className="sakkort-sel-knapper">
               <button className="lenkeknapp" onClick={() => vis(m.id)}>Detaljer</button>
               {!['overfort'].includes(m.tilstand?.status || '') && <button className="lenkeknapp" disabled={!!jobber} onClick={() => confirm(`Overføre ${m.navn} til salgsoppfølging? Selskapet legges inn som prospekt med kilde og begrunnelse. Ingen kontaktes.`) && alle('overfor', {}, [m], `${m.navn} er overført til salgsoppfølging. Ingen er kontaktet.`)}>Overfør</button>}

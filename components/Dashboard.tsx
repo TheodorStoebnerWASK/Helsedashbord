@@ -64,15 +64,14 @@ import { Velgerne } from './visninger/pa/velgere/Seksjoner';
 import { Departementer } from './visninger/pa/Departementer';
 import { LokaltFilter } from './visninger/pa/stortinget/felles';
 import { PaSammendrag } from './visninger/pa/oversikt/Sammendrag';
-import { RadarSammendrag } from './visninger/pa/overvaking/radar/Sammendrag';
+import { KsSammendrag, KsSignaler, KsSalgsmuligheter, KsKundeoppfolging } from './visninger/pa/kunder/KunderSalg';
 import { MinOvervaking } from './visninger/pa/overvaking/MinOvervaking';
 import { SakerJegFolger } from './visninger/pa/overvaking/Saker';
 import { LagredeSok } from './visninger/pa/overvaking/LagredeSok';
 import { FellesOvervaking } from './visninger/pa/overvaking/FellesOvervaking';
 import { ProfilMeny } from './visninger/pa/overvaking/felles';
 import { PaMarkedsoversikt, PaSelskaper, PaSammenlign, PaSelskapsprofil } from './visninger/pa/marked/Marked';
-import { PolitiskeSignaler } from './visninger/pa/overvaking/radar/Signaler';
-import { RadarMuligheter, Kundeoppfolging, Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
+import { Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
 import { RadarRapporter, RadarVarsling, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
 import { PaKalender } from './visninger/pa/oversikt/Kalender';
 import { PaOmrader } from './visninger/pa/oversikt/Omrader';
@@ -192,18 +191,19 @@ const FANER_KRITISK = [FANER_MARITIM[0], FANER_MARITIM[1], FANER_MARITIM[2], { i
 const GRUPPESTART = new Set(['nyheter', 'opinion']);
 const FANER_PA = [
   { id: 'oversikt', navn: 'Oversikt', under: OVERSIKT_UNDER },
-  { id: 'pamarked', navn: 'Marked', under: [
-    { id: 'pmarked', navn: 'Markedsoversikt' },
-    { id: 'pselskaper', navn: 'Selskaper' },
-    { id: 'psammenlign', navn: 'Sammenlign' },
-    { id: 'pprofil', navn: 'Selskapsprofil', skjult: true, fane: 'pselskaper' },
-  ] },
-  { id: 'overvak', navn: 'Overvåking', under: [
+  // Kunder og salg: Marked og Overvåking i én hovedfane, som Kunder og salg i WA Helse.
+  // Skjulte sider (profil, sammenligning, rapporter, varsling, kilder) har ingen egen fane, men adressene virker.
+  { id: 'kunder', navn: 'Kunder og salg', under: [
     { id: 'ovsammendrag', navn: 'Sammendrag' },
-    { id: 'ovsignaler', navn: 'Politiske signaler', deler: [{ id: 'ovsignaler', navn: 'Signaler' }, { id: 'ovsaker', navn: 'Saker vi følger' }, { id: 'ovmin', navn: 'Min overvåking' }, { id: 'ovsok', navn: 'Overvåkingssøk' }, { id: 'ovfelles', navn: 'Felles overvåking' }] },
+    { id: 'pselskaper', navn: 'Pitchliste' },
     { id: 'ovmuligheter', navn: 'Salgsmuligheter' },
-    { id: 'ovkunder', navn: 'Kundeoppfølging', deler: [{ id: 'ovkunder', navn: 'Kunder med oppdateringer' }, { id: 'ovselskaper', navn: 'Eksponeringsprofiler' }] },
-    { id: 'ovrapporter', navn: 'Rapporter', deler: [{ id: 'ovrapporter', navn: 'Rapporter' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
+    { id: 'ovsignaler', navn: 'Politiske signaler', deler: [{ id: 'ovsignaler', navn: 'Alle saker' }, { id: 'ovmin', navn: 'Min overvåking' }, { id: 'ovsaker', navn: 'Saker jeg følger', i: 'ovmin' }, { id: 'ovsok', navn: 'Overvåkingssøk', i: 'ovmin' }, { id: 'ovfelles', navn: 'Felles overvåking' }] },
+    { id: 'ovkunder', navn: 'Kundeoppfølging' },
+    { id: 'pprofil', navn: 'Selskapsprofil', skjult: true, fane: 'pselskaper' },
+    { id: 'psammenlign', navn: 'Sammenlign', skjult: true, fane: 'pselskaper' },
+    { id: 'pmarked', navn: 'Markedsoversikt', skjult: true, fane: 'pselskaper' },
+    { id: 'ovselskaper', navn: 'Eksponeringsprofiler', skjult: true, fane: 'ovkunder' },
+    { id: 'ovrapporter', navn: 'Rapporter og varsling', skjult: true, fane: 'ovsammendrag', deler: [{ id: 'ovrapporter', navn: 'Ukesrapport' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [
@@ -506,7 +506,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
-  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner', overvak: 'ovsammendrag', pamarked: 'pmarked' });
+  const [under, setUnder] = useState<Record<string, string>>({ oversikt: 'sammendrag', politikk: sektor !== 'pa' ? 'polsammendrag' : 'sporsmal', marked: 'selskaper', kunder: 'pitch', stortinget: sektor === 'pa' ? 'ssammendrag' : 'komiteer', regjering: sektor === 'pa' ? 'rsammendrag' : 'regjeringen', lokal: 'kommuner', ...(sektor === 'pa' ? { kunder: 'ovsammendrag' } : {}) });
   const [filtre, setF] = useState<Filtre>(FILTRE_START);
   const [person, setPerson] = useState<string | null>(null);
   const [visFiltre, setVisFiltre] = useState(false);
@@ -524,7 +524,8 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       const GAMMEL: Record<string, string> = { vsammendrag: 'msammendrag', velg25: 'msammendrag', velg23: 'vvandring', velgtid: 'vvandring', pastat: 'adagsorden', spstat: 'adagsorden', sakstat: 'aaktivitet', voteringer: 'avoteringer', regjeringen: 'rpubliseringer', kundeoversikt: 'pitch', kundekort: 'kontakter', radar: 'kontakter', pitch: 'pitch', lopet: 'beslutning' };
       const [a0, b0] = location.hash.slice(1).split('/');
       // Målinger og Velgerne er slått sammen til Opinion; gamle lenker (#malinger/…, #velgere/…) virker fortsatt
-      const a = sektor === 'pa' && (a0 === 'malinger' || a0 === 'velgere') ? 'opinion' : a0;
+      // Marked og Overvåking er slått sammen til Kunder og salg; gamle lenker (#kunder/…, #kunder/…) virker fortsatt
+      const a = sektor === 'pa' && (a0 === 'malinger' || a0 === 'velgere') ? 'opinion' : sektor === 'pa' && (a0 === 'pamarked' || a0 === 'overvak') ? 'kunder' : a0;
       // WA Helse › Politikk: de gamle undervisningene ligger nå inne i de fem fanene
       const gh = sektor !== 'pa' && b0 && !FORELDER[b0] ? GAMMEL_HELSE[b0] : undefined;
       if (gh) { history.replaceState(null, '', `#politikk/${gh[0]}${gh[1] ? '/' + gh[1] : ''}`); setHoved('politikk'); setUnder((x) => ({ ...x, politikk: gh[0] })); return; }
@@ -747,7 +748,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
             />
           </div>
         </div>}
-        <main className={`innhold hoved${sektor !== 'pa' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'overvak' || hoved === 'pamarked' || hoved === 'nyheter' || hoved === 'regjering' || hoved === 'okonomi' || hoved === 'stortinget') ? ' pa-fane' : ''}`}>
+        <main className={`innhold hoved${sektor !== 'pa' ? ' helse' : ''}${sektor === 'pa' && (hoved === 'oversikt' || hoved === 'kunder' || hoved === 'nyheter' || hoved === 'regjering' || hoved === 'okonomi' || hoved === 'stortinget') ? ' pa-fane' : ''}`}>
           {GRUPPE[aktivUnder]?.deler && (() => {
             const deler = GRUPPE[aktivUnder].deler!;
             const denne = deler.find((d) => d.id === aktivUnder);
@@ -814,10 +815,10 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('ovsaker') && <SakerJegFolger />}
           {vis('ovsok') && <LagredeSok />}
           {vis('ovfelles') && <FellesOvervaking />}
-          {vis('ovsammendrag') && <RadarSammendrag />}
-          {vis('ovsignaler') && <PolitiskeSignaler />}
-          {vis('ovmuligheter') && <RadarMuligheter />}
-          {vis('ovkunder') && <Kundeoppfolging />}
+          {vis('ovsammendrag') && <KsSammendrag />}
+          {vis('ovsignaler') && <KsSignaler />}
+          {vis('ovmuligheter') && <KsSalgsmuligheter />}
+          {vis('ovkunder') && <KsKundeoppfolging />}
           {vis('ovselskaper') && <Selskapsprofiler />}
           {vis('ovrapporter') && <RadarRapporter />}
           {vis('ovvarsling') && <RadarVarsling />}

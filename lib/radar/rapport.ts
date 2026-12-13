@@ -5,6 +5,7 @@ import { sektorerFor, hovedsektorerFor, HOVEDNAVN } from './sektorer';
 import { kortSignal, muligheter, kundeoppfolging, analyseFor, type KortSignal } from './visning';
 import { finnTeam } from '@/lib/team';
 import type { DokInfo } from './typer';
+import { byggSaker, type Sak } from './sak';
 
 export type RapportArt = 'umiddelbar' | 'daglig' | 'ukentlig';
 export interface RapportFilter { dimensjon?: string; bransje?: string; sektor?: string; radgiver?: string; team?: string }
@@ -66,6 +67,34 @@ export function lagRapport(art: RapportArt, filter: RapportFilter, data: { aktue
   // Daglig: gruppert per hovedsektor
   const perOmrade: Record<string, KortSignal[]> = {};
   if (art === 'daglig') for (const s of viktigste) for (const b of (hovedsektorerFor(s).length ? hovedsektorerFor(s) : ['annet'])) (perOmrade[HOVEDNAVN[b] || 'Øvrige'] ||= []).push(kort(s));
-  return { art, periode: p, filter, laget: new Date().toISOString(), antallSignaler: iPerioden.length, viktigste: viktigste.map(kort), muligheter: nyeMuligheter, kunder, milepaler: milepælListe.map(({ selskaper: _s, ...x }) => x), videreført: videreført.map(({ selskaper: _s, ...x }) => x), tidlige: tidlige.map(({ selskaper: _s, ...x }) => x), perOmrade };
+  // Den redaksjonelle rapporten bygges på saksmodellen (samme overskrift, analyse og koblinger som i dashbordet).
+  // Én oppføring per politisk sak, også under salgsmuligheter.
+  const alleMul = muligheter(data.aktuelle, data.koblinger, radar);
+  const alleKunder = medKunder ? kundeoppfolging(data.aktuelle, data.koblinger, radar) : [];
+  const sakene = byggSaker(data.aktuelle.filter(passer), data.koblinger, data.dokumenter, radar, alleMul, alleKunder, { medKunder });
+  const sakIPer = (x: Sak) => x.hendelser.some((h) => iPer.has(h.id));
+  const aktive = sakene.filter((x) => sakIPer(x) && x.niva === 'kommersiell');
+  const grense = art === 'umiddelbar' ? 4 : art === 'daglig' ? 10 : 5;
+  const ukensSaker = (art === 'umiddelbar' ? aktive.filter((x) => x.prioritet === 'høy' && x.tidskritisk && x.selskaper.some((y) => y.status !== 'uavklart')) : aktive.filter((x) => x.fase !== 'tidlig' || x.prioritet === 'høy')).slice(0, grense);
+  const brukt = new Set(ukensSaker.map((x) => x.id));
+  const tidligeSaker = aktive.filter((x) => x.fase === 'tidlig' && !brukt.has(x.id)).slice(0, art === 'ukentlig' ? 5 : 8);
+  const mineSalg = (x: Sak) => !radgiver || x.selskaper.some((y) => y.ansvarlig === radgiver.id);
+  const salgSaker = sakene.filter((x) => sakIPer(x) && x.salg && mineSalg(x)).slice(0, art === 'ukentlig' ? 6 : 10)
+    .map((x) => ({ ...x, selskaper: x.selskaper.filter((y) => !y.kunde && y.status !== 'uavklart') }));
+  const kundeSaker = medKunder ? (() => {
+    const per = new Map<string, { orgnr: string; navn: string; logo?: string; ansvarlig?: string; saker: { id: string; tittel: string; vurdering: string }[] }>();
+    for (const k of alleKunder) {
+      if (!iPer.has(k.signal) || (radgiver && finnTeam(k.ansvarlig)?.id !== radgiver.id) || (filter.team && !k.sektorer.includes(filter.team))) continue;
+      const sak = sakene.find((x) => x.hendelser.some((h) => h.id === k.signal));
+      if (!sak) continue;
+      const y = per.get(k.orgnr) || { orgnr: k.orgnr, navn: sak.selskaper.find((z) => z.orgnr === k.orgnr)?.navn || k.navn, logo: sak.selskaper.find((z) => z.orgnr === k.orgnr)?.logo, ansvarlig: k.ansvarlig, saker: [] };
+      if (!y.saker.some((z) => z.id === sak.id)) y.saker.push({ id: sak.id, tittel: sak.tittel, vurdering: sak.vurdering });
+      per.set(k.orgnr, y);
+    }
+    return [...per.values()].sort((a, b) => b.saker.length - a.saker.length).slice(0, art === 'ukentlig' ? 12 : 25);
+  })() : [];
+  const fristSaker = sakene.filter((x) => x.frist?.dato && (x.frist.dager ?? -1) >= 0 && (x.frist.dager ?? 99) <= 60 && x.niva === 'kommersiell').sort((a, b) => a.frist!.dato!.localeCompare(b.frist!.dato!)).slice(0, 10);
+  return { art, periode: p, filter, laget: new Date().toISOString(), antallSignaler: iPerioden.length, antallSaker: aktive.length,
+    ukensSaker, tidligeSaker, salgSaker, kundeSaker, fristSaker, viktigste: viktigste.map(kort), muligheter: nyeMuligheter, kunder, milepaler: milepælListe.map(({ selskaper: _s, ...x }) => x), videreført: videreført.map(({ selskaper: _s, ...x }) => x), tidlige: tidlige.map(({ selskaper: _s, ...x }) => x), perOmrade };
 }
 export type Rapport = ReturnType<typeof lagRapport>;

@@ -6,6 +6,7 @@ import { DIMNAVN, KILDENAVN, KOBLINGNAVN, TYPENAVN, type DokInfo, type KildeInfo
 import type { KortSignal } from '@/lib/radar/visning';
 import { KATEGORINAVN, type Kategori } from '@/lib/radar/kvalitet';
 import { dato, dagerTil } from '../felles';
+import type { Sak } from '@/lib/radar/sak';
 
 export type RSignal = KortSignal & { vurdering?: Vurdering; koblinger?: { dokumentert: number; sannsynlig: number; mulig: number; kunder: string[] } };
 export interface RMulighet { id: string; signal: string; orgnr: string; navn: string; niva: Kobling['niva']; grunn: string[]; kunde: boolean; ansvarligKunde?: string; manuell?: boolean; flere?: string[]; prosess?: string; tilstand: MulighetTilstand | null }
@@ -20,6 +21,29 @@ export interface RTilstand {
   sektorer: { id: string; navn: string; beskrivelse: string }[];
   hovedsektorer: { id: string; navn: string }[];
   selskapInfo: Record<string, { logo?: string; hoved: string[] }>;
+  /** Den felles saksmodellen: én rad per politisk sak (prosess eller dokument) */
+  saker: Sak[];
+  /** Alle eksisterende kunder (status «kunde» i Kunder og salg), med temaene som følges */
+  kundeliste: RKundeRad[];
+  /** Saks-id-er rådgiveren følger */
+  folger: string[];
+}
+export interface RKundeRad { orgnr: string; navn: string; logo?: string; ansvarlig?: string; sektorer: string[]; temaer: { prosesser: string[]; begreper: string[]; lover: string[]; ordninger: string[]; myndigheter: string[] }; harProfil: boolean; profilAnsvarlig?: string }
+export type RSak = Sak;
+
+// Hele signallisten (inntil 2500) hentes bare når en visning trenger den, og deles mellom visningene
+let alle: RSignal[] | null = null;
+let alleHenter: Promise<void> | null = null;
+const alleLyttere = new Set<() => void>();
+export function useAlleSignaler() {
+  const [, tving] = useReducer((x: number) => x + 1, 0);
+  useEffect(() => {
+    alleLyttere.add(tving);
+    if (!alle && !alleHenter) alleHenter = fetch('/api/pa/radar?del=signaler').then((r) => (r.ok ? r.json() : { signaler: [] })).then((j) => { alle = j.signaler || []; })
+      .catch(() => { alle = []; }).finally(() => { alleHenter = null; alleLyttere.forEach((f) => f()); });
+    return () => { alleLyttere.delete(tving); };
+  }, []);
+  return alle;
 }
 
 // ---------- Tilstand (hentes én gang og deles av underfanene) ----------
@@ -60,7 +84,12 @@ export function MedRadar({ children }: { children: (r: RTilstand) => ReactNode }
 const START = 'wa-radar-start';
 export function tilRadar(side: string, valg?: Record<string, string>) {
   try { sessionStorage.setItem(START, JSON.stringify({ side, valg: valg || {} })); } catch { /* ok */ }
-  location.hash = `overvak/${side}`;
+  location.hash = `kunder/${side}`;
+  window.scrollTo({ top: 0 });
+}
+/** Åpner saksprofilen (felles for Sammendrag, Politiske signaler, Salgsmuligheter og Kundeoppfølging) */
+export function tilSak(id: string, side = 'ovsignaler') {
+  location.hash = `kunder/${side}/${encodeURIComponent(id)}`;
   window.scrollTo({ top: 0 });
 }
 export function useRadarStart(side: string) {

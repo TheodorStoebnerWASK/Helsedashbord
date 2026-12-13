@@ -7,6 +7,8 @@ import { BRANSJENAVN, DIMNAVN, KILDENAVN, type Varsling } from '@/lib/radar/type
 import type { Rapport } from '@/lib/radar/rapport';
 import { MedRadar, sitér, KategoriMerke, gjorRadar, milepaelTekst, navnPaa, sted, type RSignal, type RTilstand } from './felles';
 import { dato } from '../felles';
+import { LogoRad, PaLogo } from '../../kunder/KunderSalg';
+import type { Sak as RSak } from '@/lib/radar/sak';
 
 export function RadarRapporter() {
   return <MedRadar>{(r) => <Rapporter r={r} />}</MedRadar>;
@@ -38,7 +40,7 @@ function Rapporter({ r }: { r: RTilstand }) {
     setMelding('');
     try {
       const j = await gjorRadar('rapportLogg', { art, mottakere: mottakere.length ? mottakere : [r.meg], antall: rap?.viktigste.length || 0 }, { last: false });
-      setMelding(j.dobbel ? 'Rapporten er allerede registrert levert til disse mottakerne for denne perioden. Ingenting er sendt på nytt.' : `Registrert levert til ${j.nye.map((m: string) => navnPaa(r, m)).join(', ')}.`);
+      setMelding(j.dobbel ? 'Rapporten er allerede registrert levert til disse mottakerne for denne perioden. Ingenting er sendt på nytt.' : `Registrert i dashbordet for ${j.nye.map((m: string) => navnPaa(r, m)).join(', ')}. Ingenting er sendt.`);
       const q = new URLSearchParams({ del: 'rapport', art, ...Object.fromEntries(Object.entries(f).filter(([, v]) => v)) });
       fetch(`/api/pa/radar?${q}`).then((x) => x.json()).then(setD);
     } catch (e) { setMelding((e as Error).message); }
@@ -57,8 +59,9 @@ function Rapporter({ r }: { r: RTilstand }) {
           <article className="rd-rapport">
             <header>
               <h3>{ARTNAVN[art]}: {art === 'ukentlig' ? `${dato(rap.periode.fra)}–${dato(rap.periode.til)}` : dato(rap.periode.til)}</h3>
-              <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.sektor && r.hovedsektorer.find((x) => x.id === f.sektor)?.navn, f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. Utdrag er ordrette fra kildene; vurderingene er radarens og må kontrolleres.</p>
+              <p className="dempet liten-tekst">WA Public Affairs · politisk radar · {rap.antallSignaler} nye signaler i perioden{Object.values(f).some(Boolean) ? ` · filter: ${[f.dimensjon && DIMNAVN[f.dimensjon], f.sektor && r.hovedsektorer.find((x) => x.id === f.sektor)?.navn, f.radgiver && navnPaa(r, f.radgiver), f.team].filter(Boolean).join(', ')}` : ''}. {art === 'ukentlig' && rap.antallSaker ? ` · ${rap.antallSaker} aktive saker` : ''}. Vurderingene er radarens og må kontrolleres mot kildene.</p>
             </header>
+            {art === 'ukentlig' && rap.ukensSaker ? <UkeSaker rap={rap} /> : <>
             <RapportDel tittel={art === 'umiddelbar' ? 'Signaler med høy prioritet og konkret selskapskobling' : art === 'ukentlig' ? '1. De viktigste utviklingstrekkene' : 'Viktigste nye signaler'} liste={rap.viktigste} />
             {art === 'daglig' && Object.keys(rap.perOmrade).length > 0 && (
               <section><h4>Per område</h4>{Object.entries(rap.perOmrade).map(([o, l]) => <p key={o} className="liten-tekst"><b>{o}:</b> {l.map((s) => s.tittel).join(' · ')}</p>)}</section>
@@ -73,14 +76,15 @@ function Rapporter({ r }: { r: RTilstand }) {
                 <section><h4>Kjente saker som er ført videre</h4>{rap.videreført.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.videreført.map((s) => <li key={s.id}>{s.tittel} <span className="dempet liten-tekst">· {s.dokTittel}</span></li>)}</ul>}</section>
               )}
             </>}
+            </>}
           </article>
         )}
         {r.meg && rap && (
           <div className="rd-levering skjul-utskrift">
-            <h4>Levering</h4>
+            <h4>Registrer levering</h4>
             <p className="dempet liten-tekst">Dashbordet har ingen godkjent e-posttjeneste, så rapporter sendes ikke på e-post. Rapporten leveres her i dashbordet (og som PDF). Registrer hvem som har fått den; samme rapport kan ikke registreres to ganger for samme mottaker og periode. Kundeinformasjon vises bare for innloggede rådgivere.</p>
             <div className="chips">{r.radgivere.filter((p) => p.pa).map((p) => <button key={p.id} className={`chip${mottakere.includes(p.id) ? ' på' : ''}`} onClick={() => setMottakere(mottakere.includes(p.id) ? mottakere.filter((x) => x !== p.id) : [...mottakere, p.id])}>{p.fullt}</button>)}</div>
-            <button className="knapp knapp--stille" onClick={registrer}>Registrer levert</button>
+            <button className="knapp knapp--stille" onClick={registrer}>Registrer som delt i dashbordet</button>
             {melding && <p className="liten-tekst">{melding}</p>}
             {levert.length > 0 && <p className="dempet liten-tekst">Allerede levert for perioden: {levert.map((l) => `${l.mottakere.map((m) => navnPaa(r, m)).join(', ')} (${dato(l.laget)}, av ${navnPaa(r, l.av)})`).join('; ')}</p>}
             <details className="liten-tekst"><summary>Leveringslogg ({d?.logg.length || 0}, registrert i dashbordet; ingen e-post er sendt)</summary>
@@ -91,6 +95,30 @@ function Rapporter({ r }: { r: RTilstand }) {
       </Seksjon>
     </div>
   );
+}
+
+/** Ukesrapporten på saksmodellen: fem korte deler, én linje per sak, logoer for berørte virksomheter */
+function UkeSaker({ rap }: { rap: Rapport }) {
+  const Liste = ({ l, tom }: { l: RSak[]; tom: string }) => (l.length === 0 ? <p className="tomt">{tom}</p> : (
+    <ol className="rd-rapportliste">{l.map((s) => (
+      <li key={s.id}>
+        <div><b>{s.tittel}</b> <span className="dempet liten-tekst">· {s.type} · {s.avsender.replace(/\s*\(.*\)$/, '')}{s.frist?.dato ? ` · ${s.frist.tekst} ${dato(s.frist.dato)}` : ''}</span></div>
+        <p className="liten-tekst">{s.vurdering}</p>
+        {s.selskaper.filter((x) => x.status !== 'uavklart').length > 0 && <LogoRad selskaper={s.selskaper.filter((x) => x.status !== 'uavklart')} />}
+      </li>
+    ))}</ol>
+  ));
+  return <>
+    <section><h4>1. Ukens viktigste saker</h4><Liste l={rap.ukensSaker} tom="Ingen nye saker med kommersiell betydning." /></section>
+    <section><h4>2. Tidlige signaler</h4><Liste l={rap.tidligeSaker} tom="Ingen nye tidlige signaler." /></section>
+    <section><h4>3. Salgsmuligheter</h4><Liste l={rap.salgSaker} tom="Ingen nye salgsmuligheter." /></section>
+    {rap.kundeSaker.length > 0 && <section><h4>4. Oppdateringer for eksisterende kunder</h4>
+      <ul className="ks-kunder">{rap.kundeSaker.map((k) => (
+        <li key={k.orgnr}><PaLogo navn={k.navn} logo={k.logo} /><span><b>{k.navn}</b>{k.ansvarlig ? <span className="dempet liten-tekst"> · {k.ansvarlig}</span> : null}<br /><span className="liten-tekst">{k.saker.map((x) => x.tittel).join(' · ')}</span></span></li>
+      ))}</ul></section>}
+    <section><h4>{rap.kundeSaker.length > 0 ? '5' : '4'}. Kommende frister (60 dager)</h4>
+      {rap.fristSaker.length === 0 ? <p className="tomt">Ingen dokumenterte frister.</p> : <ul className="rd-enkel">{rap.fristSaker.map((s) => <li key={s.id}><b>{dato(s.frist!.dato!)}</b>: {s.tittel} <span className="dempet liten-tekst">· {s.frist!.tekst}</span></li>)}</ul>}</section>
+  </>;
 }
 
 type RapportSignal = RSignal & { selskaper?: { navn: string; niva: string; kunde?: boolean }[] };

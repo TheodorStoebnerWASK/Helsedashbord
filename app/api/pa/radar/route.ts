@@ -10,6 +10,8 @@ import { endreKunder, kunderAktivert, type KundeSektor } from '@/lib/kundeLager'
 import { analyseFor, bygg, endreRadar, kortSignal, kundeoppfolging, lesRadar, muligheter } from '@/lib/radar/visning';
 import { hentBrreg, hentFinanstilsynet, SEKTORNAVN } from '@/lib/radar/selskaper';
 import { lagRapport, periode, type RapportArt } from '@/lib/radar/rapport';
+import { byggSaker } from '@/lib/radar/sak';
+import { prosess } from '@/lib/radar/kvalitet';
 import { radarData } from '@/lib/radar/data';
 import { SEKTORER, HOVEDSEKTORER, POLITIKKOMRADER } from '@/lib/radar/sektorer';
 import { univers } from '@/lib/pa/univers';
@@ -52,6 +54,17 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  if (del === 'sak') {
+    // Hele saken (alle hendelser og selskaper), til saksprofilen
+    const id = q.get('id') || '';
+    const egne = aktuelle.filter((s) => (prosess(s) || s.dok) === id);
+    const ml = muligheter(aktuelle, koblinger, radar).filter((m) => egne.some((s) => s.id === m.signal));
+    const kl = meg ? kundeoppfolging(egne, koblinger, radar) : [];
+    const sak = byggSaker(egne, koblinger, dokumenter, radar, ml, kl, { medKunder: !!meg })[0];
+    if (!sak) return feil('Fant ikke saken', 404);
+    return Response.json({ sak, folger: (radar.folger?.[meg] || []).includes(id) });
+  }
+
   if (del === 'selskap') {
     const orgnr = q.get('orgnr') || '';
     const x = selskaper.find((s) => s.orgnr === orgnr);
@@ -81,11 +94,14 @@ export async function GET(req: NextRequest) {
   // Listen begrenses til signaler med en viss prioritet (eller som er brukt/vurdert); resten finnes via søk i dokumentene
   // Råtreff lagres, men sendes bare med når de er vurdert eller brukt (eller filteret «vis råtreff» er på i grensesnittet)
   const utvalg = aktuelle.filter((s) => analyseFor(s).niva !== 'ratreff' || brukt.has(s.id)).sort((a, b) => analyseFor(b).vekt - analyseFor(a).vekt).slice(0, 2500);
-  const signaler = utvalg.map((s) => {
+  // Hovedvisningen sender bare signalene salgsmulighetene og kundene viser til; hele listen hentes med del=signaler
+  const iBruk = new Set([...muligeListe.map((m) => m.signal), ...kundeListe.map((k) => k.signal)]);
+  const signaler = utvalg.filter((s) => del === 'signaler' || iBruk.has(s.id)).map((s) => {
     const k = koblinger.get(s.id);
     const { dagens: _d, nytt: _n, regel: _r, retning: _re, kiVurdering: _k, ...lett } = kortSignal(s, dokumenter[s.dok]); // detaljene hentes ved åpning
     return { ...lett, utdrag: lett.utdrag.length > 420 ? `${lett.utdrag.slice(0, 420)}…` : lett.utdrag, vurdering: radar.vurderinger[s.id]?.status, koblinger: k ? { dokumentert: k.liste.filter((x) => x.niva === 'dokumentert').length, sannsynlig: k.liste.filter((x) => x.niva === 'sannsynlig').length, mulig: k.muligTotalt, kunder: meg ? k.liste.filter((x) => x.kunde && x.niva !== 'mulig').map((x) => x.navn).slice(0, 5) : [] } : undefined };
   });
+  if (del === 'signaler') return Response.json({ signaler });
   const dokStat = { analysert: 0, feilet: 0, venter: 0, iKo: 0 };
   for (const d of Object.values(dokumenter)) { if (d.status === 'analysert') dokStat.analysert++; else if (d.status === 'feilet') dokStat.feilet++; else if (d.status === 'venter') dokStat.venter++; else dokStat.iKo++; }
   const ikkeAnalysert = Object.entries(dokumenter).filter(([, d]) => d.status !== 'analysert').sort((a, b) => String(b[1].dato || '').localeCompare(String(a[1].dato || ''))).slice(0, 300)
@@ -97,11 +113,21 @@ export async function GET(req: NextRequest) {
   const mnd = new Date().toISOString().slice(0, 7);
   analyseStat.kiKostnadMnd = Math.round(logg.filter((l) => l.tid.startsWith(mnd)).reduce((a, l) => a + (l.ki?.kostnad || 0), 0) * 100) / 100;
   const pa = TEAMS.pa.map((p) => p.id);
-  // Logo og sektor for selskapene i salgsmuligheter og kundeoppfølging (fra markedsregisteret)
+  // Den felles saksmodellen: samme overskrift, analyse, koblinger og status i alle visningene
+  const saker = byggSaker(aktuelle, koblinger, dokumenter, radar, muligeListe, kundeListe, { medKunder: !!meg }).slice(0, 700)
+    .map((x, i) => ({ ...x, hendelser: x.hendelser.slice(0, i < 150 ? 8 : 3), selskaper: x.selskaper.slice(0, i < 150 ? 16 : 8) }));
+  // Alle eksisterende kunder (status «kunde» i Kunder og salg), med fulgte temaer fra eksponeringsprofilen
   const U = univers();
+  const kundeliste = meg ? selskaper.filter((x) => x.kunde.some((k) => k.status === 'kunde')).map((x) => {
+    const p = radar.profiler[x.orgnr];
+    return { orgnr: x.orgnr, navn: U.per.get(x.orgnr)?.navn || x.navn, logo: U.per.get(x.orgnr)?.logo, ansvarlig: x.kunde.find((k) => k.ansvarlig)?.ansvarlig, sektorer: [...new Set(x.kunde.map((k) => k.sektor))],
+      temaer: { prosesser: p?.prosesser || [], begreper: p?.begreper || [], lover: p?.lover || [], ordninger: p?.ordninger || [], myndigheter: p?.myndigheter || [] }, harProfil: !!p, profilAnsvarlig: p?.ansvarlig };
+  }) : [];
+  // Logo og sektor for selskapene i salgsmuligheter og kundeoppfølging (fra markedsregisteret)
   const selskapInfo: Record<string, { logo?: string; hoved: string[] }> = {};
   for (const o of new Set([...muligeListe.map((m) => m.orgnr), ...kundeListe.map((k) => k.orgnr)])) { const x = U.per.get(o); selskapInfo[o] = { logo: x?.logo, hoved: x?.hoved || [] }; }
   return Response.json({
+    saker, kundeliste, folger: radar.folger?.[meg] || [],
     selskapInfo,
     analyseStat,
     meg, oppdatert: logg[0]?.tid, kilder: Object.fromEntries(Object.entries(kilder).filter(([id]) => !id.startsWith('_'))), logg: logg.slice(0, 20), dokStat, ikkeAnalysert, totalt: aktuelle.length,
@@ -238,6 +264,15 @@ export async function POST(req: NextRequest) {
     });
     if (nekt) return feil(nekt);
     return Response.json({ ok: true, profil, advarsler });
+  }
+
+  if (h === 'folgSak') {
+    // Følg en politisk sak (radarens saks-id). Lagres per rådgiver.
+    const sak = tekst(b.id, 300);
+    if (!sak) return feil('Mangler sak');
+    const pa = b.pa !== false;
+    await endreRadar((r) => { const l = new Set((r.folger ||= {})[meg] || []); if (pa) l.add(sak); else l.delete(sak); r.folger[meg] = [...l].slice(-400); });
+    return Response.json({ ok: true });
   }
 
   if (h === 'varsling') {

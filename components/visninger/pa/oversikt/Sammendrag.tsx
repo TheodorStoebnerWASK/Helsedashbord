@@ -8,7 +8,7 @@ import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { useMalinger, partiId, POP } from '../malinger/felles';
 import { kalenderPa, KAL_NAVN, type KalHendelse, type KalType } from './Kalender';
 import { CalendarClock, Coins, FileText, Gavel, MessagesSquare, Scale, Send, Vote, type LucideIcon } from 'lucide-react';
-import { tilRadar, useRadar } from '../overvaking/radar/felles';
+import { tilRadar, tilSak, useRadar } from '../overvaking/radar/felles';
 import {
   utvikling, UTVIKLING_NAVN, ansvarlig, kildeNavn, apneHoringer, paGaTil, dagerSiden, grupperProsess, utenRef, kortSakstittel, type Utvikling,
 } from './felles';
@@ -306,31 +306,26 @@ function Milepaler() {
   );
 }
 
-// ---------- Fra Overvåking ----------
-type RadarKort = { id: string; tittel: string; niva?: string; analysert?: boolean; hist?: unknown; budsjett?: unknown; avvist?: boolean; negert?: boolean; kategori: string; vekt: number; prosess?: string; dok: string; dato?: string; funnet: string; avsender: string; begrunnede?: number; tidskritisk?: boolean };
+// ---------- Fra Kunder og salg ----------
+// Bygger på den felles saksmodellen: én rad per politisk sak, bare saker som har passert kontekstkontrollene.
 function OvervakingFunn() {
   const { r, feil: rf } = useRadar();
-  const d = (r?.signaler as unknown as RadarKort[] | undefined) || null;
-  const feil = !r && rf ? 'Overvåkingen svarte ikke. Prøv igjen senere eller åpne Overvåking.' : '';
+  const feil = !r && rf ? 'Kunder og salg svarte ikke. Prøv igjen senere.' : '';
   const funn = useMemo(() => {
-    if (!d) return [];
+    if (!r) return [];
     const grense = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-    const R: Record<string, number> = { raskt: 0, venter: 1, oppfolging: 2, folg: 3 };
-    const sett = new Set<string>();
-    return d.filter((s) => s.niva === 'kommersiell' && !s.hist && !s.budsjett && !s.avvist && !s.negert && (s.dato?.slice(0, 10) || s.funnet) >= grense)
-      .sort((a, b) => Number(!!b.analysert) - Number(!!a.analysert) || (R[a.kategori] ?? 9) - (R[b.kategori] ?? 9) || b.vekt - a.vekt)
-      .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; }).slice(0, 3);
-  }, [d]);
+    return r.saker.filter((s) => s.kategori !== 'folg' && s.analyse !== 'uavklart' && (s.sist || s.dato || '') >= grense).slice(0, 3);
+  }, [r]);
   const dato = (s?: string) => (s ? new Date(s).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : '');
   return (
-    <Seksjon tittel="Viktigste funn fra Overvåking" hoyre={<a className="lenkeknapp" href="#overvak/ovsammendrag">Overvåking</a>}>
-      {feil ? <p className="tomt">{feil}</p> : !d ? <p className="tomt"><span className="spinner" /> Henter …</p> : funn.length === 0 ? <p className="tomt">Ingen nye kommersielt relevante signaler siste to uker.</p> : (
+    <Seksjon tittel="Viktigste nye politiske signaler" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Politiske signaler</a>}>
+      {feil ? <p className="tomt">{feil}</p> : !r ? <p className="tomt"><span className="spinner" /> Henter …</p> : funn.length === 0 ? <p className="tomt">Ingen nye kommersielt relevante signaler siste to uker.</p> : (
         <ul className="pa-funn">
           {funn.map((s) => (
             <li key={s.id}>
-              <span className="pa-dato">{dato(s.dato || s.funnet)}</span>
-              <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilRadar('ovsignaler', { id: s.id })}>{s.tittel}</button>
-                <span className="dempet liten-tekst pa-funn-meta">{s.avsender}{s.begrunnede ? ` · ${s.begrunnede} berørte virksomheter` : ''}{s.analysert ? '' : ' · til vurdering, ikke analysert'}</span></span>
+              <span className="pa-dato">{dato(s.sist || s.dato)}</span>
+              <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilSak(s.id)}>{s.tittel}</button>
+                <span className="dempet liten-tekst pa-funn-meta">{s.type} · {s.avsender}{s.antallSelskaper ? ` · ${s.antallSelskaper} berørte virksomheter` : ''}</span></span>
             </li>
           ))}
         </ul>
@@ -339,19 +334,14 @@ function OvervakingFunn() {
   );
 }
 
-/** Tall fra Overvåking til nøkkeltallene. Bare signaler som har passert kontekstkontrollene (ikke historiske referanser,
- *  budsjettlinjer, avviste eller nektende forslag), én per prosess. Salgskandidater telles bare når de er analysert. */
+/** Tall fra Kunder og salg til nøkkeltallene (saksmodellen) */
 function useRadarTall() {
   const { r } = useRadar();
   return useMemo(() => {
     if (!r) return null;
-    const d = r.signaler as unknown as RadarKort[];
     const grense = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-    const sett = new Set<string>();
-    const sig = d.filter((s) => s.niva === 'kommersiell' && !s.hist && !s.budsjett && !s.avvist && !s.negert && (s.dato?.slice(0, 10) || s.funnet) >= grense)
-      .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; });
-    const analysert = new Set(d.filter((s) => s.analysert).map((s) => s.id));
-    const kandidater = new Set(r.muligheter.filter((m) => (!m.tilstand || m.tilstand.status === 'ny') && (analysert.has(m.signal) || m.tilstand?.ki)).map((m) => m.orgnr)).size;
-    return { signaler: sig.length, analyserte: sig.filter((s) => s.analysert).length, kandidater };
+    const sig = r.saker.filter((s) => s.kategori !== 'folg' && s.analyse !== 'uavklart' && (s.sist || s.dato || '') >= grense);
+    const kandidater = new Set(r.saker.filter((s) => s.salg).flatMap((s) => s.selskaper.filter((x) => !x.kunde && x.mulighet && x.status !== 'uavklart' && (!x.tilstand || x.tilstand === 'ny')).map((x) => x.orgnr))).size;
+    return { signaler: sig.length, analyserte: sig.filter((s) => s.analyse === 'ki').length, kandidater };
   }, [r]);
 }

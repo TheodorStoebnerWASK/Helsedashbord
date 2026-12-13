@@ -10,7 +10,7 @@ import type { GrafSpec } from '@/lib/graf';
 import { depAvRss } from '../regjering/felles';
 import { kalenderPa, KalRadKompakt } from './Kalender';
 import { utvikling, UTVIKLING_NAVN, ansvarlig, kortTittel, dagerSiden, paGaTil } from './felles';
-import { tilRadar, useRadar } from '../overvaking/radar/felles';
+import { tilRadar, useAlleSignaler } from '../overvaking/radar/felles';
 
 const i90 = (e: Element) => dagerSiden(e.dato) <= 90 && dagerSiden(e.dato) >= 0;
 const f90 = (e: Element) => dagerSiden(e.dato) > 90 && dagerSiden(e.dato) <= 180;
@@ -182,16 +182,16 @@ function OmradeSide({ id, tilbake }: { id: string; tilbake: () => void }) {
 
 /** Signaler fra Overvåking i dokumenter som hører til politikkområdet. Bare signaler som har passert kontekstkontrollene. */
 function OmradeSignaler({ urler }: { urler: Set<string> }) {
-  const { r } = useRadar();
+  const r = useAlleSignaler();
   const liste = useMemo(() => {
     if (!r) return [];
     const sett = new Set<string>();
-    return r.signaler.filter((s) => s.niva !== 'ratreff' && !s.hist && !s.budsjett && !s.avvist && s.dokUrl && urler.has(s.dokUrl))
+    return r.filter((s) => s.niva !== 'ratreff' && !s.hist && !s.budsjett && !s.avvist && s.dokUrl && urler.has(s.dokUrl))
       .sort((a, b) => (b.dato || b.funnet).localeCompare(a.dato || a.funnet))
       .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; }).slice(0, 5);
   }, [r, urler]);
   return (
-    <Seksjon tittel="Signaler fra Overvåking" hoyre={<a className="lenkeknapp" href="#overvak/ovsignaler">Overvåking</a>}>
+    <Seksjon tittel="Signaler fra Overvåking" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Overvåking</a>}>
       {!r ? <p className="tomt"><span className="spinner" /> Henter …</p> : liste.length === 0 ? <p className="tomt">Ingen politiske signaler i dokumentene på området.</p> : (
         <ul className="pa-funn">{liste.map((s) => (
           <li key={s.id}><span className="pa-dato">{s.dato ? new Date(s.dato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : ''}</span>

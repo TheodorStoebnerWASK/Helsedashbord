@@ -2526,3 +2526,73 @@ body.pa-app .sakkort .sakkort-navn .lenkeknapp { font-size: inherit; color: var(
 }
 body.pa-app .rd-prosess-felt > div { grid-template-columns: 150px 1fr; }
 body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); }
+
+/* ---------- WA Public Affairs › Kunder og salg (saksmodell, Pitchliste) ---------- */
+.ks-saker { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ks-sak { padding: 14px 0 16px; border-bottom: 1px solid var(--linje); cursor: pointer; }
+.ks-sak:hover .ks-sak-tittel button { color: var(--wa-blue-deep); }
+.ks-sak-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 0 0 4px; font-size: 12px; color: var(--text-secondary); }
+.ks-fase { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; color: var(--wa-black); }
+.ks-fase-tidlig.ks-fase { color: #A0522D; }
+.ks-fase-forslag.ks-fase { color: #2F86B8; }
+.ks-fase-vedtatt.ks-fase { color: #1F7A4D; }
+.ks-prio { font-weight: 700; color: #7A2E12; }
+.ks-frist { font-weight: 600; color: var(--text-primary); }
+.ks-frist.snart { color: #B0601A; }
+.ks-sak-tittel { margin: 0 0 4px; font-size: 17px; line-height: 1.3; font-weight: 700; }
+.ks-sak-tittel .lenkeknapp { font: inherit; text-align: left; color: var(--text-primary); border: 0; }
+.ks-sak-tekst { margin: 0 0 6px; font-size: 14px; line-height: 1.45; max-width: 78ch; }
+.ks-logoer { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-start; }
+.ks-logoer li { position: relative; width: 64px; }
+.ks-logoer li a { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; color: var(--text-primary); text-decoration: none; }
+.ks-logoer li a span { font-size: 11px; line-height: 1.2; text-align: center; max-width: 64px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ks-logoer li.uavklart { opacity: .55; }
+.ks-logoer .ks-flere { width: auto; align-self: center; font-size: 12px; }
+.ks-kunde-prikk { position: absolute; top: -2px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: #2E9E6E; border: 1px solid var(--wa-white); }
+.ks-kunder { list-style: none; margin: 0; padding: 0; }
+.ks-kunder li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--linje); }
+.ks-diskret { margin-top: 18px; font-size: 13px; color: var(--text-secondary); }
+.ks-avkrysning { display: inline-flex; gap: 6px; align-items: center; }
+.ks-profil-tittel { font-size: clamp(22px, 2.6vw, 30px); margin: 4px 0 10px; }
+.ks-felt { display: grid; gap: 10px; margin: 14px 0 6px; max-width: 80ch; }
+.ks-felt dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); }
+.ks-felt dd { margin: 2px 0 0; font-size: 15px; line-height: 1.45; }
+.ks-gruppe + .ks-gruppe { margin-top: 14px; }
+.ks-selskaper { list-style: none; margin: 4px 0 0; padding: 0; }
+.ks-selskaper > li { border-bottom: 1px solid var(--linje); }
+.ks-sel-rad { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+.ks-sel-rad > a { border: 0; }
+.ks-sel-navn { flex: 1; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.ks-sel-navn .dempet { flex-basis: 100%; }
+.ks-hendelser { list-style: none; margin: 0; padding: 0; }
+.ks-hendelser li { display: grid; grid-template-columns: 80px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--linje); font-size: 14px; }
+.ks-detaljer { margin-top: 18px; }
+.ks-detaljer > summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.ks-kundeliste { list-style: none; margin: 0; padding: 0; }
+.ks-kundeliste > li { border-bottom: 1px solid var(--linje); }
+.ks-kunde-rad { display: flex; gap: 12px; align-items: center; padding: 10px 0; cursor: pointer; }
+.ks-kunde-rad > a { border: 0; }
+.ks-kunde-navn { flex: 1; display: flex; flex-direction: column; }
+.ks-teller { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+.ks-teller.ny { font-weight: 700; color: var(--wa-white); background: var(--wa-black); padding: 2px 8px; }
+.ks-kunde-detalj { padding: 4px 0 16px 44px; }
+.pa-pitch-hode { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 6px 0 4px; }
+.pa-pitch-tabell { width: 100%; font-size: 14px; }
+.pa-pitch-tabell th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.pa-pitch-tabell td { padding-top: 7px; padding-bottom: 7px; vertical-align: middle; }
+.pa-pitch-tabell tbody tr { cursor: pointer; }
+.pa-pitch-tabell tbody tr:hover { background: var(--wa-neutral-100, #f4f3f0); }
+.pa-pitch-navn { display: inline-flex; align-items: center; gap: 8px; }
+.pa-pitch-navn a { border: 0; color: var(--text-primary); }
+.pa-pitch-tabell em { font-style: normal; font-size: 12px; }
+.pa-pitch-tabell em.opp { color: #1F7A4D; }
+.pa-pitch-tabell em.ned { color: #A33; }
+.pa-pitch-valg { white-space: nowrap; display: flex; gap: 8px; align-items: center; }
+@media (max-width: 700px) {
+  .ks-kunde-detalj { padding-left: 0; }
+  .ks-hendelser li { grid-template-columns: 64px 1fr; }
+  .pa-pitch-tabell th:nth-child(2), .pa-pitch-tabell td:nth-child(2), .pa-pitch-tabell th:nth-child(7), .pa-pitch-tabell td:nth-child(7) { display: none; }
+}
+.ks-sak-tittel .lenkeknapp, .ks .pa-funn-tittel, .ks-kunder .lenkeknapp { text-transform: none; letter-spacing: normal; font-family: inherit; }
+.ks-sak-tittel .lenkeknapp { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.pa-pitch-tabell .logo, .pa-pitch-tabell .logo-init { flex: none; }

@@ -24,7 +24,7 @@ const RANG: Record<KoblingNiva, number> = { dokumentert: 0, sannsynlig: 1, mulig
 /** Forhåndskompilerte søkeuttrykk. Navn testes per selskap; regulatoriske begreper testes én gang per signal og slås
  *  opp mot selskapene som har avhengigheten (grunnprofilene deler mange begreper). */
 interface Term { term: string; rx: RegExp; hvem: { i: number; kilde: string; grunnprofil: boolean; lisens?: boolean }[] }
-export interface Indeks { selskaper: { s: RadarSelskap; navn: RegExp | null; forste: string }[]; termer: Term[] }
+export interface Indeks { selskaper: { s: RadarSelskap; navn: RegExp | null; forste: string }[]; termer: Term[]; /** Første ord i navnet → selskapene (navnetreff testes bare når ordet står i signalet) */ perOrd: Map<string, number[]>; perOrgnr: Map<string, number>; perUnder: Map<string, number[]> }
 export function lagIndeks(selskaper: RadarSelskap[]): Indeks {
   const termer = new Map<string, Term>();
   const ut = selskaper.map((s, i) => {
@@ -51,7 +51,11 @@ export function lagIndeks(selskaper: RadarSelskap[]): Indeks {
     const strengt = s.registre.length === 1 && s.registre[0] === 'Markedsregisteret' && ['AS', 'ASA'].includes(s.form || '');
     return { s, navn: navnRx(s.navn, strengt), forste: (renNavn(s.navn).match(ORD)?.[0] || '').toLowerCase() };
   });
-  return { selskaper: ut, termer: [...termer.values()] };
+  const perOrd = new Map<string, number[]>();
+  ut.forEach((x, i) => { if (x.forste) (perOrd.get(x.forste) || perOrd.set(x.forste, []).get(x.forste)!).push(i); });
+  const perUnder = new Map<string, number[]>();
+  ut.forEach((x, i) => { const u = x.s.under?.[0]; if (u) (perUnder.get(u) || perUnder.set(u, []).get(u)!).push(i); });
+  return { selskaper: ut, termer: [...termer.values()], perOrd, perOrgnr: new Map(ut.map((x, i) => [x.s.orgnr, i])), perUnder };
 }
 
 const sitat = (t: string, rx: RegExp) => { const m = rx.exec(t); if (!m) return ''; const a = Math.max(0, m.index - 70), b = Math.min(t.length, m.index + m[0].length + 70); return (a ? '…' : '') + t.slice(a, b).trim() + (b < t.length ? '…' : ''); };
@@ -84,13 +88,17 @@ export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks,
   // 1. Navnet i selve signalsetningen. Navn i setningene rundt (typisk «X skriver i sitt innspill …») eller i en
   //    oppramsing gir ingen kobling: koblingen skal bygge på det myndighetene selv skriver.
   const ord = new Set((sig.utdrag.toLowerCase().match(ORD) || []));
-  indeks.selskaper.forEach(({ s, navn, forste }, i) => {
-    if (sig.utdrag.includes(s.orgnr) || (navn && ord.has(forste) && navn.test(sig.utdrag) && !iListe(sig.utdrag, navn))) {
+  const kandidater = new Set<number>();
+  for (const w of ord) for (const i of indeks.perOrd.get(w) || []) kandidater.add(i);
+  for (const m of sig.utdrag.match(/\b\d{9}\b/g) || []) { const i = indeks.perOrgnr.get(m); if (i !== undefined) kandidater.add(i); }
+  for (const i of kandidater) {
+    const { s, navn } = indeks.selskaper[i];
+    if (sig.utdrag.includes(s.orgnr) || (navn && navn.test(sig.utdrag) && !iListe(sig.utdrag, navn))) {
       // Omtale i en revisjons- eller kontrollrapport er ikke eksponering for en politisk endring
-      if (KONTROLL.test(dok?.dokType || '') || /revisjon/i.test(dok?.tittel || '')) { sett(i, 'mulig', `Omtalt i ${dok?.dokType?.toLowerCase() || 'revisjonsrapport'}, ikke berørt av en foreslått endring`); return; }
+      if (KONTROLL.test(dok?.dokType || '') || /revisjon/i.test(dok?.tittel || '')) { sett(i, 'mulig', `Omtalt i ${dok?.dokType?.toLowerCase() || 'revisjonsrapport'}, ikke berørt av en foreslått endring`); continue; }
       presis.add(i); sett(i, 'dokumentert', `Nevnt i kildeteksten: «${sitat(sig.utdrag, navn || new RegExp(s.orgnr)) || s.navn}»`);
     }
-  });
+  }
   // 2. Regulatoriske avhengigheter nevnt i signalet
   for (const t of indeks.termer) {
     if (!t.rx.test(sig.utdrag)) continue;
@@ -104,12 +112,11 @@ export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks,
   }
   // 3. Generell bransjerelevans: signalets sektor er virksomhetens primære undersektor
   let muligTotalt = 0;
-  if (sektorer.size) indeks.selskaper.forEach(({ s }, i) => {
-    const u = s.under?.[0];
-    if (!u || !sektorer.has(u)) return;
+  for (const u of sektorer) for (const i of (indeks.perUnder.get(u) || []).slice().sort((a, b) => a - b)) {
+    const { s } = indeks.selskaper[i];
     if (!per.has(i)) muligTotalt++;
     sett(i, 'mulig', `Bransjerelevans: ${SEKTORNAVN_RADAR[u] || u}${s.naceTekst[0] ? ` (${s.naceTekst[0]})` : ''}`);
-  });
+  }
   const ut: Kobling[] = [];
   for (const [i, { niva, grunn }] of per) {
     const { s } = indeks.selskaper[i];

@@ -88,6 +88,8 @@ export interface RadarFil {
   varsling: Record<string, Varsling>;
   /** Rapporter som er laget (for logg og beskyttelse mot doble utsendelser) */
   rapporter: { id: string; art: 'umiddelbar' | 'daglig' | 'ukentlig'; periode: string; laget: string; av: string; mottakere: string[]; antall: number }[];
+  /** Politiske saker (saks-id fra sak.ts) hver rådgiver følger */
+  folger?: Record<string, string[]>;
 }
 export const tomRadar = (): RadarFil => ({ vurderinger: {}, muligheter: {}, profiler: {}, varsling: {}, rapporter: [] });
 
