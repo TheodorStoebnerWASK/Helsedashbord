@@ -51,7 +51,7 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
   const [kommentarer, setKommentarer] = useState<PopKommentar[]>([]);
   const [valgte, setValgte] = useState<Valgte | null>(null);
   const [q, setQ] = useState('');
-  const [visAntall, setVisAntall] = useState(40);
+  const [visAntall, setVisAntall] = useState(10);
   const ref = useRef<HTMLDivElement>(null);
   const inst = useRef<echarts.ECharts | null>(null);
 
@@ -150,7 +150,6 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
       {e && valgt && <Enhetsside nr={valgt} e={e} niva={niva} d={d} lukk={() => setValgt('')} malinger={lokaleMalinger} valgte={valgteHer} kommentarer={kommentarer} lokalt={lokalt} fylkeNavn={fylkeNavn(e.fylke)} />}
       <div style={e ? { display: 'none' } : undefined}>
         <div className="stats kompakt">
-          <Stat tall={Object.keys(enheter).length} etikett={niva === 'kommuner' ? 'kommuner' : 'fylker'} />
           {landet?.length ? <Stat tall={partiKortNavn(storst(landet)!.k)} etikett={`største parti ved ${niva === 'kommuner' ? 'kommunestyrevalget' : 'fylkestingsvalget'} 2023`} hint={`${fmt(storst(landet)!.pst)} % på landsbasis`} /> : null}
           {ordforerTall[0] && <Stat tall={ordforerTall[0][1]} etikett={`${niva === 'kommuner' ? 'ordførere' : 'fylkesordførere'} fra ${PARTIER[ordforerTall[0][0]].navn}`} />}
           {d.land.fm?.[niva === 'kommuner' ? 'ko' : 'fy'] ? <Stat tall={`${fmt(d.land.fm[niva === 'kommuner' ? 'ko' : 'fy'])} %`} etikett="valgdeltakelse i 2023" /> : null}
@@ -178,13 +177,13 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
           <div ref={ref} className="kart-flate" role="img" aria-label={`Kart over ${niva}`} />
           <div className="kart-detalj">
             <h3>{niva === 'kommuner' ? 'Kommunevalget 2023' : 'Fylkestingsvalget 2023'}</h3>
-            <p className="dempet liten-tekst">Klikk på {niva === 'kommuner' ? 'en kommune' : 'et fylke'} i kartet, eller velg i listen over, for å åpne siden med verv, fakta, tidligere valg og målinger. Dra og scroll for å zoome.</p>
+            <p className="dempet liten-tekst">Klikk i kartet for å åpne {niva === 'kommuner' ? 'kommunen' : 'fylket'}.</p>
             <Partistolper partier={landet} />
           </div>
         </div>
-        <Seksjon tittel={niva === 'kommuner' ? `Kommunene etter folketall (${Object.keys(enheter).length})` : 'Alle fylkene'}>
+        <Seksjon tittel={niva === 'kommuner' ? (visAntall < Object.keys(enheter).length ? 'Største kommuner' : `Alle kommuner (${Object.keys(enheter).length})`) : 'Alle fylkene'}>
           <Oversiktstabell enheter={enheter} niva={niva} valgt={valgt} velg={setValgt} antall={niva === 'kommuner' ? visAntall : 30} lokalt={lokalt} />
-          {niva === 'kommuner' && visAntall < Object.keys(enheter).length && <button className="knapp knapp-lys vis-flere" onClick={() => setVisAntall(400)}>Vis alle {Object.keys(enheter).length} kommunene</button>}
+          {niva === 'kommuner' && visAntall < Object.keys(enheter).length && <button className="knapp knapp-lys vis-flere" onClick={() => setVisAntall(400)}>Alle kommuner ({Object.keys(enheter).length})</button>}
           <Kilder />
         </Seksjon>
       </div>

@@ -90,11 +90,7 @@ const VALGNAVN = { st: 'Stortingsvalg', ko: 'Kommunestyrevalg', fy: 'Fylkestings
 function Videre({ til, tekst }: { til: string; tekst: string }) {
   return <a className="velger-videre" href={`#velgere/${til}`}>{tekst} →</a>;
 }
-function Sammendrag({ t, s }: P) {
-  const del = s?.valg.stDeltakelse;
-  const delAar = del?.dims.find((d) => d.kode === 'Tid')?.verdier.map(([k]) => k) || [];
-  const delSiste = delAar[delAar.length - 1];
-  const delVerdi = (a?: string) => (del && a ? del.v[delAar.indexOf(a)] : null);
+function Sammendrag({ t }: P) {
   const n = VELGER_NOKKEL;
   const saker = sakSpecs();
   const atferd = atferdSpecs();
@@ -106,18 +102,17 @@ function Sammendrag({ t, s }: P) {
     const eiere = t55.rader.map((p, pi) => [p, t55.data[pi][ki]] as const).filter(([p, v]) => typeof v === 'number' && PARTI_REKKE.includes(p)).sort((x, y) => (y[1] as number) - (x[1] as number));
     const kat = SAK_KOBLING[sak];
     return { sak, kat, viktig: kat ? viktig[kat] ?? null : null, eiere: eiere.slice(0, 2) as (readonly [string, number])[] };
-  }).filter((x) => x.eiere.length).sort((x, y) => (y.viktig ?? -1) - (x.viktig ?? -1)).slice(0, 8) : [];
+  }).filter((x) => x.eiere.length).sort((x, y) => (y.viktig ?? -1) - (x.viktig ?? -1)).slice(0, 6) : [];
   return (
     <div className="velger-forside">
       <div className="stats kompakt velger-nokkel">
-        <Stat tall={fmtP(delVerdi(delSiste))} etikett="valgdeltakelse" hint={`Stortingsvalget ${delSiste || ''}${delVerdi(delAar[delAar.length - 2]) != null ? `, ${delAar[delAar.length - 2]}: ${fmtP(delVerdi(delAar[delAar.length - 2]))}` : ''}. Valgstatistikk (SSB)`} />
         <Stat tall={fmtP(n.byttet)} etikett="byttet parti" hint="2021-2025, av dem som stemte ved begge valg. Valgundersøkelse" />
         <Stat tall={fmtP(n.inklHjemme)} etikett="endret stemmegivning" hint="2021-2025, medregnet inn og ut av hjemmesitting. Valgundersøkelse" />
         <Stat tall={fmtP(n.blokk)} etikett="krysset blokkgrensen" hint={`2021-2025, av dem som stemte ved begge valg (${n.innadBlokk} % byttet innad). Valgundersøkelse`} />
         <Stat tall={fmtP(n.forValgkamp)} etikett="bestemt før valgkampen" hint="Stortingsvalget 2025. Valgundersøkelse" />
       </div>
 
-      <Seksjon tittel="Velgernes politiske prioriteringer" hoyre={<Videre til="vsaker" tekst="Utvikling siden 2005 i Saker og sakseierskap" />}>
+      <Seksjon tittel="Viktigste saker og sakseierskap" hoyre={<Videre til="vsaker" tekst="Utvikling siden 2005" />}>
         <div className="rutenett-2 velger-par">
           <Graf spec={saker.viktig} hoyde={340} />
           <Graf spec={saker.endring} hoyde={340} />
@@ -141,27 +136,19 @@ function Sammendrag({ t, s }: P) {
         </div>}
       </Seksjon>
 
-      <Seksjon tittel="Velgeratferd">
+      <Seksjon tittel="Velgervandringer" hoyre={<Videre til="vvandring" tekst="Alle vandringer" />}>
         <div className="rutenett-2 velger-par">
-          <div><Graf spec={atferd.bytte} hoyde={300} /><Videre til="vvandring" tekst="Velgervandringer" /></div>
-          <div><KubeGraf id="sam-delt" kube={s?.kuber['deltakelse-valgtype']} x="Tid" serie="Valgtype" startSerier={['2', '1']} faste={{ Kjonn: '0' }} tittel="Valgdeltakelse" undertittel="Prosent av de stemmeberettigede" startvalg={{}} hoyde={300} /><Videre til="vhistorikk" tekst="Valghistorikk" /></div>
-        </div>
-        <div className="rutenett-2 velger-par">
-          <div><Graf spec={atferd.lojal} hoyde={300} /><Videre til="vvandring" tekst="Hvor velgerne gikk, parti for parti" /></div>
-          <div><KubeGraf id="sam-tillit" kube={s?.kuber.tillit} x="Tid" serie="InstitusjonOff" startSerier={['04', '02', '03', '06']} faste={{ ContentsCode: 'HoyTillit', Alder: '999', Kjonn: '0', Stemt: '0' }} skjulKoder={['AntallPers']} tittel="Høy tillit til politiske institusjoner" undertittel="Prosent med høy tillit" hoyde={300} /><Videre til="vholdning" tekst="Holdninger og tillit" /></div>
+          <Graf spec={atferd.bytte} hoyde={300} />
+          <Graf spec={atferd.lojal} hoyde={300} />
         </div>
       </Seksjon>
 
-      <Seksjon tittel="Demografiske forskjeller">
-        <div className="rutenett-2 velger-par">
-          <div><KubeGraf id="sam-delt-alder" kube={s?.kuber['deltakelse-kjonn-alder']} x="Alder" serie="Kjonn" skjulKoder={['0']} tittel="Valgdeltakelse etter alder og kjønn" undertittel="Prosent av de stemmeberettigede" hoyde={400} /><Videre til="vprofil" tekst="Velgerprofiler" /></div>
-          <div><Graf spec={atferd.gruppe} hoyde={400} /><Videre til="vprofil" tekst="Partivalg etter bakgrunn" /></div>
-        </div>
+      <Seksjon tittel="Hovedfunn">
+        <ul className="funn-liste">{VELGER_FAKTA.slice(0, 4).map((f) => <li key={f.tekst}>{f.tekst} <span className="dempet liten-tekst">({f.kilde}, s. {f.side})</span></li>)}</ul>
       </Seksjon>
-
       <details className="metodeboks">
-        <summary>Funn fra valgforskningen ({VELGER_FAKTA.length})</summary>
-        <ul className="funn-liste">{VELGER_FAKTA.map((f) => <li key={f.tekst}>{f.tekst} <span className="dempet liten-tekst">({f.kilde}, s. {f.side})</span></li>)}</ul>
+        <summary>Flere funn fra valgforskningen ({Math.max(0, VELGER_FAKTA.length - 4)})</summary>
+        <ul className="funn-liste">{VELGER_FAKTA.slice(4).map((f) => <li key={f.tekst}>{f.tekst} <span className="dempet liten-tekst">({f.kilde}, s. {f.side})</span></li>)}</ul>
       </details>
     </div>
   );

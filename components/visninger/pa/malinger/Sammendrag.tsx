@@ -41,10 +41,7 @@ export function MalingSammendrag() {
         <SisteLokale d={d} type="kommune" />
         <SisteLokale d={d} type="fylke" />
       </div>
-      <Utvikling d={d} partier={partier} />
-      <Sperregrense d={d} partier={partier} />
-      <PopKommentarer kommentarer={d.kommentarer} antall={3} />
-      <Metodeboks tittel="Kilder, metode og usikkerhet">
+      <Metodeboks tittel="Om tallene">
         <ul className="enkel-liste">
           <li><strong>Målingssnitt:</strong> enkelt gjennomsnitt av alle nasjonale stortingsmålinger publisert de siste 30 dagene, sammenlignet med de 30 dagene før. Egen beregning.</li>
           <li><strong>Enkeltmålinger:</strong> tallene slik instituttet publiserte dem. Endringen er mot forrige måling fra samme institutt.</li>
@@ -170,52 +167,5 @@ function SisteLokale({ d, type }: { d: MalingData; type: 'kommune' | 'fylke' }) 
         {nasjonal ? <>Siste nasjonale måling av {valg.toLowerCase()}: {datoKort(nasjonal.d)}, {nasjonal.b} (<a href="#malinger/markiv" onClick={(e) => { e.preventDefault(); paGaTil('malinger/markiv', { type: type === 'kommune' ? 'kon' : 'fyn' }); }}>arkivet</a>).</> : null}
       </p>
     </Seksjon>
-  );
-}
-
-// ---------- Nasjonal partiutvikling ----------
-function Utvikling({ d, partier }: { d: MalingData; partier: string[] }) {
-  const per = usePeriode('365');
-  const [valgte, setValgte] = useState<string[]>(partier);
-  const aktive = partier.filter((p) => valgte.includes(p));
-  const t = useMemo(() => lagTidsserie(d, aktive, { fra: per.fra, til: per.til, metode: 'mnd' }), [d, aktive.join(), per.fra, per.til]); // eslint-disable-line react-hooks/exhaustive-deps
-  const spec: GrafSpec = {
-    id: `pa-m-sammendrag-utvikling-${per.periode}-${aktive.length}`, tittel: `Partioppslutning ${per.navn}`,
-    undertittel: `${t.enhetTekst}. ${dato(per.fra)} til ${dato(per.til)}`,
-    kilde: t.kilde, datatype: t.datatype, form: 'linje', enhet: '%', desimaler: 1, skraEtiketter: t.kat.length > 14, kobleHull: true,
-    kategorier: t.kat, serier: aktive.map((p) => ({ navn: kortNavn(p), farge: farge(p), data: t.verdier[p] })), merknad: t.metode,
-  };
-  return (
-    <Seksjon tittel="Partiutvikling" hoyre={<PeriodeFilter kort verdi={per.periode} sett={per.setPeriode} egen={per.egen} settEgen={per.setEgen} />}>
-      <PartiVelger partier={partier} valgt={valgte} sett={setValgte} />
-      {aktive.length ? <Graf spec={spec} /> : <p className="dempet">Velg minst ett parti.</p>}
-      <p className="dempet liten-tekst"><a href="#malinger/mparti">Flere metoder, institutter og hendelser i Partiutvikling</a></p>
-    </Seksjon>
-  );
-}
-
-// ---------- Partiene rundt sperregrensen ----------
-function Sperregrense({ d, partier }: { d: MalingData; partier: string[] }) {
-  const t = idag();
-  const ms = d.malinger.filter((m) => m.d <= t && m.d > leggTilDager(t, -30));
-  const rader = partier.map((p) => {
-    const v = vinduSnitt(d.malinger, t, p).v; const tall = ms.map((m) => maalt(m.p[p])).filter((x): x is number => x != null);
-    return { p, v, min: tall.length ? Math.min(...tall) : null, maks: tall.length ? Math.max(...tall) : null, under: tall.filter((x) => x < 4).length, n: tall.length };
-  }).filter((r) => r.v != null && r.v < 7).sort((a, b) => b.v! - a.v!);
-  if (!rader.length) return null;
-  const spec: GrafSpec = {
-    id: 'pa-m-sammendrag-sperre', tittel: 'Partiene rundt sperregrensen',
-    undertittel: `Prosent. Snittet av ${ms.length} nasjonale målinger de siste 30 dagene, partier under 7 prosent`,
-    kilde: KILDE_EGEN, datatype: 'egen', form: 'liggende', enhet: '%', desimaler: 1,
-    kategorier: rader.map((r) => kortNavn(r.p)), kategoriBilder: rader.map((r) => logo(r.p)),
-    serier: [{ navn: 'Snitt siste 30 dager', data: rader.map((r) => r.v), fargerPerPunkt: rader.map((r) => farge(r.p)) }], skjulLegende: true,
-    referanselinjer: [{ verdi: 4, tekst: 'Sperregrensen 4 %' }],
-    merknad: 'Over sperregrensen gir utjevningsmandater; under den kan et parti bare vinne distriktsmandater.',
-  };
-  return (
-    <div className="maling-sperre">
-      <Graf spec={spec} hoyde={60 + rader.length * 34} />
-      <ul className="maling-sperre-liste">{rader.map((r) => <li key={r.p}><Logo p={r.p} /> {fmt(r.min)} til {fmt(r.maks)}, under 4 % i <strong>{r.under}</strong> av {r.n}</li>)}</ul>
-    </div>
   );
 }

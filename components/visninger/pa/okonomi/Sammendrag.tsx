@@ -1,29 +1,18 @@
 'use client';
 // Sammendrag for Økonomi: nøkkeltall med trend, prognoser, de største budsjettendringene (skilt fra regelstyrte og
 // tekniske endringer), én graf fra prioriteringer og finanspolitikk, og aktuelle økonomiske saker.
-import { useMemo, useState } from 'react';
-import { useData, Seksjon, ElementListe, Segment } from '../../../felles';
+import { useMemo } from 'react';
+import { useData, Seksjon } from '../../../felles';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
-import { useNyheter, NyhetRad } from '../../Nyheter';
 import { Trend } from '../oversikt/felles';
-import { useNokkel, useOkonomi, useBudsjettposter, useSkatt, fmt, pst, kr, mrd, siste, ettAarFor, tidLang, endringPst, datoNorsk, regjeringerAar, FARGER, type Punkt, type BFil } from './felles';
-import { total, endringer, postNr, summer, omradeFor, OMRADER, kpiIndeks, fastPris, aarMed, type Endring } from './budsjettdata';
-import { useFinans } from './Finanspolitikk';
+import { useNokkel, useOkonomi, useBudsjettposter, fmt, pst, kr, mrd, siste, ettAarFor, tidLang, endringPst, datoNorsk, type Punkt, type BFil } from './felles';
+import { total, endringer, postNr, type Endring } from './budsjettdata';
 
 const OKONOMI_RX = /statsbudsjett|budsjett|skatt|avgift|rente|inflasjon|prisvekst|oljefond|handlingsregel|oljepeng|kommuneøkonomi|lønnsoppgjør|norges bank|finansdepartement|nasjonalbudsjett|konkurs|arbeidsledig|tilskudd|prognose/i;
 // Folketrygdens programområder: utgiftene følger av regelverk og antall mottakere, ikke av årlige politiske valg.
 const REGELSTYRT = new Set(['28', '29', '30', '33']);
 
-type SakKat = 'alle' | 'skatt' | 'tilskudd' | 'satsing' | 'budsjett' | 'prognose';
-const SAK_KAT: { id: SakKat; navn: string; rx?: RegExp }[] = [
-  { id: 'alle', navn: 'Alle' },
-  { id: 'skatt', navn: 'Skatt og avgift', rx: /skatt|avgift|toll|merverdi|mva|grunnrente|formue/i },
-  { id: 'tilskudd', navn: 'Tilskudd', rx: /tilskudd|støtte|ordning|kompensasjon/i },
-  { id: 'satsing', navn: 'Satsinger', rx: /satsing|løft|investering|strategi|opptrapping|handlingsplan/i },
-  { id: 'budsjett', navn: 'Budsjettvedtak og forlik', rx: /statsbudsjett|budsjett|forlik|bevilgning|revidert|nysaldering|tilleggsbevilgning/i },
-  { id: 'prognose', navn: 'Prognoser', rx: /prognose|anslag|konjunktur|norges bank|pengepolitisk|ssb|nasjonalbudsjett/i },
-];
 
 const tilPost = (id: string) => { try { sessionStorage.setItem('budsjettpost', id); } catch { /* */ } location.hash = '#okonomi/bpost'; };
 
@@ -47,10 +36,8 @@ const postEtikett = (x: Endring) => {
 };
 
 export function Sammendrag() {
-  const n = useNokkel(); const ok = useOkonomi(); const f = useBudsjettposter(); const sk = useSkatt(); const fin = useFinans();
+  const n = useNokkel(); const ok = useOkonomi(); const f = useBudsjettposter();
   const { filtrert, data } = useData();
-  const { liste: nyheter } = useNyheter();
-  const [sakKat, setSakKat] = useState<SakKat>('alle');
 
   // ---------- Norsk økonomi nå ----------
   const s = (k: string) => ok?.serier?.[k]?.serie;
@@ -100,54 +87,6 @@ export function Sammendrag() {
   });
   const gOpp = bud && budGraf(bud.opp, true); const gNed = bud && budGraf(bud.ned, false);
 
-  // ---------- Prioriteringer: andel av utgiftene per område ----------
-  const idx = useMemo(() => kpiIndeks(n), [n]);
-  const prioGraf: GrafSpec | null = useMemo(() => {
-    if (!f?.poster) return null;
-    const aar = aarMed(f as BFil, 'saldert'); if (aar.length < 3) return null;
-    const basis = [...aar].reverse().find((a) => idx?.[a]) || aar[aar.length - 1];
-    const omr = ['helse', 'arbeid', 'forsvar', 'utdanning', 'samferdsel', 'kommune'];
-    const per = Object.fromEntries(aar.map((a) => [a, summer(f as BFil, a, 'saldert', (_, p) => omradeFor(p.omr))]));
-    return {
-      id: 'pa-osam-prio', tittel: 'Statsbudsjettet per politikkområde', undertittel: `Milliarder kroner, faste ${basis}-priser (deflatert med KPI). Saldert budsjett.`,
-      kilde: `${f.kilde} KPI: SSB tabell 12880. Bearbeidet av Wergeland Apenes.`, form: 'linje', datatype: 'egen', kategorier: aar, desimaler: 0, kobleHull: true, omrader: regjeringerAar(aar), skraEtiketter: true,
-      merknad: 'Skyggelagt: regjeringen som la fram budsjettforslaget. Endringer kan skyldes tekniske omlegginger.',
-      serier: omr.map((o, i) => ({ navn: OMRADER.find((x) => x.id === o)!.navn, farge: FARGER[i], data: aar.map((a) => { const v = fastPris(per[a][o] ?? null, a, basis, idx); return v == null ? null : Math.round(v / 1e6); }) })),
-    };
-  }, [f, idx]);
-
-  // ---------- Finanspolitikk: oljepengebruk ----------
-  const finGraf: GrafSpec | null = useMemo(() => {
-    if (!fin?.serie) return null;
-    const aar = Object.keys(fin.serie).filter((a) => +a >= 2006).sort();
-    return {
-      id: 'pa-osam-fin', tittel: 'Bruk av oljepenger i prosent av fondet', undertittel: 'Strukturelt oljekorrigert underskudd i prosent av Statens pensjonsfond utland',
-      kilde: 'Finansdepartementet, Nasjonalbudsjettet. Bearbeidet av Wergeland Apenes.', form: 'linje', datatype: 'registerdata', kategorier: aar, desimaler: 1, enhet: 'prosent', omrader: regjeringerAar(aar), skraEtiketter: true,
-      referanselinjer: [{ verdi: 4, tekst: '4 % (til 2016)' }, { verdi: 3, tekst: '3 % (fra 2017)' }],
-      merknad: `Nasjonalbudsjettet ${fin.vintage}, siste revisjon. Siste år er anslag.`,
-      serier: [{ navn: 'Oljepengebruk', farge: '#2F86B8', data: aar.map((a) => fin.serie[a].pstFond) }],
-    };
-  }, [fin]);
-
-  // ---------- Skatt og avgift: endringer i hovedsatsene ----------
-  const skatt = useMemo(() => {
-    const aar = Object.keys(sk?.aar || {}).filter((a) => sk!.aar[a].skatt).sort();
-    const a = aar[aar.length - 1]; const y = sk?.aar[a]; const yf = sk?.aar[String(Number(a) - 1)];
-    if (!y || !yf) return null;
-    const ut: string[] = [];
-    const sml = (navn: string, v?: number, vf?: number, e = '%') => { if (v != null && vf != null && v !== vf) ut.push(`${navn}: ${vf.toLocaleString('nb-NO')} → ${v.toLocaleString('nb-NO')} ${e}`); };
-    sml('Selskapsskatt', y.skatt?.selskap as number, yf.skatt?.selskap as number);
-    sml('Formuesskatt til staten', y.skatt?.formueStat as number, yf.skatt?.formueStat as number);
-    sml('Bunnfradrag i formuesskatten', y.skatt?.formueBunnfradrag as number, yf.skatt?.formueBunnfradrag as number, 'kr');
-    sml('Trygdeavgift av lønn', y.folketrygd?.trygdeavgiftLonn, yf.folketrygd?.trygdeavgiftLonn);
-    sml('Arbeidsgiveravgift sone I', y.folketrygd?.agaSone1, yf.folketrygd?.agaSone1);
-    sml('Merverdiavgift på mat', y.mva?.naeringsmidler, yf.mva?.naeringsmidler);
-    sml('Merverdiavgift, lav sats', y.mva?.lav, yf.mva?.lav);
-    sml('Grunnrenteskatt havbruk', y.skatt?.grunnrenteHavbruk as number, yf.skatt?.grunnrenteHavbruk as number);
-    sml('CO2-avgift mineralolje', y.co2?.mineralolje, yf.co2?.mineralolje, 'kr/l');
-    return { a, ut };
-  }, [sk]);
-
   // ---------- Aktuelle saker ----------
   const idag = new Date().toISOString().slice(0, 10);
   const kommende = useMemo(() => {
@@ -157,11 +96,9 @@ export function Sammendrag() {
       if (e.type !== 'sak' || !(e.kategori === 'okonomi' || OKONOMI_RX.test(e.tittel))) continue;
       const fr = e.frister?.avgivelsesfrist; if (fr && fr >= idag) ut.push({ dato: fr, tekst: `Innstilling: ${e.tittel}`, url: e.url });
     }
-    return ut.sort((a, b) => a.dato.localeCompare(b.dato)).slice(0, 6);
+    return ut.sort((a, b) => a.dato.localeCompare(b.dato)).slice(0, 5);
   }, [data, filtrert, idag]);
-  const rx = SAK_KAT.find((k) => k.id === sakKat)?.rx;
-  const saker = useMemo(() => filtrert.filter((e) => (e.type === 'sak' || e.type === 'horing' || e.type === 'regjering') && (e.kategori === 'okonomi' || OKONOMI_RX.test(e.tittel)) && (!rx || rx.test(`${e.fullTittel || e.tittel} ${(e.emner || []).join(" ")}`))).slice(0, 40), [filtrert, rx]);
-  const omtale = useMemo(() => nyheter.filter((x) => OKONOMI_RX.test(`${x.t} ${x.i || ''}`) && (!rx || rx.test(`${x.t} ${x.i || ''}`))).slice(0, 8), [nyheter, rx]);
+  const saker = useMemo(() => filtrert.filter((e) => (e.type === 'sak' || e.type === 'horing' || e.type === 'regjering') && (e.kategori === 'okonomi' || OKONOMI_RX.test(e.tittel))).sort((a, b) => String(b.dato || '').localeCompare(String(a.dato || ''))).slice(0, 5), [filtrert]);
 
   return (
     <>
@@ -210,39 +147,23 @@ export function Sammendrag() {
       </Seksjon>
 
       <div className="rutenett-2 tett">
-        <Seksjon tittel="Politiske prioriteringer">
-          {prioGraf ? <Graf spec={prioGraf} hoyde={320} /> : <p className="dempet">Ikke hentet ennå.</p>}
-          <p className="liten-tekst"><a href="#okonomi/prioriteringer">Velg områder og mål</a></p>
+        <Seksjon tittel="Aktuelle saker" hoyre={<a className="lenkeknapp" href="#stortinget/saker">Se alle</a>}>
+          {saker.length ? <ul className="kalender">{saker.map((e) => <li key={e.id}><time>{datoNorsk(e.dato)}</time>{e.type === 'sak' ? <a href={`#stortinget/saker/${e.id}`}>{e.tittel}</a> : <a href={e.url} target="_blank" rel="noreferrer">{e.tittel}</a>}<span className="dempet liten-tekst">{e.type === 'regjering' ? 'Regjeringen' : e.type === 'horing' ? 'Høring på Stortinget' : e.dokType || 'Stortinget'}</span></li>)}</ul> : <p className="tomt">Ingen aktuelle saker.</p>}
         </Seksjon>
-        <Seksjon tittel="Finanspolitikk">
-          {finGraf ? <Graf spec={finGraf} hoyde={320} /> : <p className="dempet">Ikke hentet ennå.</p>}
-          <p className="liten-tekst"><a href="#okonomi/finanspolitikk">Handlingsregelen, budsjettimpulsen og anslag</a></p>
+        <Seksjon tittel="Kommende behandlinger" hoyre={<a className="lenkeknapp" href="#oversikt/kalender">Kalender</a>}>
+          {kommende.length ? <ul className="okonomi-liste">{kommende.map((k, i) => <li key={i}><strong>{datoNorsk(k.dato)}:</strong> {k.url ? <a href={k.url} target="_blank" rel="noreferrer">{k.tekst}</a> : k.tekst}</li>)}</ul> : <p className="tomt">Ingen kjente behandlinger.</p>}
         </Seksjon>
       </div>
 
-      <Seksjon tittel="Aktuelle økonomiske saker">
-        <Segment valg={SAK_KAT} verdi={sakKat} sett={setSakKat} etikett="Type sak" />
-        <div className="rutenett-2 tett">
-          <div>
-            <h3 className="liten-overskrift">Stortinget og regjeringen</h3>
-            <ElementListe liste={saker} side={6} />
-          </div>
-          <div>
-            {(sakKat === 'alle' || sakKat === 'budsjett') && kommende.length > 0 && (<>
-              <h3 className="liten-overskrift">Kommende behandlinger</h3>
-              <ul className="okonomi-liste">{kommende.map((k, i) => <li key={i}><strong>{datoNorsk(k.dato)}:</strong> {k.url ? <a href={k.url} target="_blank" rel="noreferrer">{k.tekst}</a> : k.tekst}</li>)}</ul>
-            </>)}
-            {(sakKat === 'alle' || sakKat === 'skatt') && skatt && (<>
-              <h3 className="liten-overskrift">Endrede satser {Number(skatt.a) - 1}–{skatt.a}</h3>
-              {skatt.ut.length ? <ul className="okonomi-liste">{skatt.ut.map((x) => <li key={x}>{x}</li>)}</ul> : <p className="dempet liten-tekst">Ingen endringer i hovedsatsene.</p>}
-              <p className="dempet liten-tekst">Kilde: Stortingets skatte- og avgiftsvedtak (Lovdata). <a href="#okonomi/skatt">Alle satser</a></p>
-            </>)}
-            <h3 className="liten-overskrift">I mediene</h3>
-            {omtale.length ? <ul className="elementer">{omtale.map((x) => <NyhetRad key={x.url} n={x} />)}</ul> : <p className="tomt">Ingen nyheter.</p>}
-          </div>
-        </div>
+      <Seksjon tittel="Analyser">
+        <ul className="okonomi-innganger">
+          <li><a href="#okonomi/prioriteringer"><strong>Politiske prioriteringer</strong><span>Andel av utgiftene per politikkområde over tid</span></a></li>
+          <li><a href="#okonomi/finanspolitikk"><strong>Finanspolitikk</strong><span>Oljepengebruk, handlingsregelen og budsjettimpulsen</span></a></li>
+          <li><a href="#okonomi/skatt"><strong>Skatt og avgift</strong><span>Satser og endringer fra året før</span></a></li>
+          <li><a href="#okonomi/bprosess"><strong>Budsjettprosessen</strong><span>Forslag, saldert budsjett, revidert og regnskap</span></a></li>
+        </ul>
       </Seksjon>
-      <p className="dempet liten-tekst">Sist hentet: nøkkeltall {datoNorsk(n?.oppdatert)}, budsjettposter {datoNorsk(f?.oppdatert)}, skattesatser {datoNorsk(sk?.oppdatert)}.</p>
+      <p className="dempet liten-tekst">Sist hentet: nøkkeltall {datoNorsk(n?.oppdatert)}, budsjettposter {datoNorsk(f?.oppdatert)}.</p>
     </>
   );
 }

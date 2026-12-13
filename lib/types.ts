@@ -123,7 +123,7 @@ export type DebattData = Record<string, { sesjon: string; dato?: string; tittel:
 export interface Overvakingsliste { id: string; navn: string; kunde?: string; beskrivelse?: string; ord: string[] }
 
 // Nyhetsstrøm: url → artikkel (korte nøkler for å holde filen liten)
-export interface Nyhet { k: string; t: string; i?: string; d: string; s?: string; p?: boolean; kat?: string; tem?: string[]; und?: string[]; se?: boolean }
+export interface Nyhet { k: string; t: string; i?: string; d: string; s?: string; p?: boolean; kat?: string; tem?: string[]; und?: string[]; se?: boolean; om?: 'norsk' | 'internasjonal' | 'ovrige' }
 export type NyhetData = Record<string, Nyhet>;
 export interface Nyhetskilde { id: string; navn: string; type: 'medie' | 'etat'; status?: { ok: boolean; funnet?: number; nye?: number; feil?: string } }
 

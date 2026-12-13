@@ -8,6 +8,7 @@ import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
 import { Enkeltmalinger } from '../Malinger';
 import { Byraer, Sperregrensen } from '../MalingAnalyse';
+import { PopKommentarer } from '../PopKommentarer';
 import {
   useMalinger, Laster, lagTidsserie, kontekst, usePeriode, PeriodeFilter, MetodeFilter, PartiVelger, ByraFilter, KontekstFilter,
   vinduSnitt, resultatFor, maalt, utvalg, kortNavn, farge, fmt, pp, rund, dato, mndNavn, leggTilDager, idag, snittAv,
@@ -28,6 +29,7 @@ export function Partiutvikling() {
       <ByraPerParti d={d} partier={partier} />
       <Byraer d={d} partier={partier} />
       <Sperregrensen d={d} partier={partier} />
+      <PopKommentarer kommentarer={d.kommentarer} antall={5} />
     </>
   );
 }

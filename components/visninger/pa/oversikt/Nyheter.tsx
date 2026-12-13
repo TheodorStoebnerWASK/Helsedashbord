@@ -1,5 +1,6 @@
 'use client';
-// WA Public Affairs › Nyheter: løpende politisk nyhetsoversikt til venstre og en kort medieanalyse til høyre.
+// WA Public Affairs › Nyheter: ren nyhetsstrøm (norsk politikk som standard), der saker om samme hendelse samles.
+// Medieanalysen ligger i et sammenleggbart panel.
 // Mediene er lagt til på ulike tidspunkter. Uker der ikke alle mediene var med, markeres, og sammenligninger over tid
 // bruker bare medier som var med i hele perioden, slik at manglende data ikke ser ut som manglende medieomtale.
 import { useMemo, useState } from 'react';
@@ -10,6 +11,21 @@ import type { GrafSpec } from '@/lib/graf';
 import { useNyheter, kildeFarge, type NyhetMedUrl } from '../../Nyheter';
 
 type Periode = '7' | '30' | '90';
+type Omfang = 'norsk' | 'internasjonal' | 'ovrige' | '';
+const OMFANG: { id: Omfang; navn: string }[] = [{ id: 'norsk', navn: 'Norsk politikk' }, { id: 'internasjonal', navn: 'Internasjonal politikk' }, { id: 'ovrige', navn: 'Øvrige' }, { id: '', navn: 'Alle' }];
+const STOPP = new Set('og i på til av for med som er det den de en et om at fra har vil kan skal ikke blir ble etter mot nå seg sin sine hun han vi ut når må så men også eller enn kunne'.split(' '));
+const ord = (t: string) => new Set(t.toLowerCase().replace(/[^a-zæøå0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOPP.has(w)));
+/** Samler artikler om samme hendelse: minst halvparten av de viktige ordene felles og publisert innen 48 timer. */
+function grupperSaker(liste: NyhetMedUrl[]) {
+  const ut: { n: NyhetMedUrl; andre: NyhetMedUrl[]; o: Set<string> }[] = [];
+  for (const n of liste) {
+    const o = ord(n.t);
+    const g = o.size >= 3 && ut.find((x) => Math.abs(Date.parse(x.n.d) - Date.parse(n.d)) < 48 * 36e5 && x.n.k !== n.k && !x.andre.some((a) => a.k === n.k)
+      && [...o].filter((w) => x.o.has(w)).length / Math.min(o.size, x.o.size) >= 0.5);
+    if (g) g.andre.push(n); else ut.push({ n, andre: [], o });
+  }
+  return ut;
+}
 const GRUPPER = ['Riksmedier', 'Næringsliv', 'Politiske fagmedier', 'Regionaviser'];
 const KILDE = 'Kilde: Riksmedier, næringslivsaviser, politiske fagmedier og regionaviser (åpne metadata). Politikkområder satt med nøkkelord. Bearbeidet av Wergeland Apenes.';
 
@@ -30,6 +46,7 @@ export function PaNyheter() {
   const [gruppe, setGruppe] = useState('');
   const [medier, setMedier] = useState<string[]>([]);
   const [kat, setKat] = useState('');
+  const [omfang, setOmfang] = useState<Omfang>('norsk');
   const [periode, setPeriode] = useState<Periode>('30');
   const [sok, setSok] = useState('');
   const [antall, setAntall] = useState(15);
@@ -46,9 +63,10 @@ export function PaNyheter() {
   const iMedie = (n: NyhetMedUrl) => (!gruppe || gruppeAv(n.k) === gruppe) && (!medier.length || medier.includes(n.k));
   const fra = new Date(Date.now() - Number(periode) * 864e5).toISOString();
   const q = sok.trim().toLowerCase();
-  const utvalg = useMemo(() => liste.filter((n) => n.d >= fra && iMedie(n) && (!kat || n.kat === kat) && (!q || `${n.t} ${n.i || ''}`.toLowerCase().includes(q))),
+  const utvalg = useMemo(() => liste.filter((n) => n.d >= fra && iMedie(n) && (!omfang || (n.om || 'norsk') === omfang) && (!kat || n.kat === kat) && (!q || `${n.t} ${n.i || ''}`.toLowerCase().includes(q))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [liste, fra, gruppe, medier, kat, q]);
+    [liste, fra, gruppe, medier, kat, q, omfang]);
+  const saker = useMemo(() => grupperSaker(utvalg), [utvalg]);
 
   // ---------- Analyse ----------
   const toppSpec: GrafSpec = useMemo(() => {
@@ -116,6 +134,7 @@ export function PaNyheter() {
   return (
     <div className="pa-nyheter">
       <div className="lokale-filtre">
+        <Segment etikett="Omfang" verdi={omfang} sett={setOmfang} valg={OMFANG} />
         <Segment etikett="Mediekategori" verdi={gruppe} sett={(v) => { setGruppe(v); setMedier([]); }} valg={[{ id: '', navn: 'Alle medier' }, ...GRUPPER.map((g) => ({ id: g, navn: g }))]} />
       </div>
       <div className="lokale-filtre pa-nyhet-filtre">
@@ -137,24 +156,24 @@ export function PaNyheter() {
         </label>
         <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={[{ id: '7', navn: '7 dager' }, { id: '30', navn: '30 dager' }, { id: '90', navn: '90 dager' }]} />
       </div>
-      <div className="rutenett-sidepanel pa-nyhet-oppsett">
-        <section>
-          <h2 className="pa-del-tittel">Nyhetsstrøm <span className="dempet">({utvalg.length} artikler, nyeste først)</span></h2>
-          {utvalg.length === 0 && <p className="tomt">Ingen artikler i utvalget.</p>}
+      <section>
+          <h2 className="pa-del-tittel">Nyheter <span className="dempet">({saker.length} saker{saker.length !== utvalg.length ? `, ${utvalg.length} artikler` : ''})</span></h2>
+          {saker.length === 0 && <p className="tomt">Ingen artikler i utvalget.</p>}
           <ul className="pa-nyhetsliste">
-            {utvalg.slice(0, antall).map((n) => (
+            {saker.slice(0, antall).map(({ n, andre }) => (
               <li key={n.url}>
                 <span className="pa-nyhet-meta"><i className="prikk" style={{ background: kildeFarge(n.k, kilder) }} /><b>{navnAv(n.k)}</b> <time>{tid(n.d)}</time></span>
                 <a className="pa-nyhet-tittel" href={n.url} target="_blank" rel="noreferrer">{n.t}{n.p && <span className="pluss" title="Krever abonnement"> +</span>}</a>
                 {n.i && <p className="pa-nyhet-ingress">{n.i}</p>}
-                {n.kat && <span className="merke"><i className="prikk" style={{ background: katFarge(n.kat) }} />{katNavn(n.kat)}</span>}
+                {andre.length > 0 && <span className="pa-nyhet-andre dempet liten-tekst">Også omtalt i {andre.map((x, i) => <span key={x.url}>{i ? ', ' : ''}<a href={x.url} target="_blank" rel="noreferrer" title={x.t}>{navnAv(x.k)}</a></span>)}</span>}
               </li>
             ))}
           </ul>
-          {antall < utvalg.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 50)}>Vis flere ({utvalg.length - antall} til)</button>}
-        </section>
-        <aside className="pa-medieanalyse">
-          <h2 className="pa-del-tittel">Medieanalyse</h2>
+          {antall < saker.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 50)}>Vis flere ({saker.length - antall} til)</button>}
+      </section>
+      <details className="pa-analysepanel">
+        <summary>Medieanalyse</summary>
+        <div className="pa-medieanalyse">
           <Graf spec={toppSpec} />
           <Graf spec={tidSpec} kontroller={
             <Segment etikett="Vis" verdi={tidVis} sett={setTidVis} valg={[{ id: 'samlet', navn: 'Samlet' }, { id: 'grupper', navn: 'Per mediekategori' }, { id: 'valgte', navn: medier.length ? 'Valgte medier' : 'Per medium' }]} />
@@ -183,8 +202,8 @@ export function PaNyheter() {
             </ul>
             <p className="dempet liten-tekst">Datoen er den første artikkelen vi har fra mediet. Før det mangler data, ikke medieomtale. Titler og ingresser hentes fra artiklenes åpne metadata; + betyr at saken krever abonnement.</p>
           </details>
-        </aside>
-      </div>
+        </div>
+      </details>
     </div>
   );
 }

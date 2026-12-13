@@ -3,6 +3,7 @@
 // Bruk:  node scripts/update-data.mjs        (regelbasert klassifisering)
 //        node scripts/update-data.mjs --ki   (KI via Claude; krever ANTHROPIC_API_KEY)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { rettKategori } from '../lib/pa/nyhetKlasse.mjs';
 import { existsSync } from 'node:fs';
 import { XMLParser } from 'fast-xml-parser';
 import { lagRegler, regelKlassifiser, kiKlassifiser, hashTekst, finnUndertemaer } from './lib/klassifiser.mjs';
@@ -500,7 +501,8 @@ try {
       const k = regelKlassifiser({ tittel: a.t, ekstra: a.i, type: 'nyhet' }, regler, kategoriAv);
       // WA Public Affairs: bare saker som handler om politikk (sektorordene); de andre fjernes fra de brede mediene
       if (ALT && !politiskNyhet(a.t, a.i, a.k, url)) return { kat: k.kategori, tem: ['annet'] };
-      if (ALT && k.temaer[0] === 'annet') return { kat: 'politikk', tem: ['partier'] };
+      // Ingen tema: «Partier, valg og regjering» bare når saken faktisk handler om det (ellers «øvrige»)
+      if (ALT && k.temaer[0] === 'annet') return rettKategori({ t: a.t, i: a.i, kat: 'politikk' }) ? { kat: 'politikk', tem: ['partier'] } : { kat: null, tem: ['ovrige'] };
       const und = k.temaer[0] !== 'annet' ? finnUndertemaer({ tittel: a.t, ekstra: a.i }, k.temaer, regler) : [];
       return { kat: k.kategori, tem: k.temaer, und: und.length ? und : undefined, se: k.storEndring || undefined };
     },
