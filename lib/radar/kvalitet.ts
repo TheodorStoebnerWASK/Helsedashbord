@@ -28,10 +28,101 @@ const VERBRX: Record<string, RegExp> = {
 const SUBJEKT = /^([\p{Lu}][\p{L}-]*(?:\s(?:og|for|i|fra|med|[\p{L}-]+)){0,5}?)\s(?:foreslår|anbefaler|vil|går inn for|tar sikte på|skal|legger opp til|har vedtatt)(?![\p{L}])/u;
 const MYNDIG = /departement|regjering|stortinget|komite|flertall|mindretall|medlem|direktorat|tilsyn|utvalg|ekspertgruppe|arbeidsgruppe|panel|\bNVE\b|\bRME\b|\bNav\b|Kystverket|Enova|Statnett|Riksrevisjon|kommisjon|etaten|Statsforvalter|Forsvarsmateriell/iu;
 
-/** Kort tittel som beskriver endringen. Bruker KI-tittel når den finnes. */
+/** Kort tittel som beskriver endringen. Bruker KI-tittel når den finnes. Ellers en redaksjonell omskriving av
+ *  kildesetningen: kort, aktiv og uten kildespråk som «Komiteen viser til …». Hele setningen står i kildeutdraget. */
 export function lagTittel(s: Signal): string {
   if (s.ki?.tittel) return s.ki.tittel;
   if (s.metadata) return kutt(s.tittel, 130); // høringer og journalposter har allerede en tittel som beskriver saken
+  const raa = raaTittel(s);
+  return redaksjonell(raa.replace(/ …$/, ''), raa.endsWith(' …'));
+}
+
+// Verb → substantiv, slik at «Stortinget ber regjeringen utrede X» blir «Utredning av X»
+const NOMEN: Record<string, string> = {
+  innføre: 'Innføring av', etablere: 'Etablering av', utrede: 'Utredning av', vurdere: 'Vurdering av', gjennomgå: 'Gjennomgang av', styrke: 'Styrking av',
+  redusere: 'Reduksjon av', avvikle: 'Avvikling av', utvide: 'Utvidelse av', fjerne: 'Fjerning av', forenkle: 'Forenkling av', opprette: 'Oppretting av',
+  utarbeide: 'Utarbeidelse av', tydeliggjøre: 'Tydeliggjøring av', harmonisere: 'Harmonisering av', begrense: 'Begrensning av', presisere: 'Presisering av',
+  endre: 'Endring av', øke: 'Økning av', senke: 'Senking av', heve: 'Heving av', revidere: 'Revisjon av', modernisere: 'Modernisering av',
+  sikre: 'Sikring av', kartlegge: 'Kartlegging av', evaluere: 'Evaluering av', iverksette: 'Iverksetting av', videreføre: 'Videreføring av',
+  forby: 'Forbud mot', stanse: 'Stans i', gjeninnføre: 'Gjeninnføring av', inkludere: 'Inkludering av', prioritere: 'Prioritering av',
+  innføra: 'Innføring av', etablera: 'Etablering av', greie: 'Utgreiing av', auke: 'Auke i', styrkje: 'Styrking av',
+};
+const AKTOR = String.raw`(?:Komiteen(?:s medlemmer fra [^,]+?|, medlemmene fra .+?,)?|(?:Dette |Et )?[Ff]lertallet|Et flertall|Mindretallet|Disse medlemmer|Dette medlem|Utvalget|Utvalg eller utreder|Kommisjonen|Ekspertgruppen|Arbeidsgruppen|Riksrevisjonen|Vi|Jeg|Departementet|Departementene|Departementa|Regjeringen|Regjeringa|Statsråden|Direktoratet)`;
+const FYLL = String.raw`(?:(?:også|derfor|videre|imidlertid|samtidig|særlig|blant annet|på denne bakgrunn|i kapittel \d+(?:\.\d+)*)\s+)*`;
+const MENER = new RegExp(String.raw`^${AKTOR}\s+${FYLL}(?:mener|meiner|understreker|peker (?:også )?på|påpeker|viser (?:videre |også |særlig )?til|merker seg|har (?:merket seg|pekt på|påpekt|understreket|vist til|fremhevet|framhevet|registrert|konstatert)|registrerer|fremhever|framhever|er (?:enig|einig) (?:med [^,]+? )?i|støtter|er opptatt av|konstaterer)\s+${FYLL}(at\s+)?`, 'u');
+// Disse verbene viser til et dokument eller en uttalelse når «at» mangler («Komiteen viser til innstillingen …»)
+const KREVER_AT = /viser|vist|merker|merket|registrerer|støtter|enig|einig|opptatt|konstaterer/u;
+const ADV = String.raw`(?:ikke|også|fortsatt|allerede|alltid|aldri|nå|derfor|ofte|særlig|i større grad|i mindre grad|i dag|heller ikke)`;
+const FINITT = String.raw`(?:vil|skal|kan|må|bør|har|er|blir|får|gir|var|ble|\p{L}{3,}(?:er|es|ar))`;
+/** Ordstilling fra leddsetning til helsetning: «X ikke løser» → «X løser ikke» */
+function helsetning(t: string): string {
+  return t.replace(new RegExp(String.raw`^((?:\S+\s+){1,8}?)(${ADV})\s+(${FINITT})(?=\s|$)`, 'u'), (_, a: string, adv: string, v: string) => `${a}${v} ${adv}`);
+}
+const FORESLAR = new RegExp(String.raw`^${AKTOR}\s+${FYLL}(foreslår|gjer framlegg om|anbefaler|tilrår|går inn for)\s+${FYLL}(?:følgende tiltak:\s*[–-]?\s*)?`, 'u');
+const UTEN_ARTIKKEL = (t: string) => t.replace(/^(?:en|et|ei|eit|ein)\s+/u, '');
+function nominal(t: string): string | null {
+  // «(om å) innføre X» → «Innføring av X»
+  const m = /^(?:om\s+)?(?:å\s+)?(?:snarest\s+|raskt\s+)?(\p{L}+)\s+(.{6,})$/u.exec(t);
+  if (!m || !NOMEN[m[1].toLowerCase()]) return null;
+  // «utrede om …», «vurdere å …», «gjennomgå og …»: substantivformen blir kunstig
+  if (/^(?:om|hvordan|hva|hvorvidt|hvilke|at|å|og|eller|muligheten|mulighetene)(?=\s|$)/u.test(m[2])) return null;
+  return `${NOMEN[m[1].toLowerCase()]} ${UTEN_ARTIKKEL(m[2])}`;
+}
+/** Etterarbeid av en tittel laget fra kildesetningen. Gjør aldri om på innholdet, bare formen. */
+export function redaksjonell(t: string, kuttet = false): string {
+  t = t.replace(/\bCO ?2 ?-(?=\p{L})/gu, 'CO2-').replace(/\bCO 2\b/gu, 'CO2');
+  let x = t.trim();
+  let endret = false;
+  // Stortinget ber regjeringen …
+  const ber = /^Stortinget ber regjering(?:en|a) (?:om å )?(.+)$/u.exec(x);
+  if (ber) {
+    const r = ber[1];
+    const fs = /^(?:snarest\s+)?(?:fremme|legge fram|legge frem|komme (?:tilbake )?(?:til Stortinget )?med|utrede og fremme)\s+(?:et\s+|en\s+|nødvendige\s+)?(?:lov)?(?:forslag|sak)(?:er)?\s+(om|til|som|med)\s+(.+)$/u.exec(r);
+    if (fs) { x = `Forslag ${fs[1] === 'til' ? 'om' : fs[1]} ${UTEN_ARTIKKEL(fs[2])}`; endret = true; }
+    else {
+      const n = nominal(r);
+      // Ellers anmodningen selv i imperativ («Sikre at …», «Utrede hvordan …»), uten «Stortinget ber regjeringen»
+      if (n) { x = n; endret = true; } else if (/^(?:snarest\s+)?\p{Ll}+e(?:\s|$)/u.test(r) && r.length >= 20) { x = r.replace(/^snarest\s+/u, ''); endret = true; }
+    }
+  }
+  // «Utvalget anbefaler å …», «Regjeringen foreslår at …»
+  const fo = !endret && FORESLAR.exec(x);
+  if (fo) {
+    const rest = x.slice(fo[0].length);
+    const art = /anbefal|tilrår/.test(fo[1]) ? 'Anbefaling om' : 'Forslag om';
+    const n = nominal(rest);
+    // Punktlister uten «å» («anbefaler følgende tiltak: – gjøre …»)
+    const r2 = /^(?!at\s|å\s|om\s|en\s|et\s|ei\s)\p{Ll}+e\s/u.test(rest) && !n ? `å ${rest}` : rest;
+    if (rest.length >= 12) { x = n ? `${art} ${n.charAt(0).toLowerCase()}${n.slice(1)}` : `${art} ${UTEN_ARTIKKEL(r2.replace(/^om\s+/u, ''))}`; endret = true; }
+  }
+  // «Komiteen viser til at …», «Flertallet mener …»: innholdet er tittelen
+  const me = !endret && MENER.exec(x);
+  if (me && (me[1] || !KREVER_AT.test(me[0]))) {
+    let rest = x.slice(me[0].length);
+    // Dobbelt referat: «statsråden viser til at …»
+    rest = rest.replace(/^(?:statsråden|departementet|regjeringen|regjeringa|ministeren)\s+(?:viser til|skriver|opplyser|mener)\s+(?:at\s+)?/u, '');
+    const behov = /^(?:det\s+)?(?:fortsatt\s+)?(?:er\s+|vil være\s+)?(?:et\s+)?(?:stort\s+)?behov for\s+(?:å\s+)?(.+)$/u.exec(rest);
+    const fs = /^det\s+(?:også\s+|i\s+\S+\s+)?foreslås\s+(?:å\s+|at\s+)?(.+)$/u.exec(rest);
+    if (behov) {
+      const b = behov[1], n = nominal(b), harAa = /behov for\s+å\s/u.test(rest);
+      x = /^endring(?:er)? i /u.test(b) ? `Mulige ${b.replace(/^endring /u, 'endringer ')}` : n ? `Behov for ${n.charAt(0).toLowerCase()}${n.slice(1)}` : `Behov for ${harAa ? 'å ' : ''}${b}`;
+    } else if (fs) x = `Forslag om ${UTEN_ARTIKKEL(fs[1])}`;
+    else x = helsetning(rest);
+    if (x.length >= 15) endret = true; else x = t;
+  }
+  if (!endret) return kuttet ? `${t} …` : t;
+  x = x.charAt(0).toUpperCase() + x.slice(1);
+  // Kort: kutt ved første leddsetning som bare utdyper, når det som står igjen er langt nok
+  let leddKutt = false;
+  if (x.length > 90) {
+    const i = x.search(/,? (?:slik at|med sikte på|hvor formålet|der formålet|som følge av|fordi|ettersom|blant annet|herunder)\s/u);
+    if (i >= 35) { x = x.slice(0, i); leddKutt = true; }
+  }
+  const ut = kutt(x.replace(/[.»:;,\s]+$/u, ''), 95);
+  return kuttet && !leddKutt && !ut.endsWith(' …') ? `${ut} …` : ut;
+}
+
+function raaTittel(s: Signal): string {
   // Uten nummerering og budsjettoverskrifter («3 », «Post 71 Næringsfremme, kan overføres, …»)
   const t = s.utdrag.replace(/^«|»$/g, '').replace(/\s+/g, ' ').replace(/^(?:\(?\d+(?:\.\d+)*\)?\.?\s+|[-•]\s*)/u, '')
     .replace(/^(?:Kap\.\s*\d+\s*)?Post\s*\d+\s+[^.]*?(?:kan (?:overføres|nyttes)[^,]*,\s*)+(?:kan nyttes under (?:kap\.\s*\d+,\s*)?post\s*\d+\s*)?/iu, '');

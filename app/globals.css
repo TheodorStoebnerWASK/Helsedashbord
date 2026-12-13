@@ -2471,3 +2471,58 @@ body.pa-app .pa-sel-valg label { display: inline-flex; align-items: center; gap:
   body.pa-app .pa-sel-rad .t-ans, body.pa-app .pa-sel-rad .t-res, body.pa-app .pa-sel-rad .t-sig { display: none; }
   body.pa-app .pa-sel-valg { grid-column: 3 / -1; flex-direction: row; justify-content: flex-start; gap: 14px; }
 }
+
+/* PA Salgsmuligheter: ett kompakt kort per politisk sak, med berørte selskaper som logoer */
+body.pa-app .rd-om { margin: var(--space-2) 0 var(--space-3); }
+body.pa-app .rd-om summary { cursor: pointer; }
+body.pa-app .sakkort-liste { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+body.pa-app .sakkort { border: 1px solid var(--border-hairline); background: var(--surface-card); padding: 14px 18px 12px; }
+body.pa-app .sakkort-topp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; }
+body.pa-app .sakkort-logoer { display: inline-flex; align-items: center; }
+body.pa-app .sakkort-logoer { gap: 4px; }
+body.pa-app .sakkort-logoer > span { display: inline-flex; }
+body.pa-app .sakkort-logoer .logo { width: 28px; height: 28px; padding: 2px; border: 1px solid var(--border-hairline); background: #fff; font-size: 10px; }
+body.pa-app .sakkort-flere-logo { margin-left: 4px; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+body.pa-app .sakkort-status { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #EEF0F2; color: #44505C; }
+body.pa-app .sakkort-status-venter { background: #F4EFE6; color: #7A5A1F; }
+body.pa-app .sakkort-status-vurdering { background: #E8F0F6; color: #2F5F86; }
+body.pa-app .sakkort-status-klar { background: #E6F2EC; color: #1F6B47; }
+body.pa-app .sakkort-status-overfort { background: #EEEAF4; color: #5B4485; }
+body.pa-app .sakkort-dempet { color: var(--text-secondary); font-size: 13px; }
+body.pa-app .sakkort-kat { margin-left: auto; }
+body.pa-app .sakkort-tittel { font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.3; margin: 10px 0 2px; color: var(--text-primary); letter-spacing: 0; text-transform: none; }
+body.pa-app .sakkort-kilde { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+body.pa-app .sakkort-tall { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; padding: 0; font-size: 13px; color: var(--text-secondary); }
+body.pa-app .sakkort-tall b { color: var(--text-primary); font-size: 15px; font-weight: 600; }
+body.pa-app .sakkort-tall li.snart, body.pa-app .sakkort-tall li.snart b { color: #9A4426; }
+body.pa-app .sakkort-felt { margin: 10px 0 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 6px 16px; font-size: 14px; line-height: 1.45; }
+body.pa-app .sakkort-felt > div { display: contents; }
+body.pa-app .sakkort-felt dt { font-weight: 600; color: var(--text-primary); font-size: 13.5px; }
+body.pa-app .sakkort-felt dd { margin: 0; color: var(--text-primary); }
+body.pa-app .sakkort-navn .lenkeknapp { text-transform: none; letter-spacing: 0; font-size: inherit; }
+body.pa-app .sakkort-selskaper { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--border-hairline); }
+body.pa-app .sakkort-selskaper li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-hairline); }
+body.pa-app .sakkort-selskaper .logo { width: 28px; height: 28px; padding: 2px; font-size: 10px; }
+body.pa-app .sakkort-sel-navn { display: flex; flex-direction: column; min-width: 0; font-size: 14px; }
+body.pa-app .sakkort-sel-navn a { color: var(--text-primary); font-weight: 500; text-decoration: none; border-bottom: 0; }
+body.pa-app .sakkort-sel-navn a:hover { text-decoration: underline; }
+body.pa-app .sakkort-sel-navn .sakkort-dempet { font-size: 12px; }
+body.pa-app .sakkort-sel-knapper { display: flex; gap: 12px; }
+body.pa-app .sakkort-kildegrunnlag { margin-top: 8px; font-size: 13px; }
+body.pa-app .sakkort-kildegrunnlag summary { cursor: pointer; color: var(--text-secondary); font-weight: 600; }
+body.pa-app .sakkort-kildegrunnlag p { margin: 6px 0 0; }
+body.pa-app .sakkort-knapper { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-hairline); }
+body.pa-app .sakkort .lenkeknapp { font-size: 12.5px; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+body.pa-app .sakkort .lenkeknapp:hover { color: var(--text-primary); }
+body.pa-app .sakkort .sakkort-hoved { color: var(--text-primary); font-weight: 600; }
+body.pa-app .sakkort .sakkort-navn .lenkeknapp { font-size: inherit; color: var(--text-primary); text-decoration: underline; }
+@media (max-width: 600px) {
+  body.pa-app .sakkort { padding: 12px; }
+  body.pa-app .sakkort-felt { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  body.pa-app .sakkort-felt dd { margin-bottom: 6px; }
+  body.pa-app .sakkort-kat { margin-left: 0; }
+  body.pa-app .sakkort-selskaper li { grid-template-columns: 28px minmax(0, 1fr); }
+  body.pa-app .sakkort-sel-knapper { grid-column: 2; }
+}
+body.pa-app .rd-prosess-felt > div { grid-template-columns: 150px 1fr; }
+body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); }

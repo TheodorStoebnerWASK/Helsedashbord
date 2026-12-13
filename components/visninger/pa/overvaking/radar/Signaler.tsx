@@ -74,15 +74,18 @@ function ProsessHode({ g, r }: { g: { navn: string; liste: RSignal[] }; r: RTils
   const sektorer = [...new Set(g.liste.flatMap((s) => s.hoved || []))].map((h) => r.hovedsektorer.find((x) => x.id === h)?.navn || h);
   const milepael = g.liste.map((s) => s.milepael).filter((m): m is NonNullable<RSignal['milepael']> => !!m).sort((a, b) => String(a.dato || '9').localeCompare(String(b.dato || '9')))[0];
   const berorte = Math.max(...g.liste.map((s) => s.begrunnede || 0));
-  const navn = g.liste.length === 1 || !siste.prosess ? viktigst.tittel : g.navn.charAt(0).toUpperCase() + g.navn.slice(1);
+  // Prosessnavnet er en grupperingsnøkkel («boklov»); vis det i bestemt form («Bokloven»)
+  const pn = g.navn.replace(/(lov|forskrift|ordning|avtale|strategi|melding)$/u, '$1en').replace(/(direktiv|regelverk|program)$/u, '$1et');
+  const navn = g.liste.length === 1 || !siste.prosess ? viktigst.tittel : pn.charAt(0).toUpperCase() + pn.slice(1);
+  const hva = (siste.endring || siste.tittel).trim();
   return (
     <div className="rd-prosess-hode">
       <h4>{navn}</h4>
       <dl className="rd-prosess-felt liten-tekst">
-        <div><dt>Hva skjedde</dt><dd>{siste.endring || siste.tittel} <span className="dempet">· {siste.aktor || siste.avsender}{siste.dato ? `, ${dato(siste.dato)}` : ''}{g.liste.length > 1 ? ` · ${g.liste.length - 1} tidligere hendelse${g.liste.length === 2 ? '' : 'r'} i saken` : ''}</span></dd></div>
+        <div><dt>Hva saken gjelder</dt><dd>{hva.charAt(0).toUpperCase() + hva.slice(1)} <span className="dempet">· {siste.aktor || siste.avsender}{siste.dato ? `, ${dato(siste.dato)}` : ''}{g.liste.length > 1 ? ` · ${g.liste.length - 1} tidligere hendelse${g.liste.length === 2 ? '' : 'r'} i saken` : ''}</span></dd></div>
         <div><dt>Status</dt><dd>{siste.stortingsstatus?.tekst || siste.politiskStatus || TYPENAVN[siste.type] || siste.type}{siste.analysert ? '' : <span className="dempet"> · ikke analysert</span>}</dd></div>
-        {viktigst.betydning && <div><dt>Betydning</dt><dd>{viktigst.betydning}</dd></div>}
-        <div><dt>Berørte</dt><dd>{sektorer.length ? sektorer.join(', ') : <span className="dempet">Ingen sektor identifisert</span>}{berorte ? ` · ${berorte} virksomheter med begrunnet eksponering` : ''}</dd></div>
+        {viktigst.betydning && <div><dt>Hvorfor relevant</dt><dd>{viktigst.betydning}</dd></div>}
+        <div><dt>Berørte selskaper</dt><dd>{sektorer.length ? sektorer.join(', ') : <span className="dempet">Ingen sektor identifisert</span>}{berorte ? ` · ${berorte} virksomheter med begrunnet eksponering` : ''}</dd></div>
         <div><dt>Neste milepæl</dt><dd>{milepael ? milepaelTekst(milepael) : <span className="dempet">Ikke oppgitt i kildene</span>}</dd></div>
       </dl>
     </div>
