@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naeroysund Aquaservice AS | Havbruk, ROV, notvask og produksjon</title>
+    <meta name="description" content="Naeroysund Aquaservice AS leverer servicetjenester, fartoy, ROV-operasjoner, notvask og produksjonstjenester til havbruksnaeringen og industrikunder fra basen i Rorvik." />
+    <meta property="og:title" content="Naeroysund Aquaservice AS | Havbruk, ROV, notvask og produksjon" />
+    <meta property="og:description" content="Servicetjenester, fartoy, ROV, notvask og produksjon for havbruk og industri fra Rorvik." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://naqua.no" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Naeroysund Aquaservice AS",
+      "url": "https://naqua.no",
+      "logo": "https://naqua.no/logo.svg",
+      "description": "Servicetjenester, fartoy, ROV, notvask og produksjon for havbruk og industri.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Maroystrandvegen 29",
+        "addressLocality": "Rorvik",
+        "postalCode": "7900",
+        "addressCountry": "NO"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+47-743-94-622",
+          "contactType": "customer service",
+          "availableLanguage": "Norwegian"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/naeroysundaquaservice",
+        "https://www.linkedin.com/company/naeroysund-aquaservice",
+        "https://www.instagram.com/naeroysundaquaservice"
+      ]
+    }
+    </script>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  <script type="module" crossorigin src="/assets/index-BhOV8FQz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BpZhC6g-.css">
+<script async src="https://bolt.new/badge.js?s=38c9a097-3ce6-4a99-8b98-a2f4ab2f1bcf"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

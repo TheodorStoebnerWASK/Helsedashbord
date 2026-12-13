@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xl="http://www.w3.org/1999/xlink" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g id="Canvas_1" stroke-dasharray="none" stroke-opacity="1" fill="none" stroke="none" fill-opacity="1">
+    <path d="M 90.49985 28.69111 L 80.08275 28.69111 L 57.57725 50.83631 L 80.08275 72.99751 L 90.49985 72.99751 L 67.99435 50.83631 Z" fill="#007b4e"/>
+    <path d="M 50.58465 50.83641 L 50.58465 72.99761 L 43.21805 72.99761 L 43.21805 58.09031 L 28.07925 58.09031 L 28.07925 50.83641 Z" fill="#007b4e"/>
+    <path d="M 16.85051 50.83671 C 16.85051 41.66541 24.41185 34.2198 33.72555 34.2198 C 38.02535 34.2198 42.16295 35.83355 45.29465 38.74151 L 50.48695 33.62862 C 40.83245 24.521278 25.49895 24.840838 16.23392 34.34762 C 11.91782 38.78941 9.50015 44.70121 9.50015 50.83671 Z" fill="#007b4e"/>
+  </g>
+</svg>

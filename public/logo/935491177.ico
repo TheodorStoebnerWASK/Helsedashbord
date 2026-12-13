@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en-US"><![endif]-->
+<!--[if IE 7]><html class="no-js lt-ie9 lt-ie8" lang="en-US"><![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en-US"><![endif]-->
+<!--[if gt IE 8]><!--><html class="no-js" lang="en-US"><!--<![endif]-->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Strix</title>
+        <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v22.1 - https://yoast.com/wordpress/plugins/seo/ -->
+	<meta name="description" content="One Production House. Three Visionary Creators. At Strix, Rakett, and Novemberfilm, we believe in the power of storytelling. Our three distinct labels, housed under one roof, bring together some of the tv-industry&#039;s finest storytellers to produce content that resonates and inspires. With a rich blend of expertise, we provide a dynamic and diverse environment for Norwegian content." />
+	<link rel="canonical" href="https://strix.no/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Startsida - Strix" />
+	<meta property="og:description" content="One Production House. Three Visionary Creators. At Strix, Rakett, and Novemberfilm, we believe in the power of storytelling. Our three distinct labels, housed under one roof, bring together some of the tv-industry&#039;s finest storytellers to produce content that resonates and inspires. With a rich blend of expertise, we provide a dynamic and diverse environment for Norwegian content." />
+	<meta property="og:url" content="https://strix.no/" />
+	<meta property="og:site_name" content="Strix" />
+	<meta property="article:modified_time" content="2026-02-11T07:51:26+00:00" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://strix.no/","url":"https://strix.no/","name":"Startsida - Strix","isPartOf":{"@id":"https://strix.no/#website"},"datePublished":"2016-11-18T09:59:33+00:00","dateModified":"2026-02-11T07:51:26+00:00","description":"One Production House. Three Visionary Creators. At Strix, Rakett, and Novemberfilm, we believe in the power of storytelling. Our three distinct labels, housed under one roof, bring together some of the tv-industry's finest storytellers to produce content that resonates and inspires. With a rich blend of expertise, we provide a dynamic and diverse environment for Norwegian content.","breadcrumb":{"@id":"https://strix.no/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://strix.no/"]}]},{"@type":"BreadcrumbList","@id":"https://strix.no/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Hem"}]},{"@type":"WebSite","@id":"https://strix.no/#website","url":"https://strix.no/","name":"Strix","description":"Strix, Rakett, Novemberfilm","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://strix.no/?s={search_term_string}"},"query-input":"required name=search_term_string"}],"inLanguage":"en-US"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" type="application/rss+xml" title="Strix &raquo; Startsida Comments Feed" href="https://strix.no/startsida/feed/" />
+<script type="text/javascript">
+/* <![CDATA[ */
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/strix.no\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.4.7"}};
+/*! This file is auto-generated */
+!function(i,n){var o,s,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),r=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===r[t]})}function u(e,t,n){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\uddfa\ud83c\uddf3","\ud83c\uddfa\u200b\ud83c\uddf3")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!n(e,"\ud83e\udef1\ud83c\udffb\u200d\ud83e\udef2\ud83c\udfff","\ud83e\udef1\ud83c\udffb\u200b\ud83e\udef2\ud83c\udfff")}return!1}function f(e,t,n){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):i.createElement("canvas"),a=r.getContext("2d",{willReadFrequently:!0}),o=(a.textBaseline="top",a.font="600 32px Arial",{});return e.forEach(function(e){o[e]=t(a,e,n)}),o}function t(e){var t=i.createElement("script");t.src=e,t.defer=!0,i.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",s=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){i.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"}),a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=function(e){c(n=e.data),a.terminate(),t(n)})}catch(e){}c(n=f(s,u,p))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+/* ]]> */
+</script>
+<style id='wp-emoji-styles-inline-css' type='text/css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://strix.no/wp-includes/css/dist/block-library/style.min.css?ver=6.4.7' type='text/css' media='all' />
+<style id='classic-theme-styles-inline-css' type='text/css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<style id='global-styles-inline-css' type='text/css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}body .is-layout-grid{display: grid;}body .is-layout-grid > *{margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='style-css' href='https://strix.no/wp-content/themes/baluba/style.css?ver=6.4.7' type='text/css' media='all' />
+<script type="text/javascript" src="https://strix.no/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script type="text/javascript" src="https://strix.no/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<script type="text/javascript" src="https://strix.no/wp-content/themes/baluba/bower_components/bootstrap-sass/assets/javascripts/bootstrap/modal.js?ver=6.4.7" id="modal-js"></script>
+<script type="text/javascript" id="global-js-extra">
+/* <![CDATA[ */
+var directory_uri = {"templateUrl":"https:\/\/strix.no\/wp-content\/themes\/baluba"};
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://strix.no/wp-content/themes/baluba/scripts/global.js?ver=6.4.7" id="global-js"></script>
+<link rel="https://api.w.org/" href="https://strix.no/wp-json/" /><link rel="alternate" type="application/json" href="https://strix.no/wp-json/wp/v2/pages/39" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://strix.no/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.4.7" />
+<link rel='shortlink' href='https://strix.no/' />
+<link rel="alternate" type="application/json+oembed" href="https://strix.no/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fstrix.no%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://strix.no/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fstrix.no%2F&#038;format=xml" />
+<!-- Custom CSS -->
+<style>
+.section-om-oss {
+    background-color: #eb5d26;
+}
+
+.btn-primary:hover {
+    background-color: #eb5d26;
+}
+.partner_container, .footer-divider {
+  display: none;
+}
+.contact-wrapper .contact-person {
+  min-height: 550px;
+}
+@media (max-width: 500px) {
+ #scroll-start {
+   display: none;
+ }
+}
+</style>
+<!-- Generated by https://wordpress.org/plugins/theme-junkie-custom-css/ -->
+<link rel="icon" href="https://strix.no/wp-content/uploads/2024/09/cropped-Strix-Rakett-Novemberfilm-Fremantle-Labels-bl-Square-32x32.jpg" sizes="32x32" />
+<link rel="icon" href="https://strix.no/wp-content/uploads/2024/09/cropped-Strix-Rakett-Novemberfilm-Fremantle-Labels-bl-Square-192x192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://strix.no/wp-content/uploads/2024/09/cropped-Strix-Rakett-Novemberfilm-Fremantle-Labels-bl-Square-180x180.jpg" />
+<meta name="msapplication-TileImage" content="https://strix.no/wp-content/uploads/2024/09/cropped-Strix-Rakett-Novemberfilm-Fremantle-Labels-bl-Square-270x270.jpg" />
+        <script src="https://use.typekit.net/gco1wvt.js"></script>
+	<script>try{Typekit.load({ async: true });}catch(e){}</script>
+        <link rel="stylesheet" href="https://strix.no/wp-content/themes/baluba/bower_components/font-awesome/css/font-awesome.min.css">
+    </head>
+
+    <body class="home page-template page-template-page-start page-template-page-start-php page page-id-39">
+
+    
+<div class="top-section-wrapper">
+	<div id="top-section" class="top-section text-center embed-container">
+
+							<div id="player" data-youtubevideoid="4Tof5EjOmf4"></div>
+			
+							<div class="top-section-image" id="top-image" style="background-image: url(https://strix.no/wp-content/uploads/2017/06/Unknown.png);"></div>
+			
+			<div class="overlay-transparent"></div>
+
+			<div class="top-content">
+				<div class="header-logo text-center">
+					<img style="width: 280px;" src="/wp-content/uploads/2017/04/logotyperStrix.png"/>
+          <img src="/wp-content/uploads/2017/10/rakettv3.png" width="200"/>
+          <img src="/wp-content/uploads/2017/04/logotyperNovemberfilm.png" width="290"/>
+				</div>
+									<h1>Stories worth sharing</h1>
+				
+				
+											<a class="btn btn-primary btn-lg" href="#om-oss">
+							About						</a>
+
+											<a class="btn btn-primary btn-lg" href="#produktioner">
+							Productions						</a>
+
+											<a class="btn btn-primary btn-lg" href="#kontakt">
+							Contact						</a>
+
+												</div>
+
+	</div>
+
+	<a class="scroll-arrow top-arrow circle-arrow" id="scroll-start" href="#page-wrapper">
+		<i class="fa fa-angle-down" aria-hidden="true"></i>
+	</a>
+
+
+</div>
+
+<div class="page-content">
+	<div id="page-wrapper">
+
+
+<div class="container-fluid section-om-oss">
+	<div class="row">
+		<div class="section-wrapper text-field lead text-center col-xs-12 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3" id="om-oss">
+			<h1>One Production House</h1>
+<h2>Three Visionary Creators</h2>
+<p>&nbsp;</p>
+<p class="p1"><img decoding="async" class="alignnone size-medium wp-image-547" src="https://strix.no/wp-content/uploads/2024/09/Rakett_Label_wh.png" alt="" width="300" height="67" /></p>
+<p class="p1"><strong>Innovative Entertainment Formats</strong><br />
+Rakett is dedicated to developing and producing cutting-edge entertainment formats for the Norwegian market. Our team of creative minds excels in innovative and cost-effective productions, always with an unexpected twist that sets us apart.</p>
+<p>&nbsp;</p>
+<p class="p1"><img decoding="async" class="alignnone wp-image-548" src="https://strix.no/wp-content/uploads/2024/09/Strix_Logo__Label_wh.png" alt="" width="226" height="86" /></p>
+<p class="p1"><strong>Pioneers of Reality TV</strong><br />
+Strix revolutionized Norwegian television by introducing the reality genre in 1999. Since then, we&#8217;ve crafted an impressive portfolio of popular and award-winning reality and lifestyle shows. Our mission is to create entertaining stories that delve deeper, offering meaningful insights alongside captivating narratives.</p>
+<p>&nbsp;</p>
+<p class="p1"><img decoding="async" class="alignnone wp-image-546" src="https://strix.no/wp-content/uploads/2024/09/Novemberfilm_Label_wh.png" alt="" width="366" height="56" /></p>
+<p id="tw-target-text" class="tw-data-text tw-ta tw-text-small" dir="ltr" data-placeholder="Översättning"><span lang="en"><strong>Powerful Documentary Storytelling</strong><br />
+Novemberfilm specializes in documentary series and factual entertainment for both Norwegian and international audiences. We are driven by a passion for uncovering and narrating the most compelling and significant stories from Norway.<br />
+</span></p>
+		</div>
+	</div>
+</div>
+
+<div class="container-fluid section-produktioner">
+	<div class="row">
+		<div class="section-wrapper text-field lead text-center col-xs-12 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3" id="produktioner">
+			<p><strong>Sharing our stories</strong><br />
+At Strix, Rakett, and Novemberfilm, we believe in the power of storytelling. Our three distinct labels, housed under one roof, bring together some of the tv-industry&#8217;s finest storytellers to produce content that resonates and inspires. With a rich blend of expertise, we provide a dynamic and diverse environment for Norwegian content.</p>
+<p>With Strix, Rakett, and Novemberfilm, you get stories worth sharing, crafted with expertise and passion. Join us in experiencing the best of Norwegian storytelling.</p>
+		</div>
+	</div>
+</div>
+<div class="production-container">
+
+	<div class="container">
+
+		
+			<div class="row production-wrapper" id="production-wrapper">
+
+								
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/09/Charter.jpeg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Charterfeber</h4>
+								<p class"info-text"><p>RAKETT</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/11843367.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Sofa</h4>
+								<p class"info-text"><p>STRIX</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/09/Leo.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Leo og de farlige</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+											<div class="col-xs-12" id="productions-more-wrapper">
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/Grenselost.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Grenseløst forelsket</h4>
+								<p class"info-text"><p>RAKETT</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/Uten-navn-1.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Norge bak fasaden</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/Gift.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Gift ved første blikk</h4>
+								<p class"info-text"><p>STRIX</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/Reddet.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Reddet</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/Tina.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Tina - Jakten på en drapsmann</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/395210667_789330243203384_123805734230741547_n.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Sommerhytta og Fjellhytta</h4>
+								<p class"info-text"><p>STRIX</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/politi.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Politi</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2024/04/174075749.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Toll</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/farmen-2039099-7-1490907394401.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Farmen 2017  Promo" width="640" height="360" src="https://www.youtube.com/embed/_E3iQAaCG74?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Farmen</h4>
+								<p class"info-text"><p>STRIX</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Oslo-S_1_Grafikk_logo.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Småbarnsfamilie har mistet toget og får overnatte på Oslo s" width="640" height="360" src="https://www.youtube.com/embed/4Tz9KxJdm_0?start=20&feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Oslo S</h4>
+								<p class"info-text"><p>RAKETT</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Mysterie-Marianne-tittel.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Mysteriet Marianne promo" width="640" height="360" src="https://www.youtube.com/embed/4Ms1uiOAp0U?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Mysteriet Marianne</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Anno.png');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Anno sesong 1" width="640" height="360" src="https://www.youtube.com/embed/FX2Sr4-rf18?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Anno</h4>
+								<p class"info-text"><p>STRIX</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Camping.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="JVEC Endelig her FB" width="640" height="360" src="https://www.youtube.com/embed/UEqmmZhZxoc?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Ja, vi elsker camping</h4>
+								<p class"info-text"><p>RAKETT</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Hundepatr.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Promo: Hundepatruljen Oslo - sesong 2 (Viasat 4)" width="640" height="360" src="https://www.youtube.com/embed/dK_3ciauhCE?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Hundepatruljen</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Superoppusserne.png');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Superoppusserne" width="640" height="360" src="https://www.youtube.com/embed/C3wIjxKoZCI?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Superoppusserne</h4>
+								<p class"info-text"><p>STRIX</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/insider.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="INSIDER FEM s.1" width="640" height="360" src="https://www.youtube.com/embed/H-PSR-9CA-c?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Insider fem</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/vekterne-pfeR3ya.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Promo: Vekterne (Viasat 4)" width="640" height="360" src="https://www.youtube.com/embed/44zumnsDQqg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Vekterne</h4>
+								<p class"info-text"><p>RAKETT</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2017/10/Oslo-brenner.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Oslo Brenner - Sesong 1 (promo)" width="640" height="360" src="https://www.youtube.com/embed/LxKjC1cB3x0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Oslo brenner</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/oljebrna-bilde.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Teaser Oljebarna" width="640" height="360" src="https://www.youtube.com/embed/1ho3OCxmtMw?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Oljebarna</h4>
+								<p class"info-text"><p>RAKETT</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2017/10/Søsken.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Søsken promo" width="640" height="360" src="https://www.youtube.com/embed/j1kVcu6tBLg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Søsken</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/MontebelloCamping_SnefridogErik_Original_66532.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Pelle må ha sin daglige dose Kattemynte | Montebello Camping" width="640" height="360" src="https://www.youtube.com/embed/uzFDgMjWeOU?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Montebello Camping</h4>
+								<p class"info-text"><p>RAKETT</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Lukket-visning.png');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Lukket visning sesong 2" width="640" height="360" src="https://www.youtube.com/embed/zqQRGMck-Xg?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Lukket visning</h4>
+								<p class"info-text"><p>STRIX</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2017/10/Dyrepasserne.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Dyrepasserne promo" width="640" height="360" src="https://www.youtube.com/embed/6WJC993u5a0?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Dyrepasserne</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2017/10/I-kongens-klær.jpg');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>I kongens klær</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/En-bit-av-historien.png');">
+
+										<div class="overlay-color"></div>
+
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>En bit av historien</h4>
+								<p class"info-text"><p>STRIX</p>
+</p>
+							</div>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2017/10/Ut-av-stillheten.jpg');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Ut av stillheten promo" width="640" height="360" src="https://www.youtube.com/embed/otGq7FSK_vA?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Ut av stillheten</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+				
+					
+					<div class="production col-xs-12 col-sm-4 col-md-4">
+											<a class="play-button-link">
+												<div class="embed-container">
+
+																	<div class="video-overlay-image overlay-active" style="background-image: url('https://strix.no/wp-content/uploads/2016/11/Insider-2.png');">
+
+										<div class="overlay-color"></div>
+
+																			<img class="play-button" src="https://strix.no/wp-content/themes/baluba/images/play_icon.png" alt="Play" width="80" height="80"/>
+										<textarea><iframe title="Insider promo" width="640" height="360" src="https://www.youtube.com/embed/Z0hEgjBoOK4?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></textarea>
+									
+									</div>
+															</div>
+
+							<div class="description">
+								<h4>Insider</h4>
+								<p class"info-text"><p>NOVEMBERFILM</p>
+<p>&nbsp;</p>
+</p>
+							</div>
+											</a>
+										</div>
+
+
+
+								</div>				<div id="modal" class="modal" role="dialog">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog modal-lg vertical-align-center">
+
+            <div class="modal-content">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <div class="modal-body">
+                    <div class="row">
+                	    <div class="col-xs-12">
+                            <div class="embed-container" id="modal-video">
+                		      <!--<iframe title="Insider promo" width="640" height="360" src="https://www.youtube.com/embed/Z0hEgjBoOK4?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>-->
+                            </div>
+                	    </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+			</div>
+
+		
+	</div>
+</div>
+
+
+	<div class="show-more-wrapper text-center" id="productions-scroll-point">
+		<div class="scroll-arrow show-hide-wrapper" id="show-hide">
+			<div class="show-hide">
+				<i class="fa fa-plus" aria-hidden="true"></i>
+				<i class="fa fa-minus" aria-hidden="true"></i>
+			</div>
+		</div>
+		<h5 id="text-closed">Show more</h5>
+		<h5 id="text-open">Show less</h5>
+	</div>
+
+
+<div class="container-fluid section-">
+	<div class="row">
+		<div class="section-wrapper text-field lead text-center col-xs-12 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3" >
+			<p>Dette er en test &#8211; <a href="http://www.strix.no" target="_blank" rel="noopener">Her er det</a></p>
+		</div>
+	</div>
+</div>
+
+<div class="container-fluid section-kontakt">
+	<div class="row">
+		<div class="section-wrapper text-field lead text-center col-xs-12 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3" id="kontakt">
+			<h2>CONTACT</h2>
+<p>Frøyas gate 15<br />
+0273 Oslo, Norway</p>
+<p><span class="s1"><a href="mailto:post@strix.no">post@strix.no<br />
+</a></span><span class="s1"><a href="mailto:post@rakett.tv">post@rakett.tv</a></span><span class="s2"><br />
+<a href="mailto:post@novemberfilm.no"><span class="s3">post@novemberfilm.no</span></a></span></p>
+<p><a href="http://bergehus.teamtailor.com">Vil du jobbe hos oss? &gt;</a><br />
+<a href="https://bergehus.teamtailor.com/departments/praktikant">Praktikant? Søk her &gt;</a></p>
+<p><a href="https://strix.no/wp-content/uploads/2024/03/Our-privacy-policy.pdf">Our privacy policy &gt;</a><br />
+<a href="https://strix.no/wp-content/uploads/2025/07/Redegjorelse-etter-Apenhetsloven_2025-Strix.pdf">Åpenhetsloven &gt;</a><br />
+<a href="https://strix.no/wp-content/uploads/2024/03/Environmental-policy-Bergehus.pdf">Our environmental policy &gt;</a><br />
+<a href="https://strix.no/wp-content/uploads/2024/03/Environmental-policy-Bergehus.pdf" target="_blank" rel="noopener"><img decoding="async" class="alignnone size-full wp-image-532" src="/wp-content/uploads/2016/11/wp-content_uploads_2017_06_Eco-lighthouse-color.png" alt="" width="134" height="115" /></a></p>
+		</div>
+	</div>
+</div>
+
+<div class="container section-kontakt">
+
+	
+		<div class="row contact-wrapper">
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2021/06/Jørgen_Hermansen_768x1024.jpg"/>
+																<h4>Jørgen Hermansen</h4>
+										<p class="title">CEO - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2026/02/Image-1-scaled.jpeg"/>
+																<h4>Mette Kallestad</h4>
+										<p class="title">CFO - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2021/06/Cecilie_768x1024.jpg"/>
+																<h4>Cecilie Sjølett</h4>
+										<p class="title">COO - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2021/06/Kjetil_768x1024.jpg"/>
+																<h4>Kjetil Johnsen</h4>
+										<p class="title">Label Manager, Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2021/06/Anders_768x1024.jpg"/>
+																<h4>Anders Akselsen Tanderø</h4>
+										<p class="title">Label Manager, Rakett</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2023/11/Media-3-scaled.jpg"/>
+																<h4>Lena Lubeck</h4>
+										<p class="title">Head of Production - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2023/11/Media-scaled.jpg"/>
+																<h4>Siw Skogseth Fossmark</h4>
+										<p class="title">Head of Post Production - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2023/11/Media-1-scaled.jpg"/>
+																<h4>David Solbjørg</h4>
+										<p class="title">Head of Tech - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2023/11/Media-2-scaled.jpg"/>
+																<h4>Hans Peter Hognestad</h4>
+										<p class="title">Head of Branded Content - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2021/06/Hildegunn_Larsen_768x1024.jpg"/>
+																<h4>Hildegunn Larsen</h4>
+										<p class="title">Head of Development and Insight, Strix</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2021/11/Vidar_768x1024.jpg"/>
+																<h4>Vidar Amundsen</h4>
+										<p class="title">Development Producer, Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+				<div class="contact-person col-xs-12 col-sm-6 col-md-4 col-lg-3">
+											<img class="contact-person-image" src="https://strix.no/wp-content/uploads/2021/06/Peter_768x1024.jpg"/>
+																<h4>Peter Blanck</h4>
+										<p class="title">Head of Formats - Strix, Rakett & Novemberfilm</p>
+					<p class="email"><a href="mailto:"></a></p>
+					</div>
+
+			
+			
+		</div>
+
+	
+</div>
+</div>
+</div>
+
+
+
+<div class="map-wrapper">
+	<div id="map"></div>
+	<div class="section-separator separator-transparent"></div>
+	<div class="map-overlay" onClick="style.pointerEvents='none'"></div>
+</div>
+
+
+
+<footer>
+		<a class="scroll-arrow footer-arrow" id="scroll-top" href="#top-section">
+			<i class="fa fa-angle-up" aria-hidden="true"></i>
+		</a>
+
+		<div class="container partner_container">
+			<div class="row">
+
+						
+
+				</div>
+			</div>
+
+<div class="container-fluid hidden-xs footer-divider">
+</div>
+
+	<div class="container">
+		<div class="row">
+			<div class="social col-xs-12 col-md-4">
+
+				
+			<a class="social-icon" href="https://no.linkedin.com/company/strix-rakett-novemberfilm" target="_blank">
+			<i class="fa fa-linkedin"></i>
+		</a>
+
+	
+<a href="https://bergehus.thisisnice.as/"><img width="280px" src="https://bergehus.thisisnice.as/wp-content/uploads/2021/11/A-Fremantle-Company-wht-280px-bergehus.png"></a>			</div>
+
+			<div class="footer-logo col-xs-12 col-md-4 text-center">
+				<!--<img src="https://strix.no/wp-content/themes/baluba/images/nice-logo.png" alt="Nice Logotyp" width="140"/>-->
+			</div>
+
+			<div class="footer-right col-xs-12 col-md-4">
+			<h5>Frøyas gate 15<br />
+0273 Oslo, Norway</h5>
+<p><span class="s1"><a href="mailto:post@strix.no">post@strix.no<br />
+</a></span></p>
+<p><span class="s1"><a href="mailto:post@rakett.tv">post@rakett.tv</a></span></p>
+<p><span class="s2"><a href="mailto:post@novemberfilm.no"><span class="s3">post@novemberfilm.no</span></a></span></p>
+			</div>
+		</div>
+	</div>
+</footer>
+
+		<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBNyfIesXGD6FvltoRBsWSbBC-oKWgfyDA&callback=initMap"
+    async defer></script>
+        	<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-1920818-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
+
+    </body>
+</html><!-- WP Fastest Cache file was created in 0.68408298492432 seconds, on 11-02-26 8:52:10 --><!-- via php -->

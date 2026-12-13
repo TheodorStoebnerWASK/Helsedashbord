@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="nb" id="ErrorPage_66520">
+<head>
+    <title>Finner du ikke siden?</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    
+<meta name="description" />
+<meta property="og:title" content="Finner du ikke siden?" />
+<meta property="og:url" content="https://www.xn--idrettsrd-d3a.no/system/error/" />
+<meta property="og:image" content="https://www.idrettsforbundet.no/Static/gfx/nif_logo.png" /> 
+<meta property="og:description" />
+<meta property="og:locale" content="nb_NO" />
+<meta property="og:type" content="article" />
+
+<link rel="canonical" href="https://www.xn--idrettsrd-d3a.no/system/error/" />
+
+    <link rel="icon" href="/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com/">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="msapplication-TileColor" content="#000335">
+    <meta name="theme-color" content="#000335">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/6.4.1/swiper-bundle.min.css" integrity="sha512-Jx7hgWZErcwTLoopOyS5XvroOiSBz5EkcZHXBop7MzH0NhQT7ed9IrtOxnuxrv2F1HCZqE4S2dqXDUzbHFoWlg==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" integrity="sha512-H9jrZiiopUdsLpg94A333EfumgUBpO9MdbxStdeITo+KEIMaNfHNvwyjjDJb+ERPaRS6DpyRlKbvPUasNItRyw==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/Static/idrettno/css/fontawesome/all.min.css" type="text/css" />
+    <link rel="stylesheet" href="/Static/idrettno/style.min.css" type="text/css" />
+
+    
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-N72T66H');</script>
+    <!-- End Google Tag Manager -->
+
+    
+</head>
+<body>
+    
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N72T66H" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+    
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/nb_NO/sdk.js#xfbml=1&version=v6.0"></script>
+    
+    
+
+
+<nav class="navbar  ">
+    <div class="navbar-header">
+        <button class="menu-waffle toggle-waffle " type="button" aria-label="Åpne verktøy-meny">
+            <i class="fal fa-ellipsis-v"></i>
+            <i class="fal fa-ellipsis-v"></i>
+            <i class="fal fa-ellipsis-v"></i>
+        </button>
+        <a class="navbar-brand" href="https://www.idrettsforbundet.no/">
+            <img src="/Static/gfx/logo-hvit.svg" alt="Logo Norges Idrettsforbund" />
+        </a>
+        <div class="navbar-header-right">
+            <button type="button" class="menu-search-button " data-toggle="collapse" data-target="#search-bar" aria-controls="search-bar" aria-expanded="false" aria-label="Søk">
+                <span class="d-none d-lg-block">Søk</span>
+                <i class="far fa-search"></i>
+                <i class="far fa-times"></i>
+            </button>
+            <div class="navbar-expand d-none d-lg-block">
+                <ul class="navbar-nav">
+                </ul>
+            </div>
+            <button class="navbar-toggler toggle-menu align-bottom" type="button" data-toggle="collapse" data-target="#mainmenu" aria-controls="mainmenu" aria-expanded="false" aria-label="Åpne meny">
+                <span class="navbar-toggler-text-open">Meny</span>
+                <span class="navbar-toggler-text-close">Lukk</span>
+                <i class="far fa-bars"></i>
+                <i class="far fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <div id="search-bar" class="collapse">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <form action="/system/sok/" class="search-bar-form">
+                        <i class="far fa-search"></i>
+                        <input type="search" name="q" placeholder="Søk etter hva du vil" />
+                        <button type="submit" aria-label="Søk">Søk</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="collapse navbar-collapse position-relative" id="mainmenu">
+        <div class="container">
+            
+            <div class="row">
+                <div class="col-12 col-lg-6 position-static">
+
+<ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Agder <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Agder</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/agderIk/grimstad/" class="dropdown-item">Grimstad idrettsr&#229;d</a>
+                            <a href="/agderIk/arendal/" class="dropdown-item">Arendal idrettsr&#229;d</a>
+                            <a href="/agderIk/Kristiansand/" class="dropdown-item">Kristiansand idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Viken <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Viken</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/viken/Asker/" class="dropdown-item">Asker idrettsr&#229;d</a>
+                            <a href="/viken/baerum/" class="dropdown-item">B&#230;rum idrettsr&#229;d</a>
+                            <a href="/viken/drammen/" class="dropdown-item">Drammen idrettsr&#229;d</a>
+                            <a href="/viken/Frogn/" class="dropdown-item">Frogn idrettsr&#229;d</a>
+                            <a href="/viken/indre-ostfold/" class="dropdown-item">Indre &#216;stfold Idrettsr&#229;d</a>
+                            <a href="/viken/kongsberg/" class="dropdown-item">Kongsberg Idrett og aktivitetsr&#229;d</a>
+                            <a href="/viken/lier/" class="dropdown-item">Lier idrettsr&#229;d</a>
+                            <a href="/viken/Lillestrom/" class="dropdown-item">Lillestr&#248;m idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                            <a href="/viken/MidtreHallingdal/" class="dropdown-item">Midtre Hallingdal idrettsr&#229;d</a>
+                            <a href="/viken/moss/" class="dropdown-item">Moss idrettsr&#229;d</a>
+                            <a href="/viken/nittedal/" class="dropdown-item">Nittedal idrettsr&#229;d</a>
+                            <a href="/viken/nordrefollo/" class="dropdown-item">Nordre Follo idrettsr&#229;d</a>
+                            <a href="/viken/Sarpsborg/" class="dropdown-item">Sarpsborg idrettsr&#229;d</a>
+                            <a href="/viken/ullensaker/" class="dropdown-item">Ullensaker idrettsr&#229;d</a>
+                            <a href="/viken/vestby/" class="dropdown-item">Vestby idrettsr&#229;d</a>
+                            <a href="/viken/ovre-eiker/" class="dropdown-item">&#216;vre Eiker idrett- og aktivitetsr&#229;d</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Innlandet <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Innlandet</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/innlandet/ostretoten/" class="dropdown-item">&#216;stre Toten idrettsr&#229;d</a>
+                            <a href="/innlandet/Gjovik/" class="dropdown-item">Gj&#248;vik idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Nordland <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Nordland</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/nordlandik/Bodo/" class="dropdown-item">Bod&#248; idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Finnmark <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Finnmark</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/finnmark/tana/" class="dropdown-item">Tana idrettsr&#229;d-Deanu val&#225;štallanr&#225;đđi</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">M&#248;re og Romsdal <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">M&#248;re og Romsdal</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/more-og-romsdal/Molde/" class="dropdown-item">Molde idrettsr&#229;d</a>
+                            <a href="/more-og-romsdal/kristiansund/" class="dropdown-item">Kristiansund idrettsr&#229;d</a>
+                            <a href="/more-og-romsdal/hustadvika/" class="dropdown-item">Hustadvika idrettsr&#229;d</a>
+                            <a href="/more-og-romsdal/alesund/" class="dropdown-item">&#197;lesund idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Rogaland <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Rogaland</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/rogaland/idrettsrad/" class="dropdown-item">Idrettsr&#229;d i Rogaland</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Troms <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Troms</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/troms/harstad/" class="dropdown-item">Harstad idrettsr&#229;d</a>
+                            <a href="/troms/Tromso/" class="dropdown-item">Troms&#248; Idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Tr&#248;ndelag <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Tr&#248;ndelag</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/trondelag/Afjord/" class="dropdown-item">&#197;fjord idrettsr&#229;d</a>
+                            <a href="/trondelag/stjordal/" class="dropdown-item">Stj&#248;rdal idrettsr&#229;d</a>
+                            <a href="/trondelag/orland/" class="dropdown-item">&#216;rland idrettsr&#229;d</a>
+                            <a href="/trondelag/trondheim/" class="dropdown-item">Idrettsr&#229;det i Trondheim</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Vestfold og Telemark <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Vestfold og Telemark</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/vestfoldogtelemark/Tinn/" class="dropdown-item">Tinn idrettsr&#229;d</a>
+                            <a href="/vestfoldogtelemark/faerder/" class="dropdown-item">F&#230;rder idrettsr&#229;d</a>
+                            <a href="/vestfoldogtelemark/nome/" class="dropdown-item">Nome idrettsr&#229;d</a>
+                            <a href="/vestfoldogtelemark/horten/" class="dropdown-item">Horten idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Vestland <i class="fal fa-long-arrow-right"></i></a>
+                    <div class="dropdown-menu">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="mb-3 fontsize-small d-block" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fal fa-long-arrow-left"></i> Hovedmeny</a>
+                    <a href="" class="dropdown-item"><div class="fontsize-largest mb-3">Vestland</div></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                            <a href="/vestland/alver/" class="dropdown-item">Alver idrettsr&#229;d</a>
+                            <a href="/vestland/askoy/" class="dropdown-item">Ask&#248;y idrettsr&#229;d</a>
+                            <a href="/vestland/bergen/" class="dropdown-item">Idrettsr&#229;det i Bergen</a>
+                            <a href="/vestland/sogndal/" class="dropdown-item">Sogndal idrettsr&#229;d</a>
+                            <a href="/vestland/stad/" class="dropdown-item">Stad idrettsr&#229;d</a>
+                            <a href="/vestland/stord/" class="dropdown-item">Stord idrettsr&#229;d</a>
+                            <a href="/vestland/vaksdal/" class="dropdown-item">Vaksdal idrettsr&#229;d</a>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+            </li>
+</ul>
+
+
+
+
+                    <div class="d-none d-lg-block">
+                        <hr />
+                        <div class="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 offset-lg-2 pt-lg-30">
+                    <div>
+                    </div>
+                    <div class="menu-some">
+<a href="https://www.facebook.com/idrett" target="_blank" title="Følg oss på Facebook"><i class="fab fa-facebook"></i></a>                        <a href="https://twitter.com/idrett" target="_blank" title="Følg oss på X"><i class="fab fa-twitter"></i></a>                                                                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="waffle" class="show">
+        <div class="waffle-title"><span>Nyttige verktøy</span></div>
+        <div class="waffle-tools">
+            <a href="https://www.minidrett.no/" target="_blank"><img src="/Static/gfx/Mi_48.png" alt="Min idrett" height="45" /><div class="waffel-text">Min idrett</div></a>
+            <a href="https://ka.nif.no/" target="_blank"><img src="/Static/gfx/KA_48.png" alt="Klubbadmin" height="45" /><div class="waffel-text">KlubbAdmin</div></a>
+            <a href="https://sa.nif.no/" target="_blank"><img src="/Static/gfx/SA_48.png" alt="Sportsadmin" height="45" /><div class="waffel-text">SportsAdmin</div></a>
+        </div>
+        <div class="waffle-title"><span><i class="fas fa-star"></i> Dine favoritter</span></div>
+        <div class="">
+            <ul class="mb-3"></ul>
+            <button type="button" class="link-btn link-btn-small favorite-add"><i class="fas fa-star"></i> Legg til favoritt</button>
+        </div>
+    </div>
+</nav>
+    
+
+<main>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8 offset-lg-2 mt-30 mb-30">
+                <h1 >Finner du ikke siden?</h1>
+                <div class="ingress">
+                    <p ></p>
+                </div>
+                <div class="body-text">
+                    
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</main>
+
+
+<footer>
+    <picture class="footer-bg">
+        <source srcset="/Static/gfx/footerbg_lg.jpg" media="(min-width: 992px)" />
+        <img src="/Static/gfx/footerbg_lg.jpg" alt="Bildetekst" class="img-cover" />
+    </picture>
+    <div class="container">
+        <div class="row align-items-stretch text-lg-left mb-lg-4">
+            <div class="col-12 col-lg-4 pl-lg-5 pt-lg-4 pb-lg-4">
+                <a class="" href="/">
+                    <img src="/Static/gfx/logo-hvit.svg" alt="Logo Norges Idrettsforbund" class="mb-5" />
+                </a>
+            </div>
+            <div class="col-12 col-lg-4 footer-border-left pl-lg-5 pr-lg-5 pt-lg-4 pb-lg-4">
+                <p><strong>Norges idrettsforbund og olympiske og paralympiske komit&eacute;</strong></p>
+<p><strong>Bes&oslash;ksadresse: </strong>Sognsveien 73, 0854 Oslo</p>
+<p><strong>Postadresse: </strong>Postboks 5000,&nbsp;0840 Oslo</p>
+<p><strong>Telefon: </strong><a style="color: white;" href="tel:+4721029000">+47 21029000</a></p>
+<p><strong>E-post: </strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f6989f90db86998582b69f928493828285909984948398929382d89899">[email&#160;protected]</a></p>
+            </div>
+            <div class="col-12 col-lg-4 d-none d-lg-block footer-border-left pl-lg-5 pt-lg-4 pb-lg-4">
+                
+                
+            </div>
+        </div>
+        <div class="row mb-lg-4">
+            <div class="col-12 pt-4 pb-4">
+                <a href="https://www.facebook.com/idrett" target="_blank" class="some-link" title="Følg oss på Facebook"><i class="fab fa-facebook"></i></a>                                <a href="https://twitter.com/idrett" target="_blank" class="some-link" title="Følg oss på Twitter"><i class="fab fa-twitter"></i></a>                                                            </div>
+        </div>
+        <div class="row mb-lg-3">
+            <div class="col-12">
+                    <a href="https://www.norsk-tipping.no/" target="_blank" class="footer-logo"><img src="/globalassets/bilder/sponsor/nt50.png" alt="Norsk Tipping" /></a>
+                    <a href="https://www.craftsportswear.com/no" target="_blank" class="footer-logo"><img src="/globalassets/bilder/sponsor/craft-logo-blk_liten3_hvit60.png" alt="Craft logo" /></a>
+                    <a href="https://www.sparebank1.no/nb/bank/bedrift/tips-og-rad/idrettens-bank.html" target="_blank" class="footer-logo"><img src="/globalassets/bilder/sponsor/rgb_sparebank1_bw_neg100.png" alt="Sparebank1" /></a>
+                    <a href="https://www.telenor.no/privat/" target="_blank" class="footer-logo"><img src="/globalassets/bilder/sponsor/telenor50.png" alt="Telenor" /></a>
+                    <a href="https://www.deloitte.no/" target="_blank" class="footer-logo"><img src="/contentassets/4e4709d7c664418a8fab16336cc3fce5/deloitte_65.png" alt="Deloitte" /></a>
+                    <a href="https://www.sas.no/reiseinfo/sportsbilletter" target="_blank" class="footer-logo"><img src="/globalassets/bilder/sponsor/sas50.png" alt="SAS" /></a>
+                    <a href="https://www.coop.no/" target="_blank" class="footer-logo"><img src="/contentassets/1838af2f81e147efa98135f4b8935ab5/coop-primarlogo-hvit_liten-kopi.png" alt="Coop" /></a>
+                    <a href="https://www.scandichotels.no/" target="_blank" class="footer-logo"><img src="/globalassets/bilder/sponsor/scandic50.png" alt="Scandic" /></a>
+                    <a href="https://www.kongsberg.com/" target="_blank" class="footer-logo"><img src="/contentassets/242240d5a7404bbcad15d87439a9525a/kongsberg_logo_bw_rgb_neg75.png" alt="Kongsberg logo" /></a>
+                    <a href="https://www.dnv.no/" target="_blank" class="footer-logo"><img src="/contentassets/5ba11f23a3d24e76ae09871de74b318c/dnv_50_hvit_s.png" alt="DNV logo" /></a>
+                    <a href="https://www.oceanoutdoor.no/" target="_blank" class="footer-logo"><img src="/contentassets/f47bd3c057ce429eb616c0a1a2020fd8/oceanhvit50.png" alt="Ocean Outdoor" /></a>
+                    <a href="https://jysk.no/" target="_blank" class="footer-logo"><img src="/globalassets/bilder/sponsor/jysk50.png" alt="Jysk" /></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 p-5 text-center">
+                <a href="https://www.idrettsforbundet.no/om-nif/personvern-i-idretten/">Personvern og informasjonskapsler</a>
+
+                <!--(04)-->
+            </div>
+        </div>
+    </div>
+</footer>
+    
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha512-bnIvzh6FU75ZKxp0GXLH9bewza/OIw6dLVh9ICg0gogclmYGguQJWl8U30WpbsGTqbIiAwxTsbe76DErLq5EDQ==" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/6.4.1/swiper-bundle.min.js" integrity="sha512-MzZOTeyE0I70H6Pc2DcdhuPcGAeoGeT7yifrbR/cx92UTT7lG+OLXu70kPtJzqPrnmOjfmUHzklwT0GOqrYcZw==" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js" integrity="sha512-uURl+ZXMBrF4AwGaWmEetzrd+J5/8NRkWAvJx5sbPSSuOb0bZLqf+tOzniObO00BjHa/dD7gub9oCGMLPQHtQA==" crossorigin="anonymous"></script>
+    <script src="/Static/idrettno/script.js"></script>
+    
+
+    
+</body>
+</html><script id="f5_cspm">(function(){var f5_cspm={f5_p:'POJJAKOCDJGMMIHJLPMJEDDGMLMGPOGJGINGPNLMEKMJDDJGDELOJCCBCEBFAELIIDKBHLJEAANHFNEFNLEAJOHLAAECDACGMGDGGONDJILLANEJIIPBKIKLBKJGLNOO',setCharAt:function(str,index,chr){if(index>str.length-1)return str;return str.substr(0,index)+chr+str.substr(index+1);},get_byte:function(str,i){var s=(i/16)|0;i=(i&15);s=s*32;return((str.charCodeAt(i+16+s)-65)<<4)|(str.charCodeAt(i+s)-65);},set_byte:function(str,i,b){var s=(i/16)|0;i=(i&15);s=s*32;str=f5_cspm.setCharAt(str,(i+16+s),String.fromCharCode((b>>4)+65));str=f5_cspm.setCharAt(str,(i+s),String.fromCharCode((b&15)+65));return str;},set_latency:function(str,latency){latency=latency&0xffff;str=f5_cspm.set_byte(str,40,(latency>>8));str=f5_cspm.set_byte(str,41,(latency&0xff));str=f5_cspm.set_byte(str,35,2);return str;},wait_perf_data:function(){try{var wp=window.performance.timing;if(wp.loadEventEnd>0){var res=wp.loadEventEnd-wp.navigationStart;if(res<60001){var cookie_val=f5_cspm.set_latency(f5_cspm.f5_p,res);window.document.cookie='f5avr0711543497aaaaaaaaaaaaaaaa_cspm_='+encodeURIComponent(cookie_val)+';path=/;'+'';}
+return;}}
+catch(err){return;}
+setTimeout(f5_cspm.wait_perf_data,100);return;},go:function(){var chunk=window.document.cookie.split(/\s*;\s*/);for(var i=0;i<chunk.length;++i){var pair=chunk[i].split(/\s*=\s*/);if(pair[0]=='f5_cspm'&&pair[1]=='1234')
+{var d=new Date();d.setTime(d.getTime()-1000);window.document.cookie='f5_cspm=;expires='+d.toUTCString()+';path=/;'+';';setTimeout(f5_cspm.wait_perf_data,100);}}}}
+f5_cspm.go();}());</script>

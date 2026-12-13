@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html data-application-path=/ lang="no" class="t-sofia">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/Assets/Images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/Assets/Images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Assets/Images/favicons/favicon-16x16.png">
+    <link rel="mask-icon" href="/Assets/Images/favicons/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="/Assets/Images/favicons/favicon.ico">
+        <link rel="canonical" href="https://www.crayon.com/no/404-page/?url=https://www.crayon.com/no/Assets/Images/favicons/safari-pinned-tab.svg" />
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="/Assets/Images/favicons/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="google-site-verification" content="zf4xVB8fp4PAU-Eo8Q8_-ILMpc0NOn3QyDd7hzsFkks" />
+
+    <title>404 - Crayon</title>
+    <meta name="description">
+    <!-- :OG SEO-->
+    <meta property="og:title" content="404 - Crayon">
+    <meta property="og:description">
+    <meta property="og:image" content="https://www.crayon.com">
+    
+        <link rel="preload" href="https://use.typekit.net/gwy4cyl.css" as="style">
+        <link rel="stylesheet" href="https://use.typekit.net/gwy4cyl.css">
+            <link rel="preload" href="/Assets/bundled/main.bundle.fac9e45442919fa6f7bb.css" as="style">
+        <link href="/Assets/bundled/main.bundle.fac9e45442919fa6f7bb.css" rel="stylesheet" />
+    
+        <!-- Google Tag Manager -->
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-KD3L5G8');
+        </script>
+        <!-- End Google Tag Manager -->
+        <script type="text/javascript">
+            (function (c, l, a, r, i, t, y) {
+                c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+                t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+                y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", "m10k3zmott");
+        </script>
+
+</head>
+<body class="t-sofia">
+
+<div class="so-banner">
+    <p>
+        Crayon is now SoftwareOne. For the latest information, please visit <a href="https://www.softwareone.com" class="o-link o-link--fancy">SoftwareOne.com</a>. This page is no longer updated.
+    </p>
+
+    <style>
+        .so-banner {
+            background: #FFDF00;
+            width:  100%;
+            text-align: center;
+            color:  #222222;
+            padding: 6px 24px;
+            font-family: 'Sofia Pro', sans-serif;
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+
+        .so-banner p {
+            margin: 0;
+            padding: 0;
+            font-size: 1rem;
+        }
+
+        .so-banner a {
+            color: #222222 !important;
+            padding-bottom: 0 !important;
+        }
+
+        .so-banner a:hover {
+            color: #222222 !important;
+        }
+    </style>
+
+
+</div>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KD3L5G8" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+<!-- Add all the language strings for the current language as a variable. This will only be loaded once.-->
+<script>
+        window.LANGUAGESTRINGS = {"global.close":"Lukk","global.back":"Tilbake","global.readMore":"Les mer","global.readLess":"Read less","global.viewAll":"Se alle","global.viewAllArticles":"Se alle nyheter","global.changeCountry":"Change country","footer.contactHeading":"Kontakt oss","footer.visitHeading":"Besøk oss","footer.socialMediaHeading":"Følg oss på sosiale medier","menu.menu":"Meny","menu.searchButton":"Søk","menu.logOut":"Logg ut","menu.logIn":"Logg inn","breadcrumbs.home":"Hjem","pagination.nextButton":"Neste","pagination.previousButton":"Forrige","search.searchButton":"Søk","search.searchFieldLabel":"Søk","languageSelector.country":"Land","languageSelector.chooseLanguage":"Språk","startPage.whatWeDo":"Våre tjenester","articlePage.category":"Kategori","articlePage.otherNews":"Andre nyheter","caseStudyPage.category":"Kategori","caseStudyPage.otherCaseStudies":"Andre kundereferanser","careerPage.openPositionButtonText":"Ledige stillinger","servicePage.topBannerButtonText":"Kontakt oss","serviceListPage.topBannerButtonText":"Talk to an expert","softwarePartnerPage.topBannerButtonText":"Kontakt oss","softwarePartnerPage.productsHeading":"Andre relaterte produkter","pageListPage.categories":"Kategorier","pageListPage.selectAllCategoriesText":"Alle","productPage.topBannerButtonText":"Kontakt oss","productPage.relatedServicesText":"Relaterte tjenester","productPage.otherProducts1":"Relaterte","productPage.otherProducts2":"-tjenester","contactUsPage.contactUsButtonText":"Kontakt oss","contactUsPage.supportCenterButtonText":"Support Center","campaignPage.topButtonText":"Talk to an expert","notFound404Page.returnToFrontpageButtonText":"Finner ikke siden","soMeBlock.share":"Del","supportCentersBlock.supportHours":"Support hours","supportCentersBlock.breakFixHours":"Break-fix hours","supportCentersBlock.email":"E-post","supportCentersBlock.telephone":"Telefon","supportCentersBlock.language":"Language","authorComponent.writtenBy":"Skrevet av","factBoxBlock.source":"Source","vacancyPage.positionDetailsHeadingText":"Position details","vacancyPage.positionRoleText":"Position role","vacancyPage.jobTitleText":"Job title","vacancyPage.experienceLevelText":"Minimum level of education required","vacancyPage.locationText":"Country/Office Location","vacancyPage.companyHeadingText":"TEXT NOT FOUND","vacancyPage.locationHeadingText":"Position location","vacancyPage.aboutRoleHeadingText":"About the role","vacancyPage.competancyHeadingText":"Wanted competency and experience","vacancyPage.aboutCompanyHeadingText":"About the company","vacancyPage.applyButtonText":"Søk","irGroupFactsAndFiguresPage.financialFigures":"Key financial figures","irShareInformationPage.notifications":"Notifications","irShareInformationPage.financialCalendar":"Financial Calendar","irShareInformationPage.shareholders":"Shareholders","irShareInformationPage.estimates":"Analysts and consensus estimates"};
+    </script>
+
+<!--Gartner Widget Script Start-->
+<script type="text/javascript"
+        src="https://www.gartner.com/reviews/technology-providers/public/Widget/js/widget.js"></script>
+<!-- Gartner Widget Script End-->
+
+    <div class="Page" id="App">
+        
+
+<default-page></default-page>
+    </div>
+    <loader-component></loader-component>
+
+
+    <script src="/Assets/bundled/main.bundle.fac9e45442919fa6f7bb.js"></script>
+
+
+</body>
+</html>

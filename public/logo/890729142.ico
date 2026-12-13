@@ -1,0 +1,2895 @@
+
+
+<!DOCTYPE html>
+<html lang="nb" class=" saferoad print:text-[10px]">
+<head>
+    <meta charset="UTF-8"/>
+        <link rel="icon" type="image/x-icon" href="/media/2bfizr4t/favicon-for-websites.ico"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script defer type="module" src="/build/js/index.js?v=F7vLKJA_0V8z1T6NAi84m1oB1dpZyTIbaipBa3TrDDk"></script>
+    <link rel="stylesheet" href="/build/css/tailwind.css?v=jCJn4nCnl3CaMHzciIE8PUmvBCJk8sm6fpSGsCWI0Xo" />
+    
+<title>Saferoad Group</title>
+<link rel="canonical" href="https://www.saferoad.com/no/" />
+<meta name="description" content="" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.saferoad.com/no/" />
+<meta property="og:title" content="Saferoad Group" />
+<meta property="og:image" content="" />
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Corporation","name":"","url":"https://www.saferoad.com/no/","logo":"https://www.saferoad.com/media/ccdmnmvc/saferoad_logo_safetyyellow_rgb_01.png?v=1d9ed27cffb4a40&format=webp&quality=80","sameAs":["https://www.linkedin.com/company/saferoad-as/"]}</script>
+
+    
+    
+<meta name="google-site-verification" content="eCEHXU1kJlHfeTzgiKrUMQO3Wef2VwnFUGvSUsxAeXg" />    
+<!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WZDDV3JG');</script>
+    <!-- End Google Tag Manager -->
+
+    <link rel="preload" href="/fonts/Inter.var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+
+    <link rel="stylesheet" type="text/css" href="/icons/phosphor/style.css" />
+</head>
+<body class="bg-warm-white-100 flex flex-col items-center !visible">
+<noscript>
+    <style>
+        body {
+            visibility: visible !important;
+        }
+    </style>
+</noscript>
+<div class="flex flex-col w-full">
+    <!-- Navigation -->
+    
+
+
+<header
+    id="main-header"
+    data-nav-solid="false"
+    class="w-full fixed z-50 text-warm-white-100 bg-charcoal-100 xl:data-[nav-solid=false]:bg-transparent xl:data-[nav-solid=false]:bg-gradient-to-b xl:data-[nav-solid=false]:from-charcoal-100 xl:data-[nav-solid=false]:from-0% xl:data-[nav-solid=false]:via-charcoal-100/50 xl:data-[nav-solid=false]:via-70% xl:data-[nav-solid=false]:to-charcoal-100/5 xl:data-[nav-solid=false]:to-100%">
+    <div
+        class="flex gap-4 xl:gap-x-8 justify-between items-center w-full max-w-screen-wide mx-auto h-14 lg:h-24 font-bold pl-3 lg:px-4">
+            <a href="/no/"
+               class="flex items-center"
+               aria-label="Tilbake til forsiden">
+                <img class="main-logo max-h-[26px] lg:max-h-[60px] max-w-[190px] xl:max-w-[290px]"
+                     src="/media/ccdmnmvc/saferoad_logo_safetyyellow_rgb_01.png?height=76&amp;v=1d9ed27cffb4a40" alt=""/>
+            </a>
+<nav class="hidden xl:flex items-center gap-4 2xl:gap-x-[2rem] w-full"
+     aria-label="Hovedmeny">
+
+            <button class="flex gap-x-2 items-center group cursor-pointer"
+                    id="mega-menu-0-toggle"
+                    aria-expanded="false"
+                    aria-controls="mega-menu-0"
+                    data-menu-open="false"
+                    data-menu-toggle
+                    onclick="handleMenuClick(event, 'mega-menu-0-toggle')">
+
+                <span
+                    class="text-mini 2xl:text-small 2xl:font-medium hover:underline hover:underline-offset-4 hover:decoration-2 hover:font-bold group-data-[menu-open=true]:underline group-data-[menu-open=true]:underline-offset-4 group-data-[menu-open=true]:decoration-2 group-data-[menu-open=true]:font-bold">
+                    Produkter
+                    <span class="font-bold h-0 block opacity-0 invisible"
+                          aria-hidden="true">Produkter</span>
+                </span>
+
+                <svg
+                    class="mb-1 group-data-[menu-open=true]:rotate-180 group-data-[menu-open=true]:mt-1 group-data-[menu-open=true]:mb-0"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    aria-hidden="true">
+                    <path class="fill-warm-white-100"
+                          d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                </svg>
+            </button>
+            <!-- MEGA MENU -->
+            <dialog id="mega-menu-0"
+                    class="w-full bg-charcoal-100 top-14 lg:top-24 text-warm-white-100">
+
+                <div
+                    class="max-w-screen-wide mx-auto px-8 pt-12 pb-16 border-t border-yellow-100 max-h-[calc(100vh-100px)] overflow-y-auto">
+
+                    <!-- Intro -->
+                    <div class="mb-10 max-w-[800px] flex flex-col gap-[0.81rem]">
+                            <a class="block text-large font-medium cursor-pointer mb-3.5 underline underline-offset-[6px]  decoration-2 hover:underline hover:underline-offset-4 hover:decoration-4 hover:decoration-yellow-100 hover:font-bold"
+                               href="/no/produkter/"
+                               target="_self">
+                                Produkter
+                            </a>
+                            <p class="text-small font-normal ">
+                                Vi tilbyr produkter og l&#xF8;sninger som bidrar til tryggere veier, byrom og infrastruktur. Med kvalitet og funksjon i fokus utvikler og leverer vi l&#xF8;sninger som varer.
+                            </p>
+                    </div>
+
+
+                    <!-- LEVEL 2 -->
+                    <div class="grid grid-cols-2 gap-x-16 gap-y-16">
+
+                            <div>
+                                <!-- Heading -->
+                                    <a href="/no/produkter/"
+                                       target="_self"
+                                       class="block text-medium cursor-pointer leading-[2.5rem] underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4 mb-[1.12rem]">
+                                        Se alle produkter
+                                    </a>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                        <li>
+                                            <a href="/no/produkter/antennetarn/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Antennet&#xE5;rn
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/arbeidsvarsling-og-vegsikring/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Arbeidsvarsling og vegsikring
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/avsperring/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Avsperring
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/bergsikring/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Bergsikring
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/jernbane/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Jernbane
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/kraftlinjenett/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Kraftlinjenett
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/lysmast/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Lysmast
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/marina/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Marina
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/oppsettingsutstyr/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Oppsettingsutstyr
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/rekkverk/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Rekkverk
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/skilt/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Skilt
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/produkter/utemiljo/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Utemilj&#xF8;
+                                            </a>
+                                        </li>
+                                </ul>
+                            </div>
+
+                    </div>
+
+                    <!-- Language selector -->
+
+                </div>
+            </dialog>
+            <button class="flex gap-x-2 items-center group cursor-pointer"
+                    id="mega-menu-1-toggle"
+                    aria-expanded="false"
+                    aria-controls="mega-menu-1"
+                    data-menu-open="false"
+                    data-menu-toggle
+                    onclick="handleMenuClick(event, 'mega-menu-1-toggle')">
+
+                <span
+                    class="text-mini 2xl:text-small 2xl:font-medium hover:underline hover:underline-offset-4 hover:decoration-2 hover:font-bold group-data-[menu-open=true]:underline group-data-[menu-open=true]:underline-offset-4 group-data-[menu-open=true]:decoration-2 group-data-[menu-open=true]:font-bold">
+                    Tjenester
+                    <span class="font-bold h-0 block opacity-0 invisible"
+                          aria-hidden="true">Tjenester</span>
+                </span>
+
+                <svg
+                    class="mb-1 group-data-[menu-open=true]:rotate-180 group-data-[menu-open=true]:mt-1 group-data-[menu-open=true]:mb-0"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    aria-hidden="true">
+                    <path class="fill-warm-white-100"
+                          d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                </svg>
+            </button>
+            <!-- MEGA MENU -->
+            <dialog id="mega-menu-1"
+                    class="w-full bg-charcoal-100 top-14 lg:top-24 text-warm-white-100">
+
+                <div
+                    class="max-w-screen-wide mx-auto px-8 pt-12 pb-16 border-t border-yellow-100 max-h-[calc(100vh-100px)] overflow-y-auto">
+
+                    <!-- Intro -->
+                    <div class="mb-10 max-w-[800px] flex flex-col gap-[0.81rem]">
+                            <a class="block text-large font-medium cursor-pointer mb-3.5 underline underline-offset-[6px]  decoration-2 hover:underline hover:underline-offset-4 hover:decoration-4 hover:decoration-yellow-100 hover:font-bold"
+                               href="/no/tjenester/"
+                               target="_self">
+                                Tjenester
+                            </a>
+                            <p class="text-small font-normal ">
+                                Vi bist&#xE5;r gjennom hele prosjektet, fra planlegging og r&#xE5;dgivning til levering og oppf&#xF8;lging. Sammen finner vi l&#xF8;sninger som er trygge, effektive og tilpasset behovene dine.
+                            </p>
+                    </div>
+
+
+                    <!-- LEVEL 2 -->
+                    <div class="grid grid-cols-2 gap-x-16 gap-y-16">
+
+                            <div>
+                                <!-- Heading -->
+                                    <a href="/no/tjenester/"
+                                       target="_self"
+                                       class="block text-medium cursor-pointer leading-[2.5rem] underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4 mb-[1.12rem]">
+                                        Se alle tjenester
+                                    </a>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                        <li>
+                                            <a href="/no/tjenester/marina-service/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Marina service
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/tjenester/pulverlakkering/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Pulverlakkering
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/tjenester/tjenester-og-utleie/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Tjenester og utleie
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/tjenester/varmforsinking/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Varmforsinking
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/tjenester/veimerking/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Veimerking
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/tjenester/vannfresing-og-fresing/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Vannfresing og fresing
+                                            </a>
+                                        </li>
+                                </ul>
+                            </div>
+
+                    </div>
+
+                    <!-- Language selector -->
+
+                </div>
+            </dialog>
+            <button class="flex gap-x-2 items-center group cursor-pointer"
+                    id="mega-menu-2-toggle"
+                    aria-expanded="false"
+                    aria-controls="mega-menu-2"
+                    data-menu-open="false"
+                    data-menu-toggle
+                    onclick="handleMenuClick(event, 'mega-menu-2-toggle')">
+
+                <span
+                    class="text-mini 2xl:text-small 2xl:font-medium hover:underline hover:underline-offset-4 hover:decoration-2 hover:font-bold group-data-[menu-open=true]:underline group-data-[menu-open=true]:underline-offset-4 group-data-[menu-open=true]:decoration-2 group-data-[menu-open=true]:font-bold">
+                    Innsikt
+                    <span class="font-bold h-0 block opacity-0 invisible"
+                          aria-hidden="true">Innsikt</span>
+                </span>
+
+                <svg
+                    class="mb-1 group-data-[menu-open=true]:rotate-180 group-data-[menu-open=true]:mt-1 group-data-[menu-open=true]:mb-0"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    aria-hidden="true">
+                    <path class="fill-warm-white-100"
+                          d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                </svg>
+            </button>
+            <!-- MEGA MENU -->
+            <dialog id="mega-menu-2"
+                    class="w-full bg-charcoal-100 top-14 lg:top-24 text-warm-white-100">
+
+                <div
+                    class="max-w-screen-wide mx-auto px-8 pt-12 pb-16 border-t border-yellow-100 max-h-[calc(100vh-100px)] overflow-y-auto">
+
+                    <!-- Intro -->
+                    <div class="mb-10 max-w-[800px] flex flex-col gap-[0.81rem]">
+                            <p class="text-large font-medium mb-3.5 decoration-2">
+                                Innsikt
+                            </p>
+                            <p class="text-small font-normal ">
+                                Vi deler kunnskap, erfaringer og perspektiver om temaer som ang&#xE5;r trafikksikkerhet, infrastruktur og b&#xE6;rekraft. Her finner du nyheter, artikler og rapporter som gir innsikt i bransjen og verden rundt oss.
+                            </p>
+                    </div>
+
+
+                    <!-- LEVEL 2 -->
+                    <div class="grid grid-cols-2 gap-x-16 gap-y-16">
+
+                            <div>
+                                <!-- Heading -->
+                                    <p class="text-medium leading-[2.5rem] mb-[1.12rem]">
+                                        Hvem vi er
+                                    </p>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                        <li>
+                                            <a href="/no/om-oss/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Om oss
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/om-oss/eiere-og-ledelse/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Eiere og ledelse
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/var-reise/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                V&#xE5;r reise
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.saferoad.com/open-positions/?page=1"
+                                               target="_blank"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Karriere
+                                            </a>
+                                        </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <!-- Heading -->
+                                    <p class="text-medium leading-[2.5rem] mb-[1.12rem]">
+                                        Aktuelt
+                                    </p>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                        <li>
+                                            <a href="/no/nyheter/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Nyheter
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/innsikt/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Artikler
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/om-oss/standarder-og-rapporter/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Standarder og rapporter
+                                            </a>
+                                        </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <!-- Heading -->
+                                    <p class="text-medium leading-[2.5rem] mb-[1.12rem]">
+                                        B&#xE6;rekraft
+                                    </p>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                        <li>
+                                            <a href="/no/barekraft/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Slik jobber vi
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/barekraft/klima/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Klima
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/barekraft/mennesker/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Mennesker
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/barekraft/virksomhet/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Virksomhet
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/no/barekraft/mennesker/helse-og-sikkerhet/"
+                                               target="_self"
+                                               class="text-small font-normal hover:underline cursor-pointer underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4">
+                                                Helse og sikkerhet
+                                            </a>
+                                        </li>
+                                </ul>
+                            </div>
+
+                    </div>
+
+                    <!-- Language selector -->
+
+                </div>
+            </dialog>
+            <button class="flex gap-x-2 items-center group cursor-pointer"
+                    id="mega-menu-3-toggle"
+                    aria-expanded="false"
+                    aria-controls="mega-menu-3"
+                    data-menu-open="false"
+                    data-menu-toggle
+                    onclick="handleMenuClick(event, 'mega-menu-3-toggle')">
+
+                <span
+                    class="text-mini 2xl:text-small 2xl:font-medium hover:underline hover:underline-offset-4 hover:decoration-2 hover:font-bold group-data-[menu-open=true]:underline group-data-[menu-open=true]:underline-offset-4 group-data-[menu-open=true]:decoration-2 group-data-[menu-open=true]:font-bold">
+                    Kontakt oss
+                    <span class="font-bold h-0 block opacity-0 invisible"
+                          aria-hidden="true">Kontakt oss</span>
+                </span>
+
+                <svg
+                    class="mb-1 group-data-[menu-open=true]:rotate-180 group-data-[menu-open=true]:mt-1 group-data-[menu-open=true]:mb-0"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    aria-hidden="true">
+                    <path class="fill-warm-white-100"
+                          d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                </svg>
+            </button>
+            <!-- MEGA MENU -->
+            <dialog id="mega-menu-3"
+                    class="w-full bg-charcoal-100 top-14 lg:top-24 text-warm-white-100">
+
+                <div
+                    class="max-w-screen-wide mx-auto px-8 pt-12 pb-16 border-t border-yellow-100 max-h-[calc(100vh-100px)] overflow-y-auto">
+
+                    <!-- Intro -->
+                    <div class="mb-10 max-w-[800px] flex flex-col gap-[0.81rem]">
+                            <a class="block text-large font-medium cursor-pointer mb-3.5 underline underline-offset-[6px]  decoration-2 hover:underline hover:underline-offset-4 hover:decoration-4 hover:decoration-yellow-100 hover:font-bold"
+                               href="/no/kontakt-oss/"
+                               target="_self">
+                                Kontakt oss
+                            </a>
+                            <p class="text-small font-normal ">
+                                Har du sp&#xF8;rsm&#xE5;l, eller &#xF8;nsker du &#xE5; komme i kontakt med oss? Vi er her for &#xE5; hjelpe deg med &#xE5; finne gode l&#xF8;sninger, enten du trenger r&#xE5;d, produkter eller st&#xF8;tte i et prosjekt.
+                            </p>
+                    </div>
+
+
+                    <!-- LEVEL 2 -->
+                    <div class="grid grid-cols-2 gap-x-16 gap-y-16">
+
+                            <div>
+                                <!-- Heading -->
+                                    <a href="/no/kontakt-oss/"
+                                       target="_self"
+                                       class="block text-medium cursor-pointer leading-[2.5rem] underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4 mb-[1.12rem]">
+                                        Finn kontaktperson
+                                    </a>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                </ul>
+                            </div>
+                            <div>
+                                <!-- Heading -->
+                                    <a href="/no/kontakt-oss/kontaktskjema/"
+                                       target="_self"
+                                       class="block text-medium cursor-pointer leading-[2.5rem] underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4 mb-[1.12rem]">
+                                        Send oss en melding
+                                    </a>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                </ul>
+                            </div>
+                            <div>
+                                <!-- Heading -->
+                                    <a href="/no/kontakt-oss/vare-selskaper-i-norge/"
+                                       target="_self"
+                                       class="block text-medium cursor-pointer leading-[2.5rem] underline underline-offset-4 hover:decoration-yellow-80 decoration-1 hover:decoration-4 mb-[1.12rem]">
+                                        V&#xE5;re selskaper
+                                    </a>
+                                <!-- Level 3 links -->
+                                <ul class="space-y-[1.12rem] columns-3">
+                                </ul>
+                            </div>
+
+                    </div>
+
+                    <!-- Language selector -->
+
+                </div>
+            </dialog>
+
+
+</nav>
+
+<script>
+    function setMenuState(menuButton, isOpen) {
+        menuButton.setAttribute("data-menu-open", isOpen);
+        menuButton.setAttribute("aria-expanded", isOpen);
+
+        const dialog = document.getElementById(menuButton.getAttribute("aria-controls"));
+
+        if (typeof setNavMenuOpen === 'function') {
+            setNavMenuOpen(isOpen);
+        }
+
+        if (isOpen) {
+            dialog.show();
+        } else {
+            dialog.close();
+        }
+    }
+
+    function toggleMenu(menuId) {
+        const allMenuButtons = document.querySelectorAll("[data-menu-toggle]");
+        const targetButton = document.getElementById(menuId);
+        const isOpen = targetButton.getAttribute("data-menu-open") === "true";
+
+        if (isOpen) {
+            setMenuState(targetButton, false);
+            return;
+        }
+
+        allMenuButtons.forEach(btn => setMenuState(btn, false));
+        setMenuState(targetButton, true);
+    }
+
+    function handleMenuClick(event, menuId) {
+        event.preventDefault();
+
+        const button = document.getElementById(menuId);
+        const isOpen = button.getAttribute("data-menu-open") === "true";
+
+        toggleMenu(menuId);
+    }
+
+    document.addEventListener("click", function (event) {
+        const openButton = document.querySelector('[data-menu-open="true"]');
+        if (!openButton) return;
+
+        const dialog = document.getElementById(openButton.getAttribute("aria-controls"));
+
+        if (!dialog.contains(event.target) && !openButton.contains(event.target)) {
+            setMenuState(openButton, false);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            const openButton = document.querySelector('[data-menu-open="true"]');
+            if (openButton) {
+                setMenuState(openButton, false);
+                openButton.focus();
+            }
+        }
+    });
+</script>
+
+
+<div class="relative hidden xl:inline-block">
+    <dialog id="language-selector-dialog-0"
+            class="absolute top-full mb-2 min-w-full w-max text-warm-white-100 bg-charcoal-100 rounded-lg overflow-hidden border-charcoal-80 border border-solid m-0 p-0">
+        <nav class="overflow-y-auto max-h-[80vh]" aria-label="Velg spr&#xE5;k">
+            <ul class="divide-y divide-charcoal-80 list-none m-0 p-0">
+                    <li>
+                        <a href="/no/country-pages/hr/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Croatia
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/cz/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Czech
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.saferoad.com/dk"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Denmark
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/ee/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Estonia
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/fi/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Finland
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/de/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Germany
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.saferoad.com"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Global
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/it/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Italy
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/lv/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Latvia
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/lt/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Lithuania
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/nl/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Netherlands
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.saferoad.com/no"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Norway
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/pl/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Poland
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/ro/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Romania
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.saferoad.com/se"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            Sweden
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/no/country-pages/uk/"
+                           class="block px-6 py-4 hover:font-bold hover:underline hover:underline-offset-4 hover:decoration-2 focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-warm-white-100">
+                            UK
+                        </a>
+                    </li>
+            </ul>
+        </nav>
+    </dialog>
+
+    <button id="language-selector-toggle-0"
+            class="group inline-flex items-center gap-2 px-4 py-2 bg-charcoal-100 border border-charcoal-80 rounded-full text-warm-white-100"
+            data-menu-open="false"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+            aria-controls="language-selector-dialog-0"
+            onclick="toggleLanguageSelector(this)">
+        <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+            <path
+                d="M8.125 0C6.51803 0 4.94714 0.47652 3.611 1.36931C2.27485 2.2621 1.23344 3.53105 0.61848 5.0157C0.00352031 6.50035 -0.15738 8.134 0.15612 9.7101C0.46963 11.2862 1.24346 12.7339 2.37976 13.8702C3.51606 15.0065 4.9638 15.7804 6.53989 16.0939C8.11599 16.4074 9.7497 16.2465 11.2343 15.6315C12.719 15.0166 13.9879 13.9752 14.8807 12.639C15.7735 11.3029 16.25 9.732 16.25 8.125C16.2475 5.97088 15.3907 3.90569 13.8675 2.3825C12.3443 0.8593 10.2791 0.00248 8.125 0ZM15 8.125C15.0005 8.759 14.913 9.3901 14.7398 10H11.7313C11.9229 8.7573 11.9229 7.49265 11.7313 6.25H14.7398C14.913 6.85993 15.0005 7.49097 15 8.125ZM6.09375 11.25H10.1563C9.756 12.5614 9.0612 13.7639 8.125 14.7656C7.18913 13.7637 6.49439 12.5612 6.09375 11.25ZM5.78907 10C5.57449 8.7592 5.57449 7.49079 5.78907 6.25H10.4672C10.6818 7.49079 10.6818 8.7592 10.4672 10H5.78907ZM1.25 8.125C1.24946 7.49097 1.33702 6.85993 1.51016 6.25H4.51875C4.32708 7.49265 4.32708 8.7573 4.51875 10H1.51016C1.33702 9.3901 1.24946 8.759 1.25 8.125ZM10.1563 5H6.09375C6.49398 3.6886 7.18877 2.48608 8.125 1.48437C9.0609 2.48634 9.7556 3.68878 10.1563 5ZM11.4617 5C11.111 3.71321 10.5198 2.50443 9.7195 1.4375C10.6865 1.66979 11.5918 2.10842 12.3734 2.72332C13.1549 3.33823 13.7943 4.11487 14.2477 5H11.4617ZM6.53047 1.4375C5.73016 2.50443 5.13903 3.71321 4.78828 5H2.00235C2.45568 4.11487 3.09506 3.33823 3.87663 2.72332C4.65821 2.10842 5.56351 1.66979 6.53047 1.4375ZM2.00235 11.25H4.78828C5.13903 12.5368 5.73016 13.7456 6.53047 14.8125C5.56351 14.5802 4.65821 14.1416 3.87663 13.5267C3.09506 12.9118 2.45568 12.1351 2.00235 11.25ZM9.7195 14.8125C10.5198 13.7456 11.111 12.5368 11.4617 11.25H14.2477C13.7943 12.1351 13.1549 12.9118 12.3734 13.5267C11.5918 14.1416 10.6865 14.5802 9.7195 14.8125Z"
+                fill="#FEFEF4"/>
+        </svg>
+
+        <span class="whitespace-nowrap">Norge</span>
+
+        <svg
+            class="mb-1 group-data-[menu-open=true]:rotate-180 group-data-[menu-open=true]:mt-1 group-data-[menu-open=true]:mb-0"
+            xmlns="http://www.w3.org/2000/svg"
+            width="17"
+            height="17"
+            fill="none"
+            aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+        </svg>
+    </button>
+</div>
+
+<script>
+    function toggleLanguageSelector(toggleButton) {
+        const dialogId = toggleButton.getAttribute("aria-controls");
+        const dialog = document.getElementById(dialogId);
+        if (!dialog) return;
+
+        const isOpen = dialog.open;
+
+        if (isOpen) {
+            dialog.close();
+            toggleButton.setAttribute("data-menu-open", "false");
+            toggleButton.setAttribute("aria-expanded", "false");
+        } else {
+            dialog.show();
+            toggleButton.setAttribute("data-menu-open", "true");
+            toggleButton.setAttribute("aria-expanded", "true");
+
+            // Focus first focusable item when opening (skip current language span)
+            const firstLink = dialog.querySelector("a");
+            firstLink?.focus();
+        }
+    }
+
+    function closeLanguageSelector(dialog, toggle) {
+        if (!dialog || !toggle) return;
+
+        dialog.close();
+        toggle.setAttribute("data-menu-open", "false");
+        toggle.setAttribute("aria-expanded", "false");
+    }
+
+    // Setup all language selectors (runs once, handles all instances)
+    (function setupLanguageSelectors() {
+        // Skip if already initialized
+        if (window.languageSelectorsInitialized) return;
+        window.languageSelectorsInitialized = true;
+
+        // Close when clicking outside any open language selector
+        document.addEventListener("click", (e) => {
+            document.querySelectorAll('dialog[id^="language-selector-dialog-"]').forEach(dialog => {
+                if (!dialog.open) return;
+
+                const toggle = document.querySelector(`[aria-controls="${dialog.id}"]`);
+                if (toggle && !toggle.contains(e.target) && !dialog.contains(e.target)) {
+                    closeLanguageSelector(dialog, toggle);
+                }
+            });
+        });
+
+        // Setup keyboard navigation and close handlers for each dialog
+        document.querySelectorAll('dialog[id^="language-selector-dialog-"]').forEach(dialog => {
+            const toggle = document.querySelector(`[aria-controls="${dialog.id}"]`);
+
+            // Keyboard navigation
+            dialog.addEventListener("keydown", (e) => {
+                const links = Array.from(dialog.querySelectorAll("a"));
+                const currentIndex = links.indexOf(document.activeElement);
+
+                if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    const nextIndex = currentIndex < links.length - 1 ? currentIndex + 1 : 0;
+                    links[nextIndex]?.focus();
+                } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    const prevIndex = currentIndex > 0 ? currentIndex - 1 : links.length - 1;
+                    links[prevIndex]?.focus();
+                } else if (e.key === "Home") {
+                    e.preventDefault();
+                    links[0]?.focus();
+                } else if (e.key === "End") {
+                    e.preventDefault();
+                    links[links.length - 1]?.focus();
+                } else if (e.key === "Tab") {
+                    // Close dialog when tabbing out
+                    closeLanguageSelector(dialog, toggle);
+                }
+            });
+
+            // Handle dialog close event (e.g., Escape key - built into dialog)
+            dialog.addEventListener("close", () => {
+                toggle?.setAttribute("data-menu-open", "false");
+                toggle?.setAttribute("aria-expanded", "false");
+                toggle?.focus();
+            });
+        });
+    })();
+</script>
+
+        <div class="flex">
+
+<button
+    id="search-toggle"
+    class="h-14 w-14 flex justify-center items-center hover:bg-charcoal-80 focus:outline focus:outline-yellow-80 focus:outline-2 lg:rounded-md "
+    data-search-open="false"
+    aria-expanded="false"
+    aria-controls="search-dialog"
+    aria-haspopup="dialog"
+    onclick="toggleSearchDialog()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none" aria-hidden="true">
+        <path class="fill-warm-white-100"
+              d="M20.0396 18.9794L15.3456 14.2862C16.7061 12.6528 17.3845 10.5578 17.2397 8.43692C17.0949 6.31605 16.138 4.33266 14.5681 2.89933C12.9982 1.466 10.9362 0.693093 8.81092 0.741393C6.68566 0.789692 4.66084 1.65548 3.15767 3.15865C1.6545 4.66182 0.788716 6.68664 0.740416 8.81189C0.692116 10.9371 1.46502 12.9992 2.89835 14.5691C4.33168 16.139 6.31508 17.0959 8.43594 17.2407C10.5568 17.3855 12.6519 16.7071 14.2853 15.3465L18.9784 20.0406C19.0481 20.1103 19.1308 20.1656 19.2218 20.2033C19.3129 20.241 19.4105 20.2604 19.509 20.2604C19.6076 20.2604 19.7051 20.241 19.7962 20.2033C19.8872 20.1656 19.9699 20.1103 20.0396 20.0406C20.1093 19.9709 20.1646 19.8882 20.2023 19.7972C20.24 19.7061 20.2594 19.6085 20.2594 19.51C20.2594 19.4114 20.24 19.3139 20.2023 19.2228C20.1646 19.1318 20.1093 19.049 20.0396 18.9794ZM2.259 9.00998C2.259 7.67496 2.65488 6.36991 3.39658 5.25988C4.13828 4.14985 5.19249 3.28468 6.42589 2.77379C7.65929 2.2629 9.01649 2.12923 10.3259 2.38968C11.6352 2.65013 12.838 3.293 13.782 4.23701C14.726 5.18101 15.3689 6.38375 15.6293 7.69312C15.8898 9.00249 15.7561 10.3597 15.2452 11.5931C14.7343 12.8265 13.8691 13.8807 12.7591 14.6224C11.6491 15.3641 10.344 15.76 9.009 15.76C7.2194 15.758 5.50367 15.0462 4.23822 13.7808C2.97278 12.5153 2.26099 10.7996 2.259 9.00998Z"/>
+    </svg>
+    <span class="sr-only">
+        S&#xF8;k
+    </span>
+</button>
+
+<dialog id="search-dialog"
+        class="p-0 border-none max-w-full w-full max-h-none m-0 fixed top-14 lg:top-24 left-0 bg-charcoal-100">
+    <search
+        class="flex pb-8 pt-8 px-3 lg:pb-16 xl:px-4 max-w-screen-wide w-full mx-auto flex-col lg:flex-row gap-8 items-center justify-between">
+        <div class="hidden lg:block lg:w-24 shrink-0"></div>
+        <form class="w-full lg:max-w-[700px] lg:w-auto lg:flex-1" action="/no/sok/">
+            <label for="menu-search-input"
+                   class="sr-only">S&#xF8;k</label>
+            <div class="flex relative">
+                <input
+                    class="bg-charcoal-80 text-warm-white-100 w-full rounded-sm border-none focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-warm-white-100"
+                    id="menu-search-input"
+                    placeholder="S&#xF8;k..."
+                    type="search"
+                    name="query"
+                    autocomplete="off"
+                    autofocus
+                />
+                <button class="absolute right-0 h-full px-2 bg-charcoal-100/80" type="submit">
+                    <span class="sr-only">
+                        S&#xF8;k
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
+                         aria-hidden="true">
+                        <path class="fill-warm-white-100"
+                              d="M20.0396 18.9794L15.3456 14.2862C16.7061 12.6528 17.3845 10.5578 17.2397 8.43692C17.0949 6.31605 16.138 4.33266 14.5681 2.89933C12.9982 1.466 10.9362 0.693093 8.81092 0.741393C6.68566 0.789692 4.66084 1.65548 3.15767 3.15865C1.6545 4.66182 0.788716 6.68664 0.740416 8.81189C0.692116 10.9371 1.46502 12.9992 2.89835 14.5691C4.33168 16.139 6.31508 17.0959 8.43594 17.2407C10.5568 17.3855 12.6519 16.7071 14.2853 15.3465L18.9784 20.0406C19.0481 20.1103 19.1308 20.1656 19.2218 20.2033C19.3129 20.241 19.4105 20.2604 19.509 20.2604C19.6076 20.2604 19.7051 20.241 19.7962 20.2033C19.8872 20.1656 19.9699 20.1103 20.0396 20.0406C20.1093 19.9709 20.1646 19.8882 20.2023 19.7972C20.24 19.7061 20.2594 19.6085 20.2594 19.51C20.2594 19.4114 20.24 19.3139 20.2023 19.2228C20.1646 19.1318 20.1093 19.049 20.0396 18.9794ZM2.259 9.00998C2.259 7.67496 2.65488 6.36991 3.39658 5.25988C4.13828 4.14985 5.19249 3.28468 6.42589 2.77379C7.65929 2.2629 9.01649 2.12923 10.3259 2.38968C11.6352 2.65013 12.838 3.293 13.782 4.23701C14.726 5.18101 15.3689 6.38375 15.6293 7.69312C15.8898 9.00249 15.7561 10.3597 15.2452 11.5931C14.7343 12.8265 13.8691 13.8807 12.7591 14.6224C11.6491 15.3641 10.344 15.76 9.009 15.76C7.2194 15.758 5.50367 15.0462 4.23822 13.7808C2.97278 12.5153 2.26099 10.7996 2.259 9.00998Z"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+        <button class="flex items-center gap-x-2 text-warm-white-100 shrink-0 lg:w-24 justify-end"
+                onclick="closeSearchDialog()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                <path class="fill-warm-white-100" aria-hidden="true"
+                      d="M14.781 13.7198C14.8507 13.7895 14.906 13.8722 14.9437 13.9632C14.9814 14.0543 15.0008 14.1519 15.0008 14.2504C15.0008 14.349 14.9814 14.4465 14.9437 14.5376C14.906 14.6286 14.8507 14.7114 14.781 14.781C14.7114 14.8507 14.6286 14.906 14.5376 14.9437C14.4465 14.9814 14.349 15.0008 14.2504 15.0008C14.1519 15.0008 14.0543 14.9814 13.9632 14.9437C13.8722 14.906 13.7895 14.8507 13.7198 14.781L7.50042 8.56073L1.28104 14.781C1.14031 14.9218 0.94944 15.0008 0.750417 15.0008C0.551394 15.0008 0.360523 14.9218 0.219792 14.781C0.0790615 14.6403 3.92322e-09 14.4494 0 14.2504C-3.92322e-09 14.0514 0.0790615 13.8605 0.219792 13.7198L6.4401 7.50042L0.219792 1.28104C0.0790615 1.14031 0 0.94944 0 0.750417C0 0.551394 0.0790615 0.360523 0.219792 0.219792C0.360523 0.0790615 0.551394 0 0.750417 0C0.94944 0 1.14031 0.0790615 1.28104 0.219792L7.50042 6.4401L13.7198 0.219792C13.8605 0.0790615 14.0514 -3.92322e-09 14.2504 0C14.4494 3.92322e-09 14.6403 0.0790615 14.781 0.219792C14.9218 0.360523 15.0008 0.551394 15.0008 0.750417C15.0008 0.94944 14.9218 1.14031 14.781 1.28104L8.56073 7.50042L14.781 13.7198Z"/>
+            </svg>
+            Lukk
+        </button>
+    </search>
+</dialog>
+
+<script>
+    // === Search State Management ===
+    function setSearchState(isOpen) {
+        const searchButton = document.getElementById('search-toggle');
+        const searchDialog = document.getElementById('search-dialog');
+
+        searchButton.setAttribute("data-search-open", isOpen);
+        searchButton.setAttribute("aria-expanded", isOpen);
+
+        // Update nav solid state
+        if (typeof setNavSearchOpen === 'function') {
+            setNavSearchOpen(isOpen);
+        }
+
+        if (isOpen) {
+            // Close any open mega menus first
+            const openMenuButton = document.querySelector('[data-menu-open="true"]');
+            if (openMenuButton && typeof setMenuState === 'function') {
+                setMenuState(openMenuButton, false);
+            }
+
+            searchDialog.show();
+            document.getElementById('menu-search-input')?.focus();
+        } else {
+            searchDialog.close();
+        }
+    }
+
+    function toggleSearchDialog() {
+        const searchButton = document.getElementById('search-toggle');
+        const isOpen = searchButton.getAttribute("data-search-open") === "true";
+        setSearchState(!isOpen);
+    }
+
+    function openSearchDialog() {
+        setSearchState(true);
+    }
+
+    function closeSearchDialog() {
+        setSearchState(false);
+    }
+
+    // === Close Handlers ===
+    function handleSearchDocumentEvent(event) {
+        const searchButton = document.getElementById('search-toggle');
+        const isOpen = searchButton.getAttribute("data-search-open") === "true";
+        if (!isOpen) return;
+
+        const searchDialog = document.getElementById('search-dialog');
+
+        if (event.type === "keydown" && event.key === "Escape") {
+            event.preventDefault();
+            setSearchState(false);
+            searchButton.focus();
+            return;
+        }
+
+        if (event.type === "click") {
+            if (!searchDialog.contains(event.target) && !searchButton.contains(event.target)) {
+                setSearchState(false);
+            }
+        }
+    }
+
+    function handleSearchFocusOut(event) {
+        const searchDialog = document.getElementById('search-dialog');
+        const searchButton = document.getElementById('search-toggle');
+
+        setTimeout(() => {
+            const activeElement = document.activeElement;
+
+            // If focus is nowhere specific (body) or null, still close
+            if (activeElement && activeElement !== document.body) {
+                if (searchDialog.contains(activeElement)) return;
+                if (searchButton.contains(activeElement)) return;
+            }
+
+            if (searchButton.getAttribute("data-search-open") !== "true") return;
+
+            setSearchState(false);
+        }, 0);
+    }
+
+    // === Setup ===
+    function setupSearch() {
+        document.addEventListener("keydown", handleSearchDocumentEvent);
+        document.addEventListener("click", handleSearchDocumentEvent);
+        document.getElementById('search-dialog')?.addEventListener("focusout", handleSearchFocusOut);
+        document.getElementById('search-toggle')?.addEventListener("focusout", handleSearchFocusOut);
+    }
+
+    document.addEventListener("DOMContentLoaded", setupSearch);
+</script>
+
+<button id="mobile-menu-toggle"
+        class="group flex justify-center items-center h-14 w-14 bg-transparent hover:bg-transparent xl:hidden"
+        onclick="toggleMobileMenu()"
+        aria-controls="mobile-menu-dialog"
+        aria-expanded="false"
+        aria-label="&#xC5;pne meny">
+    <svg id="mobile-menu-open-icon" width="26" height="26" viewBox="0 0 26 26" fill="none"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true"
+         class="group-aria-[expanded='true']:hidden">
+        <path class="fill-warm-white-100"
+              d="M22.375 13C22.375 13.2072 22.2927 13.4059 22.1462 13.5524C21.9997 13.6989 21.801 13.7812 21.5938 13.7812H4.40625C4.19905 13.7812 4.00034 13.6989 3.85382 13.5524C3.70731 13.4059 3.625 13.2072 3.625 13C3.625 12.7928 3.70731 12.5941 3.85382 12.4476C4.00034 12.3011 4.19905 12.2188 4.40625 12.2188H21.5938C21.801 12.2188 21.9997 12.3011 22.1462 12.4476C22.2927 12.5941 22.375 12.7928 22.375 13ZM4.40625 7.53125H21.5938C21.801 7.53125 21.9997 7.44894 22.1462 7.30243C22.2927 7.15591 22.375 6.9572 22.375 6.75C22.375 6.5428 22.2927 6.34409 22.1462 6.19757C21.9997 6.05106 21.801 5.96875 21.5938 5.96875H4.40625C4.19905 5.96875 4.00034 6.05106 3.85382 6.19757C3.70731 6.34409 3.625 6.5428 3.625 6.75C3.625 6.9572 3.70731 7.15591 3.85382 7.30243C4.00034 7.44894 4.19905 7.53125 4.40625 7.53125ZM21.5938 18.4688H4.40625C4.19905 18.4688 4.00034 18.5511 3.85382 18.6976C3.70731 18.8441 3.625 19.0428 3.625 19.25C3.625 19.4572 3.70731 19.6559 3.85382 19.8024C4.00034 19.9489 4.19905 20.0312 4.40625 20.0312H21.5938C21.801 20.0312 21.9997 19.9489 22.1462 19.8024C22.2927 19.6559 22.375 19.4572 22.375 19.25C22.375 19.0428 22.2927 18.8441 22.1462 18.6976C21.9997 18.5511 21.801 18.4688 21.5938 18.4688Z"/>
+    </svg>
+    <svg id="mobile-menu-close-icon" width="25" height="25" viewBox="0 0 25 25" fill="none"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true"
+         class="group-aria-[expanded='false']:hidden">
+        <path class="fill-charcoal-100"
+              d="M20.0844 18.9785C20.157 19.051 20.2146 19.1372 20.2539 19.2321C20.2931 19.3269 20.3134 19.4285 20.3134 19.5312C20.3134 19.6338 20.2931 19.7355 20.2539 19.8303C20.2146 19.9252 20.157 20.0113 20.0844 20.0839C20.0118 20.1565 19.9257 20.2141 19.8308 20.2534C19.736 20.2927 19.6343 20.3129 19.5317 20.3129C19.429 20.3129 19.3274 20.2927 19.2325 20.2534C19.1377 20.2141 19.0515 20.1565 18.979 20.0839L12.5004 13.6044L6.02192 20.0839C5.87532 20.2305 5.6765 20.3129 5.46918 20.3129C5.26187 20.3129 5.06304 20.2305 4.91645 20.0839C4.76986 19.9373 4.6875 19.7385 4.6875 19.5312C4.6875 19.3239 4.76986 19.1251 4.91645 18.9785L11.3959 12.4999L4.91645 6.02143C4.76986 5.87484 4.6875 5.67601 4.6875 5.4687C4.6875 5.26138 4.76986 5.06256 4.91645 4.91596C5.06304 4.76937 5.26187 4.68701 5.46918 4.68701C5.6765 4.68701 5.87532 4.76937 6.02192 4.91596L12.5004 11.3955L18.979 4.91596C19.1255 4.76937 19.3244 4.68701 19.5317 4.68701C19.739 4.68701 19.9378 4.76937 20.0844 4.91596C20.231 5.06256 20.3134 5.26138 20.3134 5.4687C20.3134 5.67601 20.231 5.87484 20.0844 6.02143L13.6049 12.4999L20.0844 18.9785Z"/>
+    </svg>
+</button>
+
+<dialog id="mobile-menu-dialog"
+        aria-label="Main navigation"
+        class="open:flex flex-col m-0 p-0 border-none w-full max-w-full h-full max-h-full bg-charcoal-100 text-warm-white-100 lg:hidden">
+
+    <div class="flex justify-between items-center h-14 shrink-0 pl-3">
+            <img class="max-h-[26px] max-w-[190px]" src="/media/ccdmnmvc/saferoad_logo_safetyyellow_rgb_01.png?height=76&amp;v=1d9ed27cffb4a40" alt=""/>
+
+        <div class="flex">
+                <button class="h-14 w-14 flex justify-center items-center hover:bg-charcoal-80"
+                        onclick="openSearchFromMobileMenu()"
+                        aria-label="S&#xF8;k">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
+                         aria-hidden="true">
+                        <path class="fill-warm-white-100"
+                              d="M20.0396 18.9794L15.3456 14.2862C16.7061 12.6528 17.3845 10.5578 17.2397 8.43692C17.0949 6.31605 16.138 4.33266 14.5681 2.89933C12.9982 1.466 10.9362 0.693093 8.81092 0.741393C6.68566 0.789692 4.66084 1.65548 3.15767 3.15865C1.6545 4.66182 0.788716 6.68664 0.740416 8.81189C0.692116 10.9371 1.46502 12.9992 2.89835 14.5691C4.33168 16.139 6.31508 17.0959 8.43594 17.2407C10.5568 17.3855 12.6519 16.7071 14.2853 15.3465L18.9784 20.0406C19.0481 20.1103 19.1308 20.1656 19.2218 20.2033C19.3129 20.241 19.4105 20.2604 19.509 20.2604C19.6076 20.2604 19.7051 20.241 19.7962 20.2033C19.8872 20.1656 19.9699 20.1103 20.0396 20.0406C20.1093 19.9709 20.1646 19.8882 20.2023 19.7972C20.24 19.7061 20.2594 19.6085 20.2594 19.51C20.2594 19.4114 20.24 19.3139 20.2023 19.2228C20.1646 19.1318 20.1093 19.049 20.0396 18.9794ZM2.259 9.00998C2.259 7.67496 2.65488 6.36991 3.39658 5.25988C4.13828 4.14985 5.19249 3.28468 6.42589 2.77379C7.65929 2.2629 9.01649 2.12923 10.3259 2.38968C11.6352 2.65013 12.838 3.293 13.782 4.23701C14.726 5.18101 15.3689 6.38375 15.6293 7.69312C15.8898 9.00249 15.7561 10.3597 15.2452 11.5931C14.7343 12.8265 13.8691 13.8807 12.7591 14.6224C11.6491 15.3641 10.344 15.76 9.009 15.76C7.2194 15.758 5.50367 15.0462 4.23822 13.7808C2.97278 12.5153 2.26099 10.7996 2.259 9.00998Z"/>
+                    </svg>
+                </button>
+            <button class="h-14 w-14 flex justify-center items-center bg-safety-yellow hover:bg-safety-yellow-dark"
+                    onclick="closeMobileMenu()"
+                    aria-label="Lukk menyen">
+                <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                    <path class="fill-charcoal-100"
+                          d="M20.0844 18.9785C20.157 19.051 20.2146 19.1372 20.2539 19.2321C20.2931 19.3269 20.3134 19.4285 20.3134 19.5312C20.3134 19.6338 20.2931 19.7355 20.2539 19.8303C20.2146 19.9252 20.157 20.0113 20.0844 20.0839C20.0118 20.1565 19.9257 20.2141 19.8308 20.2534C19.736 20.2927 19.6343 20.3129 19.5317 20.3129C19.429 20.3129 19.3274 20.2927 19.2325 20.2534C19.1377 20.2141 19.0515 20.1565 18.979 20.0839L12.5004 13.6044L6.02192 20.0839C5.87532 20.2305 5.6765 20.3129 5.46918 20.3129C5.26187 20.3129 5.06304 20.2305 4.91645 20.0839C4.76986 19.9373 4.6875 19.7385 4.6875 19.5312C4.6875 19.3239 4.76986 19.1251 4.91645 18.9785L11.3959 12.4999L4.91645 6.02143C4.76986 5.87484 4.6875 5.67601 4.6875 5.4687C4.6875 5.26138 4.76986 5.06256 4.91645 4.91596C5.06304 4.76937 5.26187 4.68701 5.46918 4.68701C5.6765 4.68701 5.87532 4.76937 6.02192 4.91596L12.5004 11.3955L18.979 4.91596C19.1255 4.76937 19.3244 4.68701 19.5317 4.68701C19.739 4.68701 19.9378 4.76937 20.0844 4.91596C20.231 5.06256 20.3134 5.26138 20.3134 5.4687C20.3134 5.67601 20.231 5.87484 20.0844 6.02143L13.6049 12.4999L20.0844 18.9785Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex-1 overflow-hidden">
+        <div class="relative h-full">
+
+            <div id="mobile-menu-page-root"
+                 class="mobile-menu-page absolute inset-0 flex flex-col overflow-y-auto bg-charcoal-100">
+                <nav class="flex-grow">
+
+                            <button type="button"
+                                    class="relative w-full flex justify-between items-center px-6 py-4 text-medium leading-[2.5rem] text-left
+                                           after:content-[''] after:absolute after:bottom-0 after:left-6 after:right-6 after:border-b after:border-[#6F706E]"
+                                    onclick="openMobileMenuPage('mobile-menu-page-l1-0')"
+                                    aria-controls="mobile-menu-page-l1-0">
+                                <span>Produkter</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="9" height="17" viewBox="0 0 9 17"
+                                     fill="none">
+                                    <path
+                                        d="M1.70312 16.9747L0.00528967 15.2769L5.43574 9.84645L5.43336 9.84346L5.43268 7.12772L5.43537 7.1304L0.00193397 1.69697L1.69893 -2.47923e-05L8.8302 7.13124L8.83087 9.84699L1.70312 16.9747Z"
+                                        fill="#FEFEF4"/>
+                                </svg>
+                            </button>
+                            <button type="button"
+                                    class="relative w-full flex justify-between items-center px-6 py-4 text-medium leading-[2.5rem] text-left
+                                           after:content-[''] after:absolute after:bottom-0 after:left-6 after:right-6 after:border-b after:border-[#6F706E]"
+                                    onclick="openMobileMenuPage('mobile-menu-page-l1-1')"
+                                    aria-controls="mobile-menu-page-l1-1">
+                                <span>Tjenester</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="9" height="17" viewBox="0 0 9 17"
+                                     fill="none">
+                                    <path
+                                        d="M1.70312 16.9747L0.00528967 15.2769L5.43574 9.84645L5.43336 9.84346L5.43268 7.12772L5.43537 7.1304L0.00193397 1.69697L1.69893 -2.47923e-05L8.8302 7.13124L8.83087 9.84699L1.70312 16.9747Z"
+                                        fill="#FEFEF4"/>
+                                </svg>
+                            </button>
+                            <button type="button"
+                                    class="relative w-full flex justify-between items-center px-6 py-4 text-medium leading-[2.5rem] text-left
+                                           after:content-[''] after:absolute after:bottom-0 after:left-6 after:right-6 after:border-b after:border-[#6F706E]"
+                                    onclick="openMobileMenuPage('mobile-menu-page-l1-2')"
+                                    aria-controls="mobile-menu-page-l1-2">
+                                <span>Innsikt</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="9" height="17" viewBox="0 0 9 17"
+                                     fill="none">
+                                    <path
+                                        d="M1.70312 16.9747L0.00528967 15.2769L5.43574 9.84645L5.43336 9.84346L5.43268 7.12772L5.43537 7.1304L0.00193397 1.69697L1.69893 -2.47923e-05L8.8302 7.13124L8.83087 9.84699L1.70312 16.9747Z"
+                                        fill="#FEFEF4"/>
+                                </svg>
+                            </button>
+                            <button type="button"
+                                    class="relative w-full flex justify-between items-center px-6 py-4 text-medium leading-[2.5rem] text-left
+                                           after:content-[''] after:absolute after:bottom-0 after:left-6 after:right-6 after:border-b after:border-[#6F706E]"
+                                    onclick="openMobileMenuPage('mobile-menu-page-l1-3')"
+                                    aria-controls="mobile-menu-page-l1-3">
+                                <span>Kontakt oss</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="9" height="17" viewBox="0 0 9 17"
+                                     fill="none">
+                                    <path
+                                        d="M1.70312 16.9747L0.00528967 15.2769L5.43574 9.84645L5.43336 9.84346L5.43268 7.12772L5.43537 7.1304L0.00193397 1.69697L1.69893 -2.47923e-05L8.8302 7.13124L8.83087 9.84699L1.70312 16.9747Z"
+                                        fill="#FEFEF4"/>
+                                </svg>
+                            </button>
+
+                </nav>
+
+                <div class="mt-auto p-6 flex justify-end gap-3">
+        <details class="selector-dropdown group relative">
+            <summary
+                class="flex items-center gap-3 px-[18px] py-[6px] border border-[#6F706E] rounded-full cursor-pointer list-none text-mini leading-[1.75rem]">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="M10 1.5625C8.33122 1.5625 6.69992 2.05735 5.31238 2.98448C3.92484 3.9116 2.84338 5.22936 2.20477 6.77111C1.56616 8.31286 1.39907 10.0094 1.72463 11.6461C2.05019 13.2828 2.85379 14.7862 4.03379 15.9662C5.2138 17.1462 6.71721 17.9498 8.35393 18.2754C9.99064 18.6009 11.6871 18.4338 13.2289 17.7952C14.7706 17.1566 16.0884 16.0752 17.0155 14.6876C17.9427 13.3001 18.4375 11.6688 18.4375 10C18.435 7.763 17.5453 5.61833 15.9635 4.03653C14.3817 2.45473 12.237 1.56498 10 1.5625ZM10 16.1719C9.30921 15.3634 8.76962 14.4372 8.40703 13.4375H11.5961C11.3898 14.0028 11.1281 14.5463 10.8148 15.0602C10.5738 15.4522 10.3013 15.824 10 16.1719ZM7.93047 11.5625C7.77578 10.5266 7.77578 9.47342 7.93047 8.4375H12.0711C12.2258 9.47342 12.2258 10.5266 12.0711 11.5625H7.93047ZM3.4375 10C3.43748 9.47341 3.50123 8.94876 3.62735 8.4375H6.03516C5.90496 9.4751 5.90496 10.5249 6.03516 11.5625H3.62735C3.50123 11.0512 3.43748 10.5266 3.4375 10ZM10 3.82812C10.6908 4.63659 11.2304 5.56283 11.593 6.5625H8.40547C8.61181 5.9972 8.8735 5.45368 9.18672 4.93984C9.42724 4.54784 9.69923 4.17605 10 3.82812ZM13.9633 8.4375H16.3711C16.6242 9.46379 16.6242 10.5362 16.3711 11.5625H13.9648C14.0951 10.5249 14.0951 9.4751 13.9648 8.4375H13.9633ZM15.5859 6.5625H13.5711C13.2896 5.61748 12.8823 4.71461 12.3602 3.87812C13.6993 4.39799 14.8324 5.34043 15.5875 6.5625H15.5859ZM7.63985 3.87812C7.11773 4.71461 6.71043 5.61748 6.42891 6.5625H4.4125C5.16761 5.34043 6.30068 4.39799 7.63985 3.87812ZM4.4125 13.4375H6.42891C6.71043 14.3825 7.11773 15.2854 7.63985 16.1219C6.30068 15.602 5.16761 14.6596 4.4125 13.4375ZM12.3602 16.1219C12.8823 15.2854 13.2896 14.3825 13.5711 13.4375H15.5875C14.8324 14.6596 13.6993 15.602 12.3602 16.1219Z"/>
+        </svg>
+                <span>Norge</span>
+        <svg class="arrow-icon w-4 h-4 group-open:rotate-180"
+             viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+        </svg>
+            </summary>
+
+            <div
+                class="absolute bottom-full right-0 mb-2 min-w-48 bg-charcoal-80 rounded-lg overflow-hidden shadow-lg max-h-[13.5rem] overflow-y-auto z-20">
+                    <a href="/no/country-pages/hr/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Croatia
+                    </a>
+                    <a href="/no/country-pages/cz/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Czech
+                    </a>
+                    <a href="https://www.saferoad.com/dk"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Denmark
+                    </a>
+                    <a href="/no/country-pages/ee/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Estonia
+                    </a>
+                    <a href="/no/country-pages/fi/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Finland
+                    </a>
+                    <a href="/no/country-pages/de/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Germany
+                    </a>
+                    <a href="https://www.saferoad.com"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Global
+                    </a>
+                    <a href="/no/country-pages/it/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Italy
+                    </a>
+                    <a href="/no/country-pages/lv/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Latvia
+                    </a>
+                    <a href="/no/country-pages/lt/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Lithuania
+                    </a>
+                    <a href="/no/country-pages/nl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Netherlands
+                    </a>
+                    <a href="https://www.saferoad.com/no"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Norway
+                    </a>
+                    <a href="/no/country-pages/pl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Poland
+                    </a>
+                    <a href="/no/country-pages/ro/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Romania
+                    </a>
+                    <a href="https://www.saferoad.com/se"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Sweden
+                    </a>
+                    <a href="/no/country-pages/uk/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        UK
+                    </a>
+            </div>
+        </details>
+                </div>
+            </div>
+
+
+                    <div id="mobile-menu-page-l1-0"
+                         class="mobile-menu-page absolute inset-0 hidden flex-col overflow-y-auto bg-charcoal-100">
+                        <div class="flex flex-col min-h-full">
+                            <div class="px-6 pt-5 pb-2">
+                                <button type="button"
+                                        class="inline-flex items-center gap-3 text-mini underline underline-offset-2"
+                                        onclick="goBackMobileMenuPage()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="19" viewBox="0 0 16 19"
+                                         fill="none">
+                                        <path
+                                            d="M7.90234 18.8197L9.78471 16.9373L3.76404 10.9167L15.8087 10.9134L15.8094 7.90245L3.76446 7.90542L9.78843 1.88144L7.90699 6.94465e-06L0.000649503 7.90635L-9.32269e-05 10.9173L7.90234 18.8197Z"
+                                            fill="#FEFEF4"/>
+                                    </svg>
+                                    <span>Back</span>
+                                </button>
+                            </div>
+
+                            <div class="px-6 pb-4 pt-[2.38rem]">
+
+                                    <a href="/no/produkter/" target="_self"
+                                       class="relative block w-full text-medium leading-[2.5rem] underline underline-offset-8 decoration-1 pb-[12px]">
+                                        Produkter
+                                        <span
+                                            class="absolute left-0 right-0 -bottom-2 border-b border-[#6F706E]"></span>
+                                    </a>
+                            </div>
+
+                            <nav class="flex-grow pb-6">
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">Se alle produkter</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+                        <a href="/no/produkter/" target="_self"
+                           class="relative flex items-center gap-3 pl-[60px] pr-[60px] py-[15px] text-[15px] leading-[17px] font-normal text-warm-white-100
+                      after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15">
+                                <path
+                                    d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 0L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                                    fill="#FEFEF4"/>
+                            </svg>
+                            Se alle produkter
+                        </a>
+
+                <a href="/no/produkter/antennetarn/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Antennet&#xE5;rn
+                </a>
+                <a href="/no/produkter/arbeidsvarsling-og-vegsikring/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Arbeidsvarsling og vegsikring
+                </a>
+                <a href="/no/produkter/avsperring/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Avsperring
+                </a>
+                <a href="/no/produkter/bergsikring/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Bergsikring
+                </a>
+                <a href="/no/produkter/jernbane/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Jernbane
+                </a>
+                <a href="/no/produkter/kraftlinjenett/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Kraftlinjenett
+                </a>
+                <a href="/no/produkter/lysmast/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Lysmast
+                </a>
+                <a href="/no/produkter/marina/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Marina
+                </a>
+                <a href="/no/produkter/oppsettingsutstyr/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Oppsettingsutstyr
+                </a>
+                <a href="/no/produkter/rekkverk/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Rekkverk
+                </a>
+                <a href="/no/produkter/skilt/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Skilt
+                </a>
+                <a href="/no/produkter/utemiljo/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Utemilj&#xF8;
+                </a>
+                </div>
+            </details>
+                            </nav>
+
+                            <div class="mt-auto p-6 flex justify-end gap-3">
+        <details class="selector-dropdown group relative">
+            <summary
+                class="flex items-center gap-3 px-[18px] py-[6px] border border-[#6F706E] rounded-full cursor-pointer list-none text-mini leading-[1.75rem]">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="M10 1.5625C8.33122 1.5625 6.69992 2.05735 5.31238 2.98448C3.92484 3.9116 2.84338 5.22936 2.20477 6.77111C1.56616 8.31286 1.39907 10.0094 1.72463 11.6461C2.05019 13.2828 2.85379 14.7862 4.03379 15.9662C5.2138 17.1462 6.71721 17.9498 8.35393 18.2754C9.99064 18.6009 11.6871 18.4338 13.2289 17.7952C14.7706 17.1566 16.0884 16.0752 17.0155 14.6876C17.9427 13.3001 18.4375 11.6688 18.4375 10C18.435 7.763 17.5453 5.61833 15.9635 4.03653C14.3817 2.45473 12.237 1.56498 10 1.5625ZM10 16.1719C9.30921 15.3634 8.76962 14.4372 8.40703 13.4375H11.5961C11.3898 14.0028 11.1281 14.5463 10.8148 15.0602C10.5738 15.4522 10.3013 15.824 10 16.1719ZM7.93047 11.5625C7.77578 10.5266 7.77578 9.47342 7.93047 8.4375H12.0711C12.2258 9.47342 12.2258 10.5266 12.0711 11.5625H7.93047ZM3.4375 10C3.43748 9.47341 3.50123 8.94876 3.62735 8.4375H6.03516C5.90496 9.4751 5.90496 10.5249 6.03516 11.5625H3.62735C3.50123 11.0512 3.43748 10.5266 3.4375 10ZM10 3.82812C10.6908 4.63659 11.2304 5.56283 11.593 6.5625H8.40547C8.61181 5.9972 8.8735 5.45368 9.18672 4.93984C9.42724 4.54784 9.69923 4.17605 10 3.82812ZM13.9633 8.4375H16.3711C16.6242 9.46379 16.6242 10.5362 16.3711 11.5625H13.9648C14.0951 10.5249 14.0951 9.4751 13.9648 8.4375H13.9633ZM15.5859 6.5625H13.5711C13.2896 5.61748 12.8823 4.71461 12.3602 3.87812C13.6993 4.39799 14.8324 5.34043 15.5875 6.5625H15.5859ZM7.63985 3.87812C7.11773 4.71461 6.71043 5.61748 6.42891 6.5625H4.4125C5.16761 5.34043 6.30068 4.39799 7.63985 3.87812ZM4.4125 13.4375H6.42891C6.71043 14.3825 7.11773 15.2854 7.63985 16.1219C6.30068 15.602 5.16761 14.6596 4.4125 13.4375ZM12.3602 16.1219C12.8823 15.2854 13.2896 14.3825 13.5711 13.4375H15.5875C14.8324 14.6596 13.6993 15.602 12.3602 16.1219Z"/>
+        </svg>
+                <span>Norge</span>
+        <svg class="arrow-icon w-4 h-4 group-open:rotate-180"
+             viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+        </svg>
+            </summary>
+
+            <div
+                class="absolute bottom-full right-0 mb-2 min-w-48 bg-charcoal-80 rounded-lg overflow-hidden shadow-lg max-h-[13.5rem] overflow-y-auto z-20">
+                    <a href="/no/country-pages/hr/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Croatia
+                    </a>
+                    <a href="/no/country-pages/cz/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Czech
+                    </a>
+                    <a href="https://www.saferoad.com/dk"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Denmark
+                    </a>
+                    <a href="/no/country-pages/ee/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Estonia
+                    </a>
+                    <a href="/no/country-pages/fi/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Finland
+                    </a>
+                    <a href="/no/country-pages/de/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Germany
+                    </a>
+                    <a href="https://www.saferoad.com"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Global
+                    </a>
+                    <a href="/no/country-pages/it/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Italy
+                    </a>
+                    <a href="/no/country-pages/lv/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Latvia
+                    </a>
+                    <a href="/no/country-pages/lt/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Lithuania
+                    </a>
+                    <a href="/no/country-pages/nl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Netherlands
+                    </a>
+                    <a href="https://www.saferoad.com/no"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Norway
+                    </a>
+                    <a href="/no/country-pages/pl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Poland
+                    </a>
+                    <a href="/no/country-pages/ro/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Romania
+                    </a>
+                    <a href="https://www.saferoad.com/se"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Sweden
+                    </a>
+                    <a href="/no/country-pages/uk/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        UK
+                    </a>
+            </div>
+        </details>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="mobile-menu-page-l1-1"
+                         class="mobile-menu-page absolute inset-0 hidden flex-col overflow-y-auto bg-charcoal-100">
+                        <div class="flex flex-col min-h-full">
+                            <div class="px-6 pt-5 pb-2">
+                                <button type="button"
+                                        class="inline-flex items-center gap-3 text-mini underline underline-offset-2"
+                                        onclick="goBackMobileMenuPage()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="19" viewBox="0 0 16 19"
+                                         fill="none">
+                                        <path
+                                            d="M7.90234 18.8197L9.78471 16.9373L3.76404 10.9167L15.8087 10.9134L15.8094 7.90245L3.76446 7.90542L9.78843 1.88144L7.90699 6.94465e-06L0.000649503 7.90635L-9.32269e-05 10.9173L7.90234 18.8197Z"
+                                            fill="#FEFEF4"/>
+                                    </svg>
+                                    <span>Back</span>
+                                </button>
+                            </div>
+
+                            <div class="px-6 pb-4 pt-[2.38rem]">
+
+                                    <a href="/no/tjenester/" target="_self"
+                                       class="relative block w-full text-medium leading-[2.5rem] underline underline-offset-8 decoration-1 pb-[12px]">
+                                        Tjenester
+                                        <span
+                                            class="absolute left-0 right-0 -bottom-2 border-b border-[#6F706E]"></span>
+                                    </a>
+                            </div>
+
+                            <nav class="flex-grow pb-6">
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">Se alle tjenester</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+                        <a href="/no/tjenester/" target="_self"
+                           class="relative flex items-center gap-3 pl-[60px] pr-[60px] py-[15px] text-[15px] leading-[17px] font-normal text-warm-white-100
+                      after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15">
+                                <path
+                                    d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 0L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                                    fill="#FEFEF4"/>
+                            </svg>
+                            Se alle tjenester
+                        </a>
+
+                <a href="/no/tjenester/marina-service/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Marina service
+                </a>
+                <a href="/no/tjenester/pulverlakkering/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Pulverlakkering
+                </a>
+                <a href="/no/tjenester/tjenester-og-utleie/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Tjenester og utleie
+                </a>
+                <a href="/no/tjenester/varmforsinking/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Varmforsinking
+                </a>
+                <a href="/no/tjenester/veimerking/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Veimerking
+                </a>
+                <a href="/no/tjenester/vannfresing-og-fresing/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Vannfresing og fresing
+                </a>
+                </div>
+            </details>
+                            </nav>
+
+                            <div class="mt-auto p-6 flex justify-end gap-3">
+        <details class="selector-dropdown group relative">
+            <summary
+                class="flex items-center gap-3 px-[18px] py-[6px] border border-[#6F706E] rounded-full cursor-pointer list-none text-mini leading-[1.75rem]">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="M10 1.5625C8.33122 1.5625 6.69992 2.05735 5.31238 2.98448C3.92484 3.9116 2.84338 5.22936 2.20477 6.77111C1.56616 8.31286 1.39907 10.0094 1.72463 11.6461C2.05019 13.2828 2.85379 14.7862 4.03379 15.9662C5.2138 17.1462 6.71721 17.9498 8.35393 18.2754C9.99064 18.6009 11.6871 18.4338 13.2289 17.7952C14.7706 17.1566 16.0884 16.0752 17.0155 14.6876C17.9427 13.3001 18.4375 11.6688 18.4375 10C18.435 7.763 17.5453 5.61833 15.9635 4.03653C14.3817 2.45473 12.237 1.56498 10 1.5625ZM10 16.1719C9.30921 15.3634 8.76962 14.4372 8.40703 13.4375H11.5961C11.3898 14.0028 11.1281 14.5463 10.8148 15.0602C10.5738 15.4522 10.3013 15.824 10 16.1719ZM7.93047 11.5625C7.77578 10.5266 7.77578 9.47342 7.93047 8.4375H12.0711C12.2258 9.47342 12.2258 10.5266 12.0711 11.5625H7.93047ZM3.4375 10C3.43748 9.47341 3.50123 8.94876 3.62735 8.4375H6.03516C5.90496 9.4751 5.90496 10.5249 6.03516 11.5625H3.62735C3.50123 11.0512 3.43748 10.5266 3.4375 10ZM10 3.82812C10.6908 4.63659 11.2304 5.56283 11.593 6.5625H8.40547C8.61181 5.9972 8.8735 5.45368 9.18672 4.93984C9.42724 4.54784 9.69923 4.17605 10 3.82812ZM13.9633 8.4375H16.3711C16.6242 9.46379 16.6242 10.5362 16.3711 11.5625H13.9648C14.0951 10.5249 14.0951 9.4751 13.9648 8.4375H13.9633ZM15.5859 6.5625H13.5711C13.2896 5.61748 12.8823 4.71461 12.3602 3.87812C13.6993 4.39799 14.8324 5.34043 15.5875 6.5625H15.5859ZM7.63985 3.87812C7.11773 4.71461 6.71043 5.61748 6.42891 6.5625H4.4125C5.16761 5.34043 6.30068 4.39799 7.63985 3.87812ZM4.4125 13.4375H6.42891C6.71043 14.3825 7.11773 15.2854 7.63985 16.1219C6.30068 15.602 5.16761 14.6596 4.4125 13.4375ZM12.3602 16.1219C12.8823 15.2854 13.2896 14.3825 13.5711 13.4375H15.5875C14.8324 14.6596 13.6993 15.602 12.3602 16.1219Z"/>
+        </svg>
+                <span>Norge</span>
+        <svg class="arrow-icon w-4 h-4 group-open:rotate-180"
+             viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+        </svg>
+            </summary>
+
+            <div
+                class="absolute bottom-full right-0 mb-2 min-w-48 bg-charcoal-80 rounded-lg overflow-hidden shadow-lg max-h-[13.5rem] overflow-y-auto z-20">
+                    <a href="/no/country-pages/hr/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Croatia
+                    </a>
+                    <a href="/no/country-pages/cz/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Czech
+                    </a>
+                    <a href="https://www.saferoad.com/dk"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Denmark
+                    </a>
+                    <a href="/no/country-pages/ee/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Estonia
+                    </a>
+                    <a href="/no/country-pages/fi/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Finland
+                    </a>
+                    <a href="/no/country-pages/de/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Germany
+                    </a>
+                    <a href="https://www.saferoad.com"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Global
+                    </a>
+                    <a href="/no/country-pages/it/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Italy
+                    </a>
+                    <a href="/no/country-pages/lv/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Latvia
+                    </a>
+                    <a href="/no/country-pages/lt/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Lithuania
+                    </a>
+                    <a href="/no/country-pages/nl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Netherlands
+                    </a>
+                    <a href="https://www.saferoad.com/no"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Norway
+                    </a>
+                    <a href="/no/country-pages/pl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Poland
+                    </a>
+                    <a href="/no/country-pages/ro/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Romania
+                    </a>
+                    <a href="https://www.saferoad.com/se"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Sweden
+                    </a>
+                    <a href="/no/country-pages/uk/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        UK
+                    </a>
+            </div>
+        </details>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="mobile-menu-page-l1-2"
+                         class="mobile-menu-page absolute inset-0 hidden flex-col overflow-y-auto bg-charcoal-100">
+                        <div class="flex flex-col min-h-full">
+                            <div class="px-6 pt-5 pb-2">
+                                <button type="button"
+                                        class="inline-flex items-center gap-3 text-mini underline underline-offset-2"
+                                        onclick="goBackMobileMenuPage()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="19" viewBox="0 0 16 19"
+                                         fill="none">
+                                        <path
+                                            d="M7.90234 18.8197L9.78471 16.9373L3.76404 10.9167L15.8087 10.9134L15.8094 7.90245L3.76446 7.90542L9.78843 1.88144L7.90699 6.94465e-06L0.000649503 7.90635L-9.32269e-05 10.9173L7.90234 18.8197Z"
+                                            fill="#FEFEF4"/>
+                                    </svg>
+                                    <span>Back</span>
+                                </button>
+                            </div>
+
+                            <div class="px-6 pb-4 pt-[2.38rem]">
+
+                                    <h2 class="relative text-medium leading-[2.5rem] underline underline-offset-8 decoration-1 pb-[12px]">
+                                        Innsikt
+                                        <span
+                                            class="absolute left-0 right-0 -bottom-2 border-b border-[#6F706E]"></span>
+                                    </h2>
+                            </div>
+
+                            <nav class="flex-grow pb-6">
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">Hvem vi er</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+
+                <a href="/no/om-oss/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Om oss
+                </a>
+                <a href="/no/om-oss/eiere-og-ledelse/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Eiere og ledelse
+                </a>
+                <a href="/no/var-reise/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    V&#xE5;r reise
+                </a>
+                <a href="https://www.saferoad.com/open-positions/?page=1" target="_blank"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Karriere
+                </a>
+                </div>
+            </details>
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">Aktuelt</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+
+                <a href="/no/nyheter/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Nyheter
+                </a>
+                <a href="/no/innsikt/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Artikler
+                </a>
+                <a href="/no/om-oss/standarder-og-rapporter/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Standarder og rapporter
+                </a>
+                </div>
+            </details>
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">B&#xE6;rekraft</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+
+                <a href="/no/barekraft/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Slik jobber vi
+                </a>
+                <a href="/no/barekraft/klima/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Klima
+                </a>
+                <a href="/no/barekraft/mennesker/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Mennesker
+                </a>
+                <a href="/no/barekraft/virksomhet/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Virksomhet
+                </a>
+                <a href="/no/barekraft/mennesker/helse-og-sikkerhet/" target="_self"
+                   class="relative flex items-center gap-3 pl-[60px] pr-6 py-[15px] text-[15px] leading-[17px] font-normal
+                          after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                        <path
+                            d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 2.60547e-07L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                            fill="#FEFEF4"/>
+                    </svg>
+                    Helse og sikkerhet
+                </a>
+                </div>
+            </details>
+                            </nav>
+
+                            <div class="mt-auto p-6 flex justify-end gap-3">
+        <details class="selector-dropdown group relative">
+            <summary
+                class="flex items-center gap-3 px-[18px] py-[6px] border border-[#6F706E] rounded-full cursor-pointer list-none text-mini leading-[1.75rem]">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="M10 1.5625C8.33122 1.5625 6.69992 2.05735 5.31238 2.98448C3.92484 3.9116 2.84338 5.22936 2.20477 6.77111C1.56616 8.31286 1.39907 10.0094 1.72463 11.6461C2.05019 13.2828 2.85379 14.7862 4.03379 15.9662C5.2138 17.1462 6.71721 17.9498 8.35393 18.2754C9.99064 18.6009 11.6871 18.4338 13.2289 17.7952C14.7706 17.1566 16.0884 16.0752 17.0155 14.6876C17.9427 13.3001 18.4375 11.6688 18.4375 10C18.435 7.763 17.5453 5.61833 15.9635 4.03653C14.3817 2.45473 12.237 1.56498 10 1.5625ZM10 16.1719C9.30921 15.3634 8.76962 14.4372 8.40703 13.4375H11.5961C11.3898 14.0028 11.1281 14.5463 10.8148 15.0602C10.5738 15.4522 10.3013 15.824 10 16.1719ZM7.93047 11.5625C7.77578 10.5266 7.77578 9.47342 7.93047 8.4375H12.0711C12.2258 9.47342 12.2258 10.5266 12.0711 11.5625H7.93047ZM3.4375 10C3.43748 9.47341 3.50123 8.94876 3.62735 8.4375H6.03516C5.90496 9.4751 5.90496 10.5249 6.03516 11.5625H3.62735C3.50123 11.0512 3.43748 10.5266 3.4375 10ZM10 3.82812C10.6908 4.63659 11.2304 5.56283 11.593 6.5625H8.40547C8.61181 5.9972 8.8735 5.45368 9.18672 4.93984C9.42724 4.54784 9.69923 4.17605 10 3.82812ZM13.9633 8.4375H16.3711C16.6242 9.46379 16.6242 10.5362 16.3711 11.5625H13.9648C14.0951 10.5249 14.0951 9.4751 13.9648 8.4375H13.9633ZM15.5859 6.5625H13.5711C13.2896 5.61748 12.8823 4.71461 12.3602 3.87812C13.6993 4.39799 14.8324 5.34043 15.5875 6.5625H15.5859ZM7.63985 3.87812C7.11773 4.71461 6.71043 5.61748 6.42891 6.5625H4.4125C5.16761 5.34043 6.30068 4.39799 7.63985 3.87812ZM4.4125 13.4375H6.42891C6.71043 14.3825 7.11773 15.2854 7.63985 16.1219C6.30068 15.602 5.16761 14.6596 4.4125 13.4375ZM12.3602 16.1219C12.8823 15.2854 13.2896 14.3825 13.5711 13.4375H15.5875C14.8324 14.6596 13.6993 15.602 12.3602 16.1219Z"/>
+        </svg>
+                <span>Norge</span>
+        <svg class="arrow-icon w-4 h-4 group-open:rotate-180"
+             viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+        </svg>
+            </summary>
+
+            <div
+                class="absolute bottom-full right-0 mb-2 min-w-48 bg-charcoal-80 rounded-lg overflow-hidden shadow-lg max-h-[13.5rem] overflow-y-auto z-20">
+                    <a href="/no/country-pages/hr/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Croatia
+                    </a>
+                    <a href="/no/country-pages/cz/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Czech
+                    </a>
+                    <a href="https://www.saferoad.com/dk"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Denmark
+                    </a>
+                    <a href="/no/country-pages/ee/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Estonia
+                    </a>
+                    <a href="/no/country-pages/fi/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Finland
+                    </a>
+                    <a href="/no/country-pages/de/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Germany
+                    </a>
+                    <a href="https://www.saferoad.com"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Global
+                    </a>
+                    <a href="/no/country-pages/it/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Italy
+                    </a>
+                    <a href="/no/country-pages/lv/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Latvia
+                    </a>
+                    <a href="/no/country-pages/lt/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Lithuania
+                    </a>
+                    <a href="/no/country-pages/nl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Netherlands
+                    </a>
+                    <a href="https://www.saferoad.com/no"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Norway
+                    </a>
+                    <a href="/no/country-pages/pl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Poland
+                    </a>
+                    <a href="/no/country-pages/ro/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Romania
+                    </a>
+                    <a href="https://www.saferoad.com/se"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Sweden
+                    </a>
+                    <a href="/no/country-pages/uk/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        UK
+                    </a>
+            </div>
+        </details>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="mobile-menu-page-l1-3"
+                         class="mobile-menu-page absolute inset-0 hidden flex-col overflow-y-auto bg-charcoal-100">
+                        <div class="flex flex-col min-h-full">
+                            <div class="px-6 pt-5 pb-2">
+                                <button type="button"
+                                        class="inline-flex items-center gap-3 text-mini underline underline-offset-2"
+                                        onclick="goBackMobileMenuPage()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="19" viewBox="0 0 16 19"
+                                         fill="none">
+                                        <path
+                                            d="M7.90234 18.8197L9.78471 16.9373L3.76404 10.9167L15.8087 10.9134L15.8094 7.90245L3.76446 7.90542L9.78843 1.88144L7.90699 6.94465e-06L0.000649503 7.90635L-9.32269e-05 10.9173L7.90234 18.8197Z"
+                                            fill="#FEFEF4"/>
+                                    </svg>
+                                    <span>Back</span>
+                                </button>
+                            </div>
+
+                            <div class="px-6 pb-4 pt-[2.38rem]">
+
+                                    <a href="/no/kontakt-oss/" target="_self"
+                                       class="relative block w-full text-medium leading-[2.5rem] underline underline-offset-8 decoration-1 pb-[12px]">
+                                        Kontakt oss
+                                        <span
+                                            class="absolute left-0 right-0 -bottom-2 border-b border-[#6F706E]"></span>
+                                    </a>
+                            </div>
+
+                            <nav class="flex-grow pb-6">
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">Finn kontaktperson</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+                        <a href="/no/kontakt-oss/" target="_self"
+                           class="relative flex items-center gap-3 pl-[60px] pr-[60px] py-[15px] text-[15px] leading-[17px] font-normal text-warm-white-100
+                      after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15">
+                                <path
+                                    d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 0L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                                    fill="#FEFEF4"/>
+                            </svg>
+                            Kontakt oss
+                        </a>
+
+                </div>
+            </details>
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">Send oss en melding</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+                        <a href="/no/kontakt-oss/kontaktskjema/" target="_self"
+                           class="relative flex items-center gap-3 pl-[60px] pr-[60px] py-[15px] text-[15px] leading-[17px] font-normal text-warm-white-100
+                      after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15">
+                                <path
+                                    d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 0L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                                    fill="#FEFEF4"/>
+                            </svg>
+                            Kontaktskjema
+                        </a>
+
+                </div>
+            </details>
+            <details class="group/l2">
+                <summary
+                    class="relative flex justify-between items-center px-[44px] py-4 text-mini font-medium list-none cursor-pointer
+               after:content-[''] after:absolute after:bottom-0 after:left-[44px] after:right-[44px] after:border-b after:border-[#6F706E]">
+                    <span class="flex-grow">V&#xE5;re selskaper</span>
+
+                    <svg class="arrow-icon w-4 h-4 shrink-0 transition-transform group-open/l2:rotate-180"
+                         viewBox="0 0 17 17" fill="none">
+                        <path class="fill-warm-white-100"
+                              d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+                    </svg>
+                </summary>
+
+                <div class="pb-2">
+                        <a href="/no/kontakt-oss/vare-selskaper-i-norge/" target="_self"
+                           class="relative flex items-center gap-3 pl-[60px] pr-[60px] py-[15px] text-[15px] leading-[17px] font-normal text-warm-white-100
+                      after:content-[''] after:absolute after:bottom-0 after:left-[60px] after:right-[60px] after:border-b after:border-[#6F706E]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15">
+                                <path
+                                    d="M7.5 15L5.99968 13.4997L10.7984 8.70099L10.7963 8.69835L10.7957 6.29854L10.7981 6.30091L5.99672 1.49958L7.49629 0L13.7979 6.30165L13.7985 8.70146L7.5 15Z"
+                                    fill="#FEFEF4"/>
+                            </svg>
+                            V&#xE5;re selskaper i Norge
+                        </a>
+
+                </div>
+            </details>
+                            </nav>
+
+                            <div class="mt-auto p-6 flex justify-end gap-3">
+        <details class="selector-dropdown group relative">
+            <summary
+                class="flex items-center gap-3 px-[18px] py-[6px] border border-[#6F706E] rounded-full cursor-pointer list-none text-mini leading-[1.75rem]">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="M10 1.5625C8.33122 1.5625 6.69992 2.05735 5.31238 2.98448C3.92484 3.9116 2.84338 5.22936 2.20477 6.77111C1.56616 8.31286 1.39907 10.0094 1.72463 11.6461C2.05019 13.2828 2.85379 14.7862 4.03379 15.9662C5.2138 17.1462 6.71721 17.9498 8.35393 18.2754C9.99064 18.6009 11.6871 18.4338 13.2289 17.7952C14.7706 17.1566 16.0884 16.0752 17.0155 14.6876C17.9427 13.3001 18.4375 11.6688 18.4375 10C18.435 7.763 17.5453 5.61833 15.9635 4.03653C14.3817 2.45473 12.237 1.56498 10 1.5625ZM10 16.1719C9.30921 15.3634 8.76962 14.4372 8.40703 13.4375H11.5961C11.3898 14.0028 11.1281 14.5463 10.8148 15.0602C10.5738 15.4522 10.3013 15.824 10 16.1719ZM7.93047 11.5625C7.77578 10.5266 7.77578 9.47342 7.93047 8.4375H12.0711C12.2258 9.47342 12.2258 10.5266 12.0711 11.5625H7.93047ZM3.4375 10C3.43748 9.47341 3.50123 8.94876 3.62735 8.4375H6.03516C5.90496 9.4751 5.90496 10.5249 6.03516 11.5625H3.62735C3.50123 11.0512 3.43748 10.5266 3.4375 10ZM10 3.82812C10.6908 4.63659 11.2304 5.56283 11.593 6.5625H8.40547C8.61181 5.9972 8.8735 5.45368 9.18672 4.93984C9.42724 4.54784 9.69923 4.17605 10 3.82812ZM13.9633 8.4375H16.3711C16.6242 9.46379 16.6242 10.5362 16.3711 11.5625H13.9648C14.0951 10.5249 14.0951 9.4751 13.9648 8.4375H13.9633ZM15.5859 6.5625H13.5711C13.2896 5.61748 12.8823 4.71461 12.3602 3.87812C13.6993 4.39799 14.8324 5.34043 15.5875 6.5625H15.5859ZM7.63985 3.87812C7.11773 4.71461 6.71043 5.61748 6.42891 6.5625H4.4125C5.16761 5.34043 6.30068 4.39799 7.63985 3.87812ZM4.4125 13.4375H6.42891C6.71043 14.3825 7.11773 15.2854 7.63985 16.1219C6.30068 15.602 5.16761 14.6596 4.4125 13.4375ZM12.3602 16.1219C12.8823 15.2854 13.2896 14.3825 13.5711 13.4375H15.5875C14.8324 14.6596 13.6993 15.602 12.3602 16.1219Z"/>
+        </svg>
+                <span>Norge</span>
+        <svg class="arrow-icon w-4 h-4 group-open:rotate-180"
+             viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="fill-warm-white-100"
+                  d="m17 8.502-1.698-1.698-5.43 5.43-.003-.002H7.153l.003.002-5.434-5.433L.025 8.498l7.132 7.131h2.715L17 8.503Z"/>
+        </svg>
+            </summary>
+
+            <div
+                class="absolute bottom-full right-0 mb-2 min-w-48 bg-charcoal-80 rounded-lg overflow-hidden shadow-lg max-h-[13.5rem] overflow-y-auto z-20">
+                    <a href="/no/country-pages/hr/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Croatia
+                    </a>
+                    <a href="/no/country-pages/cz/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Czech
+                    </a>
+                    <a href="https://www.saferoad.com/dk"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Denmark
+                    </a>
+                    <a href="/no/country-pages/ee/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Estonia
+                    </a>
+                    <a href="/no/country-pages/fi/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Finland
+                    </a>
+                    <a href="/no/country-pages/de/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Germany
+                    </a>
+                    <a href="https://www.saferoad.com"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Global
+                    </a>
+                    <a href="/no/country-pages/it/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Italy
+                    </a>
+                    <a href="/no/country-pages/lv/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Latvia
+                    </a>
+                    <a href="/no/country-pages/lt/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Lithuania
+                    </a>
+                    <a href="/no/country-pages/nl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Netherlands
+                    </a>
+                    <a href="https://www.saferoad.com/no"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Norway
+                    </a>
+                    <a href="/no/country-pages/pl/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Poland
+                    </a>
+                    <a href="/no/country-pages/ro/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Romania
+                    </a>
+                    <a href="https://www.saferoad.com/se"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        Sweden
+                    </a>
+                    <a href="/no/country-pages/uk/"
+                       class="block px-4 py-3 hover:bg-charcoal-60 text-mini ">
+                        UK
+                    </a>
+            </div>
+        </details>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+    </div>
+</dialog>
+
+
+<style>
+    #mobile-menu-dialog::backdrop {
+        background: transparent;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+</style>
+
+<script>
+    let mobileMenuPageHistory = ['mobile-menu-page-root'];
+
+    function showMobileMenuPage(pageId) {
+        document.querySelectorAll('.mobile-menu-page').forEach(page => {
+            page.classList.add('hidden');
+            page.classList.remove('flex');
+        });
+
+        const activePage = document.getElementById(pageId);
+        if (activePage) {
+            activePage.classList.remove('hidden');
+            activePage.classList.add('flex');
+            activePage.scrollTop = 0;
+        }
+    }
+
+    function openMobileMenuPage(pageId) {
+        mobileMenuPageHistory.push(pageId);
+        showMobileMenuPage(pageId);
+    }
+
+    function goBackMobileMenuPage() {
+        if (mobileMenuPageHistory.length > 1) {
+            mobileMenuPageHistory.pop();
+        }
+
+        const previousPageId = mobileMenuPageHistory[mobileMenuPageHistory.length - 1] || 'mobile-menu-page-root';
+        showMobileMenuPage(previousPageId);
+    }
+
+    function resetMobileMenuPages() {
+        mobileMenuPageHistory = ['mobile-menu-page-root'];
+        showMobileMenuPage('mobile-menu-page-root');
+
+        document.querySelectorAll('#mobile-menu-dialog details[open]').forEach(details => {
+            details.open = false;
+        });
+    }
+
+    function openMobileMenu() {
+        const dialog = document.getElementById('mobile-menu-dialog');
+        const toggleButton = document.getElementById('mobile-menu-toggle');
+
+        resetMobileMenuPages();
+        dialog.showModal();
+        toggleButton.setAttribute('aria-expanded', 'true');
+
+        dialog.querySelector('button[onclick="closeMobileMenu()"]')?.focus();
+
+        if (typeof setNavMenuOpen === 'function') {
+            setNavMenuOpen(true);
+        }
+    }
+
+    function closeMobileMenu() {
+        const dialog = document.getElementById('mobile-menu-dialog');
+        dialog.close();
+    }
+
+    function toggleMobileMenu() {
+        const dialog = document.getElementById('mobile-menu-dialog');
+        if (dialog.open) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
+        }
+    }
+
+    function openSearchFromMobileMenu() {
+        closeMobileMenu();
+        setTimeout(() => {
+            if (typeof openSearchDialog === 'function') {
+                openSearchDialog();
+            }
+        }, 50);
+    }
+
+    document.getElementById('mobile-menu-dialog')?.addEventListener('close', () => {
+        const toggleButton = document.getElementById('mobile-menu-toggle');
+        toggleButton.setAttribute('aria-expanded', 'false');
+
+        resetMobileMenuPages();
+
+        if (typeof setNavMenuOpen === 'function') {
+            setNavMenuOpen(false);
+        }
+    });
+
+    document.getElementById('mobile-menu-dialog')?.addEventListener('click', (event) => {
+        if (event.target === event.currentTarget) {
+            closeMobileMenu();
+        }
+    });
+
+    document.querySelectorAll('.selector-dropdown').forEach(details => {
+        details.addEventListener('toggle', () => {
+            if (details.open) {
+                document.querySelectorAll('.selector-dropdown').forEach(other => {
+                    if (other !== details) other.open = false;
+                });
+            }
+        });
+    });
+</script>
+        </div>
+    </div>
+</header>
+
+    <script>
+        (function () {
+            const header = document.getElementById('main-header');
+            let isScrolled = false;
+            let isMenuOpen = false;
+            let isSearchOpen = false;
+
+            function updateNavSolid() {
+                const shouldBeSolid = isScrolled || isMenuOpen || isSearchOpen;
+                header.setAttribute('data-nav-solid', shouldBeSolid ? 'true' : 'false');
+            }
+
+            // Scroll detection
+            function handleScroll() {
+                isScrolled = window.scrollY > 0;
+                updateNavSolid();
+            }
+
+            // Expose functions for menu/search to call
+            window.setNavMenuOpen = function (open) {
+                isMenuOpen = open;
+                updateNavSolid();
+            };
+
+            window.setNavSearchOpen = function (open) {
+                isSearchOpen = open;
+                updateNavSolid();
+            };
+
+            // Initialize
+            window.addEventListener('scroll', handleScroll, {passive: true});
+            handleScroll(); // Check initial scroll position
+        })();
+    </script>
+
+
+
+    <!-- Content -->
+    <main role="main" id="app"
+          class="w-full md:justify-center flex ">
+        <div class="w-full">
+            
+
+<div class="w-full flex flex-col justify-center">
+    
+<div class="grid grid-cols-12 w-full">
+    
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+
+<div class="w-full overflow-hidden flex justify-center">
+        <div
+            class=" max-h-[55vh] h-[440px] md:h-[562px] relative w-screen lg:max-h-[720px] lg:h-[720px] flex justify-center">
+        <picture class="absolute overflow-hidden w-full h-full">
+            <source media="(max-width: 640px)"
+                    srcset="/media/v3nbxgay/video-thumbnail.png?width=960&amp;height=480&amp;v=1dc5de5444f8bb0&amp;format=webp&amp;quality=90"/>
+            <source media="(max-width: 1024px)"
+                    srcset="/media/v3nbxgay/video-thumbnail.png?width=960&amp;height=480&amp;v=1dc5de5444f8bb0&amp;format=webp&amp;quality=90"/>
+            <img class="object-cover w-full h-full"
+                 alt=""
+                 src="/media/v3nbxgay/video-thumbnail.png?width=1440&amp;height=720&amp;v=1dc5de5444f8bb0&amp;format=webp&amp;quality=90"/>
+        </picture>
+                    <div class="absolute overflow-hidden top-0 w-full h-full">
+                        <div class="relative pb-[56.25%] h-[0] left-[-55%] top-[-50%] md:left-0 md:top-0">
+                            <iframe
+                                title="Banner background video"
+                                id="background-video-7febfe60-1f3a-49f4-a9e3-655af8ee239b"
+                                class="z-0 lg:w-full lg:h-full absolute"
+                                src="https://player.vimeo.com/video/1140320015?&amp;background=1"
+                                frameborder="0"
+                                height="720"
+                                width="1280"
+                                allow="autoplay;">
+                            </iframe>
+                        </div>
+                    </div>
+                    <div class="w-screen absolute z-20 bottom-0 flex justify-end items-end">
+                        <div class="flex items-end" id="videoPlayButton-7febfe60-1f3a-49f4-a9e3-655af8ee239b"></div>
+                    </div>
+                <div class="absolute opacity-60 inset-0 bg-[#263B2A] z-10"></div>
+                <div class="z-30 absolute flex flex-col w-full max-w-screen-wide px-6 py-16 lg:p-[100px] self-center">
+                    <div class="flex flex-col gap-11 md:gap-16 w-full md:max-w-[80%] lg:min-w-[900px] lg:max-w-[920px]">
+        <h1 class="text-large lg:text-x-large xl:text-huge [&_u]:decoration-yellow-60 [&_u]:decoration-[3px] xl:[&_u]:decoration-[6px]  text-warm-white-100">
+            Velkommen til v&#xE5;re nye felles nettsider for Saferoad i Norge
+        </h1>
+
+                    </div>
+                </div>
+        </div>
+
+</div>
+
+
+    <script type="module">
+        import {renderVideoPlayButton} from "/build/js/index3.js"
+
+        renderVideoPlayButton("7febfe60-1f3a-49f4-a9e3-655af8ee239b")
+    </script>
+
+
+        </div>
+    </div>
+
+</div>
+
+    
+<div class="grid grid-cols-12 w-full">
+    
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+
+<div class="w-full">
+    <div
+        class="mx-auto my-[4rem] max-w-screen-narrow px-6 lg:px-[50px] pt-8 pb-[67px] md:pb-10 md:pt-12 bg-yellow-60">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_350px] gap-6 lg:gap-[235px] items-stretch">
+
+            <div class="flex flex-col justify-between order-2 md:order-1 mx-auto md:mx-0">
+                <div class="text-charcoal-100 flex flex-col gap-6">
+                        <h2 class="text-medium md:text-large">
+                            Nettsiden du er p&#xE5; n&#xE5; er under utvikling
+                        </h2>
+
+                        <p class="text-mini leading-7">
+                            Vi bygger for tiden en ny felles plattform for Saferoads norske selskaper. I mellomtiden kan innholdet p&#xE5; denne siden v&#xE6;re begrenset. Hvis du vil bruke Saferoad Traffics tidligere nettside, finner du den her:
+                        </p>
+                </div>
+
+                    <div class="mt-10">
+                        <a href="https://www.saferoad-traffic.no/" target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-grid grid-cols-[1fr_auto] gap-3 items-center px-[18px] py-2.5 rounded-full bg-charcoal-100 text-warm-white-100 max-w-[360px]">
+                            <div class="text-mini">
+                                Saferoad Traffic Norge
+                            </div>
+
+                            <svg width="18" height="21" viewBox="0 0 21 24"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 aria-hidden="true" focusable="false">
+                                <path
+                                    d="M10.084 0L7.68348 2.40051L15.3614 10.0784L0.00134166 10.0826L0.000392682 13.9223L15.3609 13.9185L7.67873 21.6007L10.0781 24L20.1607 13.9174L20.1616 10.0777L10.084 0Z"
+                                    fill="currentColor"/>
+                            </svg>
+                        </a>
+                    </div>
+            </div>
+
+            <div class="flex order-1 md:order-2 justify-center md:justify-end w-full">
+                    <div class="w-full h-[310px] overflow-hidden
+                                [clip-path:polygon(100px_0,130%_0,100%_100%,0_100%,0_130px)]
+                                md:w-[300px] md:h-[300px] md:max-w-none
+                                md:[clip-path:polygon(130px_0,100%_0,100%_100%,0_100%,0_130px)]
+                                lg:w-[350px] lg:h-[350px]">
+                        <img src="/media/knrklafa/oversiktsbilde4.jpg?cc=0,0.24985350131848813,0,0.0000732493407559332&amp;width=1440&amp;height=720&amp;v=1dccb1626719810&amp;format=webp&amp;quality=90"
+                             alt="Nettsiden du er p&#xE5; n&#xE5; er under utvikling" class="w-full h-full object-cover"/>
+                    </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+<div
+    class="w-full max-w-screen-wide mx-auto  text-charcoal-100">
+    <div class="w-full screen-standard-padded flex flex-col py-7 md:py-16 gap-4 md:gap-12">
+            <h2 class="text-medium md:text-huge hyphens-auto">
+                For every life. On every journey.
+            </h2>
+        <p class="text-small md:text-big">
+            Saferoad i Norge samarbeider tett med kunder og partnere for &#xE5; m&#xF8;te morgendagens behov innen trafikksikkerhet og infrastruktur. Med solide produkter, h&#xF8;y fagkompetanse og lang erfaring gj&#xF8;r vi veiene tryggere og infrastrukturen bedre.
+        </p>
+    </div>
+</div>
+
+        </div>
+    </div>
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+
+
+<div class="w-full ">
+
+    <div class="mx-auto max-w-screen-wide bg-warm-white-100 hover:bg-yellow-20 has-[[open]]:bg-yellow-20 border-y-[1px] border-charcoal-100/30">
+        <details open ontoggle="if (!this.open) this.open = true" class="w-full screen-standard-padded flex flex-col [&_.icon]:rotate-0 [&_.icon]:open:-rotate-180 lg:py-[4.5rem] py-8">
+            <summary onclick="return false;" tabindex="-1" class="w-full flex justify-between cursor-default">
+
+                <div class="flex flex-col justify-center h-full">
+                    <h3 class="text-nano md:text-mini uppercase tracking-[0.125rem] text-charcoal-100/70">
+                        Se hva vi tilbyr
+                    </h3>
+                    <h2 class="text-regular md:text-huge text-charcoal-100">
+                        Produkter og tjenester
+                    </h2>
+                </div>
+
+
+            </summary>
+
+            <div class="text-mini md:text-medium text-charcoal-100 mt-10 md:mt-3">
+                <p>Se v&#xE5;re produkter og tjenester</p>
+            </div>
+
+            <div class="pt-[2.25rem]">
+
+
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch">
+                            <a href="/no/produkter/" class="grid grid-cols-[1fr_auto] gap-3 items-end justify-between p-4 h-[9rem] bg-yellow-80 hover:bg-yellow-100">
+
+                                <div class="text-regular md:text-medium text-charcoal-100 line-clamp-2 min-w-0">
+                                    Se alle produkter
+                                </div>
+
+                                <svg width="21" height="24" viewBox="0 0 21 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.084 0L7.68348 2.40051L15.3614 10.0784L0.00134166 10.0826L0.000392682 13.9223L15.3609 13.9185L7.67873 21.6007L10.0781 24L20.1607 13.9174L20.1616 10.0777L10.084 0Z" fill="#222426"/>
+                                </svg>
+                            </a>
+                            <a href="/no/tjenester/" target="_blank" class="grid grid-cols-[1fr_auto] gap-3 items-end justify-between p-4 h-[9rem] bg-yellow-80 hover:bg-yellow-100">
+
+                                <div class="text-regular md:text-medium text-charcoal-100 line-clamp-2 min-w-0">
+                                    Se alle tjenester
+                                </div>
+
+                                <svg width="21" height="24" viewBox="0 0 21 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.084 0L7.68348 2.40051L15.3614 10.0784L0.00134166 10.0826L0.000392682 13.9223L15.3609 13.9185L7.67873 21.6007L10.0781 24L20.1607 13.9174L20.1616 10.0777L10.084 0Z" fill="#222426"/>
+                                </svg>
+                            </a>
+                            <a href="/no/kontakt-oss/vare-selskaper-i-norge/" class="grid grid-cols-[1fr_auto] gap-3 items-end justify-between p-4 h-[9rem] bg-yellow-80 hover:bg-yellow-100">
+
+                                <div class="text-regular md:text-medium text-charcoal-100 line-clamp-2 min-w-0">
+                                    V&#xE5;re selskaper i Norge
+                                </div>
+
+                                <svg width="21" height="24" viewBox="0 0 21 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.084 0L7.68348 2.40051L15.3614 10.0784L0.00134166 10.0826L0.000392682 13.9223L15.3609 13.9185L7.67873 21.6007L10.0781 24L20.1607 13.9174L20.1616 10.0777L10.084 0Z" fill="#222426"/>
+                                </svg>
+                            </a>
+                            <img src="/media/k1xcw24z/vikafjell-vertikalt.jpg?cc=0,0.3124835203468784,0,0.3125128175079835&amp;width=1440&amp;height=720&amp;v=1dc6db8031b40c0&amp;format=webp&amp;quality=90" alt="Produkter og tjenester" class="h-[9rem] w-full object-cover" />
+                    </div>
+            </div>
+        </details>
+    </div>
+</div>
+        </div>
+    </div>
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+<div class="flex justify-center w-full">
+    <article class="w-full">
+        
+<div class="grid grid-cols-12 gap-y-14 gap-x-8 max-w-[980px] mx-auto grid-with-gap">
+    
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+<div class="rich-text my-8 mx-0 screen-narrow-padded 2xl:mx-0">
+    
+</div>
+        </div>
+    </div>
+
+</div>
+
+    </article>
+</div>
+        </div>
+    </div>
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+
+<div class="w-full">
+    <div class="mx-auto max-w-screen-wide">
+        <a href="/no/nyheter/saferoads-lederskapsprogram-utvikling-av-neste-generasjons-ledere/" target="_self"
+           class="group md:h-img-md md:flex md:flex-row">
+
+            <div class="overflow-hidden h-[283px] w-full md:w-2/3 md:h-full">
+                <img class="object-cover group-hover:scale-105 duration-700 h-full w-full"
+                     src="/media/vconjwfw/img_3464.jpeg?width=960&amp;height=480&amp;v=1dd7e7220d95b30&amp;format=webp&amp;quality=90"/>
+            </div>
+
+            <div
+                class="bg-charcoal-100 px-6 py-5 md:py-[50px] text-left flex flex-col md:w-1/3 md:shrink-0 md:h-full md:justify-between">
+                <div class="text-warm-white-100">
+                        <div
+                            class="text-[1.625rem] font-normal leading-[2.75rem] md:text-large med:leading-[1.875rem] pb-2 md:pb-3">
+                            Utvikling av neste generasjons ledere
+                        </div>
+                    <div
+                        class="text-mini leading-[1.75rem] md:text-small med:leading-[1.75rem] md:font-normal">
+                        For tredje &#xE5;r p&#xE5; rad samler vi n&#xE5;v&#xE6;rende og kommende ledere i Saferoads lederskapsprogram. M&#xE5;let er tydelige forventninger til ledelse, en felles praksis og bedre samarbeid p&#xE5; tvers.
+                    </div>
+                </div>
+
+                <div class="flex flex-row justify-between items-center gap-4 mt-[43px] md:mt-0">
+                    <div class="text-warm-white-100 text-[1.625rem] leading-[2.75rem] font-normal md:text-large md:leading-10">
+                        Les mer
+                    </div>
+
+                    
+
+<div class="flex shrink-0 w-[30px] h-[30px] md:w-[38px] md:h-[38px] relative overflow-hidden items-end">
+    <div class="absolute w-[30px] h-[30px] md:w-[38px] md:h-[38px] hover:ease-out duration-500 right-0 group-hover:-right-16 flex justify-center">
+        <svg class="w-[30px] h-[30px] md:w-[38px] md:h-[38px]" viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg">
+            <path class="fill-white" d="M27.2817 0L21.8256 5.45616L39.2768 22.9074L4.36473 22.917L4.36257 31.6443L39.2757 31.6357L21.8148 49.0965L27.2683 54.55L50.1853 31.633L50.1874 22.9057L27.2817 0Z"/>
+        </svg>
+    </div>
+    <div class="absolute w-[30px] h-[30px] md:w-[38px] md:h-[38px] hover:ease-out duration-500 right-16 group-hover:right-0 flex justify-center">
+        <svg class="w-[30px] h-[30px] md:w-[38px] md:h-[38px]" viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg">
+            <path class="fill-white" d="M27.2817 0L21.8256 5.45616L39.2768 22.9074L4.36473 22.917L4.36257 31.6443L39.2757 31.6357L21.8148 49.0965L27.2683 54.55L50.1853 31.633L50.1874 22.9057L27.2817 0Z"/>
+        </svg>
+    </div>
+</div>
+
+                </div>
+            </div>
+
+        </a>
+    </div>
+</div>
+        </div>
+    </div>
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+<div class="flex justify-center w-full">
+    <article class="w-full">
+        
+<div class="grid grid-cols-12 gap-y-14 gap-x-8 max-w-[980px] mx-auto grid-with-gap">
+    
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+<div class="rich-text my-8 mx-0 screen-narrow-padded 2xl:mx-0">
+    
+</div>
+        </div>
+    </div>
+
+</div>
+
+    </article>
+</div>
+        </div>
+    </div>
+    <div class="col-span-12 md:col-span-12  xl:col-span-12 row-span-1">
+        <div class=" flex justify-center w-full">
+
+
+<div class="bg-yellow-20 w-full max-w-screen-wide py-10 md:py-[100px]">
+    <div class="screen-standard-padded">
+        
+
+
+
+<section class="w-full">
+    <div class="w-full mx-auto flex flex-col gap-14">
+        <header class="w-full text-medium md:text-big flex items-center justify-between text-charcoal-100">
+            <h2>Nyheter</h2>
+
+            <a href="/no/nyheter/" class="flex items-center gap-2.5 md:text-mini">
+        <span class="max-md:sr-only md:inline">
+          Se alle nyheter
+        </span>
+                <svg width="17" height="20" viewBox="0 0 17 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                        d="M8.40332 0L6.4029 2.00042L12.8012 8.39869L0.0011176 8.4022L0.000326926 11.6019L12.8007 11.5988L6.39894 18.0006L8.39838 20L16.8006 11.5978L16.8014 8.39805L8.40332 0Z"
+                        fill="currentColor"/>
+                </svg>
+            </a>
+        </header>
+
+        <div class="grid md:grid-cols-3 gap-10">
+                <article class="group">
+                    <a href="/no/nyheter/vinnar-av-arets-teamwork-idc/" class="flex flex-col h-full">
+                        <figure class="w-full max-w-screen-wide overflow-hidden">
+                            <img alt="Vinnar av &#xC5;rets teamwork IDC"
+                                 class="w-full min-h-[170px] md:min-w-56 md:h-56 object-cover group-hover:scale-105 duration-700"
+                                 src="/media/ftmfo4et/image-2026-10-22t121631679.jpg?width=480&amp;height=240&amp;format=webp&amp;quality=90&amp;v=1dd620edfc75630"
+                                 loading="lazy"/>
+                        </figure>
+
+                            <p class="text-nano mt-4">Bergsikring</p>
+
+                        <div class="text-small font-medium pb-1.5 line-clamp-3 mt-6 mb-[18px]">
+                            
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-blue-100 to-blue-100 bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Vinnar av &#xC5;rets teamwork IDC
+    </span>
+</span>
+
+                        </div>
+                    </a>
+                </article>
+                <article class="group">
+                    <a href="/no/nyheter/nominerte-til-arets-teamwork/" class="flex flex-col h-full">
+                        <figure class="w-full max-w-screen-wide overflow-hidden">
+                            <img alt="Nominerte til &#xC5;rets teamwork"
+                                 class="w-full min-h-[170px] md:min-w-56 md:h-56 object-cover group-hover:scale-105 duration-700"
+                                 src="/media/f5blezgd/01-bolt-i-ura.jpg?cc=-0.0025,0.32550335570469796,0.0025,0.003355704697986577&amp;width=480&amp;height=240&amp;format=webp&amp;quality=90&amp;v=1dd609176827b10"
+                                 loading="lazy"/>
+                        </figure>
+
+                            <p class="text-nano mt-4">Bergsikring</p>
+
+                        <div class="text-small font-medium pb-1.5 line-clamp-3 mt-6 mb-[18px]">
+                            
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-blue-100 to-blue-100 bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Nominerte til &#xC5;rets teamwork
+    </span>
+</span>
+
+                        </div>
+                    </a>
+                </article>
+                <article class="group">
+                    <a href="/no/nyheter/saferoad-utnevner-sara-sorlie-til-chief-people-communications-and-sustainability-officer/" class="flex flex-col h-full">
+                        <figure class="w-full max-w-screen-wide overflow-hidden">
+                            <img alt="Saferoad utnevner Sara S&#xF8;rlie til Chief People, Communications and Sustainability Officer"
+                                 class="w-full min-h-[170px] md:min-w-56 md:h-56 object-cover group-hover:scale-105 duration-700"
+                                 src="/media/tiriofph/1o9a1848.jpg?width=480&amp;height=240&amp;format=webp&amp;quality=90&amp;v=1dd3aa9938c1c60"
+                                 loading="lazy"/>
+                        </figure>
+
+
+                        <div class="text-small font-medium pb-1.5 line-clamp-3 mt-6 mb-[18px]">
+                            
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-blue-100 to-blue-100 bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Saferoad utnevner Sara S&#xF8;rlie til Chief People, Communications and Sustainability Officer
+    </span>
+</span>
+
+                        </div>
+                    </a>
+                </article>
+        </div>
+    </div>
+</section>
+
+    </div>
+</div>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="print:hidden">
+    <div class="w-full min-w-min bg-footer p-8 md:px-12 md:py-14 text-footer-text flex md:justify-center">
+        <div class="w-full md:max-w-[1440px]">
+            <div class="flex flex-col gap-2 md:flex-row md:gap-8 mb-4 md:flex-wrap md:mb-12">
+                            <a class="text-h3-mobile md:text-h3 md:leading-4 group" href="https://saferoad.com/brand" target="_blank">
+                                
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-skin to-skin bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Profilmanual
+    </span>
+</span>
+
+                            </a>
+                            <a class="text-h3-mobile md:text-h3 md:leading-4 group" href="/no/personvern/">
+                                
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-skin to-skin bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Personvern
+    </span>
+</span>
+
+                            </a>
+                            <a class="text-h3-mobile md:text-h3 md:leading-4 group" href="https://www.saferoad.com/open-positions/?page=1">
+                                
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-skin to-skin bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Ledige stillinger
+    </span>
+</span>
+
+                            </a>
+                            <a class="text-h3-mobile md:text-h3 md:leading-4 group" href="/no/om-oss/standarder-og-rapporter/">
+                                
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-skin to-skin bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Standarder og rapporter
+    </span>
+</span>
+
+                            </a>
+                            <a class="text-h3-mobile md:text-h3 md:leading-4 group" href="/no/kontakt-oss/">
+                                
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-skin to-skin bg-no-repeat bg-left-bottom bg-[length:0%_4px] group-hover:bg-[length:100%_4px] duration-700 pb-1.5">
+        Kontakt oss
+    </span>
+</span>
+
+                            </a>
+            </div>
+            <div class="flex flex-col md:flex-wrap gap-2 md:flex-row md:gap-6">
+                            <a class="text-paragraph-mobile-sm md:text-paragraph-sm md:leading-4 group" href="/no/kontakt-oss/vare-selskaper-i-norge/">
+                                
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-skin to-skin bg-no-repeat bg-left-bottom bg-[length:0%_2px] group-hover:bg-[length:100%_2px] duration-700 pb-1.5">
+        V&#xE5;re selskaper i Norge
+    </span>
+</span>
+
+                            </a>
+                            <a class="text-paragraph-mobile-sm md:text-paragraph-sm md:leading-4 group" href="https://report.whistleb.com/en/Saferoad" target="_blank">
+                                
+<span class="pb-1.5">
+    <span class="bg-gradient-to-r from-skin to-skin bg-no-repeat bg-left-bottom bg-[length:0%_2px] group-hover:bg-[length:100%_2px] duration-700 pb-1.5">
+        Varslingskanal
+    </span>
+</span>
+
+                            </a>
+            </div>
+            <div class="border-y border-safety-yellow-stripe py-4 my-6 md:py-6 md:my-10 flex flex-row justify-between gap-3 md:gap-12 w-full">
+                <div class="flex flex-row gap-4 md:gap-12 w-fit">
+                    <img alt="Logo" class="h-[70px] min-w-[70px] md:h-[76px] md:w-[76px] self-center"
+                         src="/media/4vwff0oz/saferoad_arrow_safetyyellow_rgb_01.png?width=365&amp;height=365&amp;format=webp&amp;quality=90&amp;v=1d9f5e9140fb8a0"/>
+
+                    <div class="flex flex-col gap-5 self-center text-paragraph-mobile-sm md:text-paragraph-sm w-fit">
+                        <div></div>
+                        <div class="flex flex-col md:flex-row md:gap-12">
+                                <div>
+                                            <div>Felles telefonnummer</div>
+                                            <div>for Norge</div>
+                                </div>
+                            <div>
+                                    <a href="tel:&#x2B;4748262200">&#x2B;47 48 26 22 00</a>
+                                    <br/>
+                            </div>
+                            <div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2 md:flex-row md:self-center">
+                            <a aria-label="LinkedIn Page" href="https://www.linkedin.com/company/saferoad-as/">
+                                <svg class="w-6 h-6 md:w-8 md:h-8 fill-footer-text" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M27.2691 27.2676H22.5239V19.84C22.5239 18.0693 22.4919 15.792 20.0562 15.792C17.5885 15.792 17.2116 17.7227 17.2116 19.7138V27.2676H12.47V11.9964H17.0178V14.0836H17.0836C17.7183 12.8836 19.2651 11.6178 21.5745 11.6178C26.3819 11.6178 27.2691 14.7787 27.2691 18.8924V27.2676ZM7.11862 9.91111C5.5932 9.91111 4.36291 8.67733 4.36291 7.15733C4.36291 5.63911 5.5932 4.40533 7.11862 4.40533C8.63515 4.40533 9.86899 5.63911 9.86899 7.15733C9.86899 8.67733 8.63515 9.91111 7.11862 9.91111ZM4.73982 27.2676H9.49208V11.9964H4.73982V27.2676ZM29.6319 0H2.35924C1.05784 0 0 1.03289 0 2.30756V29.6907C0 30.9653 1.05784 32 2.35924 32H29.6319C30.9368 32 32 30.9653 32 29.6907V2.30756C32 1.03289 30.9368 0 29.6319 0Z"/>
+                                </svg>
+                            </a>
+                </div>
+
+            </div>
+            <div class="text-paragraph-mobile-sm md:text-paragraph-sm">Copyright 2026 Saferoad</div>
+        </div>
+
+    </div>
+
+</footer>
+
+
+    <!-- Scripts -->
+    
+    <script defer src="https://unpkg.com/tabbable/dist/index.umd.js"></script>
+    <script defer src="https://unpkg.com/focus-trap/dist/focus-trap.umd.js"></script>
+    <script defer src="//geoip-js.com/js/apis/geoip2/v2.1/geoip2.js"></script>
+
+</div>
+
+    <!-- Google Tag Manager (noscript) -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZDDV3JG"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+<noscript>
+
+
+
+</body>
+</html>

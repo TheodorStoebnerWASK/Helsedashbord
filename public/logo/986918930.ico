@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><base href="https://www.kredittforeningen.no/"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>404 - side ikke funnet</title>
+	
+	
+	<link media="all" rel="stylesheet" type="text/css" href="css/all.css" />
+	<script type="text/javascript" src="//use.typekit.net/nqo5kob.js"></script>
+	<script type="text/javascript">try{Typekit.load();}catch(e){}</script>
+	<script type="text/javascript" src="js/main.js"></script>
+	<!--[if lt IE 9]><link rel="stylesheet" type="text/css" href="css/ie.css" media="all" /><![endif]-->
+        <!-- Webanalyse av Synlighet AS, http://www.synlighet.no/webanalyse/ - 092012  -->
+
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-36324966-1']);
+  _gaq.push (['_gat._anonymizeIp']);
+  _gaq.push(['_setAllowAnchor', true]);
+  _gaq.push(['_addOrganic', 'sesam', 'q']);
+  _gaq.push(['_addOrganic', 'abcsok', 'q']);
+  _gaq.push(['_addOrganic', 'online', 'q']);
+  _gaq.push(['_addOrganic', 'start', 'q']);
+  _gaq.push(['_addOrganic', 'gulesider', 'q']);
+  _gaq.push(['_addOrganic', '1881', 'Query']);
+  _gaq.push(['_addOrganic', '180.no', 'search_what']);
+  _gaq.push(['_addOrganic', 'nettkatalogen', 'search']);
+  _gaq.push(['_addOrganic', 'finnalle', '']);
+  _gaq.push(['_addOrganic', 'io', '']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'stats.g.doubleclick.net/dc.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<style type="text/css"></style>
+</head>
+<body>
+	<div id="wrapper" class="home-page">
+		<div id="header">
+			<div class="holder">
+				<div class="frame">
+					<strong class="logo"><a href="https://www.kredittforeningen.no/">KFS Kredittforeningen for Sparebanker</a></strong>
+					<ul id="nav">
+						<li id="forside"><a class="seksjon1" href="https://www.kredittforeningen.no/">Forside</a></li>
+						<!--<li id="soklan"><a class="seksjon1" href="https://www.kredittforeningen.no/sok-lan/">Søk lån</a></li>-->
+						<li id="samfunnsansvar"><a class="seksjon1" href="https://www.kredittforeningen.no/samfunnsansvar/">Samfunnsansvar</a></li>
+						<li id="investor"><a class="seksjon1" href="https://www.kredittforeningen.no/investor/">Investor</a></li>
+						<li id="utlan"><a class="seksjon1" href="https://www.kredittforeningen.no/utlan/">Utlån</a></li>
+						<li id="omoss"><a class="seksjon1" href="https://www.kredittforeningen.no/om-oss/">Om oss</a></li>
+						<li id="kontaktoss"><a class="seksjon1" href="https://www.kredittforeningen.no/kontakt-oss/">Kontakt oss</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div id="main">
+			<div class="heading-section">
+				<div class="holder">
+					<h1>404 - side ikke funnet</h1>
+				</div>
+			</div>
+			<div class="main-section">
+				<div id="sidebar">
+					<h2>Kontakt oss</h2>
+					<div class="sidebar-box">
+						<ul>
+							<li>
+								<a href="https://www.kredittforeningen.no/kontakt-oss/">
+									<img src="images/ico-04.gif" width="29" height="28" alt="" />
+									<em>Kontakt oss</em>
+								</a>
+							</li>
+							<li>
+								<span>
+									<img src="images/ico-05.gif" width="29" height="28" alt="" />
+									<em>55 33 27 00</em>
+								</span>
+							</li>
+							<li>
+								<a class="link" href="mailto:kfs@eiendomskreditt.no">kfs@eiendomskreditt.no</a>
+							</li>
+						</ul>
+					</div>
+					<div class="sidebar-box">
+						<ul>
+							<li>
+								<a href="https://www.kredittforeningen.no/arsrapporter-og-regnskap/">
+									<img class="icon" src="images/ico-06.gif" width="45" height="28" alt="" />
+									<em>Årsregnskap</em>
+								</a>
+							</li>
+						</ul>
+					</div>
+					<div class="sidebar-block">
+						<h3>Abonner på investorinfo</h3>
+						<form method="post" action="https://www.epostmarkedsforing.com/form.php?form=89" id="frmSS89" onsubmit="return CheckForm89(this);">
+							<fieldset>
+								<input type="text" name="CustomFields[76]" id="CustomFields_76_89" value="Ditt navn">
+								<input type="text" name="email" value="E-post" />
+								<div class="row">
+									<input type="checkbox" id="CustomFields[77_89]_Investeringsinformasjon" name="CustomFields[77][]" value="Investeringsinformasjon" checked="checked" />
+									<label for="CustomFields[77_89]_Investeringsinformasjon">Investeringsinformasjon</label>
+								</div>
+								<div class="row">
+									<input type="checkbox" id="CustomFields[77_89]_Utlånsinformasjon" name="CustomFields[77][]" value="Utlånsinformasjon" checked="checked" />
+									<label for="CustomFields[77_89]_Utlånsinformasjon">Utlånsinformasjon</label>
+								</div>
+								<input type="submit" value="Send inn" />
+							</fieldset>
+						</form>
+					</div>
+
+<script type="text/javascript">
+// <![CDATA[
+
+			function CheckMultiple89(frm, name) {
+				for (var i=0; i < frm.length; i++)
+				{
+					fldObj = frm.elements[i];
+					fldId = fldObj.id;
+					if (fldId) {
+						var fieldnamecheck=fldObj.id.indexOf(name);
+						if (fieldnamecheck != -1) {
+							if (fldObj.checked) {
+								return true;
+							}
+						}
+					}
+				}
+				return false;
+			}
+		function CheckForm89(f) {
+			var email_re = /[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/i;
+			if (!email_re.test(f.email.value)) {
+				alert("Vennligst oppgi din e-post adresse.");
+				f.email.focus();
+				return false;
+			}
+		
+						if (f.format.selectedIndex == -1) {
+							alert("Vennligst velg hvilken informasjon du vil motta.");
+							f.format.focus();
+							return false;
+						}
+					
+				return true;
+			}
+		
+// ]]>
+</script>
+				</div>
+				<div id="content">
+					<div class="content-section">
+						<div class="aside">
+							<h2><a href=""></a></h2>
+							<ul class="niva0">
+</ul>
+
+						</div>
+						<div class="block">
+							<div class="tekst"></div>
+						</div>
+					</div>
+					<div class="tabellboks"></div>
+				</div>
+			</div>
+		</div>
+		<div id="footer">
+			<div class="holder">
+				<div class="frame">
+					<span class="text">Kredittforeningen for sparebanker</span>
+					<address>
+						<span>Solheimsgaten 11, 5058 Bergen</span>
+						<span>Tel.: 55 33 27 00 - Fax: 55 33 27 01 - <a href="mailto:kfs@eiendomskreditt.no">kfs@eiendomskreditt.no</a> - <a href="https://www.kredittforeningen.no/upload/Personvernerklaring-for-KfS--29.04.2026---1-.pdf" target="_blank">Personvernerklæring</a></span>
+					</address>
+				</div>
+			</div>
+			<div class="holder">
+				<div class="frame2">
+					<span class="copy">Webdesign og publiseringsløsning:</span>
+					<a href="http://www.synlighet.no/" target="_blank" class="logo-synlighet">Synlighet.no</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,656 @@
+
+<!doctype html>
+<html lang="nb-NO">
+<head>
+  <!-- Blokk A: Consent Mode v2 — må stå FØR GTM og alle andre Google-skript -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage':            'denied',
+      'ad_user_data':          'denied',
+      'ad_personalization':    'denied',
+      'analytics_storage':     'denied',
+      'functionality_storage': 'granted',
+      'security_storage':      'granted',
+      'wait_for_update':       500,
+      'region': ['NO','SE','DK','FI','IS','LI','AT','BE','BG','CY','CZ','DE','EE','ES','FR','GR','HR','HU','IE','IT','LT','LU','LV','MT','NL','PL','PT','RO','SI','SK','CH','GB']
+    });
+  </script>
+  <!-- End Blokk A -->
+
+  <!-- Blokk B: Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-P4SJ65Z7');</script>
+  <!-- End Blokk B -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinitum &#x2013; Verdens beste pantesystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css?v=2026052601&amp;v=qUXHic0CvY8YEVQNpiRffdB8x2zm5xzxEL9Cp60Xo28">
+  <link rel="stylesheet" href="/assets/cookie-banner/silktide-consent-manager.css">
+  
+    <link rel="stylesheet" href="/assets/css/pages/homepage.css?v=Uci0TpHOib7vT6chosy4DeD59qOjgjpX2gaRZx934jE" />
+
+</head>
+<body>
+  <!-- Blokk C: Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4SJ65Z7" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+  <!-- End Blokk C -->
+
+  <div class="page-shell">
+    
+<header class="site-header">
+	<div class="shell header-inner">
+		<button class="hamburger-btn" type="button" aria-label="Meny" aria-controls="main-nav" aria-expanded="false">
+			<span></span><span></span><span></span>
+		</button>
+		<a class="brand" href="/no/" aria-label="Infinitum">
+			<img class="brand-logo brand-logo--default" src="/assets/images/logo.png" alt="Infinitum logo">
+			<img class="brand-logo brand-logo--negative" src="/assets/images/logo-negative.png" alt="Infinitum logo">
+		</a>
+		<nav class="main-nav" id="main-nav" aria-label="Hovednavigasjon">
+			<a class="main-nav__link" href="/no/samle-inn-pant/produsent-og-importoer/">Produsent og import&#xF8;r</a>
+			<div class="main-nav__item main-nav__item--dropdown" data-nav-dropdown>
+				<a class="main-nav__link main-nav__trigger" href="/no/pantesystemet/" aria-haspopup="true" aria-expanded="false" aria-controls="main-nav-panel-deposit" data-nav-trigger>
+					<span>Pantesystemet</span>
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</a>
+				<div class="main-nav__panel" id="main-nav-panel-deposit" aria-label="Pantesystemet">
+						<a class="main-nav__panel-link" href="/no/pantesystemet/ofte-stilte-spoersmaal/">Ofte stilte sp&#xF8;rsm&#xE5;l</a>
+						<a class="main-nav__panel-link" href="/no/pantesystemet/baerekraft/">B&#xE6;rekraft</a>
+						<a class="main-nav__panel-link" href="/no/pantesystemet/etiske-retningslinjer/">Etiske retningslinjer</a>
+						<a class="main-nav__panel-link" href="/no/pantesystemet/pantens-reise/">Pantens reise</a>
+						<a class="main-nav__panel-link" href="/no/pantesystemet/hvorfor-panter-vi/">Hvorfor panter vi?</a>
+						<a class="main-nav__panel-link" href="/no/pantesystemet/hva-kan-pantes/">Hva kan pantes?</a>
+						<a class="main-nav__panel-link" href="/no/pantesystemet/aarsrapport/">&#xC5;rsrapport</a>
+						<a class="main-nav__panel-link" href="/no/pantesystemet/fakta-og-tall/">Fakta og tall</a>
+				</div>
+			</div>
+			<div class="main-nav__item main-nav__item--dropdown" data-nav-dropdown>
+				<a class="main-nav__link main-nav__trigger" href="/no/samle-inn-pant/" aria-haspopup="true" aria-expanded="false" aria-controls="main-nav-panel-collection" data-nav-trigger>
+					<span>Samle inn pant</span>
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</a>
+				<div class="main-nav__panel" id="main-nav-panel-collection" aria-label="Samle inn pant">
+						<a class="main-nav__panel-link" href="/no/samle-inn-pant/for-utsalg/">For utsalg</a>
+						<a class="main-nav__panel-link" href="/no/samle-inn-pant/for-servering/">For servering</a>
+						<a class="main-nav__panel-link" href="/no/samle-inn-pant/lag-foreninger-og-skoler/">Lag, foreninger og skoler</a>
+						<a class="main-nav__panel-link" href="/no/samle-inn-pant/roede-kors/">R&#xF8;de Kors</a>
+				</div>
+			</div>
+			<a class="main-nav__link" href="/no/nyheter/">Nyheter</a>
+			<div class="main-nav__item main-nav__item--dropdown" data-nav-dropdown>
+				<a class="main-nav__link main-nav__trigger" href="/no/kontakt-oss/" aria-haspopup="true" aria-expanded="false" aria-controls="main-nav-panel-contact" data-nav-trigger>
+					<span>Kontakt</span>
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</a>
+				<div class="main-nav__panel" id="main-nav-panel-contact" aria-label="Kontakt">
+						<a class="main-nav__panel-link" href="/no/kontakt-oss/">Kontakt oss</a>
+						<a class="main-nav__panel-link" href="/no/om-oss/">Om oss</a>
+				</div>
+			</div>
+			<div class="mobile-nav-actions">
+				<a class="mobile-nav-search" href="/no/pantesystemet/ofte-stilte-spoersmaal/" aria-label="S&#xF8;k">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.33"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg>
+					<span>S&#xF8;k</span>
+				</button>
+				<a class="mobile-nav-lang" href="/language/switch?culture=en-US&amp;returnUrl=%2Fen%2F">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><g clip-path="url(#g1m)"><path d="M8 14.67a6.67 6.67 0 1 0 0-13.34 6.67 6.67 0 0 0 0 13.34Z" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 1.33c-1.71 1.8-2.67 4.19-2.67 6.67s.96 4.87 2.67 6.67C9.71 13 10.67 10.61 10.67 8S9.71 3.13 8 1.33Z" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.33 8h13.34" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="g1m"><rect width="16" height="16" fill="white"/></clipPath></defs></svg>
+					<span>English</span>
+				</a>
+			</div>
+		</nav>
+		<div class="header-actions">
+			<a class="ghost-btn" href="/language/switch?culture=en-US&amp;returnUrl=%2Fen%2F" aria-label="Bytt til engelsk">
+				<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="margin-right:6px;vertical-align:middle"><g clip-path="url(#g1)"><path d="M10 18.33a8.33 8.33 0 1 0 0-16.66 8.33 8.33 0 0 0 0 16.66Z" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 1.67c-2.14 2.25-3.33 5.23-3.33 8.33s1.19 6.09 3.33 8.33C12.14 16.09 13.33 13.1 13.33 10S12.14 3.92 10 1.67Z" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.67 10h16.66" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></g><defs><clipPath id="g1"><rect width="20" height="20" fill="white"/></clipPath></defs></svg>
+				English
+			</a>
+			
+			<button class="primary-chip header-login-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="login-modal" data-login-modal-open>
+				<span class="header-login-chip__icon" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.67 11.33L10 8 6.67 4.67" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8H2" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 2h2.67A1.33 1.33 0 0 1 14 3.33v9.34A1.33 1.33 0 0 1 12.67 14H10" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</span>
+				<span class="header-login-chip__label">Logg inn</span>
+			</button>
+			<a class="soft-chip header-order-chip" href="/no/pantesystemet/bestill-pantehenting/" data-track="bestill-henting" data-location="header">
+				<img src="/assets/images/icons/icon-bestill-henting-darkchip.svg" width="16" height="16" alt="" aria-hidden="true">
+				Bestill henting
+			</a>
+			<a class="icon-btn header-search-btn" href="/no/pantesystemet/ofte-stilte-spoersmaal/" aria-label="S&#xF8;k"></a>
+		</div>
+	</div>
+	<dialog class="login-modal" id="login-modal" aria-labelledby="login-modal-title" data-login-modal>
+		<div class="login-modal__dialog">
+			<button class="login-modal__close" type="button" aria-label="Lukk" data-login-modal-close>
+				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+					<path d="M4.5 4.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+					<path d="M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+				</svg>
+			</button>
+			<h2 class="login-modal__title" id="login-modal-title">Logg inn</h2>
+			<div class="login-modal__actions">
+				<a class="login-modal__action" href="https://customerportal.infinitum.no/" target="_blank" rel="noopener noreferrer" data-login-modal-link>
+					som kunde
+				</a>
+				<a class="login-modal__action" href="https://producerportal.infinitum.no/" target="_blank" rel="noopener noreferrer" data-login-modal-link>
+					som produsent/import&#xF8;r
+				</a>
+			</div>
+		</div>
+	</dialog>
+</header>
+    <main id="top">
+		  
+
+<section class="hero">
+	<div class="shell">
+		<div class="hero-stage">
+			<div class="hero-frame" aria-hidden="true"></div>
+			<div class="hero-copy">
+				<div class="hero-copy-frame">
+					<h1>Verdens beste pantesystem starter med deg</h1>
+				</div>
+			</div>
+			<div class="hero-image-wrap">
+				<img class="hero-photo hero-photo--desktop" src="/assets/images/hero-desktop-figma.webp" alt="Person holder en flaske i bevegelse i et anlegg">
+				<img class="hero-photo hero-photo--mobile" src="/assets/images/hero-desktop-figma.webp" alt="Person holder en flaske i bevegelse i et anlegg">
+			</div>
+		</div>
+
+		<div class="hero-stats">
+			<div class="hero-stats-left">
+			<div class="stat-tabs" role="tablist" aria-label="Pantstatistikk">
+				<button class="stat-tab is-active" type="button" role="tab"
+					data-metric="bottles-cans"
+					data-label="Flasker og bokser pantet s&#xE5; langt i &#xE5;r">
+				Flasker og bokser
+				</button>
+				<button class="stat-tab" type="button" role="tab"
+					data-metric="co2"
+					data-label="Estimert CO&#x2082; spart gjennom innsamling og gjenvinning hittil i &#xE5;r">
+					CO&#x2082; spart
+				</button>
+				<button class="stat-tab" type="button" role="tab"
+					data-metric="energy"
+					data-label="Estimert energi spart gjennom innsamling og materialgjenvinning hittil i &#xE5;r">
+				Energi spart
+				</button>
+			</div>
+			<p class="stat-value" id="stat-value">0</p>
+			<p class="stat-label" id="stat-label">Flasker og bokser pantet s&#xE5; langt i &#xE5;r</p>
+			</div>
+		</div>
+
+		<aside class="collection-card" aria-label="Pantegrad">
+			<p class="collection-title">Pantegrad</p>
+			<div class="collection-meta">
+				<span>Plastflasker</span>
+				<span>Bokser</span>
+			</div>
+			<div class="collection-values">
+				<strong>92,4%</strong>
+				<strong>93,1%</strong>
+			</div>
+		</aside>
+	</div>
+</section>
+
+<section class="guide-band">
+	<div class="shell guide-inner">
+		<div class="guide-head">
+			<p class="eyebrow light"><img src="/assets/images/icon-sparkle.svg" alt="" width="20" height="20">
+				AI-hjelper</p>
+				<div class="search-shell" id="home-ai-search" data-faq-url="/no/pantesystemet/ofte-stilte-spoersmaal/">
+					<input type="text" id="home-ai-search-input"
+						   placeholder="Still ditt sp&#xF8;rsm&#xE5;l om pant her ..."
+						   aria-label="Still ditt sp&#xF8;rsm&#xE5;l om pant her ...">
+					<button type="button" id="home-ai-search-btn"
+							aria-label="S&#xF8;k"><img
+						src="/assets/images/icon-search.svg" alt="" width="20" height="20"></button>
+					</div>
+					<p class="guide-tip"><img src="/assets/images/icon-lightbulb.svg" alt="" width="16" height="16">
+						Tips: Skriv med egne ord, akkurat som til et menneske!</p>
+					</div>
+
+					<div class="guide-grid" style="margin-top: 15px">
+						<a class="guide-card guide-card--link" href="/no/pantesystemet/">
+							<div class="guide-card-top">
+								<img src="/assets/images/icon-guide-pantesystemet.svg" alt="">
+								<img class="guide-arrow-icon" src="/assets/images/icon-arrow-right.svg" alt="" width="20"
+									 height="20">
+							</div>
+							<h2>Pantesystemet</h2>
+							<p>L&#xE6;r mer om hvordan pantesystemet fungerer</p>
+						</a>
+						<a class="guide-card guide-card--link" href="/no/samle-inn-pant/">
+							<div class="guide-card-top">
+								<img src="/assets/images/icon-guide-samleinn.svg" alt="">
+								<img class="guide-arrow-icon" src="/assets/images/icon-arrow-right.svg" alt="" width="20"
+									 height="20">
+							</div>
+							<h2>Samle inn pant</h2>
+							<p>Informasjon for bedrifter og organisasjoner</p>
+						</a>
+						<a class="guide-card guide-card--link" href="/no/pantesystemet/baerekraft/">
+							<div class="guide-card-top">
+								<img src="/assets/images/icon-guide-baerekraft.svg" alt="">
+								<img class="guide-arrow-icon" src="/assets/images/icon-arrow-right.svg" alt="" width="20"
+									 height="20">
+							</div>
+							<h2>B&#xE6;rekraft</h2>
+							<p>Se milj&#xF8;effekten av pantesystemet</p>
+						</a>
+						<a class="guide-card guide-card--link" href="/no/om-oss/">
+							<div class="guide-card-top">
+								<img src="/assets/images/icon-guide-omoss.svg" alt="">
+								<img class="guide-arrow-icon" src="/assets/images/icon-arrow-right.svg" alt="" width="20"
+									 height="20">
+							</div>
+							<h2>Om oss</h2>
+							<p>Infinitum og historien bak</p>
+						</a>
+					</div>
+				</div>
+			</section>
+			<script>
+				(function () {
+					var form = document.getElementById('home-ai-search');
+					var input = document.getElementById('home-ai-search-input');
+					var btn = document.getElementById('home-ai-search-btn');
+					if (!form || !input) return;
+
+					function go() {
+						var q = input.value.trim();
+						if (!q) return;
+						var faqPath = (form.dataset.faqUrl || '/pantesystemet/sporsmal-og-svar/').replace(/\/$/, '');
+						window.location.href = faqPath + '/?q=' + encodeURIComponent(q);
+					}
+
+					btn && btn.addEventListener('click', go);
+					input.addEventListener('keydown', function (e) {
+						if (e.key === 'Enter') { e.preventDefault(); go(); }
+					});
+				})();
+			</script>
+
+<section class="news-section" id="news">
+	<div class="shell">
+		<div class="section-head">
+			<div class="section-title-row">
+				<img class="section-icon" src="/assets/images/icon-news.svg" alt="" width="32" height="32">
+				<h2>Nyheter</h2>
+			</div>
+			<a class="section-link" href="/no/nyheter/">Se alle nyheter <img class="link-arrow" src="/assets/images/icon-link-arrow.svg" alt="" width="20" height="20"></a>
+		</div>
+
+		<a class="feature-story story-card story-card-link" href="/no/nyheter/en-julegave-til-hele-bransjen/">
+			<div class="story-media">
+				<img src="/media/fgehx10e/_dsc1264.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd8644fcf49b50&amp;hmac=6759ede544bd08e0d70784bb5a09d08dbcbf79c58cc94517efa2f002e64ab40d" srcset="/media/fgehx10e/_dsc1264.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd8644fcf49b50&amp;hmac=ba112d2982ba804f145487e1af14481ef7aefadb48ea6ee1d04f2abb8ec1678c 540w, /media/fgehx10e/_dsc1264.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd8644fcf49b50&amp;hmac=4fed51417bc96e124f3c2f6f6415ec51d46108443ceb2cef5292da10b8279aca 768w, /media/fgehx10e/_dsc1264.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd8644fcf49b50&amp;hmac=89063dad1a99d93c5f870f3705f28b9a3cb11a85a098ac98a3dfdb2a3e824a96 1024w, /media/fgehx10e/_dsc1264.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd8644fcf49b50&amp;hmac=22e8ef4553596f7c4e36ac66c8037fbe20006e278c4bdb1e0755a3bf4aa01980 1280w, /media/fgehx10e/_dsc1264.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd8644fcf49b50&amp;hmac=6759ede544bd08e0d70784bb5a09d08dbcbf79c58cc94517efa2f002e64ab40d 1600w" sizes="(max-width: 820px) 100vw, 50vw" alt="&#x2013; En julegave til hele bransjen">
+			</div>
+			<div class="story-body story-highlight">
+				<span class="pill solid">Nyheter</span>
+				<h3>&#x2013; En julegave til hele bransjen</h3>
+					<p>Hvem skulle trodd at EUs emballasjeforordning kunne bli tema for en julefilm? I &#xE5;rets julehilsen fra Infinitum oppsummerer vi en av &#xE5;rets viktigste saker, og takker samtidig en hel bransje for innsatsen som har gitt resultater.</p>
+				<div class="story-meta">
+					<span>7. desember 2026</span>
+					<span class="story-readmore">Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow.svg" alt="" width="20" height="20"></span>
+				</div>
+			</div>
+		</a>
+
+			<div class="news-grid two-up">
+					<article class="story-card compact">
+						<img src="/media/tm0nj3xz/musefamilien.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=f7d157c9048ac7f2db9c1c154fda4a8dd59257fc32f74dfde566fd47008c70e3" srcset="/media/tm0nj3xz/musefamilien.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=4be4d2d7cf816f54d6b003de3f91a9f1bd0a4fe59b597458746980d3e3f57c5d 540w, /media/tm0nj3xz/musefamilien.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=e27e33a192f2f5f9f1df873f998935c9864f1c3f4c3c63f1d3fe725852c0c150 768w, /media/tm0nj3xz/musefamilien.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=d7378c68238da97f93843cc5a3e768ddda67cc4559a5833472be4c2a18dbd561 1024w, /media/tm0nj3xz/musefamilien.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=22b60a292add39717eebd8d5f4c67c57c890ac7bc4ce1f676704d6d6ce2e338c 1280w, /media/tm0nj3xz/musefamilien.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=f7d157c9048ac7f2db9c1c154fda4a8dd59257fc32f74dfde566fd47008c70e3 1600w" sizes="(max-width: 820px) 100vw, 50vw" alt="Musefamilien som r&#xF8;rte en hel verden er tilbake" loading="lazy">
+						<div class="story-body">
+							<span class="pill solid">Nyheter</span>
+							<h3>Musefamilien som r&#xF8;rte en hel verden er tilbake</h3>
+								<p>Julen 2025 ble Infinitums julefortelling delt verden over og fikk millioner av visninger. N&#xE5; viser vi filmen igjen, med en p&#xE5;minnelse om hva en tom flaske kan bety for dyra i naturen.</p>
+							<div class="story-meta">
+								<span>23. november 2026</span>
+								<a href="/no/nyheter/musefamilien-som-roerte-en-hel-verden-er-tilbake/">Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow.svg" alt="" width="20" height="20"></a>
+							</div>
+						</div>
+					</article>
+					<article class="story-card compact">
+						<img src="/media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=8ca50a399babf420259dee3030a66ced21c35c42f2c131651a1eacf1340111cd" srcset="/media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=c55ac32cbe582e22479c035521adc2c4ffbbe4118712fd85718f3cdfade616f3 540w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=5fc386bd09af56dc92bd15d937f63e15c49e40f87d4a0ab39f22ab8e5e8d6001 768w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=9baeab013e089ea549758bd1f844b8963eafd8ae7e9f50795a016d81f139251b 1024w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=d5397ac8a3e93c31afb0c70dada7207ba3e4849bf8d4c35f61332ea26ceecff5 1280w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=8ca50a399babf420259dee3030a66ced21c35c42f2c131651a1eacf1340111cd 1600w" sizes="(max-width: 820px) 100vw, 50vw" alt="&#x2013; Det nordmenn gj&#xF8;r av god vane, reiser verden til Fetsund for &#xE5; forst&#xE5;" loading="lazy">
+						<div class="story-body">
+							<span class="pill solid">Nyheter</span>
+							<h3>&#x2013; Det nordmenn gj&#xF8;r av god vane, reiser verden til Fetsund for &#xE5; forst&#xE5;</h3>
+								<p>Hva f&#xE5;r myndighetspersoner, ingeni&#xF8;rer og panteeksperter fra S&#xF8;r-Afrika, Filippinene og Australia til &#xE5; reise til Infinitums sorteringsanlegg utenfor Oslo? Svaret ligger i alle plastflaskene og boksene som blir resirkulert hver dag. </p>
+							<div class="story-meta">
+								<span>9. oktober 2026</span>
+								<a href="/no/nyheter/besoek-fra-tre-verdensdeler/">Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow.svg" alt="" width="20" height="20"></a>
+							</div>
+						</div>
+					</article>
+			</div>
+
+			<div class="news-grid three-up">
+					<article class="story-card small">
+						<img src="/media/s51p2ite/_dsc5328.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=57941f4f422d590ac9f7347ab965bceee6ab451354913d06355c05ec837f2e3a" srcset="/media/s51p2ite/_dsc5328.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=1bc4b3a6730e966bfef0d809a6825c9e27c07ccb9a7d8c0f13b3955612ad3986 540w, /media/s51p2ite/_dsc5328.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=1f65651c693e05f7b09a910f3b6b16ffec2f8805bab9ac7d79f3f8ab616cdd1d 768w, /media/s51p2ite/_dsc5328.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=7366a368b6f4e05201d6bf5af8f114468c3b09c6395180c9e54c4e2d15e01df6 1024w, /media/s51p2ite/_dsc5328.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=d02f97b37972b42a86161808971e7629140636cd26230afd6988ad8db74be1f7 1280w, /media/s51p2ite/_dsc5328.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=57941f4f422d590ac9f7347ab965bceee6ab451354913d06355c05ec837f2e3a 1600w" sizes="(max-width: 820px) 100vw, 33vw" alt="Stopper produksjonen for &#xE5; ta vare p&#xE5; hverandre" loading="lazy">
+						<div class="story-body">
+							<span class="pill solid">Nyheter</span>
+							<h3>Stopper produksjonen for &#xE5; ta vare p&#xE5; hverandre</h3>
+								<p>I forbindelse med Verdensdagen for psykisk helse stanser Infinitum driften ved alle sine fire sorteringsanlegg i &#xE9;n time. Tiden skal brukes til mat, kaffe og gode samtaler. &#xA;&#x2013; Noen ganger kan en hyggelig prat bety mer enn vi tror, sier Ole-Rolf Dahlberg i Bjerkvik.</p>
+							<div class="story-meta">
+								<span>9. oktober 2026</span>
+								<a href="/no/nyheter/stopper-produksjonen-for-aa-ta-vare-paa-hverandre/">Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow.svg" alt="" width="20" height="20"></a>
+							</div>
+						</div>
+					</article>
+					<article class="story-card small">
+						<img src="/media/xc3kcke4/boksen-med-sa-pe.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=419e2ccbb91d2600a4b634f38c3276835441a86710f335ce8d0a0fa1d5833890" srcset="/media/xc3kcke4/boksen-med-sa-pe.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=0ac32bd9c3e46db2e9535a04ed36f9326c975c990346176711d2cfe9aebaf1ea 540w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=7c914b1804a4eacb269ea3abcba193e1bb3d377df1fc633b5c7787cf3326e21b 768w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=fe762d75d056e2cd65abb2fa3577a18f1a88919fde6bcc0ee3d564549b57a2e6 1024w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=dff27069876f81b5969d15374e3b1a0cdb38faa6448dd71712841aa738066c6a 1280w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=419e2ccbb91d2600a4b634f38c3276835441a86710f335ce8d0a0fa1d5833890 1600w" sizes="(max-width: 820px) 100vw, 33vw" alt="N&#xE5; kan du pante dusjs&#xE5;pen din" loading="lazy">
+						<div class="story-body">
+							<span class="pill solid">Nyheter</span>
+							<h3>N&#xE5; kan du pante dusjs&#xE5;pen din</h3>
+								<p>I h&#xF8;st gikk startskuddet for en emballasjerevolusjon i kroppspleiebransjen. Dusjs&#xE5;pen til Concept Zero er nemlig verdens f&#xF8;rste pantbare hygieneprodukt. N&#xE5; er de f&#xF8;rste 20 000 aluminiumsboksene rullet ut hos Meny og Spar-butikker over hele landet.</p>
+							<div class="story-meta">
+								<span>2. oktober 2026</span>
+								<a href="/no/nyheter/naa-kan-du-pante-dusjsaapen-din/">Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow.svg" alt="" width="20" height="20"></a>
+							</div>
+						</div>
+					</article>
+					<article class="story-card small">
+						<img src="/media/p1mm5ese/last-ned-2.jpeg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd45cee1705d80&amp;hmac=f18796ae8954ff8a9ee6260c1489db41b41a2c10eb1ea091f3c80518feb161d2" srcset="/media/p1mm5ese/last-ned-2.jpeg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd45cee1705d80&amp;hmac=771527439f7153e2db9a57698a193932bf9c148a276bb0073efed10d9ef9c330 540w, /media/p1mm5ese/last-ned-2.jpeg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd45cee1705d80&amp;hmac=e8772598df23f7119c35cd351f63747b910f751521b1308900bd85b60eafa281 768w, /media/p1mm5ese/last-ned-2.jpeg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd45cee1705d80&amp;hmac=f973f630528cdac9c7c266b834700654cd76f08f3685a0f48a75da744c382138 1024w, /media/p1mm5ese/last-ned-2.jpeg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd45cee1705d80&amp;hmac=1bb8075fe2f42b0774026422c78b3b5cf219cc57274af56edc3f27e8d9426a46 1280w, /media/p1mm5ese/last-ned-2.jpeg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd45cee1705d80&amp;hmac=f18796ae8954ff8a9ee6260c1489db41b41a2c10eb1ea091f3c80518feb161d2 1600w" sizes="(max-width: 820px) 100vw, 33vw" alt="&#x2013; Du skal ikke langt utenlands f&#xF8;r du oppdager hvilken verdi det norske pantesystemet har" loading="lazy">
+						<div class="story-body">
+							<span class="pill solid">Nyheter</span>
+							<h3>&#x2013; Du skal ikke langt utenlands f&#xF8;r du oppdager hvilken verdi det norske pantesystemet har</h3>
+								<p>Hva skjer n&#xE5;r et EU-regelverk, som skal f&#xE5; Europa til &#xE5; bli bedre p&#xE5; sirkul&#xE6;r&#xF8;konomi, m&#xF8;ter et norsk pantesystem som allerede leverer sv&#xE6;rt gode resultater? Det har NTNU-student H&#xE5;kon Sl&#xF8;rdahl (25) skrevet masteroppgave om. </p>
+							<div class="story-meta">
+								<span>16. september 2026</span>
+								<a href="/no/nyheter/du-skal-ikke-langt-utenlands-foer-du-oppdager-hvilken-verdi-det-norske-pantesystemet-har/">Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow.svg" alt="" width="20" height="20"></a>
+							</div>
+						</div>
+					</article>
+			</div>
+
+			<div class="news-mobile-grid">
+					<article class="story-card news-mobile-card">
+						<a class="story-card-link" href="/no/nyheter/musefamilien-som-roerte-en-hel-verden-er-tilbake/">
+						<img src="/media/tm0nj3xz/musefamilien.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=f7d157c9048ac7f2db9c1c154fda4a8dd59257fc32f74dfde566fd47008c70e3" srcset="/media/tm0nj3xz/musefamilien.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=4be4d2d7cf816f54d6b003de3f91a9f1bd0a4fe59b597458746980d3e3f57c5d 540w, /media/tm0nj3xz/musefamilien.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=e27e33a192f2f5f9f1df873f998935c9864f1c3f4c3c63f1d3fe725852c0c150 768w, /media/tm0nj3xz/musefamilien.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=d7378c68238da97f93843cc5a3e768ddda67cc4559a5833472be4c2a18dbd561 1024w, /media/tm0nj3xz/musefamilien.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=22b60a292add39717eebd8d5f4c67c57c890ac7bc4ce1f676704d6d6ce2e338c 1280w, /media/tm0nj3xz/musefamilien.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd7bc752e30160&amp;hmac=f7d157c9048ac7f2db9c1c154fda4a8dd59257fc32f74dfde566fd47008c70e3 1600w" sizes="50vw" alt="Musefamilien som r&#xF8;rte en hel verden er tilbake" loading="lazy">
+							<div class="story-body">
+								<span class="pill solid">Nyheter</span>
+								<h3>Musefamilien som r&#xF8;rte en hel verden er tilbake</h3>
+							</div>
+						</a>
+					</article>
+					<article class="story-card news-mobile-card">
+						<a class="story-card-link" href="/no/nyheter/besoek-fra-tre-verdensdeler/">
+						<img src="/media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=8ca50a399babf420259dee3030a66ced21c35c42f2c131651a1eacf1340111cd" srcset="/media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=c55ac32cbe582e22479c035521adc2c4ffbbe4118712fd85718f3cdfade616f3 540w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=5fc386bd09af56dc92bd15d937f63e15c49e40f87d4a0ab39f22ab8e5e8d6001 768w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=9baeab013e089ea549758bd1f844b8963eafd8ae7e9f50795a016d81f139251b 1024w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=d5397ac8a3e93c31afb0c70dada7207ba3e4849bf8d4c35f61332ea26ceecff5 1280w, /media/swwdamnc/fra-innsiden-av-anlegget-soer-afrika.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57c74a575a10&amp;hmac=8ca50a399babf420259dee3030a66ced21c35c42f2c131651a1eacf1340111cd 1600w" sizes="50vw" alt="&#x2013; Det nordmenn gj&#xF8;r av god vane, reiser verden til Fetsund for &#xE5; forst&#xE5;" loading="lazy">
+							<div class="story-body">
+								<span class="pill solid">Nyheter</span>
+								<h3>&#x2013; Det nordmenn gj&#xF8;r av god vane, reiser verden til Fetsund for &#xE5; forst&#xE5;</h3>
+							</div>
+						</a>
+					</article>
+					<article class="story-card news-mobile-card">
+						<a class="story-card-link" href="/no/nyheter/stopper-produksjonen-for-aa-ta-vare-paa-hverandre/">
+						<img src="/media/s51p2ite/_dsc5328.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=57941f4f422d590ac9f7347ab965bceee6ab451354913d06355c05ec837f2e3a" srcset="/media/s51p2ite/_dsc5328.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=1bc4b3a6730e966bfef0d809a6825c9e27c07ccb9a7d8c0f13b3955612ad3986 540w, /media/s51p2ite/_dsc5328.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=1f65651c693e05f7b09a910f3b6b16ffec2f8805bab9ac7d79f3f8ab616cdd1d 768w, /media/s51p2ite/_dsc5328.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=7366a368b6f4e05201d6bf5af8f114468c3b09c6395180c9e54c4e2d15e01df6 1024w, /media/s51p2ite/_dsc5328.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=d02f97b37972b42a86161808971e7629140636cd26230afd6988ad8db74be1f7 1280w, /media/s51p2ite/_dsc5328.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd57e287706b60&amp;hmac=57941f4f422d590ac9f7347ab965bceee6ab451354913d06355c05ec837f2e3a 1600w" sizes="50vw" alt="Stopper produksjonen for &#xE5; ta vare p&#xE5; hverandre" loading="lazy">
+							<div class="story-body">
+								<span class="pill solid">Nyheter</span>
+								<h3>Stopper produksjonen for &#xE5; ta vare p&#xE5; hverandre</h3>
+							</div>
+						</a>
+					</article>
+					<article class="story-card news-mobile-card">
+						<a class="story-card-link" href="/no/nyheter/naa-kan-du-pante-dusjsaapen-din/">
+						<img src="/media/xc3kcke4/boksen-med-sa-pe.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=419e2ccbb91d2600a4b634f38c3276835441a86710f335ce8d0a0fa1d5833890" srcset="/media/xc3kcke4/boksen-med-sa-pe.jpg?width=540&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=0ac32bd9c3e46db2e9535a04ed36f9326c975c990346176711d2cfe9aebaf1ea 540w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=768&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=7c914b1804a4eacb269ea3abcba193e1bb3d377df1fc633b5c7787cf3326e21b 768w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=1024&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=fe762d75d056e2cd65abb2fa3577a18f1a88919fde6bcc0ee3d564549b57a2e6 1024w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=1280&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=dff27069876f81b5969d15374e3b1a0cdb38faa6448dd71712841aa738066c6a 1280w, /media/xc3kcke4/boksen-med-sa-pe.jpg?width=1600&amp;format=webp&amp;quality=90&amp;v=1dd5253118e8920&amp;hmac=419e2ccbb91d2600a4b634f38c3276835441a86710f335ce8d0a0fa1d5833890 1600w" sizes="50vw" alt="N&#xE5; kan du pante dusjs&#xE5;pen din" loading="lazy">
+							<div class="story-body">
+								<span class="pill solid">Nyheter</span>
+								<h3>N&#xE5; kan du pante dusjs&#xE5;pen din</h3>
+							</div>
+						</a>
+					</article>
+			</div>
+	</div>
+</section>
+
+
+<section class="action-stack shell" id="cta">
+	<article class="pickup-card surface-card">
+		<div class="pickup-main">
+			<span class="pill outline"><img src="/assets/images/icon-pickup-popular.svg" alt="" width="20" height="20"> Popul&#xE6;r tjeneste</span>
+			<h2>Bestill pantehenting</h2>
+			<p>Registrerer deg for gratis henting av pant. Perfekt for bedrifter, lag og organisasjoner med st&#xF8;rre mengder pant.</p>
+			<div class="pickup-actions">
+				<a class="primary-link" href="https://customerportal.infinitum.no/registration" target="_blank" rel="noopener noreferrer"><img src="/assets/images/icon-register.svg" alt="" width="20" height="20"> Registrer deg n&#xE5;</a>
+				<a class="secondary-link" href="/no/samle-inn-pant/">Les mer om henting</a>
+			</div>
+		</div>
+		<div class="pickup-benefits">
+			<article class="benefit-item">
+				<div class="benefit-icon">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+				</div>
+				<div class="benefit-text">
+					<h3>Helt gratis</h3>
+					<p>Vi henter sekkene med pant gratis. Du f&#xE5;r ogs&#xE5; utbetalt h&#xE5;ndteringsgodtgj&#xF8;relse i tillegg til panten.</p>
+				</div>
+			</article>
+			<article class="benefit-item">
+				<div class="benefit-icon">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+				</div>
+				<div class="benefit-text">
+					<h3>Enkel registrering</h3>
+					<p>Registrer deg p&#xE5; nett og bestill henting n&#xE5;r det passer deg.</p>
+				</div>
+			</article>
+			<article class="benefit-item">
+				<div class="benefit-icon">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+				</div>
+				<div class="benefit-text">
+					<h3>Profesjonell h&#xE5;ndtering</h3>
+					<p>Vi henter til avtalt tid og tilbyr utstyr som sekker og beholdere.</p>
+				</div>
+			</article>
+		</div>
+	</article>
+
+	<article class="report-card surface-card">
+		<div class="report-text">
+			<span class="pill outline"><img src="/assets/images/icon-transparency.svg" alt="" width="16" height="16"> &#xC5;penhet og innsikt</span>
+			<h2>Les &#xE5;rsrapporten v&#xE5;r</h2>
+			<p>Vi er helt transparente om resultatene v&#xE5;re. I &#xE5;rsrapporten kan du lese om milj&#xF8;effekter, utvikling og veien videre for pantesystemet. Kunnskap og data deler vi &#xE5;pent, slik at flere kan l&#xE6;re mer om pantesystemet og gj&#xF8;re det samme.</p>
+		</div>
+		<a class="report-link" href="/no/pantesystemet/aarsrapport/"><img src="/assets/images/icon-download.svg" alt="" width="20" height="20"> Last ned &#xE5;rsrapport</a>
+	</article>
+</section>
+
+<section class="explore-section" id="explore">
+	<div class="shell">
+		<div class="section-head no-link explore-section-head">
+			<div class="section-title-row">
+				<img class="section-icon" src="/assets/images/icon-explore.svg" alt="" width="32" height="32">
+				<h2>Utforsk mer om pantesystemet</h2>
+			</div>
+		</div>
+		<div class="explore-grid">
+			<a class="explore-card" href="/no/pantesystemet/ofte-stilte-spoersmaal/">
+				<div class="explore-icon"><img src="/assets/images/icon-explore-ofte.svg" alt="" width="48" height="48"></div>
+				<h3>Ofte stilte sp&#xF8;rsm&#xE5;l</h3>
+				<p>Finn svar p&#xE5; det du lurer p&#xE5; om pant</p>
+				<span>Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow-teal.svg" alt="" width="20" height="20"></span>
+			</a>
+			<a class="explore-card" href="/no/samle-inn-pant/">
+				<div class="explore-icon"><img src="/assets/images/icon-explore-samle.svg" alt="" width="48" height="48"></div>
+				<h3>Samle inn pant</h3>
+				<p>Slik kan din virksomhet eller organisasjon delta</p>
+				<span>Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow-teal.svg" alt="" width="20" height="20"></span>
+			</a>
+			<a class="explore-card" href="/no/pantesystemet/fakta-og-tall/">
+				<div class="explore-icon"><img src="/assets/images/icon-explore-fakta.svg" alt="" width="48" height="48"></div>
+				<h3>Fakta og tall</h3>
+				<p>Se statistikk og n&#xF8;kkeltall</p>
+				<span>Les mer <img class="link-arrow" src="/assets/images/icon-link-arrow-teal.svg" alt="" width="20" height="20"></span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<section class="newsletter-band">
+	<div class="newsletter-backdrop">
+		<img src="/assets/images/newsletter-bg.webp" alt="">
+	</div>
+	<div class="shell newsletter-shell">
+		<div class="newsletter-card">
+			<span class="pill pale"><img src="/assets/images/icon-newsletter.svg" alt="" width="16" height="16"> Nyhetsbrev</span>
+			<h2>Hold deg oppdatert</h2>
+			<p>Meld deg p&#xE5; nyhetsbrevet v&#xE5;rt s&#xE5; sender vi deg siste nytt om pantesystemet, b&#xE6;rekraft og milj&#xF8;.</p>
+			<form class="newsletter-form" id="newsletter-form" novalidate>
+				<input type="email" id="nl-email" name="email" placeholder="din@epost.no" aria-label="E-postadresse" required>
+				<button type="submit"><img src="/assets/images/icon-submit.svg" alt="" width="16" height="16"> Meld meg p&#xE5;</button>
+			</form>
+			<p class="newsletter-feedback newsletter-feedback--success" id="nl-success" role="alert" hidden>Takk! Du er n&#xE5; meldt p&#xE5; nyhetsbrevet v&#xE5;rt.</p>
+			<p class="newsletter-feedback newsletter-feedback--error" id="nl-error" role="alert" hidden>Noe gikk galt. Vennligst pr&#xF8;v igjen senere.</p>
+		</div>
+	</div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById('newsletter-form');
+  var successMsg = document.getElementById('nl-success');
+  var errorMsg = document.getElementById('nl-error');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var emailInput = document.getElementById('nl-email');
+    if (!emailInput.checkValidity()) { emailInput.reportValidity(); return; }
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    errorMsg.hidden = true;
+
+    try {
+      var res = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailInput.value.trim() })
+      });
+      if (res.ok) {
+        form.hidden = true;
+        successMsg.hidden = false;
+      } else {
+        errorMsg.hidden = false;
+        btn.disabled = false;
+      }
+    } catch {
+      errorMsg.hidden = false;
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+
+    </main>
+    
+<footer class="site-footer" id="footer">
+	<div class="shell footer-top">
+		<div class="footer-highlights">
+			<article class="footer-stat-block">
+				<img class="footer-stat-icon" src="/assets/images/icon-footer-since.svg" alt="" width="32" height="32">
+				<strong>Siden 1902</strong>
+				<span>Mer enn 100 &#xE5;rs erfaring</span>
+			</article>
+			<article class="footer-stat-block">
+				<img class="footer-stat-icon" src="/assets/images/icon-footer-global.svg" alt="" width="32" height="32">
+				<strong>46 land (antall delegasjoner/land som&#xA;har kommet til Norge for &#xE5; l&#xE6;re)</strong>
+				<span>Internasjonalt forbilde</span>
+			</article>
+			<article class="footer-stat-block">
+				<strong class="footer-stat-big">98%</strong>
+				<strong>Total innsamlingsgrad</strong>
+				<span>Verdens h&#xF8;yeste</span>
+			</article>
+		</div>
+
+		<div class="footer-columns">
+			<div class="footer-brand-col">
+				<img class="footer-logo" src="/assets/images/logo-negative.png" alt="Infinitum logo negativ">
+				<p>Norges ledende pante- og retursystem for drikkevareemballasje. Sammen skaper vi en mer b&#xE6;rekraftig fremtid.</p>
+				<ul class="contact-list">
+					<li><img class="contact-icon" src="/assets/images/icon-location.svg" alt="" width="20" height="20"> <span>Karenslyst Allé 9C<br>0278 Oslo</span></li>
+					<li class="contact-no-icon">Postboks 447 Skøyen<br>0213 Oslo</li>
+					<li><img class="contact-icon" src="/assets/images/icon-phone.svg" alt="" width="20" height="20"> <a href="tel:+4722121520">+47 22 12 15 20</a></li>
+					<li><img class="contact-icon" src="/assets/images/icon-email.svg" alt="" width="20" height="20"> <a href="mailto:info@infinitum.no">info@infinitum.no</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3 class="footer-col-title">Pantesystemet</h3>
+				<ul>
+					<li><a href="/no/pantesystemet/">Pantesystemet</a></li>
+					<li><a href="/no/pantesystemet/ofte-stilte-spoersmaal/">Ofte stilte sp&#xF8;rsm&#xE5;l</a></li>
+					<li><a href="/no/pantesystemet/hva-kan-pantes/">Hva kan pantes</a></li>
+					<li><a href="/no/pantesystemet/baerekraft/">B&#xE6;rekraft</a></li>
+					<li><a href="/no/pantesystemet/etiske-retningslinjer/">Etiske retningslinjer</a></li>
+					<li><a href="/no/pantesystemet/pantens-reise/">Pantens reise</a></li>
+					<li><a href="/no/pantesystemet/hvorfor-panter-vi/">Hvorfor panter vi?</a></li>
+					<li><a href="/no/pantesystemet/aarsrapport/">&#xC5;rsrapport</a></li>
+					<li><a href="/no/pantesystemet/fakta-og-tall/">Fakta og tall</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3 class="footer-col-title">Samle inn pant</h3>
+				<ul>
+					<li><a href="/no/samle-inn-pant/">Samle inn pant</a></li>
+					<li><a href="/no/samle-inn-pant/produsent-og-importoer/">Produsent og import&#xF8;r</a></li>
+					<li><a href="/no/samle-inn-pant/for-utsalg/">For utsalg</a></li>
+					<li><a href="/no/samle-inn-pant/for-servering/">For servering</a></li>
+					<li><a href="/no/samle-inn-pant/lag-foreninger-og-skoler/">Lag, foreninger og skoler</a></li>
+					<li><a href="/no/samle-inn-pant/roede-kors/">R&#xF8;de Kors</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3 class="footer-col-title">Om oss</h3>
+				<ul>
+					<li><a href="/no/om-oss/">Om Infinitum</a></li>
+					<li><a href="/no/nyheter/">Nyheter</a></li>
+					<li><a href="/no/kontakt-oss/">Kontakt oss</a></li>
+						<li><a href="/no/profilmanual/">Profilmanual</a></li>
+				</ul>
+				<div class="footer-social">
+					<p>F&#xF8;lg oss</p>
+					<div class="social-links">
+						<a class="social-icon" href="https://www.facebook.com/infinitumno" aria-label="Facebook" target="_blank"><img src="/assets/images/icon-facebook.svg" alt="" width="24" height="24"></a>
+						<a class="social-icon" href="https://www.instagram.com/infinitum_" aria-label="Instagram" target="_blank"><img src="/assets/images/icon-instagram.svg" alt="" width="24" height="24"></a>
+						<a class="social-icon" href="https://no.linkedin.com/company/infinitum-as" aria-label="LinkedIn" target="_blank"><img src="/assets/images/icon-linkedin.svg" alt="" width="24" height="24"></a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="shell footer-bottom">
+		<p>&#xA9; 2026 Infinitum. Alle rettigheter reservert.</p>
+		<nav class="legal-nav" aria-label="Juridiske lenker">
+			<a href="/no/pantesystemet/etiske-retningslinjer/#apenhetsloven">&#xC5;penhetsloven</a>
+			<a href="#">Tilgjengelighet</a>
+			<a href="#">Personvern</a>
+			<a href="#">Vilk&#xE5;r og betingelser</a>
+			<a href="#">Informasjonskapsler</a>
+		</nav>
+	</div>
+</footer>
+  </div>
+
+  <script>(function(){var s=document.createElement("script");s.id="mnm-widget";s.type="text/javascript";s.async=!0;s.setAttribute("data-params","{\"config\":\"0785fcf9-15db-455d-9037-195b155022d6.json\",\"version\":\"2\"}");s.src="https://cdn.dialogapi.no/widget.v4.min.gz.js";document.getElementsByTagName("head")[0].appendChild(s)})();</script>
+  <script src="/assets/js/site.js?v=52ZYai5kuLgeWXBox866NLOBQ4C64kg_lXkOvdzW4WA"></script>
+  <script src="/assets/cookie-banner/silktide-consent-manager.js"></script>
+  <script src="/assets/cookie-banner/cookie-banner.js"></script>
+  <!-- Blokk D: GA4 event-sporing -->
+  <script src="/assets/js/ga4-events.js?v=2Q9nILcjPi8WdCbc4UC5U-ZEK5--zJayjArjhc2H7gA"></script>
+  
+	<script src="/assets/js/homepage.js?v=-3gEv5rT8IXtORwRyQ8R4mK9anDPgQmwcLSgkBv8lyg"></script>
+
+</body>
+</html>

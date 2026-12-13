@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="no"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/png" href="/favicon.png"><script data-cookieconsent="ignore">
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag("consent", "default", {
+              ad_personalization: "denied",
+              ad_storage: "denied",
+              ad_user_data: "denied",
+              analytics_storage: "denied",
+              functionality_storage: "denied",
+              personalization_storage: "denied",
+              security_storage: "granted",
+              wait_for_update: 500,
+            });
+            gtag("set", "ads_data_redaction", true);
+            gtag("set", "url_passthrough", true);
+          </script><script data-cookieconsent="ignore">
+            (function (w, d, s, l, i) {
+              w[l] = w[l] || [];
+              w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+              var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != "dataLayer" ? "&l=" + l : "";
+              j.async = true;
+              j.src = "https://sgtm.norstat.co/gtm.js?id=" + i + dl;
+              f.parentNode.insertBefore(j, f);
+            })(window, document, "script", "dataLayer", "GTM-PZFDKG3V");
+          </script><script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="43c8fb6e-b179-479f-a44c-362d0dfd569e" data-blockingmode="auto" type="text/javascript"></script><title>Norstat - Data å stole på for beslutninger som betyr noe.</title><meta name="description" content="Data er ikke vanskelig å finne, men data av høy kvalitet er det. Hos Norstat får du den mest pålitelige informasjonen fra de rette personene." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Norstat - Norstat" />
+<meta property="og:description" content="Data er ikke vanskelig å finne, men data av høy kvalitet er det. Hos Norstat får du den mest pålitelige informasjonen fra de rette personene." />
+<meta property="og:url" content="https://norstat.co/no/norstat-no/" />
+<meta property="og:site_name" content="Norstat" />
+<meta property="article:modified_time" content="2026-03-17T13:24:35+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:locale" content="nb_NO" /><link rel="canonical" href="https://norstat.co/no/"><link rel="alternate" hreflang="no" href="https://norstat.co/no/"><link rel="alternate" hreflang="cs" href="https://norstat.co/cs/"><link rel="alternate" hreflang="da" href="https://norstat.co/da/"><link rel="alternate" hreflang="de" href="https://norstat.co/de/"><link rel="alternate" hreflang="en" href="https://norstat.co/"><link rel="alternate" hreflang="es" href="https://norstat.co/es/"><link rel="alternate" hreflang="et" href="https://norstat.co/et/"><link rel="alternate" hreflang="fi" href="https://norstat.co/fi/"><link rel="alternate" hreflang="fr" href="https://norstat.co/fr/"><link rel="alternate" hreflang="it" href="https://norstat.co/it/"><link rel="alternate" hreflang="lt" href="https://norstat.co/lt/"><link rel="alternate" hreflang="lv" href="https://norstat.co/lv/"><link rel="alternate" hreflang="nl" href="https://norstat.co/nl/"><link rel="alternate" hreflang="pl" href="https://norstat.co/pl/"><link rel="alternate" hreflang="pt-BR" href="https://norstat.co/pt-br/"><link rel="alternate" hreflang="sv" href="https://norstat.co/sv/"><link rel="alternate" hreflang="x-default" href="https://norstat.co/"><script type="application/ld+json">[{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://norstat.co/no/norstat-no/","url":"https://norstat.co/no/norstat-no/","name":"Norstat - Data å stole på for beslutninger som betyr noe.","isPartOf":{"@id":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/#website"},"datePublished":"2023-09-16T15:53:05+00:00","dateModified":"2026-03-17T13:24:35+00:00","description":"Data er ikke vanskelig å finne, men data av høy kvalitet er det. Hos Norstat får du den mest pålitelige informasjonen fra de rette personene.","breadcrumb":{"@id":"https://norstat.co/no/norstat-no/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https://norstat.co/no/norstat-no/"]}]},{"@type":"BreadcrumbList","@id":"https://norstat.co/no/norstat-no/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://norstat.co/"},{"@type":"ListItem","position":2,"name":"Norstat"}]},{"@type":"WebSite","@id":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/#website","url":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/","name":"Norstat","description":"Know your world","publisher":{"@id":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/#organization","name":"Norstat","alternateName":"Norstat","url":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/#/schema/logo/image/","url":"https://wp.norstat.co/wp-content/uploads/2023/09/norstat_logo_black.png","contentUrl":"https://wp.norstat.co/wp-content/uploads/2023/09/norstat_logo_black.png","width":250,"height":109,"caption":"Norstat"},"image":{"@id":"https://qz6h455ce5dwfrqzd9vr74d327xijhkz.norstat.co/#/schema/logo/image/"},"sameAs":["https://linkedin.com/company/norstat"],"ethicsPolicy":"https://norstat.co/company/code-of-conduct/"}]}]</script><link rel="stylesheet" href="/_astro/astro-navbar.Bom3qTcx.css"><style>#CybotCookiebotDialog{transform:translate(-50%,-50%)scale(.95)!important}@media screen and (width>=1024px){#CybotCookiebotDialog{transform:translate(-50%,-50%)scale(.7)!important}}#CybotCookiebotDialogHeader{visibility:hidden!important;display:none!important}#CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonSliderWrapper input[type=checkbox].CybotCookiebotDialogBodyLevelButton{background-color:#d5dee1!important}#CybotCookiebotDialog input:checked+.CybotCookiebotDialogBodyLevelButtonSlider{background-color:#2c2f31!important}
+</style></head> <body class="bg-dark-green"> <div class="mx-auto max-lg:pt-[109px]"> <header class="z-10 flex h-[109px] w-full items-center justify-between px-[20px] max-lg:fixed max-lg:top-0 md:px-[40px] lg:px-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] inverted bg-dark-green text-white">  <div class="flex items-center justify-between"> <a href="https://norstat.co/no"> <div class="logo w-[112px] md:w-[161px]"> <img src="/images/norstat_logo_white.svg" alt=""> </div> </a> </div> <nav class="astronav-toggle bg-dark-green text-white hidden absolute z-10 top-[109px] bg-opacity-100 left-0 w-full shadow-md pb-[20px] lg:top-0 lg:relative lg:w-auto lg:flex lg:grow lg:shadow-none lg:pb-0 max-lg:[top:108px] max-lg:pb-[102px]">  <ul class="menu flex flex-col max-lg:px-12 max-md:px-7 lg:ml-[47px] lg:flex-row lg:items-center lg:gap-[32px]"> <li> <menu class="astronav-dropdown group" aria-expanded="false"> <button class="underlined-item ui--white block-underlined flex w-[200px] items-center max-lg:w-full max-lg:justify-between max-lg:text-left max-lg:text-[20px] lg:w-auto lg:justify-center"> <span>Løsninger</span> <svg class="text-white menu-chevron lg:hidden" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="m112 328l144-144l144 144"></path> </svg> </button> <div class="dropdown-toggle hidden relative w-full"> <div class="fixed left-0 top-0 z-30 h-full w-full bg-black opacity-30 max-lg:hidden"></div> <svg class="absolute left-[90px] top-[20px] z-40 max-lg:hidden lg:left-[20px]" width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10 0L19.5263 16.5H0.473721L10 0Z" fill="white"></path> </svg> <div class="max-lg:bg-dark-green left-[-95px] z-40 lg:absolute lg:left-[-200px] lg:top-[36px] lg:bg-white lg:p-[40px] lg:p-[64px]"> <div class="items-start justify-between max-lg:pt-[32px] lg:flex lg:pt-[22px]"> <ul class="links lg:columns-2"> <li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Løsninger</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Få en oversikt </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/full-service/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Full service</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Full støtte gjennom hele prosessen </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/samle-only/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Sample only</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Tilgang til våre forbrukerpaneler </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full lg:break-after-column"> <a href="https://norstat.co/no/markedsundersokelser/metoder/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Metoder</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Den riktige metoden for det spesifikke målet </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/hvordan-det-fungerer/mynorstat/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">MyNorstat</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Ditt intelligente arbeidsområde </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://testingtime.com/en/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">TestingTime</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Koordinert testing </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/norstat-express/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Norstat Express</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Tilbakemeldinger innen én time </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/dashbords/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Norstat Dashboards</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Umiddelbar oversikt </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/norstat-voices/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Norstat Voices</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Kjenn dine folk, over tid </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/integrated-service/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Norstat Integrated Data Services.</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Maksimering av dataene dine </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/losninger/norstat-live/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Norstat Live</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Selvbetjent plattform </p> </a> </li> </ul> <div class="calculator w-[310px] bg-light-gray p-[24px] max-lg:max-w-full"> <h4 class="text-[20px] font-semibold leading-[110%] text-dark-green"> Få et tilbud </h4> <p class="mt-[4px] text-[16px] font-light leading-[150%] text-body-copy"> Vi vil være en del av din suksess. </p> <a href="/no/kom-i-gang/fa-et-tilbud/"> <div class="mt-[23px] flex h-[47px] w-[228px] items-center justify-between rounded-sm bg-norstat-green px-6 py-3 transition hover:bg-norstat-green-hover active:scale-105"> <div class="text-[16px] font-semibold leading-[150%] text-dark-green"> Kom i gang </div> <div class=""> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M14.2417 7.9895H0.978516" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> </svg> </div> </div> </a> </div> </div> </div> </div> </menu> </li><li> <menu class="astronav-dropdown group" aria-expanded="false"> <button class="underlined-item ui--white block-underlined flex w-[200px] items-center max-lg:w-full max-lg:justify-between max-lg:text-left max-lg:text-[20px] lg:w-auto lg:justify-center"> <span>Hvordan det fungerer</span> <svg class="text-white menu-chevron lg:hidden" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="m112 328l144-144l144 144"></path> </svg> </button> <div class="dropdown-toggle hidden relative w-full"> <div class="fixed left-0 top-0 z-30 h-full w-full bg-black opacity-30 max-lg:hidden"></div> <svg class="absolute left-[90px] top-[20px] z-40 max-lg:hidden lg:left-[20px]" width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10 0L19.5263 16.5H0.473721L10 0Z" fill="white"></path> </svg> <div class="max-lg:bg-dark-green left-[-95px] z-40 lg:absolute lg:left-[-200px] lg:top-[36px] lg:bg-white lg:p-[40px] lg:p-[64px]"> <div class="items-start justify-between max-lg:pt-[32px] lg:flex lg:pt-[22px]"> <ul class="links"> <li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/hvordan-det-fungerer/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Hvordan det fungerer</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Slik leverer vi den beste datainnsamlingen </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/hvordan-det-fungerer/forbrukerpaneler/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Forbrukerpanel</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Ekte tilbakemeldinger fra ekte mennesker </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/b2b/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">B2B-målgrupper</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Verifiserte personer i arbeidslivet </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/hvordan-det-fungerer/datakvalitet/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Datakvalitet</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Datakvalitet er vår kjerne </p> </a> </li> </ul> <div class="calculator w-[310px] bg-light-gray p-[24px] max-lg:max-w-full"> <h4 class="text-[20px] font-semibold leading-[110%] text-dark-green"> Trenger du data for din beslutning? </h4> <p class="mt-[4px] text-[16px] font-light leading-[150%] text-body-copy"> Vi vil være en del av din suksess. </p> <a href="/no/kom-i-gang/fa-et-tilbud/"> <div class="mt-[23px] flex h-[47px] w-[228px] items-center justify-between rounded-sm bg-norstat-green px-6 py-3 transition hover:bg-norstat-green-hover active:scale-105"> <div class="text-[16px] font-semibold leading-[150%] text-dark-green"> Få et tilbud </div> <div class=""> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M14.2417 7.9895H0.978516" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> </svg> </div> </div> </a> </div> </div> </div> </div> </menu> </li><li> <a href="https://norstat.co/no/markeder/" class="underlined-item ui--white block-underlined flex max-lg:text-[20px]"> Hvor vi er </a> </li><li> <menu class="astronav-dropdown group" aria-expanded="false"> <button class="underlined-item ui--white block-underlined flex w-[200px] items-center max-lg:w-full max-lg:justify-between max-lg:text-left max-lg:text-[20px] lg:w-auto lg:justify-center"> <span>Ressurser</span> <svg class="text-white menu-chevron lg:hidden" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="m112 328l144-144l144 144"></path> </svg> </button> <div class="dropdown-toggle hidden relative w-full"> <div class="fixed left-0 top-0 z-30 h-full w-full bg-black opacity-30 max-lg:hidden"></div> <svg class="absolute left-[90px] top-[20px] z-40 max-lg:hidden lg:left-[20px]" width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10 0L19.5263 16.5H0.473721L10 0Z" fill="white"></path> </svg> <div class="max-lg:bg-dark-green left-[-95px] z-40 lg:absolute lg:left-[-200px] lg:top-[36px] lg:bg-white lg:p-[40px] lg:p-[64px]"> <div class="items-start justify-between max-lg:pt-[32px] lg:flex lg:pt-[22px]"> <ul class="links"> <li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/ressurser/quarterly-data/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Norstat Quarterly Data</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Sammenlign data på tvers av land </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/ressurser/case-studier/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Casestudier</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Se ekte eksempler på våre løsninger i praksis </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/ressurser/artikler/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Artikler</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy"> Få kunnskap med våre gratis ressurser </p> </a> </li> </ul> <div class="calculator w-[310px] bg-light-gray p-[24px] max-lg:max-w-full"> <h4 class="text-[20px] font-semibold leading-[110%] text-dark-green"> Ta kontakt med en ekspert </h4> <p class="mt-[4px] text-[16px] font-light leading-[150%] text-body-copy">  </p> <a href="/no/kom-i-gang/kontakt-ekspert"> <div class="mt-[23px] flex h-[47px] w-[228px] items-center justify-between rounded-sm bg-norstat-green px-6 py-3 transition hover:bg-norstat-green-hover active:scale-105"> <div class="text-[16px] font-semibold leading-[150%] text-dark-green"> Book a meeting </div> <div class=""> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M14.2417 7.9895H0.978516" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> </svg> </div> </div> </a> </div> </div> </div> </div> </menu> </li><li> <menu class="astronav-dropdown group" aria-expanded="false"> <button class="underlined-item ui--white block-underlined flex w-[200px] items-center max-lg:w-full max-lg:justify-between max-lg:text-left max-lg:text-[20px] lg:w-auto lg:justify-center"> <span>Selskap</span> <svg class="text-white menu-chevron lg:hidden" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="m112 328l144-144l144 144"></path> </svg> </button> <div class="dropdown-toggle hidden relative w-full"> <div class="fixed left-0 top-0 z-30 h-full w-full bg-black opacity-30 max-lg:hidden"></div> <svg class="absolute left-[90px] top-[20px] z-40 max-lg:hidden lg:left-[20px]" width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10 0L19.5263 16.5H0.473721L10 0Z" fill="white"></path> </svg> <div class="max-lg:bg-dark-green left-[-95px] z-40 lg:absolute lg:left-[-200px] lg:top-[36px] lg:bg-white lg:p-[40px] lg:p-[64px]"> <div class="items-start justify-between max-lg:pt-[32px] lg:flex lg:pt-[22px]"> <ul class="links"> <li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/selskap/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Selskap</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy">  </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/selskap/karrierer/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Karrierer</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy">  </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/nyheter/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Nyheter</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy">  </p> </a> </li><li class="mb-[20px] w-[300px] max-lg:max-w-full"> <a href="https://norstat.co/no/selskap/baerekraft/"> <h4 class="text-[20px] font-semibold leading-[120%] tracking-[-0.264px] lg:text-[24px] lg:text-dark-green"> <span class="underlined-item">Bærekraft</span> </h4> <p class="text-[16px] font-light leading-[150%] max-lg:opacity-60 lg:text-body-copy">  </p> </a> </li> </ul>  </div> </div> </div> </menu> </li><li> <a href="https://norstat.co/no/kontakt/" class="underlined-item ui--white block-underlined flex max-lg:text-[20px]"> Kontakt </a> </li> </ul> <div class="bg-dark-green text-white lg:hidden fixed bottom-0 w-full z-1 py-4 pt-4 pb-8 flex items-center justify-center gap-6"> <div class="lang shrink-0"> <menu class="astronav-dropdown group" aria-expanded="false"> <button class="flex items-center gap-[6px]" aria-label="Language: Norsk bokmål"> <span class="text-[16px] font-semibold leading-[150%]"> NO </span> <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </button> <div class="dropdown-toggle hidden relative"> <div class="fixed left-0 top-0 z-10 h-full w-full bg-black opacity-30"></div> <div class="fixed left-0 top-0 z-40 h-full max-h-full overflow-auto bg-white p-[32px]"> <div class="flex items-start justify-between"> <ul class="links"> <li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> English </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/cs/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Čeština </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/da/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Dansk </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/nl/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Nederlands </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/et/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Eesti </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/es/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Español </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/fi/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Suomi </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/fr/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Français </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/de/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Deutsch </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/it/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Italiano </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/lv/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Latviešu </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/lt/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Lietuvių </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/pl/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Polski </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/pt-br/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Português </h4> </a> </li><li class="mb-[20px] w-[200px]"> <a href="https://norstat.co/sv/"> <h4 class="text-[24px] font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Svenska </h4> </a> </li> </ul> </div> </div> </div> </menu> </div> <div class="login text-[16px] font-semibold leading-[150%]"> <a href="https://norstat.co/no/login/" class="block"> Log in </a> </div> <div class="get_start"> <a href="/no/kom-i-gang/"> <div class="flex h-[47px] w-[132px] items-center justify-center rounded-sm bg-norstat-green px-6 py-3 transition hover:bg-norstat-green-hover active:scale-105"> <div class="text-[16px] font-semibold leading-[150%] text-dark-green max-lg:text-center max-lg:leading-[105%]"> Kom i gang </div> </div> </a> </div> </div>  </nav> <div class="right flex items-center gap-[15px] lg:gap-[26px]"> <div class="block lg:hidden"> <button id="astronav-menu" aria-label="Toggle Menu">  <svg fill="currentColor" class="text-gray-800 h-5 w-5" width="24" height="24" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"> <title>Toggle Menu</title> <path class="astronav-toggle hidden" fill-rule="evenodd" clip-rule="evenodd" d="M18.278 16.864a1 1 0 01-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 01-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 011.414-1.414l4.829 4.828 4.828-4.828a1 1 0 111.414 1.414l-4.828 4.829 4.828 4.828z"></path> <path class="astronav-toggle" fill-rule="evenodd" d="M4 5h16a1 1 0 010 2H4a1 1 0 110-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2z"></path> </svg>  </button> </div> <div class="lang shrink-0 max-lg:hidden lg:ml-[16px]"> <menu class="astronav-dropdown group" aria-expanded="false"> <button class="flex items-center gap-[6px]" aria-label="Language: Norsk bokmål"> <span class="text-[16px] font-semibold leading-[150%]"> NO </span> <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </button> <div class="dropdown-toggle hidden relative"> <div class="fixed left-0 top-0 z-10 h-full w-full bg-black opacity-30"></div> <svg class="absolute left-0 top-[20px] z-10" width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10 0L19.5263 16.5H0.473721L10 0Z" fill="white"></path> </svg> <div class="absolute left-[-150px] top-[36px] z-40 rounded-md bg-white p-4"> <div class="flex items-start justify-between"> <ul class="links"> <li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> English </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/cs/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Čeština </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/da/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Dansk </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/nl/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Nederlands </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/et/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Eesti </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/es/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Español </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/fi/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Suomi </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/fr/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Français </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/de/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Deutsch </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/it/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Italiano </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/lv/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Latviešu </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/lt/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Lietuvių </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/pl/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Polski </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/pt-br/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Português </h4> </a> </li><li class="mb-[20px] w-[200px] last:mb-0"> <a href="https://norstat.co/sv/" class="transition-opacity hover:opacity-60"> <h4 class="text-xl font-semibold leading-[120%] tracking-[-0.264px] text-dark-green"> Svenska </h4> </a> </li> </ul> </div> </div> </div> </menu> </div> <div class="search cursor-pointer"> <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_144_1365)"> <path d="M13.7695 10.7947C14.2983 9.76711 14.5763 8.6011 14.5763 7.43509C14.5763 3.39778 11.3085 0.111084 7.28814 0.111084C3.2678 0.111084 0 3.39778 0 7.43509C0 11.4724 3.2678 14.7591 7.28814 14.7591C8.50169 14.7591 9.70848 14.453 10.7661 13.87L10.1492 12.5728C9.28136 13.0465 8.29153 13.3016 7.28814 13.3016C4.02034 13.3016 1.35593 10.6708 1.35593 7.43509C1.35593 4.19941 4.02034 1.5686 7.28814 1.5686C10.5559 1.5686 13.2203 4.19941 13.2203 7.43509C13.2203 8.3679 13.0034 9.26427 12.5831 10.0878C12.0271 11.1663 12.3525 12.4854 13.3288 13.083L19.3288 16.7705L20 15.5024L14 11.8149C13.6746 11.6182 13.5729 11.1663 13.7695 10.7874V10.7947Z" fill="white"></path> </g> <defs> <clipPath id="clip0_144_1365"> <rect width="20" height="16.6667" fill="white" transform="translate(0 0.111084)"></rect> </clipPath> </defs> </svg> </div> <div class="login text-[16px] font-semibold leading-[150%]"> <a href="https://norstat.co/no/login/" class="block max-lg:hidden lg:hidden"> <svg class="svg-icon h-[20px] w-[20px]" style="vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"> <path d="M426.666667 736V597.333333H128v-170.666666h298.666667V288L650.666667 512 426.666667 736M341.333333 85.333333h384a85.333333 85.333333 0 0 1 85.333334 85.333334v682.666666a85.333333 85.333333 0 0 1-85.333334 85.333334H341.333333a85.333333 85.333333 0 0 1-85.333333-85.333334v-170.666666h85.333333v170.666666h384V170.666667H341.333333v170.666666H256V170.666667a85.333333 85.333333 0 0 1 85.333333-85.333334z" fill=""></path> </svg> </a> <a href="https://norstat.co/no/login/" class="hidden max-lg:hidden lg:block"> Log in </a> </div> <div class="get_start max-lg:hidden"> <a href="/no/kom-i-gang/"> <div class="flex h-[47px] w-[132px] items-center justify-center rounded-sm bg-norstat-green px-6 py-3 transition hover:bg-norstat-green-hover active:scale-105"> <div class="text-[16px] font-semibold leading-[150%] text-dark-green"> Kom i gang </div> </div> </a> </div> </div>  <script type="module">globalThis.process??={},globalThis.process.env??={},document.addEventListener(`DOMContentLoaded`,function(){document.getElementById(`astronav-menu`)?.addEventListener(`click`,()=>{[...document.querySelectorAll(`.astronav-toggle`)].forEach(e=>{e.classList.toggle(`hidden`)})});let e=document.querySelectorAll(`.astronav-dropdown`);e.forEach(t=>{t.querySelector(`button`)?.addEventListener(`click`,n=>{t.classList.toggle(`open`),t.setAttribute(`aria-expanded`,t.getAttribute(`aria-expanded`)===`true`?`false`:`true`),t.hasAttribute(`open`)?t.removeAttribute(`open`):t.setAttribute(`open`,``),(t?.querySelector(`.dropdown-toggle`))?.classList.toggle(`hidden`),Array.from(e).filter(e=>e!==t).forEach(e=>{e.classList.remove(`open`),e.removeAttribute(`open`),e.setAttribute(`aria-expanded`,`false`),e.querySelector(`.dropdown-toggle`)?.classList.add(`hidden`)}),n.stopPropagation()})}),document.addEventListener(`click`,()=>{e.forEach(e=>{e.classList.remove(`open`),e.removeAttribute(`open`),e.setAttribute(`aria-expanded`,`false`)}),document.querySelectorAll(`.dropdown-toggle`).forEach(e=>e.classList.add(`hidden`))})});</script> </header><div class="lazyblock-ns-hero-1LGzat wp-block-lazyblock-ns-hero"><section
+  class="hero bg-video lg:h-[666px] px-[20px] md:px-[40px] lg:px-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] lg:flex">
+    <video class="bg-video__content" autoplay muted loop playsinline>
+    <source src="https://aws.norstat.no/video/Norstat-Global-Hero-footage_small.mp4" type="video/mp4">
+ </video>
+    <h1
+      class="animate-fade-right animate-ease-out lg:w-[644px] text-white text-[40px] lg:text-[76px] font-semibold leading-[101%] pt-[20px] lg:pt-[169px]">
+      Data til å stole på &#8211; for beslutninger som betyr noe
+    </h1>
+  <div
+    class="animate-fade-left animate-ease-out pb-[36px] mt-[239px] lg:pb-0 lg:w-[533px] lg:mt-[185px] lg:ml-[135px]">
+      <p class="text-white text-[16px] font-light leading-[130%]">
+        Å finne data er ikke vanskelig, men å få tak i høykvalitetsdata er sjeldnere. Hos Norstat får du ekte data samlet inn fra virkelige mennesker – et naturlig utgangspunkt for markedsundersøkelser. Slik at din neste avgjørelse er den rette. Global rekkevidde. Global kvalitet.
+      </p>
+    <a href="https://norstat.co/no/kom-i-gang/" class="inline-block">
+      <div
+        class="mt-[23px] h-[47px] px-6 py-3 rounded-sm flex items-center justify-between transition bg-norstat-green hover:bg-norstat-green-hover active:scale-105">
+          <div class="text-dark-green text-[16px] font-semibold leading-[150%]">
+            Kom i gang
+          </div>
+        <div class="ml-[40px]">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211"
+              stroke="#031C1C"
+              stroke-width="1.5"
+              stroke-linecap="round"></path>
+            <path
+              d="M14.2417 7.9895H0.978516"
+              stroke="#031C1C"
+              stroke-width="1.5"
+              stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+<style>
+  .bg-video {
+  position: relative;
+  width: 100%;
+  height: 666px;
+  overflow: hidden;
+}
+.bg-video__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+  
+</style></div><div class="lazyblock-ns-marketing-bullet-Z1JFPjT wp-block-lazyblock-ns-marketing-bullet"><section class="marketing p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] bg-white">
+    <h2
+      class="lg:w-[677px] mx-auto text-[32px] md:text-[40px] font-semibold leading-[110%] text-center text-black">
+      Know your world
+    </h2>
+  <p
+    class="mt-[11px] lg:w-[677px] mx-auto text-[16px] font-light leading-[150%] text-body-copy text-center">
+    Forstå målgruppen din bedre enn noen andre. Bruk våre høykvalitets forbrukerpaneler til å forbedre presisjonen i dine kommersielle aktiviteter. 
+  </p>
+  <div class="mt-[38px]">
+    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[16px] text-black">
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Markedsforståelse
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Kundeopplevelse
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Merkevareytelse
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Merkevaretracking
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Innovasjon og produktutvikling
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  UX og UI design
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Prissetting
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Målgruppesegmentering
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Konsept og kreativ testing
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Kampanje- og annonseeffektivitet
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Shoppingatferd
+              </li>
+              <li class="text-[20px] font-semibold leading-[150%] tracking-[-0.22px] flex items-center gap-[6px]">
+                <svg
+                  class="shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 28 28"
+                  fill="none">
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="12.9044"
+                    stroke="#00C999"
+                    stroke-width="1.19118"
+                  />
+                  <path
+                    d="M8.44116 14.54L12.0469 17.9705L19.5588 10.8235"
+                    stroke="#00C999"
+                    stroke-width="1.58824"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                  Offentlig oppfatning og meningsmåling
+              </li>
+    </ul>
+  </div>
+</section></div><div class="lazyblock-ns-marketing-video-Zepjp wp-block-lazyblock-ns-marketing-video"><section
+  class="marketing__video p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] bg-white text-center">
+    <h2
+      class="text-[32px] md:text-[40px] text-black font-semibold leading-[110%]">
+      Konkurransefortrinn gjennom bedre data
+    </h2>
+  <div class="mt-[15px] text-[16px] font-light leading-[150%] text-body-copy">
+    <p>Vi leverer data du kan stole på, så du kan ta gode og informerte beslutninger. </p>
+  </div>
+  <div
+    class="buttons flex flex-col md:flex-row md:gap-[15px] items-center md:justify-center">
+    <a
+      href="https://norstat.co/no/how-it-works/"
+      class="mt-[23px] h-[47px] px-6 py-3 rounded-sm flex items-center justify-between bg-norstat-green hover:bg-norstat-green-hover transition active:scale-105">
+      <div class="text-dark-green text-[16px] font-semibold leading-[150%]">
+        Hva vi gjør
+      </div>
+      <div class="ml-[40px]">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211"
+            stroke="#031C1C"
+            stroke-width="1.5"
+            stroke-linecap="round"></path>
+          <path
+            d="M14.2417 7.9895H0.978516"
+            stroke="#031C1C"
+            stroke-width="1.5"
+            stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </a>
+    <a
+      href="https://norstat.co/no/kom-i-gang/"
+      class="mt-[23px] h-[47px] px-6 py-3 border-[1px] border-dark-green rounded-sm flex items-center justify-between hover:bg-body-copy-hover transition active:scale-105">
+      <div class="text-dark-green text-[16px] font-semibold leading-[150%]">
+        Kom i gang
+      </div>
+      <div class="ml-[40px]">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211"
+            stroke="#031C1C"
+            stroke-width="1.5"
+            stroke-linecap="round"></path>
+          <path
+            d="M14.2417 7.9895H0.978516"
+            stroke="#031C1C"
+            stroke-width="1.5"
+            stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </a>
+  </div>
+  <div class="video relative mt-[58.02px] lg:px-[175px] w-full h-auto mx-auto">
+    <video
+       controls 
+      
+      
+       loop 
+      src="https://aws.norstat.no/video/Norstat_Brand-movie_medium.mp4"
+       class="w-full">
+      <p>video not supported</p>
+    </video>
+  </div>
+</section></div><div class="lazyblock-ns-numbers-Z8kAaU wp-block-lazyblock-ns-numbers"><section class="norstat__numbers p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] bg-white">
+      <h2 class="text-[32px] md:text-[40px] font-semibold leading-[110%]">
+        Norstat i tall
+      </h2>
+    <div
+      class="numbers mt-[14px] flex flex-col md:flex-row md:flex-wrap md:items-start md:gap-[62px] lg:gap-0 md:justify-between">
+      <div class="number w-[282px]">
+        <h3
+          class="text-[112px] font-normal font-norstat-number leading-normal   text-norstat-green  ">
+            14
+        </h3>
+        <p class="text-[20px] font-light leading-[150%] text-body-copy">
+          millioner forbrukere i vårt nettverk av respondenter
+        </p>
+      </div>
+      <div class="number w-[282px]">
+        <h3
+          class="text-[112px] font-normal font-norstat-number leading-normal   text-norstat-green  ">
+          45
+        </h3>
+        <p class="text-[20px] font-light leading-[150%] text-body-copy">
+          land og sterk lokal ekspertise
+        </p>
+      </div>
+      <div class="number w-[282px]">
+        <h3
+          class="text-[112px] font-normal font-norstat-number leading-normal   text-norstat-green  ">
+          19
+        </h3>
+        <p class="text-[20px] font-light leading-[150%] text-body-copy">
+          tusen prosjekter fullført i fjor
+        </p>
+      </div>
+      <div class="number w-[282px]">
+        <h3
+          class="text-[112px] font-normal font-norstat-number leading-normal   text-norstat-green  ">
+           9
+        </h3>
+        <p class="text-[20px] font-light leading-[150%] text-body-copy">
+          millioner intervjuer utført for våre kunders markedsundersøkelser i fjor
+        </p>
+      </div>
+    </div>
+  </section></div><div class="lazyblock-ns-2-col-image-content-Zcgi6H wp-block-lazyblock-ns-2-col-image-content"><section class=" image_content flex flex-col md:gap-[60px] lg:gap-[135px] items-center justify-between p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px]  md:flex-row 
+ bg-white ">
+
+  <div class=" animate-fade-right animate-ease-out relative md:w-1/2 ">
+
+    <img decoding="async" src="https://wp.norstat.co/wp-content/uploads/2023/10/Home_01-2.jpg" alt="" class="w-full" />
+  </div>
+
+  <div class=" content md:w-1/2 animate-fade-left animate-ease-out ">
+      <h2 class="mt-[33px] md:mt-0 text-[32px] lg:text-[40px] font-semibold leading-[110%] text-dark-green ">
+        Muligheter som vil styrke din forståelse
+      </h2>
+      <div class="content mt-[18px] md:mt-[34px] text-[16px] font-light leading-[150%] text-body-copy prose prose-md">
+        <p class="mt-[18px] md:mt-[34px] text-[16px] font-light leading-[150%] text-body-copy" style="text-align: left;">Med Norstat får du teknologien, menneskene og prosessene til å samle pålitelige data om ethvert ønsket emne eller målgruppe – over lang tid eller innen en time. Alltid skreddersydd for ditt spesifikke behov.  </p>
+<p> </p>
+      </div>
+        <a href="https://norstat.co/no/kom-i-gang/kontakt-ekspert" class="inline-block">
+          <div class="mt-[24px] h-[47px] px-6 py-3 rounded-sm flex items-center justify-between bg-norstat-green hover:bg-norstat-green-hover transition active:scale-105">
+            <div class="text-dark-green text-[16px] font-semibold leading-[150%]">
+              Ta kontakt med en ekspert
+            </div>
+            <div class="ml-[40px]">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211"
+                  stroke="#031C1C"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M14.2417 7.9895H0.978516"
+                  stroke="#031C1C"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+          </div>
+        </a>
+
+  </div>
+</section>
+</div><div class="lazyblock-ns-2-col-image-content-2gRN2K wp-block-lazyblock-ns-2-col-image-content"><section class=" image_content flex flex-col md:gap-[60px] lg:gap-[135px] items-center justify-between p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px]  md:flex-row-reverse 
+ bg-white ">
+
+  <div class=" animate-fade-right animate-ease-out relative md:w-1/2 ">
+
+    <img decoding="async" src="https://wp.norstat.co/wp-content/uploads/2026/03/Norstat-locations-global.jpg" alt="Global map showing Norstat locations" class="w-full" />
+  </div>
+
+  <div class=" content md:w-1/2 animate-fade-left animate-ease-out ">
+      <h2 class="mt-[33px] md:mt-0 text-[32px] lg:text-[40px] font-semibold leading-[110%] text-dark-green ">
+        Alltid i tett kontakt med markedet
+      </h2>
+      <div class="content mt-[18px] md:mt-[34px] text-[16px] font-light leading-[150%] text-body-copy prose prose-md">
+        <p>Siden starten i 1997 har Norstat blitt en <span data-teams="true"> ledende leverandør av datainnsamling for markedsundersøkelser og innsikt i Europa og Nord- og Sør-Amerika</span>. I dag tilbyr vi tilgang til over 14 millioner respondenter i 45 land &#8211; og vi har kontorer i 22 av dem. </p>
+      </div>
+
+  </div>
+</section>
+</div><div class="lazyblock-ns-banner-logos-Z2tPofa wp-block-lazyblock-ns-banner-logos"><section class="testimonial p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] bg-white">
+
+    <h2 class="text-[40px] font-semibold leading-[110%] text-black">
+    Du er i godt selskap:  </h2>
+  
+        <div class="logos mt-[50px] flex lg:justify-between md:justify-around flex-wrap items-center">
+      
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/NL-Kantar.png"
+          alt=""
+          class="max-w-[156px] max-h-[60px]"
+        />
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/DK-publicis.png"
+          alt=""
+          class="max-w-[156px] max-h-[60px]"
+        />
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/TT-Vodafone-logo.png"
+          alt=""
+          class="max-w-[156px] max-h-[60px]"
+        />
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/EE-Telia.png"
+          alt=""
+          class="max-w-[156px] max-h-[60px]"
+        />
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/TT-Microsoft-logo.png"
+          alt=""
+          class="max-w-[156px] max-h-[60px]"
+        />
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/TT-Zalando-logo.png"
+          alt=""
+          class="max-w-[156px] max-h-[60px]"
+        />
+            
+    </div>
+        
+</section></div><div class="lazyblock-ns-testimonial-carousel-1hjeR1 wp-block-lazyblock-ns-testimonial-carousel"><section class="testimonial p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] bg-white">
+    
+        <div class="car__item hidden w-full bg-dark-green">
+      <div class="flex gap-[75px] flex-col-reverse lg:flex-row lg:gap-[103px] items-center bg-[url('/images/casestudy-bg-mobile.png')] lg:bg-[url('/images/casestudy-bg.png')] bg-top bg-contain lg:bg-right lg:bg-contain bg-no-repeat">
+        <div class="info p-[24px] lg:w-1/2 lg:pl-[110px] lg:pt-[110px]">
+                    <h2 class="text-[30px] font-semibold leading-[110%] text-white">
+            Kundesuksess          </h2>
+                              <div class="mt-[30px] text-[16px] font-light leading-[150%] text-white">
+            <p>&#8220;Vi er glade for å ha inngått samarbeid med Norstat for vår digitale kampanjetesting gjennom Norstat Live, noe som gjør det mulig for oss å effektivt nå våre ønskede målgrupper. Norstat har vist sin støtte i å evaluere effektiviteten til våre digitale kampanjer, til fordel for både oss og våre kunder.&#8221;</p>          </div>
+                              <div class="mt-[24px] text-[16px] font-semibold leading-[110%] text-white">
+            <p>Karolina Nilvang, Research &#038; Effect Manager </p>
+            <p>Schibsted</p>
+          </div>
+                                <div class="mb-[35px] lg:mb-[109px]"></div>
+                    </div>
+        <div class="main__logo pt-[75px] lg:pt-0">
+          <img decoding="async"
+            src="https://wp.norstat.co/wp-content/uploads/2023/10/NO-Shibsted-logo.png"
+            alt=""
+            class="invert mx-auto max-w-xs lg:w-auto"
+          />
+        </div>
+      </div>
+    </div>
+        <div class="car__item hidden w-full bg-dark-green">
+      <div class="flex gap-[75px] flex-col-reverse lg:flex-row lg:gap-[103px] items-center bg-[url('/images/casestudy-bg-mobile.png')] lg:bg-[url('/images/casestudy-bg.png')] bg-top bg-contain lg:bg-right lg:bg-contain bg-no-repeat">
+        <div class="info p-[24px] lg:w-1/2 lg:pl-[110px] lg:pt-[110px]">
+                    <h2 class="text-[30px] font-semibold leading-[110%] text-white">
+            Kundesuksess          </h2>
+                              <div class="mt-[30px] text-[16px] font-light leading-[150%] text-white">
+            <p>&#8220;Vi har jobbet med dem i mange år nå, og de har alltid levert uvurderlig innsikt ved å bruke deres høykvalitets nettpanel og erfaring med forskning på radioreklame, og hjelper oss med å nå målet vårt om å øke industriens inntekter. De administrerer prosjekter effektivt, og vi er alltid imponert over deres engasjement for innovasjon.&#8221; </p>          </div>
+                              <div class="mt-[24px] text-[16px] font-semibold leading-[110%] text-white">
+            <p>Mark Barber MBE, Planning Director, Radiocentre</p>
+            <p>Radiocentre</p>
+          </div>
+                                <div class="mb-[35px] lg:mb-[109px]"></div>
+                    </div>
+        <div class="main__logo pt-[75px] lg:pt-0">
+          <img decoding="async"
+            src="https://wp.norstat.co/wp-content/uploads/2023/10/UK-RadioCentre-logo.png"
+            alt=""
+            class="invert mx-auto max-w-xs lg:w-auto"
+          />
+        </div>
+      </div>
+    </div>
+        <div class="car__item hidden w-full bg-dark-green">
+      <div class="flex gap-[75px] flex-col-reverse lg:flex-row lg:gap-[103px] items-center bg-[url('/images/casestudy-bg-mobile.png')] lg:bg-[url('/images/casestudy-bg.png')] bg-top bg-contain lg:bg-right lg:bg-contain bg-no-repeat">
+        <div class="info p-[24px] lg:w-1/2 lg:pl-[110px] lg:pt-[110px]">
+                    <h2 class="text-[30px] font-semibold leading-[110%] text-white">
+            Kundesuksess          </h2>
+                              <div class="mt-[30px] text-[16px] font-light leading-[150%] text-white">
+            <p>«Det er ikke nok at kundene våre bare er generelt fornøyde. Selv om studier viser at eiere av Toyota er generelt mer tilfredse enn eiere av andre biler, ønsker vi å være enda bedre. I over 10 år har vi vært fornøyde med Norstats hjelp for å komme enda nærmere kundene gjennom pålitelig innsamling av ærlig og konstruktiv tilbakemelding.”</p>          </div>
+                              <div class="mt-[24px] text-[16px] font-semibold leading-[110%] text-white">
+            <p>Ralf Karup-Jensen, Senior Specialist, Customer Experience,</p>
+            <p>Toyota</p>
+          </div>
+                              <a href="https://norstat.co/resources/case-studies/toyota" class="inline-block">
+              <div class="mt-[24px] mb-[35px] lg:mb-[109px] h-[47px] px-6 py-3 bg-dark-green rounded-sm flex items-center justify-between">
+                <div class="text-white text-[16px] font-semibold leading-[150%]">
+                  Les hele saken                </div>
+                <div class="ml-[40px]">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M9.08398 1.35779L14.9787 7.98937L9.08398 14.6209"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M14.2417 7.98938H0.978516"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </a>
+                    </div>
+        <div class="main__logo pt-[75px] lg:pt-0">
+          <img decoding="async"
+            src="https://wp.norstat.co/wp-content/uploads/2023/10/DK-Toyota.png"
+            alt=""
+            class="invert mx-auto max-w-xs lg:w-auto"
+          />
+        </div>
+      </div>
+    </div>
+        
+        <div class="logos mt-[50px] grid grid-cols-2 gap-8 md:grid-cols-2 lg:grid-cols-3 justify-items-center items-center">
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/NO-Shibsted-logo.png"
+          alt=""
+          class="car__logo max-w-[156px] max-h-[60px] opacity-30 cursor-pointer"
+        />
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/UK-RadioCentre-logo.png"
+          alt=""
+          class="car__logo max-w-[156px] max-h-[60px] opacity-30 cursor-pointer"
+        />
+            <img decoding="async"
+          src="https://wp.norstat.co/wp-content/uploads/2023/10/DK-Toyota.png"
+          alt=""
+          class="car__logo max-w-[156px] max-h-[60px] opacity-30 cursor-pointer"
+        />
+          </div>
+    </section></div><div class="lazyblock-ns-latest-posts-1u1HfG wp-block-lazyblock-ns-latest-posts">
+<section
+  class="section__resources_headline p-[20px] md:p-[40px] lg:p-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] bg-white">
+    <h2 class="text-[40px] font-semibold leading-[110%] text-black">
+    Siste nytt  </h2>
+    
+
+  <div class="headline mt-[20px] md:mt-[41px] p-[24px] md:p-[52px] bg-light-gray">
+    <div class="info">
+      <span class="tag green h-[29.96px] py-[8.513px] px-[31.386px]  rounded-[64.913px] text-[14.624px] font-semibold leading-[150%] bg-dark-green text-norstat-green">
+        Nyheter      </span>
+    </div>
+    <div class="content mt-[19px] md:flex gap-[83px]">
+      <h3 class="md:w-1/2 text-[24px] md:text-[30px] font-semibold leading-[120%] tracking-[-0.264px] md:leading-[117%] text-dark-green">
+        Nytt partnerskap mellom BI og Norstat gir BI-studenter tilgang til verdifulle forbrukerdata      </h3>
+      <p class="md:w-1/5 pt-[20px] md:pt-0 text-[16px] font-light leading-[150%] text-body-copy">
+        F.v.: David Sagen (BI), Natalie Melleby (Norstat), Geir Bjønnes (BI), Per Olav Ramstad (Norstat), Lars Erling Olsen (BI), Marius Eriksen (BI).       </p>
+            <a class="inline-block" href="https://norstat.co/no/nyheter/nytt-partnerskap-mellom-bi-og-norstat-gir-bi-studenter-tilgang-til-verdifulle-forbrukerdata/">
+          <div class="h-[24px] flex items-center justify-between">
+            <div
+                class="text-dark-green text-[16px] font-semibold leading-[150%] underlined-item">
+                 
+                Les mer            </div>
+            <div class="ml-[8px]">
+              <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="17"
+                  height="16"
+                  viewBox="0 0 17 16"
+                  fill="none">
+                <path
+                    d="M9.10547 1.36842L15.0002 8L9.10547 14.6316"
+                    stroke="#00C999"
+                    stroke-width="1.5"
+                    stroke-linecap="round"></path>
+                <path
+                    d="M14.2632 8L1 8"
+                    stroke="#00C999"
+                    stroke-width="1.5"
+                    stroke-linecap="round"></path>
+              </svg>
+            </div>
+          </div>
+      </a>
+    </div>
+  </div>
+
+
+  <div class="headline mt-[20px] md:mt-[41px] p-[24px] md:p-[52px] bg-light-gray">
+    <div class="info">
+      <span class="tag green h-[29.96px] py-[8.513px] px-[31.386px]  rounded-[64.913px] text-[14.624px] font-semibold leading-[150%] bg-dark-green text-norstat-green">
+        Nyheter      </span>
+    </div>
+    <div class="content mt-[19px] md:flex gap-[83px]">
+      <h3 class="md:w-1/2 text-[24px] md:text-[30px] font-semibold leading-[120%] tracking-[-0.264px] md:leading-[117%] text-dark-green">
+        Norstat Express er blitt enda bedre – få svarene du trenger fra de rette menneskene      </h3>
+      <p class="md:w-1/5 pt-[20px] md:pt-0 text-[16px] font-light leading-[150%] text-body-copy">
+              </p>
+            <a class="inline-block" href="https://norstat.co/no/nyheter/slik-hjelper-norstat-express-deg-a-ta-bedre-beslutninger-med-svarene-du-trenger-nar-du-trenger-dem/">
+          <div class="h-[24px] flex items-center justify-between">
+            <div
+                class="text-dark-green text-[16px] font-semibold leading-[150%] underlined-item">
+                 
+                Les mer            </div>
+            <div class="ml-[8px]">
+              <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="17"
+                  height="16"
+                  viewBox="0 0 17 16"
+                  fill="none">
+                <path
+                    d="M9.10547 1.36842L15.0002 8L9.10547 14.6316"
+                    stroke="#00C999"
+                    stroke-width="1.5"
+                    stroke-linecap="round"></path>
+                <path
+                    d="M14.2632 8L1 8"
+                    stroke="#00C999"
+                    stroke-width="1.5"
+                    stroke-linecap="round"></path>
+              </svg>
+            </div>
+          </div>
+      </a>
+    </div>
+  </div>
+
+
+  <div class="headline mt-[20px] md:mt-[41px] p-[24px] md:p-[52px] bg-light-gray">
+    <div class="info">
+      <span class="tag green h-[29.96px] py-[8.513px] px-[31.386px]  rounded-[64.913px] text-[14.624px] font-semibold leading-[150%] bg-dark-green text-norstat-green">
+        Nyheter      </span>
+    </div>
+    <div class="content mt-[19px] md:flex gap-[83px]">
+      <h3 class="md:w-1/2 text-[24px] md:text-[30px] font-semibold leading-[120%] tracking-[-0.264px] md:leading-[117%] text-dark-green">
+        Reliable Data: How Norstat’s Panels Ensure Accurate Insights      </h3>
+      <p class="md:w-1/5 pt-[20px] md:pt-0 text-[16px] font-light leading-[150%] text-body-copy">
+              </p>
+            <a class="inline-block" href="https://norstat.co/no/nyheter/reliable-data-how-norstats-panels-ensure-accurate-insights/">
+          <div class="h-[24px] flex items-center justify-between">
+            <div
+                class="text-dark-green text-[16px] font-semibold leading-[150%] underlined-item">
+                 
+                Les mer            </div>
+            <div class="ml-[8px]">
+              <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="17"
+                  height="16"
+                  viewBox="0 0 17 16"
+                  fill="none">
+                <path
+                    d="M9.10547 1.36842L15.0002 8L9.10547 14.6316"
+                    stroke="#00C999"
+                    stroke-width="1.5"
+                    stroke-linecap="round"></path>
+                <path
+                    d="M14.2632 8L1 8"
+                    stroke="#00C999"
+                    stroke-width="1.5"
+                    stroke-linecap="round"></path>
+              </svg>
+            </div>
+          </div>
+      </a>
+    </div>
+  </div>
+
+
+      <div class="link_more block mt-[41px] pb-[64px] text-[20px] font-semibold leading-[150%] text-dark-green text-center">
+      <a href="https://norstat.co/news/" class="underlined-item">Les flere nyheter</a>
+    </div>
+  </section></div><div class="lazyblock-ns-mini-hero-Z1l4kP3 wp-block-lazyblock-ns-mini-hero"><section class="page_cta bg-white">
+  <div
+    class="box px-[24px] py-[41px] lg:px-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px] lg:py-[73px] lg:flex gap-[100px] items-center bg-light-green">
+    <h2      class="text-[32px] lg:w-[640px] lg:text-[40px] font-semibold leading-[101%] text-black">
+      Snakk med en av våre eksperter eller kom i gang    </h2>
+    <div class="content mt-[24px] lg:mt-0 lg:w-[421px]">
+      <div class="text-[16px] font-light leading-[150%] text-dark-green">
+        <p>Vi ønsker å være en del av din suksesshistorie. Ta kontakt med oss ​​i dag. </p>      </div>
+      <a href="https://norstat.co/no/kom-i-gang/kontakt-ekspert" class="inline-block">
+        <div
+          class="mt-[24px] h-[47px] px-6 py-3 rounded-sm flex items-center justify-between bg-norstat-green">
+          <div class="text-[16px] font-semibold leading-[150%] truncate text-dark-green transition active:scale-105">
+            Kontakt oss          </div>
+          <div class="ml-[40px]">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                class="stroke-dark-green"
+                d="M9.08398 1.35779L14.9787 7.98937L9.08398 14.6209"
+                stroke="#00C999"
+                stroke-width="1.5"
+                stroke-linecap="round"></path>
+              <path
+                class="stroke-dark-green"
+                d="M14.2417 7.98938H0.978516"
+                stroke="#00C999"
+                stroke-width="1.5"
+                stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section></div> <div class="footer bg-dark-green px-[20px] pt-[74px] md:px-[40px] lg:px-[64px] xl:px-[80px] 2xl:px-[200px] min-[1876px]:px-[300px]"> <div class="logo_menu items-start justify-start lg:flex"> <div class="logo"> <img src="/images/norstat_logo_white.svg" alt="Norstat" class="mt-[-16px] w-[161px]"> <a href="https://norstat.co/no/kontakt/"> <div class="mt-[10px] flex h-[47px] w-[160px] items-center justify-between rounded-sm bg-norstat-green px-6 py-3 transition hover:bg-norstat-green-hover active:scale-105"> <div class="text-[16px] font-semibold leading-[150%] text-dark-green"> Kontakt </div> <div class=""> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.08398 1.35791L14.9787 7.98949L9.08398 14.6211" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M14.2417 7.9895H0.978516" stroke="#031C1C" stroke-width="1.5" stroke-linecap="round"></path> </svg> </div> </div> </a> <div class="country_select mt-[32px]"> <label for="footer-country-selector" class="block text-[16px] font-light leading-[150%] text-white opacity-30"> Country </label> <div class="relative mt-[4px] inline-flex items-center"> <select id="footer-country-selector" data-country-selector class="cursor-pointer appearance-none rounded-none border-0 bg-dark-green bg-none py-0 pl-0 pr-[22px] text-[16px] font-light leading-[150%] text-white focus:ring-0"> <option value="INTERNATIONAL" selected class="bg-dark-green text-white"> International </option><option value="AR" class="bg-dark-green text-white"> Argentina </option><option value="AT" class="bg-dark-green text-white"> Austria </option><option value="BE" class="bg-dark-green text-white"> Belgium </option><option value="BO" class="bg-dark-green text-white"> Bolivia </option><option value="BR" class="bg-dark-green text-white"> Brazil </option><option value="BG" class="bg-dark-green text-white"> Bulgaria </option><option value="CA" class="bg-dark-green text-white"> Canada </option><option value="CL" class="bg-dark-green text-white"> Chile </option><option value="CO" class="bg-dark-green text-white"> Colombia </option><option value="CR" class="bg-dark-green text-white"> Costa Rica </option><option value="CZ" class="bg-dark-green text-white"> Czech Republic </option><option value="DK" class="bg-dark-green text-white"> Denmark </option><option value="DO" class="bg-dark-green text-white"> Dominican Republic </option><option value="EC" class="bg-dark-green text-white"> Ecuador </option><option value="SV" class="bg-dark-green text-white"> El Salvador </option><option value="EE" class="bg-dark-green text-white"> Estonia </option><option value="FI" class="bg-dark-green text-white"> Finland </option><option value="FR" class="bg-dark-green text-white"> France </option><option value="DE" class="bg-dark-green text-white"> Germany </option><option value="GT" class="bg-dark-green text-white"> Guatemala </option><option value="HN" class="bg-dark-green text-white"> Honduras </option><option value="HU" class="bg-dark-green text-white"> Hungary </option><option value="IE" class="bg-dark-green text-white"> Ireland </option><option value="IT" class="bg-dark-green text-white"> Italy </option><option value="LV" class="bg-dark-green text-white"> Latvia </option><option value="LT" class="bg-dark-green text-white"> Lithuania </option><option value="MX" class="bg-dark-green text-white"> Mexico </option><option value="NL" class="bg-dark-green text-white"> Netherlands </option><option value="NI" class="bg-dark-green text-white"> Nicaragua </option><option value="MK" class="bg-dark-green text-white"> North Macedonia </option><option value="NO" class="bg-dark-green text-white"> Norway </option><option value="PA" class="bg-dark-green text-white"> Panama </option><option value="PY" class="bg-dark-green text-white"> Paraguay </option><option value="PE" class="bg-dark-green text-white"> Peru </option><option value="PL" class="bg-dark-green text-white"> Poland </option><option value="PR" class="bg-dark-green text-white"> Puerto Rico </option><option value="RO" class="bg-dark-green text-white"> Romania </option><option value="SK" class="bg-dark-green text-white"> Slovakia </option><option value="ES" class="bg-dark-green text-white"> Spain </option><option value="SE" class="bg-dark-green text-white"> Sweden </option><option value="CH" class="bg-dark-green text-white"> Switzerland </option><option value="UA" class="bg-dark-green text-white"> Ukraine </option><option value="GB" class="bg-dark-green text-white"> United Kingdom </option><option value="US" class="bg-dark-green text-white"> United States </option><option value="UY" class="bg-dark-green text-white"> Uruguay </option><option value="VE" class="bg-dark-green text-white"> Venezuela </option> </select> <svg class="pointer-events-none absolute right-0 text-white" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </div> </div> </div> <div class="menus mt-[53px] grid grid-cols-2 gap-[20px] md:grid-cols-3 md:gap-[60px] lg:ml-[60px] lg:mr-[30px] lg:mt-0 lg:gap-3 xl:ml-[112px] xl:mr-[60px] xl:gap-10"> <div class="menu-column"> <div class="mt-0"> <h6 class="text-[16px] font-light leading-[150%] text-white opacity-30"> Løsninger </h6> <ul class="mt-[18px] flex flex-col gap-[18px]"> <li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/losninger/" class="underlined-item ui--white inline-block"> Løsninger </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/losninger/full-service/" class="underlined-item ui--white inline-block"> Full service </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/losninger/samle-only/" class="underlined-item ui--white inline-block"> Sample only </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/losninger/norstat-express/" class="underlined-item ui--white inline-block"> Norstat Express </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/losninger/dashbords/" class="underlined-item ui--white inline-block"> Norstat Dashboards </a> </li> </ul> </div> </div><div class="menu-column"> <div class="mt-0"> <h6 class="text-[16px] font-light leading-[150%] text-white opacity-30"> Hva vi gjør </h6> <ul class="mt-[18px] flex flex-col gap-[18px]"> <li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/hvordan-det-fungerer/" class="underlined-item ui--white inline-block"> Hvordan det fungerer </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/markedsundersokelser/metoder/" class="underlined-item ui--white inline-block"> Metoder </a> </li> </ul> </div><div class="mt-[18px]"> <h6 class="text-[16px] font-light leading-[150%] text-white opacity-30"> Ressurser </h6> <ul class="mt-[18px] flex flex-col gap-[18px]"> <li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/ressurser/case-studier/" class="underlined-item ui--white inline-block"> Casestudier </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/ressurser/quarterly-data/" class="underlined-item ui--white inline-block"> Norstat Quarterly Data </a> </li> </ul> </div> </div><div class="menu-column"> <div class="mt-0"> <h6 class="text-[16px] font-light leading-[150%] text-white opacity-30"> Selskap </h6> <ul class="mt-[18px] flex flex-col gap-[18px]"> <li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/selskap/" class="underlined-item ui--white inline-block"> Selskap </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/selskap/karrierer/" class="underlined-item ui--white inline-block"> Karrierer </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/nyheter/" class="underlined-item ui--white inline-block"> Nyheter </a> </li><li class="text-[16px] font-light leading-[150%] text-white"> <a href="https://norstat.co/no/selskap/baerekraft/" class="underlined-item ui--white inline-block"> Bærekraft </a> </li> </ul> </div> </div> </div> <div class="newsletter mt-[41px] lg:mt-0"> <h6 class="text-[16px] font-semibold leading-[110%] text-white"> Meld deg på nyhetsbrevet </h6> <div class="mt-[21px]"> <form class="cform flex gap-[8px]" data-formid="6"> <input type="email" required class="h-[48px] w-[254px] rounded-sm border-none bg-body-copy p-[12px] text-light-gray outline-none focus:border-none focus:ring-opacity-0" placeholder="Din e-postadresse" data-name="input_6"> <div class="gfield gfield--type-text gfield--input-type-text gfield--width-half gform_param_dynamic field_sublabel_above gfield--no-description field_description_below gfield_visibility_hidden" data-js-reload="field_6_8"> <div class="admin-hidden-markup"> <i class="gform-icon gform-icon--hidden"></i><span>Hidden</span> </div><label class="gfield_label gform-field-label" for="f_input_6_8">utm_id</label><div class="ginput_container ginput_container_text"> <input data-name="input_8" id="f_input_6_8" type="text" value="" class="large" aria-invalid="false"> </div> </div> <div class="gfield gfield--type-text gfield--input-type-text gfield--width-half gform_param_dynamic field_sublabel_above gfield--no-description field_description_below gfield_visibility_hidden" data-js-reload="field_6_7"> <div class="admin-hidden-markup"> <i class="gform-icon gform-icon--hidden"></i><span>Hidden</span> </div><label class="gfield_label gform-field-label" for="f_input_6_7">utm_source</label><div class="ginput_container ginput_container_text"> <input data-name="input_7" id="f_input_6_7" type="text" value="" class="large" aria-invalid="false"> </div> </div> <div class="gfield gfield--type-text gfield--input-type-text gfield--width-half gform_param_dynamic field_sublabel_above gfield--no-description field_description_below gfield_visibility_hidden" data-js-reload="field_6_9"> <div class="admin-hidden-markup"> <i class="gform-icon gform-icon--hidden"></i><span>Hidden</span> </div><label class="gfield_label gform-field-label" for="f_input_6_9">utm_medium</label><div class="ginput_container ginput_container_text"> <input data-name="input_9" id="f_input_6_9" type="text" value="" class="large" aria-invalid="false"> </div> </div> <div class="gfield gfield--type-text gfield--input-type-text gfield--width-half gform_param_dynamic field_sublabel_above gfield--no-description field_description_below gfield_visibility_hidden" data-js-reload="field_6_10"> <div class="admin-hidden-markup"> <i class="gform-icon gform-icon--hidden"></i><span>Hidden</span> </div><label class="gfield_label gform-field-label" for="f_input_6_10">utm_campaign</label><div class="ginput_container ginput_container_text"> <input data-name="input_10" id="f_input_6_10" type="text" value="" class="large" aria-invalid="false"> </div> </div> <div class="gfield gfield--type-text gfield--input-type-text gfield--width-half gform_param_dynamic field_sublabel_above gfield--no-description field_description_below gfield_visibility_hidden" data-js-reload="field_6_11"> <div class="admin-hidden-markup"> <i class="gform-icon gform-icon--hidden"></i><span>Hidden</span> </div><label class="gfield_label gform-field-label" for="f_input_6_11">utm_term</label><div class="ginput_container ginput_container_text"> <input data-name="input_11" id="f_input_6_11" type="text" value="" class="large" aria-invalid="false"> </div> </div> <div class="gfield gfield--type-text gfield--input-type-text gfield--width-half gform_param_dynamic field_sublabel_above gfield--no-description field_description_below gfield_visibility_hidden" data-js-reload="field_6_12"> <div class="admin-hidden-markup"> <i class="gform-icon gform-icon--hidden"></i><span>Hidden</span> </div><label class="gfield_label gform-field-label" for="f_input_6_12">utm_content</label><div class="ginput_container ginput_container_text"> <input data-name="input_12" id="f_input_6_12" type="text" value="" class="large" aria-invalid="false"> </div> </div> <div class="gfield gfield--type-honeypot gform_validation_container field_sublabel_above gfield--has-description field_description_below gfield_visibility_visible" data-js-reload="field_6_13"> <label class="gfield_label gform-field-label" for="f_input_6_13">Phone</label><div class="ginput_container"> <input data-name="input_13" id="f_input_6_13" type="text" value="" autocomplete="new-password"> </div><div class="gfield_description" id="f_gfield_description_6_13">
+This field is for validation purposes and should be left unchanged.
+</div> </div> <button type="submit" class="h-[48px] w-[48px] cursor-pointer rounded-sm bg-norstat-green bg-[url('/images/icons/cta_arrow_right.svg')] bg-center bg-no-repeat"></button> </form> <div class="wp-footer_message max-w-[250px]"></div> </div> </div> </div> <div class="copyright mt-[65px] flex-row-reverse pb-[37px] lg:mt-[100px] lg:flex lg:items-center lg:justify-between lg:pb-[37px]"> <div class="social flex w-auto gap-[16px]"> <a href="https://no.linkedin.com/company/norstat" target="_blank"> <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M15.8675 2.60815H4.99938C3.6813 2.60815 2.6084 3.68106 2.6084 4.99914V15.8673C2.6084 17.1853 3.6813 18.2582 4.99938 18.2582H15.8675C17.1856 18.2582 18.2585 17.1853 18.2585 15.8673V4.99914C18.2585 3.68106 17.1856 2.60815 15.8675 2.60815ZM7.8251 14.7804C7.8251 15.0209 7.63077 15.2152 7.39037 15.2152H6.0862C5.84579 15.2152 5.65147 15.0209 5.65147 14.7804V9.12903C5.65147 8.88862 5.84579 8.6943 6.0862 8.6943H7.39037C7.63077 8.6943 7.8251 8.88862 7.8251 9.12903V14.7804ZM6.73828 7.82485C6.13793 7.82485 5.65147 7.3384 5.65147 6.73804C5.65147 6.13769 6.13793 5.65123 6.73828 5.65123C7.33864 5.65123 7.8251 6.13769 7.8251 6.73804C7.8251 7.3384 7.33864 7.82485 6.73828 7.82485ZM15.2154 14.7804C15.2154 15.0209 15.0211 15.2152 14.7807 15.2152H13.4765C13.2361 15.2152 13.0418 15.0209 13.0418 14.7804V11.52C13.0418 10.9205 12.5545 10.4332 11.955 10.4332C11.3555 10.4332 10.8682 10.9205 10.8682 11.52V14.7804C10.8682 15.0209 10.6738 15.2152 10.4334 15.2152H9.12927C8.88887 15.2152 8.69455 15.0209 8.69455 14.7804V9.12903C8.69455 8.88862 8.88887 8.6943 9.12927 8.6943H10.4334C10.6738 8.6943 10.8682 8.88862 10.8682 9.12903V9.36421C11.3303 8.94905 11.9385 8.6943 12.6071 8.6943C14.0456 8.6943 15.2154 9.86415 15.2154 11.3027V14.7804Z" fill="white"></path> </svg> </a> </div> <ul class="mt-[13.3px] flex items-center gap-[20px] text-[16px] font-light leading-[150%] text-white lg:mt-0"> <li>&copy; Norstat 2026</li> <li class="text-[14px] opacity-30"> <a href="https://norstat.co/no/personvernerklaering/">Personvernserklæring</a> </li><li class="text-[14px] opacity-30"> <a href="https://norstat.co/no/selskap/vilkar/">Vilkår og betingelser</a> </li> </ul> </div> </div><!-- Popup container --> <div id="search-popup" class="fixed inset-0 z-[300] hidden items-center justify-center bg-black bg-opacity-30"> <!-- Popup content --> <div class="search-ui relative flex max-h-[80%] w-11/12 animate-fade-up flex-col rounded bg-white p-6 shadow-lg animate-duration-100 animate-ease-out lg:w-1/2"> <div class="search-header"> <!-- Close button --> <button id="closePopupBtn" class="absolute -right-3 -top-3 rounded-full bg-white p-1 text-body-copy drop-shadow-md hover:text-dark-green-hover focus:outline-none"> <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> <!-- Search form --> <form id="searchForm" class="mb-4 flex" autocomplete="off"> <input id="searchInput" type="text" class="w-full rounded-l-[8px] border-none bg-light-gray px-[16px] py-[14px] text-[16px] font-light focus:ring-inset focus:ring-norstat-green" placeholder="Enter keyword"> <button type="submit" class="rounded-r-sm bg-norstat-green px-4 py-2 text-dark-green hover:bg-norstat-green-hover focus:outline-none"><svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_144_1365)"> <path d="M13.7695 10.7947C14.2983 9.76711 14.5763 8.6011 14.5763 7.43509C14.5763 3.39778 11.3085 0.111084 7.28814 0.111084C3.2678 0.111084 0 3.39778 0 7.43509C0 11.4724 3.2678 14.7591 7.28814 14.7591C8.50169 14.7591 9.70848 14.453 10.7661 13.87L10.1492 12.5728C9.28136 13.0465 8.29153 13.3016 7.28814 13.3016C4.02034 13.3016 1.35593 10.6708 1.35593 7.43509C1.35593 4.19941 4.02034 1.5686 7.28814 1.5686C10.5559 1.5686 13.2203 4.19941 13.2203 7.43509C13.2203 8.3679 13.0034 9.26427 12.5831 10.0878C12.0271 11.1663 12.3525 12.4854 13.3288 13.083L19.3288 16.7705L20 15.5024L14 11.8149C13.6746 11.6182 13.5729 11.1663 13.7695 10.7874V10.7947Z" fill="black"></path> </g> <defs> <clipPath id="clip0_144_1365"> <rect width="20" height="16.6667" fill="black" transform="translate(0 0.111084)"></rect> </clipPath> </defs> </svg></button> </form> </div> <div class="search-body overflow-y-auto"> <!-- Loading spinner --> <div id="loadingSpinner" class="flex justify-center"> <img src="/images/spinner.svg" alt="spinner" class="hidden"> </div> <!-- Search results --> <div id="searchResults"></div> <!-- Pagination --> <div id="pagination" class="mt-4 flex justify-center gap-2"></div> </div> </div> </div>  </div> <script type="module">globalThis.process??={},globalThis.process.env??={},document.querySelectorAll(`.faq_item`).forEach(e=>{let t=e.querySelector(`.question`),n=e.querySelector(`.answer`),r=e.querySelector(`.arrow`);t.addEventListener(`click`,()=>{n.classList.toggle(`hidden`),r.classList.toggle(`rotate-180`)})}),document.addEventListener(`DOMContentLoaded`,function(){document.querySelectorAll(`.testimonial`).forEach((e,t)=>{let n=e.querySelectorAll(`.car__logo`),r=e.querySelectorAll(`.car__item`);r[0]?.classList.remove(`hidden`),n[0]?.classList.remove(`opacity-30`),n.forEach((e,t)=>{e.addEventListener(`click`,function(){r.forEach(e=>{e?.classList.add(`hidden`)}),n.forEach(e=>{e?.classList.add(`opacity-30`)}),r[t]?.classList.remove(`hidden`),n[t]?.classList.remove(`opacity-30`)})})});let e=window.scrollY;window.addEventListener(`scroll`,function(){if(window.innerWidth<1024){let t=window.scrollY,n=document.querySelector(`header`),r=n.classList.contains(`hidenav`),i=!document.querySelector(`header .astronav-toggle`).classList.contains(`hidden`);e>t?n.classList.remove(`hidenav`):t>109&&i===!1&&r===!1&&n.classList.add(`hidenav`),e=t}}),window.addEventListener(`resize`,function(){let e=document.querySelector(`header`),t=e.classList.contains(`hidenav`);window.innerWidth>1023&&t===!0&&e.classList.remove(`hidenav`)})});</script><script type="module" src="/_astro/corporate_layout_final.astro_astro_type_script_index_1_lang.CGl4Fg2u.js"></script><script type="module" src="/_astro/corporate_layout_final.astro_astro_type_script_index_2_lang.CSqepEDh.js"></script><script type="module" src="/_astro/corporate_layout_final.astro_astro_type_script_index_3_lang.CPF65d3d.js"></script><script type="module" src="/_astro/corporate_layout_final.astro_astro_type_script_index_4_lang.DSsLRVeO.js"></script><script type="module" src="/_astro/corporate_layout_final.astro_astro_type_script_index_5_lang.Dsw7zo45.js"></script><script type="module">globalThis.process??={},globalThis.process.env??={};var e=document.getElementsByClassName(`custom-select`),t,n,r,i,a,o;for(t=0;t<e.length;t++){for(r=e[t].getElementsByTagName(`select`)[0],i=document.createElement(`DIV`),i.setAttribute(`class`,`select-selected`),r.options[r.selectedIndex].hasAttribute(`data-image`)?i.innerHTML=`<img src='`+r.options[r.selectedIndex].getAttribute(`data-image`)+`' alt='flag' width='20' height='20'>`+r.options[r.selectedIndex].innerHTML:i.innerHTML=r.options[r.selectedIndex].innerHTML,e[t].appendChild(i),a=document.createElement(`DIV`),a.setAttribute(`class`,`select-items select-hide`),n=0;n<r.length;n++)r.options[n].hasAttribute(`placeholder`)||(o=document.createElement(`DIV`),r.options[n].hasAttribute(`data-image`)?o.innerHTML=`<img src='`+r.options[n].getAttribute(`data-image`)+`' alt='flag' width='20' height='20'>`+r.options[n].innerHTML:o.innerHTML=r.options[n].innerHTML,r.options[n].hasAttribute(`disabled`)&&o.setAttribute(`disabled`,``),r.options[n].hasAttribute(`selected`)&&o.setAttribute(`selected`,``),r.options[n].hasAttribute(`hidden`)&&o.setAttribute(`hidden`,``),r.options[n].hasAttribute(`value`)&&o.setAttribute(`data-link`,r.options[n].getAttribute(`value`)),r.options[n].hasAttribute(`data-target`)&&o.setAttribute(`data-target`,r.options[n].getAttribute(`data-target`)),o.addEventListener(`click`,function(e){var t,n,r,i=this.parentNode.parentNode.getElementsByTagName(`select`)[0],a=this.parentNode.previousSibling,o;if(!this.hasAttribute(`disabled`)){for(n=0;n<i.length;n++)if(i.options[n].innerHTML==this.innerHTML){for(i.selectedIndex=n,a.innerHTML=this.innerHTML,t=this.parentNode.getElementsByClassName(`same-as-selected`),r=0;r<t.length;r++)t[r].removeAttribute(`class`);this.setAttribute(`class`,`same-as-selected`);break}o=this.parentNode.parentNode.parentNode.getElementsByTagName(`a`),o.length>0&&(o[0].setAttribute(`href`,this.getAttribute(`data-link`)),o[0].setAttribute(`target`,`_`+this.getAttribute(`data-target`)))}a.click()}),a.appendChild(o));e[t].appendChild(a),i.addEventListener(`click`,function(e){e.stopPropagation(),s(this),this.nextSibling.classList.toggle(`select-hide`),this.classList.toggle(`select-arrow-active`);for(var t=this.nextSibling.getElementsByTagName(`div`),n=0;n<t.length;n++)t[n].addEventListener(`click`,function(e){var t=this.parentNode.parentNode.getElementsByTagName(`select`)[0],n=this.parentNode.previousSibling;this.hasAttribute(`disabled`)||(t.value=this.getAttribute(`value`),n.innerHTML=this.innerHTML),n.click()})})}try{sessionStorage.getItem(`landing_page`)||sessionStorage.setItem(`landing_page`,window.location.origin+window.location.pathname)}catch{}document.addEventListener(`DOMContentLoaded`,async function(){if(new URLSearchParams(window.location.search)?.forEach((e,t)=>{sessionStorage&&sessionStorage.setItem(t.toLowerCase(),e)}),sessionStorage&&sessionStorage.length>0){let e=document.querySelectorAll(`.addutm`);Object.keys(sessionStorage).forEach(t=>{if(t===`landing_page`)return;let n=sessionStorage.getItem(t);e?.forEach(e=>{let r=new URL(e.href);r.searchParams.set(t,n),e.href=r.toString()})})}}),document.querySelectorAll(`.scrollLink`).forEach(e=>{e.addEventListener(`click`,function(e){e.preventDefault(),document.querySelector(this.getAttribute(`href`)).scrollIntoView({behavior:`smooth`})})});function s(e){var t,n,r,i=[];for(t=document.getElementsByClassName(`select-items`),n=document.getElementsByClassName(`select-selected`),r=0;r<n.length;r++)e==n[r]?i.push(r):n[r].classList.remove(`select-arrow-active`);for(r=0;r<t.length;r++)i.indexOf(r)&&t[r].classList.add(`select-hide`)}document.addEventListener(`click`,s);</script><script type="module" src="/_astro/corporate_layout_final.astro_astro_type_script_index_7_lang.Cr5cdTRh.js"></script><!-- <script
+      type="module"
+      src="/cookieconsent/cookieconsent-config.js"
+    ></script> --> <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69704278cbdfe29',t:'MTc5NzE4NjM3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69704278cbdfe29',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body> </html>

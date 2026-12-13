@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en-US" prefix="og: https://ogp.me/ns#">
+<head>
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MZJNQMN');</script>
+<!-- End Google Tag Manager -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="We help organizations create meaningful, measurable, and sustainable impact through intelligent systems, operational understanding, and responsible technology.">
+    <meta name="internal-nw" content="false">
+    <meta property="og:title" content="We are Tieto | Tieto US"><meta property="og:description" content="We help organizations create meaningful, measurable, and sustainable impact through intelligent systems, operational understanding, and responsible technology."><meta property="og:image" content="https://www.tieto.com/globalassets/image-library/2026/3/woman-between-commercial-buildings-using-mobile.jpg?format=webp&width=1200&height=630&quality=80&rmode=crop"><meta property="og:url" content="https://www.tieto.com/en-us/">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Tietoevry"><meta name="twitter:title" content="We are Tieto | Tieto US"><meta name="twitter:description" content="We help organizations create meaningful, measurable, and sustainable impact through intelligent systems, operational understanding, and responsible technology."><meta name="twitter:image" content="https://www.tieto.com/globalassets/image-library/2026/3/woman-between-commercial-buildings-using-mobile.jpg?format=webp&width=1200&height=675&quality=80&rmode=crop">
+    
+    
+    <title>We are Tieto | Tieto US</title>
+    <link href="https://www.tieto.com/en-us/" rel="canonical" />
+    <link href="https://www.tieto.com/en/" hreflang="en" rel="alternate">
+<link href="https://www.tieto.com/en/" hreflang="x-default" rel="alternate">
+<link href="https://www.tieto.com/de/" hreflang="de" rel="alternate">
+<link href="https://www.tieto.com/es/" hreflang="es" rel="alternate">
+<link href="https://www.tieto.com/se/" hreflang="sv" rel="alternate">
+<link href="https://www.tieto.com/no/" hreflang="no" rel="alternate">
+<link href="https://www.tieto.com/dk/" hreflang="da" rel="alternate">
+<link href="https://www.tieto.com/fi/" hreflang="fi" rel="alternate">
+<link href="https://www.tieto.com/en-us/" hreflang="en-US" rel="alternate">
+
+    <link rel="icon" href="/images/tieto-favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/tieto-favicon.png">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://js.monitor.azure.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.cookielaw.org" crossorigin>
+        <link rel="dns-prefetch" href="//qcdn.screen9.com">
+    <script>
+!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{src: "https://js.monitor.azure.com/scripts/b/ai.2.gbl.min.js", crossOrigin: "anonymous", cfg: {"connectionString":"InstrumentationKey=b0bf1c69-14df-4999-8e0f-0d9e06582189;IngestionEndpoint=https://swedencentral-0.in.applicationinsights.azure.com/;LiveEndpoint=https://swedencentral.livediagnostics.monitor.azure.com/;ApplicationId=6fc7ea70-aa44-474f-b2ba-ad3606755b10","disableCookiesUsage":true,"disableAjaxTracking":true,"disableFetchTracking":true,"disablePageUnloadEvents":["unload"]}});
+</script>
+
+    
+    <link rel="stylesheet" href="/build/styles/main-D66qjoOK.css" />
+    
+    
+    
+<script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{src: "https://js.monitor.azure.com/scripts/b/ai.2.gbl.min.js", crossOrigin: "anonymous", cfg: {"connectionString":"InstrumentationKey=b0bf1c69-14df-4999-8e0f-0d9e06582189;IngestionEndpoint=https://swedencentral-0.in.applicationinsights.azure.com/;LiveEndpoint=https://swedencentral.livediagnostics.monitor.azure.com/;ApplicationId=6fc7ea70-aa44-474f-b2ba-ad3606755b10","disableCookiesUsage":true,"disableAjaxTracking":true,"disableFetchTracking":true,"disablePageUnloadEvents":["unload"]}});</script></head>
+<body class="page-container bg-grey-50 frontpage">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZJNQMN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    
+<div class="relative">
+    <a href="#main" class="btn btn btn-blue-600 pointer-events-none absolute top-6 left-2 h-0 w-0 overflow-hidden opacity-0 transition-opacity transition-discrete duration-300 focus-visible:pointer-events-auto focus-visible:z-20 focus-visible:h-auto focus-visible:w-auto focus-visible:opacity-100 focus-visible:outline-white md:left-4">
+        Skip to main content
+    </a>
+</div>
+<header class="relative z-10">
+        <div class="bg-impact-blue-600 relative z-20 py-2">
+            <button class="language-menu-btn text-body-14 ml-4 flex items-center text-white capitalize outline-white before:h-4 before:w-4 sm:ml-12 md:ml-18 xl:ml-24 2xl:ml-32" data-loc="topbar" data-action="additional-open-language" aria-label="Choose local site">United States (English)</button>
+        </div>
+    <div class="bg-impact-blue-900 menu-button-links h-18 text-white md:h-24">
+        <div class="relative z-20 flex h-full items-center justify-between justify-items-center">
+            <div class="ml-2 flex h-1/1 items-center sm:ml-10 md:ml-16 xl:ml-22 2xl:ml-30">
+                <a class="group/header-logo rounded-sm px-2 py-1" href="/en-us/" aria-label="To the start page">
+                    <svg class="h-[28px] w-[82px]" width="110" height="38" viewBox="0 0 110 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path class="group-hover/header-logo:fill-blue-500" d="M22.2785 0V5.8642H28.6603V0H22.2785ZM39.2194 22.6944V15.5988C39.2194 14.3086 40.0316 13.4877 41.308 13.4877H50.0686C51.2289 13.4877 51.8091 14.1914 51.8091 15.1883C51.8091 16.2438 51.3449 16.6543 50.5907 17.0648L39.2194 22.6944ZM39.2194 30.4938V28.7932L53.7236 21.6389C57.0886 19.9969 58.1909 18.1204 58.1909 15.0123C58.1909 11.3765 55.5802 8.20988 50.9968 8.20988H40.3797C36.0865 8.20988 32.8376 11.4938 32.8376 15.8333V30.2593C32.8376 34.5988 36.0865 37.8827 40.3797 37.8827H57.7268V32.6049H41.308C40.0316 32.6049 39.2194 31.7839 39.2194 30.4938ZM22.2785 8.44444V37.8827H28.6603V8.44444H22.2785ZM18.1013 37.8827V32.6049H8.47046C7.19409 32.6049 6.38186 31.7839 6.38186 30.4938V13.7222H18.1013V8.44444H6.38186V0H5.97574L0 2.9321V30.2593C0 34.716 3.13291 37.8827 7.54219 37.8827H18.1013ZM102.458 8.20988H90.8544C86.5612 8.20988 83.3122 11.4938 83.3122 15.8333V30.3765C83.3122 34.716 86.5612 38 90.8544 38H102.458C106.751 38 110 34.716 110 30.3765V15.8333C110 11.4938 106.751 8.20988 102.458 8.20988ZM103.618 15.5988V30.6111C103.618 31.9012 102.806 32.7222 101.53 32.7222H91.7827C90.5063 32.7222 89.6941 31.9012 89.6941 30.6111V15.5988C89.6941 14.3086 90.5063 13.4877 91.7827 13.4877H101.53C102.806 13.4877 103.618 14.3086 103.618 15.5988ZM80.0633 37.8827V32.6049H70.4325C69.1561 32.6049 68.3439 31.7839 68.3439 30.4938V13.7222H80.0633V8.44444H68.3439V0H67.9378L61.962 2.9321V30.2593C61.962 34.716 65.0949 37.8827 69.5042 37.8827H80.0633Z" fill="white" />
+                    </svg>
+                </a>
+            </div>
+            <div class="flex h-full items-center gap-4 md:gap-6">
+                <nav class="flex h-full items-center gap-4 md:gap-6">
+                        <a class="ai-link text-body-14 text-impact-yellow-300 outline-impact-yellow-300 flex w-max items-center outline-offset-4 hover:underline md:text-body-16" href="/en/ai-search/">Search</a>
+                        <a class="text-impact-yellow-300 text-body-14 outline-impact-yellow-300 flex w-max items-center outline-offset-4 hover:underline md:text-body-16" href="/en-us/contact-us/">Contact us</a>
+                </nav>
+                <button id="menuButton"
+                        title="Open menu"
+                        class="bg-impact-yellow-300 text-impact-blue-900 group h-full px-6 py-2 outline-offset-4 hover:bg-impact-yellow-200 focus-visible:outline-impact-yellow-300 md:px-12"
+                        type="button"
+                        aria-controls="menu1"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        data-menu-toggle
+                        data-menu-open="Open menu"
+                        data-menu-close="">
+                    <div class="flex flex-row items-center">
+                        <img src="/images/menu.svg"
+                             alt=""
+                             aria-hidden="true"
+                             class="inline-block h-4 min-w-6 group-[.is-open]:hidden md:mr-4"
+                             width="24"
+                             height="16" />
+                        <img src="/images/close.svg"
+                             alt=""
+                             aria-hidden="true"
+                             class="hidden h-4 min-w-6 group-[.is-open]:inline-block md:mr-4"
+                             width="24"
+                             height="16" />
+                        <div class="group-[.is-open]:hidden md:inline-block max-md:hidden!">Menu</div>
+                        <div class="hidden group-[.is-open]:inline-block max-md:hidden!">Close</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+        <div class="page-container bg-impact-blue-900/92 top-0 left-1/2 z-10 hidden h-full w-full -translate-x-1/2 transform group-[.overflow-hidden]:fixed group-[.overflow-hidden]:block"></div>
+    </div>
+    <div id="menu1"
+         role="menu"
+         aria-label="Main menu"
+         class="text-impact-blue-900 animate-right-to-left absolute left-0 z-10 flex hidden h-[calc(100dvh-var(--header-height))] w-full flex-col md:left-1/4 md:w-3/4 xl:left-1/2 xl:w-1/2 3xl:left-3/5 3xl:w-2/5"
+         data-panel="closed"
+         data-items="closed"
+         aria-hidden="true">
+        <div id="menuInner" class="flex h-1/1 flex-col justify-start overflow-auto bg-grey-50 px-4 py-6 md:px-12 md:py-12 md:shadow-[2px_6px_8px_0px_#021b4221] lg:px-24 lg:py-16">
+            <div class="main-menu">
+                <div class="mb-6 w-full border-b-1 border-grey-200 pb-8 md:pb-10">
+                <div class="animate text-impact-blue-600 text-body-14 mb-8 md:mb-10">This is Tieto</div>
+            <div>
+                <nav class="flex" aria-label="This is Tieto">
+                    <ul class="flex max-w-120 min-w-75 flex-col gap-4 md:gap-6">
+                            <li class="animate" role="none">
+                                <div class="menu-row">
+                                    <a role="menuitem" tabindex="-1" class="text-impact-blue-900 text-heading-24 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-heading-32"  href="/en-us/what-we-do/">What we do</a>
+                                        <button type="button"
+                                                role="menuitem"
+                                                class="submenu-caret"
+                                                data-submenu-toggle
+                                                aria-expanded="false"
+                                                aria-controls="6055"
+                                                aria-label="Expand What we do"
+                                                tabindex="-1"></button>
+                                </div>
+                                    <div class="submenu-wrap"
+                                         data-submenu-wrap="closed">
+                                        <div class="min-h-0 overflow-hidden">
+                                            <ul id="6055"
+                                                class="submenu-panel"
+                                                role="group"
+                                                aria-label="What we do"
+                                                data-submenu="closed"
+                                                aria-hidden="true">
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/what-we-do/ai-and-data/">AI and data</a>
+                                                    </li>
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/what-we-do/design-and-consulting/">Design and consulting</a>
+                                                    </li>
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/what-we-do/software-development/">Software development</a>
+                                                    </li>
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/what-we-do/cloud/">Cloud</a>
+                                                    </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                            </li>
+                            <li class="animate" role="none">
+                                <div class="menu-row">
+                                    <a role="menuitem" tabindex="-1" class="text-impact-blue-900 text-heading-24 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-heading-32"  href="/en-us/industries/">Industries</a>
+                                        <button type="button"
+                                                role="menuitem"
+                                                class="submenu-caret"
+                                                data-submenu-toggle
+                                                aria-expanded="false"
+                                                aria-controls="6056"
+                                                aria-label="Expand Industries"
+                                                tabindex="-1"></button>
+                                </div>
+                                    <div class="submenu-wrap"
+                                         data-submenu-wrap="closed">
+                                        <div class="min-h-0 overflow-hidden">
+                                            <ul id="6056"
+                                                class="submenu-panel"
+                                                role="group"
+                                                aria-label="Industries"
+                                                data-submenu="closed"
+                                                aria-hidden="true">
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/industries/healthcare/">Health</a>
+                                                    </li>
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/industries/financial-services/">Financial services</a>
+                                                    </li>
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/industries/manufacturing/">Manufacturing</a>
+                                                    </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                            </li>
+                            <li class="animate" role="none">
+                                <div class="menu-row">
+                                    <a role="menuitem" tabindex="-1" class="text-impact-blue-900 text-heading-24 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-heading-32"  href="/en-us/about-us/">About us</a>
+                                </div>
+                            </li>
+                            <li class="animate" role="none">
+                                <div class="menu-row">
+                                    <a role="menuitem" tabindex="-1" class="text-impact-blue-900 text-heading-24 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-heading-32" target="_blank" rel="noopener noreferrer" href="https://careers.tieto.com/">Careers</a>
+                                </div>
+                            </li>
+                            <li class="animate" role="none">
+                                <div class="menu-row">
+                                    <a role="menuitem" tabindex="-1" class="text-impact-blue-900 text-heading-24 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-heading-32"  href="/en-us/news/">News</a>
+                                </div>
+                            </li>
+                            <li class="animate" role="none">
+                                <div class="menu-row">
+                                    <a role="menuitem" tabindex="-1" class="text-impact-blue-900 text-heading-24 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-heading-32"  href="/en-us/trending/">Trending</a>
+                                        <button type="button"
+                                                role="menuitem"
+                                                class="submenu-caret"
+                                                data-submenu-toggle
+                                                aria-expanded="false"
+                                                aria-controls="6933"
+                                                aria-label="Expand Trending"
+                                                tabindex="-1"></button>
+                                </div>
+                                    <div class="submenu-wrap"
+                                         data-submenu-wrap="closed">
+                                        <div class="min-h-0 overflow-hidden">
+                                            <ul id="6933"
+                                                class="submenu-panel"
+                                                role="group"
+                                                aria-label="Trending"
+                                                data-submenu="closed"
+                                                aria-hidden="true">
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/customer-cases/">Customer cases</a>
+                                                    </li>
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/our-insights/">Insights</a>
+                                                    </li>
+                                                    <li role="none">
+                                                        <a role="menuitem" tabindex="-1" class="animate text-impact-blue-900 text-body-16 hover:text-impact-blue-500 hover:underline focus-visible:outline-impact-blue-900 md:text-body-18"  href="/en-us/events/">Events</a>
+                                                    </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                            </li>
+                    </ul>
+                </nav>
+            </div>
+                </div>
+                    <button class="animate language-menu-btn capitalize" data-loc="menu" data-action="open-language" aria-label="Choose local site">United States (English)</button>
+            </div>
+            <div id="language-nav" class="hidden">
+                <button data-action="back-to-menu" class="animate back-to-menu-btn mb-8 md:mb-10">Back to menu</button>
+                <div class="animate text-impact-blue-600 text-body-14 mb-8 md:mb-10"></div>
+                <nav class="md:mt-auto md:mb-0" aria-label="Local sites">
+                    <ul class="flex flex-col gap-6">
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 text-impact-blue-900 hover:text-impact-blue-500 hover:underline" aria-label="Switch to Global" href="/en/">Global (English)</a>
+                            </li>
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 text-impact-blue-900 hover:text-impact-blue-500 hover:underline" aria-label="Switch to DACH" href="/de/">DACH (Deutsch)</a>
+                            </li>
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 text-impact-blue-900 hover:text-impact-blue-500 hover:underline" aria-label="Switch to Spain / Iberia" href="/es/">Spain / Iberia (espa&#xF1;ol)</a>
+                            </li>
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 text-impact-blue-900 hover:text-impact-blue-500 hover:underline" aria-label="Switch to Sweden" href="/se/">Sweden (svenska)</a>
+                            </li>
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 text-impact-blue-900 hover:text-impact-blue-500 hover:underline" aria-label="Switch to Norway" href="/no/">Norway (norsk)</a>
+                            </li>
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 text-impact-blue-900 hover:text-impact-blue-500 hover:underline" aria-label="Switch to Denmark" href="/dk/">Denmark (dansk)</a>
+                            </li>
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 text-impact-blue-900 hover:text-impact-blue-500 hover:underline" aria-label="Switch to Finland" href="/fi/">Finland (suomi)</a>
+                            </li>
+                            <li role="none" class="animate">
+                                <a role="menuitem" class="text-body-18 capitalize focus-visible:outline-impact-blue-900 md:text-heading-24 active text-grey-600" aria-label="Switch to United States" aria-current="true" href="/en-us/">United States (English)</a>
+                            </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>    <main id="main" tabindex="-1" class="z-0 flex-1 bg-white">
+        
+        <section class="hero-section" data-parallax=True data-video=True aria-label="Hero section" >
+            <div class="bg-blue-950 text-white">
+                <div class="block-container">
+                    <div class="grid grid-cols-12 items-center gap-6">
+                        <div class="col-span-12 flex h-full flex-col justify-between items-start">
+                            <p class="text-body-16 text-impact-blue-400 mb-8 md:mb-16" >We are Tieto</p>
+                            <div class="grid grid-cols-12">
+                                <h1 class="text-heading-48 col-span-12 mb-4 text-balance md:text-heading-64 md:mb-10 lg:col-span-9 xl:text-heading-96" >Unlocking lasting impact</h1>
+                                    <p class="col-span-12 text-body-18 md:col-span-6 text-impact-blue-400" >We help organizations create meaningful, measurable, and sustainable impact through intelligent systems, operational understanding, and responsible technology.</p>
+                            </div>
+                            <div class="flex flex-row flex-wrap gap-4 mt-8 lg:mt-16" >
+                                        <a class="btn btn-yellow" href="/en-us/what-we-do/">See how we do it</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="parallax-window relative aspect-1/1 h-full lg:aspect-video w-full items-center overflow-hidden motion:reduce:hidden">
+                    <div data-btn-container="video-window" class="hidden">
+                            <button type="button" class="motion-reduce:hidden btn btn-pause button-position" aria-label="Pause video">Pause</button>
+                            <button type="button" class="btn btn-play button-position hidden motion-reduce:hidden" aria-label="Play video">Play</button>
+                    </div>
+                </div>
+                <div id="heroMediaContent" class="parallax overflow-hidden motion-reduce:no-parallax hero-video">
+                        <div class="video-container hidden">
+                                <video id="heroVideo" class="parallax-video min-w-full" muted playsinline loop>
+                                    <source src="/siteassets/00-common/frontpage/timeline-1280.mp4" type="video/mp4" />
+                                </video>
+                            <div data-btn-container="video-container" class="hidden">
+                                <button type="button" class="btn btn-pause button-position" aria-label="Pause video">Pause</button>
+                                <button type="button" class="btn btn-play button-position" aria-label="Play video">Play</button>
+                            </div>
+                        </div>
+                        <!-- Poster overlay -->
+                        <button type="button" class="btn-poster group absolute inset-0 z-1 place-items-center bg-white" aria-label="Play video">
+                            <picture><source srcset="/siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?format=webp&width=578&height=285&quality=80 578w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?format=webp&width=992&height=489&quality=80 992w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?format=webp&width=1200&height=592&quality=80 1200w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?format=webp&width=1440&height=710&quality=80 1440w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?format=webp&width=1840&height=907&quality=80 1840w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?format=webp&width=2560&height=1262&quality=80 2560w" sizes="(max-width:566px) 100vw, (max-width: 991px) 100vw, (max-width: 1199px) 100vw, (max-width: 1920px) 100vw, 149vw" type="image/webp"/><source srcset="/siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?width=578&height=285&quality=80 578w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?width=992&height=489&quality=80 992w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?width=1200&height=592&quality=80 1200w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?width=1440&height=710&quality=80 1440w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?width=1840&height=907&quality=80 1840w, /siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?width=2560&height=1262&quality=80 2560w" sizes="(max-width:566px) 100vw, (max-width: 991px) 100vw, (max-width: 1199px) 100vw, (max-width: 1920px) 100vw, 149vw" /><img alt="" src="/siteassets/00-common/frontpage/tieto-hero-video-thumbnail_small.jpg?width=2560&height=1262&quality=80" width="2560" height="1262" decoding="async" fetchPriority="high" class="w-full h-full object-cover min-w-[350px] top-0"/></picture>
+                            <span data-poster-label class="hidden btn btn-play button-position z-1 group-focus-visible:outline-impact-yellow-300 group-focus-visible:outline-2 group-focus-visible:outline-dotted" aria-label="Play video">Play</span>
+                            <span data-poster-spinner class="poster-spinner hidden" aria-hidden="true"></span>
+                        </button>
+                </div>
+        </section>
+
+
+<div><div>    <section class="frontpage-manual-cards-block bg-grey-100 text-impact-blue-900">
+        <div class="block-container grid grid-cols-12" data-cases-pin-container>
+                <p class="text-impact-blue-900 text-body-16 col-span-12 mb-8 md:mb-16">Trusted industry expertise</p>
+            <div class="col-span-12 grid grid-cols-12 flex-col gap-x-6 gap-y-8 md:gap-y-16 lg:flex-row">
+                <div class="col-span-12 grid grid-cols-12">
+                    <h2 class="text-impact-blue-900 col-span-12 lg:col-span-8">
+                        We partner with companies in several highly regulated and specialized industries to solve their most complex business problems.
+                    </h2>
+                </div>
+                <div class="col-span-12" data-cases-carousel>
+                    <div class="scrollbar-hide cursor-grab overflow-x-hidden" data-carousel-track>
+                        <div class="grid grid-cols-12 gap-6">
+                                    <a class="group relative grid static-col flex-shrink-0 grid-cols-1 content-start outline-0 -outline-offset-2 hover:no-underline"
+                                        href="/en-us/industries/healthcare/" 
+                                       aria-label="See our healthcare solutions: Deliver care through technology">
+                                        <div class="rounded-xs col-span-1 mb-6 aspect-square h-auto w-full object-cover transition-all duration-300 ease-in-out group-hover:brightness-115">
+                                            <picture><source srcset="/globalassets/image-library/2026/2/nurse-takes-a-break-in-hospital-1461608278.jpg?format=webp&width=400&height=400&quality=80 400w, /globalassets/image-library/2026/2/nurse-takes-a-break-in-hospital-1461608278.jpg?format=webp&width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" type="image/webp"/><source srcset="/globalassets/image-library/2026/2/nurse-takes-a-break-in-hospital-1461608278.jpg?width=400&height=400&quality=80 400w, /globalassets/image-library/2026/2/nurse-takes-a-break-in-hospital-1461608278.jpg?width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" /><img alt="" src="/globalassets/image-library/2026/2/nurse-takes-a-break-in-hospital-1461608278.jpg?width=800&height=800&quality=80" width="800" height="800" loading="lazy" decoding="async" fetchPriority="low" class="rounded-sm w-full"/></picture>
+                                        </div>
+                                        <div class="text-heading-24 col-span-1 mb-6 text-pretty">Deliver care through technology</div>
+                                        <div class="col-span-1">
+                                            <div class="btn-tertiary text-impact-blue-600 group-focus-visible:outline-impact-blue-900 outline-offset-2 group-hover:underline group-focus-visible:outline-2 group-focus-visible:outline-dotted group-hover:after:transform-[translateX(0.5rem)]">See our healthcare solutions</div>
+                                        </div>
+                                    </a>
+                                    <a class="group relative grid static-col flex-shrink-0 grid-cols-1 content-start outline-0 -outline-offset-2 hover:no-underline"
+                                        href="/en-us/industries/financial-services/" 
+                                       aria-label="Learn about our finance expertise: Trusted digital finance solutions">
+                                        <div class="rounded-xs col-span-1 mb-6 aspect-square h-auto w-full object-cover transition-all duration-300 ease-in-out group-hover:brightness-115">
+                                            <picture><source srcset="/globalassets/image-library/2026/5/gettyimages-1326497273.jpeg?format=webp&width=400&height=400&quality=80 400w, /globalassets/image-library/2026/5/gettyimages-1326497273.jpeg?format=webp&width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" type="image/webp"/><source srcset="/globalassets/image-library/2026/5/gettyimages-1326497273.jpeg?width=400&height=400&quality=80 400w, /globalassets/image-library/2026/5/gettyimages-1326497273.jpeg?width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" /><img alt="" src="/globalassets/image-library/2026/5/gettyimages-1326497273.jpeg?width=800&height=800&quality=80" width="800" height="800" loading="lazy" decoding="async" fetchPriority="low" class="rounded-sm w-full"/></picture>
+                                        </div>
+                                        <div class="text-heading-24 col-span-1 mb-6 text-pretty">Trusted digital finance solutions</div>
+                                        <div class="col-span-1">
+                                            <div class="btn-tertiary text-impact-blue-600 group-focus-visible:outline-impact-blue-900 outline-offset-2 group-hover:underline group-focus-visible:outline-2 group-focus-visible:outline-dotted group-hover:after:transform-[translateX(0.5rem)]">Learn about our finance expertise</div>
+                                        </div>
+                                    </a>
+                                    <a class="group relative grid static-col flex-shrink-0 grid-cols-1 content-start outline-0 -outline-offset-2 hover:no-underline"
+                                        href="/en-us/industries/manufacturing/" 
+                                       aria-label="Explore our manufacturing capabilities: Connected manufacturing technology">
+                                        <div class="rounded-xs col-span-1 mb-6 aspect-square h-auto w-full object-cover transition-all duration-300 ease-in-out group-hover:brightness-115">
+                                            <picture><source srcset="/globalassets/image-library/2026/2/woman-in-working-uniform-in-factory-91456.jpg?format=webp&width=400&height=400&quality=80 400w, /globalassets/image-library/2026/2/woman-in-working-uniform-in-factory-91456.jpg?format=webp&width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" type="image/webp"/><source srcset="/globalassets/image-library/2026/2/woman-in-working-uniform-in-factory-91456.jpg?width=400&height=400&quality=80 400w, /globalassets/image-library/2026/2/woman-in-working-uniform-in-factory-91456.jpg?width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" /><img alt="" src="/globalassets/image-library/2026/2/woman-in-working-uniform-in-factory-91456.jpg?width=800&height=800&quality=80" width="800" height="800" loading="lazy" decoding="async" fetchPriority="low" class="rounded-sm w-full"/></picture>
+                                        </div>
+                                        <div class="text-heading-24 col-span-1 mb-6 text-pretty">Connected manufacturing technology</div>
+                                        <div class="col-span-1">
+                                            <div class="btn-tertiary text-impact-blue-600 group-focus-visible:outline-impact-blue-900 outline-offset-2 group-hover:underline group-focus-visible:outline-2 group-focus-visible:outline-dotted group-hover:after:transform-[translateX(0.5rem)]">Explore our manufacturing capabilities</div>
+                                        </div>
+                                    </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div><div>    <section class="frontpage-manual-cards-block bg-white text-impact-blue-900">
+        <div class="block-container grid grid-cols-12" data-cases-pin-container>
+                <p class="text-impact-blue-600 text-body-16 col-span-12 mb-8 md:mb-16">Impact stories</p>
+            <div class="col-span-12 grid grid-cols-12 flex-col gap-x-6 gap-y-8 md:gap-y-16 lg:flex-row">
+                <div class="col-span-12 grid grid-cols-12">
+                    <h2 class="text-impact-blue-600 col-span-12 lg:col-span-8">
+                        Clients trust us to design and build solutions that deliver measurable business impact.
+                    </h2>
+                </div>
+                <div class="col-span-12" data-cases-carousel>
+                    <div class="scrollbar-hide cursor-grab overflow-x-hidden" data-carousel-track>
+                        <div class="grid grid-cols-12 gap-6">
+                                    <a class="group relative grid static-col flex-shrink-0 grid-cols-1 content-start outline-0 -outline-offset-2 hover:no-underline"
+                                        href="/en-us/customer-cases/financial-services/wealth-management-digital-transformation-rbc/" 
+                                       aria-label="Read the full story: RBC Wealth Management: Empowering clients with a transformed digital experience">
+                                        <div class="rounded-xs col-span-1 mb-6 aspect-square h-auto w-full object-cover transition-all duration-300 ease-in-out group-hover:brightness-115">
+                                            <picture><source srcset="/siteassets/05-tech-consulting/cases/rbc/wealth-management-digital-transformation-rbc-hero.jpg?format=webp&width=400&height=400&quality=80 400w, /siteassets/05-tech-consulting/cases/rbc/wealth-management-digital-transformation-rbc-hero.jpg?format=webp&width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" type="image/webp"/><source srcset="/siteassets/05-tech-consulting/cases/rbc/wealth-management-digital-transformation-rbc-hero.jpg?width=400&height=400&quality=80 400w, /siteassets/05-tech-consulting/cases/rbc/wealth-management-digital-transformation-rbc-hero.jpg?width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" /><img alt="" src="/siteassets/05-tech-consulting/cases/rbc/wealth-management-digital-transformation-rbc-hero.jpg?width=800&height=800&quality=80" width="800" height="800" loading="lazy" decoding="async" fetchPriority="low" class="rounded-sm w-full"/></picture>
+                                        </div>
+                                        <div class="text-heading-24 col-span-1 mb-6 text-pretty">RBC Wealth Management: Empowering clients with a transformed digital experience</div>
+                                        <div class="col-span-1">
+                                            <div class="btn-tertiary btn-tertiary-blue-600 group-focus-visible:outline-impact-blue-900 outline-offset-2 group-hover:underline group-focus-visible:outline-2 group-focus-visible:outline-dotted group-hover:after:transform-[translateX(0.5rem)]">Read the full story</div>
+                                        </div>
+                                    </a>
+                                    <a class="group relative grid static-col flex-shrink-0 grid-cols-1 content-start outline-0 -outline-offset-2 hover:no-underline"
+                                        href="/en-us/customer-cases/health/innovative-asthma-treatment-kicks-off-digital-transformation/" 
+                                       aria-label="See how we did it: Outsmarting asthma with a digital therapeutics strategy built on patient data">
+                                        <div class="rounded-xs col-span-1 mb-6 aspect-square h-auto w-full object-cover transition-all duration-300 ease-in-out group-hover:brightness-115">
+                                            <picture><source srcset="/siteassets/05-tech-consulting/cases/innovative-asthma-treatment-kicks-off-digital-transformation/digital-asthma-monitoring-platform-hero.jpg?format=webp&width=400&height=400&quality=80 400w, /siteassets/05-tech-consulting/cases/innovative-asthma-treatment-kicks-off-digital-transformation/digital-asthma-monitoring-platform-hero.jpg?format=webp&width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" type="image/webp"/><source srcset="/siteassets/05-tech-consulting/cases/innovative-asthma-treatment-kicks-off-digital-transformation/digital-asthma-monitoring-platform-hero.jpg?width=400&height=400&quality=80 400w, /siteassets/05-tech-consulting/cases/innovative-asthma-treatment-kicks-off-digital-transformation/digital-asthma-monitoring-platform-hero.jpg?width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" /><img alt="" src="/siteassets/05-tech-consulting/cases/innovative-asthma-treatment-kicks-off-digital-transformation/digital-asthma-monitoring-platform-hero.jpg?width=800&height=800&quality=80" width="800" height="800" loading="lazy" decoding="async" fetchPriority="low" class="rounded-sm w-full"/></picture>
+                                        </div>
+                                        <div class="text-heading-24 col-span-1 mb-6 text-pretty">Outsmarting asthma with a digital therapeutics strategy built on patient data</div>
+                                        <div class="col-span-1">
+                                            <div class="btn-tertiary btn-tertiary-blue-600 group-focus-visible:outline-impact-blue-900 outline-offset-2 group-hover:underline group-focus-visible:outline-2 group-focus-visible:outline-dotted group-hover:after:transform-[translateX(0.5rem)]">See how we did it</div>
+                                        </div>
+                                    </a>
+                                    <a class="group relative grid static-col flex-shrink-0 grid-cols-1 content-start outline-0 -outline-offset-2 hover:no-underline"
+                                        href="/en-us/customer-cases/manufacturing/elevated-brand-image-ping/" 
+                                       aria-label="Explore the full story: Bringing a precision engineering legacy into the digital age for a world-class manufacturer">
+                                        <div class="rounded-xs col-span-1 mb-6 aspect-square h-auto w-full object-cover transition-all duration-300 ease-in-out group-hover:brightness-115">
+                                            <picture><source srcset="/siteassets/05-tech-consulting/cases/ping/elevated-brand-image-ping-hero.jpg?format=webp&width=400&height=400&quality=80 400w, /siteassets/05-tech-consulting/cases/ping/elevated-brand-image-ping-hero.jpg?format=webp&width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" type="image/webp"/><source srcset="/siteassets/05-tech-consulting/cases/ping/elevated-brand-image-ping-hero.jpg?width=400&height=400&quality=80 400w, /siteassets/05-tech-consulting/cases/ping/elevated-brand-image-ping-hero.jpg?width=800&height=800&quality=80 800w" sizes="(min-width: 768px) 33vw, 100vw" /><img alt="" src="/siteassets/05-tech-consulting/cases/ping/elevated-brand-image-ping-hero.jpg?width=800&height=800&quality=80" width="800" height="800" loading="lazy" decoding="async" fetchPriority="low" class="rounded-sm w-full"/></picture>
+                                        </div>
+                                        <div class="text-heading-24 col-span-1 mb-6 text-pretty">Bringing a precision engineering legacy into the digital age for a world-class manufacturer</div>
+                                        <div class="col-span-1">
+                                            <div class="btn-tertiary btn-tertiary-blue-600 group-focus-visible:outline-impact-blue-900 outline-offset-2 group-hover:underline group-focus-visible:outline-2 group-focus-visible:outline-dotted group-hover:after:transform-[translateX(0.5rem)]">Explore the full story</div>
+                                        </div>
+                                    </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div><div><section class="bg-grey-100 text-impact-blue-900 highlight-block" >
+    <div class="block-container grid grid-cols-12 items-center gap-6">
+        <div class="order-2 col-span-12 flex h-full flex-col items-start justify-between md:order-1 md:col-span-5">
+            <div class="flex h-full flex-col md:justify-between">
+                <div class="flex-1">
+                    <h2 class="text-impact-blue-900 mb-4 md:mb-8 not-motion-reduce:md:sticky not-motion-reduce:md:top-8" >MentorMate is now Tieto</h2>
+                </div>
+                <p class="text-body-16 mb-8 md:text-body-18 lg:text-heading-24 lg:mb-12">
+                    After being acquired by Tieto in 2023, MentorMate has officially transitioned to the Tieto brand. This marks the next step in unifying our global capabilities under one name and bringing together consulting, design, and engineering to deliver greater value to our clients at scale.
+                </p>
+            </div>
+                <div class="mb-4 flex flex-row gap-4">
+                    <a class="btn btn-blue-600 outline-blue-600" href="/en-us/news/other-news/2026/mentormate-becomes-tieto/">Read more</a>
+                </div>
+        </div>
+        <div class="order-1 col-span-12 mb-2 md:order-1 md:col-start-7 md:col-span-6">
+                <div >
+                    <picture><source srcset="/siteassets/05-tech-consulting/us/tieto_headquarters-espoo-finland_005_hq-1.jpeg?format=webp&width=390&height=390&quality=80 390w, /siteassets/05-tech-consulting/us/tieto_headquarters-espoo-finland_005_hq-1.jpeg?format=webp&width=780&height=780&quality=80 780w" sizes="(min-width: 768px) 50vw, 100vw" type="image/webp"/><source srcset="/siteassets/05-tech-consulting/us/tieto_headquarters-espoo-finland_005_hq-1.jpeg?width=390&height=390&quality=80 390w, /siteassets/05-tech-consulting/us/tieto_headquarters-espoo-finland_005_hq-1.jpeg?width=780&height=780&quality=80 780w" sizes="(min-width: 768px) 50vw, 100vw" /><img alt="" src="/siteassets/05-tech-consulting/us/tieto_headquarters-espoo-finland_005_hq-1.jpeg?width=780&height=780&quality=80" width="780" height="780" loading="lazy" decoding="async" fetchPriority="low" class="w-full h-auto sm:aspect-square object-cover rounded-sm"/></picture>
+                </div>
+        </div>
+    </div>
+</section></div><div><section class="call-to-action-block relative bg-impact-blue-600 text-white" >
+    <div class="block-container relative">
+        <div class="grid grid-cols-12 items-center gap-y-8 lg:gap-y-16">
+            <div class="col-span-12 lg:text-heading-64 lg:col-span-8">
+                <h2 class="text-heading-48 lg:text-heading-64" >Ready to start unlocking lasting impact?</h2>
+                    <p class="text-body-16 mt-4 lg:text-heading-24 lg:w-2/3" >Send us a message and we&#x2019;ll get back to you as soon as possible.</p>
+            </div>
+                    <div class="col-span-12 lg:col-span-8">
+                        <button class="btn btn-yellow inline-block" data-form-open data-d365-form-api-url="https://public-eur.mkt.dynamics.com/api/v1.0/orgs/3e47c1ec-fdef-43e6-aafb-b8a6f96d66a0/landingpageforms" data-d365-cached-form-url="https://assets-eur.mkt.dynamics.com/3e47c1ec-fdef-43e6-aafb-b8a6f96d66a0/digitalassets/forms/204b001b-565e-f111-a826-0022489c54a6" data-d365-form-id="204b001b-565e-f111-a826-0022489c54a6" data-label="Contact us" data-success-heading="Your message was sent successfully" data-success-desc="We will get back to you as soon as possible">Contact us</button>
+                    </div>
+        </div>
+    </div>
+</section></div></div>
+    </main>
+<footer class="bg-impact-blue-900 z-0 mt-auto">
+    <div class="block-container text-white">
+        <div class="grid grid-cols-12 gap-x-4 gap-y-12 md:gap-x-6 md:gap-y-16 xl:gap-y-24">
+            <div class="col-span-12 text-white">
+                <img src="/images/tieto-logo.svg"
+                    class="h-[55px] w-[164px] xl:h-[99px] xl:w-[294px]"
+                     width="294"
+                     height="99"
+                     alt=""
+                     loading="lazy" />
+            </div>
+            <nav class="col-span-12 md:col-span-4 xl:col-span-2">
+                    <div class="text-impact-blue-400 text-body-16 mb-4">What we do</div>
+                <ul>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/what-we-do/ai-and-data/" >AI and data</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/what-we-do/software-development/" >Software development</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/what-we-do/cloud/" >Cloud</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/what-we-do/design-and-consulting/" >Design and consulting</a>
+                        </li>
+                </ul>
+            </nav>
+            <nav class="col-span-12 md:col-span-4 xl:col-span-2">
+                    <div class="text-impact-blue-400 text-body-16 mb-4">Industries</div>
+                <ul>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/industries/financial-services/" target="_blank" rel="noopener noreferrer">Banking and financial services</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/industries/healthcare/" target="_blank" rel="noopener noreferrer">Health</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/industries/manufacturing/" >Manufacturing</a>
+                        </li>
+                </ul>
+            </nav>
+            <nav class="col-span-12 md:col-span-4 xl:col-span-2">
+                    <div class="text-impact-blue-400 text-body-16 mb-4">About Tieto</div>
+                <ul>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/about-us/" >About us</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/trending/" >Trending</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="https://careers.tieto.com/" target="_blank" rel="noopener noreferrer">Careers</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/events/" >Events</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/news/" >News</a>
+                        </li>
+                        <li class="mb-1">
+                            <a class="text-body-16 inline-block leading-[112.5%] hover:underline" href="/en-us/our-insights/" >Our insights</a>
+                        </li>
+                </ul>
+            </nav>
+        </div>
+            <div class="mt-8 grid grid-cols-1">
+                <div class="col-span-12 content-end justify-items-end">
+                    <button class="btn btn-blue-600 language-menu-btn text-body-14 flex items-center text-white capitalize outline-white before:h-4 before:w-4" data-loc="footer" data-action="additional-open-language" aria-label="Choose local site">United States (English)</button>
+                </div>
+            </div>
+    </div>
+    <div class="bg-impact-yellow-300 py-6 lg:py-8">
+        <div class="block-container-x text-body-14 text-impact-blue-900 grid grid-cols-12 items-center justify-between gap-x-4 lg:gap-x-6">
+            <nav class="col-span-12 flex h-full items-center xl:col-span-6 mb-4 xl:mb-0">
+                <ul class="flex flex-wrap items-stretch gap-2">
+                        <li class="flex after:content-[&#x27;&#xB7;&#x27;] after:flex">
+                            <a class="text-body-14 hover:underline focus-visible:outline-impact-blue-900 after:ml-2" href="/en/privacy/" >Privacy notice</a>
+                        </li>
+                        <li class="flex after:content-[&#x27;&#xB7;&#x27;] after:flex">
+                            <a class="text-body-14 hover:underline focus-visible:outline-impact-blue-900 after:ml-2" href="/en/privacy/legal-notice/" >Legal notice</a>
+                        </li>
+                        <li class="flex after:content-[&#x27;&#xB7;&#x27;] after:flex">
+                            <a class="text-body-14 hover:underline focus-visible:outline-impact-blue-900 after:ml-2" href="/en/privacy/cookie-notice/" >Cookie notice</a>
+                        </li>
+                        <li>
+                            <button class="optanon-toggle-display text-body-14 cursor-pointer border-0 bg-transparent p-0 text-left hover:underline" type="button">Cookie settings</button>
+                        </li>
+                </ul>
+            </nav>
+            <div class="col-span-12 mb-4 flex h-full items-center md:col-span-4 md:mb-0 xl:col-span-2 xl:col-start-7">
+                <span class="after:mx-2 after:content-['·']">©2026</span>
+                <span>Tieto</span>
+            </div>
+            <nav class="col-span-12 flex h-full items-center md:col-span-8 xl:col-span-4 xl:col-start-9 mb-0 md:justify-end">
+                <ul class="flex flex-wrap items-stretch gap-2 md:justify-end">
+                        <li class="flex after:content-[&#x27;&#xB7;&#x27;] after:flex">
+                            <a class="text-body-14 hover:underline focus-visible:outline-impact-blue-900 after:ml-2" href="https://www.linkedin.com/company/tieto/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </li>
+                        <li class="flex after:content-[&#x27;&#xB7;&#x27;] after:flex">
+                            <a class="text-body-14 hover:underline focus-visible:outline-impact-blue-900 after:ml-2" href="https://www.instagram.com/tietoglobal/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        </li>
+                        <li class="flex">
+                            <a class="text-body-14 hover:underline focus-visible:outline-impact-blue-900" href="https://www.youtube.com/@TietoGlobal" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</footer><div id="contact-modal" class="contact-modal page-container fixed top-0 left-1/2 z-10 w-full -translate-x-1/2 transform">
+    <div id="formPanel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="formLabel"
+         class="animate-right-to-left absolute left-0 z-20 flex hidden h-dvh w-full flex-col md:left-1/4 md:h-[calc(100dvh-var(--form-panel-top,0px))] md:w-3/4 xl:left-1/2 xl:w-1/2"
+         data-panel="closed"
+         data-items="closed"
+         data-form-script="https://cxppusa1formui01cdnsa01-endpoint.azureedge.net/eur/FormLoader/FormLoader.bundle.js"
+         data-error-heading="Submission failed"
+         data-error-description="We&#x2019;re currently unable to process your message. Please try again later or refresh the page."
+         aria-hidden="true">
+        <div id="formInner"
+             class="flex h-full flex-col overflow-auto bg-grey-50 px-4 py-8 md:px-12 md:py-12">
+            <div class="flex items-start justify-between gap-4">
+                <h2 id="formLabel" class="text-body-16 mb-8 hidden md:mb-16">
+                </h2>
+                <button type="button" data-close class="form-panel-close-btn" aria-label="Close">
+                </button>
+            </div>
+            <div id="dynamicFormContainer" class="dynamics-form">
+                <!-- Form will be injected here dynamically -->
+            </div>
+        </div>
+    </div>
+</div>    <script src="/build/scripts/main-BxuTmV-Y.js" type="module"></script>
+    <script defer="defer" src="/Util/Find/epi-util/find.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){if(typeof FindApi === 'function'){var api = new FindApi();api.setApplicationUrl('/');api.setServiceApiBaseUrl('/find_v2/');api.processEventFromCurrentUri();api.bindWindowEvents();api.bindAClickEvent();api.sendBufferedEvents();}})
+</script>
+
+    
+    <div class="fixed -right-3 z-11 hidden h-dvh w-[calc(50dvw-80rem)] overflow-auto bg-grey-50 group-[.overflow-hidden]:3xl:block"></div>
+</body>
+</html>

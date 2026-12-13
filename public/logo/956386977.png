@@ -1,0 +1,1485 @@
+
+<!DOCTYPE html>
+<html lang=nb-NO>
+<head>
+    <script>
+        window.isProduction = true;
+    </script>
+    <script id="CookieConsent" src="https://policy.app.cookieinformation.com/uc.js" data-culture="NB" cs-id="5572" type="text/javascript">
+    </script>
+    <script src="https://cdn.adnuntius.com/adn.js"></script>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=10"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+
+
+<meta property="og:url" content="https://www.dnt.no/bergenoghordaland" />
+
+    <title>Bergen og Hordaland Turlag The norwegian trekking association</title>
+    <meta property="og:title" content="Bergen og Hordaland Turlag The norwegian trekking association" />
+    <meta name="twitter:title" content="Bergen og Hordaland Turlag The norwegian trekking association" />
+
+    <meta name="keywords" content="fjelltur,fjellsport,selvbetjent hytte,overnatting,Vestlandet,klatrekurs,padlekurs,brekurs,turleder,skitur,randonee,skredkurs,fjellski,turistforeningshytter,Turstier Bergen,Fjellturer Hordaland,Turlag aktiviteter,DNT Bergen,Turplanlegging Hordaland,Fotturer Hordaland,Klatring Bergen,Familievennlige turer,Naturopplevelser Hordaland,Turtips Bergen,Friluftsliv Hordaland,Leie hytter Bergen,Turkart Hordaland,Arrangementer Turlag" />
+    <meta name="description" content="Vi tilbyr rimelig overnatting i fjellet p&#xE5; vestlandet organiserte fjellturer med guide og turleder til v&#xE5;re overnattingssteder i fjellet p&#xE5; Vestlandet i flotte turomr&#xE5;der i n&#xE6;rheten av Bergen. I St&#xF8;lsheimen, Bergsdalen og Hardangervidda. Vi har f&#xF8;lgende hytter med rimelig overnatting. I St&#xF8;lsheimen Kalvedalen i Masfjorden, Skavlabu, Vardadalsbu, Norddalshytta, Solrenningen, &#xC5;sedalen, Vatnane, Selhamar. I Bergsdalen kan du overnatte p&#xE5; disse hyttene: H&#xF8;gabu, Gullhorgabu, Vending, Breidablik, Kiellanbu og Alexander Grieghytten.&#xA;Vi tilbyr en rekke organiserte fjellturer, skiturer, klatrekurs, brekurs, padlekurs, turlederkurs, skredkurs." />
+    <meta property="og:description" content="Vi tilbyr rimelig overnatting i fjellet p&#xE5; vestlandet organiserte fjellturer med guide og turleder til v&#xE5;re overnattingssteder i fjellet p&#xE5; Vestlandet i flotte turomr&#xE5;der i n&#xE6;rheten av Bergen. I St&#xF8;lsheimen, Bergsdalen og Hardangervidda. Vi har f&#xF8;lgende hytter med rimelig overnatting. I St&#xF8;lsheimen Kalvedalen i Masfjorden, Skavlabu, Vardadalsbu, Norddalshytta, Solrenningen, &#xC5;sedalen, Vatnane, Selhamar. I Bergsdalen kan du overnatte p&#xE5; disse hyttene: H&#xF8;gabu, Gullhorgabu, Vending, Breidablik, Kiellanbu og Alexander Grieghytten.&#xA;Vi tilbyr en rekke organiserte fjellturer, skiturer, klatrekurs, brekurs, padlekurs, turlederkurs, skredkurs." />
+    <meta name="twitter:description" content="Vi tilbyr rimelig overnatting i fjellet p&#xE5; vestlandet organiserte fjellturer med guide og turleder til v&#xE5;re overnattingssteder i fjellet p&#xE5; Vestlandet i flotte turomr&#xE5;der i n&#xE6;rheten av Bergen. I St&#xF8;lsheimen, Bergsdalen og Hardangervidda. Vi har f&#xF8;lgende hytter med rimelig overnatting. I St&#xF8;lsheimen Kalvedalen i Masfjorden, Skavlabu, Vardadalsbu, Norddalshytta, Solrenningen, &#xC5;sedalen, Vatnane, Selhamar. I Bergsdalen kan du overnatte p&#xE5; disse hyttene: H&#xF8;gabu, Gullhorgabu, Vending, Breidablik, Kiellanbu og Alexander Grieghytten.&#xA;Vi tilbyr en rekke organiserte fjellturer, skiturer, klatrekurs, brekurs, padlekurs, turlederkurs, skredkurs.">
+
+    <meta property="og:image" content="https://www.dnt.no/globalassets/fotoware/2026/11/dsc01723.jpg?width=1280&amp;height=630&amp;format=webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Liten hytte p&#xE5; toppen av fjell med skyer under seg." />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.dnt.no/globalassets/fotoware/2026/11/dsc01723.jpg?width=1920&amp;format=webp">
+    <meta name="twitter:image:alt" content="Liten hytte p&#xE5; toppen av fjell med skyer under seg.">
+
+<meta name="twitter:site" content="@turistforening">
+<meta name="twitter:creator" content="@turistforening">
+
+
+    <script>
+!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{src: "https://js.monitor.azure.com/scripts/b/ai.2.gbl.min.js", crossOrigin: "anonymous", cfg: { instrumentationKey:'0ccd60b7-1f4d-4399-b16f-c7d287cf8da5', disableCookiesUsage: false }});
+</script>
+
+    <link href="/assets/js/main.DOCL_3td.js" rel="preload" as="script" crossOrigin="anonymous" />
+
+    <link href="/assets/css/main.cdaNi2eo.css" rel="preload" as="style" crossOrigin="anonymous" />
+
+    <link href="/assets/css/main.cdaNi2eo.css" rel="stylesheet" crossOrigin="anonymous" />
+
+
+        <!-- Google Tag Manager -->
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || []; w[l].push({
+                    'gtm.start':
+                        new Date().getTime(), event: 'gtm.js'
+                }); var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                        'https://sst.dnt.no/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-KX5LJQ7');
+        </script>
+        <!-- End Google Tag Manager -->
+    
+</head>
+<body>
+    <script type="module" src="/assets/js/main.DOCL_3td.js" crossOrigin="anonymous" ></script>
+
+    
+    
+    <div class="fixed w-full top-0 z-[2000] flex justify-center skip-to-main-content">
+        <a id="go-to-top" href="#main-content">Hopp til hovedinnhold</a>
+    </div>
+    
+    <header class="w-full bg-red sticky top-0 z-[1000]">
+        
+
+<div class="container flex flex-row justify-between text-white items-center h-16 space-x-3 overflow-hidden">
+    <a href='/' class="focus-outline relative block ml-[-16px] sm:ml-[-13px]">
+        <img class="inline sm:hidden" src="/images/logo-header.svg" alt="Logo">
+        <img class="hidden sm:inline" src="/images/logo-large.svg" alt="Logo">
+        <div class="sr-only">Til DNT.no forside</div>
+    </a>
+    <div id="headerbuttonrow" class="hidden lg:flex flex-row text-center space-x-5 transition-transform">
+        <a class="text-lg rounded-underline focus-outline px-1" href="/hytter/">Hytter</a>
+        <a class="text-lg rounded-underline focus-outline px-1" href="/turtips/">Turtips</a>
+        <a class="text-lg rounded-underline focus-outline px-1" href="/aktiviteter/">Aktiviteter</a>
+    </div>
+    <div class="flex flex-row space-x-5 !mr-[-6px]">
+        <a href="/medlem/" class="button-rounded-white hidden sm:flex">DNT-medlem</a>
+            <a href="/en/DNT-where-you-are/BergenogHordalandTurlag/" title='EN' class="flex flex-col items-center px-3 focus-outline">
+                <div id="react_0HNQA4U83CAG1"></div>
+                <span>EN</span>
+            </a>
+        <a href="/sok/" title='S&#xF8;k' class="flex flex-col items-center px-3 hidden sm:flex focus-outline">
+            <div id="react_0HNQA4U83CAG2"></div>
+            <span>S&#xF8;k</span>
+        </a>
+        <button type="button" class="menubutton--state__open focus-outline" id="toggleMainMenu" aria-expanded="false" aria-controls="mainmenu">
+            <div class="menubutton--icon__open">
+                <div id="react_0HNQA4U83CAG3"></div>
+                <span>Meny</span>
+            </div>
+            <div class="menubutton--icon__close flex flex-col items-center w-12">
+                <div id="react_0HNQA4U83CAG4"></div>
+                <span>Lukk</span>
+            </div>
+        </button>
+    </div>
+</div>
+
+<script>
+    if (typeof window === 'object') {
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const button = document.getElementById('toggleMainMenu');
+
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Mega menu
+                const menu = document.getElementById('megaMenu');
+                menu.classList.toggle('hidden');
+
+                // Check if menu.classList contains hidden and "hide" the main button row
+                const headerButtonRow = document.getElementById('headerbuttonrow');
+                if (menu.classList.contains('hidden')) {
+                    headerButtonRow.classList.remove('translate-y-[50px]');
+                    // Set tabindex to default state
+                    headerButtonRow.querySelectorAll('a').forEach((link) => {
+                        link.setAttribute('tabindex', 0);
+                    });
+                } else {
+                    headerButtonRow.classList.add('translate-y-[50px]');
+                    // Set tabindex to -1
+                    headerButtonRow.querySelectorAll('a').forEach((link) => {
+                        link.setAttribute('tabindex', -1);
+                    });
+                    
+                }
+
+                // Toggle icon and text
+                button.classList.toggle('menubutton--state__open');
+                button.classList.toggle('menubutton--state__close');
+
+                // Change aria-state
+                const ariaExpandedValue = button.getAttribute('aria-expanded');
+                button.setAttribute('aria-expanded', ariaExpandedValue === 'false' ? true : false);
+            })
+
+            document.addEventListener('click', (event) => {
+                const menu = document.getElementById('megaMenu');
+                const localMenu = document.getElementById('localMenu');
+                const openButton = document.getElementById('toggleMainMenu');
+                if (!menu.contains(event.target) && !localMenu?.contains(event.target) && !openButton.contains(event.target)) {
+                    closeMenu();
+                }
+            });
+
+            // Add event listener to check if <main> has tab focus
+            const main = document.querySelector('#main');
+            main.addEventListener('focusin', () => {
+                closeMenu();
+            });
+
+            function closeMenu() {
+
+                const menu = document.getElementById('megaMenu');
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+
+                // Check if menu.classList contains hidden and "hide" the main button row
+                const headerButtonRow = document.getElementById('headerbuttonrow');
+                if (menu.classList.contains('hidden')) {
+                    headerButtonRow.classList.remove('translate-y-[50px]');
+                }
+
+                // Change icon and text
+                if (button.classList.contains('menubutton--state__close')) { 
+                    button.classList.remove('menubutton--state__close');
+                    button.classList.add('menubutton--state__open');
+                }
+                
+                // Change aria-state
+                const ariaExpandedValue = button.getAttribute('aria-expanded');
+                if (ariaExpandedValue === 'true') {
+                    button.setAttribute('aria-expanded', false);
+                }
+            }
+        });
+    }
+</script>
+
+        
+<section class="relative">
+    <div class='w-full absolute top-0 left-0 z-[1000] overflow-hidden overflow-y-auto max-h-[80vh] '>
+        <nav class='bg-white w-full relative hidden'
+             id="megaMenu"
+             aria-label="Hovedmeny">
+            <div class="container flex flex-col md:flex-row divide-y divide-gray-50 lg:divide-y-0">
+                <div class="w-full sm:hidden flex justify-between py-4 items-center">
+                    <a href="/medlem/" class="button-rounded-darkred">DNT-medlem</a>
+                    <a href="/sok/" title='S&#xF8;k' class="flex flex-col items-center px-3 focus-outline group">
+                        <div id="react_0HNQA4U83CAG5"></div>
+                        <span>S&#xF8;k</span>
+                    </a>
+                </div>
+                <div class="w-full md:w-1/2 lg:w-3/4 flex flex-col lg:flex-row divide-y divide-gray-50 lg:divide-y-0">
+                    <!-- Hytte -->
+                    <section class="w-full lg:w-1/3 md:px-3 py-4 menu--mobile__closed">
+                        <div class="flex flex-row justify-between items-center">
+                            <h2 class="flex flex-row items-center group text-red text-lg font-medium hover:underline underline-offset-1">
+                                <div id="react_0HNQA4U83CAG6"></div>
+                                <a href="/hytter/" class="focus-outline">Hytter</a>
+                            </h2>
+                            <button class="text-black hover:text-red lg:hidden focus-outline before:!rounded-full !rounded-full menuToggleChildren px-1">
+                                <span class="sr-only">Vis eller skjul menypunkter</span>
+                                <div id="react_0HNQA4U83CAG7"></div>
+                            </button>
+                        </div>
+                        <ul class="lg:flex flex-col space-y-3 mt-4">
+                            <!-- First element have some extra markup -->
+                                <li>
+                                    <a href="/sok/?tab=cabins" title='Finn hytte'
+                                    class="text-base font-medium text-gray-900 group inline-flex items-center focus-outline">
+                                        <span class="group-hover:underline">
+                                            Finn hytte
+                                        </span>
+                                        <div id="react_0HNQA4U83CAG8"></div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/hytter/om-dnt-hyttene/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Om DNT-hyttene
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/hytter/anbefalte-hytter/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Anbefalte hytter
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/hytter/betjente/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Betjente hytter
+                                    </a>
+                                </li>
+                        </ul>
+                    </section>
+
+                    <!-- Turtips -->
+                    <section class="w-full lg:w-1/3 md:px-3 py-4 menu--mobile__closed">
+                        <div class="flex flex-row justify-between items-center">
+                            <h2 class="flex flex-row items-center group text-red text-lg font-medium hover:underline underline-offset-1">
+                                <div id="react_0HNQA4U83CAG9"></div>
+                                <a href="/turtips/" class="focus-outline">Turtips</a>
+                            </h2>
+                            <button class="text-black hover:text-red lg:hidden focus-outline before:!rounded-full !rounded-full menuToggleChildren px-1">
+                                <div id="react_0HNQA4U83CAGA"></div>
+                            </button>
+                        </div>
+                        <ul class="lg:flex flex-col space-y-3 mt-4">
+                            <!-- First element have some extra markup -->
+                                <li>
+                                    <a href="/sok/?tab=trips" title='Finn tur' 
+                                    class="text-base font-medium text-gray-900 group inline-flex items-center focus-outline">
+                                        <span class="group-hover:underline">
+                                            Finn tur
+                                        </span>
+                                        <div id="react_0HNQA4U83CAGB"></div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/turtips/turvett/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Tips til turen
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/turtips/anbefalte-turer/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Anbefalte turer
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/turtips/turmat/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Turmat
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/turtips/turomrader/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Turomr&#xE5;der
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/turtips/turfolk/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Turfolk
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/turtips/sesong/" class="text-base font-light text-gray-900 hover:underline focus-outline">
+                                        Sesong
+                                    </a>
+                                </li>
+                        </ul>
+                    </section>
+
+                    <!-- Aktiviteter -->
+                    <section class="w-full lg:w-1/3 md:px-3 py-4 menu--mobile__closed">
+                        <div class="flex flex-row justify-between items-center">
+                            <h2 class="flex flex-row items-center group text-red text-lg font-medium hover:underline underline-offset-1">
+                                <div id="react_0HNQA4U83CAGC"></div>
+                                <a href="/aktiviteter/" class="focus-outline">Aktiviteter</a>
+                            </h2>
+                            <button class="text-black hover:text-red lg:hidden focus-outline before:!rounded-full !rounded-full menuToggleChildren px-1">
+                                <span class="sr-only">Vis eller skjul menypunkter</span>
+                                <div id="react_0HNQA4U83CAGD"></div>
+                            </button>
+                        </div>
+                        <ul class="lg:flex flex-col space-y-3 mt-4">
+                            <!-- First element have some extra markup -->
+                                <li>
+                                    <a href="/aktivitetskalender/" title='S&#xF8;k i aktivitetskalender' 
+                                    class="text-base font-medium text-gray-900 group inline-flex items-center focus-outline">
+                                        <span class="group-hover:underline">
+                                            S&#xF8;k i aktivitetskalender
+                                        </span>
+                                        <div id="react_0HNQA4U83CAGE"></div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/aktiviteter/organiserte-turer/" class="text-base font-light text-gray-900 hover:underline  focus-outline">
+                                        Organiserte turer
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/aktiviteter/kurs-og-utdanning/" class="text-base font-light text-gray-900 hover:underline  focus-outline">
+                                        Kurs og utdanning
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/aktiviteter/arrangementer/" class="text-base font-light text-gray-900 hover:underline  focus-outline">
+                                        Arrangementer
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/aktiviteter/DNT-for-barn/" class="text-base font-light text-gray-900 hover:underline  focus-outline">
+                                        Barn
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/aktiviteter/ungdom/" class="text-base font-light text-gray-900 hover:underline  focus-outline">
+                                        Ungdom
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/aktiviteter/senior/" class="text-base font-light text-gray-900 hover:underline  focus-outline">
+                                        Senior
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/aktiviteter/fjellsport/" class="text-base font-light text-gray-900 hover:underline  focus-outline">
+                                        Fjellsport
+                                    </a>
+                                </li>
+                        </ul>
+                    </section>
+                </div>
+                <section class="w-full md:w-1/2 lg:w-1/4 md:border-l md:border-gray-50 md:pl-6 md:pt-3 pb-4 about-dnt__closed">
+                    <ul class="flex flex-col divide-gray-50 divide-y">
+                        <li data-menu-favorite class="py-4 hidden">
+                            <a data-menu-url href="" title="" class="flex items-center font-medium text-base text-gray-900 py-1 hover:underline focus-outline">
+                                <div id="react_0HNQA4U83CAGF"></div>
+                                <span data-menu-name></span>
+                            </a>
+                        </li>
+                            <li class="py-4">
+                                <a href="/dnt-der-du-er/" title='DNT der du er' class="font-medium text-base text-gray-900 py-1 inline-block hover:underline focus-outline">
+                                    DNT der du er
+                                </a>
+                            </li>
+                        <li class="py-4">
+                            <a href="/om-dnt/dnts-arbeid/frivillig/" title='Bli frivillig' class="font-medium text-base text-gray-900 py-1 inline-block hover:underline focus-outline">
+                                Bli frivillig
+                            </a>
+                        </li>
+                            <li class="py-4 flex flex-row justify-between items-center gap-x-3">
+                                <a href="/om-dnt/" title='Om DNT' class="font-medium text-base text-gray-900 py-1 inline-block hover:underline focus-outline">
+                                    Om DNT
+                                </a>
+                                <button class="text-black hover:text-red focus-outline before:!rounded-full !rounded-full px-1" id="toggleAboutDnt">
+                                    <span class="sr-only">Vis eller skjul menypunkter</span>
+                                    <div id="react_0HNQA4U83CAGG"></div>
+                                </button>
+                            </li>
+                                <li class='about-dnt--item border-none pt-0 pb-1.5 '>
+                                    <a href="/om-dnt/kontakt-oss/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        Kontakt DNT
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 '>
+                                    <a href="/om-dnt/dnts-arbeid/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        Dette jobber DNT med
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 '>
+                                    <a href="/om-dnt/organisasjon/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        Organisasjonen
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 '>
+                                    <a href="/om-dnt/english/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        The Norwegian Trekking Association 
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 '>
+                                    <a href="https://app.cvideo.no/dnt" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        Ledige stillinger
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 '>
+                                    <a href="https://fjellogvidde.dnt.no/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        Fjell &amp; Vidde
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 '>
+                                    <a href="/om-dnt/tursentre/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        DNTs tursentre
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 '>
+                                    <a href="/om-dnt/personvern/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        Personvernerkl&#xE6;ring
+                                    </a>
+                                </li>
+                                <li class='about-dnt--item border-none py-1.5 pb-4'>
+                                    <a href="/om-dnt/samarbeidspartnere/" class="text-base font-light text-gray-900 hover:underline focus-outline inline-block">
+                                        Strategiske samarbeidspartnere
+                                    </a>
+                                </li>
+                            <li class="py-4">
+                                <a href="https://www.dntbutikken.no/" title='DNT Nettbutikk' class="inline-flex items-center font-medium text-base text-gray-900 hover:underline focus-outline">
+                                    <span>
+                                        DNT Nettbutikk
+                                    </span>
+                                    <div id="react_0HNQA4U83CAGH"></div>
+                                </a>
+                            </li>
+                        <li class="py-4">
+                            <a href="https://fjellogvidde.dnt.no/" title='Fjell og vidde' class="inline-flex items-center font-medium text-base text-gray-900 hover:underline focus-outline">
+                                    <span>
+                                        Fjell og vidde
+                                    </span>
+                                <div id="react_0HNQA4U83CAGI"></div>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </nav>
+            <nav class="w-full relative bg-white shadow-lg border-t border-gray-50" id="localMenu" aria-label="Lokale sider">
+                
+                <div class="container py-2 relative">
+                    <div id="localMenuLeftWrapper" class="absolute left-0 h-full w-16 z-40 bg-gradient-to-r from-white from-20% via-white via-50% to-transparent top-0 pointer-events-none">
+                        <button id="localMenuLeft" type="button" class="active:text-red-600 text-gray-700 !absolute left-0 h-[70%] my-[15%] mx-1 px-1 pointer-events-auto focus-outline">
+                            <span class="sr-only">
+                                Scroll menyen mot venstre
+                            </span>
+                            <div id="react_0HNQA4U83CAGJ"></div>
+                        </button>
+                    </div>
+                    <ul class="flex flex-row space-x-5 overflow-x-scroll scrollbar-hide touch-pan-x py-3 px-6 -mx-6 lg:mx-0 lg:px-0 focus-outline" id="localMenuList">
+                        <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/" class="block text-gray-900 text-lg font-medium hover:underline focus-outline ">
+                                    Bergen og Hordaland Turlag
+                                </a>
+                        </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/lokale-turtilbud/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    Aktiviteter
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    Aktuelt
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/lokale-hytter/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    Hyttene
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/turtips-Vestland/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    Turtips &amp; inspirasjon
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/frivillig/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    Frivillig
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/tursenteret-i-bergen/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    Tursenteret
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/returen-bergen/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    DNT reTuren
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/7-fjellsturen/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    7-fjellsturen
+                                </a>
+                            </li>
+                            <li class="shrink-0">
+                                <a href="/dnt-der-du-er/BergenogHordalandTurlag/om-oss/" class="block text-gray-900 text-lg font-normal hover:underline focus-outline ">
+                                    Om oss
+                                </a>
+                            </li>
+                    </ul>
+                    <div id="localMenuRightWrapper" class="absolute right-0 h-full w-16 z-40 bg-gradient-to-l from-white from-20% via-white via-50% to-transparent top-0 pointer-events-none">
+                        <button id="localMenuRight" type="button" class="active:text-red-600 text-gray-700 !absolute right-0 h-[70%] my-[15%] mx-1 px-1 pointer-events-auto focus-outline">
+                            <span class="sr-only">
+                                Scroll menyen mot h&#xF8;yre
+                            </span>
+                            <div id="react_0HNQA4U83CAGK"></div>
+                        </button>
+                    </div>
+                </div>
+                
+            </nav>
+    </div>
+</section>
+    </header>
+    <div id="main" class='overflow-hidden top-[67px]' data-page-id="17867">
+        
+
+<!-- MemberAssociationPage -->
+
+
+
+<script type="text/javascript">
+    const showPhotoCredit = () => {
+        document.getElementById('photocredit').classList.add('inline');
+        document.getElementById('photocredit').classList.remove('hidden');
+    };
+    const hidePhotoCredit = () => {
+        document.getElementById('photocredit').classList.add('hidden');
+        document.getElementById('photocredit').classList.remove('inline');
+    };
+    
+    document.addEventListener('DOMContentLoaded', function () {
+        // Show photocredit on focus and mouseover
+        document.getElementById('photocredit-icon')?.addEventListener('mouseover', showPhotoCredit);
+        document.getElementById('photocredit-icon')?.addEventListener('focus', showPhotoCredit);
+
+        // Hide photocredit on blur and mouseout
+        document.getElementById('photocredit-icon')?.addEventListener('mouseout', hidePhotoCredit);
+        document.getElementById('photocredit-icon')?.addEventListener('blur', hidePhotoCredit);
+    });
+
+</script>
+
+
+<div class='h-[440px] md:h-[600px] mb-24 '>
+    <div class='absolute w-full bg-beige-10 h-[440px] md:h-[600px] bg-topography shadow-[inset_0_-8px_12px_0px_rgba(0,0,0,0.08)]'
+    >
+            <div class="relative w-auto h-full max-w-[2000px] bg-cover mx-auto mb-24">
+                <picture>
+                    <source media="(min-width: 1280px)" srcset="https://www.dnt.no/cdn-cgi/image/width=3000,height=900,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dsc01723.jpg?format=auto">
+                    <source media="(min-width: 1024px)" srcset="https://www.dnt.no/cdn-cgi/image/width=1920,height=900,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dsc01723.jpg?format=auto">
+                    <source media="(min-width: 768px)" srcset="https://www.dnt.no/cdn-cgi/image/width=1536,height=900,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dsc01723.jpg?format=auto">
+                    <source media="(min-width: 640px)" srcset="https://www.dnt.no/cdn-cgi/image/width=960,height=660,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dsc01723.jpg?format=auto">
+                    <img src="https://www.dnt.no/cdn-cgi/image/width=960,height=660,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dsc01723.jpg?format=auto" alt="Liten hytte p&#xE5; toppen av fjell med skyer under seg."
+                         class="h-full w-full object-cover object-center">
+                </picture>
+            </div>
+
+        <div class="absolute z-1 top-0 w-full h-full flex flex-col justify-between">
+                <div class="container flex flex-row justify-between">
+                    
+
+<div id="breadcrumb" class=' mt-5 h-7 invisible' aria-hidden="true">
+    <a href="javascript:history.go(-1)" title="Tilbake" class='button-rounded-transparent !px-1 print:hidden'>
+        <div id="react_0HNQA4U83CAEU"></div>
+        <span class="pr-1">Tilbake</span>
+    </a>
+</div>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const referrer = document.referrer;
+        const isInternal = referrer && referrer.startsWith(window.location.origin);
+        
+        // Button is hidden when referrer is not internal
+        if (isInternal) {
+            const breadcrumbElement = document.getElementById('breadcrumb');
+            breadcrumbElement.setAttribute('aria-hidden', 'false');
+            breadcrumbElement.classList.remove('invisible');
+        }
+    });
+ 
+</script>
+                    <div class="flex flex-col pl-1 gap-y-1 mt-5 items-end">
+                            <div class="flex justify-start sm:justify-end">
+                                <button type="button" id="photocredit-icon" class="button-rounded-transparent leading-4 !px-1 z-40">
+                                    <div id="photocredit" class="hidden pl-1 pr-3 order-2 sm:order-1">
+                                        Foto: Vetle Fossan
+                                    </div>
+                                    <div class="order-1 sm:order-2">
+                                        <div id="react_0HNQA4U83CAEV"></div>
+                                    </div>
+                                </button>
+                            </div>
+                    </div>
+                </div>
+                    <div class=" bg-red text-white flex items-center absolute left-1/2 -translate-x-1/2 -bottom-[32px] h-[62px]">
+                        <div class="font-headers text-[17px] px-4 font-normal">
+                            Bergen og Hordaland Turlag
+                        </div>
+                        <div class="w-[2px] bg-white h-full"></div>
+                        <div class="w-[62px] flex justify-center">
+                            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M43.3181 21.9996C43.3181 33.7748 33.7753 43.3176 22.0001 43.3176C10.225 43.3176 0.682129 33.7748 0.682129 21.9996C0.682129 10.2245 10.225 0.681641 22.0001 0.681641C33.7753 0.681641 43.3181 10.2245 43.3181 21.9996Z" fill="white"/>
+                                <path d="M10.8067 14.7839C10.8067 14.7839 10.7749 11.6417 13.3881 11.6417C16.3081 11.6417 30.1886 11.6417 30.707 11.6417C31.2994 11.6312 33.3307 12.2342 33.3307 14.7416C33.3307 17.1008 31.8708 17.9578 30.8022 17.9578C29.7337 17.9578 25.3325 17.9578 25.3325 17.9578V33.1713C25.3325 34.0177 24.9093 35.8903 21.9682 35.8903C19.027 35.8903 18.6779 34.0389 18.6779 33.1819V17.979C15.7897 17.979 14.499 18.0001 13.3987 17.979C12.1714 17.9472 10.7749 16.9739 10.8172 14.8051" fill="#D82D20"/>
+                            </svg>
+                        </div>
+                    </div>
+        </div>
+    </div>
+</div>
+
+
+<main id="main-content" class="container mb-16">
+    <!-- Favorite -->
+    <div class="text-center -mt-11 mb-10">
+        
+
+
+<div data-favorite-add>
+    <button onclick='setFavorite({"id":17867,"name":"Bergen og Hordaland Turlag","url":"/dnt-der-du-er/BergenogHordalandTurlag/"})' class='link-beige whitespace-nowrap h-7 print:hidden !px-1'>
+        <div id="react_0HNQA4U83CAF0"></div>
+        <span class="pr-1">Sett som favoritt</span>
+    </button>
+</div>
+<div data-favorite-remove class="!hidden">
+    <button onclick="removeFavorite()" class='link-beige whitespace-nowrap h-7 print:hidden !px-1'>
+        <div id="react_0HNQA4U83CAF1"></div>
+        <span class="pr-1">Fjern som favoritt</span>
+    </button>
+</div>
+    </div>
+
+    
+<div class="grid grid-cols-1 md:grid-cols-12 mb-5 md:mb-10">
+    <div class="col-span-base text-center">
+        <h1 class="header"
+            >
+            Bergen og Hordaland Turlag
+        </h1>
+
+        <p class="mt-5 md:mt-10 text-xl font-light">
+            
+
+
+Vi tilbyr utend&#xF8;rs aktiviteter &#xE5;ret rundt for alle aldersgrupper, og overnatting p&#xE5; v&#xE5;re turistforeningshytter i Bergsdalen, St&#xF8;lsheimen, Hardangervidda, Loen og Folgefonna. Vi jobber for et enkelt og naturvennlig friluftsliv og at flest mulig skal f&#xE5; gode naturopplevelser. Med over 2500 turer og kurs i &#xE5;ret h&#xE5;per vi du finner noe som passer for deg.
+        </p>
+    </div>
+</div>
+
+<div id="react_0HNQA4U83CAF2"></div>
+
+
+<script type="text/javascript">
+    // React SSR loaded?
+    if (typeof window === 'object') {
+        // Run when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            const activityPages = [];
+
+                    activityPages.push({
+                        item_id: "630009",
+                        item_name: "Hundevenner på tur | Rong",
+                        item_category: "Aktivitet",
+                        item_category2: "Fellestur",
+                        item_category3: "Fottur",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "13.12.2026 11:00:00",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                
+                    activityPages.push({
+                        item_id: "633559",
+                        item_name: "Nissane i skogen",
+                        item_category: "Aktivitet",
+                        item_category2: "Arrangement",
+                        item_category3: "",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "13.12.2026 16:30:00",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                
+                    activityPages.push({
+                        item_id: "623976",
+                        item_name: "Båltreff for voksne ",
+                        item_category: "Aktivitet",
+                        item_category2: "Fellestur",
+                        item_category3: "Fottur",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "13.12.2026 18:00:00",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                
+                    activityPages.push({
+                        item_id: "623031",
+                        item_name: "Bommen-Våkendalen-Rundemanen-Blåmanen-Fjellhytten",
+                        item_category: "Aktivitet",
+                        item_category2: "Fellestur",
+                        item_category3: "Fottur",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "14.12.2026 09:30:00",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                
+                    activityPages.push({
+                        item_id: "634386",
+                        item_name: "Enkel fottur i Kanadaskogen",
+                        item_category: "Aktivitet",
+                        item_category2: "Fellestur",
+                        item_category3: "",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "14.12.2026 11:00:00",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                
+                    activityPages.push({
+                        item_id: "633768",
+                        item_name: "Førjulskos med Turboklubben Åsane",
+                        item_category: "Aktivitet",
+                        item_category2: "Fellestur",
+                        item_category3: "",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "14.12.2026 17:30:58",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                
+                    activityPages.push({
+                        item_id: "497738",
+                        item_name: "Seniortur, Blått nivå. Kvednavikjo, Sjøvollbogen.",
+                        item_category: "Aktivitet",
+                        item_category2: "Fellestur",
+                        item_category3: "",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "15.12.2026 10:00:00",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                
+                    activityPages.push({
+                        item_id: "612892",
+                        item_name: "Enkel fottur i Myrdalen, Totland",
+                        item_category: "Aktivitet",
+                        item_category2: "Fellestur",
+                        item_category3: "",
+                        item_list_name: "Turkalender",
+                        item_activity_date: "15.12.2026 10:30:00",
+                        item_duration: "1",
+                        quantity: 0,
+                    });
+                            postDataLayerEvent("view_item_list", activityPages);
+        });
+    }
+</script>
+
+<!-- Slider - Activities -->
+    <section class="bleeding-edges body-area--override my-10 col-span-full">
+        <div class="container">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="text-2xl font-light">
+                    Turkalender
+                </h2>
+
+                <a href="/aktivitetskalender/?page=1&amp;associations=24939,25195,25196,25197,25205,25209,25206,25199,25210,25200,25193,25198,25207,25201,25194,25202,25204,25203" title='Vis alle i DNTs aktivitetskalender' class="link-beige hidden md:inline-flex">
+                    <span>
+                        Vis alle i DNTs aktivitetskalender
+                    </span>
+                    <div id="react_0HNQA4U83CAF3"></div>
+                </a>
+            </div>
+
+            <div class="w-full relative">
+                <div class="absolute right-0 bottom-[18px] h-[calc(100%-18px)] w-6 z-40 bg-gradient-to-r from-transparent to-beige-10 top-0 pointer-events-none"></div>
+                    <ul class="items-stretch flex flex-row space-x-6 w-full overflow-x-auto overflow-y-hidden pl-1 pr-6 pt-1 pb-5 mb-5 md:mb-10 scrollbar-custom focus-outline">
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAF4"></div>    
+    </li>
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAF5"></div>    
+    </li>
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAF6"></div>    
+    </li>
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAF7"></div>    
+    </li>
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAF8"></div>    
+    </li>
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAF9"></div>    
+    </li>
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAFA"></div>    
+    </li>
+
+
+
+    <li>
+        <div id="react_0HNQA4U83CAFB"></div>    
+    </li>
+                            <li>
+                                <div class="shrink-0 w-64 md:w-80 h-full transition-all body-area--override">
+                                    <div class="flex flex-col modal-button-wrapper group h-full bg-white text-black rounded-lg relative">
+                                        <a href="/aktivitetskalender/?page=1&amp;associations=24939,25195,25196,25197,25205,25209,25206,25199,25210,25200,25193,25198,25207,25201,25194,25202,25204,25203" class="cursor-pointer inset-0 !absolute w-full h-full focus-outline z-10">
+                                            <span class="sr-only">
+                                                &#xC5;pne aktivitetskalender
+                                            </span>
+                                        </a>
+                                        <div class="p-3 text-left flex flex-col justify-between w-full order-2 h-full">
+                                            <div class="flex justify-center items-center h-full w-full">
+                                                <h3 class="text-xl font-medium leading-7 line-clamp-2 h-auto text-center">
+                                                    Se flere aktiviteter i DNTs aktivitetskalender
+                                                </h3>
+                                            </div>
+                                            <div class="relative flex gap-x-2">
+                                                <span class="group-hover:underline flex items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true" class="h-6 w-6 rounded-full p-1 mr-2 min-w-[1.5rem]">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                    </svg>
+                                                    Vis alle
+                                                    <div id="react_0HNQA4U83CAFC"></div>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                    </ul>
+
+                <a href="/aktivitetskalender/?page=1&amp;associations=24939,25195,25196,25197,25205,25209,25206,25199,25210,25200,25193,25198,25207,25201,25194,25202,25204,25203"
+                   title='Vis alle i DNTs aktivitetskalender'
+                   class="text-base font-medium leading-6 text-gray-900 group md:hidden inline-flex items-center -mt-4 mb-4 focus-outline relative">
+                    <span class="group-hover:underline">
+                        Vis alle i DNTs aktivitetskalender
+                    </span>
+                    <div id="react_0HNQA4U83CAFD"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+        <section class="py-10 mb-10 border-t border-b border-beige-200 -mt-[1px]">
+            
+    <h2 class="font-light text-2xl leading-8 text-gray-900 mb-5">
+        V&#xE5;re lokallag
+    </h2>
+    <div class="w-full grid grid-cols-1 md:grid-cols-12 md:gap-5">
+        <div class="w-full col-span-6">
+            <p class=" text-lg font-light leading-[26px] text-gray-900">
+                Bergen og Hordaland Turlag har 17 lokallag. De arrangerer mange ulike turer og har sine egne aktive turgrupper. Bes&#xF8;k deres egen hjemmeside for mer info og f&#xF8;lg dem gjerne p&#xE5; sosiale medier.
+            </p>
+        </div>
+        <div class="w-full col-span-6">
+            
+<!-- DNT Where you are -->
+<div class="md:max-w-[284px] my-12 md:my-0">
+    
+    <!-- ImageLinkBlock -->
+    <div class="relative group rounded-lg border border-beige-200 shadow hover:shadow-md body-area--override">
+        <a  href="/dnt-der-du-er/"
+            title="DNT der du er"
+            class="!absolute inset-0 z-20 focus-outline">
+            <span class="sr-only">
+                DNT der du er
+            </span>
+        </a>
+        <div class="bg-topography overflow-hidden rounded-lg"> 
+                <picture>
+                    <source media="(min-width: 1280px)" srcset="https://www.dnt.no/cdn-cgi/image/width=465,height=240,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/6/2025sommerkontor_foto_mariusdalseg_244.jpg?format=auto">
+                    <source media="(min-width: 1024px)" srcset="https://www.dnt.no/cdn-cgi/image/width=375,height=240,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/6/2025sommerkontor_foto_mariusdalseg_244.jpg?format=auto">
+                    <source media="(min-width: 768px)" srcset="https://www.dnt.no/cdn-cgi/image/width=525,height=240,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/6/2025sommerkontor_foto_mariusdalseg_244.jpg?format=auto">
+                    <source media="(min-width: 640px)" srcset="https://www.dnt.no/cdn-cgi/image/width=870,height=240,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/6/2025sommerkontor_foto_mariusdalseg_244.jpg?format=auto">
+                    <img src="https://www.dnt.no/cdn-cgi/image/width=870,height=240,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/6/2025sommerkontor_foto_mariusdalseg_244.jpg?format=auto" class="h-38 w-full object-cover object-center">
+                </picture>
+            <div class="h-10 z-10 left-0 bottom-0 bg-beige-10 group-active:bg-beige-50 w-full p-2 font-medium flex justify-between items-center">
+                <span class="group-hover:underline truncate">
+                    DNT der du er
+                </span>
+                <div id="react_0HNQA4U83CAFE"></div>
+            </div>
+        </div>
+        
+    </div>
+
+</div>
+
+        </div>
+    </div>
+        <ul class="grid md:grid-cols-3 gap-x-7 gap-y-5 md:my-10 ">
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/askoy-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Ask&#xF8;y Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFF"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/austevoll-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Austevoll Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFG"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/bomlo-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            B&#xF8;mlo Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFH"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/eidfjord-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Eidfjord Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFI"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/fusa-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Fusa Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFJ"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/kvam-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Kvam Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFK"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/kvinnherad-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Kvinnherad Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFL"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/nordhordland-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Nordhordland Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFM"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/odda-ullensvang-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Odda/Ullensvang Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFN"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/os-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Os Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFO"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/osteroy-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Oster&#xF8;y Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFP"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/samnanger-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Samnanger Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFQ"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/oygarden/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            DNT &#xD8;ygarden
+                        </span>
+                        <div id="react_0HNQA4U83CAFR"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/stord-fitjar-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            DNT Stord-Fitjar
+                        </span>
+                        <div id="react_0HNQA4U83CAFS"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/tysnes-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Tysnes Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFT"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/ulvik-turlag/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            Ulvik Turlag
+                        </span>
+                        <div id="react_0HNQA4U83CAFU"></div>
+                    </a>
+                </li>
+                <li>
+                    <a href="/dnt-der-du-er/BergenogHordalandTurlag/dntvaksdal/" class="button-rounded-red flex justify-between w-full">
+                        <span>
+                            DNT Vaksdal
+                        </span>
+                        <div id="react_0HNQA4U83CAFV"></div>
+                    </a>
+                </li>
+        </ul>
+       
+        </section>
+    
+
+<div id="react_0HNQA4U83CAG0"></div>
+   
+
+    
+
+
+        
+<section class="py-10 border-t border-beige-300">
+        <h2 class="text-center font-headers text-3xl font-light mb-5">
+            Fana Sparebank
+        </h2>
+
+        <h3 class="text-center text-lg mb-5">
+            er v&#xE5;r hovedsamarbeidspartner
+        </h3>
+
+    <ul class="flex flex-row flex-wrap justify-center items-start gap-7 my-5" >
+            
+
+<li class="w-[180px] h-[160px]">
+    <div class="bg-white rounded-lg shadow shadow-beige-300/25 hover:shadow-beige-300/75 px-8 pt-5 pb-3 text-center relative h-full">
+        <a href="https://www.fanasparebank.no/privat/bergenoghordalandturlag-medlem/"
+    class="!absolute inset-0 z-50 focus-outline">
+            <span class="sr-only">
+                
+            </span>
+        </a>
+        <div class="flex flex-col justify-between h-full">
+
+            <div class="h-[100px] items-center flex">
+                    <img src="/cdn-cgi/image/format=auto,width=256,height=100,onerror=redirect,fit=contain/globalassets/fotoware/2026/9/logo-fana-sparebank-2026.jpg?format=auto" alt="Logo Fana Sparebank."/>
+            </div>
+            <h4 class="text-sm text-black font-light mt-2.5">
+                
+            </h4>
+        </div>
+    </div>
+</li>
+            
+
+<li class="w-[180px] h-[160px]">
+    <div class="bg-white rounded-lg shadow shadow-beige-300/25 hover:shadow-beige-300/75 px-8 pt-5 pb-3 text-center relative h-full">
+        <a href="https://www.platousport.com/"
+    class="!absolute inset-0 z-50 focus-outline">
+            <span class="sr-only">
+                
+            </span>
+        </a>
+        <div class="flex flex-col justify-between h-full">
+
+            <div class="h-[100px] items-center flex">
+                    <img src="/cdn-cgi/image/format=auto,width=256,height=100,onerror=redirect,fit=contain/globalassets/fotoware/2024/9/platou--www_1.jpg?format=auto" alt="Platou Sport Logo"/>
+            </div>
+            <h4 class="text-sm text-black font-light mt-2.5">
+                
+            </h4>
+        </div>
+    </div>
+</li>
+            
+
+<li class="w-[180px] h-[160px]">
+    <div class="bg-white rounded-lg shadow shadow-beige-300/25 hover:shadow-beige-300/75 px-8 pt-5 pb-3 text-center relative h-full">
+        <a href="https://www.norengros.no/stores/4710"
+    class="!absolute inset-0 z-50 focus-outline">
+            <span class="sr-only">
+                
+            </span>
+        </a>
+        <div class="flex flex-col justify-between h-full">
+
+            <div class="h-[100px] items-center flex">
+                    <img src="/cdn-cgi/image/format=auto,width=256,height=100,onerror=redirect,fit=contain/globalassets/fotoware/2026/2/k_j_brusdal_as_-_positiv_uten_bakgrunn2.jpg?format=auto" alt="Logo K.J. Brusdal"/>
+            </div>
+            <h4 class="text-sm text-black font-light mt-2.5">
+                
+            </h4>
+        </div>
+    </div>
+</li>
+            
+
+<li class="w-[180px] h-[160px]">
+    <div class="bg-white rounded-lg shadow shadow-beige-300/25 hover:shadow-beige-300/75 px-8 pt-5 pb-3 text-center relative h-full">
+        <a href="https://www.floyen.no/"
+    class="!absolute inset-0 z-50 focus-outline">
+            <span class="sr-only">
+                Fl&#xF8;yen
+            </span>
+        </a>
+        <div class="flex flex-col justify-between h-full">
+
+            <div class="h-[100px] items-center flex">
+                    <img src="/cdn-cgi/image/format=auto,width=256,height=100,onerror=redirect,fit=contain/globalassets/fotoware/2023/8/floyen-logo_label_white_cmyk.jpg?format=auto"/>
+            </div>
+            <h4 class="text-sm text-black font-light mt-2.5">
+                Fl&#xF8;yen
+            </h4>
+        </div>
+    </div>
+</li>
+    </ul>
+
+</section>
+</main>
+    </div>
+
+    <footer class="mt-5 md:mt-16">
+            <div id="scroll-container" class="relative pt-4 md:pt-0 z-[1000]">
+                <a href="#" tabindex="0"
+                    class="flex scroll-top opacity-0 transition-opacity duration-300 cursor-pointer w-[42px] h-[42px] justify-center items-center absolute right-4 focus-outline mb-20">
+                    <div id="react_0HNQA4U83CAGL"></div>
+                    <span class="sr-only"></span>
+                </a>
+            </div>
+        
+    <section class="bg-beige-100">
+        <div class="container py-10">
+                <h2 class=" text-xl font-medium">
+                    Bergen og Hordaland Turlag
+                </h2>
+
+                <p class="text-sm">
+                    En medlemsforening i Den Norske Turistforening
+                </p>
+
+            <div class="grid gap-7 grid-cols-1 sm:grid-cols-12 grid-flow-row-dense mt-7">
+                <ul class="sm:col-span-6 lg:col-span-4">
+                        <li class="mb-2 flex">
+                            <a href="tel:55335810" class="link-beige !font-normal" title="Ring oss på vårt telefonnummer 55 33 58 10">
+                                <div id="react_0HNQA4U83CAGM"></div>
+                                55 33 58 10
+                            </a>
+                        </li>
+
+                        <li class="mb-2 flex">
+                            <a href="https://www.dnt.no/bergenoghordaland" class="link-beige !font-normal">
+                                <div id="react_0HNQA4U83CAGN"></div>
+                                www.dnt.no/bergenoghordaland
+                            </a>
+                        </li>
+
+                        <li class="mb-2 flex">
+                            <a href="mailto:bht@dnt.no" class="link-beige !font-normal">
+                                <div id="react_0HNQA4U83CAGO"></div>
+                                bht@dnt.no
+                            </a>
+                        </li>
+                </ul>
+                <div class="sm:col-span-12 lg:col-span-4">
+                    <address class="not-italic footer--address">
+                        <p>Tverrgt. 4&ndash;6, 5017 Bergen</p>
+<p><strong>Faktura:</strong><br />EHF til 956386977<br />PDF til bht-dnt@faktura.poweroffice.net</p>
+<p>IBAN: NO18 3411 4163 777<br />BIC/SWIFT: DNBANOKKXXX</p>
+                    </address>
+                </div>
+
+                <div class="sm:col-span-6 lg:col-span-4">
+                        <ul class="mb-10 only:mb-0">
+                                    <li class="mb-2 flex sm:justify-end">
+                                        <a href="/dnt-der-du-er/BergenogHordalandTurlag/om-oss/kontakt-oss/" class="link-beige">
+                                            <span class="pl-1">Kontakt oss</span>
+                                            <div id="react_0HNQA4U83CAGP"></div>
+                                        </a>
+                                    </li>
+                                    <li class="mb-2 flex sm:justify-end">
+                                        <a href="https://voyado.oculos.no/dnt/nyhetsbrev/" class="link-beige">
+                                            <span class="pl-1">Nyhetsbrev</span>
+                                            <div id="react_0HNQA4U83CAGQ"></div>
+                                        </a>
+                                    </li>
+                                    <li class="mb-2 flex sm:justify-end">
+                                        <a href="/dnt-der-du-er/BergenogHordalandTurlag/tursenteret-i-bergen/" class="link-beige">
+                                            <span class="pl-1">Tursenteret i Bergen</span>
+                                            <div id="react_0HNQA4U83CAGR"></div>
+                                        </a>
+                                    </li>
+                                    <li class="mb-2 flex sm:justify-end">
+                                        <a href="/dnt-der-du-er/BergenogHordalandTurlag/returen-bergen/" class="link-beige">
+                                            <span class="pl-1">ReTuren Syverksted</span>
+                                            <div id="react_0HNQA4U83CAGS"></div>
+                                        </a>
+                                    </li>
+                        </ul>
+                        <ul>
+                                <li class="last-of-type:mb-0 mb-2 flex sm:justify-end">
+                                    <a href="https://www.youtube.com/@bergenoghordalandturlag4726" class="link-beige">
+                                        <span class="pl-1">Youtube</span>
+                                        <div id="react_0HNQA4U83CAGT"></div>
+                                    </a>
+                                </li>
+                                <li class="last-of-type:mb-0 mb-2 flex sm:justify-end">
+                                    <a href="https://www.instagram.com/bergenoghordalandturlag/" class="link-beige">
+                                        <span class="pl-1">Instagram</span>
+                                        <div id="react_0HNQA4U83CAGU"></div>
+                                    </a>
+                                </li>
+                                <li class="last-of-type:mb-0 mb-2 flex sm:justify-end">
+                                    <a href="https://www.facebook.com/bergenoghordalandturlag/" class="link-beige">
+                                        <span class="pl-1">Facebook</span>
+                                        <div id="react_0HNQA4U83CAGV"></div>
+                                    </a>
+                                </li>
+                                <li class="last-of-type:mb-0 mb-2 flex sm:justify-end">
+                                    <a href="https://www.linkedin.com/company/bergenoghordalandturlag" class="link-beige">
+                                        <span class="pl-1">LinkedIn</span>
+                                        <div id="react_0HNQA4U83CAH0"></div>
+                                    </a>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+
+                <p class="mt-7 text-sm">
+                    Organisasjonsnummer: NO9 563 869 77M VA
+                </p>
+        </div>
+    </section>
+
+        
+<div class="bg-red text-white">
+    <div class="container py-10">
+        <div class="grid gap-7 grid-cols-1 sm:grid-cols-12 grid-flow-row-dense">
+            <div class="sm:col-span-6 lg:col-span-4 justify-center sm:justify-start text-center sm:text-left">
+                <div class="text-xl font-medium flex items-center">
+                    <img src="/images/turen-starter-med.svg" alt='Turen starter med T' />
+                </div>
+
+                    <div class="mt-7">
+                        <a href="/om-dnt/dnts-arbeid/frivillig/" title='Bli frivillig' class="button-rounded-white">
+                            Bli frivillig
+                        </a>
+                    </div>
+                    <div class="mt-7">
+                        <a href="/medlem/" title='Bli DNT-medlem' class="button-rounded-white">
+                            Bli DNT-medlem
+                        </a>
+                    </div>
+                    <ul class="mt-7">
+                            <li class="mb-2">
+                                <a href="https://www.dnt.no/minside/logg-inn/" title='Min side' class="link-white-on-red">
+                                    <span class="pl-1">Min side</span>
+                                    <div id="react_0HNQA4U83CAH1"></div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/medlem/om-medlemskapet/medlemsbetingelser/" title='Medlemsbetingelser' class="link-white-on-red">
+                                    <span class="pl-1">Medlemsbetingelser</span>
+                                    <div id="react_0HNQA4U83CAH2"></div>
+                                </a>
+                            </li>
+                    </ul>
+            </div>
+            <div class="sm:col-span-6 lg:col-span-4 flex flex-col justify-center sm:justify-start text-center sm:text-left mt-10 lg:mt-0">
+                    <div class="text-xl font-medium flex items-center justify-center sm:justify-start h-[35px] my-2.5">
+                        <a href="/om-dnt/" title='Om DNT' class="hover:underline link-white-on-red">
+                            Om DNT
+                        </a>
+                    </div>
+                    <ul class="mt-4">
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="/om-dnt/kontakt-oss/">Kontakt oss</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="/om-dnt/dnts-arbeid/">DNTs arbeid</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="/om-dnt/organisasjon/">Organisasjon</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="/om-dnt/english/">English</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="https://app.cvideo.no/dnt">Ledige stillinger</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="https://fjellogvidde.dnt.no/">Fjell og Vidde</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="/om-dnt/tursentre/">Tursentrene</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="/om-dnt/personvern/">Personvern</a>
+                            </li>
+                            <li class="last-of-type:mb-0 mb-2">
+                                <a class="link-white-on-red !font-normal" href="/om-dnt/samarbeidspartnere/">Samarbeidspartnere</a>
+                            </li>
+                    </ul>
+            </div>
+            <ul class="sm:col-span-12 lg:col-span-4 grid grid-flow-col gap-7 justify-center lg:justify-end mt-10 lg:mt-0">
+                <li>
+                    <a href="https://ut.no/" title='Til UT.no' class="inline-flex focus-outline focus-outline-padding transition-all hover:scale-[1.2] active:scale-[1.1]">
+                        <img src="/images/some-ut.svg" alt="ut.no logo" />
+                        <span class="sr-only">Til UT.no</span>
+                    </a>
+                </li>
+                    <li>
+                        <a href="https://www.facebook.com/turistforeningen" title='Til DNT p&#xE5; Facebook' class="inline-flex focus-outline focus-outline-padding transition-all hover:scale-[1.2] active:scale-[1.1]">
+                            <img src="/images/some-facebook.svg" alt="facebook logo" />
+                            <span class="sr-only">Til DNT p&#xE5; Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/turistforeningen/" title='Til DNT p&#xE5; Instagram' class="inline-flex focus-outline focus-outline-padding transition-all hover:scale-[1.2] active:scale-[1.1]">
+                            <img src="/images/some-instagram.svg" alt="instagram logo" />
+                            <span class="sr-only">Til DNT p&#xE5; Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@turistforeningen" title='Til DNT p&#xE5; YouTube' class="inline-flex focus-outline focus-outline-padding transition-all hover:scale-[1.2] active:scale-[1.1]">
+                            <img src="/images/some-youtube.svg" alt="youtube logo" />
+                            <span class="sr-only">Til DNT p&#xE5; YouTube</span>
+                        </a>
+                    </li>
+            </ul>
+        </div>
+    </div>
+        <div class="bg-red-700 text-center py-2.5 text-sm grid grid-flow-row sm:grid-flow-col justify-center gap-6 gap-y-2">
+                <a href="/dnt-der-du-er/" class="hover:underline focus-outline px-1">DNT der du er</a>
+                <a href="/turtips/" class="hover:underline focus-outline px-1">Turtips</a>
+                <a href="/hytter/" class="hover:underline focus-outline px-1">Hytter</a>
+                <a href="/aktiviteter/" class="hover:underline focus-outline px-1">Aktiviteter</a>
+        </div>
+</div>
+    </footer>
+    
+    <script defer="defer" src="/Util/Find/epi-util/find.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){if(typeof FindApi === 'function'){var api = new FindApi();api.setApplicationUrl('/');api.setServiceApiBaseUrl('/find_v2/');api.processEventFromCurrentUri();api.bindWindowEvents();api.bindAClickEvent();api.sendBufferedEvents();}})
+</script>
+
+    <script type="module">ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAEU")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmLeftIcon","class":"h-6 w-6 mr-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAEV")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"CameraIcon","class":"h-6 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF0")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"StarIcon","class":"h-6 w-6 mr-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF1")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"StarIcon","class":"h-6 w-6 mr-2 text-blue-600","solid":true}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF2")).render(React.createElement(ReactComponents.ImageLinkContainer, {"model":{"headerTitle":"Anbefalt innhold","showHeader":true,"listItems":[{"title":"– Du trenger bare være medmenneske","hasImage":true,"responsiveImageUrls":{"xl":"https://www.dnt.no/cdn-cgi/image/width=915,height=450,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto","lg":"https://www.dnt.no/cdn-cgi/image/width=750,height=450,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto","md":"https://www.dnt.no/cdn-cgi/image/width=540,height=450,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto","sm":"https://www.dnt.no/cdn-cgi/image/width=915,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto"},"imageUrl":"/globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg","imageAltText":"Kvinne med turledergenser står utenfor en turbutikken og smiler til kamera.","url":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/-du-trenger-bare-vare-menneske/","hasTag":true,"tagName":"Nyheter","tagColor":"Blue","isNewsPage":true,"isFvArticle":false,"publishText":"Publisert","publishDate":"03. desember 2026","isWide":true},{"title":"Grønne julegavetips fra Turlaget","hasImage":true,"responsiveImageUrls":{"xl":"https://www.dnt.no/cdn-cgi/image/width=450,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dnt-returen-bergen-2-2.jpg?format=auto","lg":"https://www.dnt.no/cdn-cgi/image/width=345,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dnt-returen-bergen-2-2.jpg?format=auto","md":"https://www.dnt.no/cdn-cgi/image/width=255,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dnt-returen-bergen-2-2.jpg?format=auto","sm":"https://www.dnt.no/cdn-cgi/image/width=360,height=192,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/dnt-returen-bergen-2-2.jpg?format=auto"},"imageUrl":"/globalassets/fotoware/2026/11/dnt-returen-bergen-2-2.jpg","imageAltText":"Fargerike belter laget av gamle klatretau.","url":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/gronne-julegaver-hos-turlaget/","hasTag":true,"tagName":"Nyheter","tagColor":"Blue","isNewsPage":true,"isFvArticle":false,"publishText":"Publisert","publishDate":"13. november 2026","isWide":false},{"title":"Vil du ha selskap i jola? Her er våre gratisaktivitetar i høgtida","hasImage":true,"responsiveImageUrls":{"xl":"https://www.dnt.no/cdn-cgi/image/width=450,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto","lg":"https://www.dnt.no/cdn-cgi/image/width=345,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto","md":"https://www.dnt.no/cdn-cgi/image/width=255,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto","sm":"https://www.dnt.no/cdn-cgi/image/width=360,height=192,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto"},"imageUrl":"/globalassets/fotoware/2026/12/img_1619-22.jpg","imageAltText":"Båltreff på julaften i Mobergsvikjo i Os, 2025.","url":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/gratisaktivitetar-i-jola/","hasTag":true,"tagName":"Nyheter","tagColor":"Blue","isNewsPage":true,"isFvArticle":false,"publishText":"Publisert","publishDate":"07. desember 2026","isWide":false}]}}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF3")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowRightIcon","class":"ml-3 h-4 w-4"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF4")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":630009,"pageTitle":"Hundevenner på tur | Rong","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"10. november 2026"},"url":"/aktiviteter-fra-deltager/dnt-oygarden/hundevenner-pa-tur--rong/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Enkel","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Ternholmvegen / Rong","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_630009","subTypes":", Fottur","mainType":"Fellestur","targetGroups":"Voksne","organizerGroups":"471","duration":"Dagsaktivitet","start":"2026-12-13T11:00:00.943+01:00","end":"2026-12-13T12:30:00.943+01:00","startDate":"13. des.","endDate":"13. des.","startTime":"11:00","endTime":"12:30","displayEndTime":true,"registeredParticipants":6,"maxAllowedRegistrations":0,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":false,"isOverdue":false,"isSignup":true,"registrationStart":"2026-11-10T16:58:38.993+01:00","registrationEnd":null},"organizorName":"","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF5")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":633559,"pageTitle":"Nissane i skogen","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"03. desember 2026"},"url":"/aktiviteter-fra-deltager/tysnes-turlag/nissane-i-skogen/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Enkel","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Øvra Lunde 79 / Lundegrend","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_633559","subTypes":"","mainType":"Arrangement","targetGroups":"Barn","organizerGroups":"455","duration":"Dagsaktivitet","start":"2026-12-13T16:30:00.18+01:00","end":"2026-12-13T18:30:00.18+01:00","startDate":"13. des.","endDate":"13. des.","startTime":"16:30","endTime":"18:30","displayEndTime":true,"registeredParticipants":0,"maxAllowedRegistrations":0,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":false,"isOverdue":false,"isSignup":false,"registrationStart":"2026-12-03T20:43:19.24+01:00","registrationEnd":null},"organizorName":"","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF6")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":623976,"pageTitle":"Båltreff for voksne ","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"28. september 2026"},"url":"/aktiviteter-fra-deltager/askoy-turlag/baltreff-for-voksne-/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Enkel","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Herdla fort / Herdla Fort / Herdla","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_623976","subTypes":", Fottur","mainType":"Fellestur","targetGroups":"Voksne","organizerGroups":"471","duration":"Dagsaktivitet","start":"2026-12-13T18:00:00.36+01:00","end":"2026-12-13T20:00:00.36+01:00","startDate":"13. des.","endDate":"13. des.","startTime":"18:00","endTime":"20:00","displayEndTime":true,"registeredParticipants":0,"maxAllowedRegistrations":0,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":true,"isOverdue":false,"isSignup":false,"registrationStart":"2026-09-28T15:33:11.97+02:00","registrationEnd":null},"organizorName":"","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF7")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":623031,"pageTitle":"Bommen-Våkendalen-Rundemanen-Blåmanen-Fjellhytten","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"19. september 2026"},"url":"/aktiviteter-fra-deltager/bergen-og-hordaland-turlag/bommen-vakendalen-rundemanen-blamanen-fjellhytten/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Krevende","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Bommen v Svartediket","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_623031","subTypes":", Fottur","mainType":"Fellestur","targetGroups":"Seniorer","organizerGroups":"457","duration":"Dagsaktivitet","start":"2026-12-14T09:30:00.957+01:00","end":"2026-12-14T14:30:00+01:00","startDate":"14. des.","endDate":"14. des.","startTime":"09:30","endTime":"14:30","displayEndTime":true,"registeredParticipants":0,"maxAllowedRegistrations":0,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":false,"isOverdue":false,"isSignup":false,"registrationStart":"2026-09-19T11:43:34.907+02:00","registrationEnd":null},"organizorName":"Bergen og Hordaland Turlag","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF8")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":634386,"pageTitle":"Enkel fottur i Kanadaskogen","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"09. desember 2026"},"url":"/aktiviteter-fra-deltager/bergen-og-hordaland-turlag/enkel-fottur-i-kanadaskogen/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Enkel","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Spelhaugen","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_476491","subTypes":"","mainType":"Fellestur","targetGroups":"Seniorer","organizerGroups":"457","duration":"Dagsaktivitet","start":"2026-12-14T11:00:00+01:00","end":"2026-12-14T13:30:00+01:00","startDate":"14. des.","endDate":"14. des.","startTime":"11:00","endTime":"13:30","displayEndTime":false,"registeredParticipants":0,"maxAllowedRegistrations":0,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":false,"isOverdue":false,"isSignup":false,"registrationStart":"2026-12-09T08:03:45.31+01:00","registrationEnd":"2026-12-14T11:00:00+01:00"},"organizorName":"Bergen og Hordaland Turlag","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAF9")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":633768,"pageTitle":"Førjulskos med Turboklubben Åsane","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"06. desember 2026"},"url":"/aktiviteter-fra-deltager/bergen-og-hordaland-turlag/forjulskos-med-turboklubben-asane/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Enkel","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Morviklien 25c / Morvik","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_633768","subTypes":"","mainType":"Fellestur","targetGroups":"Barn","organizerGroups":"455","duration":"Dagsaktivitet","start":"2026-12-14T17:30:58.273+01:00","end":"2026-12-14T19:00:58.273+01:00","startDate":"14. des.","endDate":"14. des.","startTime":"17:30","endTime":"19:00","displayEndTime":true,"registeredParticipants":13,"maxAllowedRegistrations":40,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":false,"isOverdue":false,"isSignup":true,"registrationStart":"2026-12-06T15:17:56.533+01:00","registrationEnd":null},"organizorName":"Bergen og Hordaland Turlag","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFA")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":497738,"pageTitle":"Seniortur, Blått nivå. Kvednavikjo, Sjøvollbogen.","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"24. september 2024"},"url":"/aktiviteter-fra-deltager/bomlo-turlag/seniortur-blatt-niva---1---13/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Middels","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Kvednavikjo, Sjøvollbogen.","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_497738","subTypes":"","mainType":"Fellestur","targetGroups":"Seniorer","organizerGroups":"","duration":"Dagsaktivitet","start":"2026-12-15T10:00:00.627+01:00","end":"2026-12-15T15:00:00.627+01:00","startDate":"15. des.","endDate":"15. des.","startTime":"10:00","endTime":"15:00","displayEndTime":true,"registeredParticipants":0,"maxAllowedRegistrations":0,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":false,"isOverdue":false,"isSignup":false,"registrationStart":"2024-09-24T22:55:45.583+02:00","registrationEnd":null},"organizorName":"","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFB")).render(React.createElement(ReactComponents.ActivityPage, {"translations":{"closeModal":"Lukk","arrangement":"Arrangert tur/aktivitet","openActivity":"Åpne aktivitet","activityMoreInfo":"Mer informasjon","activityMoreInfoSignup":"Mer informasjon og påmelding","activityWaitingListSignup":"Mer informasjon og venteliste","dntPattern":"DNT-mønster","eventFull":"Ingen ledige plasser","eventOverdue":"Starttidspunkt har passert","eventWarning":"Aktiviteten har ingen ledige plasser og / eller starttidspunktet er passert","eventWaitingList":"Ingen ledige plasser - venteliste er tilgjengelig","coOrganizer":"Medarrangør","coOrganizers":"Medarrangører","registrationOpens":"Påmelding åpner","registrationCloses":"Påmeldingsfrist","timeFormat":"24-hour","langFormat":"nb-NO","cancelled":"Avlyst","easy":"Enkel","moderate":"Middels krevende","tough":"Krevende","veryTough":"Ekstra krevende"},"isNarrow":true,"isSearchResult":false,"page":{"id":612892,"pageTitle":"Enkel fottur i Myrdalen, Totland","published":"0001-01-01T00:00:00","publishDateString":{"text":"Publisert","date":"19. juni 2026"},"url":"/aktiviteter-fra-deltager/bergen-og-hordaland-turlag/enkel-fottur-i-myrdalen-totland18/","ingress":"","tag":{"tagName":null,"color":null},"pageType":"ActivityPage","media":{"description":null,"url":"","photographer":null},"serviceLevels":null,"serviceLevel":null,"grading":"","level":"Enkel","distance":0.0,"areas":null,"activityType":"","activityViewModel":{"eventLocation":"Myrdalen, Totlandsveien","imageUrl":"https://deltagerfiles.blob.core.windows.net/apistorage/event_title_image_476511","subTypes":"","mainType":"Fellestur","targetGroups":"Seniorer","organizerGroups":"457","duration":"Dagsaktivitet","start":"2026-12-15T10:30:00+01:00","end":"2026-12-15T12:30:00+01:00","startDate":"15. des.","endDate":"15. des.","startTime":"10:30","endTime":"12:30","displayEndTime":false,"registeredParticipants":0,"maxAllowedRegistrations":0,"showMaxAllowed":false,"isFull":false,"hasWaitinglist":false,"isCancelled":false,"isOverdue":false,"isSignup":false,"registrationStart":"2026-06-19T08:18:14.16+02:00","registrationEnd":"2026-12-15T09:30:00+01:00"},"organizorName":"Bergen og Hordaland Turlag","coOrganizorNames":[]},"dataLayerListName":"Turkalender"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFC")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowRightIcon","class":"ml-3 h-4 w-4"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFD")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowRightIcon","class":"ml-3 h-4 w-4"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFE")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowRightIcon","class":"ml-2 h-4 w-4"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFF")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFG")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFH")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFI")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFJ")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFK")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFL")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFM")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFN")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFO")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFP")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFQ")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFR")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFS")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFT")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFU")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAFV")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-5 w-5"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG0")).render(React.createElement(ReactComponents.ImageLinkContainer, {"model":{"headerTitle":"Aktuelt","headerUrl":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/","headerUrlTitle":"Se alle i aktuelt","showHeader":true,"listItems":[{"title":"Milliongave gir nytt liv til Høgabu","hasImage":true,"responsiveImageUrls":{"xl":"https://www.dnt.no/cdn-cgi/image/width=450,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/utdeling-2.jpg?format=auto","lg":"https://www.dnt.no/cdn-cgi/image/width=345,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/utdeling-2.jpg?format=auto","md":"https://www.dnt.no/cdn-cgi/image/width=255,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/utdeling-2.jpg?format=auto","sm":"https://www.dnt.no/cdn-cgi/image/width=360,height=192,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/11/utdeling-2.jpg?format=auto"},"imageUrl":"/globalassets/fotoware/2026/11/utdeling-2.jpg","imageAltText":"Fire personer smiler og viser frem en sjekk på 2,5 millioner kroner.","url":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/hogabu-skal-pusses-opp/","hasTag":true,"tagName":"Nyheter","tagColor":"Blue","isNewsPage":true,"isFvArticle":false,"publishText":"Publisert","publishDate":"08. desember 2026","isWide":false},{"title":"Fra Grønn fredag til nye turmuligheter","hasImage":true,"responsiveImageUrls":{"xl":"https://www.dnt.no/cdn-cgi/image/width=450,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/levering-til-iogt-6.jpg?format=auto","lg":"https://www.dnt.no/cdn-cgi/image/width=345,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/levering-til-iogt-6.jpg?format=auto","md":"https://www.dnt.no/cdn-cgi/image/width=255,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/levering-til-iogt-6.jpg?format=auto","sm":"https://www.dnt.no/cdn-cgi/image/width=360,height=192,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/levering-til-iogt-6.jpg?format=auto"},"imageUrl":"/globalassets/fotoware/2026/12/levering-til-iogt-6.jpg","imageAltText":"Klær fra Grønn fredag leveres til organisasjonen IOGT som deler ut klærne til trengende i Bergen. 4. desember 2026.","url":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/gronn-fredag-klar-til-trengende-i-bergen/","hasTag":true,"tagName":"Nyheter","tagColor":"Blue","isNewsPage":true,"isFvArticle":false,"publishText":"Publisert","publishDate":"08. desember 2026","isWide":false},{"title":"Vil du ha selskap i jola? Her er våre gratisaktivitetar i høgtida","hasImage":true,"responsiveImageUrls":{"xl":"https://www.dnt.no/cdn-cgi/image/width=450,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto","lg":"https://www.dnt.no/cdn-cgi/image/width=345,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto","md":"https://www.dnt.no/cdn-cgi/image/width=255,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto","sm":"https://www.dnt.no/cdn-cgi/image/width=360,height=192,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/img_1619-22.jpg?format=auto"},"imageUrl":"/globalassets/fotoware/2026/12/img_1619-22.jpg","imageAltText":"Båltreff på julaften i Mobergsvikjo i Os, 2025.","url":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/gratisaktivitetar-i-jola/","hasTag":true,"tagName":"Nyheter","tagColor":"Blue","isNewsPage":true,"isFvArticle":false,"publishText":"Publisert","publishDate":"07. desember 2026","isWide":false},{"title":"– Du trenger bare være medmenneske","hasImage":true,"responsiveImageUrls":{"xl":"https://www.dnt.no/cdn-cgi/image/width=450,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto","lg":"https://www.dnt.no/cdn-cgi/image/width=345,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto","md":"https://www.dnt.no/cdn-cgi/image/width=255,height=315,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto","sm":"https://www.dnt.no/cdn-cgi/image/width=360,height=192,fit=crop,gravity=face,format=auto/https://www.dnt.no//globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg?format=auto"},"imageUrl":"/globalassets/fotoware/2026/12/anne-charlotte-valaker-bruheim-2.-desember-20262.jpg","imageAltText":"Kvinne med turledergenser står utenfor en turbutikken og smiler til kamera.","url":"/dnt-der-du-er/BergenogHordalandTurlag/aktuelt/-du-trenger-bare-vare-menneske/","hasTag":true,"tagName":"Nyheter","tagColor":"Blue","isNewsPage":true,"isFvArticle":false,"publishText":"Publisert","publishDate":"03. desember 2026","isWide":false}]}}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG1")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"GlobeIcon","class":"h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG2")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"SearchIcon","class":"h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG3")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"MenuIcon","class":"h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG4")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"XIcon","class":"h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG5")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"SearchIcon","class":"h-6 w-6 group-hover:text-red"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG6")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"HomeIcon","class":"h-6 w-6 mr-3"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG7")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ChevronDownIcon","class":"icon--button h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG8")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-3"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAG9")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"LocationMarkerIcon","class":"h-6 w-6 mr-3"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGA")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ChevronDownIcon","class":"icon--button h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGB")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-3"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGC")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"CalendarIcon","class":"h-6 w-6 mr-3"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGD")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ChevronDownIcon","class":"icon--button h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGE")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-3"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGF")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"StarIcon","class":"h-6 w-6 mr-2 text-blue-600","solid":true}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGG")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ChevronDownIcon","class":"icon--button h-6 w-6"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGH")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ExternalLinkIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGI")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ExternalLinkIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGJ")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ChevronLeftIcon","class":"w-7 h-full"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGK")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ChevronRightIcon","class":"w-7 h-full"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGL")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowCircleUpIcon","class":"h-10 w-10 text-red-600 bg-beige-10 rounded-3xl"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGM")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"PhoneIcon","class":"h-6 w-6 mr-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGN")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"DesktopComputerIcon","class":"h-6 w-6 mr-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGO")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"MailIcon","class":"h-6 w-6 mr-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGP")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGQ")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGR")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGS")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGT")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ExternalLinkIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGU")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ExternalLinkIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAGV")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ExternalLinkIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAH0")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ExternalLinkIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAH1")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-2"}));
+ReactDOMClient.createRoot(document.getElementById("react_0HNQA4U83CAH2")).render(React.createElement(ReactComponents.HeroIcon, {"icon":"ArrowSmRightIcon","class":"h-6 w-6 ml-2"}));
+</script>
+</body>
+</html>

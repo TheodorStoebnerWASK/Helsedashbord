@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="no-no" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+<script>    window.dataLayer = window.dataLayer || [];
+    function gtag() {dataLayer.push(arguments);}
+    const defaultConsent = {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 1000
+    };
+    if (localStorage.getItem('consent_mode') === null) {
+      gtag('consent', 'default', defaultConsent);
+    }
+    else {
+      gtag('consent', 'default', defaultConsent);
+      gtag('consent', 'update', JSON.parse(localStorage.getItem('consent_mode')));
+    }</script>
+<script>window.dataLayer = window.dataLayer || [];window.dataLayer.push({"language":"Norway (Norwegian)","languageCode":"no-no","globalUrl":"\/en\/advansia-blir-afry","globalTitle":"Advansia blir AFRY","globalUrlSource":"derived"});</script>
+<noscript><style>form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; }</style>
+</noscript><meta name="description" content="Advansia bytter navn til AFRY." />
+<link rel="canonical" href="https://afry.com/no-no/advansia-blir-afry" />
+<meta property="og:type" content="Page" />
+<meta property="og:url" content="https://afry.com/no-no/advansia-blir-afry" />
+<meta property="og:title" content="Advansia blir AFRY | AFRY" />
+<meta property="og:description" content="Advansia bytter navn til AFRY." />
+<meta property="og:image" content="https://afry.com/sites/default/files/styles/opengraph/public/2026-02/dscf9615_1.jpg?itok=D_RMhL4O" />
+<meta property="og:image" content="https://afry.com/themes/custom/afpt/assets/images/og_image_standard.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "breadcrumb": {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Hjem",
+                        "item": "https://afry.com/no-no"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Advansia blir AFRY",
+                        "item": "https://afry.com/no-no/advansia-blir-afry"
+                    }
+                ]
+            }
+        }
+    ]
+}</script>
+<link rel="icon" href="/themes/custom/afpt/favicon.svg" type="image/svg+xml" />
+<link rel="alternate" hreflang="no-no" href="https://afry.com/no-no/advansia-blir-afry" />
+
+          <title>Advansia blir AFRY | AFRY</title>
+          <link rel="stylesheet" media="all" href="/sites/default/files/css/css_GVzYC9aP4Rk_9K3UtTOriB1EQUXS54jQYkfXe4xqY5Q.css?delta=0&amp;language=no-no&amp;theme=afpt&amp;include=eJxtjl0OwyAMgy9Eh3YiFMBto4UfEZjUnX5sVbWXPdn6Etmm-_1wlRptjequrpNXS6roamitLh6ZEgd1a2nJUkycP7zbTYonMUHm82E9KS6foEob1ITSYGMbleTGHWkR1n7SPNNI-AWD4UIpD8aUVIUpB9h_0EWsNKSb39or_EduI9fhZ8-OaPTQ2Xpue3JEcUge0a0MibZBa8nKTyzf4xvYzmfl" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_WWcYdcMtlwh0q-4aS5UkQZtmbKdSnY3D9v-CGkfykhw.css?delta=1&amp;language=no-no&amp;theme=afpt&amp;include=eJxtjl0OwyAMgy9Eh3YiFMBto4UfEZjUnX5sVbWXPdn6Etmm-_1wlRptjequrpNXS6roamitLh6ZEgd1a2nJUkycP7zbTYonMUHm82E9KS6foEob1ITSYGMbleTGHWkR1n7SPNNI-AWD4UIpD8aUVIUpB9h_0EWsNKSb39or_EduI9fhZ8-OaPTQ2Xpue3JEcUge0a0MibZBa8nKTyzf4xvYzmfl" />
+
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"no-no\/","currentPath":"node\/9877","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"no-no"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJyFkmtuwyAQhC9kB_VEaAxrTMJL7Dqqe_pip07kypL_8PhmBLsM-PpadEGFqygTa8HACg32MCZX63PqV9bh1MhM0rSxaJOTwIj6m_WYazwIdkmI3rCeZRfyw9OqM6WmQxCwUN3JmYnmD4kleCRDm-99-nqvgo0-nfDD7krXBkXMhEufk6jX6vVW_qU9ohSf3KWPZQlnzR1dUpE4QFpQWxCi1qFnQjXTC7iQB4TOhBbXogYw7etIzHDEXYualK1zQbh5odgHz_Kiqd2C4H-oO3v800S0pRFzkG7MWVIWYvVe3VzNc9FDyOahnx76zp3L2QVqX8op14b_-xvu-D7C2H2-4l73h9zmVOahtTCR7Xjh1tCr7ae3lDXFgawePQWrKnFpL-ef1G_iLwVJNLg","theme":"afpt","theme_token":null},"ajaxTrustedUrl":{"\/no-no\/search":true},"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_classes":false,"allowlist_classes":"google\nnonGooglePixels\nnonGoogleScripts\nnonGoogleIframes","blocklist_classes":"customScripts\ncustomPixels","include_environment":false,"environment_id":"","environment_token":""},"tagIds":["GTM-WTH5S5M"]},"eu_cookie_compliance":{"cookie_policy_version":"3.0.0","popup_enabled":true,"popup_agreed_enabled":false,"popup_hide_agreed":false,"popup_clicking_confirmation":false,"popup_scrolling_confirmation":false,"popup_html_info":"\u003Cdiv role=\u0022alertdialog\u0022 aria-labelledby=\u0022popup-text\u0022  class=\u0022eu-cookie-compliance-banner eu-cookie-compliance-banner-info eu-cookie-compliance-banner--categories\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv class=\u0022banner-content-wrapper\u0022\u003E\n      \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022\u003E\n        \u003Ch2\u003EWe value your privacy\u003C\/h2\u003E\u003Cp\u003EWe use cookies to help give you the best experience on our site and to allow us and third parties to customise the marketing content you see across websites and social media.\u003C\/p\u003E\n      \u003C\/div\u003E\n\n              \u003Cdiv id=\u0022eu-cookie-compliance-categories\u0022 class=\u0022eu-cookie-compliance-categories\u0022 role=\u0022dialog\u0022 aria-labelledby=\u0022dialog-title\u0022 aria-hidden=\u0022true\u0022 aria-modal=\u0022true\u0022\u003E\n          \u003Ch2 id=\u0022dialog-title\u0022\u003EManage cookies\u003C\/h2\u003E\n          \u003Cfieldset\u003E\n            \u003Clegend  id=\u0022dialog-description\u0022\u003E\n              Learn more about what each cookie category does and choose your settings. You can change these settings at any time from a link in the web page footer. You can also find out \u003Ca href=\u0022\/en\/cookie-notice \u0022 target=\u0022_blank\u0022\u003Ehow we use cookies\u003C\/a\u003E and read our                              \u003Cbutton type=\u0022button\u0022 class=\u0022find-more-button eu-cookie-compliance-more-button\u0022\u003EPrivacy Notice\u003C\/button\u003E\n                          \u003C\/legend\u003E\n                          \u003Cdiv class=\u0022eu-cookie-compliance-category\u0022\u003E\n                \u003Cdiv\u003E\n                  \u003Cinput type=\u0022checkbox\u0022 name=\u0022cookie-categories\u0022 id=\u0022cookie-category-functional\u0022\n                        value=\u0022functional\u0022\n                         checked                          disabled  \u003E\n                  \u003Clabel for=\u0022cookie-category-functional\u0022\u003EFunctional\u003C\/label\u003E\n                \u003C\/div\u003E\n                                  \u003Cdiv class=\u0022eu-cookie-compliance-category-description\u0022\u003EThese cookies are strictly necessary to enable our website to operate and to keep it secure for our users.\u003C\/div\u003E\n                              \u003C\/div\u003E\n                          \u003Cdiv class=\u0022eu-cookie-compliance-category\u0022\u003E\n                \u003Cdiv\u003E\n                  \u003Cinput type=\u0022checkbox\u0022 name=\u0022cookie-categories\u0022 id=\u0022cookie-category-analytics\u0022\n                        value=\u0022analytics\u0022\n                         checked                          \u003E\n                  \u003Clabel for=\u0022cookie-category-analytics\u0022\u003EAnalytics\u003C\/label\u003E\n                \u003C\/div\u003E\n                                  \u003Cdiv class=\u0022eu-cookie-compliance-category-description\u0022\u003EThese cookies help collect data that informs us (anonymously) how customers use our site and provides information to help us improve the website and your browsing experience, without personally identifying individual visitors.\u003C\/div\u003E\n                              \u003C\/div\u003E\n                          \u003Cdiv class=\u0022eu-cookie-compliance-category\u0022\u003E\n                \u003Cdiv\u003E\n                  \u003Cinput type=\u0022checkbox\u0022 name=\u0022cookie-categories\u0022 id=\u0022cookie-category-advertising\u0022\n                        value=\u0022advertising\u0022\n                         checked                          \u003E\n                  \u003Clabel for=\u0022cookie-category-advertising\u0022\u003EAdvertising\u003C\/label\u003E\n                \u003C\/div\u003E\n                                  \u003Cdiv class=\u0022eu-cookie-compliance-category-description\u0022\u003EThese cookies help us decide which content may be relevant for you. We use this data to help display personalised ads you may see on third party websites, apps and social media. They also help us understand the performance of our marketing activities.\u003C\/div\u003E\n                              \u003C\/div\u003E\n                      \u003C\/fieldset\u003E\n                      \u003Cdiv class=\u0022eu-cookie-compliance-categories-buttons\u0022\u003E\n              \u003Cp\u003EClicking the button below will save your preferences and close this window.\u003C\/p\u003E\n              \u003Cbutton type=\u0022button\u0022\n                      class=\u0022eu-cookie-compliance-save-preferences-button btn-primary\u0022\u003ESave preferences\u003C\/button\u003E\n            \u003C\/div\u003E\n                  \u003C\/div\u003E\n      \n      \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons eu-cookie-compliance-has-categories\u0022\u003E\n        \u003Cbutton type=\u0022button\u0022 class=\u0022agree-button btn-primary\u0022\u003EAccept all cookies\u003C\/button\u003E\n                \u003Cbutton id=\u0022afp-toggle-cookie-settings-btn\u0022 class=\u0022btn-primary cookies-preferences-button\u0022\u003EManage preferences\u003C\/button\u003E\n      \u003C\/div\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","use_mobile_message":false,"mobile_popup_html_info":"\u003Cdiv role=\u0022alertdialog\u0022 aria-labelledby=\u0022popup-text\u0022  class=\u0022eu-cookie-compliance-banner eu-cookie-compliance-banner-info eu-cookie-compliance-banner--categories\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv class=\u0022banner-content-wrapper\u0022\u003E\n      \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022\u003E\n        \n      \u003C\/div\u003E\n\n              \u003Cdiv id=\u0022eu-cookie-compliance-categories\u0022 class=\u0022eu-cookie-compliance-categories\u0022 role=\u0022dialog\u0022 aria-labelledby=\u0022dialog-title\u0022 aria-hidden=\u0022true\u0022 aria-modal=\u0022true\u0022\u003E\n          \u003Ch2 id=\u0022dialog-title\u0022\u003EManage cookies\u003C\/h2\u003E\n          \u003Cfieldset\u003E\n            \u003Clegend  id=\u0022dialog-description\u0022\u003E\n              Learn more about what each cookie category does and choose your settings. You can change these settings at any time from a link in the web page footer. You can also find out \u003Ca href=\u0022\/en\/cookie-notice \u0022 target=\u0022_blank\u0022\u003Ehow we use cookies\u003C\/a\u003E and read our                              \u003Cbutton type=\u0022button\u0022 class=\u0022find-more-button eu-cookie-compliance-more-button\u0022\u003EPrivacy Notice\u003C\/button\u003E\n                          \u003C\/legend\u003E\n                          \u003Cdiv class=\u0022eu-cookie-compliance-category\u0022\u003E\n                \u003Cdiv\u003E\n                  \u003Cinput type=\u0022checkbox\u0022 name=\u0022cookie-categories\u0022 id=\u0022cookie-category-functional\u0022\n                        value=\u0022functional\u0022\n                         checked                          disabled  \u003E\n                  \u003Clabel for=\u0022cookie-category-functional\u0022\u003EFunctional\u003C\/label\u003E\n                \u003C\/div\u003E\n                                  \u003Cdiv class=\u0022eu-cookie-compliance-category-description\u0022\u003EThese cookies are strictly necessary to enable our website to operate and to keep it secure for our users.\u003C\/div\u003E\n                              \u003C\/div\u003E\n                          \u003Cdiv class=\u0022eu-cookie-compliance-category\u0022\u003E\n                \u003Cdiv\u003E\n                  \u003Cinput type=\u0022checkbox\u0022 name=\u0022cookie-categories\u0022 id=\u0022cookie-category-analytics\u0022\n                        value=\u0022analytics\u0022\n                         checked                          \u003E\n                  \u003Clabel for=\u0022cookie-category-analytics\u0022\u003EAnalytics\u003C\/label\u003E\n                \u003C\/div\u003E\n                                  \u003Cdiv class=\u0022eu-cookie-compliance-category-description\u0022\u003EThese cookies help collect data that informs us (anonymously) how customers use our site and provides information to help us improve the website and your browsing experience, without personally identifying individual visitors.\u003C\/div\u003E\n                              \u003C\/div\u003E\n                          \u003Cdiv class=\u0022eu-cookie-compliance-category\u0022\u003E\n                \u003Cdiv\u003E\n                  \u003Cinput type=\u0022checkbox\u0022 name=\u0022cookie-categories\u0022 id=\u0022cookie-category-advertising\u0022\n                        value=\u0022advertising\u0022\n                         checked                          \u003E\n                  \u003Clabel for=\u0022cookie-category-advertising\u0022\u003EAdvertising\u003C\/label\u003E\n                \u003C\/div\u003E\n                                  \u003Cdiv class=\u0022eu-cookie-compliance-category-description\u0022\u003EThese cookies help us decide which content may be relevant for you. We use this data to help display personalised ads you may see on third party websites, apps and social media. They also help us understand the performance of our marketing activities.\u003C\/div\u003E\n                              \u003C\/div\u003E\n                      \u003C\/fieldset\u003E\n                      \u003Cdiv class=\u0022eu-cookie-compliance-categories-buttons\u0022\u003E\n              \u003Cp\u003EClicking the button below will save your preferences and close this window.\u003C\/p\u003E\n              \u003Cbutton type=\u0022button\u0022\n                      class=\u0022eu-cookie-compliance-save-preferences-button btn-primary\u0022\u003ESave preferences\u003C\/button\u003E\n            \u003C\/div\u003E\n                  \u003C\/div\u003E\n      \n      \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons eu-cookie-compliance-has-categories\u0022\u003E\n        \u003Cbutton type=\u0022button\u0022 class=\u0022agree-button btn-primary\u0022\u003EAccept all cookies\u003C\/button\u003E\n                \u003Cbutton id=\u0022afp-toggle-cookie-settings-btn\u0022 class=\u0022btn-primary cookies-preferences-button\u0022\u003EManage preferences\u003C\/button\u003E\n      \u003C\/div\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","mobile_breakpoint":768,"popup_html_agreed":false,"popup_use_bare_css":false,"popup_height":"auto","popup_width":"100%","popup_delay":0,"popup_link":"https:\/\/afry.com\/en\/privacy-notice","popup_link_new_window":true,"popup_position":false,"fixed_top_position":true,"popup_language":"no-no","store_consent":true,"better_support_for_screen_readers":false,"cookie_name":"","reload_page":false,"domain":"","domain_all_sites":false,"popup_eu_only":false,"popup_eu_only_js":false,"cookie_lifetime":100,"cookie_session":0,"set_cookie_session_zero_on_disagree":0,"disagree_do_not_show_popup":false,"method":"categories","automatic_cookies_removal":true,"allowed_cookies":"functional:language\r\nanalytics:_ga\r\nanalytics:_ga*\r\nanalytics:_gid\r\nanalytics:_pk_id.*\r\nanalytics:_pk_ses.*\r\nanalytics:mtm_cookie_consent\r\nadvertising:fr\r\nadvertising:_fbp\r\nadvertising:_gcl_au\r\nadvertising:319af4c0-e197-4de9-8a9b-fe98c8a2ca04\r\nadvertising:visid_incap_2029367\r\nadvertising:79f08280-5c63-4331-b04d-fb6f39afda51\r\nadvertising:msd365mkttr\r\nadvertising:msd365mkttrs\r\nadvertising:msdynci_trackingContext\r\nadvertising:msdynmkt_formsubmissionid\r\n","withdraw_markup":"\u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-tab\u0022\u003EPrivacy settings\u003C\/button\u003E\n\u003Cdiv aria-labelledby=\u0022popup-text\u0022 class=\u0022eu-cookie-withdraw-banner\u0022\u003E\n  \u003Cdiv class=\u0022popup-content info eu-cookie-compliance-content\u0022\u003E\n    \u003Cdiv id=\u0022popup-text\u0022 class=\u0022eu-cookie-compliance-message\u0022 role=\u0022document\u0022\u003E\n      \u003Ch2\u003EWe use cookies on this site to enhance your user experience\u003C\/h2\u003E\u003Cp\u003EYou have given your consent for us to set cookies.\u003C\/p\u003E\n    \u003C\/div\u003E\n    \u003Cdiv id=\u0022popup-buttons\u0022 class=\u0022eu-cookie-compliance-buttons\u0022\u003E\n      \u003Cbutton type=\u0022button\u0022 class=\u0022eu-cookie-withdraw-button \u0022\u003EWithdraw consent\u003C\/button\u003E\n    \u003C\/div\u003E\n  \u003C\/div\u003E\n\u003C\/div\u003E","withdraw_enabled":true,"reload_options":0,"reload_routes_list":"","withdraw_button_on_info_popup":true,"cookie_categories":["functional","analytics","advertising"],"cookie_categories_details":{"functional":{"uuid":"051a8b9d-a4d0-45bf-ba7c-e9e737884907","langcode":"en","status":true,"dependencies":[],"id":"functional","label":"Functional","description":"These cookies are strictly necessary to enable our website to operate and to keep it secure for our users.","checkbox_default_state":"required","weight":-10},"analytics":{"uuid":"4a4d5128-6f66-4718-8d21-dc12ec561f62","langcode":"en","status":true,"dependencies":[],"id":"analytics","label":"Analytics","description":"These cookies help collect data that informs us (anonymously) how customers use our site and provides information to help us improve the website and your browsing experience, without personally identifying individual visitors.","checkbox_default_state":"checked","weight":-9},"advertising":{"uuid":"70ce74df-df5e-4650-a14d-85addaafd8ac","langcode":"en","status":true,"dependencies":[],"id":"advertising","label":"Advertising","description":"These cookies help us decide which content may be relevant for you. We use this data to help display personalised ads you may see on third party websites, apps and social media. They also help us understand the performance of our marketing activities.","checkbox_default_state":"checked","weight":-8}},"enable_save_preferences_button":true,"cookie_value_disagreed":"0","cookie_value_agreed_show_thank_you":"1","cookie_value_agreed":"2","containing_element":"body","settings_tab_enabled":false,"olivero_primary_button_classes":"","olivero_secondary_button_classes":"","close_button_action":"close_banner","open_by_default":true,"modules_allow_popup":true,"hide_the_banner":false,"geoip_match":true,"unverified_scripts":[]},"afp_cookie_consent":{"enable_console_logging":0},"afp_dynamics_form":{"translations":{"f4dd9c13-f209-f011-bae3-000d3a47ce52":{"Nature of enquiry":"Hva gjelder henvendelsen?","First name":"Fornavn","Last name":"Etternavn","E-mail":"E-mail","Phone":"Telefonnummer","Company \/ Organization":"Bedrift\/organisasjon","Job title":"Jobbtittel","Country":"Land","Message":"Melding","Submit":"Send","AFRY is committed to protecting your privacy and keeping your personal data secure. We process personal data in accordance with the applicable laws, regulations and our\u00a0privacy policy.":"AFRY is committed to protecting your privacy and keeping your personal data secure. We process personal data in accordance with the applicable laws, regulations and our\u00a0privacy policy.","Interested in AFRYs services":"Interessert i AFRY\u0027s tjenester","Partnership\/Supplier proposals":"Partnerskap\/leverand\u00f8rtilbud","Career Opportunities":"Karrieremuligheter","Sponsorship \u0026 Advertising requests":"Sponsing og reklameforesp\u00f8rsler","Media Enquiries":"Presse\/mediehenvendelser","Investor Relations":"Investorrelasjoner","Project Invoicing \/ Finance":"Project Invoicing \/ Finance","Other":"Annet","\u003Cp\u003EAFRY is committed to protecting your privacy and keeping your personal data secure. We process personal data in accordance with the applicable laws, regulations and our\u0026nbsp;\u003Ca href=\u0022https:\/\/afry.com\/en\/privacy-policy\u0022\u003Eprivacy policy\u003C\/a\u003E.\u003C\/p\u003E":"\u003Cp\u003EAFRY is committed to protecting your privacy and keeping your personal data secure. We process personal data in accordance with the applicable laws, regulations and our\u0026nbsp;\u003Ca href=\u0022https:\/\/afry.com\/en\/privacy-policy\u0022\u003Eprivacy policy\u003C\/a\u003E.\u003C\/p\u003E","Thank you for submitting the form.":"Thank you for submitting the form.","There was an error, please try again.":"There was an error, please try again.","We will be in contact. Please check your in-box.":"We will be in contact. Please check your in-box.","Reload":"Reload"}},"mappings":{"687271":{"afry_firstlandingpage":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"},"afry_owneremployeemdm":{"type":"backend","value":"ork629"},"afry_websitecontactperson":{"type":"backend","value":" Karim Bouhmidi"},"afry_websitepagename":{"type":"backend","value":"Advansia blir AFRY"},"afry_websiteindustry":{"type":"backend","value":"General"},"afry_websitepagetype":{"type":"backend","value":"page"},"afry_websitepreferredlanguage":{"type":"backend","value":"Norwegian"},"afry_referrerurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027referrer\u0027)"},"afry_pageurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"}},"600796":{"afry_firstlandingpage":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"},"afry_owneremployeemdm":{"type":"backend","value":"gfe539"},"afry_websitecontactperson":{"type":"backend","value":"J\u00f8rn Dreyer"},"afry_websitepagename":{"type":"backend","value":"Advansia blir AFRY"},"afry_websiteindustry":{"type":"backend","value":"General"},"afry_websitepagetype":{"type":"backend","value":"page"},"afry_websitepreferredlanguage":{"type":"backend","value":"Norwegian"},"afry_referrerurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027referrer\u0027)"},"afry_pageurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"}},"120911":{"afry_firstlandingpage":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"},"afry_owneremployeemdm":{"type":"backend","value":"487747"},"afry_websitecontactperson":{"type":"backend","value":"Rolf Erik Myklebust"},"afry_websitepagename":{"type":"backend","value":"Advansia blir AFRY"},"afry_websiteindustry":{"type":"backend","value":"General"},"afry_websitepagetype":{"type":"backend","value":"page"},"afry_websitepreferredlanguage":{"type":"backend","value":"Norwegian"},"afry_referrerurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027referrer\u0027)"},"afry_pageurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"}},"650649":{"afry_firstlandingpage":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"},"afry_owneremployeemdm":{"type":"backend","value":"tun474"},"afry_websitecontactperson":{"type":"backend","value":"Per \u00c5kerman"},"afry_websitepagename":{"type":"backend","value":"Advansia blir AFRY"},"afry_websiteindustry":{"type":"backend","value":"General"},"afry_websitepagetype":{"type":"backend","value":"page"},"afry_websitepreferredlanguage":{"type":"backend","value":"Norwegian"},"afry_referrerurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027referrer\u0027)"},"afry_pageurl":{"type":"frontend","value":"sessionStorage.getItem(\u0027first_landing_page\u0027)"}}},"form_metadata":{"687271":{"form_label":"Contact form","form_machine_name":"contact_form","form_type":"Contact-Dynamics"},"600796":{"form_label":"Contact form","form_machine_name":"contact_form","form_type":"Contact-Dynamics"},"120911":{"form_label":"Contact form","form_machine_name":"contact_form","form_type":"Contact-Dynamics"},"650649":{"form_label":"Contact form","form_machine_name":"contact_form","form_type":"Contact-Dynamics"}},"recaptcha_v2_site_key":"6LdHaDAjAAAAAGmDC47oeicT0QlPckbLQO4ievs4","recaptcha_verify_v2":"https:\/\/afry.com\/no-no\/api\/google-recaptcha-validate-v2","recaptcha_v3_site_key":"6LcadXkaAAAAAAZxPm2Nu89m-k7mYEVPHsd5KZ-F","recaptcha_verify_v3":"https:\/\/afry.com\/no-no\/api\/google-recaptcha-validate-v3"},"user":{"uid":0,"permissionsHash":"6841d1ca97f7baab71a341bde42f86c2e294aab6b2be749226692e85285a1213"}}</script>
+<script src="/sites/default/files/js/js_JL6wxeTXVnTImKFK1QttnyUFxeLSUuN7xkgkIDkRfvA.js?scope=header&amp;delta=0&amp;language=no-no&amp;theme=afpt&amp;include=eJyFkWGuwiAQhC9UJZ5oM0WKKLCE3Rp7e2nz9KWmCX-AnfkCyywul4UKKnxFuQkpRjFo4gnWcr0GzqdVG3AIijht3lTIclZYNX87TVzTzrguGSlYoVk_Bj-CW31xuflQRCyufpQjyM3_SioxIFu3cd_b13fNrur5ZFHU3tDlvCZau6StzS6eUErIvsuJLrH7CdKKLBHaBrIFrsZHHhGHo0iOc5qYNbM6Md_T2VeeC42R7YOeAXSXwTP76NqAvfFt-a3PuOO1F9MbJCDmLA"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tpryrk"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tpryrk"></script>
+
+    <link rel="icon" href="/themes/custom/afpt/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/themes/custom/afpt/favicon.ico" type="image/vnd.microsoft.icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/themes/custom/afpt/apple-touch-icon.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="google-site-verification" content="hOK1Tz7YdgUl2qbO1t9bnHK1IbaYYvotADYWf1IUOvc" />
+  </head>
+  <body class="campton path-node page-node-type-page" id="document-body">
+        <a href="#main-content" class="visually-hidden focusable skip-link">
+      Hopp til hovedinnhold
+    </a>
+    <a href="#document-body" class="scroll-to-top focusable" aria-label="Scroll to the top of the page">
+      <?xml version="1.0" encoding="UTF-8"?>
+      <svg width="30" height="19" viewBox="0 0 30 19" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 .106l-15 15 3.538 3.538L15 7.181l11.462 11.463L30 15.106z" fill="#FFF" fill-rule="nonzero"/>
+      </svg>
+    </a>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTH5S5M"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="layout-container">
+  
+  <header role="banner">
+      <div class="region region-header">
+    
+<div class="afpt-header">
+  <a href="/no-no" title="Hjem" rel="home" class="site-logo--small">
+    <svg id="a" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="78" height="76" viewBox="0 0 213.8 213.8" preserveAspectRatio="xMidYMid meet">
+      <title>
+        AFRY logotype small
+      </title>
+      <path fill="#000" fill-rule="evenodd" d="M106.9,0C47.9,0,0,47.9,0,106.9s47.9,106.9,106.9,106.9,106.9-47.9,106.9-106.9S166,0,106.9,0h0ZM106.9,11.9c20.4,0,39.3,6.4,54.8,17.4L15,82.7C25.7,41.9,62.8,11.9,106.9,11.9h0ZM74.7,117.3l-55.5-22v-1.5s142.1-51.7,142.1-51.7l.8,1.3-86.8,86.8s26.6,56.9,33.5,71.7c-.6,0-1.2,0-1.8,0-52.5,0-95-42.6-95-95s0-1.2,0-1.8l53.7,21.3,9.1-9.1h0ZM171.7,52.6l-51.8,142.2h-1.5c0,0-29-62.1-29-62.1l80.9-80.9,1.3.8h0ZM131.2,198.8c16.5-45.2,35.5-97.5,53.4-146.7,11,15.5,17.4,34.4,17.4,54.8,0,44.1-30,81.2-70.8,91.9h0Z"/>
+    </svg>
+  </a>
+  <a href="/no-no" title="Hjem" rel="home" class="site-logo">
+    <svg id="a" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="197" height="56" viewBox="0 0 929.7 213.8" preserveAspectRatio="xMidYMid meet">
+      <title>
+        AFRY logotype
+      </title>
+      <g>
+        <path d="M475.4,178.2 L475.4,35.6 L586.6,35.6 L586.6,52.2 L496.2,52.2 L492.9,55.5 L492.9,100 L496.2,103.3 L569.2,103.3 L569.2,118.6 L496.2,118.6 L492.9,121.9 L492.9,178.2 L475.4,178.2 Z"/>
+        <path d="M414.2,178.2 L395.3,135.4 L339,135.4 L345.8,120.1 L388.6,120.1 L361,59.3 L356.1,59.3 L303.1,178.2 L285.1,178.2 L350.8,35.6 L367.7,35.6 L433.2,178.2 L414.2,178.2 Z"/>
+        <path d="M746.4,178.2l-40.8-59.6h-39.4v-15.3h49.8c15.7,0,28-11.5,28-26.3s-2.5-12.4-7-17.1c-7.9-7.9-17.5-9-25.9-9h-57.1l-3.3,3.3v124h-17.5V35.6h77.9c17.4,0,30.3,4.6,39.4,14.2,7,7.4,10.7,16.9,10.7,27.4,0,18.6-12.5,33.5-32.6,39-.5.1-1.7.5-3.8.9l-1.1.2,42.3,60.8h-19.8,0Z"/>
+        <path d="M853.1,178.2 L853.1,119.9 L793.9,35.6 L814,35.6 L859.9,101.7 L863.9,101.7 L909.6,35.6 L929.7,35.6 L870.6,119.9 L870.6,178.2 L853.1,178.2 Z"/>
+      </g>
+      <path d="M106.9,0C47.9,0,0,47.9,0,106.9s47.9,106.9,106.9,106.9,106.9-47.9,106.9-106.9S166,0,106.9,0ZM106.9,11.9c20.4,0,39.3,6.4,54.8,17.4L15,82.7C25.7,41.9,62.8,11.9,106.9,11.9h0ZM74.7,117.3l-55.5-22v-1.5s142.1-51.7,142.1-51.7l.8,1.3-86.8,86.8s26.6,56.9,33.5,71.7c-.6,0-1.2,0-1.8,0-52.5,0-95-42.6-95-95s0-1.2,0-1.8l53.7,21.3,9.1-9.1h0ZM171.7,52.6l-51.8,142.2h-1.5c0,0-29-62.1-29-62.1l80.9-80.9s1.3.8,1.3.8ZM131.2,198.8c16.5-45.2,35.5-97.5,53.4-146.7,11,15.5,17.4,34.4,17.4,54.8,0,44.1-30.1,81.2-70.8,91.9h0Z"/>
+    </svg>
+  </a>
+  <div class="header-nav-wrapper">
+    <div id="block-exposedformsearch-contentpage-1" class="block block-views block-views-exposed-filter-blocksearch-content-page-1">
+  
+    
+      <form class="views-exposed-form" data-drupal-selector="views-exposed-form-search-content-page-1" action="/no-no/search" method="get" id="views-exposed-form-search-content-page-1" accept-charset="UTF-8">
+  <div class="form--inline clearfix">
+  <div class="js-form-item form-item js-form-type-search form-type-search js-form-item-s form-item-s">
+      <label for="edit-s">Søk</label>
+        <input data-drupal-selector="edit-s" type="search" id="edit-s" name="s" value="" size="30" maxlength="128" class="form-search" />
+
+        </div>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper" id="edit-actions"><input data-drupal-selector="edit-submit-search-content" type="submit" id="edit-submit-search-content" value="Apply" class="button js-form-submit form-submit" />
+</div>
+
+</div>
+
+</form>
+
+  </div>
+<div class="language-switcher-language-url block block-language block-language-blocklanguage-interface afp-language-switcher" id="block-languageswitcher" role="navigation">
+  
+    
+    <div class="language-switcher">
+      <button class="language-switcher--toggle-btn" aria-label="Toggle language selector" aria-controls="language-switcher--nav">
+      <div class="icon">
+      </div>
+      <div class="text">
+        Norge
+      </div>
+      </button>
+      <nav id="language-switcher--nav" class="language-switcher--nav">
+        <ul class="links"><li data-drupal-language="en" data-drupal-link-system-path="&lt;front&gt;" class="en"><a href="/en" class="language-link" hreflang="en" data-drupal-link-system-path="&lt;front&gt;">Global (English)</a></li><li data-drupal-language="sv" data-drupal-link-system-path="&lt;front&gt;" class="sv"><a href="/sv" class="language-link" hreflang="sv" data-drupal-link-system-path="&lt;front&gt;">Sweden (Swedish)</a></li><li data-drupal-language="de-at" data-drupal-link-system-path="&lt;front&gt;" class="de-at"><a href="/de-at" class="language-link" hreflang="de-at" data-drupal-link-system-path="&lt;front&gt;">Austria (German)</a></li><li data-drupal-language="pt-br" data-drupal-link-system-path="&lt;front&gt;" class="pt-br"><a href="/pt-br" class="language-link" hreflang="pt-br" data-drupal-link-system-path="&lt;front&gt;">Brazil (Portuguese)</a></li><li data-drupal-language="en-ca" data-drupal-link-system-path="&lt;front&gt;" class="en-ca"><a href="/en-ca" class="language-link" hreflang="en-ca" data-drupal-link-system-path="&lt;front&gt;">Canada (English)</a></li><li data-drupal-language="fr-ca" data-drupal-link-system-path="&lt;front&gt;" class="fr-ca"><a href="/fr-ca" class="language-link" hreflang="fr-ca" data-drupal-link-system-path="&lt;front&gt;">Canada (French)</a></li><li data-drupal-language="zh-cn" data-drupal-link-system-path="&lt;front&gt;" class="zh-cn"><a href="/zh-cn" class="language-link" hreflang="zh-cn" data-drupal-link-system-path="&lt;front&gt;">China (Chinese)</a></li><li data-drupal-language="cs-cz" data-drupal-link-system-path="&lt;front&gt;" class="cs-cz"><a href="/cs-cz" class="language-link" hreflang="cs-cz" data-drupal-link-system-path="&lt;front&gt;">Czech Republic (Czech)</a></li><li data-drupal-language="da-dk" data-drupal-link-system-path="&lt;front&gt;" class="da-dk"><a href="/da-dk" class="language-link" hreflang="da-dk" data-drupal-link-system-path="&lt;front&gt;">Denmark (Danish)</a></li><li data-drupal-language="fi-fi" data-drupal-link-system-path="&lt;front&gt;" class="fi-fi"><a href="/fi-fi" class="language-link" hreflang="fi-fi" data-drupal-link-system-path="&lt;front&gt;">Finland (Finnish)</a></li><li data-drupal-language="fr-fr" data-drupal-link-system-path="&lt;front&gt;" class="fr-fr"><a href="/fr-fr" class="language-link" hreflang="fr-fr" data-drupal-link-system-path="&lt;front&gt;">France (French)</a></li><li data-drupal-language="de-de" data-drupal-link-system-path="&lt;front&gt;" class="de-de"><a href="/de-de" class="language-link" hreflang="de-de" data-drupal-link-system-path="&lt;front&gt;">Germany (German)</a></li><li data-drupal-language="hu-hu" data-drupal-link-system-path="&lt;front&gt;" class="hu-hu"><a href="/hu-hu" class="language-link" hreflang="hu-hu" data-drupal-link-system-path="&lt;front&gt;">Hungary (Hungarian)</a></li><li data-drupal-language="it-it" data-drupal-link-system-path="&lt;front&gt;" class="it-it"><a href="/it-it" class="language-link" hreflang="it-it" data-drupal-link-system-path="&lt;front&gt;">Italy (Italian)</a></li><li data-drupal-language="nl-nl" data-drupal-link-system-path="&lt;front&gt;" class="nl-nl"><a href="/nl-nl" class="language-link" hreflang="nl-nl" data-drupal-link-system-path="&lt;front&gt;">The Netherlands (Dutch)</a></li><li data-drupal-language="no-no" data-drupal-link-system-path="node/9877" class="no-no is-active" aria-current="page"><a href="/no-no/advansia-blir-afry" class="language-link is-active" hreflang="no-no" data-drupal-link-system-path="node/9877" aria-current="page">Norway (Norwegian)</a></li><li data-drupal-language="pl-pl" data-drupal-link-system-path="&lt;front&gt;" class="pl-pl"><a href="/pl-pl" class="language-link" hreflang="pl-pl" data-drupal-link-system-path="&lt;front&gt;">Poland (Polish)</a></li><li data-drupal-language="es-es" data-drupal-link-system-path="&lt;front&gt;" class="es-es"><a href="/es-es" class="language-link" hreflang="es-es" data-drupal-link-system-path="&lt;front&gt;">Spain (Spanish)</a></li><li data-drupal-language="fr-ch" data-drupal-link-system-path="&lt;front&gt;" class="fr-ch"><a href="/fr-ch" class="language-link" hreflang="fr-ch" data-drupal-link-system-path="&lt;front&gt;">Switzerland (French)</a></li><li data-drupal-language="de-ch" data-drupal-link-system-path="&lt;front&gt;" class="de-ch"><a href="/de-ch" class="language-link" hreflang="de-ch" data-drupal-link-system-path="&lt;front&gt;">Switzerland (German)</a></li><li data-drupal-language="it-ch" data-drupal-link-system-path="&lt;front&gt;" class="it-ch"><a href="/it-ch" class="language-link" hreflang="it-ch" data-drupal-link-system-path="&lt;front&gt;">Switzerland (Italian)</a></li><li data-drupal-language="en-us" data-drupal-link-system-path="&lt;front&gt;" class="en-us"><a href="/en-us" class="language-link" hreflang="en-us" data-drupal-link-system-path="&lt;front&gt;">United States (English)</a></li></ul>
+      </nav>
+    </div>
+</div>
+
+<div class="main-menu__overlay"></div>
+<button class="main-menu__toggle" aria-controls="navigation--main-menu">
+  <div class="main-menu__toggle--icon-container"><span class="main-menu__toggle--icon"></span></div>
+  <span class="main-menu__toggle--text">Menu</span>
+</button>
+<nav id="navigation--main-menu" class="main-menu" role="navigation" aria-labelledby="block-mainnavigation-menu" id="block-mainnavigation">
+            
+  <h2 class="visually-hidden" id="block-mainnavigation-menu">Main navigation</h2>
+  
+    <a href="/no-no" title="Hjem" rel="home" class="menu-logo--small">
+    <svg id="a" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="78" height="76" viewBox="0 0 213.8 213.8" preserveAspectRatio="xMidYMid meet">
+      <title>
+        AFRY logotype small
+      </title>
+      <path fill="#000" fill-rule="evenodd" d="M106.9,0C47.9,0,0,47.9,0,106.9s47.9,106.9,106.9,106.9,106.9-47.9,106.9-106.9S166,0,106.9,0h0ZM106.9,11.9c20.4,0,39.3,6.4,54.8,17.4L15,82.7C25.7,41.9,62.8,11.9,106.9,11.9h0ZM74.7,117.3l-55.5-22v-1.5s142.1-51.7,142.1-51.7l.8,1.3-86.8,86.8s26.6,56.9,33.5,71.7c-.6,0-1.2,0-1.8,0-52.5,0-95-42.6-95-95s0-1.2,0-1.8l53.7,21.3,9.1-9.1h0ZM171.7,52.6l-51.8,142.2h-1.5c0,0-29-62.1-29-62.1l80.9-80.9,1.3.8h0ZM131.2,198.8c16.5-45.2,35.5-97.5,53.4-146.7,11,15.5,17.4,34.4,17.4,54.8,0,44.1-30,81.2-70.8,91.9h0Z"/>
+    </svg>
+  </a>
+  <a href="/no-no" title="Hjem" rel="home" class="menu-logo">
+    <svg id="a" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="197" height="56" viewBox="0 0 1000 250" preserveAspectRatio="xMidYMid meet">
+      <title>
+        AFRY logotype
+      </title>
+      <g>
+        <path d="M475.4,178.2 L475.4,35.6 L586.6,35.6 L586.6,52.2 L496.2,52.2 L492.9,55.5 L492.9,100 L496.2,103.3 L569.2,103.3 L569.2,118.6 L496.2,118.6 L492.9,121.9 L492.9,178.2 L475.4,178.2 Z"/>
+        <path d="M414.2,178.2 L395.3,135.4 L339,135.4 L345.8,120.1 L388.6,120.1 L361,59.3 L356.1,59.3 L303.1,178.2 L285.1,178.2 L350.8,35.6 L367.7,35.6 L433.2,178.2 L414.2,178.2 Z"/>
+        <path d="M746.4,178.2l-40.8-59.6h-39.4v-15.3h49.8c15.7,0,28-11.5,28-26.3s-2.5-12.4-7-17.1c-7.9-7.9-17.5-9-25.9-9h-57.1l-3.3,3.3v124h-17.5V35.6h77.9c17.4,0,30.3,4.6,39.4,14.2,7,7.4,10.7,16.9,10.7,27.4,0,18.6-12.5,33.5-32.6,39-.5.1-1.7.5-3.8.9l-1.1.2,42.3,60.8h-19.8,0Z"/>
+        <path d="M853.1,178.2 L853.1,119.9 L793.9,35.6 L814,35.6 L859.9,101.7 L863.9,101.7 L909.6,35.6 L929.7,35.6 L870.6,119.9 L870.6,178.2 L853.1,178.2 Z"/>
+      </g>
+      <path d="M106.9,0C47.9,0,0,47.9,0,106.9s47.9,106.9,106.9,106.9,106.9-47.9,106.9-106.9S166,0,106.9,0ZM106.9,11.9c20.4,0,39.3,6.4,54.8,17.4L15,82.7C25.7,41.9,62.8,11.9,106.9,11.9h0ZM74.7,117.3l-55.5-22v-1.5s142.1-51.7,142.1-51.7l.8,1.3-86.8,86.8s26.6,56.9,33.5,71.7c-.6,0-1.2,0-1.8,0-52.5,0-95-42.6-95-95s0-1.2,0-1.8l53.7,21.3,9.1-9.1h0ZM171.7,52.6l-51.8,142.2h-1.5c0,0-29-62.1-29-62.1l80.9-80.9s1.3.8,1.3.8ZM131.2,198.8c16.5-45.2,35.5-97.5,53.4-146.7,11,15.5,17.4,34.4,17.4,54.8,0,44.1-30.1,81.2-70.8,91.9h0Z"/>
+    </svg>
+  </a>
+      
+
+    
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--toplevel menu-main__level-0 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer">Bransjer</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-0 level--0">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Bransjer. Submenu has 10 items split into 2 lists
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Bransjer
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+            <div class="submenu-container submenu-container--level-0">
+                <button aria-hidden="true" tabindex="-1" class="main__level-0--back menu-main__level-0 level--0">
+          <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+          Bransjer
+          <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+            Close submenu for Bransjer
+          </span>
+        </button>
+                <a class="main__level-0--back menu-main__level-0 level--0"
+          href="/no-no/bransjer">
+          Bransjer
+        </a>
+
+        <div class="menu-main__container">
+          
+          
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-1 menu-main__container">
+          
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/bygg" title="Bygg">Bygg</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Bygg
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Bygg
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/bygg/sykehus-helsetjenester-og-forskning-0" title="Sykehus, helsetjenester og forskning">Sykehus, helsetjenester og forskning</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals" title="Chemicals">Chemicals</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Chemicals
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Chemicals
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/basis-og-finkjemikalier" title="Basis- og Finkjemikalier">Basis- og Finkjemikalier</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/biodrivstoff" title="Biodrivstoff ">Biodrivstoff </a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/biogas" title="Biogas">Biogas</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/biokjemikalier" title="Biokjemikalier">Biokjemikalier</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/biomaterialer" title="Biomaterialer">Biomaterialer</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/lignin" title="Lignin">Lignin</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/oljeraffinering-petrokjemikalier" title="Oljeraffinering &amp; Petrokjemikalier">Oljeraffinering &amp; Petrokjemikalier</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/plast-til-bio-industri" title="Plast-Til-Bio Industri ">Plast-Til-Bio Industri </a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/ra-tallolje-hds-teknologi" title="Rå Tallolje &amp; HDS Teknologi">Rå Tallolje &amp; HDS Teknologi</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/chemicals/spesialkjemikalier" title="Spesialkjemikalier ">Spesialkjemikalier </a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/energi" title="Energi">Energi</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Energi
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Energi
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/energi/energitjenester" title="Energitjenester">Energitjenester</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/energi/nukleaer-teknologi-og-kjernekrafttjenester" title="Nukleær teknologi og kjernekrafttjenester">Nukleær teknologi og kjernekrafttjenester</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/energi/power-x" title="Power-to-X">Power-to-X</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/energi/kraftlinje-transmisjon-og-distribusjon" title="Transmisjon og distribusjon">Transmisjon og distribusjon</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/energi/vannkraft" title="Vannkraft">Vannkraft</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/energi/wind-solar" title="Vind- og solenergi">Vind- og solenergi</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/forsvar" title="Defense">Forsvar</a>
+          
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="https://afry.com/en/industries/mining-metals">Gruve- og Metallindustri</a>
+          
+              </li>
+                        </ul>
+        <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-1 menu-main__container">
+          
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/life-science" title="Life Science">Life Science</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Life Science
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Life Science
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/life-science/farmasoytisk-industri" title="Farmasøytisk Industri ">Farmasøytisk Industri </a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/naeringsmiddelindustrien" title="Næringsmiddelindustrien">Næringsmiddelindustrien</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Næringsmiddelindustrien
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Næringsmiddelindustrien
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/naeringsmiddelindustrien/blue-foods-0" title="Blue Foods">Blue Foods</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/olje-gass" title="Olje &amp; Gass ">Olje &amp; Gass </a>
+          
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/infrastruktur-transport" title="Transportinfrastruktur">Transportinfrastruktur</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Transportinfrastruktur
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Transportinfrastruktur
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/transport-infrastructure/bru-og-konstruksjoner" title="Bru og konstruksjoner ">Bru og konstruksjoner </a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/va-og-miljo" title="VA og miljø">VA og miljø</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for VA og miljø
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for VA og miljø
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/bransjer/va-og-miljo/vann-miljo-og-infrastruktur" title="Vann, miljø og infrastruktur">Vann, miljø og infrastruktur</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+    </ul>
+
+
+                                
+                  </div>
+      </div>
+          </li>
+          
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester">Tjenester</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-0 level--0">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Tjenester. Submenu has 5 items split into 2 lists
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Tjenester
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+            <div class="submenu-container submenu-container--level-0">
+                <button aria-hidden="true" tabindex="-1" class="main__level-0--back menu-main__level-0 level--0">
+          <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+          Tjenester
+          <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+            Close submenu for Tjenester
+          </span>
+        </button>
+                <a class="main__level-0--back menu-main__level-0 level--0"
+          href="/no-no/tjenester">
+          Tjenester
+        </a>
+
+        <div class="menu-main__container">
+          
+          
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-1 menu-main__container">
+          
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory" title="Advisory">Advisory</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Advisory
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Advisory
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/digital-advisory" title="Digitalisering">Digitalisering</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/environmental-and-sustainable-solutions" title="Environmental and sustainable solutions ">Environmental and sustainable solutions </a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/juridiske-tjenester" title="Juridiske tjenester">Juridiske tjenester</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/management-consulting" title="Management Consulting">Management Consulting</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/organisasjonskultur-og-ledelse" title="Organisasjonskultur og ledelse">Organisasjonskultur og ledelse</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/security-advisory" title="Security Advisory">Security Advisory</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/strategisk-tidligfaseradgivning" title="Strategisk Tidligfaserådgivning">Strategisk Tidligfaserådgivning</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/advisory/teknisk-radgivning" title="Teknisk Rådgivning">Teknisk Rådgivning</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/operations-digital-solutions" title="Operations &amp; Digital Solutions">Operations &amp; Digital Solutions</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Operations &amp; Digital Solutions
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Operations &amp; Digital Solutions
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/operations-digital-solutions/asset-management" title="Asset management">Asset management</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/operations-digital-solutions/industriell-digitalisering" title="Industriell Digitalisering">Industriell Digitalisering</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/operations-digital-solutions/operasjonell-bistand-opex" title="Operasjonell Bistand (OPEX)">Operasjonell Bistand (OPEX)</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/operations-digital-solutions/spos-spare-parts-optimization-system" title="SPOS - Spare Parts Optimization System">SPOS - Spare Parts Optimization System</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/product-design-development" title="Product Design &amp; Development">Product Design &amp; Development</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Product Design &amp; Development
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Product Design &amp; Development
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/product-design-development/kvalitetssikring-og-kvalitetskontroll" title="Kvalitetssikring og kvalitetskontroll ">Kvalitetssikring og kvalitetskontroll </a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                        </ul>
+        <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-1 menu-main__container">
+          
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektering-arkitektur-design" title="Prosjektering, arkitektur og design">Prosjektering, arkitektur og design</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Prosjektering, arkitektur og design
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Prosjektering, arkitektur og design
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/engineering-architecture-design/arkitektur-design" title="Arkitektur &amp; design">Arkitektur &amp; design</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/engineering-architecture-design/prosjektering" title="Prosjektering">Prosjektering</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse" title="Prosjektledelse">Prosjektledelse</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-1 level--1">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Prosjektledelse
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Prosjektledelse
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+      
+                    <div class="submenu-container submenu-container--level-1">
+            
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-2 menu-main__container">
+          
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/anskaffelser-og-kontraktstrategi" title="Anskaffelser og kontraktstrategi">Anskaffelser og kontraktstrategi</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/byggeledelse" title="Byggeledelse">Byggeledelse</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/itb-ledelse" title="ITB ledelse">ITB ledelse</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/prosjekteringsledelse" title="Prosjekteringsledelse">Prosjekteringsledelse</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/prosjektledelse-i-prosessindustri-0" title="Prosjektledelse i prosessindustri">Prosjektledelse i prosessindustri</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/prosjektledelse-prosjektstyring" title="Prosjektledelse og prosjektstyring">Prosjektledelse og prosjektstyring</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/sha-hms-og-risikostyring" title="SHA, HMS og risikostyring">SHA, HMS og risikostyring</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/strategisk-tidligfase" title="Strategisk tidligfase">Strategisk tidligfase</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/tjenester/prosjektledelse/systematisk-ferdigstillelse-og-idriftsetting" title="Systematisk ferdigstillelse og idriftsetting">Systematisk ferdigstillelse og idriftsetting</a>
+          
+              </li>
+    </ul>
+
+
+                      </div>
+                              
+              </li>
+    </ul>
+
+
+                                
+                  </div>
+      </div>
+          </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/Prosjekter">Prosjekter</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/karriere">Karriere</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-0 level--0">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Karriere. Submenu has 3 items split into 2 lists
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Karriere
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+            <div class="submenu-container submenu-container--level-0">
+                <button aria-hidden="true" tabindex="-1" class="main__level-0--back menu-main__level-0 level--0">
+          <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+          Karriere
+          <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+            Close submenu for Karriere
+          </span>
+        </button>
+                <a class="main__level-0--back menu-main__level-0 level--0"
+          href="/no-no/karriere">
+          Karriere
+        </a>
+
+        <div class="menu-main__container">
+          
+          
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-1 menu-main__container">
+          
+                    
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/karriere/ledige-stillinger">Ledige stillinger</a>
+          
+              </li>
+                    
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/clubafry">Club AFRY</a>
+          
+              </li>
+                        </ul>
+        <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-1 menu-main__container">
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/karriere/afry-partner-network">AFRY Partner Network</a>
+          
+              </li>
+    </ul>
+
+
+                                
+                  </div>
+      </div>
+          </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/aktuelt">Aktuelt</a>
+          
+              </li>
+          
+    <li tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-expanded="false" >
+                        <a  tabindex="-1" aria-hidden="true" href="/no-no/om-oss">Om oss</a>
+      <button aria-hidden="true" tabindex="-1" class="menu-main__level-0 level--0">
+        <span class="accessibility-text accessibly-hidden submenu-open" aria-hidden="">
+                      Open submenu for Om oss. Submenu has 1 items split into 2 lists
+                  </span>
+        <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+          Close submenu for Om oss
+        </span>
+        <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+      </button>
+            <div class="submenu-container submenu-container--level-0">
+                <button aria-hidden="true" tabindex="-1" class="main__level-0--back menu-main__level-0 level--0">
+          <svg class="menu-main__toggle-arrow" width="12" height="23" xmlns="http://www.w3.org/2000/svg"><title>Arrow indicating a sub menu</title><path d="M-.03 22.323l.707.707L12.03 11.677.677.323l-.707.707 10.646 10.647z" fill="#000" fill-rule="evenodd" opacity=".8"/></svg>
+          Om oss
+          <span class="accessibility-text accessibly-hidden submenu-close" aria-hidden="">
+            Close submenu for Om oss
+          </span>
+        </button>
+                <a class="main__level-0--back menu-main__level-0 level--0"
+          href="/no-no/om-oss">
+          Om oss
+        </a>
+
+        <div class="menu-main__container">
+          
+          
+                                        
+          
+  <ul tabindex="-1" aria-hidden="true" class="menu-main--submenu menu-main__level-1 menu-main__container">
+          
+                    
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/om-oss/styrende-dokumenter-policies-og-ledelsessystem">Styrende dokumenter (policies) og ledelsessystem</a>
+          
+              </li>
+    </ul>
+
+
+                                
+                  </div>
+      </div>
+          </li>
+          
+    <li tabindex="-1" aria-hidden="true"  >
+                                      <a  tabindex="-1" aria-hidden="true" href="/no-no/kontor/norge" title="Browse our global network">Kontor</a>
+          
+              </li>
+    </ul>
+
+
+    <div class="global-menu-wrapper item-list"><h3>GLOBAL CONTENT (EN)</h3><ul class="global-menu"><li><a href="/en/newsroom" target="_blank" hreflang="en">Global Newsroom</a></li></ul></div>
+  </nav>
+
+  </div>
+</div>
+  </div>
+
+  </header>
+
+  
+  
+    <div class="region region-alert">
+    <div data-drupal-messages-fallback class="hidden"></div>
+
+  </div>
+
+  
+
+  
+
+  
+
+  <main role="main">
+    <a id="main-content" tabindex="-1"></a>
+    <div class="layout-content">
+        <div class="region region-content">
+    <div id="block-mainpagecontent" class="block block-system block-system-main-block">
+  
+    
+      <article class="node node--type-page node--view-mode-full">
+
+	
+		
+
+	<div class="node__content">
+		
+            <div class="field field--name-field-hero field--type-entity-reference-revisions field--label-hidden field__item">
+
+  
+  <div class="paragraph paragraph--type--hero paragraph--hero paragraph--view-mode--hero-type-l paragraph--hero--hero-type-l">
+    <div class="paragraph--hero__inner">
+                        
+<div class="afpt-hero afpt-hero-type-l  afpt-hero--button-bright_yellow ">
+              
+            <div class="field field--name-field-hero-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-hero-type-l">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/hero_type_l_desktop_l_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=WJ4lLfOk 1x" media="all and (min-width: 1920px)" type="image/webp" width="2560" height="580"/>
+              <source srcset="/sites/default/files/styles/hero_type_l_desktop_m_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=l3iF0Ha1 1x" media="all and (min-width: 1680px)" type="image/webp" width="1920" height="580"/>
+              <source srcset="/sites/default/files/styles/hero_type_l_desktop_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=Vyr3apAC 1x" media="all and (min-width: 1200px)" type="image/webp" width="1680" height="580"/>
+              <source srcset="/sites/default/files/styles/hero_type_l_tablet_landscape_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=b9_CakdW 1x" media="all and (min-width: 1024px)" type="image/webp" width="1200" height="580"/>
+              <source srcset="/sites/default/files/styles/hero_type_l_tablet_portrait_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=gB5J8_ng 1x" media="all and (min-width: 768px)" type="image/webp" width="1024" height="495"/>
+              <source srcset="/sites/default/files/styles/hero_type_l_mobile_landscape_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=Ars0nngO 1x" media="all and (min-width: 568px)" type="image/webp" width="768" height="370"/>
+              <source srcset="/sites/default/files/styles/hero_type_l_mobile_portrait_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=xLOVO1Fk 1x" media="all and (min-width: 0px)" type="image/webp" width="568" height="275"/>
+                  <img loading="eager" width="1200" height="580" src="/sites/default/files/styles/hero_type_l_tablet_landscape_up/public/2026-02/dscf9615_1.jpg.webp?h=dd6addbe&amp;itok=b9_CakdW" alt="&quot;Three individuals wearing high‑visibility work clothing walk together across a snowy construction site marked by evenly spaced metal foundation posts." />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+      
+  
+        <nav class="breadcrumb" role="navigation" aria-labelledby="system-breadcrumb">
+    <h2 id="system-breadcrumb" class="visually-hidden">Navigasjonssti</h2>
+    <ol>
+          <li>
+                  <a href="/no-no">Hjem</a>
+              </li>
+          <li>
+                  Advansia blir AFRY
+              </li>
+        </ol>
+  </nav>
+
+  
+      <div class="hero-text-wrapper">
+              <h1>
+          Advansia blir AFRY
+        </h1>
+                      </div>
+  </div>
+                  </div>
+  </div>
+</div>
+      
+		
+			<div class="field field--name-field-sections field--type-entity-reference-revisions field--label-hidden field__items">
+							<div class="field__item">
+    <div class="paragraph paragraph--type--introduction paragraph--introduction paragraph--view-mode--default paragraph--introduction--default">
+        <div class="paragraph--introduction__inner">
+                            
+<section class="afpt-introduction">
+      <h2>
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Med de fremste fagfolkene i ryggen</div>
+      </h2>
+  
+      <article>
+      
+            <div class="clearfix text-formatted field field--name-field-text field--type-text-long field--label-hidden field__item"><p><span>Advansia bytter navn til AFRY. Med det styrker AFRY sin satsing på strategisk rådgivning og prosjektledelse i Norge, og tar et viktig steg for å skape enda større verdi for kunder, samfunn og våre medarbeidere.</span></p></div>
+      
+    </article>
+  
+    </section>
+                    </div>
+    </div>
+</div>
+							<div class="after-introduction field__item">
+  <div class="paragraph paragraph--type--text paragraph--text paragraph--view-mode--default paragraph--text--default">
+    <div class="paragraph--text__inner">
+              
+<section class="afpt-wysiwyg">
+  
+            <div class="clearfix text-formatted field field--name-field-text field--type-text-long field--label-hidden field__item"><p><span>Når vi i AFRY nå samler kreftene våre under én merkevare, er det en videreføring av det beste: et sterkt lag med fagfolk som kjenner prosjektene, forstår kompleksiteten – og setter standarden når det gjelder. Vi leverer mer av det samme, men med et enda sterkere lag enn før.</span></p><p><span>Dette gir oss enda større muligheter til å hente spisskompetanse og erfarne rådgivere akkurat der det måtte være behov. Slik kan vi tilby mer av det beste, og alltid levere løsninger av høyeste kvalitet til kundene våre.</span></p><p><span>Vi lytter til kundene våre, forstår utfordringene og tar ansvar hele veien – fra første skisse til ferdig prosjekt. Vi holder det du lover. </span></p><h3><span>Møt noen av våre fagfolk</span></h3><p><span>Det som gjør AFRY unik er menneskene våre og kompetansen de sitter på og aktivt deler videre. I disse filmene kan du bli bedre kjent med noen av våre engasjerte kollegaer.  </span></p></div>
+      
+</section>
+          </div>
+  </div>
+</div>
+							<div class="field__item">
+	<div class="paragraph paragraph--type--media paragraph--media paragraph--view-mode--contained paragraph--media--contained image-position--center">
+		<div class="paragraph--media__inner">
+												<div class="paragraph--media__media-wrapper paragraph--media__media-wrapper--full">
+						
+            <div class="field field--name-field-media field--type-entity-reference field--label-hidden field__item"><article class="media media--type-video media--view-mode-textbox-contained">
+  
+      
+            <div class="field--name-thumbnail field field--name-field-local-thumbnail field--type-image field--label-hidden field__item">  <img loading="lazy" src="/sites/default/files/styles/contained/public/media_video_thumbnail/Skjermbilde%202026-02-25%20182449.png?h=50ade75b&amp;itok=BwKv2E0B" width="847" height="463" alt="A group of six people standing together in the lobby of a modern building." class="image-style-contained" />
+
+
+</div>
+      
+            <div class="field field--name-field-media-video-embed-field field--type-video-embed-field field--label-hidden field__item"><div class="video-embed-field-provider-youtube video-embed-field-responsive-video"><iframe width="854" height="480" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="YouTube | Med de fremste fagfolkene i ryggen" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/Lf06Omv1Zeg?autoplay=0&amp;start=0&amp;rel=0&amp;mute=0&enablejsapi=1"></iframe>
+</div>
+</div>
+      
+  </article>
+</div>
+      
+					</div>
+				
+				
+					</div>
+	</div>
+</div>
+							<div class="field__item">
+	<div class="paragraph paragraph--type--media paragraph--media paragraph--view-mode--contained paragraph--media--contained image-position--left">
+		<div class="paragraph--media__inner">
+							
+					
+											<div class="paragraph--media__media-wrapper left">
+							
+            <div class="field field--name-field-media field--type-entity-reference field--label-hidden field__item"><article class="media media--type-video media--view-mode-textbox-contained">
+  
+      
+            <div class="field--name-thumbnail field field--name-field-local-thumbnail field--type-image field--label-hidden field__item">  <img loading="lazy" src="/sites/default/files/styles/contained/public/media_video_thumbnail/Silje.png?h=7b71608f&amp;itok=1b2nX54e" width="847" height="463" alt=" woman seated in an office canteen with tables and chairs in the background." class="image-style-contained" />
+
+
+</div>
+      
+            <div class="field field--name-field-media-video-embed-field field--type-video-embed-field field--label-hidden field__item"><div class="video-embed-field-provider-youtube video-embed-field-responsive-video"><iframe width="854" height="480" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="YouTube | Med de fremste fagfolkene i ryggen: Muligheter uten grenser" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/cACJQgAkzm8?autoplay=0&amp;start=0&amp;rel=0&amp;mute=0&enablejsapi=1"></iframe>
+</div>
+</div>
+      
+  </article>
+</div>
+      
+						</div>
+						<div class="paragraph--media__textbox left">
+							<div class="paragraph--media__textbox-title">
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Silje Johnsrud</div>
+      </div>
+							<div class="paragraph--media__textbox-text">
+								
+            <div class="field field--name-field-textbox-text field--type-string-long field--label-hidden field__item">&quot;AFRY har et veldig bredt sprekter av fag, som gir mange muligheter til hva man kan jobbe med og hvem man samarbeider med.&quot;</div>
+      </div>
+							<div class="paragraph--media__textbox-link">
+								</div>
+						</div>
+					
+				
+				
+					</div>
+	</div>
+</div>
+							<div class="field__item">
+	<div class="paragraph paragraph--type--media paragraph--media paragraph--view-mode--contained paragraph--media--contained image-position--right">
+		<div class="paragraph--media__inner">
+							
+											<div class="paragraph--media__media-wrapper right">
+							
+            <div class="field field--name-field-media field--type-entity-reference field--label-hidden field__item"><article class="media media--type-video media--view-mode-textbox-contained">
+  
+      
+            <div class="field--name-thumbnail field field--name-field-local-thumbnail field--type-image field--label-hidden field__item">  <img loading="lazy" src="/sites/default/files/styles/contained/public/media_video_thumbnail/Tom.png?h=d2121ef9&amp;itok=f87Cq_W8" width="847" height="463" alt="A man standing indoors in a light-colored room." class="image-style-contained" />
+
+
+</div>
+      
+            <div class="field field--name-field-media-video-embed-field field--type-video-embed-field field--label-hidden field__item"><div class="video-embed-field-provider-youtube video-embed-field-responsive-video"><iframe width="854" height="480" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="YouTube | Med de fremste fagfolkene i ryggen: Prosjekter som bygger og utvikler samfunnet" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/T_U8oprnL-k?autoplay=0&amp;start=0&amp;rel=0&amp;mute=0&enablejsapi=1"></iframe>
+</div>
+</div>
+      
+  </article>
+</div>
+      
+						</div>
+						<div class="paragraph--media__textbox right">
+							<div class="paragraph--media__textbox-title">
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Tom Hermansen</div>
+      </div>
+							<div class="paragraph--media__textbox-text">
+								
+            <div class="field field--name-field-textbox-text field--type-string-long field--label-hidden field__item">&quot;Det er ikke bare noen enkle, trivielle ting vi holder på med, men det er seriøse bygg og anlegg som man trenger for at samfunnet skal gå rundt.&quot;</div>
+      </div>
+							<div class="paragraph--media__textbox-link">
+								</div>
+						</div>
+					
+					
+				
+				
+					</div>
+	</div>
+</div>
+							<div class="field__item">
+	<div class="paragraph paragraph--type--media paragraph--media paragraph--view-mode--contained paragraph--media--contained image-position--left">
+		<div class="paragraph--media__inner">
+							
+					
+											<div class="paragraph--media__media-wrapper left">
+							
+            <div class="field field--name-field-media field--type-entity-reference field--label-hidden field__item"><article class="media media--type-video media--view-mode-textbox-contained">
+  
+      
+            <div class="field--name-thumbnail field field--name-field-local-thumbnail field--type-image field--label-hidden field__item">  <img loading="lazy" src="/sites/default/files/styles/contained/public/media_video_thumbnail/Jenu%281%29.png?h=54ccf05d&amp;itok=XRmThqMp" width="847" height="463" alt="A woman sitting in an office canteen with tables, plants, and warm lighting in the background." class="image-style-contained" />
+
+
+</div>
+      
+            <div class="field field--name-field-media-video-embed-field field--type-video-embed-field field--label-hidden field__item"><div class="video-embed-field-provider-youtube video-embed-field-responsive-video"><iframe width="854" height="480" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="YouTube | Med de fremste fagfolkene i ryggen: Perspektiver som skaper utvikling" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/3Tsju9qsxc8?autoplay=0&amp;start=0&amp;rel=0&amp;mute=0&enablejsapi=1"></iframe>
+</div>
+</div>
+      
+  </article>
+</div>
+      
+						</div>
+						<div class="paragraph--media__textbox left">
+							<div class="paragraph--media__textbox-title">
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Jenusiyia Srisgantharajah</div>
+      </div>
+							<div class="paragraph--media__textbox-text">
+								
+            <div class="field field--name-field-textbox-text field--type-string-long field--label-hidden field__item">&quot;Det å komme til et sterkt fagmiljø som tør å satse på unge krefter, det gjør at jeg henger med i ulike fagfelt som stadig er i utvikling.&quot;</div>
+      </div>
+							<div class="paragraph--media__textbox-link">
+								</div>
+						</div>
+					
+				
+				
+					</div>
+	</div>
+</div>
+							<div class="field__item">
+	<div class="paragraph paragraph--type--media paragraph--media paragraph--view-mode--contained paragraph--media--contained image-position--right">
+		<div class="paragraph--media__inner">
+							
+											<div class="paragraph--media__media-wrapper right">
+							
+            <div class="field field--name-field-media field--type-entity-reference field--label-hidden field__item"><article class="media media--type-video media--view-mode-textbox-contained">
+  
+      
+            <div class="field--name-thumbnail field field--name-field-local-thumbnail field--type-image field--label-hidden field__item">  <img loading="lazy" src="/sites/default/files/styles/contained/public/media_video_thumbnail/Skjermbilde%202026-02-25%20190826.png?h=2606ff8f&amp;itok=QWQ1tsVC" width="847" height="463" alt="A man sitting indoors near a window, with a plant in the background." class="image-style-contained" />
+
+
+</div>
+      
+            <div class="field field--name-field-media-video-embed-field field--type-video-embed-field field--label-hidden field__item"><div class="video-embed-field-provider-youtube video-embed-field-responsive-video"><iframe width="854" height="480" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="YouTube | Med de fremste fagfolkene i ryggen: Samspill og trygghet i fagmiljøet" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/7kydxmk-98c?autoplay=0&amp;start=0&amp;rel=0&amp;mute=0&enablejsapi=1"></iframe>
+</div>
+</div>
+      
+  </article>
+</div>
+      
+						</div>
+						<div class="paragraph--media__textbox right">
+							<div class="paragraph--media__textbox-title">
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Jørn Dreyer</div>
+      </div>
+							<div class="paragraph--media__textbox-text">
+								
+            <div class="field field--name-field-textbox-text field--type-string-long field--label-hidden field__item">&quot;Det er en kultur for å hjelpe, der man unner naboen å bli like god som seg selv.&quot;</div>
+      </div>
+							<div class="paragraph--media__textbox-link">
+								</div>
+						</div>
+					
+					
+				
+				
+					</div>
+	</div>
+</div>
+							<div class="field__item">
+
+	<div class="paragraph paragraph--type--carousel paragraph--carousel paragraph--view-mode--default paragraph--carousel--default">
+		<div class="paragraph--carousel__inner">
+							
+
+
+
+<section class="afpt-carousel">
+    <div class="swiper swiper-container swiper-container--site swiper-container--single" data-type=swiper-container--single data-swiper-config='{"slidesPerView":1,"spaceBetween":0,"loop":true,"loopAdditionalSlides":1,"navigation":{"nextEl":".swiper-button-next","prevEl":".swiper-button-prev","addIcons":false},"pagination":{"el":".swiper-pagination","clickable":true}}'>
+    <div class="swiper-wrapper">
+      
+                        
+	<!-- Slides -->
+	<div class="swiper-slide afpt-carousel-slide carousel-slide--type-xl">
+		 
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-carousel-default">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/carousel_slide_l/public/2026-02/projects_carousel.png.webp?h=a21fad23&amp;itok=tNEHcI0O 1x" media="all and (min-width: 1200px)" type="image/webp" width="1520" height="800"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/projects_carousel.png.webp?itok=nozcqtP8 1x" media="all and (min-width: 1024px)" type="image/webp" width="972" height="544"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_portrait_up/public/2026-02/projects_carousel.png.webp?itok=tlC5pdHy 1x" media="all and (min-width: 768px)" type="image/webp" width="972" height="544"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_landscape_up/public/2026-02/projects_carousel.png.webp?itok=BmEUXPmz 1x" media="all and (min-width: 568px)" type="image/webp" width="972" height="544"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_portrait_up/public/2026-02/projects_carousel.png.webp?itok=wTuNntEc 1x" media="all and (min-width: 0px)" type="image/webp" width="972" height="544"/>
+                  <img loading="lazy" width="972" height="544" src="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/projects_carousel.png.webp?itok=nozcqtP8" alt="Two people in high‑visibility safety gear and helmets stand outdoors at a snowy worksite, with one person raising a gloved hand to point toward something ahead." />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+					<div class="wrapper">
+									
+            <div class="clearfix text-formatted field field--name-field-promo-text field--type-text-long field--label-hidden field__item"><h4><span>Noen av våre prosjekter</span></h4></div>
+      
+				
+									
+							</div>
+			</div>
+    
+                        
+	<!-- Slides -->
+	<div class="swiper-slide afpt-carousel-slide carousel-slide--type-xl">
+		 
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-carousel-default">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/carousel_slide_l/public/2026-02/ny_lufthavn_bodo_illustration.jpg.webp?h=d68828e6&amp;itok=EPTCK3xb 1x" media="all and (min-width: 1200px)" type="image/webp" width="1520" height="800"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/ny_lufthavn_bodo_illustration.jpg.webp?itok=NgQewu6f 1x" media="all and (min-width: 1024px)" type="image/webp" width="2000" height="2000"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_portrait_up/public/2026-02/ny_lufthavn_bodo_illustration.jpg.webp?itok=Q5GkkLy_ 1x" media="all and (min-width: 768px)" type="image/webp" width="2000" height="2000"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_landscape_up/public/2026-02/ny_lufthavn_bodo_illustration.jpg.webp?itok=mFxMGmdw 1x" media="all and (min-width: 568px)" type="image/webp" width="2000" height="2000"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_portrait_up/public/2026-02/ny_lufthavn_bodo_illustration.jpg.webp?itok=gJqk12Hd 1x" media="all and (min-width: 0px)" type="image/webp" width="2000" height="2000"/>
+                  <img loading="lazy" width="2000" height="2000" src="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/ny_lufthavn_bodo_illustration.jpg.webp?itok=NgQewu6f" alt="A traveler with a suitcase stands inside an airport terminal, looking out at a plane parked by the gate with mountains in the background." />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+					<div class="wrapper">
+									
+            <div class="clearfix text-formatted field field--name-field-promo-text field--type-text-long field--label-hidden field__item"><h4><span>Nye Bodø Lufthavn</span></h4><p><span>Nye Bodø lufthavn er et av Norges største og mest betydningsfulle samferdselsprosjekter, og skal bli en moderne og fremtidsrettet flyplass for hele Nordlandsregionen. AFRY har ansvaret for å lede planlegging, prosjektering og styring av sentrale deler av det nye Bodø lufthavn-prosjektet, og støtter Avinor med innovative og effektive løsninger.</span></p></div>
+      
+				
+									
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/prosjekt/fremtidsrettede-losninger-flyplassdrift-i-norge">Les mer</a></div>
+      
+							</div>
+			</div>
+    
+                        
+	<!-- Slides -->
+	<div class="swiper-slide afpt-carousel-slide carousel-slide--type-xl">
+		 
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-carousel-default">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/carousel_slide_l/public/2026-02/det_nye_regjeringskvartalet_flipped.png.webp?h=5349ff67&amp;itok=D5QeylbQ 1x" media="all and (min-width: 1200px)" type="image/webp" width="1520" height="800"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/det_nye_regjeringskvartalet_flipped.png.webp?itok=XV2M2mvb 1x" media="all and (min-width: 1024px)" type="image/webp" width="4000" height="2212"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_portrait_up/public/2026-02/det_nye_regjeringskvartalet_flipped.png.webp?itok=X47TyNFz 1x" media="all and (min-width: 768px)" type="image/webp" width="4000" height="2212"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_landscape_up/public/2026-02/det_nye_regjeringskvartalet_flipped.png.webp?itok=qaiEuNSY 1x" media="all and (min-width: 568px)" type="image/webp" width="4000" height="2212"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_portrait_up/public/2026-02/det_nye_regjeringskvartalet_flipped.png.webp?itok=hxwb7bK6 1x" media="all and (min-width: 0px)" type="image/webp" width="4000" height="2212"/>
+                  <img loading="lazy" width="4000" height="2212" src="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/det_nye_regjeringskvartalet_flipped.png.webp?itok=XV2M2mvb" alt="A sunny city square with modern buildings, trees, and people walking and biking" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+					<div class="wrapper">
+									
+            <div class="clearfix text-formatted field field--name-field-promo-text field--type-text-long field--label-hidden field__item"><h4><span>Nytt regjeringskvartal i Oslo</span></h4><p><span lang="NO-BOK">Nytt regjeringskvartal: et storslått prosjekt som forener moderne arbeidsplasser, bærekraftig utvikling og et levende grønt byrom – der departementene samles og byen vokser. </span><span>AFRY håndterer samhandling, oppfølging og kvalitet for Statsbyggs prosjekt Nytt regjeringskvartal, og sikrer at sikkerhets- og miljøkrav blir oppfylt.</span></p></div>
+      
+				
+									
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/prosjekt/prosjekt-nytt-regjeringskvartal-i-oslo-norge">Les mer</a></div>
+      
+							</div>
+			</div>
+    
+                        
+	<!-- Slides -->
+	<div class="swiper-slide afpt-carousel-slide carousel-slide--type-xl">
+		 
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-carousel-default">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/carousel_slide_l/public/2026-02/fornebubanen_oslo_illustration.png.webp?h=e772b418&amp;itok=n5b3ODXi 1x" media="all and (min-width: 1200px)" type="image/webp" width="1520" height="800"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/fornebubanen_oslo_illustration.png.webp?itok=E9cQUFDv 1x" media="all and (min-width: 1024px)" type="image/webp" width="640" height="382"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_portrait_up/public/2026-02/fornebubanen_oslo_illustration.png.webp?itok=yH1u3Chr 1x" media="all and (min-width: 768px)" type="image/webp" width="640" height="382"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_landscape_up/public/2026-02/fornebubanen_oslo_illustration.png.webp?itok=AMWj7pNH 1x" media="all and (min-width: 568px)" type="image/webp" width="640" height="382"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_portrait_up/public/2026-02/fornebubanen_oslo_illustration.png.webp?itok=cxPh1hfc 1x" media="all and (min-width: 0px)" type="image/webp" width="640" height="382"/>
+                  <img loading="lazy" width="640" height="382" src="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/fornebubanen_oslo_illustration.png.webp?itok=E9cQUFDv" alt="A modern underground station with people walking, and a large escalator leading upward" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+					<div class="wrapper">
+									
+            <div class="clearfix text-formatted field field--name-field-promo-text field--type-text-long field--label-hidden field__item"><h4>Fornebubanen i Oslo</h4><p><span lang="NO-BOK">Fornebubanen er et av Norges mest krevende samferdselsprosjekter – en ny, underjordisk T-banelinje fra Majorstuen til Fornebu med seks stasjoner. Med AFRY i nøkkelroller gir banen et stort løft for kollektivtilbudet og bærekraftig byutvikling.</span></p></div>
+      
+				
+									
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/prosjekt/forbedring-av-kollektivtransporten-med-fornebubanen-i-oslo-norge">Les mer</a></div>
+      
+							</div>
+			</div>
+    
+                        
+	<!-- Slides -->
+	<div class="swiper-slide afpt-carousel-slide carousel-slide--type-xl">
+		 
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-carousel-default">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/carousel_slide_l/public/2026-02/rud_vgs_flipped.png.webp?h=9ec19b2e&amp;itok=bLxhQmhq 1x" media="all and (min-width: 1200px)" type="image/webp" width="1520" height="800"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/rud_vgs_flipped.png.webp?itok=mRNfvC7I 1x" media="all and (min-width: 1024px)" type="image/webp" width="960" height="540"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_portrait_up/public/2026-02/rud_vgs_flipped.png.webp?itok=wlGSo6Ci 1x" media="all and (min-width: 768px)" type="image/webp" width="960" height="540"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_landscape_up/public/2026-02/rud_vgs_flipped.png.webp?itok=GRwjsDJ0 1x" media="all and (min-width: 568px)" type="image/webp" width="960" height="540"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_portrait_up/public/2026-02/rud_vgs_flipped.png.webp?itok=DDar7mb9 1x" media="all and (min-width: 0px)" type="image/webp" width="960" height="540"/>
+                  <img loading="lazy" width="960" height="540" src="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/rud_vgs_flipped.png.webp?itok=mRNfvC7I" alt="A brick building with people walking and biking on a path in a green outdoor area." />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+					<div class="wrapper">
+									
+            <div class="clearfix text-formatted field field--name-field-promo-text field--type-text-long field--label-hidden field__item"><h4><span lang="NO-BOK">Rud videregående skole</span></h4><p><span lang="NO-BOK">Fleksible læringsarealer, spesialrom og verksteder – utviklet for elever og ansatte. </span><span lang="DA">Et komplett og fremtidsrettet undervisningsmiljø som samler teori, praksis, kultur og teknologi under ett tak. </span><span lang="NO-BOK">AFRY har ansvar for prosjektledelse gjennom alle faser og leverer spesialiserte roller som kalkulasjonsrådgivere og prosjektkontrollere.</span></p></div>
+      
+				
+									
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/prosjekt/et-nytt-videregaende-skole-i-rud-norge">Les mer</a></div>
+      
+							</div>
+			</div>
+    
+                        
+	<!-- Slides -->
+	<div class="swiper-slide afpt-carousel-slide carousel-slide--type-xl">
+		 
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-carousel-default">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/carousel_slide_l/public/2026-02/hero_image_2.png.webp?h=20581b75&amp;itok=a5Jf0CuU 1x" media="all and (min-width: 1200px)" type="image/webp" width="1520" height="800"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/hero_image_2.png.webp?itok=PzBZePoI 1x" media="all and (min-width: 1024px)" type="image/webp" width="2560" height="1440"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_portrait_up/public/2026-02/hero_image_2.png.webp?itok=TfVpHSHt 1x" media="all and (min-width: 768px)" type="image/webp" width="2560" height="1440"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_landscape_up/public/2026-02/hero_image_2.png.webp?itok=SAdbo16i 1x" media="all and (min-width: 568px)" type="image/webp" width="2560" height="1440"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_portrait_up/public/2026-02/hero_image_2.png.webp?itok=n1kLM3Er 1x" media="all and (min-width: 0px)" type="image/webp" width="2560" height="1440"/>
+                  <img loading="lazy" width="2560" height="1440" src="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/hero_image_2.png.webp?itok=PzBZePoI" alt="Norsk havteknologisenter" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+					<div class="wrapper">
+									
+            <div class="clearfix text-formatted field field--name-field-promo-text field--type-text-long field--label-hidden field__item"><h3>Norsk havteknologisenter i Trondheim</h3><p><span lang="NO-BOK">Norsk havteknologisenter i Trondheim har som mål å lede global forskning og innovasjon innen havteknologi, og bruker avanserte laboratorier og testområder for å fremme bærekraftig maritim teknologi. AFRY er en nøkkelpartner for Statsbygg i utviklingen.</span></p></div>
+      
+				
+									
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/prosjekt/det-norske-havteknologisenteret-i-trondheim">Les mer</a></div>
+      
+							</div>
+			</div>
+    
+                        
+	<!-- Slides -->
+	<div class="swiper-slide afpt-carousel-slide carousel-slide--type-xl">
+		 
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-carousel-default">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/carousel_slide_l/public/2026-02/nye_rikshospitalet_kredittering_prosjekteringsgruppen_nye_rikshospitalet_oslo_universitetssykehus_helse_sor-ost.png.webp?h=0561ab5a&amp;itok=o5uFX2Y2 1x" media="all and (min-width: 1200px)" type="image/webp" width="1520" height="800"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/nye_rikshospitalet_kredittering_prosjekteringsgruppen_nye_rikshospitalet_oslo_universitetssykehus_helse_sor-ost.png.webp?itok=ChmkkLGo 1x" media="all and (min-width: 1024px)" type="image/webp" width="1200" height="628"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_tablet_portrait_up/public/2026-02/nye_rikshospitalet_kredittering_prosjekteringsgruppen_nye_rikshospitalet_oslo_universitetssykehus_helse_sor-ost.png.webp?itok=jEu1PPlr 1x" media="all and (min-width: 768px)" type="image/webp" width="1200" height="628"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_landscape_up/public/2026-02/nye_rikshospitalet_kredittering_prosjekteringsgruppen_nye_rikshospitalet_oslo_universitetssykehus_helse_sor-ost.png.webp?itok=_G-3O3Cz 1x" media="all and (min-width: 568px)" type="image/webp" width="1200" height="628"/>
+              <source srcset="/sites/default/files/styles/hero_type_xl_mobile_portrait_up/public/2026-02/nye_rikshospitalet_kredittering_prosjekteringsgruppen_nye_rikshospitalet_oslo_universitetssykehus_helse_sor-ost.png.webp?itok=xCp1tZs8 1x" media="all and (min-width: 0px)" type="image/webp" width="1200" height="628"/>
+                  <img loading="lazy" width="1200" height="628" src="/sites/default/files/styles/hero_type_xl_tablet_landscape_up/public/2026-02/nye_rikshospitalet_kredittering_prosjekteringsgruppen_nye_rikshospitalet_oslo_universitetssykehus_helse_sor-ost.png.webp?itok=ChmkkLGo" alt="A modern hospital building with trees and people walking and sitting in an open courtyard area." />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+					<div class="wrapper">
+									
+            <div class="clearfix text-formatted field field--name-field-promo-text field--type-text-long field--label-hidden field__item"><h3>Nye Rikshospitalet</h3><p><span lang="NO-BOK">AFRY er med på å forme nye Rikshospitalet, Oslo og Helse Sør-Østs ledende sykehus som åpner i 2031. Sykehuset vil ha avansert diagnostikk, akuttjenester, helikopterlandingsplass og spesialistbehandling, inkludert barnemottak og traumetjenester.</span></p></div>
+      
+				
+									
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/prosjekt/nye-rikshospitalet-oslo-og-helse-sor-ost">Les mer</a></div>
+      
+							</div>
+			</div>
+    
+    
+
+    </div>
+
+    <!-- pagination -->
+          <div class="swiper-pagination"></div>
+    
+    <!-- navigation buttons -->
+          <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    
+    <!-- scrollbar -->
+      </div>
+</section>
+					</div>
+	</div>
+</div>
+							<div class="field__item">
+
+
+
+
+
+
+
+
+  <div class="paragraph paragraph--type--a11y-paragraphs-tabs-wrapper paragraph--a11y-paragraphs-tabs-wrapper paragraph--view-mode--default paragraph--a11y-paragraphs-tabs-wrapper--default layout-type--accordion tabs-color--alloy_teal_50">
+  	<div class="a11y-paragraphs-tabs__wrapper">
+  		  			<h2 class="a11y-paragraphs-tabs__section-title">
+  				
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Våre tjenester</div>
+      
+  			</h2>
+  		  		<div class="a11y-paragraphs-tabs__section-container">
+
+			  <div class="accordion-tabs" data-type=accordion>
+
+          <ul role="tablist" class="tabs-tab-list">
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li role="presentation">
+                  <a href="#section89166-1" role="tab" id="tab89166-1" aria-controls="section89166-1" aria-selected="true" class="tabs-trigger js-tabs-trigger">Om våre tjenester</a>
+                </li>
+                                                        <li role="presentation">
+                  <a href="#section89166-2" role="tab" id="tab89166-2" aria-controls="section89166-2" aria-selected="true" class="tabs-trigger js-tabs-trigger">Fysiske prosjekter</a>
+                </li>
+                                                        <li role="presentation">
+                  <a href="#section89166-3" role="tab" id="tab89166-3" aria-controls="section89166-3" aria-selected="true" class="tabs-trigger js-tabs-trigger">Digital rådgivning</a>
+                </li>
+                                                        <li role="presentation">
+                  <a href="#section89166-4" role="tab" id="tab89166-4" aria-controls="section89166-4" aria-selected="true" class="tabs-trigger js-tabs-trigger">Sikkerhetsrådgivning</a>
+                </li>
+                                                                              
+          </ul>
+
+          <div>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                <section id="section89166-1" role="tabpanel" aria-labelledby="tab89166-1" class="tabs-panel js-tabs-panel" tabindex="0">
+
+                  <div class="accordeon-trigger js-accordeon-trigger" aria-controls="section89166-1" aria-expanded="true" tabindex="0">
+                    Om våre tjenester
+                    <svg width="12" height="23" viewBox="0 0 12 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <title>Arrow</title>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M0 22.2839L0.703483 23L12 11.5005L0.703483 0L0 0.716123L10.593 11.5005L0 22.2839Z" fill="black"/>
+                    </svg>
+                  </div>
+
+                  <div class="content" aria-hidden="false">
+
+                    
+                                            
+                      
+                                            
+                                                
+                      
+                      
+                                            
+                                            
+  <div class="paragraph paragraph--type--a11y-paragraphs-tab-content paragraph--a11y-paragraphs-tab-content paragraph--view-mode--default paragraph--a11y-paragraphs-tab-content--default">
+    <div class="paragraph--a11y-paragraphs-tab-content__inner">
+              
+      <div class="field field--name-field-tab-paragraph field--type-entity-reference-revisions field--label-hidden field__items">
+              <div class="field__item">
+  <div class="paragraph paragraph--type--text paragraph--text paragraph--view-mode--default paragraph--text--default">
+    <div class="paragraph--text__inner">
+              
+<section class="afpt-wysiwyg">
+  
+            <div class="clearfix text-formatted field field--name-field-text field--type-text-long field--label-hidden field__item"><p><span>AFRY har ambisjoner om å være den ledende aktøren innen rådgivning, prosjektledelse og ingeniørtjenester. Som AFRY vil Advansia fortsette å tilby tjenester innen gjennomføring av fysiske prosjekter, digitalisering og sikkerhet.</span></p></div>
+      
+</section>
+          </div>
+  </div>
+</div>
+          </div>
+  
+          </div>
+  </div>
+
+
+                    
+                  </div>
+
+                </section>
+                                        
+                <section id="section89166-2" role="tabpanel" aria-labelledby="tab89166-2" class="tabs-panel js-tabs-panel" tabindex="0">
+
+                  <div class="accordeon-trigger js-accordeon-trigger" aria-controls="section89166-2" aria-expanded="true" tabindex="0">
+                    Fysiske prosjekter
+                    <svg width="12" height="23" viewBox="0 0 12 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <title>Arrow</title>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M0 22.2839L0.703483 23L12 11.5005L0.703483 0L0 0.716123L10.593 11.5005L0 22.2839Z" fill="black"/>
+                    </svg>
+                  </div>
+
+                  <div class="content" aria-hidden="false">
+
+                    
+                                            
+                      
+                                            
+                                                
+                      
+                      
+                                            
+                                            
+  <div class="paragraph paragraph--type--a11y-paragraphs-tab-content paragraph--a11y-paragraphs-tab-content paragraph--view-mode--default paragraph--a11y-paragraphs-tab-content--default">
+    <div class="paragraph--a11y-paragraphs-tab-content__inner">
+              
+      <div class="field field--name-field-tab-paragraph field--type-entity-reference-revisions field--label-hidden field__items">
+              <div class="field__item">
+	<div class="paragraph paragraph--type--text-and-image paragraph--text-and-image paragraph--view-mode--default paragraph--text-and-image--default image-position--right">
+    <div class="paragraph--text-and-image__inner">
+              
+<section class="afpt-text-and-image afpt-wysiwyg image-position--right type--paragraph">
+    
+    
+            <div class="text-wrapper">
+            
+            <div class="clearfix text-formatted field field--name-field-text field--type-text-long field--label-hidden field__item"><p><span>Vi har i en årrekke vært den største aktøren innen prosjekt- og byggherretjenester, og har satt standarden for kvalitet og pålitelighet i dette markedet. Vi leder utbyggingen av industri, akvakultur, forsvarsanlegg, offentlige bygg, kommersiell eiendom, sykehus, samferdselsanlegg, kommunalteknikk og energiforsyning.</span></p><p>Les mer om vårt tilbud innen prosjektledelse.</p></div>
+      
+                            <span class="text-btn">
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/tjenester/prosjektledelse">Les mer</a></div>
+      </span>
+                    </div>
+    
+            <div class="image-wrapper">
+            
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-image media--view-mode-text-and-image">
+  
+      
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2026-03/2025_10_28_afry_02_348.jpg.webp?h=7eabb7da&amp;itok=D2DjWTq7 1x" media="all and (min-width: 1680px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2026-03/2025_10_28_afry_02_348.jpg.webp?h=7eabb7da&amp;itok=D2DjWTq7 1x" media="all and (min-width: 1200px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2026-03/2025_10_28_afry_02_348.jpg.webp?h=7eabb7da&amp;itok=D2DjWTq7 1x" media="all and (min-width: 1024px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2026-03/2025_10_28_afry_02_348.jpg.webp?h=7eabb7da&amp;itok=D2DjWTq7 1x" media="all and (min-width: 768px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_tablet_portrait_768x320/public/2026-03/2025_10_28_afry_02_348.jpg.webp?h=7eabb7da&amp;itok=hJAeG058 1x" media="all and (min-width: 568px)" type="image/webp" width="768" height="320"/>
+              <source srcset="/sites/default/files/styles/text_and_image_phone_567x320/public/2026-03/2025_10_28_afry_02_348.jpg.webp?h=7eabb7da&amp;itok=_khaYzCc 1x" media="all and (min-width: 0px)" type="image/webp" width="567" height="320"/>
+                  <img loading="lazy" width="560" height="480" src="/sites/default/files/styles/text_and_image_full_560x480/public/2026-03/2025_10_28_afry_02_348.jpg.webp?h=7eabb7da&amp;itok=D2DjWTq7" alt="woman pointing at a mans screen" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+
+                            <div class="image-caption">
+                    
+                </div>
+            
+        </div>
+    </section>
+					</div>
+	</div>
+</div>
+          </div>
+  
+          </div>
+  </div>
+
+
+                    
+                  </div>
+
+                </section>
+                                        
+                <section id="section89166-3" role="tabpanel" aria-labelledby="tab89166-3" class="tabs-panel js-tabs-panel" tabindex="0">
+
+                  <div class="accordeon-trigger js-accordeon-trigger" aria-controls="section89166-3" aria-expanded="true" tabindex="0">
+                    Digital rådgivning
+                    <svg width="12" height="23" viewBox="0 0 12 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <title>Arrow</title>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M0 22.2839L0.703483 23L12 11.5005L0.703483 0L0 0.716123L10.593 11.5005L0 22.2839Z" fill="black"/>
+                    </svg>
+                  </div>
+
+                  <div class="content" aria-hidden="false">
+
+                    
+                                            
+                      
+                                            
+                                                
+                      
+                      
+                                            
+                                            
+  <div class="paragraph paragraph--type--a11y-paragraphs-tab-content paragraph--a11y-paragraphs-tab-content paragraph--view-mode--default paragraph--a11y-paragraphs-tab-content--default">
+    <div class="paragraph--a11y-paragraphs-tab-content__inner">
+              
+      <div class="field field--name-field-tab-paragraph field--type-entity-reference-revisions field--label-hidden field__items">
+              <div class="field__item">
+	<div class="paragraph paragraph--type--text-and-image paragraph--text-and-image paragraph--view-mode--default paragraph--text-and-image--default image-position--right">
+    <div class="paragraph--text-and-image__inner">
+              
+<section class="afpt-text-and-image afpt-wysiwyg image-position--right type--paragraph">
+    
+    
+            <div class="text-wrapper">
+            
+            <div class="clearfix text-formatted field field--name-field-text field--type-text-long field--label-hidden field__item"><p><span>I AFRY leverer vi et bredt spekter av digitaliseringstjenester. Den raske teknologiske utviklingen krever grundig tilpasning av organisasjon, prosess og verktøy til vår digitale hverdag. Våre erfarne og dedikerte rådgivere navigerer disse utfordringene sammen med deg. Vi hjelper din virksomhet gjennom digital omstilling.</span></p><p><span>Les mer om vårt tilbud innen digital rådgivning.</span></p></div>
+      
+                            <span class="text-btn">
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/tjenester/digitalisering">Les mer</a></div>
+      </span>
+                    </div>
+    
+            <div class="image-wrapper">
+            
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-text-and-image">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2021-02/getty_connected_society_0.jpg.webp?h=170ba4b8&amp;itok=HGk2D6_- 1x" media="all and (min-width: 1680px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2021-02/getty_connected_society_0.jpg.webp?h=170ba4b8&amp;itok=HGk2D6_- 1x" media="all and (min-width: 1200px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2021-02/getty_connected_society_0.jpg.webp?h=170ba4b8&amp;itok=HGk2D6_- 1x" media="all and (min-width: 1024px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2021-02/getty_connected_society_0.jpg.webp?h=170ba4b8&amp;itok=HGk2D6_- 1x" media="all and (min-width: 768px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_tablet_portrait_768x320/public/2021-02/getty_connected_society_0.jpg.webp?h=170ba4b8&amp;itok=OZ58uvV6 1x" media="all and (min-width: 568px)" type="image/webp" width="768" height="320"/>
+              <source srcset="/sites/default/files/styles/text_and_image_phone_567x320/public/2021-02/getty_connected_society_0.jpg.webp?h=170ba4b8&amp;itok=YmL7TfmR 1x" media="all and (min-width: 0px)" type="image/webp" width="567" height="320"/>
+                  <img loading="lazy" width="560" height="480" src="/sites/default/files/styles/text_and_image_full_560x480/public/2021-02/getty_connected_society_0.jpg.webp?h=170ba4b8&amp;itok=HGk2D6_-" alt="Drone perspective of a group of people connected through digital networks" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+
+                            <div class="image-caption">
+                    
+                </div>
+            
+        </div>
+    </section>
+					</div>
+	</div>
+</div>
+          </div>
+  
+          </div>
+  </div>
+
+
+                    
+                  </div>
+
+                </section>
+                                        
+                <section id="section89166-4" role="tabpanel" aria-labelledby="tab89166-4" class="tabs-panel js-tabs-panel" tabindex="0">
+
+                  <div class="accordeon-trigger js-accordeon-trigger" aria-controls="section89166-4" aria-expanded="true" tabindex="0">
+                    Sikkerhetsrådgivning
+                    <svg width="12" height="23" viewBox="0 0 12 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <title>Arrow</title>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M0 22.2839L0.703483 23L12 11.5005L0.703483 0L0 0.716123L10.593 11.5005L0 22.2839Z" fill="black"/>
+                    </svg>
+                  </div>
+
+                  <div class="content" aria-hidden="false">
+
+                    
+                                            
+                      
+                                            
+                                                
+                      
+                      
+                                            
+                                            
+  <div class="paragraph paragraph--type--a11y-paragraphs-tab-content paragraph--a11y-paragraphs-tab-content paragraph--view-mode--default paragraph--a11y-paragraphs-tab-content--default">
+    <div class="paragraph--a11y-paragraphs-tab-content__inner">
+              
+      <div class="field field--name-field-tab-paragraph field--type-entity-reference-revisions field--label-hidden field__items">
+              <div class="field__item">
+	<div class="paragraph paragraph--type--text-and-image paragraph--text-and-image paragraph--view-mode--default paragraph--text-and-image--default image-position--right">
+    <div class="paragraph--text-and-image__inner">
+              
+<section class="afpt-text-and-image afpt-wysiwyg image-position--right type--paragraph">
+    
+    
+            <div class="text-wrapper">
+            
+            <div class="clearfix text-formatted field field--name-field-text field--type-text-long field--label-hidden field__item"><p><span>Vårt fagmiljø innen sikkerhet består av et unikt og tverrfaglig team av sikkerhetsrådgivere med bred og lang erfaring fra både offentlig sektor, ulike beredskapsaktører og næringslivet. Vår samlede kompetanse dekker hele spekteret innen sikkerhet og beredskap. Vi har lokale sikkerhetsressurser i regionene, og vi tilbyr helhetlige løsninger som totalleverandør av sikkerhetsrådgivning.</span></p><p><span>Les mer om vårt tilbud innen sikkerhetsrådgivning. </span></p></div>
+      
+                            <span class="text-btn">
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/tjenester/sikkerhetsradgivning">Les mer</a></div>
+      </span>
+                    </div>
+    
+            <div class="image-wrapper">
+            
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-text-and-image">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2019-11/Cyber%20Security.jpg.webp?h=567db3de&amp;itok=WHHe8Otm 1x" media="all and (min-width: 1680px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2019-11/Cyber%20Security.jpg.webp?h=567db3de&amp;itok=WHHe8Otm 1x" media="all and (min-width: 1200px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2019-11/Cyber%20Security.jpg.webp?h=567db3de&amp;itok=WHHe8Otm 1x" media="all and (min-width: 1024px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_full_560x480/public/2019-11/Cyber%20Security.jpg.webp?h=567db3de&amp;itok=WHHe8Otm 1x" media="all and (min-width: 768px)" type="image/webp" width="560" height="480"/>
+              <source srcset="/sites/default/files/styles/text_and_image_tablet_portrait_768x320/public/2019-11/Cyber%20Security.jpg.webp?h=567db3de&amp;itok=reAXUhX5 1x" media="all and (min-width: 568px)" type="image/webp" width="768" height="320"/>
+              <source srcset="/sites/default/files/styles/text_and_image_phone_567x320/public/2019-11/Cyber%20Security.jpg.webp?h=567db3de&amp;itok=wjBPVaDO 1x" media="all and (min-width: 0px)" type="image/webp" width="567" height="320"/>
+                  <img loading="lazy" width="560" height="480" src="/sites/default/files/styles/text_and_image_full_560x480/public/2019-11/Cyber%20Security.jpg.webp?h=567db3de&amp;itok=WHHe8Otm" alt="Padlock on computer keyboard. Network Security, data security and antivirus protection PC" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+
+                            <div class="image-caption">
+                    
+                </div>
+            
+        </div>
+    </section>
+					</div>
+	</div>
+</div>
+          </div>
+  
+          </div>
+  </div>
+
+
+                    
+                  </div>
+
+                </section>
+                                                                              
+          </div>
+		  	</div>
+		  </div>
+	  </div>
+  </div>
+</div>
+							<div class="field__item">
+	<div class="paragraph paragraph--type--call-to-action paragraph--call-to-action paragraph--view-mode--default paragraph--call-to-action--default">
+		<div class="paragraph--call-to-action__inner">
+							
+<section class="afpt-call-to-action afpt-call-to-action--color-stone_grey afpt-call-to-action--button-bright_yellow">
+	<div class="call-to-action__media">
+		
+            <div class="field field--name-field-image field--type-entity-reference field--label-hidden field__item"><article class="media media--type-hero-image media--view-mode-call-to-action">
+  
+      
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/call_to_action_full_1440x360/public/2021-11/copy_of_website_hero_image_-_2560x1440px.jpg.webp?h=7ed476f5&amp;itok=5_7_pTCf 1x" media="all and (min-width: 1680px)" type="image/webp" width="580" height="387"/>
+              <source srcset="/sites/default/files/styles/call_to_action_full_1440x360/public/2021-11/copy_of_website_hero_image_-_2560x1440px.jpg.webp?h=7ed476f5&amp;itok=5_7_pTCf 1x" media="all and (min-width: 1200px)" type="image/webp" width="580" height="387"/>
+              <source srcset="/sites/default/files/styles/call_to_action_tablet_landscape_1200x360/public/2021-11/copy_of_website_hero_image_-_2560x1440px.jpg.webp?h=7ed476f5&amp;itok=hTvnWypD 1x" media="all and (min-width: 1024px)" type="image/webp" width="580" height="387"/>
+              <source srcset="/sites/default/files/styles/call_to_action_tablet_portrait_1024x360/public/2021-11/copy_of_website_hero_image_-_2560x1440px.jpg.webp?h=7ed476f5&amp;itok=-7wHm5Wf 1x" media="all and (min-width: 768px)" type="image/webp" width="580" height="387"/>
+              <source srcset="/sites/default/files/styles/call_to_action_phone_landscape_768x440/public/2021-11/copy_of_website_hero_image_-_2560x1440px.jpg.webp?h=7ed476f5&amp;itok=HtB7e-qr 1x" media="all and (min-width: 568px)" type="image/webp" width="768" height="512"/>
+              <source srcset="/sites/default/files/styles/call_to_action_phone_portrait_567x440/public/2021-11/copy_of_website_hero_image_-_2560x1440px.jpg.webp?h=7ed476f5&amp;itok=0Chq-Qnd 1x" media="all and (min-width: 0px)" type="image/webp" width="567" height="378"/>
+                  <img loading="lazy" width="580" height="387" src="/sites/default/files/styles/call_to_action_full_1440x360/public/2021-11/copy_of_website_hero_image_-_2560x1440px.jpg.webp?h=7ed476f5&amp;itok=5_7_pTCf" alt="AFRY employees outdoors" />
+
+  </picture>
+
+</div>
+      
+  </article>
+</div>
+      
+	</div>
+	<div class="call-to-action__content">
+					<h3>
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Bli en del av AFRY</div>
+      </h3>
+							<div class="subtitle">
+				
+            <div class="field field--name-field-subtitle field--type-string-long field--label-hidden field__item">Vi ser alltid etter nye, modige mennesker som kan bli en del av vårt dedikerte og mangfoldige lag</div>
+      
+			</div>
+				
+					
+            <div class="field field--name-field-link field--type-link field--label-hidden field__item btn-primary-link"><a href="https://afry.com/no-no/bli-med/ledige-stillinger">Finn din neste jobb</a></div>
+      
+			</div>
+</section>
+					</div>
+	</div>
+</div>
+							<div class="field__item">
+  <div class="paragraph paragraph--type--text paragraph--text paragraph--view-mode--default paragraph--text--default">
+    <div class="paragraph--text__inner">
+              
+<section class="afpt-wysiwyg">
+  
+            <div class="clearfix text-formatted field field--name-field-text field--type-text-long field--label-hidden field__item"><h3><span>Internasjonal aktør med lokal tilstedeværelse</span></h3><p><span>AFRY har over 18 000 eksperter globalt og har kontorer i 50 land. I Norge er AFRY en nasjonal aktør med lokal tilstedeværelse i Oslo, Trondheim, Stavanger, Bergen, Molde, Ålesund, Kristiansund, Bodø, Tromsø, Sarpsborg, Kristiansand, Lillestrøm og Sandefjord. Våre medarbeidere har en sterk, felles driv for å skape bedre løsninger. Vi ønsker å være en trygg samarbeidspartner uansett oppdragets omfang, og særlig når kompleksitet og størrelse er utfordrende.</span></p></div>
+      
+</section>
+          </div>
+  </div>
+</div>
+							<div class="field__item">  
+<section class="afpt-teaser-list list-type--grid--gap-constrained   ">
+
+	
+			<div class="list-header-wrapper">
+							<h2 class="teaser-list__heading">
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Kontakt oss</div>
+      </h2>
+											</div>
+	
+	
+			<div class="list-wrapper">
+			          <div class="user--contact-form__contact-wrapper user--contact-form__contact-wrapper--contact">        
+  
+    
+<div class="afpt-teaser show teaser-type--contact contact-form-enabled">
+    
+            <div class="field field--name-field-picture field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/contact/public/2026-02/Per%20%C3%85kerman_portrait.png.webp?h=a66f73e3&amp;itok=IHNcx6pg 1x" media="all and (min-width: 568px)" type="image/webp" width="412" height="234"/>
+                  <img loading="lazy" width="650" height="370" src="/sites/default/files/styles/contact_full/public/2026-02/Per%20%C3%85kerman_portrait.png.webp?h=a66f73e3&amp;itok=mTMFz3C7" alt="Per Åkerman - VP and Head of Public &amp; Commercial Places Norway" />
+
+  </picture>
+
+</div>
+      
+
+      <h4>
+            <div class="field field--name-field-name field--type-string field--label-hidden field__item">Per Åkerman</div>
+      </h4>
+  
+      
+            <div class="field field--name-field-position field--type-string field--label-hidden field__item">VP and Head of Public &amp; Commercial Places Norway</div>
+      
+  
+  
+  <div class="social-wrapper">
+    
+            <div class="field field--name-field-phone field--type-telephone field--label-hidden field__item"><a href="tel:%2B46722000472">+46 72 200 04 72</a></div>
+      
+    
+    
+  </div>
+
+      <button class="toggle-form btn-primary" aria-expanded="false" aria-label="Toggle contact form">
+      Kontakt oss
+    </button>
+  </div>
+
+<div class="user--contact-form__contact-wrapper__d365-wrapper"><div class="d365-mkt-form-wrapper">
+  <h3 class="contact-subtitle show">
+          Kontakt Oss
+      </h3>
+  <input type="hidden" class="username" name="username"
+         value="Per Åkerman">
+  <button
+    class="user--contact-form__close-button show">Lukk</button>
+  <div class="user--contact-form--info-text show">
+    Fyll ut kontaktskjemaet og send oss spørsmålet ditt. For spørsmål relatert til karriere, besøk <a href="/no-no/node/1454">Bli med-siden</a> vår.
+  </div>
+</div>
+
+  <button class="user--contact-form__cancel-button show">
+    Avbryt
+  </button>
+
+<div class="d365-mkt-config field--name-field-form" >
+  <div class="afp-dynamics-form contact_form" data-delta="650649">
+  <div
+    data-form-id="f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    data-form-api-url=https://public-eur.mkt.dynamics.com/api/v1.0/orgs/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/landingpageforms
+    data-cached-form-url="https://assets-eur.mkt.dynamics.com/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/digitalassets/forms/f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    >
+  </div>
+</div>
+
+</div>
+
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330002">
+          <p class="heading">Så hyggelig at du ønsker å bli en del av AFRY!</p>
+              <div class="btn-primary-link">
+        <a href="/no-no/bli-med/ledige-stillinger">Available Jobs</a>
+      </div>
+              <div class="alt-body"><p>Annen nyttig informasjon for deg som søker jobb hos AFRY:<br><a href="https://afry.com/no-no/node/3197">Mulighetene i AFRY</a><br><a href="https://afry.com/en/node/2443">AFRYs jobbguide</a></p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330005">
+          <p class="heading">Kontakt vårt team for Investor Relations</p>
+              <div class="btn-primary-link">
+        <a href="/en/investor-relations">Investor Relations​</a>
+      </div>
+              <div class="alt-body"><p>Besøk vår hovedside for Investor Relations for å komme i kontakt med riktig person. Du kan nå teamet vårt via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330004">
+          <p class="heading">Kontakt vårt PR-team</p>
+              <div class="btn-primary-link">
+        <a href="/en/newsroom">Nyhetsrom</a>
+      </div>
+              <div class="alt-body"><p>For å sikre effektiv behandling av din mediehenvendelse, besøk vårt nyhetsrom og kontakt medieteamet via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330003">
+          <p class="heading">For alle forespørsler om sponsing og annonsering</p>
+              <div class="btn-primary-link">
+        <a href="/en/about-us/sponsoring-and-brand-collaborations">Sponsing og annonsering</a>
+      </div>
+              <div class="alt-body"><p>Hos AFRY inngår vi strategiske samarbeid som styrker vår posisjon innen bærekraft og digitalisering. Vi samarbeider kun med virksomheter som deler vår misjon om å akselerere omstillingen til et bærekraftig samfunn. Ønsker du å bidra? Besøk vår side for sponsing og samarbeid og send inn din forespørsel.</p></div>
+      </div>
+
+
+
+</div>
+</div>
+
+          <div class="user--contact-form__contact-wrapper user--contact-form__contact-wrapper--contact">        
+  
+    
+<div class="afpt-teaser show teaser-type--contact contact-form-enabled">
+    
+            <div class="field field--name-field-picture field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/contact/public/2023-01/Rolf_Erik_Myklebust.jpg.webp?h=b437f3ba&amp;itok=zaEv8Mn_ 1x" media="all and (min-width: 568px)" type="image/webp" width="412" height="234"/>
+                  <img loading="lazy" width="650" height="370" src="/sites/default/files/styles/contact_full/public/2023-01/Rolf_Erik_Myklebust.jpg.webp?h=b437f3ba&amp;itok=Zfu2Mb1Q" alt="Rolf Erik Myklebust - Service Market Area Manager" />
+
+  </picture>
+
+</div>
+      
+
+      <h4>
+            <div class="field field--name-field-name field--type-string field--label-hidden field__item">Rolf Erik Myklebust</div>
+      </h4>
+  
+      
+            <div class="field field--name-field-position field--type-string field--label-hidden field__item">Service Area Market Manager</div>
+      
+  
+  
+  <div class="social-wrapper">
+    
+            <div class="field field--name-field-phone field--type-telephone field--label-hidden field__item"><a href="tel:%2B4797523617">+47 97 52 36 17</a></div>
+      
+    
+    
+  </div>
+
+      <button class="toggle-form btn-primary" aria-expanded="false" aria-label="Toggle contact form">
+      Kontakt oss
+    </button>
+  </div>
+
+<div class="user--contact-form__contact-wrapper__d365-wrapper"><div class="d365-mkt-form-wrapper">
+  <h3 class="contact-subtitle show">
+          Kontakt Oss
+      </h3>
+  <input type="hidden" class="username" name="username"
+         value="Rolf Erik Myklebust">
+  <button
+    class="user--contact-form__close-button show">Lukk</button>
+  <div class="user--contact-form--info-text show">
+    Fyll ut kontaktskjemaet og send oss spørsmålet ditt. For spørsmål relatert til karriere, besøk <a href="/no-no/node/1454">Bli med-siden</a> vår.
+  </div>
+</div>
+
+  <button class="user--contact-form__cancel-button show">
+    Avbryt
+  </button>
+
+<div class="d365-mkt-config field--name-field-form" >
+  <div class="afp-dynamics-form contact_form" data-delta="120911">
+  <div
+    data-form-id="f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    data-form-api-url=https://public-eur.mkt.dynamics.com/api/v1.0/orgs/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/landingpageforms
+    data-cached-form-url="https://assets-eur.mkt.dynamics.com/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/digitalassets/forms/f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    >
+  </div>
+</div>
+
+</div>
+
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330002">
+          <p class="heading">Så hyggelig at du ønsker å bli en del av AFRY!</p>
+              <div class="btn-primary-link">
+        <a href="/no-no/bli-med/ledige-stillinger">Available Jobs</a>
+      </div>
+              <div class="alt-body"><p>Annen nyttig informasjon for deg som søker jobb hos AFRY:<br><a href="https://afry.com/no-no/node/3197">Mulighetene i AFRY</a><br><a href="https://afry.com/en/node/2443">AFRYs jobbguide</a></p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330005">
+          <p class="heading">Kontakt vårt team for Investor Relations</p>
+              <div class="btn-primary-link">
+        <a href="/en/investor-relations">Investor Relations​</a>
+      </div>
+              <div class="alt-body"><p>Besøk vår hovedside for Investor Relations for å komme i kontakt med riktig person. Du kan nå teamet vårt via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330004">
+          <p class="heading">Kontakt vårt PR-team</p>
+              <div class="btn-primary-link">
+        <a href="/en/newsroom">Nyhetsrom</a>
+      </div>
+              <div class="alt-body"><p>For å sikre effektiv behandling av din mediehenvendelse, besøk vårt nyhetsrom og kontakt medieteamet via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330003">
+          <p class="heading">For alle forespørsler om sponsing og annonsering</p>
+              <div class="btn-primary-link">
+        <a href="/en/about-us/sponsoring-and-brand-collaborations">Sponsing og annonsering</a>
+      </div>
+              <div class="alt-body"><p>Hos AFRY inngår vi strategiske samarbeid som styrker vår posisjon innen bærekraft og digitalisering. Vi samarbeider kun med virksomheter som deler vår misjon om å akselerere omstillingen til et bærekraftig samfunn. Ønsker du å bidra? Besøk vår side for sponsing og samarbeid og send inn din forespørsel.</p></div>
+      </div>
+
+
+
+</div>
+</div>
+
+          <div class="user--contact-form__contact-wrapper user--contact-form__contact-wrapper--contact">        
+  
+    
+<div class="afpt-teaser show teaser-type--contact contact-form-enabled">
+    
+            <div class="field field--name-field-picture field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/contact/public/2026-01/6298_AFRY_Contact%20Image_Expert_J%C3%B8rn%20Dreyer.png.webp?h=1a273285&amp;itok=-ZXN-75I 1x" media="all and (min-width: 568px)" type="image/webp" width="412" height="234"/>
+                  <img loading="lazy" width="650" height="370" src="/sites/default/files/styles/contact_full/public/2026-01/6298_AFRY_Contact%20Image_Expert_J%C3%B8rn%20Dreyer.png.webp?h=1a273285&amp;itok=gPc2PzWF" alt="Jørn Dreyer - Service Market Area Manager" />
+
+  </picture>
+
+</div>
+      
+
+      <h4>
+            <div class="field field--name-field-name field--type-string field--label-hidden field__item">Jørn Dreyer</div>
+      </h4>
+  
+      
+            <div class="field field--name-field-position field--type-string field--label-hidden field__item">Service Market Area Manager</div>
+      
+  
+  
+  <div class="social-wrapper">
+    
+            <div class="field field--name-field-phone field--type-telephone field--label-hidden field__item"><a href="tel:%2B4793464380">+47 93 46 43 80</a></div>
+      
+    
+    
+  </div>
+
+      <button class="toggle-form btn-primary" aria-expanded="false" aria-label="Toggle contact form">
+      Kontakt oss
+    </button>
+  </div>
+
+<div class="user--contact-form__contact-wrapper__d365-wrapper"><div class="d365-mkt-form-wrapper">
+  <h3 class="contact-subtitle show">
+          Kontakt Oss
+      </h3>
+  <input type="hidden" class="username" name="username"
+         value="Jørn Dreyer">
+  <button
+    class="user--contact-form__close-button show">Lukk</button>
+  <div class="user--contact-form--info-text show">
+    Fyll ut kontaktskjemaet og send oss spørsmålet ditt. For spørsmål relatert til karriere, besøk <a href="/no-no/node/1454">Bli med-siden</a> vår.
+  </div>
+</div>
+
+  <button class="user--contact-form__cancel-button show">
+    Avbryt
+  </button>
+
+<div class="d365-mkt-config field--name-field-form" >
+  <div class="afp-dynamics-form contact_form" data-delta="600796">
+  <div
+    data-form-id="f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    data-form-api-url=https://public-eur.mkt.dynamics.com/api/v1.0/orgs/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/landingpageforms
+    data-cached-form-url="https://assets-eur.mkt.dynamics.com/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/digitalassets/forms/f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    >
+  </div>
+</div>
+
+</div>
+
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330002">
+          <p class="heading">Så hyggelig at du ønsker å bli en del av AFRY!</p>
+              <div class="btn-primary-link">
+        <a href="/no-no/bli-med/ledige-stillinger">Available Jobs</a>
+      </div>
+              <div class="alt-body"><p>Annen nyttig informasjon for deg som søker jobb hos AFRY:<br><a href="https://afry.com/no-no/node/3197">Mulighetene i AFRY</a><br><a href="https://afry.com/en/node/2443">AFRYs jobbguide</a></p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330005">
+          <p class="heading">Kontakt vårt team for Investor Relations</p>
+              <div class="btn-primary-link">
+        <a href="/en/investor-relations">Investor Relations​</a>
+      </div>
+              <div class="alt-body"><p>Besøk vår hovedside for Investor Relations for å komme i kontakt med riktig person. Du kan nå teamet vårt via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330004">
+          <p class="heading">Kontakt vårt PR-team</p>
+              <div class="btn-primary-link">
+        <a href="/en/newsroom">Nyhetsrom</a>
+      </div>
+              <div class="alt-body"><p>For å sikre effektiv behandling av din mediehenvendelse, besøk vårt nyhetsrom og kontakt medieteamet via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330003">
+          <p class="heading">For alle forespørsler om sponsing og annonsering</p>
+              <div class="btn-primary-link">
+        <a href="/en/about-us/sponsoring-and-brand-collaborations">Sponsing og annonsering</a>
+      </div>
+              <div class="alt-body"><p>Hos AFRY inngår vi strategiske samarbeid som styrker vår posisjon innen bærekraft og digitalisering. Vi samarbeider kun med virksomheter som deler vår misjon om å akselerere omstillingen til et bærekraftig samfunn. Ønsker du å bidra? Besøk vår side for sponsing og samarbeid og send inn din forespørsel.</p></div>
+      </div>
+
+
+
+</div>
+</div>
+
+          <div class="user--contact-form__contact-wrapper user--contact-form__contact-wrapper--contact">        
+  
+    
+<div class="afpt-teaser show teaser-type--contact contact-form-enabled">
+    
+            <div class="field field--name-field-picture field--type-image field--label-hidden field__item">    <picture>
+                  <source srcset="/sites/default/files/styles/contact/public/2026-02/Karim%20Bouhmidi_portrait.png.webp?h=e2f95ef0&amp;itok=vHC5XkYo 1x" media="all and (min-width: 568px)" type="image/webp" width="412" height="234"/>
+                  <img loading="lazy" width="650" height="370" src="/sites/default/files/styles/contact_full/public/2026-02/Karim%20Bouhmidi_portrait.png.webp?h=e2f95ef0&amp;itok=k83mzWtg" alt=" Karim Bouhmidi - Acting Service Area Market Manager" />
+
+  </picture>
+
+</div>
+      
+
+      <h4>
+            <div class="field field--name-field-name field--type-string field--label-hidden field__item"> Karim Bouhmidi</div>
+      </h4>
+  
+      
+            <div class="field field--name-field-position field--type-string field--label-hidden field__item">Acting Service Area Market Manager</div>
+      
+  
+  
+  <div class="social-wrapper">
+    
+            <div class="field field--name-field-phone field--type-telephone field--label-hidden field__item"><a href="tel:%2B4797137699">+47 97 13 76 99</a></div>
+      
+    
+    
+  </div>
+
+      <button class="toggle-form btn-primary" aria-expanded="false" aria-label="Toggle contact form">
+      Kontakt oss
+    </button>
+  </div>
+
+<div class="user--contact-form__contact-wrapper__d365-wrapper"><div class="d365-mkt-form-wrapper">
+  <h3 class="contact-subtitle show">
+          Kontakt Oss
+      </h3>
+  <input type="hidden" class="username" name="username"
+         value=" Karim Bouhmidi">
+  <button
+    class="user--contact-form__close-button show">Lukk</button>
+  <div class="user--contact-form--info-text show">
+    Fyll ut kontaktskjemaet og send oss spørsmålet ditt. For spørsmål relatert til karriere, besøk <a href="/no-no/node/1454">Bli med-siden</a> vår.
+  </div>
+</div>
+
+  <button class="user--contact-form__cancel-button show">
+    Avbryt
+  </button>
+
+<div class="d365-mkt-config field--name-field-form" >
+  <div class="afp-dynamics-form contact_form" data-delta="687271">
+  <div
+    data-form-id="f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    data-form-api-url=https://public-eur.mkt.dynamics.com/api/v1.0/orgs/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/landingpageforms
+    data-cached-form-url="https://assets-eur.mkt.dynamics.com/f9b2669a-4e51-40f8-9f28-75e14fb39e0b/digitalassets/forms/f4dd9c13-f209-f011-bae3-000d3a47ce52"
+    >
+  </div>
+</div>
+
+</div>
+
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330002">
+          <p class="heading">Så hyggelig at du ønsker å bli en del av AFRY!</p>
+              <div class="btn-primary-link">
+        <a href="/no-no/bli-med/ledige-stillinger">Available Jobs</a>
+      </div>
+              <div class="alt-body"><p>Annen nyttig informasjon for deg som søker jobb hos AFRY:<br><a href="https://afry.com/no-no/node/3197">Mulighetene i AFRY</a><br><a href="https://afry.com/en/node/2443">AFRYs jobbguide</a></p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330005">
+          <p class="heading">Kontakt vårt team for Investor Relations</p>
+              <div class="btn-primary-link">
+        <a href="/en/investor-relations">Investor Relations​</a>
+      </div>
+              <div class="alt-body"><p>Besøk vår hovedside for Investor Relations for å komme i kontakt med riktig person. Du kan nå teamet vårt via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330004">
+          <p class="heading">Kontakt vårt PR-team</p>
+              <div class="btn-primary-link">
+        <a href="/en/newsroom">Nyhetsrom</a>
+      </div>
+              <div class="alt-body"><p>For å sikre effektiv behandling av din mediehenvendelse, besøk vårt nyhetsrom og kontakt medieteamet via e-post eller telefon.</p></div>
+      </div>
+  <div class="user--contact-form--alt-content hidden" data-nature-value="333330003">
+          <p class="heading">For alle forespørsler om sponsing og annonsering</p>
+              <div class="btn-primary-link">
+        <a href="/en/about-us/sponsoring-and-brand-collaborations">Sponsing og annonsering</a>
+      </div>
+              <div class="alt-body"><p>Hos AFRY inngår vi strategiske samarbeid som styrker vår posisjon innen bærekraft og digitalisering. Vi samarbeider kun med virksomheter som deler vår misjon om å akselerere omstillingen til et bærekraftig samfunn. Ønsker du å bidra? Besøk vår side for sponsing og samarbeid og send inn din forespørsel.</p></div>
+      </div>
+
+
+
+</div>
+</div>
+
+    
+
+		</div>
+	
+	
+</section>
+</div>
+							<div class="field__item"><div id="block-afpt-footnotesgroup" class="block block-footnotes block-footnotes-group">
+  
+    
+      
+  </div>
+</div>
+					</div>
+	
+	</div>
+
+</article>
+
+  </div>
+
+  </div>
+
+    </div>
+    
+    
+  </main>
+
+      <footer role="contentinfo">
+      
+
+  <div class="region region-footer">
+    <div class="footer-wrapper">
+      <div class="footer-logo-wrapper">
+        <a href="/no-no" title="Hjem" rel="home" class="footer-logo">
+          <svg id="a" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="197" height="56" viewBox="0 0 929.7 213.8" preserveAspectRatio="xMidYMid meet">
+            <title>
+              AFRY logotype
+            </title>
+            <g>
+              <path d="M475.4,178.2 L475.4,35.6 L586.6,35.6 L586.6,52.2 L496.2,52.2 L492.9,55.5 L492.9,100 L496.2,103.3 L569.2,103.3 L569.2,118.6 L496.2,118.6 L492.9,121.9 L492.9,178.2 L475.4,178.2 Z"/>
+              <path d="M414.2,178.2 L395.3,135.4 L339,135.4 L345.8,120.1 L388.6,120.1 L361,59.3 L356.1,59.3 L303.1,178.2 L285.1,178.2 L350.8,35.6 L367.7,35.6 L433.2,178.2 L414.2,178.2 Z"/>
+              <path d="M746.4,178.2l-40.8-59.6h-39.4v-15.3h49.8c15.7,0,28-11.5,28-26.3s-2.5-12.4-7-17.1c-7.9-7.9-17.5-9-25.9-9h-57.1l-3.3,3.3v124h-17.5V35.6h77.9c17.4,0,30.3,4.6,39.4,14.2,7,7.4,10.7,16.9,10.7,27.4,0,18.6-12.5,33.5-32.6,39-.5.1-1.7.5-3.8.9l-1.1.2,42.3,60.8h-19.8,0Z"/>
+              <path d="M853.1,178.2 L853.1,119.9 L793.9,35.6 L814,35.6 L859.9,101.7 L863.9,101.7 L909.6,35.6 L929.7,35.6 L870.6,119.9 L870.6,178.2 L853.1,178.2 Z"/>
+            </g>
+            <path d="M106.9,0C47.9,0,0,47.9,0,106.9s47.9,106.9,106.9,106.9,106.9-47.9,106.9-106.9S166,0,106.9,0ZM106.9,11.9c20.4,0,39.3,6.4,54.8,17.4L15,82.7C25.7,41.9,62.8,11.9,106.9,11.9h0ZM74.7,117.3l-55.5-22v-1.5s142.1-51.7,142.1-51.7l.8,1.3-86.8,86.8s26.6,56.9,33.5,71.7c-.6,0-1.2,0-1.8,0-52.5,0-95-42.6-95-95s0-1.2,0-1.8l53.7,21.3,9.1-9.1h0ZM171.7,52.6l-51.8,142.2h-1.5c0,0-29-62.1-29-62.1l80.9-80.9s1.3.8,1.3.8ZM131.2,198.8c16.5-45.2,35.5-97.5,53.4-146.7,11,15.5,17.4,34.4,17.4,54.8,0,44.1-30.1,81.2-70.8,91.9h0Z"/>
+          </svg>
+        </a>
+      </div>
+                  <nav role="navigation" aria-labelledby="block-mainnavigation-2-menu" id="block-mainnavigation-2" class="block block-menu navigation menu--main">
+      
+  <h2 id="block-mainnavigation-2-menu">Snarvei</h2>
+  
+
+        
+              <ul class="menu-main--toplevel">
+                    <li class="menu-item">
+        <a href="/no-no/bransjer" data-drupal-link-system-path="node/8892">Bransjer</a>
+              </li>
+                <li class="menu-item">
+        <a href="/no-no/tjenester" data-drupal-link-system-path="node/3488">Tjenester</a>
+              </li>
+                <li class="menu-item">
+        <a href="/no-no/Prosjekter" data-drupal-link-system-path="node/5378">Prosjekter</a>
+              </li>
+                <li class="menu-item">
+        <a href="/no-no/karriere" data-drupal-link-system-path="node/1454">Karriere</a>
+              </li>
+                <li class="menu-item">
+        <a href="/no-no/aktuelt" data-drupal-link-system-path="node/1455">Aktuelt</a>
+              </li>
+                <li class="menu-item">
+        <a href="/no-no/om-oss" data-drupal-link-system-path="node/1452">Om oss</a>
+              </li>
+                <li class="menu-item">
+        <a href="/no-no/kontor/norge" title="Browse our global network" data-drupal-link-system-path="node/1641">Kontor</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+              <div>
+                  <h2 class="title">Legal</h2>
+          
+                <ul class="menu menu--level-1">
+                    <li class="menu-item">
+        <a href="/no-no/om-oss/styrende-dokumenter-policies-og-ledelsessystem" data-drupal-link-system-path="node/2252">Åpenhetsloven</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://afry.com/en/terms-use">Terms of use</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://afry.com/en/privacy-notice">Privacy notice</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://afry.com/en/whistleblowing">Whistleblowing</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://afry.com/en/cookie-notice" title="How we use cookies">Cookies</a>
+              </li>
+                <li class="menu-item">
+        <a href="https://afry.com/en/supplier-relations">Supplier Relations</a>
+              </li>
+        </ul>
+  
+
+
+          <button class="toggle-cookie-settings">Update cookie preferences</button>
+              </div>
+      <div class="contact-wrapper">
+                  <div id="block-contact-us" class="block block-block-content block-block-content559d07d2-5ba3-4d71-ab4f-db45a99a6c55">
+  
+    
+      
+            <div class="field field--name-field-title field--type-string field--label-hidden field__item">Kontakt oss </div>
+      
+            <div class="field field--name-field-button field--type-link field--label-hidden field__item"><a href="/no-no/kontor/norge">Kontaktinformasjon</a></div>
+      
+            <div class="field field--name-field-telephone-number field--type-telephone field--label-hidden field__item"><a href="tel:%2B4724101010">+47 24 10 10 10</a></div>
+      
+  </div>
+
+                          <div id="block-followus" class="block block-block-content block-block-content683e3da4-f6ee-4f48-92b4-1fc91ae5ef78">
+  
+    
+                <div class="field field--name-field-links field--type-link field--label-hidden field__items">
+                  <div class="field__item">
+            <a href="https://www.linkedin.com/company/afry/" aria-label="LinkedIn"></a>
+          </div>
+                  <div class="field__item">
+            <a href="https://www.instagram.com/afry.norge/" aria-label="Instagram"></a>
+          </div>
+                  <div class="field__item">
+            <a href="https://www.youtube.com/user/afconsultinsweden" aria-label="YouTube"></a>
+          </div>
+                  <div class="field__item">
+            <a href="https://www.facebook.com/AFRYNorge/" aria-label="Facebook"></a>
+          </div>
+              </div>
+        
+  </div>
+
+
+                <p>&copy; 2026 AFRY AB</p>
+      </div>
+
+    </div>
+  </div>
+
+    </footer>
+  
+</div>
+  </div>
+
+    
+    <script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_FKvpXLluOxdbyztHs17_8b_1Z_y8vVCmQxCLwQDUEDY.js?scope=footer&amp;delta=1&amp;language=no-no&amp;theme=afpt&amp;include=eJyFkWGuwiAQhC9UJZ5oM0WKKLCE3Rp7e2nz9KWmCX-AnfkCyywul4UKKnxFuQkpRjFo4gnWcr0GzqdVG3AIijht3lTIclZYNX87TVzTzrguGSlYoVk_Bj-CW31xuflQRCyufpQjyM3_SioxIFu3cd_b13fNrur5ZFHU3tDlvCZau6StzS6eUErIvsuJLrH7CdKKLBHaBrIFrsZHHhGHo0iOc5qYNbM6Md_T2VeeC42R7YOeAXSXwTP76NqAvfFt-a3PuOO1F9MbJCDmLA"></script>
+<script src="https://cxppusa1formui01cdnsa01-endpoint.azureedge.net/eur/FormLoader/FormLoader.bundle.js" defer></script>
+<script src="/sites/default/files/js/js_FLuQuh-putX9s55eHvTuyMjLLPivsxY4WCfMCKfq9bw.js?scope=footer&amp;delta=3&amp;language=no-no&amp;theme=afpt&amp;include=eJyFkWGuwiAQhC9UJZ5oM0WKKLCE3Rp7e2nz9KWmCX-AnfkCyywul4UKKnxFuQkpRjFo4gnWcr0GzqdVG3AIijht3lTIclZYNX87TVzTzrguGSlYoVk_Bj-CW31xuflQRCyufpQjyM3_SioxIFu3cd_b13fNrur5ZFHU3tDlvCZau6StzS6eUErIvsuJLrH7CdKKLBHaBrIFrsZHHhGHo0iOc5qYNbM6Md_T2VeeC42R7YOeAXSXwTP76NqAvfFt-a3PuOO1F9MbJCDmLA"></script>
+<script src="/themes/custom/afpt/../../../libraries/slick/slick/slick.min.js?tpryrk"></script>
+<script src="/themes/custom/afpt/dist/js/main.js?tpryrk"></script>
+<script src="/sites/default/files/js/js_58xU-NcCtXt837Tj4f2oxef_oNyHg18905jbP7t0As8.js?scope=footer&amp;delta=6&amp;language=no-no&amp;theme=afpt&amp;include=eJyFkWGuwiAQhC9UJZ5oM0WKKLCE3Rp7e2nz9KWmCX-AnfkCyywul4UKKnxFuQkpRjFo4gnWcr0GzqdVG3AIijht3lTIclZYNX87TVzTzrguGSlYoVk_Bj-CW31xuflQRCyufpQjyM3_SioxIFu3cd_b13fNrur5ZFHU3tDlvCZau6StzS6eUErIvsuJLrH7CdKKLBHaBrIFrsZHHhGHo0iOc5qYNbM6Md_T2VeeC42R7YOeAXSXwTP76NqAvfFt-a3PuOO1F9MbJCDmLA"></script>
+
+  </body>
+</html>
