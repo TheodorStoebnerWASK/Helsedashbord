@@ -75012,5 +75012,14 @@
   "dato": "2026-12-11T13:56:01.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3196996": {
+  "dep": 833,
+  "tittel": "Norge gir 25 millioner kroner til sultrammede i Sudan",
+  "beskrivelse": "Over halvparten av befolkningen i Sudan er rammet av sult og matmangel, og 13 millioner mennesker er på flukt.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-gir-25-millioner-kroner-til-sultrammede-i-sudan/id3196996/",
+  "dato": "2026-12-13T07:05:12.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
