@@ -11,6 +11,7 @@ import { PARTIER, PARTI_REKKEFOLGE, partiFarge, partiKort, representantUrl } fro
 import { SPORSMAL_TYPER } from '@/lib/types';
 import { datoKort, maneder, mndNavn, mndNokkel, sesjonKort } from '@/lib/analyse';
 import { useStortinget, useDebatterPa, vervNa, komiteRolle, gruppeVerv, presidentVerv, erLedelse, rolleRang, DataStatus, type Bio } from './felles';
+import { useHusk } from '../../../husk';
 
 const SPESIELLE = new Set(['KOR', 'EOS', 'UUFK', 'FULLMAKT', 'PRES', 'VALG']);
 const KILDE = 'Stortinget (data.stortinget.no). Bearbeidet av Wergeland Apenes.';
@@ -51,13 +52,13 @@ function RepListe({ apne }: { apne: (id: string) => void }) {
   const { data } = c;
   const { d: st, feil } = useStortinget();
   const { m: akt, harDebatter } = useAktivitet();
-  const [navn, setNavn] = useState('');
-  const [parti, setParti] = useState<string[]>([]);
-  const [komite, setKomite] = useState('');
-  const [fylke, setFylke] = useState('');
-  const [verv, setVerv] = useState('');
-  const [hvem, setHvem] = useState<'faste' | 'alle'>('faste');
-  const [sorter, setSorter] = useState<'navn' | 'parti' | 'sp' | 'rf' | 'so' | 'inn'>('parti');
+  const [navn, setNavn] = useHusk('stortinget/Representanter:navn', '');
+  const [parti, setParti] = useHusk<string[]>('stortinget/Representanter:parti', []);
+  const [komite, setKomite] = useHusk('stortinget/Representanter:komite', '');
+  const [fylke, setFylke] = useHusk('stortinget/Representanter:fylke', '');
+  const [verv, setVerv] = useHusk('stortinget/Representanter:verv', '');
+  const [hvem, setHvem] = useHusk<'faste' | 'alle'>('stortinget/Representanter:hvem', 'faste');
+  const [sorter, setSorter] = useHusk<'navn' | 'parti' | 'sp' | 'rf' | 'so' | 'inn'>('stortinget/Representanter:sorter', 'parti');
   const [valgte, setValgte] = useState<string[]>([]);
   const [antall, setAntall] = useState(30);
 

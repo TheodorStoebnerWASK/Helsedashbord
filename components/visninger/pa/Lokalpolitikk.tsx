@@ -12,6 +12,7 @@ import type { GrafSpec } from '@/lib/graf';
 import { farge, partiId, partiKortNavn } from '@/lib/paParti';
 import { PARTIER, PARTI_REKKEFOLGE } from '@/lib/parti';
 import { kommentarerOm, PopKommentarer, type PopKommentar } from './PopKommentarer';
+import { useHusk } from '../../husk';
 
 echarts.use([MapChart, TooltipComponent, VisualMapComponent, CanvasRenderer]);
 
@@ -44,13 +45,13 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
   const [d, setD] = useState<LokalData | null>(null);
   const [geo, setGeo] = useState<Record<string, unknown>>({});
   const [feil, setFeil] = useState('');
-  const [modus, setModus] = useState<Modus>('storst');
-  const [parti, setParti] = useState('A');
+  const [modus, setModus] = useHusk<Modus>('Lokalpolitikk:modus', 'storst');
+  const [parti, setParti] = useHusk('Lokalpolitikk:parti', 'A');
   const [valgt, setValgt] = useUnderside();
   const [lokalt, setLokalt] = useState<Lokalt | null>(null);
   const [kommentarer, setKommentarer] = useState<PopKommentar[]>([]);
   const [valgte, setValgte] = useState<Valgte | null>(null);
-  const [q, setQ] = useState('');
+  const [q, setQ] = useHusk('Lokalpolitikk:q', '');
   const [visAntall, setVisAntall] = useState(10);
   const ref = useRef<HTMLDivElement>(null);
   const inst = useRef<echarts.ECharts | null>(null);
@@ -90,7 +91,19 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
     const data = Object.keys(enheter).map((nr) => { const v = verdi(nr); return { name: nr, value: v.v ?? 1, itemStyle: v.farge ? { areaColor: v.farge } : undefined }; });
     const maks = Math.max(10, ...data.map((x) => x.value));
     inst.current.setOption({
-      tooltip: { trigger: 'item', formatter: (p: { name: string }) => `<strong>${enheter[p.name]?.navn || p.name}</strong><br/>${verdi(p.name).tekst}` },
+      tooltip: { trigger: 'item', formatter: (p: { name: string }) => {
+        const e = enheter[p.name];
+        const linjer = [verdi(p.name).tekst];
+        if (e) {
+          const st = storst(lokale(e));
+          if (modus !== 'storst' && st) linjer.push(`Størst 2023: ${storstTekst(st)}`);
+          if (modus !== 'ordforer' && e.ordforer?.navn) linjer.push(`${niva === 'kommuner' ? 'Ordfører' : 'Fylkesordfører'}: ${e.ordforer.navn}${e.ordforer.parti ? ` (${partiKortNavn(e.ordforer.parti)})` : ''}`);
+          const m = (niva === 'kommuner' ? lokalt?.kommuner : lokalt?.fylker)?.[p.name];
+          const sm = m?.malinger?.[m.malinger.length - 1];
+          if (sm) linjer.push(`Siste måling: ${sm.b}, ${kortDato(sm.d)}`);
+        }
+        return `<strong>${e?.navn || p.name}</strong><br/>${linjer.join('<br/>')}`;
+      } },
       visualMap: undefined,
       series: [{
         type: 'map', map: `pa-${niva}`, nameProperty: nokkel, roam: true, selectedMode: 'single', data,
@@ -105,7 +118,7 @@ export function Lokalpolitikk({ niva }: { niva: 'kommuner' | 'fylker' }) {
     inst.current.off('click');
     inst.current.on('click', (p) => setValgt((p as { name: string }).name));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [geo, niva, d, enheter, verdi, modus, parti]);
+  }, [geo, niva, d, enheter, verdi, modus, parti, lokalt]);
   // Marker valgt enhet i kartet, og fjern markeringen når detaljene lukkes
   useEffect(() => {
     const i = inst.current;
@@ -392,10 +405,10 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
             <div className="verv-rutenett">
               {raad.medlemmer.map((m) => <PersonKort key={m.navn} p={m} tittel={`${(m.rolle || "medlem")[0].toUpperCase()}${(m.rolle || "medlem").slice(1)}${m.nestleder ? ' (nestleder)' : ''}`} />)}
             </div>
-            <p className="dempet liten-tekst">{kommune || e.bystyre ? 'Byrådet' : 'Fylkesrådet'} styrer etter parlamentarisk modell og står ansvarlig overfor {organ}.{'bareLeder' in raad && raad.bareLeder ? ' Wikipedia har ennå ikke oppdatert listen over de øvrige medlemmene, så bare lederen vises.' : ''} Kilde: {raad.kilde.startsWith('http') ? <a href={raad.kilde} target="_blank" rel="noreferrer">{kommune ? 'kommunens' : 'fylkeskommunens'} nettside</a> : <>Wikipedia («{raad.kilde}»)</>}.</p>
+            <p className="dempet liten-tekst">{'bareLeder' in raad && raad.bareLeder ? 'Wikipedia har ennå ikke oppdatert listen over de øvrige medlemmene, så bare lederen vises. ' : ''}Kilde: {raad.kilde.startsWith('http') ? <a href={raad.kilde} target="_blank" rel="noreferrer">{kommune ? 'kommunens' : 'fylkeskommunens'} nettside</a> : <>Wikipedia («{raad.kilde}»)</>}.</p>
           </>
         ) : (
-          <p className="dempet liten-tekst">{e.navn} styres etter formannskapsmodellen: {organ} velger {kommune ? 'formannskap og ordfører' : 'fylkesutvalg og fylkesordfører'}, og administrasjonen ledes av {kommune ? 'kommunedirektøren' : 'fylkeskommunedirektøren'}.</p>
+          null
         )}
         {utvalg.length > 0 && (
           <>

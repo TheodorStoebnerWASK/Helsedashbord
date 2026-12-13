@@ -11,6 +11,7 @@ import type { GrafSpec } from '@/lib/graf';
 import { SPORSMAL_TYPER, type Element } from '@/lib/types';
 import { useStortinget, komiteRolle, rolleRang, erLedelse, gaTil } from './stortinget/felles';
 import { sesjonKort } from '@/lib/analyse';
+import { useHusk } from '../../husk';
 
 const SPESIELLE = new Set(['KOR', 'EOS', 'UUFK', 'FULLMAKT', 'PRES', 'VALG']);
 
@@ -95,7 +96,7 @@ function KomiteProfil({ k, komiteer, setValgt }: { k: Komite; komiteer: Komite[]
   const { data, visPerson } = c;
   const { d: st } = useStortinget();
   const { liste: nyheter } = useNyheter();
-  const [visning, setVisning] = useState<Visning>('aapne');
+  const [visning, setVisning] = useHusk<Visning>('Komiteer:visning', 'aapne');
   const [gruppert, setGruppert] = useState(false);
   const idag = new Date().toISOString().slice(0, 10);
   const naa = new Date().toISOString();

@@ -7,6 +7,7 @@ import { useData, Seksjon, Stat, Segment } from '../../../felles';
 import { useInnspillPa } from '../stortinget/felles';
 import { FilterRad, useRegFilter, usePubliseringer, grupper, horingsfrist, iPeriode, sokTreff, depTreff, Laster, Kilde, CsvKnapp, lastNedCsv, depAvRss, datoKort, dokNr, forsteSetning, type Pub, type Gruppe } from './felles';
 import { FolgKnapp } from '../overvaking/felles';
+import { useHusk } from '../../../husk';
 
 export type HStatus = 'apen' | 'avsluttet' | 'ukjent';
 export const STATUS_NAVN: Record<HStatus, string> = { apen: 'Åpen', avsluttet: 'Avsluttet', ukjent: 'Frist ikke oppgitt' };
@@ -42,7 +43,7 @@ export function RegHoringer() {
   const fl = useRegFilter('rhoringer', { periode: '1y' });
   const { f, sett } = fl;
   const { horinger, liste, laster, feil } = useHoringer();
-  const [vis, setVis] = useState<Vis>('apne');
+  const [vis, setVis] = useHusk<Vis>('regjering/Horinger:vis', 'apne');
   const start = usePaStart('regjering/rhoringer');
   useEffect(() => { if (start?.vis) setVis(start.vis as Vis); }, [start]);
   const [flere, setFlere] = useState(false);
@@ -191,7 +192,7 @@ function HoringKalender({ apne }: { apne: Horing[] }) {
 function OrgSok() {
   const { data } = useData();
   const { d } = useInnspillPa();
-  const [sok, setSok] = useState('');
+  const [sok, setSok] = useHusk('regjering/Horinger:sok', '');
   const treff = useMemo(() => {
     if (!d || sok.trim().length < 3) return [];
     const s = sok.toLowerCase();

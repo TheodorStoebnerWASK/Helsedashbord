@@ -11,6 +11,7 @@ import {
   type BFil, type BPost, type Versjon,
 } from './felles';
 import { aarMed, endringer, summer, total, postNr, postNavn, verdi, kpiIndeks, fastPris, UTVALG, type Utvalg, type Endring } from './budsjettdata';
+import { useHusk } from '../../../husk';
 
 const kildeTekst = (f: BFil) => `${f.kilde} Bearbeidet av Wergeland Apenes.`;
 const tilMrd = (t: number | null) => (t == null ? null : Math.round(t / 1e5) / 10);
@@ -200,10 +201,10 @@ export function BudsjettPoster() {
 }
 
 function Poster({ f }: { f: BFil }) {
-  const [q, setQ] = useState('');
-  const [dep, setDep] = useState('');
+  const [q, setQ] = useHusk('okonomi/Budsjett:q', '');
+  const [dep, setDep] = useHusk('okonomi/Budsjett:dep', '');
   const [omr, setOmr] = useState('');
-  const [type, setType] = useState<'alle' | 'drift' | 'invest' | 'kommune' | 'tilskudd' | 'inntekt'>('alle');
+  const [type, setType] = useHusk<'alle' | 'drift' | 'invest' | 'kommune' | 'tilskudd' | 'inntekt'>('okonomi/Budsjett:type', 'alle');
   const [valgt, setValgt] = useState<string | null>(null);
   useEffect(() => { try { const id = sessionStorage.getItem('budsjettpost'); if (id) { setValgt(id); sessionStorage.removeItem('budsjettpost'); } } catch { /* */ } }, []);
   const alleAar = useMemo(() => [...new Set(Object.values(f.poster).flatMap((p) => Object.keys(p.v)))].sort(), [f]);

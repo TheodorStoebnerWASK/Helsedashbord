@@ -8,6 +8,7 @@ import { BRANSJENAVN, DIMNAVN, type Profil, type RadarSelskap } from '@/lib/rada
 import { MedRadar, sitér, SignalDetalj, KategoriMerke, TypeMerke, gjorRadar, milepaelTekst, navnPaa, sted, useRadarStart, MULIGHETNAVN, type RMulighet, type RSignal, type RTilstand } from './felles';
 import { dato } from '../felles';
 import { Notater } from '../../../kunder';
+import { useHusk } from '../../../../husk';
 
 export function RadarMuligheter() {
   return <MedRadar>{(r) => <Muligheter r={r} />}</MedRadar>;
@@ -26,10 +27,10 @@ export function Selskapsprofiler() {
 const RANG = { raskt: 0, venter: 1, oppfolging: 2, folg: 3 } as const;
 function Muligheter({ r }: { r: RTilstand }) {
   const start = useRadarStart('ovmuligheter');
-  const [status, setStatus] = useState<'apne' | 'vurdert' | 'avvist' | 'overfort' | 'alle'>('apne');
-  const [ansvarlig, setAnsvarlig] = useState('');
-  const [niva, setNiva] = useState('');
-  const [sektorValg, setSektorValg] = useState('');
+  const [status, setStatus] = useHusk<'apne' | 'vurdert' | 'avvist' | 'overfort' | 'alle'>('overvaking/radar/Muligheter:status', 'apne');
+  const [ansvarlig, setAnsvarlig] = useHusk('overvaking/radar/Muligheter:ansvarlig', '');
+  const [niva, setNiva] = useHusk('overvaking/radar/Muligheter:niva', '');
+  const [sektorValg, setSektorValg] = useHusk('overvaking/radar/Muligheter:sektorValg', '');
   const [antall, setAntall] = useState(20);
   const [fokus, setFokus] = useState<string | null>(null);
   useEffect(() => { if (start?.id) { setFokus(start.id); setStatus('alle'); } if (start?.sektor) setSektorValg(start.sektor); }, [start]);

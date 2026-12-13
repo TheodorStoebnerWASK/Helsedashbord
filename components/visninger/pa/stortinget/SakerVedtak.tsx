@@ -9,6 +9,7 @@ import { datoKort } from '@/lib/analyse';
 import type { Element, Votering } from '@/lib/types';
 import { useSak, useDebatterPa, dagerTil } from './felles';
 import { FolgKnapp } from '../overvaking/felles';
+import { useHusk } from '../../../husk';
 
 const SPESIELLE = new Set(['KOR', 'EOS', 'UUFK', 'FULLMAKT', 'PRES', 'VALG']);
 const STATUS = ['Til behandling', 'Varslet', 'Behandlet', 'Trukket/bortfalt'];
@@ -21,10 +22,10 @@ export function SakerVedtak() {
 
 function SakListe() {
   const { data, filtrert } = useData();
-  const [vis, setVis] = useState<'saker' | 'vedtak' | 'anmodning'>('saker');
-  const [komite, setKomite] = useState('');
-  const [type, setType] = useState('');
-  const [status, setStatus] = useState('');
+  const [vis, setVis] = useHusk<'saker' | 'vedtak' | 'anmodning'>('stortinget/SakerVedtak:vis', 'saker');
+  const [komite, setKomite] = useHusk('stortinget/SakerVedtak:komite', '');
+  const [type, setType] = useHusk('stortinget/SakerVedtak:type', '');
+  const [status, setStatus] = useHusk('stortinget/SakerVedtak:status', '');
   // Nøkkeltall på Oversikt kan sende hit med et ferdig statusfilter
   const start = usePaStart('stortinget/saker');
   useEffect(() => { if (start?.status) { setVis('saker'); setStatus(String(start.status)); } }, [start]);

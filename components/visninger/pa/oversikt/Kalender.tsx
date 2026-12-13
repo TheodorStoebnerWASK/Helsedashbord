@@ -7,6 +7,7 @@ import { useData, Stat, Segment } from '../../../felles';
 import type { Data } from '@/lib/types';
 import { depAvRss } from '../regjering/felles';
 import { fristFor, kortTittel, usePaStart, dagerTil } from './felles';
+import { useHusk } from '../../../husk';
 
 export type KalType = 'horing' | 'frist' | 'innstilling' | 'salen' | 'budsjett';
 export const KAL_NAVN: Record<KalType, string> = { horing: 'Høring', frist: 'Innspillsfrist', innstilling: 'Komitébehandling', salen: 'Debatt og votering', budsjett: 'Budsjettprosess' };
@@ -161,10 +162,10 @@ type Valg = '' | KalType;
 export function PaKalender() {
   const { data } = useData();
   const start = usePaStart('oversikt/kalender');
-  const [type, setType] = useState<Valg>('');
-  const [komite, setKomite] = useState('');
-  const [kat, setKat] = useState('');
-  const [visning, setVisning] = useState<'liste' | 'maned'>('liste');
+  const [type, setType] = useHusk<Valg>('oversikt/Kalender:type', '');
+  const [komite, setKomite] = useHusk('oversikt/Kalender:komite', '');
+  const [kat, setKat] = useHusk('oversikt/Kalender:kat', '');
+  const [visning, setVisning] = useHusk<'liste' | 'maned'>('oversikt/Kalender:visning', 'liste');
   const [passerte, setPasserte] = useState(false);
   const [antall, setAntall] = useState(40);
   const [mnd, setMnd] = useState(new Date().toISOString().slice(0, 7));

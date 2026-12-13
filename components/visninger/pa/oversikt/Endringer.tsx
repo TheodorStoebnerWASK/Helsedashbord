@@ -7,6 +7,7 @@ import { useData, Segment } from '../../../felles';
 import type { Data, Element } from '@/lib/types';
 import { depAvRss } from '../regjering/felles';
 import { utvikling, fristFor, kortTittel, usePaStart, dagerSiden } from './felles';
+import { useHusk } from '../../../husk';
 
 type Fase = 'forslag' | 'horing' | 'vedtatt';
 const FASE_NAVN: Record<Fase, string> = { forslag: 'Forslag', horing: 'Høring', vedtatt: 'Vedtatt' };
@@ -85,10 +86,10 @@ export function PaEndringer() {
   const { data, katNavn, katFarge } = useData();
   const start = usePaStart('oversikt/endringer');
   const [fase, setFase] = useState<'' | Fase>('');
-  const [periode, setPeriode] = useState<'7' | '30' | '90' | 'alle'>('30');
+  const [periode, setPeriode] = useHusk<'7' | '30' | '90' | 'alle'>('oversikt/Endringer:periode', '30');
   const [kunStore, setKunStore] = useState(true);
-  const [kat, setKat] = useState('');
-  const [sok, setSok] = useState('');
+  const [kat, setKat] = useHusk('oversikt/Endringer:kat', '');
+  const [sok, setSok] = useHusk('oversikt/Endringer:sok', '');
   const [antall, setAntall] = useState(12);
   useEffect(() => {
     if (!start) return;

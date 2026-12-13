@@ -10,6 +10,7 @@ import { useStortinget, type Bio } from '../stortinget/felles';
 import { useBudsjettposter } from '../okonomi/felles';
 import { Struktur } from '../okonomi/Regjeringer';
 import { DEPER, sokTreff, usePubliseringer, grupper, vesentlig, PubListe, Kilde, useFdb, datoKort, CsvKnapp, lastNedCsv, type Dep } from './felles';
+import { useHusk } from '../../../husk';
 
 export const slug = (navn: string) => navn.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const rolleGruppe = (p: HodPerson) => (/^statsminister$/i.test(p.rolle) ? 'Statsminister' : p.statsraad ? 'Statsråd' : p.radgiver || /rådgiver/i.test(p.rolle) ? 'Politisk rådgiver' : 'Statssekretær');
@@ -45,9 +46,9 @@ export function Ledelse() {
   const [form, setFormS] = useState<'kort' | 'tabell'>(minneVis.form);
   const setVis = (v: Vis) => { minneVis.v = v; setVisS(v); };
   const setForm = (v: 'kort' | 'tabell') => { minneVis.form = v; setFormS(v); };
-  const [sok, setSok] = useState('');
-  const [dep, setDep] = useState('');
-  const [parti, setParti] = useState('');
+  const [sok, setSok] = useHusk('regjering/Ledelse:sok', '');
+  const [dep, setDep] = useHusk('regjering/Ledelse:dep', '');
+  const [parti, setParti] = useHusk('regjering/Ledelse:parti', '');
   const p = valgt ? personer.find((x) => slug(x.navn) === valgt) : undefined;
   if (p) return <PersonProfil p={p} lukk={() => setValgt('')} />;
   const partier = [...new Set(personer.map((x) => x.parti).filter(Boolean))] as string[];

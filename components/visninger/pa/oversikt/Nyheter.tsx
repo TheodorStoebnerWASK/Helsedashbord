@@ -9,6 +9,7 @@ import { Graf } from '../../../Graf';
 import { ukeNokkel } from '@/lib/analyse';
 import type { GrafSpec } from '@/lib/graf';
 import { useNyheter, kildeFarge, type NyhetMedUrl } from '../../Nyheter';
+import { useHusk } from '../../../husk';
 
 type Periode = '7' | '30' | '90';
 type Omfang = 'norsk' | 'internasjonal' | 'ovrige' | '';
@@ -44,11 +45,11 @@ export function PaNyheter() {
   const { liste, lastet, feil } = useNyheter();
   const kilder = (data.nyhetskilder || []) as { id: string; navn: string; gruppe?: string; status?: { ok?: boolean; funnet?: number } }[];
   const [gruppe, setGruppe] = useState('');
-  const [medier, setMedier] = useState<string[]>([]);
-  const [kat, setKat] = useState('');
-  const [omfang, setOmfang] = useState<Omfang>('norsk');
-  const [periode, setPeriode] = useState<Periode>('30');
-  const [sok, setSok] = useState('');
+  const [medier, setMedier] = useHusk<string[]>('oversikt/Nyheter:medier', []);
+  const [kat, setKat] = useHusk('oversikt/Nyheter:kat', '');
+  const [omfang, setOmfang] = useHusk<Omfang>('oversikt/Nyheter:omfang', 'norsk');
+  const [periode, setPeriode] = useHusk<Periode>('oversikt/Nyheter:periode', '30');
+  const [sok, setSok] = useHusk('oversikt/Nyheter:sok', '');
   const [antall, setAntall] = useState(15);
   const [tidVis, setTidVis] = useState<'samlet' | 'grupper' | 'valgte'>('samlet');
 

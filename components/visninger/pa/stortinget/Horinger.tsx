@@ -8,14 +8,15 @@ import { datoTid } from '@/lib/analyse';
 import type { Element } from '@/lib/types';
 import { useInnspillPa, dagerTil } from './felles';
 import { FolgKnapp } from '../overvaking/felles';
+import { useHusk } from '../../../husk';
 
 const SPESIELLE = new Set(['KOR', 'EOS', 'UUFK', 'FULLMAKT', 'VALG']);
 
 export function Horinger() {
   const { data, filtrert } = useData();
   const { d: inn, feil } = useInnspillPa();
-  const [vis, setVis] = useState<'kalender' | 'gjennomfort' | 'innspill'>('kalender');
-  const [komite, setKomite] = useState('');
+  const [vis, setVis] = useHusk<'kalender' | 'gjennomfort' | 'innspill'>('stortinget/Horinger:vis', 'kalender');
+  const [komite, setKomite] = useHusk('stortinget/Horinger:komite', '');
   const na = new Date().toISOString();
   const alle = useMemo(() => filtrert.filter((e) => e.type === 'horing' && (!komite || e.komite === komite)), [filtrert, komite]);
   const tid = (e: Element) => e.tider?.find((t) => t.sted !== 'skriftlig')?.tid;

@@ -16,6 +16,7 @@ import { useHoringer, STATUS_NAVN, dagerTil } from './regjering/Horinger';
 import { byggTre, OrgKart } from './regjering/Statsforvaltning';
 import { PersonKort, rolleGruppe } from './regjering/Ledelse';
 import { useProsess, Tidslinje, prosessStatus, faserFor, MiniTidslinje } from './regjering/Utredninger';
+import { useHusk } from '../../husk';
 
 interface DepTall { leder?: string; ansatte?: number; hjemmeside?: string; logo?: string }
 interface Budsjett { aar: number; navn: string; departementer: { navn: string; utgifter: number; inntekter: number; utgifterUtenLan: number; kapitler: { nr: number; navn: string; kat: string; b: number; poster: { nr: number; navn: string; b: number }[] }[] }[] }
@@ -47,8 +48,8 @@ export function Departementer() {
   const { liste: pubs } = usePubliseringer();
   const { horinger } = useHoringer();
   const { d: sf } = useStatsforvaltning();
-  const [sok, setSok] = useState('');
-  const [sort, setSort] = useState('navn');
+  const [sok, setSok] = useHusk('Departementer:sok', '');
+  const [sort, setSort] = useHusk('Departementer:sort', 'navn');
   const ledelse = (d: Dep) => (data.hod?.personer || []).filter((p) => (p.departement || '').startsWith(d.rent));
   const for90 = new Date(Date.now() - 91 * 86400000).toISOString();
   const rader = useMemo(() => DEPER.map((d) => {
