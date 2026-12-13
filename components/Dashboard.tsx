@@ -676,7 +676,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
                 </> : sektor === 'maritim' ? <>
                   WA Maritim samler den maritime politikken og markedet på ett sted: {S().komite.toLowerCase()}, {S().ministeren} og {S().dep}, etatene, og rederiene, verftene, leverandørene, havnene og havbruks- og sjømatselskapene.
                 </> : sektor === 'pa' ? <>
-                  Følg den politiske utviklingen, finn relevante beslutningstakere og identifiser nye muligheter for rådgivning.
+                  Her avdekker vi når noe skjer i politikken, slik at vi og kundene våre kan være i forkant: fra de første signalene i utvalg, høringer og budsjettforhandlinger til vedtak, beslutningstakere og nye muligheter for rådgivning.
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}
