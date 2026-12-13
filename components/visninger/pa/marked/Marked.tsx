@@ -225,7 +225,7 @@ const UNDERNAVN: Record<string, string> = {};
 
 // ---------- Selskapsregister ----------
 interface Register {
-  totalt: number; side: number; per: number; rader: Rad[];
+  totalt: number; skjulteDatter?: number; side: number; per: number; rader: Rad[];
   valg: { sektorer: { id: string; navn: string; antall: number; under: { id: string; navn: string; antall: number }[] }[]; fylker: string[]; ansvarlige: string[]; storrelser: string[]; omsetning: string[]; relasjoner: Record<string, string> };
 }
 const SAMMENLIGN = 'wa-pa-sammenlign';
@@ -307,7 +307,7 @@ function Selskapsregister({ fast }: { fast?: { sektor?: string } }) {
           <Velger etikett="Konsern" verdi={f.konsern} sett={(v) => sett('konsern', v)} valg={[['', 'Slå sammen konsern'], ['alle', 'Vis alle selskaper i konsern']]} />
         </div>
       )}
-      <Seksjon tittel={d ? `${tall(d.totalt)} virksomheter` : 'Selskaper'} hoyre={valgte.length > 0 ? <a className="lenkeknapp" href="#pamarked/psammenlign">Sammenlign {valgte.length} valgte</a> : undefined}>
+      <Seksjon tittel={d ? `${tall(d.totalt)} virksomheter${d.skjulteDatter ? ` (${tall(d.skjulteDatter)} datterselskaper i konsern ikke vist)` : ''}` : 'Selskaper'} hoyre={valgte.length > 0 ? <a className="lenkeknapp" href="#pamarked/psammenlign">Sammenlign {valgte.length} valgte</a> : undefined}>
         {!d ? <Laster feil={feil} /> : d.rader.length === 0 ? <p className="tomt">Ingen virksomheter med dette utvalget.</p> : <>
           <div style={{ opacity: laster ? 0.6 : 1 }}><RadTabell rader={d.rader} valgt={new Set(valgte)} velg={velg} folg={folg} /></div>
           {sider > 1 && (

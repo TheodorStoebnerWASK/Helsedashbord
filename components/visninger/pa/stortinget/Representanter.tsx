@@ -59,6 +59,7 @@ function RepListe({ apne }: { apne: (id: string) => void }) {
   const [hvem, setHvem] = useState<'faste' | 'alle'>('faste');
   const [sorter, setSorter] = useState<'navn' | 'parti' | 'sp' | 'rf' | 'so' | 'inn'>('parti');
   const [valgte, setValgte] = useState<string[]>([]);
+  const [antall, setAntall] = useState(30);
 
   const fylker = useMemo(() => [...new Set(Object.values(data.personer).filter((p) => p.aktiv).map((p) => p.fylke).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'nb')), [data]);
   const komiteer = Object.entries(data.komiteNavn).filter(([id]) => !SPESIELLE.has(id)).sort((a, b) => a[1].localeCompare(b[1], 'nb'));
@@ -98,6 +99,9 @@ function RepListe({ apne }: { apne: (id: string) => void }) {
         <label className="velger"><span className="eyebrow">Valgdistrikt</span>
           <select value={fylke} onChange={(e) => setFylke(e.target.value)}><option value="">Alle</option>{fylker.map((f) => <option key={f} value={f}>{f}</option>)}</select>
         </label>
+        <details className="flere-filtre">
+          <summary>Flere filtre</summary>
+          <div className="st-filter">
         <label className="velger"><span className="eyebrow">Verv</span>
           <select value={verv} onChange={(e) => setVerv(e.target.value)}>
             <option value="">Alle</option><option value="komiteledelse">Leder eller nestleder i komité</option><option value="gruppe">Verv i partigruppen</option><option value="president">Presidentskapet</option>
@@ -111,15 +115,17 @@ function RepListe({ apne }: { apne: (id: string) => void }) {
             <option value="parti">Parti</option><option value="navn">Navn</option><option value="sp">Flest spørsmål</option><option value="rf">Flest forslag</option><option value="so">Flest saksordførerskap</option>{harDebatter && <option value="inn">Flest debattinnlegg</option>}
           </select>
         </label>
+          </div>
+        </details>
       </div>
       <div className="chips-med-etikett"><span className="eyebrow">Parti</span><Chips valg={PARTI_REKKEFOLGE.map((p) => ({ id: p, navn: partiKort(p) }))} valgt={parti} sett={setParti} farge={partiFarge} /></div>
       <DataStatus laster={!st && !feil} feil={feil} />
-      <p className="dempet liten-tekst">{rader.length} representanter. Aktiviteten gjelder {omrade.toLowerCase() === 'alle politikkområder' ? 'alle politikkområder' : omrade} i valgt periode; velg politikkområde øverst for å sammenligne innenfor et område. Kryss av for å sammenligne.</p>
+      <p className="dempet liten-tekst">{rader.length} representanter. Aktivitet: {omrade.toLowerCase()}, valgt periode. Kryss av for å sammenligne.</p>
       <div className="tabell-rull">
         <table className="pa-tabell rep-tabell">
           <thead><tr><th aria-label="Sammenlign" /><th>Representant</th><th>Valgdistrikt</th><th>Komité og verv</th><th className="tall">Spørsmål</th><th className="tall">Forslag</th><th className="tall">Saksordfører</th>{harDebatter && <th className="tall">Innlegg</th>}</tr></thead>
           <tbody>
-            {rader.map(({ id, p, b, a }) => (
+            {rader.slice(0, antall).map(({ id, p, b, a }) => (
               <tr key={id}>
                 <td><input type="checkbox" aria-label={`Sammenlign ${p.navn}`} checked={valgte.includes(id)} disabled={!valgte.includes(id) && valgte.length >= 5} onChange={(e) => setValgte(e.target.checked ? [...valgte, id] : valgte.filter((x) => x !== id))} /></td>
                 <td><button className="personlenke" onClick={() => apne(id)}><Portrett id={id} str={26} /><span>{p.navn}</span><PartiMerke parti={p.parti} />{p.vara && <span className="rolle-merke vara">Vara</span>}</button></td>
@@ -134,6 +140,7 @@ function RepListe({ apne }: { apne: (id: string) => void }) {
           </tbody>
         </table>
       </div>
+      {antall < rader.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(rader.length)}>Vis alle ({rader.length})</button>}
       {sammenlign && <Seksjon tittel="Sammenligning" hoyre={<button className="lenkeknapp" onClick={() => setValgte([])}>Fjern alle</button>}><Graf spec={sammenlign} /></Seksjon>}
       <p className="dempet liten-tekst">{FORBEHOLD} {harDebatter ? '' : 'Debattinnlegg vises når referatene er hentet ved neste daglige oppdatering.'} Verv og komitéroller er fra Stortingets biografier{st ? `, sist hentet ${datoKort(st.oppdatert)}` : ''}.</p>
     </>

@@ -137,7 +137,8 @@ export async function GET(req: NextRequest) {
     if (under) rader = rader.filter((r) => r.under[0] === under);
     if (ansvarlig) rader = rader.filter((r) => r.kunde?.some((k) => k.ansvarlig === ansvarlig));
     // Konsern: datterselskaper skjules når morselskapet er med i utvalget (med mindre man ber om alle eller søker)
-    if (!alleKonsern && !sok) { const med = new Set(rader.map((r) => r.orgnr)); rader = rader.filter((r) => !r.medlemAv || !med.has(r.medlemAv)); }
+    let skjulteDatter = 0;
+    if (!alleKonsern && !sok) { const med = new Set(rader.map((r) => r.orgnr)); const for0 = rader.length; rader = rader.filter((r) => !r.medlemAv || !med.has(r.medlemAv)); skjulteDatter = for0 - rader.length; }
     if (fylke) rader = rader.filter((r) => r.fylke === fylke);
     if (str) { const b = STR.find((x) => x[2] === str); if (b) rader = rader.filter((r) => r.ansatte != null && r.ansatte >= b[0] && r.ansatte <= b[1]); }
     if (oms) { const b = OMS.find((x) => x[2] === oms); if (b) rader = rader.filter((r) => r.omsetning != null && r.omsetning >= b[0] && r.omsetning < b[1]); }
@@ -157,7 +158,7 @@ export async function GET(req: NextRequest) {
     rader.sort(cmp[sorter] || cmp.omsetning);
     const fylker = [...new Set(U.liste.map((s) => s.fylke).filter(Boolean))].sort() as string[];
     return Response.json({
-      totalt: rader.length, side, per, rader: rader.slice((side - 1) * per, side * per),
+      totalt: rader.length, skjulteDatter, side, per, rader: rader.slice((side - 1) * per, side * per),
       valg: { sektorer: HOVEDSEKTORER.map((h) => ({ id: h.id, navn: h.navn, antall: U.liste.filter((x) => x.hoved[0] === h.id).length, under: h.under.map((u) => ({ id: u, navn: SEKTORNAVN_RADAR[u] || u, antall: U.liste.filter((x) => x.under[0] === u).length })) })), fylker, ansvarlige, storrelser: STR.map((x) => x[2]), omsetning: OMS.map((x) => x[2]), relasjoner: REL_NAVN },
     });
   }

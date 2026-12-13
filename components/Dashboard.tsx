@@ -480,10 +480,32 @@ function DashbordVelger() {
 
 // WA Public Affairs: korte forklaringer for Oversikt og Nyheter
 const INTRO_PA: Record<string, string> = {
-  kalender: 'Følg kommende politiske behandlinger, høringer og frister. Bruk kalenderen til å planlegge møter, innspill og påvirkningsarbeid.',
   temaer: 'Aktiviteten i hvert politikkområde de siste 90 dagene. Klikk på et område for saker, høringer, aktører og utvikling over tid.',
   endringer: 'Saker som kan gi store endringer, samlet per prosess fra forslag og høring til vedtak. Vurderingen er automatisk og bygger på nøkkelord.',
-  nyheter: 'Følg den politiske nyhetsdekningen i norske riksmedier, næringslivsaviser, fagmedier og regionalaviser.',
+  nyheter: '',
+  // Sammendragene forklarer seg selv
+  ssammendrag: '', rsammendrag: '', osammendrag: '', vsammendrag: '', msammendrag: '',
+  // Korte, konkrete introer
+  representanter: 'Alle stortingsrepresentantene. Klikk på et navn for profil.',
+  partier: 'Partiene på Stortinget: seter, ledelse og aktivitet.',
+  komiteer: 'Fagkomiteene. Klikk på en komité for sammensetning, saker og frister.',
+  saker: 'Alle saker til behandling og siste vedtak.',
+  regjeringen: 'Statsrådene og alt departementene publiserer.',
+  rforvaltning: 'Departementene og de underliggende virksomhetene.',
+  vvandring: 'Hvordan velgerne beveget seg mellom partiene.',
+  vprofil: 'Partivalg etter kjønn, alder, utdanning, inntekt, yrke og bakgrunn.',
+  vsaker: 'Sakene velgerne stemmer på, og partiene som eier dem.',
+  vholdning: 'Holdninger, polarisering og tillit til politiske institusjoner.',
+  vhistorikk: 'Valgresultater fra 1945 for storting, fylke og kommune.',
+  mparti: 'Partienes oppslutning over tid.',
+  mmandat: 'Mandatfordeling, flertallskalkulator og sperregrensen.',
+  mhistorisk: 'Målingshistorikken siden 2008 og målingene mot valgresultatene.',
+  mlokal: 'Kommunestyre- og fylkestingsmålinger i kart.',
+  markiv: 'Alle enkeltmålinger for storting, kommunestyre og fylkesting.',
+  kommuner: 'Kommunestyrene etter valget i 2023, ordførere og lokale målinger.',
+  fylker: 'Fylkestingene etter valget i 2023, fylkesordførere og lokale målinger.',
+  begreper: 'Begrepene i norsk økonomisk politikk, med kilder.',
+  kalender: 'Kommende behandlinger, høringer og frister.',
 };
 
 export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {

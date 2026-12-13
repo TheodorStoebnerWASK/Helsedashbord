@@ -2353,3 +2353,12 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .pa-analysepanel[open] > summary { margin-bottom: var(--space-4); }
 .pa-analysepanel .pa-medieanalyse { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: var(--space-5); }
 @media (max-width: 720px) { .pa-analysepanel .pa-medieanalyse { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stortinget › Representantene: kompakt tabell som passer bredden */
+.pa-app .rep-tabell { width: 100%; }
+.pa-app .rep-tabell th:nth-child(2), .pa-app .rep-tabell td:nth-child(2), .pa-app .rep-tabell th:nth-child(3), .pa-app .rep-tabell td:nth-child(3), .pa-app .rep-tabell th:nth-child(4), .pa-app .rep-tabell td:nth-child(4) { text-align: left; }
+.pa-app .rep-tabell td:nth-child(4) { max-width: 340px; }
+.pa-app .rep-tabell .komite-verv { display: inline; }
+.pa-app .rep-tabell .komite-verv + .komite-verv::before { content: ' · '; color: var(--text-secondary); }
+.pa-app .st-filter .flere-filtre { flex-basis: 100%; }
+.pa-app .st-filter .flere-filtre .st-filter { margin-top: var(--space-2); }

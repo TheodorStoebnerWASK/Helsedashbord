@@ -375,7 +375,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
         <Stat tall={e.mandater ?? '–'} etikett={`representanter i ${organ}`} />
       </div>
 
-      <Seksjon tittel="Hvem styrer">
+      <Seksjon tittel="Styrer nå" hoyre={<span className="dempet liten-tekst">ordfører og verv etter siste kjente endring</span>}>
         <div className="verv-rutenett">
           {ord?.navn ? <PersonKort tittel={tittelOrd} p={{ navn: ord.navn, parti: ord.parti, wiki: ord.wiki, bilde: ord.bilde }} /> : <p className="dempet">{tittelOrd} er ikke registrert.</p>}
           {ord?.vara && <PersonKort tittel={kommune || e.bystyre ? 'Varaordfører' : 'Fylkesvaraordfører'} p={{ navn: ord.vara, parti: ord.varaParti, wiki: ord.varaWiki, bilde: ord.varaBilde }} />}
@@ -425,7 +425,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
         )}
       </Seksjon>
 
-      <Seksjon tittel={`Sammensetningen av ${organ} 2023-2027`}>
+      <Seksjon tittel="Valgresultat 2023" hoyre={<span className="dempet liten-tekst">mandater ved valget, ikke senere partibytter</span>}>
         <div className="rutenett-2 sammensetning">
           <div className="sammensetning-seter">
             <Seter partier={lokal} />
@@ -471,6 +471,8 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
             </div>
             {malGraf ? <Graf spec={malGraf} hoyde={300} /> : <div className="infoboks"><p className="dempet">Bare én lokal måling siden 2019.</p></div>}
           </div>
+          <details className="pa-analysepanel">
+          <summary>Alle målinger ({malinger!.malinger.length})</summary>
           <div className="tabell-rull">
             <table className="pa-tabell tall-tabell">
               <thead><tr><th>Dato</th><th style={{ textAlign: "left" }}>Byrå</th>{malPartier.map((p) => <th key={p}>{partiKortNavn(p)}</th>)}</tr></thead>
@@ -481,6 +483,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
               </tbody>
             </table>
           </div>
+          </details>
         </Seksjon>
       )}
       {!siste && <p className="dempet liten-tekst">Poll of polls har ingen lokale målinger for {e.navn} siden valget i 2019.</p>}
@@ -494,7 +497,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
       )}
 
       {valgte?.length ? (
-        <Seksjon tittel={`De valgte representantene (${valgte.length})`} hoyre={<button className="lenkeknapp" onClick={() => setVisValgte(!visValgte)}>{visValgte ? '− Skjul' : '+ Vis alle'}</button>}>
+        <Seksjon tittel={`Valgt i 2023 (${valgte.length})`} hoyre={<button className="lenkeknapp" onClick={() => setVisValgte(!visValgte)}>{visValgte ? '− Skjul' : '+ Vis alle'}</button>}>
           {visValgte ? (
             <div className="valgte-liste">
               {[...new Set(valgte.map(([, p]) => p))].map((p) => (
@@ -505,7 +508,7 @@ function Enhetsside({ nr, e, niva, d, lukk, malinger, valgte, kommentarer, lokal
               ))}
             </div>
           ) : <p className="dempet liten-tekst">Alle som ble valgt til {organ} i 2023, gruppert etter parti.</p>}
-          <p className="dempet liten-tekst">Valgt i 2023, med forbehold om senere endringer (fritak, opprykk av vara).</p>
+          <p className="dempet liten-tekst">Fritak og opprykk av vara etter valget er ikke med.</p>
         </Seksjon>
       ) : null}
       <Kilder />

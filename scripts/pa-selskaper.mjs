@@ -158,6 +158,8 @@ const lesRegnskap = (r) => {
 let hentet = 0, feil = 0, lisensHentet = 0;
 const ut = [];
 await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
+  // Reserve: virksomheter fra de andre dashbordene uten treff på næringskoden (se «reserve» i radar-sektorer.json)
+  if (!u.length) { const r = cfg.reserve; const kode = e.naeringskode1?.kode || ''; const p = r && Object.keys(r.nace).filter((k) => kode.startsWith(k)).sort((x, y) => y.length - x.length)[0]; const ru = r?.orgnr[e.organisasjonsnummer] || (p && r.nace[p]); if (ru) u = [ru]; }
   const o = e.organisasjonsnummer;
   const før = cache.get(o);
   let regnskap = før?.regnskap, konsernRegnskap = før?.konsernRegnskap, regnskapHentet = før?.regnskapHentet;

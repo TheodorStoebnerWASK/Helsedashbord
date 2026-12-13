@@ -3,6 +3,17 @@
 // prospekt. Organisasjonsnummer er felles nøkkel mot CRM-ene, radaren og de andre dashbordene.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import sektorCfg from '@/config/pa/radar-sektorer.json';
+
+// Reserveklassifisering for virksomheter uten treff på næringskoden (se «reserve» i radar-sektorer.json)
+const CFG = sektorCfg as unknown as { hovedsektorer: { id: string; under: string[] }[]; reserve?: { orgnr: Record<string, string>; nace: Record<string, string> } };
+const HOVED_AV: Record<string, string> = Object.fromEntries(CFG.hovedsektorer.flatMap((h) => h.under.map((u) => [u, h.id])));
+function reserveUnder(s: { orgnr: string; nace?: string }): string | undefined {
+  const r = CFG.reserve; if (!r) return undefined;
+  if (r.orgnr[s.orgnr]) return r.orgnr[s.orgnr];
+  const p = Object.keys(r.nace).filter((k) => s.nace?.startsWith(k)).sort((a, b) => b.length - a.length)[0];
+  return p ? r.nace[p] : undefined;
+}
 
 export interface Aar { aar: number; valuta: string; omsetning: number | null; driftsresultat: number | null; resultat: number | null }
 export interface UniversSelskap {
@@ -38,7 +49,11 @@ export function univers() {
   const fil = join(process.cwd(), 'data/pa/marked.json');
   let d: { oppdatert?: string; selskaper: UniversSelskap[] } = { selskaper: [] };
   try { if (existsSync(fil)) d = JSON.parse(readFileSync(fil, 'utf8')); } catch { /* tomt univers */ }
-  const liste: UniversSelskap[] = d.selskaper.map((s) => ({ ...s, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune }));
+  const liste: UniversSelskap[] = d.selskaper.map((s) => {
+    const u = !s.hoved?.length ? reserveUnder(s) : undefined;
+    const kl = u && HOVED_AV[u] ? { under: [u], hoved: [HOVED_AV[u]] } : {};
+    return { ...s, ...kl, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune };
+  });
   // Samme virksomhet gjennom flere juridiske enheter: grupperes på nettdomene når enhetene er i konsern
   const domene = (h?: string) => { if (!h) return ''; const d = h.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0]; const del = d.split('.'); return del.length >= 2 ? del.slice(-2).join('.') : ''; };
   const grupper = new Map<string, UniversSelskap[]>();
