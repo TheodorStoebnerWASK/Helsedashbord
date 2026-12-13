@@ -65,6 +65,19 @@ export async function GET(req: NextRequest) {
     return Response.json({ sak, folger: (radar.folger?.[meg] || []).includes(id) });
   }
 
+  if (del === 'selskapSaker') {
+    // Alle sakene ett selskap er koblet til (dokumentert eller sannsynlig), til den felles selskapsprofilen
+    const orgnr = q.get('orgnr') || '';
+    const egne = aktuelle.filter((s) => koblinger.get(s.id)?.liste.some((k) => k.orgnr === orgnr && k.niva !== 'mulig'));
+    const ml = muligheter(egne, koblinger, radar);
+    const kl = meg ? kundeoppfolging(egne, koblinger, radar) : [];
+    const saker = byggSaker(egne, koblinger, dokumenter, radar, ml, kl, { medKunder: !!meg }).map((x) => {
+      const egen = x.selskaper.find((y) => y.orgnr === orgnr);
+      return { ...x, hendelser: x.hendelser.slice(0, 3), selskaper: egen ? [egen, ...x.selskaper.filter((y) => y !== egen).slice(0, 11)] : x.selskaper.slice(0, 12), egen: egen || null };
+    });
+    return Response.json({ saker });
+  }
+
   if (del === 'selskap') {
     const orgnr = q.get('orgnr') || '';
     const x = selskaper.find((s) => s.orgnr === orgnr);

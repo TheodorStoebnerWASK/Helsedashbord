@@ -11,9 +11,11 @@ import { PaLogo, SakKort } from '../kunder/KunderSalg';
 import { dato } from '../overvaking/felles';
 import { tilRadar, useRadar, MULIGHETNAVN, KategoriMerke as KatMerke } from '../overvaking/radar/felles';
 import type { Kategori } from '@/lib/radar/kvalitet';
+import type { Sak as RSak } from '@/lib/radar/sak';
 import { TYPENAVN, type MulighetKi, type MulighetStatus, type SignalType } from '@/lib/radar/typer';
 import type { GrafSpec } from '@/lib/graf';
 import type { Selskap } from '@/lib/types';
+import { ALLE_PERSONER, TEAMS } from '@/lib/team';
 
 const KILDE = 'Kilde: Brønnøysundregistrene (Enhetsregisteret og Regnskapsregisteret). Bearbeidet av Wergeland Apenes.';
 const kr = (n?: number | null) => (n == null ? '–' : Math.abs(n) >= 1e9 ? `${(n / 1e9).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} mrd.` : `${Math.round(n / 1e6).toLocaleString('nb-NO')} mill.`);
@@ -262,7 +264,7 @@ const UNDERNAVN: Record<string, string> = {};
 
 // ---------- Selskapsregister ----------
 interface Register {
-  totalt: number; skjulteDatter?: number; side: number; per: number; rader: Rad[];
+  totalt: number; skjulteDatter?: number; side: number; per: number; rader: Rad[]; perAnsvarlig?: Record<string, { kunde: number; prospekt: number }>;
   valg: { sektorer: { id: string; navn: string; antall: number; under: { id: string; navn: string; antall: number }[] }[]; fylker: string[]; ansvarlige: string[]; storrelser: string[]; omsetning: string[]; relasjoner: Record<string, string> };
 }
 const SAMMENLIGN = 'wa-pa-sammenlign';
@@ -343,6 +345,7 @@ function Selskapsregister({ fast }: { fast?: { sektor?: string } }) {
   };
   return (
     <div className="pa-marked pa-pitch">
+      <Teamkort per={d?.perAnsvarlig} />
       <div className="lokale-filtre"><Segment etikett="Kunderelasjon" verdi={f.relasjon} sett={(v) => sett('relasjon', v)} valg={RELASJONER} /></div>
       <div className="lokale-filtre">
         <input className="sokefelt" type="search" placeholder="Søk på navn eller org.nr." value={q} onChange={(e) => setQ(e.target.value)} aria-label="Søk i pitchlisten" />
@@ -389,8 +392,61 @@ function Selskapsregister({ fast }: { fast?: { sektor?: string } }) {
   );
 }
 
+/** Teamet som i WA Helse: ett kort per rådgiver. Klikk på fjeset for oversikten over selskapene personen følger opp. */
+function Teamkort({ per, valgt }: { per?: Record<string, { kunde: number; prospekt: number }>; valgt?: string }) {
+  return (
+    <div className="team-oversikt">{TEAMS.pa.map((p) => {
+      const n = per?.[p.id];
+      return (
+        <a key={p.id} className={`team-kort${valgt === p.id ? ' valgt' : ''}`} href={`#kunder/pteam/${p.id}`} title={`Oversikt for ${p.fullt}`}>
+          <img src={`/team/${p.id}.jpg`} alt="" width={44} height={44} />
+          <span><b>{p.navn}</b><span className="dempet liten-tekst">{n ? `${n.kunde} kunde${n.kunde === 1 ? '' : 'r'} · ${n.prospekt} prospekt${n.prospekt === 1 ? '' : 'er'}` : 'Ingen ansvar registrert'}</span></span>
+        </a>
+      );
+    })}</div>
+  );
+}
+
+/** Oversikt per rådgiver: kunder og prospekter personen er ansvarlig for, og salgsmuligheter som er tildelt personen */
+export function PaTeamOversikt() {
+  const [id] = useUnderside();
+  const p = TEAMS.pa.find((x) => x.id === id) || ALLE_PERSONER.find((x) => x.id === id);
+  const { d, feil } = useJson<Register>(p ? `/api/pa/marked?del=selskaper&ansvarlig=${encodeURIComponent(p.navn)}&relasjon=relasjon&konsern=alle&sorter=signaler&per=100` : null);
+  const { d: alle } = useJson<Register>('/api/pa/marked?del=selskaper&per=10');
+  const { r } = useRadar();
+  if (!p) return <><Teamkort per={alle?.perAnsvarlig} /><p className="tomt">Velg en rådgiver.</p></>;
+  const tildelt = r ? r.muligheter.filter((m) => m.tilstand?.ansvarlig === p.id && !['avvist', 'overfort'].includes(m.tilstand?.status || '')) : null;
+  const perSignal = new Map((r?.signaler || []).map((s) => [s.id, s]));
+  const kunder = d?.rader.filter((x) => x.kunde?.some((k) => k.ansvarlig === p.navn && k.status === 'kunde')) || [];
+  const prospekter = d?.rader.filter((x) => !kunder.includes(x)) || [];
+  return (
+    <div className="pa-marked pa-pitch">
+      <p className="tilbake"><a className="lenkeknapp" href="#kunder/pselskaper">← Pitchlisten</a></p>
+      <Teamkort per={alle?.perAnsvarlig} valgt={p.id} />
+      <h2 className="sidetittel">{p.fullt}</h2>
+      <Seksjon tittel={`Kunder (${kunder.length})`}>
+        {!d ? <Laster feil={feil} /> : kunder.length ? <Pitchtabell rader={kunder} /> : <p className="tomt">Ingen kunder med {p.navn} som ansvarlig.</p>}
+      </Seksjon>
+      <Seksjon tittel={`Prospekter og tidligere kunder (${prospekter.length})`}>
+        {!d ? <Laster feil={feil} /> : prospekter.length ? <Pitchtabell rader={prospekter} /> : <p className="tomt">Ingen prospekter med {p.navn} som ansvarlig.</p>}
+      </Seksjon>
+      <Seksjon tittel={tildelt ? `Salgsmuligheter tildelt ${p.navn} (${tildelt.length})` : 'Salgsmuligheter'}>
+        {!tildelt ? <Laster /> : tildelt.length ? (
+          <ul className="ks-kunder">{tildelt.map((m) => (
+            <li key={m.id}>
+              <a href={profilLenkePa(m.orgnr)}><PaLogo navn={m.navn} logo={r?.selskapInfo?.[m.orgnr]?.logo} /></a>
+              <span><a href={profilLenkePa(m.orgnr)}><b>{m.navn}</b></a> <span className="dempet liten-tekst">{MULIGHETNAVN[m.tilstand?.status || 'ny']}</span><br />
+                <button className="lenkeknapp" onClick={() => tilRadar('ovmuligheter', { id: m.id })}>{perSignal.get(m.signal)?.tittel || 'Åpne salgsmuligheten'}</button></span>
+            </li>
+          ))}</ul>
+        ) : <p className="tomt">Ingen åpne salgsmuligheter er tildelt {p.navn}.</p>}
+      </Seksjon>
+    </div>
+  );
+}
+
 /** Kompakt tabell: logo og navn, sektor, omsetning og vekst, ansatte, politiske signaler, kunderelasjon og ansvarlig */
-function Pitchtabell({ rader, valgt, velg, folg }: { rader: Rad[]; valgt: Set<string>; velg: (orgnr: string) => void; folg: ReturnType<typeof useFolgSelskap> }) {
+function Pitchtabell({ rader, valgt, velg, folg }: { rader: Rad[]; valgt?: Set<string>; velg?: (orgnr: string) => void; folg?: ReturnType<typeof useFolgSelskap> }) {
   return (
     <div className="pitch-rull">
       <table className="tabell pa-pitch-tabell">
@@ -408,10 +464,10 @@ function Pitchtabell({ rader, valgt, velg, folg }: { rader: Rad[]; valgt: Set<st
                 <td className="tall-k">{r.signaler ? <b>{r.signaler}</b> : <span className="dempet">–</span>}</td>
                 <td><Relasjon r={r} /></td>
                 <td className="liten-tekst">{ansv}</td>
-                <td onClick={(e) => e.stopPropagation()}><span className="pa-pitch-valg">
+                <td onClick={(e) => e.stopPropagation()}>{velg && folg && valgt && <span className="pa-pitch-valg">
                   <label className="liten-tekst" title="Sammenlign (inntil 6)"><input type="checkbox" checked={valgt.has(r.orgnr)} onChange={() => velg(r.orgnr)} aria-label={`Sammenlign ${r.navn}`} /></label>
                   {folg.fulgt.has(r.navn.toLowerCase()) ? <span className="dempet liten-tekst">Følger</span> : <button className="lenkeknapp liten-tekst" onClick={() => folg.sett(r)} title="Opprett et personlig overvåkingssøk på selskapsnavnet">Følg</button>}
-                </span></td>
+                </span>}</td>
               </tr>
             );
           })}
@@ -506,14 +562,14 @@ export function PaSelskapsprofil() {
           <p className="dempet">{[s.hovedNavn.join(', '), s.kommune, `org.nr. ${s.orgnr}`].filter(Boolean).join(' · ')} <Relasjon r={d.rad} /></p>
         </div>
       </div>
-      <div className="lokale-filtre"><Segment verdi={fane} sett={setFane} valg={FANER.map(([id, navn]) => ({ id, navn: id === 'saker' && d.signaler.length ? `${navn} (${d.signaler.length})` : navn }))} /></div>
+      <div className="lokale-filtre"><Segment verdi={fane} sett={setFane} valg={FANER.map(([id, navn]) => ({ id, navn }))} /></div>
 
       {fane === 'oversikt' && <>
         <div className="stats kompakt">
           <Stat tall={kr(s.omsetning)} etikett={`omsetning${s.aar ? ` ${s.aar}` : ''}`} />
           <Stat tall={kr(s.driftsresultat)} etikett="driftsresultat" />
           <Stat tall={tall(s.ansatte)} etikett="ansatte" />
-          <Stat tall={d.signaler.filter((x) => !x.hist).length} etikett="koblede signaler" hint="dokumenterte og sannsynlige" />
+          <Stat tall={d.signaler.filter((x) => !x.hist).length} etikett="koblede signaler" hint="dokumenterte og sannsynlige" onClick={() => setFane('saker')} />
         </div>
         <Seksjon tittel="Om virksomheten">
           <dl className="fakta">
@@ -555,14 +611,15 @@ export function PaSelskapsprofil() {
   );
 }
 
-/** Politiske saker fra den felles saksmodellen; før radaren er lastet vises signallisten fra registeret */
+/** Politiske saker fra den felles saksmodellen: alle sakene selskapet er koblet til, hentet for akkurat dette selskapet */
 function ProfilSaker({ orgnr, reserve }: { orgnr: string; reserve: ProfilData['signaler'] }) {
-  const { r } = useRadar();
-  const saker = r?.saker.filter((x) => x.selskaper.some((y) => y.orgnr === orgnr && y.status !== 'uavklart')) || null;
+  const { d, feil } = useJson<{ saker: (RSak & { egen: RSak['selskaper'][number] | null })[] }>(`/api/pa/radar?del=selskapSaker&orgnr=${orgnr}`);
   return (
-    <Seksjon tittel="Politiske saker">
-      {saker ? (saker.length ? <ul className="ks-saker">{saker.slice(0, 20).map((x) => <SakKort key={x.id} s={x} />)}</ul> : <p className="tomt">Ingen aktuelle saker koblet til selskapet med god nok begrunnelse.</p>)
-        : <SignalListe liste={reserve} tom="Ingen aktuelle saker koblet til selskapet." />}
+    <Seksjon tittel={d ? `Politiske saker (${d.saker.length})` : 'Politiske saker'}>
+      {d ? (d.saker.length ? <ul className="ks-saker">{d.saker.map((x) => (
+        <SakKort key={x.id} s={x} merknad={x.egen ? `${x.egen.status === 'bekreftet' ? 'Bekreftet' : x.egen.status === 'sannsynlig' ? 'Sannsynlig' : 'Uavklart'} kobling: ${x.egen.grunn}` : undefined} />
+      ))}</ul> : <p className="tomt">Ingen aktuelle saker koblet til selskapet.</p>)
+        : feil ? <SignalListe liste={reserve} tom="Ingen aktuelle saker koblet til selskapet." /> : <Laster />}
     </Seksjon>
   );
 }

@@ -52,7 +52,7 @@ function Frist({ s }: { s: RSak }) {
 }
 
 /** Kompakt sakskort: type og fase, redaksjonell tittel, én vurdering og logoene til de berørte virksomhetene */
-export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg }: { s: RSak; side?: string; visBehov?: boolean; bareSalg?: boolean }) {
+export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad }: { s: RSak; side?: string; visBehov?: boolean; bareSalg?: boolean; merknad?: string }) {
   const selskaper = bareSalg ? s.selskaper.filter((x) => !x.kunde && x.status !== 'uavklart') : s.selskaper.filter((x) => x.status !== 'uavklart');
   return (
     <li className={`ks-sak ks-fase-${s.fase}`} onClick={() => tilSak(s.id, side)}>
@@ -67,6 +67,7 @@ export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg }: { s: RSa
       <h3 className="ks-sak-tittel"><button className="lenkeknapp" onClick={(e) => { e.stopPropagation(); tilSak(s.id, side); }}>{s.tittel}</button></h3>
       <p className="ks-sak-tekst">{s.vurdering}</p>
       {visBehov && <p className="ks-sak-tekst"><b>Rådgivningsbehov:</b> {behovFor(s)}</p>}
+      {merknad && <p className="ks-sak-tekst dempet liten-tekst">{merknad}</p>}
       <LogoRad selskaper={selskaper} antall={bareSalg ? selskaper.length : Math.max(selskaper.length, s.antallSelskaper - s.selskaper.filter((x) => x.status === 'uavklart').length)} />
     </li>
   );

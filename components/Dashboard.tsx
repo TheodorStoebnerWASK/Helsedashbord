@@ -70,7 +70,7 @@ import { SakerJegFolger } from './visninger/pa/overvaking/Saker';
 import { LagredeSok } from './visninger/pa/overvaking/LagredeSok';
 import { FellesOvervaking } from './visninger/pa/overvaking/FellesOvervaking';
 import { ProfilMeny } from './visninger/pa/overvaking/felles';
-import { PaMarkedsoversikt, PaSelskaper, PaSammenlign, PaSelskapsprofil } from './visninger/pa/marked/Marked';
+import { PaMarkedsoversikt, PaSelskaper, PaSammenlign, PaSelskapsprofil, PaTeamOversikt } from './visninger/pa/marked/Marked';
 import { Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
 import { RadarRapporter, RadarVarsling, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
 import { PaKalender } from './visninger/pa/oversikt/Kalender';
@@ -202,6 +202,7 @@ const FANER_PA = [
     { id: 'pprofil', navn: 'Selskapsprofil', skjult: true, fane: 'pselskaper' },
     { id: 'psammenlign', navn: 'Sammenlign', skjult: true, fane: 'pselskaper' },
     { id: 'pmarked', navn: 'Markedsoversikt', skjult: true, fane: 'pselskaper' },
+    { id: 'pteam', navn: 'Rådgiveroversikt', skjult: true, fane: 'pselskaper' },
     { id: 'ovselskaper', navn: 'Eksponeringsprofiler', skjult: true, fane: 'ovkunder' },
     { id: 'ovrapporter', navn: 'Rapporter og varsling', skjult: true, fane: 'ovsammendrag', deler: [{ id: 'ovrapporter', navn: 'Ukesrapport' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
   ] },
@@ -811,6 +812,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('pselskaper') && <PaSelskaper />}
           {vis('psammenlign') && <PaSammenlign />}
           {vis('pprofil') && <PaSelskapsprofil />}
+          {vis('pteam') && <PaTeamOversikt />}
           {vis('ovmin') && <MinOvervaking />}
           {vis('ovsaker') && <SakerJegFolger />}
           {vis('ovsok') && <LagredeSok />}

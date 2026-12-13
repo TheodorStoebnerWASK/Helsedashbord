@@ -209,6 +209,8 @@ export async function GET(req: NextRequest) {
     const fylker = [...new Set(U.liste.map((s) => s.fylke).filter(Boolean))].sort() as string[];
     return Response.json({
       totalt: rader.length, skjulteDatter, side, per, rader: rader.slice((side - 1) * per, side * per),
+      // Kunder og prospekter per rådgiver (teamkortene øverst i Pitchlisten), på tvers av alle kunderegistrene
+      perAnsvarlig: (() => { const m: Record<string, { kunde: number; prospekt: number }> = {}; for (const l of g.kunde.values()) { const sett = new Set<string>(); for (const k of l) { const id = finnTeam(k.ansvarlig || '')?.id; if (!id || sett.has(id + k.status)) continue; sett.add(id + k.status); m[id] ||= { kunde: 0, prospekt: 0 }; if (k.status === 'kunde') m[id].kunde++; else if (k.status === 'prospekt') m[id].prospekt++; } } return m; })(),
       valg: { sektorer: HOVEDSEKTORER.map((h) => ({ id: h.id, navn: h.navn, antall: U.liste.filter((x) => x.hoved[0] === h.id).length, under: h.under.map((u) => ({ id: u, navn: SEKTORNAVN_RADAR[u] || u, antall: U.liste.filter((x) => x.under[0] === u).length })) })), fylker, ansvarlige, storrelser: STR.map((x) => x[2]), omsetning: OMS.map((x) => x[2]), relasjoner: REL_NAVN },
     });
   }
