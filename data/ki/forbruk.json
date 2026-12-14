@@ -1,6 +1,44 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-14T09:30:56.240Z-automatisk",
+   "tid": "2026-12-14T09:30:56.240Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0,
+   "kall": [
+    {
+     "tid": "2026-12-14T09:31:00.727Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0,
+     "inn": 0,
+     "ut": 0,
+     "anslag": 0.00516675,
+     "dokumenter": [
+      "bf-154-2026",
+      "bf-156-2026",
+      "bf-157-2026",
+      "bf-163-2026",
+      "bf-131-2026"
+     ],
+     "formaal": "løpende",
+     "feil": "400 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add th",
+     "pott": "lopende"
+    }
+   ],
+   "analyserteDokumenter": 0,
+   "funn": 0,
+   "ingenFunn": 0,
+   "gjenbrukt": 0,
+   "iKo": 111,
+   "hoppetOver": 0,
+   "feil": [
+    "400 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add th"
+   ],
+   "stoppet": "feil fra API-et (ingen nye forsøk)"
+  },
+  {
    "id": "2026-12-14T09:04:37.902Z-automatisk",
    "tid": "2026-12-14T09:04:37.902Z",
    "plattform": "felles",
