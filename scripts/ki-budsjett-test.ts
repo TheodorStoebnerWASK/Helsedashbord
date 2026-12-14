@@ -23,7 +23,7 @@ const svar = (inn: number, ut: number, model = 'claude-haiku-5-5') => async () =
   sjekk('grense per kjøring: kallet hoppes over før det gjøres', r2 === null && !kalt && k2.logg.hoppetOver === 1);
 
   // 3) Månedsgrense og pott
-  const k3 = new KiKjoring({ lopende: 10.999, viktig: 0, manuell: 0 }, 'felles', 'test', 'lopende');
+  const k3 = new KiKjoring({ lopende: 13.999, viktig: 0, manuell: 0 }, 'felles', 'test', 'lopende');
   kalt = false;
   const r3 = await k3.kall({ modell: 'claude-haiku-5-5', maxTokens: 9000, innTekst: 'x'.repeat(20000), dokumenter: [], formaal: 't' }, async () => { kalt = true; return { model: 'claude-haiku-5-5', svar: 1 }; });
   sjekk('potten for løpende analyse er brukt opp: ingen kall', r3 === null && !kalt);

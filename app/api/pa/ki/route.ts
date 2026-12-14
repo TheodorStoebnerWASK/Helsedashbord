@@ -47,6 +47,8 @@ export async function GET(req: NextRequest) {
     analyserteDokumenter: denne.reduce((n, k) => n + k.analyserteDokumenter, 0),
     funn: iMnd.filter((a) => !a.ingenFunn).length, ingenFunn: iMnd.filter((a) => a.ingenFunn).length,
     perPlattform: { pa: iMnd.filter((a) => a.plattform === 'pa').length, helse: iMnd.filter((a) => a.plattform === 'helse').length },
+    // Kostnad per dashbord: hver analyse bærer sin andel av kallet den ble gjort i
+    kostnadPerPlattform: { pa: Math.round(iMnd.filter((a) => a.plattform === 'pa').reduce((n, a) => n + (a.kostnad || 0), 0) * 1e4) / 1e4, helse: Math.round(iMnd.filter((a) => a.plattform === 'helse').reduce((n, a) => n + (a.kostnad || 0), 0) * 1e4) / 1e4 },
     totaltAnalysert: alle.length, ko: ko?.antall ?? 0,
     vurderinger: { relevant, irrelevant, usikker, andel: relevant + irrelevant ? Math.round((relevant / (relevant + irrelevant)) * 100) : null },
     siste: siste ? { tid: siste.tid, jobb: siste.jobb, kostnad: siste.kostnad, feil: siste.feil, stoppet: siste.stoppet } : null,

@@ -7,7 +7,7 @@ import { gjorRadar } from './felles';
 interface Svar {
   maaned: string; grenser: { maaned: number; kjoring: number }; potter: { id: string; navn: string; grense: number; brukt: number }[]; brukt: number; igjen: number;
   kjoringer: { tid: string; jobb: string; pott: string; kostnad: number; kall: number; dokumenter: number; funn: number; ingenFunn: number; gjenbrukt: number; hoppetOver: number; iKo: number; feil: string[]; stoppet?: string }[];
-  analyserteDokumenter: number; funn: number; ingenFunn: number; perPlattform: { pa: number; helse: number }; totaltAnalysert: number; ko: number;
+  analyserteDokumenter: number; funn: number; ingenFunn: number; perPlattform: { pa: number; helse: number }; kostnadPerPlattform?: { pa: number; helse: number }; totaltAnalysert: number; ko: number;
   feilede: { tid: string; feil: string }[]; automatisk: string | null; nokkel: boolean;
   tilbakemeldinger: { arter: Record<string, number>; siste: { tid: string; art: string; notat?: string }[] };
   kildedekning: { navn: string; fulltekst: string; dokumenter: number | null; feilet: number; sistOk: string | null; merknad?: string }[];
@@ -40,7 +40,7 @@ export function KiForbruk() {
       <Seksjon tittel="Budsjettdisponering">
         <table className="tabell kompakt"><thead><tr><th>Pott</th><th>Brukt</th><th>Grense</th></tr></thead>
           <tbody>{d.potter.map((p) => <tr key={p.id}><td>{p.navn}</td><td>{usd(p.brukt)}</td><td>{usd(p.grense)}</td></tr>)}</tbody></table>
-        <p className="dempet liten-tekst">Fordelingen er justerbar innenfor månedsgrensen og er ikke et krav om å bruke hele budsjettet. Forrige måned: {usd(d.forrigeMaaned)}. Analyser denne måneden: {d.perPlattform.pa} WA Public Affairs, {d.perPlattform.helse} WA Helse.</p>
+        <p className="dempet liten-tekst">Fordelingen er justerbar innenfor månedsgrensen og er ikke et krav om å bruke hele budsjettet. Forrige måned: {usd(d.forrigeMaaned)}. Analyser denne måneden: {d.perPlattform.pa} WA Public Affairs{d.kostnadPerPlattform ? ` (${usd(d.kostnadPerPlattform.pa)})` : ''}, {d.perPlattform.helse} WA Helse{d.kostnadPerPlattform ? ` (${usd(d.kostnadPerPlattform.helse)})` : ''}.</p>
       </Seksjon>
       <Seksjon tittel="Siste kjøringer">
         {d.siste?.feil?.length ? <p className="advarsel liten-tekst">Siste kjøring ({tid(d.siste.tid)}) stoppet: {d.siste.feil[0]}</p> : null}

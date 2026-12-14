@@ -8,6 +8,8 @@ import paTjenester from '@/config/pa/tjenester.json';
 import accessModell from '@/config/ki/access-modell.json';
 /** Tjenestekatalogen for WA Public Affairs. Modellen kan bare velge herfra. */
 export const PA_TJENESTER: string[] = paTjenester.tjenester;
+/** Kort Access-instruks (P3) som bare sendes med når bunken inneholder saker fra WA Helse */
+const ACCESS_INSTRUKS: string = (accessModell as { instruks: string }).instruks;
 const HELSE_TJENESTER: string[] = Object.values(accessModell.tjenester as Record<string, { liste: string[] }>).flatMap((t) => t.liste);
 
 export const MODELL_BILLIG = process.env.KI_MODELL_BILLIG || 'claude-haiku-5-5';
@@ -51,10 +53,13 @@ Prinsipper:
   kobling «sannsynlig»: virksomhetens dokumenterte produkter, tjenester eller forretningsmodell tilsier at den berøres.
   Rene bransjetreff tas ikke med.
 - Se etter både risiko og muligheter: markedsadgang og konkurranse, forretningsmodell, tilgang til data og infrastruktur, skatter og avgifter, konsesjoner, tilskudd, refusjon og finansiering, anskaffelser, produktkrav, private og ideelle aktørers vilkår, distribusjon og markedsføring, kostnader, rapportering, nye markeder.
+- Helse: anta ikke et rådgivningsbehov bare fordi et legemiddel er i fase 3. Vurder norsk markedsrelevans, tidspunkt og om WA faktisk kan bidra. Forklar hvorfor utviklingen gir en inngang til selskapet, ikke bare at noe er godkjent eller avslått.
 - Helse: beslutninger i Nye metoder og DMP er kjernen i tilgangsløpet, ikke enkeltsaker. Bruk endringstype «vedtak» for dem.
 - Helse: skill mellom godkjenning (EMA/DMP), metodevurdering, beslutning i Beslutningsforum og faktisk markedstilgang og finansiering. Et avslag er ikke automatisk en salgsmulighet: vurder om leverandøren har videre prosesser (ny pris, revurdering, begrenset indikasjon) og et plausibelt behov for bistand.
 - Offentlige myndigheter, departementer, direktorater og offentlige sykehus er aktører og kilder, ikke salgsmuligheter.
 - salgsmulighet=true når en reell endring (også en tidlig intensjon eller en varslet høring) kan ramme identifiserte kandidater på en måte du kan forklare, og det er handlingsrom for rådgivning. At omfanget per selskap er uavklart, eller at bare ingressen er lest, er ikke grunn til false: skriv det i usikkerheten og sett sikkerhet lav eller middels. false når koblingen ikke kan forklares, endringen ikke er reell eller handlingsrommet er borte.
+- Virksomheter utenfor kandidatlisten som åpenbart er berørt, kan foreslås i foreslatteSelskaper (navn og kort begrunnelse). Bare virksomheter du kjenner med sikkerhet; aldri organisasjonsnummer. Rådgiverne kontrollerer før de legges i pitchlisten.
+- Vurder om de berørte har ulike eller motstridende interesser (for eksempel markedsregulator og uavhengige aktører), og si det i konsekvensene.
 - Ta med alle kandidater du kan begrunne, ikke bare de største. En liten virksomhet med forretningsmodellen bygget på ordningen (for eksempel refinansiering eller rentesammenligning basert på gjeldsdata) er ofte den viktigste.
 - Ikke finn på intensjoner, koblinger, frister, beløp, sitater, aktører eller vedtak. Står det ikke i kilden, skriv «ikke oppgitt». Skill fakta, vurdering og det som er uavklart.
 - Har du bare tittel og ingress (grunnlag «ingress»), si det i usikkerheten.
@@ -93,7 +98,7 @@ export interface KiAnalyse {
   sak: string; plattform: 'pa' | 'helse'; signaler: string[]; dokumenter: { id: string; versjon?: string; hash?: string }[]; grunnlag: SakGrunnlag['grunnlag'];
   modell: string; dato: string; kostnad?: number; dyp?: boolean;
   ingenFunn: boolean; ingenFunnGrunn?: string;
-  overskrift: string; hvaSkjer: string; konsekvenser: string; behov: string; hvorforNaa?: string; tjenester?: string[]; vindu?: Vindu; endringstype?: string; tidspunkt: string; status: Status; aktor: string; salgsmulighet?: boolean;
+  overskrift: string; hvaSkjer: string; konsekvenser: string; behov: string; hvorforNaa?: string; tjenester?: string[]; foreslatteSelskaper?: { navn: string; hvorfor: string }[]; vindu?: Vindu; endringstype?: string; tidspunkt: string; status: Status; aktor: string; salgsmulighet?: boolean;
   selskaper: { orgnr: string; navn: string; hvorfor: string; art: 'risiko' | 'mulighet'; kobling?: 'dokumentert' | 'sannsynlig' }[]; avviste: string[]; berorteTyper: string[];
   prioritet: Niva; prioritetGrunn: string; betydning: Niva; hast: Niva; sikkerhet: Niva;
   kilde: { utdrag: string; sitat: string; dok?: string; side?: number; kapittel?: string; avsnitt?: number };
@@ -107,7 +112,7 @@ async function skjema() {
   const en = z.object({
     sak: z.string(), ingenFunn: z.boolean(), ingenFunnGrunn: z.string(),
     overskrift: z.string(), hvaSkjer: z.string(), konsekvenser: z.string(), behov: z.string(), hvorforNaa: z.string(), tidspunkt: z.string(), salgsmulighet: z.boolean(),
-    tjenester: z.array(z.string()), vindu: z.enum(['tidlig mulighet', 'aktuell mulighet', 'etter beslutning']), endringstype: z.enum(ENDRINGSTYPER),
+    tjenester: z.array(z.string()), foreslatteSelskaper: z.array(z.object({ navn: z.string(), hvorfor: z.string() })), vindu: z.enum(['tidlig mulighet', 'aktuell mulighet', 'etter beslutning']), endringstype: z.enum(ENDRINGSTYPER),
     status: z.enum(['tidlig signal', 'anbefaling', 'høring', 'formelt forslag', 'vedtatt endring']),
     aktor: z.enum(['regjeringen', 'departement eller direktorat', 'utvalg eller fagmiljø', 'stortingsflertall', 'opposisjon', 'høringsinstans', 'Beslutningsforum', 'EU/EØS', 'annen']),
     selskaper: z.array(z.object({ orgnr: z.string(), hvorfor: z.string(), kobling: z.enum(['dokumentert', 'sannsynlig']), art: z.enum(['risiko', 'mulighet']) })),
@@ -137,7 +142,8 @@ export function sakTekst(g: SakGrunnlag) {
  * Kaster BudsjettStopp ved API-feil (kjøringen skal avsluttes). Returnerer [] når budsjettet ikke strekker til.
  */
 export async function analyserBunke(kj: KiKjoring, bunke: SakGrunnlag[], { modell = MODELL_BILLIG, maxTokens = 9000, pott, formaal = 'løpende', ekstra = '' }: { modell?: string; maxTokens?: number; pott?: 'lopende' | 'viktig' | 'manuell'; formaal?: string; ekstra?: string } = {}): Promise<KiAnalyse[]> {
-  const brukerTekst = `Dagens dato: ${new Date().toISOString().slice(0, 10)}.\n${ekstra}Analyser hver sak for seg. Én oppføring per sak, med samme sak-ID.\n${bunke.map(sakTekst).join('\n')}`;
+  const access = bunke.some((g) => g.plattform === 'helse') ? `Access-modellen (WA Helse):\n${ACCESS_INSTRUKS}\n` : '';
+  const brukerTekst = `Dagens dato: ${new Date().toISOString().slice(0, 10)}.\n${access}${ekstra}Analyser hver sak for seg. Én oppføring per sak, med samme sak-ID.\n${bunke.map(sakTekst).join('\n')}`;
   const svar = await kj.kall({ modell, maxTokens, innTekst: PRINSIPPER + brukerTekst + '#'.repeat(2500), dokumenter: bunke.flatMap((g) => g.dokumenter.map((d) => d.id)), formaal, pott }, async () => {
     const klient = await kiKlient();
     const { betaZodOutputFormat } = await import('@anthropic-ai/sdk/helpers/beta/zod');
@@ -169,6 +175,8 @@ export async function analyserBunke(kj: KiKjoring, bunke: SakGrunnlag[], { model
       overskrift: ord(r.overskrift) <= 12 ? kutt(r.overskrift, 110) : '',
       hvaSkjer: kutt(r.hvaSkjer, 360), konsekvenser: kutt(r.konsekvenser, 500), behov: kutt(r.behov, 400), hvorforNaa: kutt(r.hvorforNaa, 240), tidspunkt: kutt(r.tidspunkt, 200),
       tjenester: [...new Set(r.tjenester.map((t) => t.trim()))].filter((t) => katalog.has(t)).slice(0, 3), vindu: r.vindu, endringstype: r.endringstype,
+      // Forslag utenfor registeret: bare navn og begrunnelse, og aldri et selskap som allerede er kandidat
+      foreslatteSelskaper: ingen ? [] : r.foreslatteSelskaper.filter((x) => x.navn.trim().length > 1 && x.hvorfor.trim().length > 15 && !g.kandidater.some((k) => k.navn.toLowerCase().startsWith(x.navn.toLowerCase().split(' ')[0]))).slice(0, 5).map((x) => ({ navn: kutt(x.navn, 80), hvorfor: kutt(x.hvorfor, 240) })),
       salgsmulighet: !ingen && r.salgsmulighet && sel.length > 0 && r.behov.trim().length > 20 && r.endringstype !== 'forslag fra opposisjonen' && r.endringstype !== 'høringsinnspill',
       status: r.status, aktor: r.aktor, selskaper: ingen ? [] : sel, avviste: g.kandidater.filter((k) => !sel.some((s) => s.orgnr === k.orgnr)).map((k) => k.orgnr), berorteTyper: r.berorteTyper.slice(0, 6).map((t) => kutt(t, 80)),
       prioritet: ingen ? 'lav' : r.prioritet, prioritetGrunn: kutt(r.prioritetGrunn, 240), betydning: r.betydning, hast: r.hast, sikkerhet: r.sikkerhet,

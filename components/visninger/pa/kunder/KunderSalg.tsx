@@ -51,7 +51,7 @@ export function LogoRad({ selskaper, antall, max = 6, flere }: { selskaper: { or
           {x.kunde && <i className="ks-kunde-prikk" aria-label="kunde" />}
         </li>
       ))}
-      {n > max && <li className="ks-flere">{flere ? <button className="lenkeknapp" onClick={(e) => { e.stopPropagation(); flere(); }}>+ {n - max} flere</button> : <span>+ {n - max} flere</span>}</li>}
+      {n > max && <li className="ks-flere">{flere ? <button className="lenkeknapp" onClick={(e) => { e.stopPropagation(); flere(); }}>+ {n - max} selskaper</button> : <span>+ {n - max} selskaper</span>}</li>}
     </ul>
   );
 }
@@ -148,6 +148,7 @@ function KiBoks({ s }: { s: RSak }) {
         <ul className="ks-ki-niva"><li>Betydning: <b>{NIVA[k.betydning]}</b></li><li>Hast: <b>{NIVA[k.hast]}</b></li><li>Sikkerhet: <b>{NIVA[k.sikkerhet]}</b></li></ul>
         {k.tidspunkt && <p className="liten-tekst"><b>Følg opp:</b> {k.tidspunkt}</p>}
         {k.berorteTyper.length > 0 && <p className="liten-tekst"><b>Berørte typer virksomheter:</b> {k.berorteTyper.join(', ')}</p>}
+        {!!k.foreslatteSelskaper?.length && <p className="liten-tekst"><b>Forslag til virksomheter utenfor registeret</b> (må kontrolleres før de legges i pitchlisten): {k.foreslatteSelskaper.map((x) => `${x.navn} (${x.hvorfor})`).join('; ')}</p>}
         <details className="ks-detaljer">
           <summary>Grunnlag og usikkerhet</summary>
           <dl className="ki-dl">
@@ -165,8 +166,8 @@ function KiBoks({ s }: { s: RSak }) {
 /** Tilbakemeldingsvalg: [nøkkel, lagret status, utdyping, tekst]. Lagres uten KI-kall. */
 const VALG = [
   ['relevant', 'relevant', '', 'Relevant'], ['irrelevant', 'irrelevant', '', 'Ikke relevant'],
-  ['feilkobling', 'usikker', 'feilkobling', 'Feil selskapskobling'], ['feilvurdering', 'usikker', 'feilvurdering', 'Feil politisk vurdering'],
-  ['kjent', 'relevant', 'kjent', 'Allerede kjent'], ['godt', 'relevant', 'godt', 'Særlig godt funn'],
+  ['feilkobling', 'usikker', 'feilkobling', 'Feil selskapskobling'], ['feilvurdering', 'usikker', 'feilvurdering', 'Feil politisk status'],
+  ['kjent', 'relevant', 'kjent', 'Allerede kjent'], ['godt', 'relevant', 'godt', 'God salgsmulighet'],
 ] as const;
 
 /** Tilbakemelding, korrigeringer og casebank. Ingen KI-kall. */

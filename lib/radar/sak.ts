@@ -88,7 +88,7 @@ export interface Sak {
 }
 export interface SakKi {
   status: KiAnalyse['status']; aktor: string; prioritetGrunn: string; betydning: KiAnalyse['betydning']; hast: KiAnalyse['hast']; sikkerhet: KiAnalyse['sikkerhet'];
-  tidspunkt: string; hvorforNaa?: string; salgsmulighet?: boolean; tjenester?: string[]; vindu?: KiAnalyse['vindu']; endringstype?: string; usikkerhet: KiAnalyse['usikkerhet']; kilde: KiAnalyse['kilde']; grunnlag: KiAnalyse['grunnlag']; berorteTyper: string[];
+  tidspunkt: string; hvorforNaa?: string; salgsmulighet?: boolean; tjenester?: string[]; foreslatteSelskaper?: KiAnalyse['foreslatteSelskaper']; vindu?: KiAnalyse['vindu']; endringstype?: string; usikkerhet: KiAnalyse['usikkerhet']; kilde: KiAnalyse['kilde']; grunnlag: KiAnalyse['grunnlag']; berorteTyper: string[];
   modell: string; dato: string; dyp?: boolean; utdatert: boolean; ingenFunn: boolean; ingenFunnGrunn?: string; varsle: boolean;
 }
 
@@ -97,7 +97,7 @@ export interface SakKi {
 function brukKi(sak: Sak, dokIder: string[]) {
   const a = analyseForSak(sak.ider, dokIder);
   if (!a) return;
-  sak.ki = { status: a.status, aktor: a.aktor, prioritetGrunn: a.prioritetGrunn, betydning: a.betydning, hast: a.hast, sikkerhet: a.sikkerhet, tidspunkt: a.tidspunkt, hvorforNaa: a.hvorforNaa, salgsmulighet: a.salgsmulighet, tjenester: a.tjenester, vindu: a.vindu, endringstype: a.endringstype, usikkerhet: a.usikkerhet, kilde: a.kilde,
+  sak.ki = { status: a.status, aktor: a.aktor, prioritetGrunn: a.prioritetGrunn, betydning: a.betydning, hast: a.hast, sikkerhet: a.sikkerhet, tidspunkt: a.tidspunkt, hvorforNaa: a.hvorforNaa, salgsmulighet: a.salgsmulighet, tjenester: a.tjenester, foreslatteSelskaper: a.foreslatteSelskaper, vindu: a.vindu, endringstype: a.endringstype, usikkerhet: a.usikkerhet, kilde: a.kilde,
     grunnlag: a.grunnlag, berorteTyper: a.berorteTyper, modell: a.modell, dato: a.dato, dyp: a.dyp, utdatert: a.utdatert, ingenFunn: a.ingenFunn, ingenFunnGrunn: a.ingenFunnGrunn, varsle: a.varsle && !a.utdatert };
   sak.analyse = 'ki';
   if (a.ingenFunn) {
