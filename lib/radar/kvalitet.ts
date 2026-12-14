@@ -231,6 +231,9 @@ export function artFor(s: Signal, d?: DokInfo): Art {
   if (dt === 'Representantforslag') return 'Representantforslag';
   // Journalposter i eInnsyn: et utkast til høringsnotat er et tidlig, konkret varsel; et høringsbrev er selve høringen
   if (dt === 'Journalpost') {
+    // Svar på skriftlige spørsmål og søknader i enkeltsaker er ikke politiske intensjoner
+    if (/svar (?:på )?spørsmål|spørsmål nr\.? ?\d+|skriftlig (?:spørsmål|besvarelse)/iu.test(d?.tittel || '')) return 'Svar fra statsråd';
+    if (/søknad om (?:samtykke|tillatelse|konsesjon|dispensasjon|godkjenning)/iu.test(d?.tittel || '')) return 'Gjennomføring';
     if (/utkast til (?:høringsnotat|lovforslag|forskrift|proposisjon)|departementsforeleggelse|foreleggelse/iu.test(d?.tittel || '')) return 'Utkast til høring';
     if (/^(?:\p{Lu}{2,5}\s+)?høring|høringsbrev|på høring|[-–]\s*høring$/iu.test(d?.tittel || '')) return /høringssvar|høringsuttalelse|høringsinnspill/iu.test(d?.tittel || '') ? 'Høringsinnspill' : 'Høringsforslag';
   }

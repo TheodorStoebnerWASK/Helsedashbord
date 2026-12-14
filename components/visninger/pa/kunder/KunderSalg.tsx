@@ -21,6 +21,14 @@ const kortNavn = (n: string) => n.replace(/\s+(?:AS|ASA|SA|ANS|DA|BA|SF|KF|IKS)$
 const grenseFor = (dager: number) => new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);
 /** Siste reelle utvikling: datoen på det nyeste dokumentet i saken (ikke når systemet fant eller analyserte det) */
 const nylig = (s: RSak, dager: number) => (s.dato || '') >= grenseFor(dager);
+/** «Hvorfor nå?» uten KI-analyse: ut fra frist og hvor saken står. Ikrafttredelse er aldri en frist. */
+function hvorforNaRegel(s: RSak): string {
+  if (s.frist?.dato && (s.frist.dager ?? -1) >= 0) return `${s.frist.tekst}${s.frist.omtrentlig ? ' (omtrentlig)' : ''}. Innspill må komme før det.`;
+  if (s.fase === 'tidlig') return 'Saken er i en tidlig fase. Innspill kan fortsatt påvirke hvordan et forslag utformes.';
+  if (s.fase === 'vedtatt') return `Endringen er vedtatt${s.ikraft ? ` og gjelder fra ${s.ikraft.tekst}` : ''}. Virksomhetene må tilpasse seg, og gjennomføringen kan fortsatt påvirkes.`;
+  if (s.type === 'Høringsforslag') return 'Høringen er trolig avsluttet. Departementet arbeider med endelig utforming, og posisjonene er ikke låst før vedtak.';
+  return 'Saken er til behandling. Posisjonene er ikke låst før vedtak.';
+}
 const forsteSetning = (t: string) => (t.match(/^.+?[.!?](?=\s+\p{Lu}|$)/u)?.[0] || t).trim();
 
 // ---------- Byggeklosser ----------
@@ -86,8 +94,8 @@ export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad, r
         <dl className="ks-fire">
           <dt>Hva skjer?</dt><dd>{forsteSetning(s.hva)}</dd>
           {s.betydning && <><dt>Hvorfor relevant?</dt><dd>{forsteSetning(s.betydning)}</dd></>}
-          {s.behov && <><dt>Hva kan vi bistå med?</dt><dd>{forsteSetning(s.behov)}</dd></>}
-          {(s.ki?.hvorforNaa || s.frist) && <><dt>Hvorfor nå?</dt><dd>{s.ki?.hvorforNaa ? forsteSetning(s.ki.hvorforNaa) : s.frist!.tekst}</dd></>}
+          {s.behov && <><dt>Hva kan vi bistå med?</dt><dd>{forsteSetning(s.behov)}{s.ki?.tjenester?.length ? <span className="tilbud">{s.ki.tjenester.map((t) => <span key={t} className="tilbud-merke">{t}</span>)}</span> : null}</dd></>}
+          <dt>Hvorfor nå?</dt><dd>{s.ki?.hvorforNaa ? forsteSetning(s.ki.hvorforNaa) : hvorforNaRegel(s)}</dd>
         </dl>
       ) : <p className="ks-sak-tekst ks-klipp">{forsteSetning(s.hva)}</p>}
       {merknad && <p className="ks-sak-tekst dempet liten-tekst">{merknad}</p>}

@@ -4,28 +4,37 @@
     {
       "id": "fast-synnove",
       "tittel": "Regjeringen vil fase ut konkurransefremmende tiltak i meierisektoren",
-      "dokument": "Hurdalsplattformen (oktober 2021), s. 20",
+      "dokument": "Hurdalsplattformen (oktober 2021), trykt s. 18 (PDF-s. 20)",
       "url": "https://www.regjeringen.no/contentassets/cb0adb6c6fee428caa81bd5b339501b0/hurdalsplattformen.pdf",
-      "formulering": "Bevare prisutjamningsordninga for mjølk, men gradvis fase ut dei konkurransepolitiske verkemidla.",
-      "selskaper": ["Synnøve Finden AS", "Q-Meieriene AS", "Rørosmeieriet AS"],
+      "formulering": "Bevare prisutjamningsordninga for mjølk, men gradvis fase ut dei konkurransepolitiske verkemidla frå ordninga.",
+      "selskaper": [
+        "Synnøve Finden AS",
+        "Q-Meieriene AS",
+        "Rørosmeieriet AS"
+      ],
       "betydning": "De konkurransepolitiske virkemidlene i prisutjevningsordningen er en del av rammevilkårene for meierier utenom TINE. Utfasing endrer konkurransevilkårene direkte.",
       "tidligst": "2021-10-14",
       "behov": "Dokumentere konsekvenser tidlig, kartlegge prosessen (utredning 2022, forslag 2023) og bygge kontakt med departement og storting før konkrete forslag.",
       "hvorfor": "En kort intensjon i en lang plattform. Selskapene er ikke nevnt. Konkrete forslag kom først i 2023, så tidlig oppdagelse ga lang tid til å påvirke.",
-      "art": "referanse"
+      "art": "referanse",
+      "verifisert": "Ordrett sitat kontrollert mot PDF. Publiseringsdato: PDF opprettet 13.10.2021 og endret 14.10.2021; nettsiden er ikke kontrollert. Utredning 2022 og forslag om avvikling 2023 er omtalt i Innst. 487 S (2022–2023) s. 10–11 (mindretallsmerknad); Prop. 121 S er ikke lest."
     },
     {
       "id": "fast-horde",
-      "tittel": "Forslag om begrenset tilgang til gjeldsdata for tredjepartsaktører",
-      "dokument": "Høringsnotat om utvidelse av gjeldsinformasjonsloven (BFD, april 2025), kap. 8, s. 39–41",
+      "tittel": "Forslag om å stanse eller begrense samtykkebasert innsyn i gjeldsopplysninger",
+      "dokument": "Høringsnotat om endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften (BFD, 2025), kap. 8 «Utlevering av gjeldsopplysninger ved samtykkebasert innsyn», s. 39–41",
       "url": "https://www.regjeringen.no/contentassets/5b638ff94cc94ed9bfa80c2f0ebda67f/utkast-til-horingsnotat-utvidelse-av-gjeldsinformasjonsloven.pdf",
-      "formulering": "Departementet finner grunn til å vurdere om praksisen med samtykkebasert innsyn bør begrenses, og går inn for å presisere forbudet mot bruk av gjeldsopplysninger.",
-      "selskaper": ["Horde AS", "Hayon AS (Renteradar)"],
+      "formulering": "Departementet anser ordningen med samtykkebasert innsyn som problematisk på flere måter i forhold til gjeldende rett, og finner grunn til å vurdere om praksisen bør stanses eller begrenses, særlig i lys av den utvidelse av gjeldsregistrenes innhold som nå foreslås.",
+      "selskaper": [
+        "Horde AS",
+        "Hayon AS (Renteradar)"
+      ],
       "betydning": "Tjenester for refinansiering og rentesammenligning bygger på samtykkebasert innsyn i gjeldsregistrene. En begrensning kan ramme kjernen i forretningsmodellen.",
       "tidligst": "2025-04-03",
       "behov": "Høringsinnspill, dokumentasjon av forbrukernytte og dialog med departementet før lovforslaget.",
       "hvorfor": "Hovedtemaet var utvidelse av registrene. Den viktigste endringen for disse selskapene lå langt inne i høringsnotatet.",
-      "art": "referanse"
+      "art": "referanse",
+      "verifisert": "Ordrett sitat fra s. 39 kontrollert mot PDF. Se også s. 41: «Departementet går etter dette inn for å presisere forbudet mot bruk av gjeldsopplysninger i gjeldsinformasjonsforskriften § 6». Dato 3.4.2025 er PDF-ens opprettelsesdato; dokumentet har ingen trykt dato."
     }
   ]
 }

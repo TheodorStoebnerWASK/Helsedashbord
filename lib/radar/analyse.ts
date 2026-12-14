@@ -9,6 +9,9 @@
 // kontekstuelle analysen er gjort; de får «Venter på analyse». Poengsummen (vekt) holdes i bakgrunnen.
 import type { Kobling, Signal } from './typer';
 import { DIMNAVN } from './typer';
+import taks from '@/config/pa/radar-taksonomi.json';
+/** Dimensjonene må stå i selve funnsetningen. Nabosetninger (for eksempel om dagens anskaffelsesregler) gir ikke dimensjon. */
+const DIMRX = new Map((taks as { dimensjoner: { id: string; ord: string }[] }).dimensjoner.map((d) => [d.id, new RegExp(`(?<![\\p{L}\\d])(?:${d.ord})`, 'iu')]));
 import { budsjett, historisk, type Kategori } from './kvalitet';
 import { sektorerFor, POLITIKKOMRADER, SEKTORNAVN_RADAR } from './sektorer';
 
@@ -40,7 +43,7 @@ export function analyser(s: Signal, kob: Kobling[] = [], iDag = new Date()): Ana
   const hist = historisk(s), bud = budsjett(s);
   const sektorer = sektorerFor(s).filter((x) => !POLITIKKOMRADER.has(x));
   const begr = kob.filter((k) => k.niva !== 'mulig' && !k.offentlig);
-  const dims = s.dimensjoner || [];
+  const dims = (s.dimensjoner || []).filter((d) => { const rx = DIMRX.get(d); return !rx || rx.test(s.utdrag) || rx.test(s.endring || ''); });
   const dagerTilFrist = s.milepael?.dato ? Math.round((new Date(s.milepael.dato).getTime() - iDag.getTime()) / 864e5) : undefined;
   const tidskritisk = dagerTilFrist !== undefined && dagerTilFrist >= 0 && dagerTilFrist <= 45;
 
@@ -82,10 +85,11 @@ export function analyser(s: Signal, kob: Kobling[] = [], iDag = new Date()): Ana
       else if (sterke.length && (sektorer.length || objekt)) { niva = 'kommersiell'; grunnlag.push(`Kommersiell dimensjon (${sterke.map((d) => DIMNAVN[d] || d).join(', ')}) ${sektorer.length ? 'i en bestemt sektor' : 'i navngitt regelverk'}`); }
       else grunnlag.push(dims.length ? `Bare svake dimensjoner (${dims.map((d) => DIMNAVN[d] || d).join(', ')}) uten sektor eller selskapseksponering` : 'Ingen konkret kommersiell konsekvens funnet');
       if (niva === 'kommersiell') {
-        const hva = dims.filter((d) => STERKE.has(d) || d === 'kostnad').map((d) => (DIMNAVN[d] || d).toLowerCase());
+        const hva = dims.filter((d) => STERKE.has(d) || d === 'kostnad' || d === 'rapportering').map((d) => (DIMNAVN[d] || d).toLowerCase());
         const hvem = sektorer.map((x) => SEKTORNAVN_RADAR[x] || x);
         const deler = [hva.length ? `Kan påvirke ${hva.slice(0, 3).join(', ')}` : 'Kan påvirke rammevilkårene', hvem.length ? `for ${hvem.slice(0, 3).join(', ').toLowerCase()}` : ''];
-        betydning = `${deler.filter(Boolean).join(' ')}.` + (begr.length ? ` Berører virksomheter med ${begr.some((k) => k.niva === 'dokumentert') ? 'dokumentert eksponering' : 'regulatoriske avhengigheter'} som nevnes i signalet.` : '');
+        // Uten konkret dimensjon gis ingen generell «kan påvirke rammevilkårene»-tekst
+        if (hva.length) betydning = `${deler.filter(Boolean).join(' ')}.` + (begr.length ? ` Berører virksomheter med ${begr.some((k) => k.niva === 'dokumentert') ? 'dokumentert eksponering' : 'regulatoriske avhengigheter'} som nevnes i signalet.` : '');
       }
     }
   }

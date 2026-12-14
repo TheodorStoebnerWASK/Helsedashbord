@@ -3,6 +3,12 @@
 // som håndhever kostnadsgrensene før kallet gjøres. Modellen får bare et forhåndsutvalg: utdrag fra dokumentene og
 // et lite utvalg kandidatselskaper funnet med vanlig kode. Analysen lagres som strukturerte data.
 import { KiKjoring, kiKlient } from './budsjett';
+import paTjenester from '@/config/pa/tjenester.json';
+
+import accessModell from '@/config/ki/access-modell.json';
+/** Tjenestekatalogen for WA Public Affairs. Modellen kan bare velge herfra. */
+export const PA_TJENESTER: string[] = paTjenester.tjenester;
+const HELSE_TJENESTER: string[] = Object.values(accessModell.tjenester as Record<string, { liste: string[] }>).flatMap((t) => t.liste);
 
 export const MODELL_BILLIG = process.env.KI_MODELL_BILLIG || 'claude-haiku-5-5';
 export const MODELL_GRUNDIG = process.env.KI_MODELL_GRUNDIG || 'claude-opus-5-5';
@@ -12,11 +18,26 @@ export const PRINSIPPER = `Du er analytiker for Wergeland Apenes, rådgivere i p
 Vanlig kode har allerede hentet dokumentene, funnet formuleringene og plukket ut kandidatselskaper. Din oppgave er den individuelle vurderingen: er dette en mulig salgsmulighet eller en sak eksisterende kunder bør varsles om?
 Leserne er erfarne rådgivere. Ingen forklaring av politiske prosesser eller begreper. Tilfør innsikt, ikke mer tekst.
 
+Tenk som en erfaren public affairs-rådgiver med god forståelse for norsk politikk, forvaltning og næringsliv. Det viktigste er å være tidlig ute: før forslag er ferdig utformet, før høringer avsluttes og før posisjonene er låst. Forstå innholdet, ikke bare finn dokumentet.
+
 Still alltid disse spørsmålene: Hva kan faktisk endres? Hvem er avhengig av dagens ordning? Hvem kan tjene eller tape? Rammer det en sentral del av en forretningsmodell? Hvor langt har saken kommet? Hvorfor er det relevant nå? Gir det grunnlag for rådgivning?
 
 Lærdom fra referansecaser (gjelder alle sektorer):
 - En kort intensjon i en regjeringsplattform kan være kommersielt viktig år før et lovforslag. Selskaper trenger ikke være nevnt. Én setning kan veie mer enn resten av dokumentet. Manglende frist eller dato er ikke grunn til lav prioritet.
 - Overskrift og ingress viser ikke nødvendigvis det viktigste. En endring i én bestemmelse langt inne i et høringsnotat kan ramme en hel forretningsmodell, særlig tilgang til data, distribusjon, infrastruktur og tillatelser. Et forslag som rammer to selskaper direkte kan være viktigere enn et som berører hundre indirekte.
+
+Les sammenhengen før du konkluderer (omkringliggende avsnitt og kapitteloverskrift). Skill mellom: ny politisk intensjon, konkret forslag, faglig anbefaling, forslag fra opposisjonen, flertallsmerknad, vedtak, beskrivelse av eksisterende regelverk, historisk referanse, innspill fra høringsinstans, og enkeltsak eller administrativ avgjørelse.
+- En henvisning til en lov betyr ikke at loven skal endres. En søknad om samtykke etter petroleumsloven er en enkeltsak, ikke en mulig endring i petroleumsloven. En statsråds beskrivelse av hvordan sikkerhetsloven praktiseres er ikke et forslag om lovendring. Et svar på et skriftlig spørsmål er ikke en politisk intensjon uten mer grunnlag.
+- Et forslag fra ett parti er ikke regjeringens politikk eller et stortingsvedtak. En bransjeorganisasjon som uttaler seg i en høring er en høringsinstans, ikke en berørt virksomhet.
+- Vær særlig oppmerksom på små forslag i omfattende dokumenter (budsjett, omnibusproposisjoner, høringsnotater med mange temaer). Skill mellom ulike forslag i samme dokument.
+
+Kommersiell betydning: forklar konkret hvordan virksomheten kan berøres: inntekter og lønnsomhet, kostnader, konkurransevilkår, tilgang til råvarer, data eller infrastruktur, markedsadgang, finansiering og støtteordninger, konsesjoner og tillatelser, rapporterings- og dokumentasjonskrav, etterspørsel, investeringer eller forretningsmodell. Kan du ikke forklare sammenhengen, er det ikke en salgsmulighet. Mindre virksomheter kan være mer avhengige av én ordning enn de store.
+
+Frister: skill mellom høringsfrist, innspillsfrist, frist for utvalgets arbeid, komitéinnstilling, debatt og votering, forventet og vedtatt ikrafttredelse og planlagt fremleggelse. En ikrafttredelse er aldri en høringsfrist. Foreslå ikke høringssvar når høringen er avsluttet. Lag ikke konkrete datoer av «i løpet av året» eller «høsten 2027».
+
+Tidsvindu: «tidlig mulighet» (intensjoner, utvalg, mandater, utredninger med stort handlingsrom), «aktuell mulighet» (høringer, konkrete forslag, budsjettprosesser, pågående behandling) eller «etter beslutning» (vedtatte endringer som gir behov for oppfølging). En tidlig intensjon med store konsekvenser kan veie tyngre enn et lovforslag som snart er vedtatt.
+
+Tjenester: velg høyst tre fra listen som passer saken og fasen, ikke de samme i alle saker: ${PA_TJENESTER.join('; ')}. For WA Helse kan du også bruke tjenester knyttet til innsikt, budskap, synlighet, politisk strategi og prosjektledelse. WA leverer ikke juridiske eller tekniske utredninger, helseøkonomi, klinisk dokumentasjon eller prisforhandlinger. Alle aktiviteter skal være åpne og etterrettelige.
 
 Prinsipper:
 - Returner ingenFunn=true når det ikke er en reell, ny endring med konkret betydning for næringslivet. Det er et godt svar. Ikke skriv om irrelevante treff til noe som virker relevant.
@@ -38,9 +59,12 @@ Prinsipper:
 
 Format:
 - overskrift: høyst 12 ord, selvstendig og presis om den konkrete endringen («Regjeringen vil fase ut konkurransefremmende tiltak i meierisektoren», «Forslag om begrenset tilgang til gjeldsdata for tredjepartsaktører»). Aldri «Komiteen viser til …» eller «Gjennomgang av regelverket». Ikke fremstill en vurdering som vedtak.
-- hvaSkjer: én til to setninger om hva som kan endres, og hvem som står bak.
+- hvaSkjer: høyst to setninger om den faktiske utviklingen, og hvem som står bak.
 - konsekvenser (hvorfor relevant): konkret betydning for virksomhetene.
-- behov (hva kan vi bistå med): et plausibelt rådgivningsbehov, konkret.
+- behov (hva kan vi bistå med): én setning om konkret bistand i denne saken.
+- tjenester: høyst tre tjenester fra listen.
+- vindu: tidlig mulighet | aktuell mulighet | etter beslutning.
+- endringstype: hva dokumentet faktisk er (se listen over skiller).
 - hvorforNaa: hva som gjør tidspunktet riktig for oppfølging (høringsfrist, tidlig fase der innspill fortsatt kan påvirke, kommende behandling).
 - tidspunkt: neste dokumenterte frist eller forventet utvikling, ellers «ikke oppgitt».
 - status: tidlig signal | anbefaling | høring | formelt forslag | vedtatt endring.
@@ -59,11 +83,13 @@ export interface SakGrunnlag {
 
 export type Status = 'tidlig signal' | 'anbefaling' | 'høring' | 'formelt forslag' | 'vedtatt endring';
 export type Niva = 'høy' | 'middels' | 'lav';
+export type Vindu = 'tidlig mulighet' | 'aktuell mulighet' | 'etter beslutning';
+export const ENDRINGSTYPER = ['ny politisk intensjon', 'konkret forslag', 'faglig anbefaling', 'forslag fra opposisjonen', 'flertallsmerknad', 'vedtak', 'eksisterende regelverk', 'historisk referanse', 'høringsinnspill', 'enkeltsak'] as const;
 export interface KiAnalyse {
   sak: string; plattform: 'pa' | 'helse'; signaler: string[]; dokumenter: { id: string; versjon?: string; hash?: string }[]; grunnlag: SakGrunnlag['grunnlag'];
   modell: string; dato: string; kostnad?: number; dyp?: boolean;
   ingenFunn: boolean; ingenFunnGrunn?: string;
-  overskrift: string; hvaSkjer: string; konsekvenser: string; behov: string; hvorforNaa?: string; tidspunkt: string; status: Status; aktor: string; salgsmulighet?: boolean;
+  overskrift: string; hvaSkjer: string; konsekvenser: string; behov: string; hvorforNaa?: string; tjenester?: string[]; vindu?: Vindu; endringstype?: string; tidspunkt: string; status: Status; aktor: string; salgsmulighet?: boolean;
   selskaper: { orgnr: string; navn: string; hvorfor: string; art: 'risiko' | 'mulighet'; kobling?: 'dokumentert' | 'sannsynlig' }[]; avviste: string[]; berorteTyper: string[];
   prioritet: Niva; prioritetGrunn: string; betydning: Niva; hast: Niva; sikkerhet: Niva;
   kilde: { utdrag: string; sitat: string; dok?: string; side?: number; kapittel?: string; avsnitt?: number };
@@ -77,6 +103,7 @@ async function skjema() {
   const en = z.object({
     sak: z.string(), ingenFunn: z.boolean(), ingenFunnGrunn: z.string(),
     overskrift: z.string(), hvaSkjer: z.string(), konsekvenser: z.string(), behov: z.string(), hvorforNaa: z.string(), tidspunkt: z.string(), salgsmulighet: z.boolean(),
+    tjenester: z.array(z.string()), vindu: z.enum(['tidlig mulighet', 'aktuell mulighet', 'etter beslutning']), endringstype: z.enum(ENDRINGSTYPER),
     status: z.enum(['tidlig signal', 'anbefaling', 'høring', 'formelt forslag', 'vedtatt endring']),
     aktor: z.enum(['regjeringen', 'departement eller direktorat', 'utvalg eller fagmiljø', 'stortingsflertall', 'opposisjon', 'høringsinstans', 'Beslutningsforum', 'EU/EØS', 'annen']),
     selskaper: z.array(z.object({ orgnr: z.string(), hvorfor: z.string(), kobling: z.enum(['dokumentert', 'sannsynlig']), art: z.enum(['risiko', 'mulighet']) })),
@@ -127,14 +154,17 @@ export async function analyserBunke(kj: KiKjoring, bunke: SakGrunnlag[], { model
     // Selskaper: bare kandidater fra forhåndsutvalget (modellen kan ikke legge til nye orgnr)
     const sel = r.selskaper.map((x) => ({ ...x, k: g.kandidater.find((k) => k.orgnr === x.orgnr.replace(/\s/g, '')) })).filter((x) => x.k && x.hvorfor.trim().length > 15)
       .map((x) => ({ orgnr: x.k!.orgnr, navn: x.k!.navn, hvorfor: kutt(x.hvorfor, 300), art: x.art, kobling: x.kobling }));
-    const ingen = r.ingenFunn || r.historisk;
+    // Disse dokumenttypene er aldri en ny endring for næringslivet
+    const ingen = r.ingenFunn || r.historisk || ['eksisterende regelverk', 'historisk referanse', 'enkeltsak'].includes(r.endringstype);
+    const katalog = new Set([...PA_TJENESTER, ...HELSE_TJENESTER]);
     ut.push({
       sak: g.id, plattform: g.plattform, signaler: g.utdrag.map((x) => x.id), dokumenter: g.dokumenter, grunnlag: g.grunnlag, modell, dato, dyp: modell === MODELL_GRUNDIG || undefined,
       ingenFunn: ingen, ingenFunnGrunn: ingen ? kutt(r.ingenFunnGrunn || (r.historisk ? 'Historisk referanse, ikke ny utvikling' : ''), 240) : undefined,
       // Overskrift over 12 ord godtas ikke; da brukes saksmodellens egen tittel
       overskrift: ord(r.overskrift) <= 12 ? kutt(r.overskrift, 110) : '',
       hvaSkjer: kutt(r.hvaSkjer, 360), konsekvenser: kutt(r.konsekvenser, 500), behov: kutt(r.behov, 400), hvorforNaa: kutt(r.hvorforNaa, 240), tidspunkt: kutt(r.tidspunkt, 200),
-      salgsmulighet: !ingen && r.salgsmulighet && sel.length > 0 && r.behov.trim().length > 20,
+      tjenester: [...new Set(r.tjenester.map((t) => t.trim()))].filter((t) => katalog.has(t)).slice(0, 3), vindu: r.vindu, endringstype: r.endringstype,
+      salgsmulighet: !ingen && r.salgsmulighet && sel.length > 0 && r.behov.trim().length > 20 && r.endringstype !== 'forslag fra opposisjonen' && r.endringstype !== 'høringsinnspill',
       status: r.status, aktor: r.aktor, selskaper: ingen ? [] : sel, avviste: g.kandidater.filter((k) => !sel.some((s) => s.orgnr === k.orgnr)).map((k) => k.orgnr), berorteTyper: r.berorteTyper.slice(0, 6).map((t) => kutt(t, 80)),
       prioritet: ingen ? 'lav' : r.prioritet, prioritetGrunn: kutt(r.prioritetGrunn, 240), betydning: r.betydning, hast: r.hast, sikkerhet: r.sikkerhet,
       // Sitatet godtas bare hvis det faktisk står i utdraget

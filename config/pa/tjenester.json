@@ -1,0 +1,18 @@
+{
+  "_kommentar": "Wergeland Apenes' rådgivningstjenester i WA Public Affairs. KI-agenten kan bare foreslå tjenester fra denne listen (høyst tre per sak). WA leverer ikke juridiske eller tekniske utredninger. Alle aktiviteter skal være åpne og etterrettelige.",
+  "tjenester": [
+    "Politisk strategi og posisjonering",
+    "Interessent- og maktkartlegging",
+    "Analyse av politiske og regulatoriske rammevilkår",
+    "Politisk scenarioanalyse",
+    "Myndighetskontakt",
+    "Høringsinnspill",
+    "Budsjettinnspill",
+    "Budskapsutvikling",
+    "Mediestrategi og mediehåndtering",
+    "Rapporter, faktaark og kommunikasjonsunderlag",
+    "Alliansebygging og bransjesamarbeid",
+    "Arrangementer og møteplasser",
+    "Løpende politisk monitorering"
+  ]
+}

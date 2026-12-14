@@ -14,7 +14,7 @@ import { aktorType, stortingsstatus } from '../lib/radar/rens';
 import { alleSelskaper } from '../lib/radar/selskaper';
 import { koblinger, lagIndeks } from '../lib/radar/kobling';
 import { prosess, historisk, tittelOk, tittelFraDok } from '../lib/radar/kvalitet';
-import { bygg, muligheter } from '../lib/radar/visning';
+import { bygg, muligheter, analyseFor } from '../lib/radar/visning';
 import { byggSaker, type Sak } from '../lib/radar/sak';
 import { tomRadar } from '../lib/radar/typer';
 import { finnSignaler } from './lib/radar/signaler.mjs';
@@ -172,6 +172,18 @@ TESTER.push(
   sak('Legemidler: tidlig tilgang (godkjenningsfritak), ingen salgsmulighet fra bransjetreff', /tidlig tilgang til legemidler for alvorlig syke/i, (x) => [
     ['ingen salgsmulighet', !x.salg], ['legemiddelselskapene er bransjetreff', x.selskaper.length > 0 && x.selskaper.every((y) => y.status === 'uavklart')]]);
   sak('Byggesaker: lovproposisjon er ikke et tidlig signal', /plan- og bygningsloven$/, (x) => [['fase forslag', x.fase === 'forslag'], ['type lovforslag', x.type === 'Lovforslag']]);
+  // Kontrollpunktene fra gjennomgangen av de 14 salgsmulighetene (desember 2026)
+  sak('CO2 fiskeflåten: høring, anmodningsvedtak, svar og budsjettmerknader er én sak', /CO2-kompensasjonsordningen for fiskeflåten/, (x) => [
+    ['samlet sak', x.id === 'co2-fiskeflaten' && x.hendelser.length >= 3], ['høring og svar fra statsråd i saksgangen', x.hendelser.some((h) => h.type === 'Høringsforslag') && saker.filter((y) => y.salg && /co[2₂]/iu.test(y.tittel)).length === 1],
+    ['ikrafttredelse er ikke høringsfrist', !/ikraft/iu.test(x.frist?.tekst || '')], ['ikke høringssvar etter avsluttet høring', !/^Høringssvar/u.test(x.behov || '')]]);
+  sak('Oslo Børs er bare nevnt i omnibusproposisjonen (tjenestepensjonsdirektivet)', /tjenestepensjonsdirektivet/, (x) => [['ingen salgsmulighet', !x.salg], ['ikrafttredelse før proposisjonen brukes ikke', x.ikraft?.tekst !== '6. desember 2025']]);
+  sak('Sikkerhetsloven: statsrådens beskrivelse av praksis er ikke lovendring', /^Mulige endringer i sikkerhetsloven$/, (x) => [['ingen salgsmulighet', !x.salg], ['lav prioritet', x.prioritet === 'lav']]);
+  sak('Petroleumsloven: søknad om samtykke er en enkeltsak', /petroleumsloven$/, (x) => [['ingen salgsmulighet', !x.salg], ['enkeltsak', /Enkeltsak/.test(x.merknad || '')]]);
+  sak('Deltakerloven: utkast til svar på skriftlig spørsmål er ikke en intensjon', /deltakerloven/, (x) => [['ingen salgsmulighet', !x.salg], ['type svar fra statsråd', x.type === 'Svar fra statsråd']]);
+  sak('Høringsinstans er ikke berørt virksomhet (Finans Norge)', /verdipapirhandelloven$/, (x) => [['ingen salgsmulighet', !x.salg], ['Finans Norge ikke berørt', x.selskaper.filter((y) => /Finans Norge/.test(y.navn)).every((y) => y.status === 'uavklart')]]);
+  TESTER.push({ navn: 'Mineralloven: rapporteringskrav er ikke offentlige anskaffelser', art: 'saksmodell', sjekk: () => {
+    const s = data.aktuelle.find((y) => /rapporteringskravet skal vurderes nærmere/.test(y.utdrag));
+    return s ? [['betydning nevner ikke anskaffelser', !/anskaffelse/iu.test(analyseFor(s).betydning || '')]] : [['signalet finnes', false]]; } });
   sak('Petroleumsskatt: lovteknisk revisjon prioriteres ikke', /lovteknisk revisjon av petroleumsskatt/i, (x) => [['lav prioritet', x.prioritet === 'lav'], ['ingen salgsmulighet', !x.salg]]);
   TESTER.push({ navn: 'Prioritering: høy prioritet er sjelden', art: 'saksmodell', sjekk: () => {
     const p = saker.filter((x) => x.prioritert);

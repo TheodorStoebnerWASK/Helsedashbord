@@ -1,0 +1,9 @@
+{
+  "_kommentar": "Politiske endringsprosesser som går på tvers av dokumenter (høring, anmodningsvedtak, budsjettmerknad, svar fra statsråd). Signaler som treffer mønsteret samles i én sak, slik at samme problemstilling bare vises én gang i salgsmulighetene. Alle originaldokumentene beholdes i saksgangen. Ulike forslag med vesentlig ulike konsekvenser skal ha hver sin gruppe.",
+  "grupper": [
+    { "id": "co2-fiskeflaten", "navn": "CO2-avgift og CO2-kompensasjon for fiskeflåten", "rx": "co\\s?[2₂]\\s?-?\\s?(?:avgift|kompensasjon)\\p{L}*[^.]{0,140}?(?:fiske|fangst|kystflåte)|(?:fiske\\p{L}*|fangst|kystflåte\\p{L}*)[^.]{0,140}?co\\s?[2₂]\\s?-?\\s?(?:avgift|kompensasjon)" },
+    { "id": "gjeldsinformasjon", "navn": "Gjeldsinformasjonsloven og tredjepartstilgang til gjeldsdata", "rx": "gjeldsinformasjons(?:loven|forskriften|ordningen)|gjeldsopplysning" },
+    { "id": "innfrakt-melk", "navn": "Innfraktordningen og prisutjevningsordningen for melk", "rx": "innfrakt\\p{L}*[^.]{0,60}melk|prisutjevningsordning\\p{L}*[^.]{0,60}(?:melk|mjølk)|prisutjamningsordning\\p{L}*" },
+    { "id": "konsesjonskraft-pris", "navn": "Prisen på konsesjonskraft", "rx": "konsesjonskraft\\p{L}*[^.]{0,80}pris|pris\\p{L}*[^.]{0,80}konsesjonskraft" }
+  ]
+}
