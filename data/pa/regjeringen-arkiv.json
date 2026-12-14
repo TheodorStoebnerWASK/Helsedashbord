@@ -75168,5 +75168,23 @@
   "dato": "2026-12-14T10:15:43.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197100": {
+  "dep": 668,
+  "tittel": "Regjeringa ber EU verne om kvotesystemet",
+  "beskrivelse": "I eit brev kjem regjeringa med sitt syn på korleis EU klimakvotesystem bør sjå ut i åra framover.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringa-ber-eu-verne-om-kvotesystemet/id3197100/",
+  "dato": "2026-12-14T12:09:16.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197103": {
+  "dep": 668,
+  "tittel": "Forslag til forbud mot bruk av fossile brensler til indirekte fyring sendes på høring",
+  "beskrivelse": "Klima- og miljødepartementet sender på høring et forslag om å forby bruk av fossile brensler som olje og gass til indirekte fyring i industri som er omfattet av EUs klimakvotesystem.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/forslag-til-forbud-mot-bruk-av-fossile-brensler-til-indirekte-fyring-sendes-pa-horing/id3197103/",
+  "dato": "2026-12-14T13:13:05.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
