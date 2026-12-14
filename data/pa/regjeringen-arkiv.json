@@ -60551,7 +60551,7 @@
   "feed": "Nyhet"
  },
  "3163329": {
-  "dep": 463,
+  "dep": 298,
   "tittel": "Felles innsats mot ekstreme, voldelige nettmiljøer",
   "beskrivelse": "Regjeringen har satt i verk flere tiltak mot ekstreme, voldelige nettmiljøer, som rekrutterer og utnytter barn og unge. I dag besøkte statsminister Jonas Gahr Støre og barne- og familieminister Lene Vågslid Kripos for å få innspill fra de som jobber med det og diskutere felles innsats mot disse miljøene.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/felles-innsats-mot-ekstreme-voldelige-nettmiljoer/id3163329/",
@@ -74489,6 +74489,16 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3196181": {
+  "dep": 586,
+  "tittel": "Høyring med forslag om endringar i spesielle opptakskrav i opptaksforskrifta",
+  "beskrivelse": "I samband med innføring av dei to nye faga statistikk og matematikk for økonomi i vidaregåande opplæring, sender departementet ut ei høyring med forslag om endring i to ulike spesielle opptakskrav. Departementet foreslår at dei to nye faga blir ein del av opptakskrava til veterinærmedisin og til visse studium innan økonomi og administrasjon.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-hfi/id3196181/",
+  "dato": "2026-12-14T08:46:38.000Z",
+  "type": "Høring",
+  "feed": "Dokument",
+  "fast": true
+ },
  "3196182": {
   "dep": 709,
   "tittel": "Noreg og Færøyane einige om fiskekvoteavtale for 2027",
@@ -74986,6 +74996,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3196928": {
+  "dep": 165,
+  "tittel": "Innleieforbudet fungerer etter hensikten",
+  "beskrivelse": "Flere arbeidstakere har fått faste og direkte ansettelser, og virksomheter som før benyttet mye innleie fra bemanningsbyråer, leier nå inn fra andre produksjonsbedrifter og bruker underleverandører. Det viser en ny rapport fra forskningsstiftelsen Fafo.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/innleieforbudet-fungerer-etter-hensikten/id3196928/",
+  "dato": "2026-12-14T06:00:34.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3196931": {
   "dep": 750,
   "tittel": "Regjeringen samler arbeidet med å etablere vinterbeite for Fosen-reinen hos energiministeren",
@@ -75010,6 +75029,15 @@
   "beskrivelse": "Statsminister Jonas Gahr Støre møtte årets vinner av Nobels fredspris, Navi Pillay.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/statsminister-store-motte-fredsprisvinner-navi-pillay/id3196963/",
   "dato": "2026-12-11T13:56:01.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3196984": {
+  "dep": 586,
+  "tittel": "Ny rapport om kompetansebehovet innen realfag og teknologi: Størst mangel på fagarbeidere",
+  "beskrivelse": "Til tross for at flere enn noen gang tar fagarbeiderutdanning innenfor realfag og teknologi, er det stor mangel på folk med denne kompetansen. Aller størst er behovet for tekniske fagarbeidere innen bygg- og anleggsfag, og elektrofag.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-rapport-om-kompetansebehovet-innen-realfag-og-teknologi-storst-mangel-pa-fagarbeidere/id3196984/",
+  "dato": "2026-12-14T07:00:00.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  },
@@ -75039,5 +75067,60 @@
   "dato": "2026-12-13T18:48:50.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197007": {
+  "dep": 875,
+  "tittel": "Norge deltar på G20-toppmøtet i USA",
+  "beskrivelse": "For tredje år på rad deltar Norge på G20-toppmøtet. I år leder USA G20, og statsminister Jonas Gahr Støre skal på toppmøtet i Miami i Florida.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-deltar-pa-g20-toppmotet-i-usa/id3197007/",
+  "dato": "2026-12-14T05:30:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197012": {
+  "dep": 627,
+  "tittel": "Lokalmat, ei julegåve som passar for alle",
+  "beskrivelse": "Norsk lokalmat og -drikke blir berre meir og meir populært. Kanskje ventar ein lokal matskatt på deg under treet til jul.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/lokalmat-ei-julegave-som-passar-alle/id3197012/",
+  "dato": "2026-12-14T07:13:13.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197015": {
+  "dep": 463,
+  "tittel": "Slik kan du planlegge for ei trygg jul",
+  "beskrivelse": "Justis- og beredskapsminister Astri Aas-Hansen (Ap) oppfordrer alle til å ta noen enkle grep for ei trygg og fredfull jul.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/slik-kan-du-planlegge-for-ei-trygg-jul/id3197015/",
+  "dato": "2026-12-14T07:27:41.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197021": {
+  "dep": 833,
+  "tittel": "Norge gir 1,8 milliarder kroner til FNs nødhjelpsfond",
+  "beskrivelse": "Norge viderefører støtten til FNs nødhjelpsfond (CERF) med 450 millioner kroner årlig de neste fire årene. Den nye avtalen på totalt 1,8 milliarder kroner skal bidra til at FN raskt kan gi livreddende hjelp til mennesker rammet av krig, konflikt og naturkatastrofer.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-gir-18-milliarder-kroner-til-fns-nodhjelpsfond/id3197021/",
+  "dato": "2026-12-14T07:30:16.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197023": {
+  "dep": 165,
+  "tittel": "Endringar i ankeordningen til Trygderetten frå 1. januar 2027",
+  "beskrivelse": "Frå 1. januar 2027 endrar vi måten ein ankar trygde- og pensjonssaker til Trygderetten. Frå nyttår skal du sende anken direkte til Trygderetten. Du skal altså ikkje lenger sende anken til ankemotparten slik som før. Dermed får Trygderetten større ansvar for å førebu ankesakene. Som hovudregel skal Trygderetten behandle saka innan seks månader etter at anken er komen inn.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/endringer-i-ankeordningen-til-trygderetten-fra-1.-januar-2027/id3197023/",
+  "dato": "2026-12-14T08:39:56.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197024": {
+  "dep": 165,
+  "tittel": "Følgeevaluering av nye innleieregler",
+  "beskrivelse": "Fafo har på oppdrag fra Arbeids- og inkluderingsdepartementet gjennomført en følgeevaluering av konsekvensene av de nye reglene om innleie fra bemanningsbyråer som ble innført i 2023.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/folgeevaluering-av-nye-innleieregler/id3197024/",
+  "dato": "2026-12-14T07:40:19.000Z",
+  "type": "Rapport",
+  "feed": "Dokument",
+  "fast": true
  }
 }
