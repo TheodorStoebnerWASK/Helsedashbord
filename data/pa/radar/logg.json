@@ -1,5 +1,23 @@
 [
  {
+  "tid": "2026-12-14T09:01:25.596Z",
+  "sekunder": 189,
+  "kandidater": 2207,
+  "ko": 0,
+  "behandlet": 0,
+  "feilet": 0,
+  "venter": 0,
+  "iKo": 0,
+  "nyeSignaler": 0,
+  "signaler": 7183,
+  "ki": {
+   "billig": 0,
+   "grundig": 0,
+   "kostnad": 0,
+   "feil": []
+  }
+ },
+ {
   "tid": "2026-12-14T08:29:05.072Z",
   "sekunder": 155,
   "kandidater": 2209,
