@@ -1,6 +1,83 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-14T13:18:02.936Z-automatisk",
+   "tid": "2026-12-14T13:18:02.936Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0.016861,
+   "kall": [
+    {
+     "tid": "2026-12-14T13:18:07.449Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.007312,
+     "inn": 9083,
+     "ut": 11084,
+     "anslag": 0.00969425,
+     "dokumenter": [
+      "stortinget-inns-202526-450s",
+      "stortinget-inns-202627-014s",
+      "horing-3171815",
+      "einnsyn-jp_01m9t3e9x7e15sx0qen0hv70fj",
+      "einnsyn-jp_01m8v47gtvedkrdpy4mk0qqa8q",
+      "einnsyn-jp_01m9cvbewaevnsqk3qddqm8ah3",
+      "einnsyn-jp_01m8c3f6mheytvek5ye67jyp5x",
+      "einnsyn-jp_01m8eeqnk4e35akm7qkcf810v2",
+      "horing-3195787",
+      "einnsyn-jp_01m9d90z44e6j9vmvwrxnk4pqf",
+      "einnsyn-jp_01m9dqq0qbe2f9yn8jh73exx32",
+      "einnsyn-jp_01m9jq3r54ekaa63f1bbvths0p",
+      "einnsyn-jp_01m9t3bhtketn9vteehdsyvwdq",
+      "stortinget-inns-202627-003s",
+      "stortinget-inns-202627-014s",
+      "stortinget-inns-202526-455s",
+      "kudos-a2192058-c6f1-455c-b053-785bd0b8655c",
+      "stortinget-inns-202526-055s"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    },
+    {
+     "tid": "2026-12-14T13:18:55.948Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.004464,
+     "inn": 6192,
+     "ut": 7551,
+     "anslag": 0.009366875,
+     "dokumenter": [
+      "stortinget-inns-202627-004l",
+      "bf-160-2026",
+      "bf-144-2026"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    },
+    {
+     "tid": "2026-12-14T13:19:27.738Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.005085,
+     "inn": 6383,
+     "ut": 8756,
+     "anslag": 0.009405625,
+     "dokumenter": [
+      "horing-3194760",
+      "horing-3193201",
+      "horing-3190736"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    }
+   ],
+   "analyserteDokumenter": 24,
+   "funn": 8,
+   "ingenFunn": 1,
+   "gjenbrukt": 14,
+   "iKo": 0,
+   "hoppetOver": 0,
+   "feil": []
+  },
+  {
    "id": "2026-12-14T11:51:05.792Z-automatisk",
    "tid": "2026-12-14T11:51:05.792Z",
    "plattform": "felles",

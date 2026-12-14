@@ -606,7 +606,7 @@
    "signaler": [
     "3e6232dbb130",
     "d8d39eb9f3d7",
-    "8c3d28fd5dd7",
+    "0b6668007e76",
     "275dcfaaeec0"
    ],
    "dokumenter": [
@@ -617,8 +617,8 @@
     },
     {
      "id": "stortinget-inns-202627-014s",
-     "versjon": "2026-12-10T14:37:40.000Z",
-     "hash": "1d0beb0702ca6f36"
+     "versjon": "2026-12-14T12:54:22.000Z",
+     "hash": "677c2c5e9a71d0ab"
     },
     {
      "id": "horing-3171815",
@@ -630,19 +630,19 @@
    "modell": "claude-haiku-5-5",
    "dato": "2026-12-14",
    "ingenFunn": false,
-   "overskrift": "Høring foreslår nettpoker for Norsk Tipping og avviksrapportering for største aktører",
-   "hvaSkjer": "Kultur- og likestillingsdepartementet har sendt forslag til endringer i pengespillforskriften på høring (2026-09-29), med nettpoker for Norsk Tipping, avviksrapportering for de største aktørene og mindre endringer i utbetaling av Belago-midler fra bingo. Stortingets finanskomité og familie- og kulturkomiteen har samtidig bedt om tydeligere regler for moderat",
-   "konsekvenser": "Nettpoker for Norsk Tipping endrer konkurransevilkårene i nettbasert pengespill og krever teknisk plattform, ansvarlig spill-verktøy og markedsføringsrammer. Avviksrapportering gir nye dokumentasjonskrav for store aktører. Endringer i Belago-midler kan påvirke bingoaktører som lever av ordningen.",
-   "behov": "Analyse av hvordan nettpoker og avviksrapportering påvirker konkurranse og rapporteringskrav, samt innspill til høringen der det er mulig.",
-   "hvorforNaa": "Forslaget er i høringsfase der innspill fortsatt kan påvirke utformingen, og Stortingets merknader om markedsføring (innst. 14 S, 2026-12-10) gjør regelverket til et aktivt politisk tema.",
+   "overskrift": "Forslag om nettpoker for Norsk Tipping og avviksrapportering for største aktører",
+   "hvaSkjer": "Kultur- og likestillingsdepartementet sendte 29. september 2026 på høring forslag om nettpoker for Norsk Tipping, avviksrapportering for de største aktørene og mindre endringer i utbetaling av Belago-midler fra bingo. Familie- og kulturkomiteen ba i Innst. 14 S (2026-2027) 14. desember 2026 regjeringen sikre tydelig praktisering av moderat markedsføring for ",
+   "konsekvenser": "Nettpoker gir Norsk Tipping et nytt produkt og kan flytte kunder fra andre spilltilbud. Avviksrapportering gir nye dokumentasjonskrav for de største aktørene. Belago-endringene påvirker bingoentreprenørers inntekter. Tydeligere regler for markedsføring av ideelle lotterier kan endre vilkårene for totalisator- og bingoaktører.",
+   "behov": "Analyse av hvordan avviksrapporteringskravene og Belago-endringene rammer kundene, og oppfølging av markedsføringsregelverket i dialog med departementet.",
+   "hvorforNaa": "Stortingsbehandlingen av Innst. 14 S pågår i desember 2026, og høringsnotatet er fortsatt grunnlag for den videre utformingen.",
    "tidspunkt": "ikke oppgitt",
    "tjenester": [
     "Analyse av politiske og regulatoriske rammevilkår",
-    "Høringsinnspill",
-    "Politisk strategi og posisjonering"
+    "Myndighetskontakt"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
    "salgsmulighet": true,
    "status": "høring",
    "aktor": "departement eller direktorat",
@@ -650,14 +650,14 @@
     {
      "orgnr": "925836613",
      "navn": "Norsk Tipping AS",
-     "hvorfor": "Forslaget åpner for at Norsk Tipping kan tilby nettpoker, som er ny markedsadgang for selskapet.",
+     "hvorfor": "Høringsforslaget åpner direkte for at Norsk Tipping kan tilby nettpoker, et nytt produkt i selskapets tilbud.",
      "art": "mulighet",
      "kobling": "dokumentert"
     },
     {
      "orgnr": "976925130",
      "navn": "O Kristoffersen Bingodrift AS",
-     "hvorfor": "Endringer i utbetaling av Belago-midler fra bingo kan påvirke inntektsgrunnlaget for bingoentreprenører.",
+     "hvorfor": "Belago-utbetalinger fra bingo og mulige endringer i markedsføringsregler påvirker bingoentreprenørens inntekter.",
      "art": "risiko",
      "kobling": "sannsynlig"
     }
@@ -669,14 +669,15 @@
     "979177003"
    ],
    "berorteTyper": [
-    "pengespillaktører",
-    "bingoaktører",
-    "nettbaserte spilltilbydere"
+    "pengespill",
+    "bingo",
+    "totalisator",
+    "ideelle lotterier"
    ],
    "prioritet": "middels",
-   "prioritetGrunn": "Konkret forslag med tydelig konsekvens for Norsk Tipping, men omfang for øvrige kandidater og frist er uavklart.",
+   "prioritetGrunn": "Konkret forslag for Norsk Tipping, men omfang for andre aktører og innspillsfrist er ikke oppgitt.",
    "betydning": "middels",
-   "hast": "middels",
+   "hast": "lav",
    "sikkerhet": "middels",
    "kilde": {
     "utdrag": "275dcfaaeec0",
@@ -686,13 +687,13 @@
     "avsnitt": 1
    },
    "usikkerhet": {
-    "fakta": "Høringsnotat fra 2026-09-29 foreslår nettpoker, avviksrapportering og endringer for Belago-midler. Høringsfrist er ikke oppgitt i kilden.",
-    "mulig": "Nettpoker kan endre markedsstrukturen og gi Norsk Tipping ny konkurranseposisjon. Belago-endringer kan påvirke bingoinntekter.",
-    "vurdering": "Høringsfristen må avklares før det vurderes om innspill er aktuelt. Omfanget av endringene for Belago er ikke beskrevet i utdraget."
+    "fakta": "Høringsnotatet er datert 29. september 2026, og innspillsfrist er ikke oppgitt. Innst. 14 S (2026-2027) er en komitéinnstilling fra 14. desember 2026.",
+    "mulig": "Nettpoker kan flytte kunder fra andre spilltilbud. Belago-endringer kan endre inntektene for bingoaktører.",
+    "vurdering": "Høringen er trolig avsluttet, så rådgivningen bør rettes mot oppfølging og den videre behandlingen. Omfanget av Belago-endringene er ikke oppgitt i utdraget."
    },
    "historisk": false,
-   "varsle": true,
-   "kostnad": 0.002144
+   "varsle": false,
+   "kostnad": 0.002437
   },
   "pa:grunnrenteskatt": {
    "sak": "grunnrenteskatt",
@@ -855,8 +856,8 @@
     },
     {
      "id": "einnsyn-jp_01m9d90z44e6j9vmvwrxnk4pqf",
-     "versjon": "15",
-     "hash": "51fa659ee269f018"
+     "versjon": "16",
+     "hash": "cea70e5d1f67e16b"
     },
     {
      "id": "einnsyn-jp_01m9dqq0qbe2f9yn8jh73exx32",
@@ -878,19 +879,20 @@
    "modell": "claude-haiku-5-5",
    "dato": "2026-12-14",
    "ingenFunn": false,
-   "overskrift": "Høring om endret bruk av gjeldsopplysninger i gjeldsinformasjonsloven",
-   "hvaSkjer": "Barne- og familiedepartementet har sendt forslag til endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften på høring (2026-12-04), med fokus på endringer i bruken av gjeldsopplysninger. Dokumentene fra november 2026 viser at forslaget har gått gjennom flere departementer før høringen.",
-   "konsekvenser": "Endret bruk av gjeldsopplysninger kan begrense datagrunnlaget for låneformidling, refinansiering og rentesammenligning. Lisensinnehavere for låneformidling med modeller basert på gjeldsdata kan bli direkte berørt.",
-   "behov": "Analyse av hvilke datatilganger og modeller som påvirkes, og bistand med høringssvar hvis fristen fortsatt er åpen.",
-   "hvorforNaa": "Høringen er sendt ut, og departementets forslag er klart nok til at virksomheter bør vurdere konsekvensene for datamodeller før endelig forslag.",
+   "overskrift": "Forslag om endringer i bruken av gjeldsopplysninger i gjeldsinformasjonsloven",
+   "hvaSkjer": "Barne- og familiedepartementet sendte 4. desember 2026 forslag om endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften på høring. Digitaliseringsdirektoratet sendte samtidig høringsbrev om endringer i bruken av gjeldsopplysninger.",
+   "konsekvenser": "Lånformidlere med lisens for låneformidling kan være avhengige av gjeldsopplysninger i kreditt- og refinansieringsvurderinger. Endret bruk kan begrense tilgangen eller gi nye vilkår. Ingressen sier ikke hvilke bestemmelser som endres.",
+   "behov": "Kartlegge hvilke lånformidlere som bruker gjeldsopplysninger i forretningsmodellen og forberede innspill til høringen dersom fristen fortsatt er åpen.",
+   "hvorforNaa": "Høringen er nylig sendt ut, og innspill kan fortsatt påvirke utformingen av endringene.",
    "tidspunkt": "ikke oppgitt",
    "tjenester": [
     "Analyse av politiske og regulatoriske rammevilkår",
     "Høringsinnspill",
-    "Myndighetskontakt"
+    "Interessent- og maktkartlegging"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
    "salgsmulighet": true,
    "status": "høring",
    "aktor": "departement eller direktorat",
@@ -898,82 +900,82 @@
     {
      "orgnr": "997523814",
      "navn": "Lendo AS",
-     "hvorfor": "Lisens for låneformidling og kontoinformasjon. Virksomheten bygger på nettsteder for formidling av finansielle tjenester.",
+     "hvorfor": "Lisens for låneformidling; forretningsmodellen kan avhenge av gjeldsopplysninger, men dette er ikke dokumentert i kilden.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "921320639",
      "navn": "Uno Finans AS",
-     "hvorfor": "Lisens for låneformidling. Virksomheten er formidling av finansielle tjenester.",
+     "hvorfor": "Lisens for låneformidling; forretningsmodellen kan avhenge av gjeldsopplysninger.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "917454000",
      "navn": "Sambla Group AS",
-     "hvorfor": "Lisens for låneformidling og økonomisk rådgivning. Modeller for rådgivning kan være avhengige av gjeldsdata.",
+     "hvorfor": "Lisens for låneformidling og økonomisk rådgivning; avhengighet av gjeldsdata må verifiseres.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "998543320",
      "navn": "Axo Finans AS",
-     "hvorfor": "Lisens for låneformidling. Formidling av finansielle produkter kan være avhengig av gjeldsopplysninger.",
+     "hvorfor": "Lisens for låneformidling; forretningsmodellen kan avhenge av gjeldsopplysninger.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "987214597",
      "navn": "Eiendomsfinans Drift AS",
-     "hvorfor": "Lisens for låneformidling av lån mellom låntakere og utlånsaktører.",
+     "hvorfor": "Lisens for låneformidling av lån mellom låntakere og utlånsaktører; avhengighet av gjeldsdata må verifiseres.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "994887203",
      "navn": "Consort AS",
-     "hvorfor": "Lisens for låneformidling og forsikringsformidling. Kundedata kan være berørt.",
+     "hvorfor": "Lisens for låneformidling; konsulenttjenester kan avhenge av gjeldsopplysninger.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "921670605",
      "navn": "Zen Finans AS",
-     "hvorfor": "Lisens for låneformidling som agent for bank.",
+     "hvorfor": "Lisens for låneformidling som agent for bank; avhengighet av gjeldsdata må verifiseres.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "921695322",
      "navn": "Horde AS",
-     "hvorfor": "Lisens for låneformidling og betalingstjenester. Virksomheten har betalingsdata som kan være berørt.",
+     "hvorfor": "Lisens for låneformidling og betalingsforetak; bruk av kontoinformasjon kan berøres.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "920423205",
      "navn": "Okida Finans AS",
-     "hvorfor": "Lisens for låneformidling. Finansieringsløsninger kan være avhengige av gjeldsdata.",
+     "hvorfor": "Lisens for låneformidling; finansieringsløsninger kan avhenge av gjeldsopplysninger.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "921534191",
      "navn": "Hayon AS",
-     "hvorfor": "Lisens for låneformidling. Forbrukerstøtte innen økonomi kan være avhengig av gjeldsopplysninger.",
+     "hvorfor": "Lisens for låneformidling; forbrukerstøtte innen økonomi kan avhenge av gjeldsopplysninger.",
      "art": "risiko",
      "kobling": "sannsynlig"
     }
    ],
    "avviste": [],
    "berorteTyper": [
-    "låneformidlere",
-    "betalingsforetak",
-    "finansiell rådgivning"
+    "låneformidling",
+    "refinansiering",
+    "kredittinformasjon"
    ],
    "prioritet": "middels",
-   "prioritetGrunn": "Konkret høringsforslag med mulig betydning for låneformidlere, men kun ingress er lest og omfanget er uavklart.",
+   "prioritetGrunn": "Potensielt stor betydning for lånformidlere, men konkret innhold er bare kjent fra ingressen.",
    "betydning": "middels",
    "hast": "middels",
    "sikkerhet": "lav",
@@ -985,13 +987,13 @@
     "avsnitt": 1
    },
    "usikkerhet": {
-    "fakta": "Høring fra Barne- og familiedepartementet datert 2026-12-04. Høringsfrist er ikke oppgitt. Det er bare lest tittel og ingress.",
-    "mulig": "Begrenset tilgang til gjeldsopplysninger kan svekke modeller for refinansiering og rentesammenligning.",
-    "vurdering": "Konkrete bestemmelser er ikke lest. Det må avklares om frist er åpen og hvilke bestemmelser som endres før konsekvensene for kandidatene kan vurderes. Bare tittel og ingress er lest."
+    "fakta": "Kun tittel og ingress er lest. Høringsfrist er ikke oppgitt. Høringsbrev fra Digitaliseringsdirektoratet er datert 4. desember 2026.",
+    "mulig": "Begrenset tilgang til eller endret bruk av gjeldsopplysninger kan ramme lånformidlere og refinansieringstjenester.",
+    "vurdering": "Relevansen avhenger av hvilken bestemmelse som endres. Dette må verifiseres i fulltekst før pitch. Bare tittel og ingress er lest."
    },
    "historisk": false,
    "varsle": false,
-   "kostnad": 0.002144
+   "kostnad": 0.002437
   },
   "pa:konsesjonskraft-pris": {
    "sak": "konsesjonskraft-pris",
@@ -1450,16 +1452,21 @@
    "signaler": [
     "e3a9911dfbf1",
     "e375d5a1d3e5",
+    "73dc427fc705",
     "03b93d0b1613",
     "2ed2297115d8",
-    "341a608bd803",
-    "35a16b4ed122"
+    "341a608bd803"
    ],
    "dokumenter": [
     {
      "id": "stortinget-inns-202627-003s",
      "versjon": "2026-12-11T11:19:52.000Z",
      "hash": "63e7501ebbabd064"
+    },
+    {
+     "id": "stortinget-inns-202627-014s",
+     "versjon": "2026-12-14T12:54:22.000Z",
+     "hash": "677c2c5e9a71d0ab"
     },
     {
      "id": "stortinget-inns-202526-455s",
@@ -1481,104 +1488,57 @@
    "modell": "claude-haiku-5-5",
    "dato": "2026-12-14",
    "ingenFunn": false,
-   "overskrift": "Frp foreslår halvert merverdiavgift på næringsmidler fra 1. april 2027",
-   "hvaSkjer": "Fremskrittspartiet foreslår i innstilling til Innst. 3 S (2026-2027) å halvere merverdiavgiften på næringsmidler fra 15 til 7,5 pst. Venstre foreslår samtidig å fjerne avgiften på frukt og grønt og øke den på kjøtt, mens NOU 2026: 9 anbefaler å heve lav sats fra 12 til 15 pst.",
-   "konsekvenser": "Lavere avgift på næringsmidler kan presse prisene og marginene for kjøtt- og fjørfeprodusenter, og endre etterspørselen mellom kjøtt og andre varer. Venstres forslag om høyere avgift på kjøtt ville ramme samme kandidater direkte.",
-   "behov": "Analyse av hvordan prisendringer og avgiftsforslag påvirker kjøtt- og fjørfekjeder, og posisjonering overfor finanskomiteen før budsjettbehandlingen.",
-   "hvorforNaa": "Innstillingene er datert 11. desember 2026 og behandles i Stortinget nå, mens NOU-forslagene om lav sats fortsatt kan påvirkes i videre behandling.",
-   "tidspunkt": "Foreslått ikrafttredelse 1. april 2027 gjelder kun Frp-forslaget og er ikke vedtatt.",
+   "overskrift": "Stortinget ber regjeringen fremme forslag om halvert mva på matvarer",
+   "hvaSkjer": "Finanskomiteen ba i Innst. 455 S (2025-2026) regjeringen fremme forslag om å halvere merverdiavgiften på matvarer. Fremskrittspartiet foreslår i Innst. 3 S (2026-2027) halvering på næringsmidler fra 1. april 2027, mens Venstre vil fjerne avgiften på frukt og grønt og øke den på kjøtt.",
+   "konsekvenser": "Lavere sats på kjøtt og næringsmidler kan endre pris, volum og lønnsomhet for kjøtt- og eggprodusenter. Venstres forslag om høyere avgift på kjøtt ville gi motsatt effekt. Forslagene er ikke vedtatt, og effekten er indirekte.",
+   "behov": "Følge behandlingen av Innst. 3 S og regjeringens videre oppfølging, og vurdere effekten for kjøttprodusenter.",
+   "hvorforNaa": "Finanskomiteens innstilling er datert 11. desember 2026, og behandlingen i Stortinget pågår.",
+   "tidspunkt": "Fremskrittspartiet foreslår 1. april 2027; ellers ikke oppgitt.",
    "tjenester": [
     "Analyse av politiske og regulatoriske rammevilkår",
-    "Politisk scenarioanalyse",
     "Løpende politisk monitorering"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "forslag fra opposisjonen",
+   "foreslatteSelskaper": [],
    "salgsmulighet": false,
-   "status": "tidlig signal",
+   "status": "formelt forslag",
    "aktor": "opposisjon",
    "selskaper": [
     {
      "orgnr": "938752648",
      "navn": "Nortura SA",
-     "hvorfor": "Nortura omsetter kjøtt og egg fra medlemmenes produksjon; avgiftsendringer på næringsmidler og kjøtt påvirker prissetting og etterspørsel.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "930054968",
-     "navn": "Fatland Ølen AS",
-     "hvorfor": "Slakting og videreforedling av kjøtt; prispress og endret etterspørsel etter kjøttprodukter.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "981682912",
-     "navn": "Nordfjord Kjøtt AS",
-     "hvorfor": "Produksjon av kjøtt- og fjørfevarer; påvirkes av avgift og prisnivå på næringsmidler.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "913251342",
-     "navn": "Fatland Jæren AS",
-     "hvorfor": "Slakting og videreforedling av kjøtt; påvirkes av prisnivå og avgiftsendringer på kjøtt.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "980403815",
-     "navn": "Den Stolte Hane AS",
-     "hvorfor": "Slakt og videreforedling av fjørfe; påvirkes av prisnivå på næringsmidler.",
-     "art": "risiko",
+     "hvorfor": "Kjøttprodusent og samvirke; prisendringer på kjøtt og næringsmidler kan påvirke omsetning og resultat.",
+     "art": "mulighet",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "980411133",
      "navn": "Norsk Kylling AS",
-     "hvorfor": "Slakting og markedsføring av fjørfeprodukter; påvirkes av prisnivå og avgiftsendringer.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "997754123",
-     "navn": "Norfersk AS",
-     "hvorfor": "Produksjon og salg av kjøttprodukter til dagligvarekjede; påvirkes av prisnivå og avgift.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "937070632",
-     "navn": "Grilstad AS",
-     "hvorfor": "Produksjon av kjøtt- og fjørfevarer; påvirkes av prisnivå og avgiftsendringer.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "934097238",
-     "navn": "Furuseth AS",
-     "hvorfor": "Slaktervirksomhet og handel med kjøtt; påvirkes av avgift på kjøtt og næringsmidler.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "934469801",
-     "navn": "Fatland Oslo AS",
-     "hvorfor": "Slakting, skjæring og videreforedling av kjøtt; påvirkes av prisnivå og avgiftsendringer.",
-     "art": "risiko",
+     "hvorfor": "Fjørfeprodusent; lavere avgift på næringsmidler kan endre pris og etterspørsel.",
+     "art": "mulighet",
      "kobling": "sannsynlig"
     }
    ],
-   "avviste": [],
-   "berorteTyper": [
-    "kjøttprodusenter",
-    "fjørfeprodusenter",
-    "dagligvareleverandører"
+   "avviste": [
+    "930054968",
+    "981682912",
+    "913251342",
+    "980403815",
+    "997754123",
+    "937070632",
+    "934097238",
+    "934469801"
    ],
-   "prioritet": "middels",
-   "prioritetGrunn": "Forslagene er ikke vedtatt og flertall er ikke dokumentert, men betydningen for kjøttbransjen er stor.",
-   "betydning": "høy",
-   "hast": "middels",
+   "berorteTyper": [
+    "kjøtt og egg",
+    "næringsmidler",
+    "matvareproduksjon"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Mindretallsforslag og merknader uten vedtak; konsekvensene for næringsmidler er indirekte.",
+   "betydning": "middels",
+   "hast": "lav",
    "sikkerhet": "lav",
    "kilde": {
     "utdrag": "e3a9911dfbf1",
@@ -1588,13 +1548,13 @@
     "avsnitt": 89
    },
    "usikkerhet": {
-    "fakta": "Frp foreslår halvering fra 1. april 2027 i Innst. 3 S (2026-2027). Venstre foreslår å fjerne avgift på frukt og grønt og øke den på kjøtt. Stortinget bad regjeringen i juni 2026 om forslag om halvering på matvarer.",
-    "mulig": "Lavere pris på kjøtt kan redusere marginer, mens økt avgift på kjøtt ville ramme etterspørselen direkte.",
-    "vurdering": "Frp-forslaget er partipolitisk og uten dokumentert flertall. Konsekvensene per selskap avhenger av hvordan avgiften eventuelt innføres og av prissettingen i kjeden."
+    "fakta": "Forslagene er merknader i innstillinger, ikke vedtak. Innst. 455 S ber regjeringen fremme forslag om halvert merverdiavgift på matvarer.",
+    "mulig": "Lavere sats kan påvirke pris, volum og lønnsomhet for kjøttprodusenter og grossister.",
+    "vurdering": "Så lenge flertall og regjering ikke står bak forslagene, er dette en politisk intensjon. NOU 2026:9 nevner økte skatteinntekter fra mva-grunnlag, men ikke konkret for matvarer."
    },
    "historisk": false,
    "varsle": false,
-   "kostnad": 0.001893
+   "kostnad": 0.002437
   },
   "pa:stortinget-inns-202627-099l": {
    "sak": "stortinget-inns-202627-099l",
@@ -1748,111 +1708,106 @@
    "dokumenter": [
     {
      "id": "stortinget-inns-202627-004l",
-     "versjon": "2026-12-10T18:44:53.000Z",
-     "hash": "cf01316e90a5feda"
+     "versjon": "2026-12-14T12:23:21.000Z",
+     "hash": "77a11eefcff5c5f2"
     }
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
    "dato": "2026-12-14",
    "ingenFunn": false,
-   "overskrift": "Endret fradrag for avgift på oppdrettsfisk i grunnrenteskatten for havbruk",
-   "hvaSkjer": "Proposisjonen om skatter og avgifter 2027 avgrenser fradrag for avgift på oppdrettsfisk i grunnrenteskatten for havbruk, jf. skatteloven § 19-4 tredje ledd. Innstillingen fra finanskomiteen er datert 10. desember 2026.",
-   "konsekvenser": "Endret fradrag påvirker grunnrenteskatten for oppdrettsselskaper direkte og kan endre skattebelastningen og lønnsomheten i produksjonen.",
-   "behov": "Analyse av skattevirkningen for havbruksselskaper og bistand med innspill eller oppfølging av endringen før vedtak.",
-   "hvorforNaa": "Innstillingen er datert 10. desember 2026 og behandles nå, og endringen gjelder fra vedtak.",
+   "overskrift": "Avgrenset fradrag for avgift på oppdrettsfisk i grunnrenteskatten for havbruk",
+   "hvaSkjer": "Finanskomiteen innstiller i Innst. 4 L (2026-2027) på endringer i skatteloven og merverdiavgiftsloven, herunder avgrensning av fradrag for avgift på oppdrettsfisk i grunnrenteskatten for havbruk. Dette er komiteens innstilling, ikke vedtatt, og det er ikke oppgitt hvilke partier som står bak.",
+   "konsekvenser": "Avgrensning av fradraget vil redusere skattegrunnlaget for kjøpere av fôr og tjenester med avgift og dermed endre grunnrenteskatten for oppdrettere med tillatelser i havbruk. Størrelsen per selskap er ikke oppgitt i kilden og må avklares mot selskapenes egne regnskaper.",
+   "behov": "Analyse av hvordan avgrensningen slår ut for de enkelte oppdretterne og eventuell politisk oppfølging før vedtak.",
+   "hvorforNaa": "Innstillingen er datert i dag, og vedtak er neste steg, slik at tidsvinduet for innspill og påvirkning er i ferd med å lukkes.",
    "tidspunkt": "ikke oppgitt",
    "tjenester": [
     "Analyse av politiske og regulatoriske rammevilkår",
-    "Rapporter, faktaark og kommunikasjonsunderlag",
-    "Løpende politisk monitorering"
+    "Myndighetskontakt"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
    "salgsmulighet": true,
    "status": "formelt forslag",
-   "aktor": "regjeringen",
+   "aktor": "annen",
    "selskaper": [
-    {
-     "orgnr": "916146337",
-     "navn": "Mowi Markets Norway AS",
-     "hvorfor": "Oppdrettsselskap som betaler grunnrenteskatt; fradrag for avgift påvirkes direkte.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
     {
      "orgnr": "964118191",
      "navn": "Mowi",
-     "hvorfor": "Laksoppdretter; fradrag i grunnrenteskatten for havbruk påvirkes direkte.",
+     "hvorfor": "Oppdretter av matfisk underlagt grunnrenteskatt for havbruk; avgrenset fradrag for avgift på oppdrettsfisk rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "966840528",
      "navn": "Salmar Farming AS",
-     "hvorfor": "Oppdrett av matfisk; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Oppdretter av matfisk; avgrenset fradrag i grunnrenteskatten rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "961922976",
      "navn": "Cermaq Norway",
-     "hvorfor": "Lakseoppdretter; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Lakseoppdretter i Nordland og Finnmark; avgrenset fradrag i grunnrenteskatten rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "985848718",
      "navn": "Lerøy Midt AS",
-     "hvorfor": "Oppdrett av fisk; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Oppdrett og foredling av fisk; avgrenset fradrag i grunnrenteskatten rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "985940460",
      "navn": "Lerøy Aurora AS",
-     "hvorfor": "Produksjon og salg av sjømat; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Produksjon og salg av sjømat; avgrenset fradrag i grunnrenteskatten rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "955750802",
      "navn": "Nordlaks Oppdrett AS",
-     "hvorfor": "Fiskeoppdrett; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Fiskeoppdrett; avgrenset fradrag i grunnrenteskatten rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "886813082",
      "navn": "Lerøy Vest AS",
-     "hvorfor": "Fiskeoppdrett; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Fiskeoppdrett; avgrenset fradrag i grunnrenteskatten rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "838065392",
      "navn": "Grieg Seafood Rogaland AS",
-     "hvorfor": "Produksjon av sjømat; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Produksjon av rogn og sjømat; mulig berørt, men koblingen til matfiskproduksjon er svakere.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "836597702",
      "navn": "Seashore Sjø AS",
-     "hvorfor": "Fiskeoppdrett; påvirkes av endret fradrag i grunnrenteskatten.",
+     "hvorfor": "Fiskeoppdrett; avgrenset fradrag i grunnrenteskatten rammer produksjonen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     }
    ],
-   "avviste": [],
+   "avviste": [
+    "916146337"
+   ],
    "berorteTyper": [
-    "oppdrettsselskaper",
-    "havbruksselskaper"
+    "havbruksselskaper med grunnrenteskatt",
+    "leverandører av fôr og avgiftsbelagte tjenester til oppdrett"
    ],
    "prioritet": "middels",
-   "prioritetGrunn": "Konkret skattendring for hele havbruksnæringen, men omfang per selskap er ikke oppgitt.",
-   "betydning": "middels",
-   "hast": "middels",
+   "prioritetGrunn": "Konkret endring med tydelig kostnadseffekt for identifiserbare oppdrettere, men beløp, fremdrift og fordeling per selskap er ikke oppgitt.",
+   "betydning": "høy",
+   "hast": "høy",
    "sikkerhet": "middels",
    "kilde": {
     "utdrag": "fb1282ada9e7",
@@ -1862,24 +1817,388 @@
     "avsnitt": 26
    },
    "usikkerhet": {
-    "fakta": "Proposisjonen avgrenser fradrag for avgift på oppdrettsfisk i grunnrenteskatten for havbruk. Innstillingen er datert 10. desember 2026.",
-    "mulig": "Mindre fradrag gir høyere grunnrenteskatt for oppdrettsselskaper.",
-    "vurdering": "Utdraget viser ikke hvor stor endringen er eller om den er vedtatt. Koblingen er sannsynlig for alle selskapene."
+    "fakta": "Kilden er en innstilling fra finanskomiteen med henvisning til proposisjonens punkt 8.1 og lovforslag i skatteloven § 19-4 tredje ledd. Proposisjonens tekst er ikke hentet inn.",
+    "mulig": "Lavere fradrag gir høyere grunnrenteskatt for havbruksselskaper og mulig endring i lønnsomhet og investeringsvilje.",
+    "vurdering": "Avgrensningen er reell og rammer havbruk direkte, men kobling per selskap er sannsynlig, ikke dokumentert, og omfanget er uavklart."
+   },
+   "historisk": false,
+   "varsle": true,
+   "kostnad": 0.001488
+  },
+  "helse:bf-160-2026": {
+   "sak": "bf-160-2026",
+   "plattform": "helse",
+   "signaler": [
+    "bf-160-2026"
+   ],
+   "dokumenter": [
+    {
+     "id": "bf-160-2026",
+     "versjon": "d10eb204e4f6c582"
+    }
+   ],
+   "grunnlag": "protokoll",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": false,
+   "overskrift": "Letermovir innført for nyretransplanterte med D+/R- og valganciklovir-intoleranse",
+   "hvaSkjer": "Beslutningsforum for nye metoder innførte 2026-12-07 letermovir (Prevymis) for en smal subgruppe av nyretransplanterte pasienter med høy CMV-risiko. Vilkåret er at pasienten ikke tolererer valganciklovir.",
+   "konsekvenser": "Innføring gir markedsadgang i sykehus for en avgrenset pasientgruppe. Volumet er begrenset av vilkåret om valganciklovir-intoleranse, og betydningen for leverandøren er størst i sykehusinnkjøp og oppfølging av bruksvilkårene.",
+   "behov": "Støtte til implementering og kommunikasjon mot sykehus og fagmiljø innenfor vilkårene i vedtaket.",
+   "hvorforNaa": "Vedtaket er fattet, og innføringen i sykehus og oppfølging av vilkårene er nå aktuelt.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Rapporter, faktaark og kommunikasjonsunderlag",
+    "Myndighetskontakt"
+   ],
+   "vindu": "etter beslutning",
+   "endringstype": "vedtak",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": true,
+   "status": "vedtatt endring",
+   "aktor": "Beslutningsforum",
+   "selskaper": [
+    {
+     "orgnr": "nm-ID2023_081",
+     "navn": "Merck Sharp & Dohme B.V.",
+     "hvorfor": "Leverandør av Prevymis, som er metoden som er innført i Nye metoder.",
+     "art": "mulighet",
+     "kobling": "dokumentert"
+    }
+   ],
+   "avviste": [],
+   "berorteTyper": [
+    "nyretransplanterte pasienter",
+    "sykehus som forhandler og bruker metoden"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Smal indikasjon med vilkår om valganciklovir-intoleranse. Handlingsrommet for rådgivning er begrenset.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "høy",
+   "kilde": {
+    "utdrag": "bf-160-2026",
+    "sitat": "Letermovir (Prevymis) innføres til behandling av nyretransplanterte pasienter som har høy risiko for å utvikle primær cytomegalovirus (CMV) sykdom (D+/R-).",
+    "dok": "bf-2026-12-07"
+   },
+   "usikkerhet": {
+    "fakta": "Beslutningsforum vedtok innføring 2026-12-07 med vilkår om at behandlingen kun brukes ved intoleranse for valganciklovir. Registerstatus er innført.",
+    "mulig": "Begrenset pasientvolum og begrenset prisrom, avhengig av sykehusenes bruk av vilkåret.",
+    "vurdering": "Vedtaket er en reell beslutning, men med smalt omfang. Volum, pris og faktisk bruk er ikke oppgitt i kilden."
    },
    "historisk": false,
    "varsle": false,
-   "kostnad": 0.001893
+   "kostnad": 0.001488
+  },
+  "helse:bf-144-2026": {
+   "sak": "bf-144-2026",
+   "plattform": "helse",
+   "signaler": [
+    "bf-144-2026"
+   ],
+   "dokumenter": [
+    {
+     "id": "bf-144-2026",
+     "versjon": "8e3ea2ec45c24709"
+    }
+   ],
+   "grunnlag": "protokoll",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": false,
+   "overskrift": "Brentuksimabvedotin innført for avgrenset gruppe Hodgkins lymfom-pasienter",
+   "hvaSkjer": "Beslutningsforum for nye metoder innførte 2026-11-16 brentuksimabvedotin (Adcetris) i kombinasjon med BrECADD for voksne med tidligere ubehandlet CD30+ Hodgkins lymfom. Behandlingen er forbeholdt pasienter som oppfyller minst ett kliniske kriterier i vedtaket.",
+   "konsekvenser": "Innføring gir markedsadgang for en avgrenset gruppe pasienter. Betydningen for leverandøren avhenger av hvor mange som oppfyller kriteriene, og av sykehusenes bruk av vilkårene.",
+   "behov": "Støtte til oppfølging og informasjon mot sykehus og fagmiljø innenfor vilkårene i vedtaket.",
+   "hvorforNaa": "Vedtaket er fattet, og oppfølging i sykehus og prisforhandlinger er nå aktuelt.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Rapporter, faktaark og kommunikasjonsunderlag",
+    "Myndighetskontakt"
+   ],
+   "vindu": "etter beslutning",
+   "endringstype": "vedtak",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": true,
+   "status": "vedtatt endring",
+   "aktor": "Beslutningsforum",
+   "selskaper": [
+    {
+     "orgnr": "nm-ID2025_052",
+     "navn": "Takeda Pharma A/S",
+     "hvorfor": "Leverandør av Adcetris, som er metoden som er innført i Nye metoder.",
+     "art": "mulighet",
+     "kobling": "dokumentert"
+    }
+   ],
+   "avviste": [],
+   "berorteTyper": [
+    "voksne pasienter med Hodgkins lymfom",
+    "sykehus som forhandler og bruker metoden"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Avgrenset indikasjon med kliniske kriterier. Handlingsrommet for rådgivning er begrenset.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "høy",
+   "kilde": {
+    "utdrag": "bf-144-2026",
+    "sitat": "Brentuksimabvedotin (Adcetris) innføres til voksne pasienter med tidligere ubehandlet CD30+ Hodgkins lymfom (HL) stadium IIB med risikofaktorer, stadium III eller IV i kombinasjon med etoposid, cyklofosfamid, doksorubicin, dakarbazin og deksametason (BrECADD).",
+    "dok": "bf-2026-11-16"
+   },
+   "usikkerhet": {
+    "fakta": "Beslutningsforum vedtok innføring 2026-11-16 med kliniske kriterier for bruk. Registerstatus er innført. Kilden oppgir ikke volum eller pris.",
+    "mulig": "Begrenset pasientvolum og begrenset prisrom, avhengig av oppfyllelse av kriteriene.",
+    "vurdering": "Vedtaket er reelt, men med smalt omfang. Volum, pris og finansieringsvilkår er uavklart."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001488
+  },
+  "pa:horing-3194760": {
+   "sak": "horing-3194760",
+   "plattform": "pa",
+   "signaler": [
+    "34a02ba6ca9e"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3194760",
+     "versjon": "meta",
+     "hash": "8d6bfd2535a26747"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Eierstyring av statlig selskap (generalforsamling i stedet for bedriftsforsamling). Ingen endring i rammevilkår for næringslivet. Kun tittel og ingress er lest. Kandidatene er bryggerier og drikkevareprodusenter uten påvist tilknytning til ",
+   "overskrift": "Forslag om generalforsamling i Vinmonopolet og opphevelse av bedriftsforsamling",
+   "hvaSkjer": "Helse- og omsorgsdepartementet sender forslag til endring i vinmonopolloven på høring. Innholdet utover tittel og ingress er ikke lest.",
+   "konsekvenser": "Ikke oppgitt. Ingen påvist betydning for kandidatene.",
+   "behov": "Ingen bistand anbefalt på nåværende grunnlag.",
+   "hvorforNaa": "Høringsnotat fra 2026-11-25. Frist er ikke oppgitt.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Løpende politisk monitorering"
+   ],
+   "vindu": "etter beslutning",
+   "endringstype": "enkeltsak",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "914670705",
+    "976388097",
+    "990666466",
+    "876862522",
+    "837105382",
+    "975967093",
+    "912696553",
+    "994073621",
+    "927088428"
+   ],
+   "berorteTyper": [],
+   "prioritet": "lav",
+   "prioritetGrunn": "Kun tittel og ingress. Ingen påvist kommersiell betydning.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "34a02ba6ca9e",
+    "sitat": "Høring - Forslag til endringer i vinmonopolloven - innføring av generalforsamling, opphevelse av bedriftsforsamling mv.",
+    "dok": "horing-3194760",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høring fra Helse- og omsorgsdepartementet 2026-11-25 om generalforsamling og opphevelse av bedriftsforsamling i vinmonopolloven.",
+    "mulig": "Ingen kjent konsekvens for kandidatene.",
+    "vurdering": "Kun tittel og ingress lest. Kandidatene er valgt på næringskode og har ingen påvist tilknytning til eierstyringen."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001695
+  },
+  "pa:horing-3193201": {
+   "sak": "horing-3193201",
+   "plattform": "pa",
+   "signaler": [
+    "30c24b0adcf8"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3193201",
+     "versjon": "meta",
+     "hash": "60a8ed30fb4f6696"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": false,
+   "overskrift": "Områdetildeling for havbruk til havs i Trænabanken, Frøyabanken og Norskerenna",
+   "hvaSkjer": "Nærings- og fiskeridepartementet sender forskrift om tildeling av tre nye havbruksområder og utkast til veileder for områdeplan på høring. Tildelingsmodell og søkere er ikke oppgitt i utdraget.",
+   "konsekvenser": "Tilgang til nye produksjonsområder til havs er avgjørende for vekst hos lakseprodusenter. Selskaper med kapasitet til å søke og eksisterende lisenser har størst mulighet. Tildelingsvilkårene avgjør hvem som vinner.",
+   "behov": "Analyse av hvordan tildelingsvilkår og veileder påvirker søknadsstrategi for de aktuelle selskapene, og høringsinnspill der fristen fortsatt er åpen.",
+   "hvorforNaa": "Høringsnotat fra 2026-11-17. Vilkårene kan fortsatt påvirkes i høringen, men frist er ikke oppgitt.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Analyse av politiske og regulatoriske rammevilkår",
+    "Høringsinnspill"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": true,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "964118191",
+     "navn": "Mowi",
+     "hvorfor": "Storskala lakseoppdretter. Nye områder gir vekstkapasitet, men søkere er ikke oppgitt i utdraget.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "966840528",
+     "navn": "Salmar Farming AS",
+     "hvorfor": "Oppdrettsselskap med kapasitet til å søke om nye områder. Søkere er ikke oppgitt i utdraget.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "985848718",
+     "navn": "Lerøy Midt AS",
+     "hvorfor": "Oppdretts- og foredlingsselskap. Mulig søker i nye områder, ikke bekreftet i utdraget.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "916146337",
+    "961922976",
+    "985940460",
+    "955750802",
+    "886813082",
+    "838065392",
+    "836597702"
+   ],
+   "berorteTyper": [
+    "havbruk til havs"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret forslag om nye områder, men kun ingress er lest og tildelingsform er ukjent.",
+   "betydning": "middels",
+   "hast": "middels",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "30c24b0adcf8",
+    "sitat": "Høring av områdetildelingsforskrift, endringer i laksetildelingsforskriften, og utkast til veileder til områdeplan",
+    "dok": "horing-3193201",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høring fra Nærings- og fiskeridepartementet 2026-11-17 om områdetildelingsforskrift for tre områder, endring i laksetildelingsforskriften og utkast til veileder for områdeplan.",
+    "mulig": "Tilgang til nye produksjonsområder for eksisterende lakseprodusenter.",
+    "vurdering": "Kun ingress lest. Tildelingsmodell, vilkår og frist er ikke oppgitt. Selskapsvalget bygger på næringskode og må bekreftes mot søkerlister."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001695
+  },
+  "pa:horing-3190736": {
+   "sak": "horing-3190736",
+   "plattform": "pa",
+   "signaler": [
+    "89c221468e6c"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3190736",
+     "versjon": "meta",
+     "hash": "8da0ac39eacbfa5d"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": false,
+   "overskrift": "Lovendringer for vindkraft på land og innsigelsesordningen i energisaker",
+   "hvaSkjer": "Energidepartementet sender forslag til endringer i energiloven, plan- og bygningsloven, vannressursloven, vassdragsreguleringsloven og havenergiloven på høring. Lovarbeidet ble varslet 7. august 2026.",
+   "konsekvenser": "Endret innsigelsesordning og vilkår for vindkraft på land kan påvirke tidsløp og risiko for utbygging. Statkraft har vind og vannkraft, og endringer i innsigelse kan også gjelde vannkraftsaker. Statnett påvirkes via nettilknytning. Interessene kan være ulike: utbyggere ønsker kortere saksbehandling, mens lokale myndigheter og berørte interesser kan ønske sterkere innsigelse.",
+   "behov": "Analyse av hvordan forslagene endrer tidsløp og risiko for vindkraftprosjekter, og høringsinnspill der fristen fortsatt er åpen.",
+   "hvorforNaa": "Høringsnotat fra 2026-11-06. Frist er ikke oppgitt i utdraget og må verifiseres før innspill.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Analyse av politiske og regulatoriske rammevilkår",
+    "Høringsinnspill"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": true,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "987059729",
+     "navn": "Statkraft",
+     "hvorfor": "Produsent av vannkraft og vindkraft. Forslaget kan påvirke vindkraftutbygging og innsigelse i vannkraftsaker.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "962986633",
+     "navn": "Statnett",
+     "hvorfor": "Systemansvarlig og nettselskap. Nye vindkraftprosjekter og endret innsigelse påvirker nettilknytning og tidsløp for nettutbygging.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "930187240",
+    "882973972",
+    "976944682",
+    "819449392",
+    "982584027",
+    "980489698",
+    "980335216",
+    "976894677"
+   ],
+   "berorteTyper": [
+    "vindkraft på land",
+    "vannkraft"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret lovforslag med betydning for utbyggingsrisiko. Kun ingress er lest, og frist og detaljer er ikke oppgitt.",
+   "betydning": "middels",
+   "hast": "middels",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "89c221468e6c",
+    "sitat": "Høring av forslag til lovendringer – vindkraft på land, innsigelsesordningen i energi- og vassdragssaker mv.",
+    "dok": "horing-3190736",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høring fra Energidepartementet 2026-11-06 om lovendringer for vindkraft på land og innsigelsesordningen i energi- og vassdragssaker.",
+    "mulig": "Endret tidsløp og risiko for vindkraft på land, og mulig påvirkning av vannkraftsaker.",
+    "vurdering": "Kun tittel og ingress lest. Innholdet i endringene og fristen er uavklart. Kandidatvalget bygger på næringskode og må bekreftes."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001695
   }
  },
  "ko": {
-  "tid": "2026-12-14T11:51:05.792Z",
-  "antall": 5,
-  "saker": [
-   "bf-160-2026",
-   "bf-144-2026",
-   "horing-3194760",
-   "horing-3193201",
-   "horing-3190736"
-  ]
+  "tid": "2026-12-14T13:18:02.935Z",
+  "antall": 0,
+  "saker": []
  }
 }
