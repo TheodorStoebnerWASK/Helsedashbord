@@ -1,5 +1,25 @@
 [
  {
+  "tid": "2026-12-14T08:29:05.072Z",
+  "sekunder": 155,
+  "kandidater": 2209,
+  "ko": 2,
+  "behandlet": 2,
+  "feilet": 0,
+  "venter": 0,
+  "iKo": 0,
+  "nyeSignaler": 11,
+  "signaler": 7183,
+  "ki": {
+   "billig": 0,
+   "grundig": 0,
+   "kostnad": 0,
+   "feil": [
+    "400 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This API key is not scoped to a workspace, so this request must include the anthropic-wor"
+   ]
+  }
+ },
+ {
   "tid": "2026-12-14T08:25:28.251Z",
   "sekunder": 167,
   "kandidater": 2090,
