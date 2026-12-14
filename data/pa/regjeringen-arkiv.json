@@ -75122,5 +75122,14 @@
   "type": "Rapport",
   "feed": "Dokument",
   "fast": true
+ },
+ "3197036": {
+  "dep": 709,
+  "tittel": "Enighet mellom Norge og EU om adgang for å fiske norsk vårgytende sild og kolmule i 2027",
+  "beskrivelse": "Norge og EU har kommet til enighet om en avtale om adgang i hverandres farvann for fiske etter norsk vårgytende sild (nvg-sild) og kolmule i 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/enighet-mellom-norge-og-eu-om-adgang-for-a-fiske-norsk-vargytende-sild-og-kolmule-i-2027/id3197036/",
+  "dato": "2026-12-14T09:00:23.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
