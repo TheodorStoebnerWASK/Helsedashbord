@@ -60,7 +60,9 @@ export const bransjerForNace = (koder: string[]) => BRANSJER.filter((b) => koder
 
 // ---------- Interne data (privat Blob) ----------
 export type Vurdering = 'relevant' | 'irrelevant' | 'usikker';
-export interface SignalVurdering { status: Vurdering; av: string; dato: string; notat?: string; historikk?: { status: Vurdering; av: string; dato: string }[] }
+/** Utdyping av vurderingen: feil selskapskobling, feil politisk vurdering, allerede kjent, særlig godt funn */
+export type VurderingArt = 'feilkobling' | 'feilvurdering' | 'kjent' | 'godt';
+export interface SignalVurdering { status: Vurdering; art?: VurderingArt; av: string; dato: string; notat?: string; historikk?: { status: Vurdering; av: string; dato: string }[] }
 export type MulighetStatus = 'ny' | 'lagret' | 'vurdert' | 'avvist' | 'overfort';
 /** Kontekstuell KI-vurdering av ett signal for ett selskap (de seks spørsmålene i oppdraget) */
 export interface MulighetKi { modell: string; dato: string; nytt: string; endres: string; hvem: string; avhengighet: string; hvorfor: string; milepael: string; behov: string; relevant: boolean; begrunnelse: string }
@@ -101,8 +103,10 @@ export interface SakKorreksjon {
   historikk?: { av: string; dato: string; felt: string[] }[];
 }
 export interface Referansecase {
-  sak: string; tittel: string; art: 'godt funn' | 'feilaktig funn' | 'feil selskapskobling';
+  sak: string; tittel: string; art: 'godt funn' | 'feilaktig funn' | 'feil selskapskobling' | 'referanse';
   hvorfor?: string; selskaper?: string[]; burdeTidligere?: string; behov?: string; utfall?: 'ingen' | 'kundedialog' | 'oppdrag';
+  /** Casebank: originaldokument, relevant formulering, kommersiell betydning og når saken først kunne vært oppdaget */
+  dokument?: string; url?: string; formulering?: string; betydning?: string; tidligst?: string;
   av: string; dato: string;
 }
 export const tomRadar = (): RadarFil => ({ vurderinger: {}, muligheter: {}, profiler: {}, varsling: {}, rapporter: [] });

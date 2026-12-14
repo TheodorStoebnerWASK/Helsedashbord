@@ -1,0 +1,31 @@
+{
+  "_kommentar": "Faste referansecaser for KI-agenten. Bare offentlige opplysninger. Rådgivernes egne caser (som kan inneholde kundedialog) lagres internt i Blob, ikke her. Casene sendes ikke med i modellkallene; lærdommen står kort i analyseprinsippene (lib/ki/agent.ts).",
+  "caser": [
+    {
+      "id": "fast-synnove",
+      "tittel": "Regjeringen vil fase ut konkurransefremmende tiltak i meierisektoren",
+      "dokument": "Hurdalsplattformen (oktober 2021), s. 20",
+      "url": "https://www.regjeringen.no/contentassets/cb0adb6c6fee428caa81bd5b339501b0/hurdalsplattformen.pdf",
+      "formulering": "Bevare prisutjamningsordninga for mjølk, men gradvis fase ut dei konkurransepolitiske verkemidla.",
+      "selskaper": ["Synnøve Finden AS", "Q-Meieriene AS", "Rørosmeieriet AS"],
+      "betydning": "De konkurransepolitiske virkemidlene i prisutjevningsordningen er en del av rammevilkårene for meierier utenom TINE. Utfasing endrer konkurransevilkårene direkte.",
+      "tidligst": "2021-10-14",
+      "behov": "Dokumentere konsekvenser tidlig, kartlegge prosessen (utredning 2022, forslag 2023) og bygge kontakt med departement og storting før konkrete forslag.",
+      "hvorfor": "En kort intensjon i en lang plattform. Selskapene er ikke nevnt. Konkrete forslag kom først i 2023, så tidlig oppdagelse ga lang tid til å påvirke.",
+      "art": "referanse"
+    },
+    {
+      "id": "fast-horde",
+      "tittel": "Forslag om begrenset tilgang til gjeldsdata for tredjepartsaktører",
+      "dokument": "Høringsnotat om utvidelse av gjeldsinformasjonsloven (BFD, april 2025), kap. 8, s. 39–41",
+      "url": "https://www.regjeringen.no/contentassets/5b638ff94cc94ed9bfa80c2f0ebda67f/utkast-til-horingsnotat-utvidelse-av-gjeldsinformasjonsloven.pdf",
+      "formulering": "Departementet finner grunn til å vurdere om praksisen med samtykkebasert innsyn bør begrenses, og går inn for å presisere forbudet mot bruk av gjeldsopplysninger.",
+      "selskaper": ["Horde AS", "Hayon AS (Renteradar)"],
+      "betydning": "Tjenester for refinansiering og rentesammenligning bygger på samtykkebasert innsyn i gjeldsregistrene. En begrensning kan ramme kjernen i forretningsmodellen.",
+      "tidligst": "2025-04-03",
+      "behov": "Høringsinnspill, dokumentasjon av forbrukernytte og dialog med departementet før lovforslaget.",
+      "hvorfor": "Hovedtemaet var utvidelse av registrene. Den viktigste endringen for disse selskapene lå langt inne i høringsnotatet.",
+      "art": "referanse"
+    }
+  ]
+}

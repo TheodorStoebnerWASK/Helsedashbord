@@ -59,7 +59,7 @@ export interface Sak {
 }
 export interface SakKi {
   status: KiAnalyse['status']; aktor: string; prioritetGrunn: string; betydning: KiAnalyse['betydning']; hast: KiAnalyse['hast']; sikkerhet: KiAnalyse['sikkerhet'];
-  tidspunkt: string; usikkerhet: KiAnalyse['usikkerhet']; kilde: KiAnalyse['kilde']; grunnlag: KiAnalyse['grunnlag']; berorteTyper: string[];
+  tidspunkt: string; hvorforNaa?: string; salgsmulighet?: boolean; usikkerhet: KiAnalyse['usikkerhet']; kilde: KiAnalyse['kilde']; grunnlag: KiAnalyse['grunnlag']; berorteTyper: string[];
   modell: string; dato: string; dyp?: boolean; utdatert: boolean; ingenFunn: boolean; ingenFunnGrunn?: string; varsle: boolean;
 }
 
@@ -68,7 +68,7 @@ export interface SakKi {
 function brukKi(sak: Sak, dokIder: string[]) {
   const a = analyseForSak(sak.ider, dokIder);
   if (!a) return;
-  sak.ki = { status: a.status, aktor: a.aktor, prioritetGrunn: a.prioritetGrunn, betydning: a.betydning, hast: a.hast, sikkerhet: a.sikkerhet, tidspunkt: a.tidspunkt, usikkerhet: a.usikkerhet, kilde: a.kilde,
+  sak.ki = { status: a.status, aktor: a.aktor, prioritetGrunn: a.prioritetGrunn, betydning: a.betydning, hast: a.hast, sikkerhet: a.sikkerhet, tidspunkt: a.tidspunkt, hvorforNaa: a.hvorforNaa, salgsmulighet: a.salgsmulighet, usikkerhet: a.usikkerhet, kilde: a.kilde,
     grunnlag: a.grunnlag, berorteTyper: a.berorteTyper, modell: a.modell, dato: a.dato, dyp: a.dyp, utdatert: a.utdatert, ingenFunn: a.ingenFunn, ingenFunnGrunn: a.ingenFunnGrunn, varsle: a.varsle && !a.utdatert };
   sak.analyse = 'ki';
   if (a.ingenFunn) {
@@ -88,12 +88,14 @@ function brukKi(sak: Sak, dokIder: string[]) {
   const avvist = new Set(a.avviste);
   for (const x of sak.selskaper) {
     const k = bekreftet.get(x.orgnr);
-    if (k) { x.status = 'bekreftet'; x.grunn = k.hvorfor; continue; }
+    // Dokumentert kobling = «bekreftet», sannsynlig kobling = «sannsynlig». Rene bransjetreff blir «uavklart».
+    if (k) { x.status = k.kobling === 'sannsynlig' ? 'sannsynlig' : 'bekreftet'; x.grunn = k.hvorfor; continue; }
     const vurdertAvRadgiver = x.tilstand && ['lagret', 'vurdert', 'overfort'].includes(x.tilstand);
     if (avvist.has(x.orgnr) && !vurdertAvRadgiver && !a.utdatert) { x.status = 'uavklart'; x.grunn = 'Analysen fant ingen konkret sammenheng med virksomheten'; }
   }
   sak.selskaper.sort((p, q) => ({ bekreftet: 0, sannsynlig: 1, uavklart: 2 }[p.status]) - ({ bekreftet: 0, sannsynlig: 1, uavklart: 2 }[q.status]));
-  sak.salg = sak.tittelGod && sak.selskaper.some((x) => !x.kunde && x.status !== 'uavklart' && x.mulighet);
+  // Salgsmulighet bare når analysen fant en konkret konsekvens og et plausibelt rådgivningsbehov (eldre analyser uten feltet: som før)
+  sak.salg = sak.tittelGod && a.salgsmulighet !== false && sak.selskaper.some((x) => !x.kunde && x.status !== 'uavklart' && x.mulighet);
 }
 
 /** Rådgivernes korrigeringer går foran både regler og KI. */

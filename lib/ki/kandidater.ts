@@ -8,7 +8,7 @@ import type { RadarSelskap } from '@/lib/radar/typer';
 import type { KandidatSelskap } from './agent';
 
 type Treff = { lisens?: string; utenLisens?: string; nace?: string; formaal?: string; vekt: number };
-const AVH = (cfg.avhengigheter as { id: string; tekst: string; treff: Treff[] }[]).map((a) => ({ ...a, rx: new RegExp(a.tekst, 'iu'), treff: a.treff.map((t) => ({ ...t, lisensRx: t.lisens ? new RegExp(t.lisens, 'iu') : null, utenRx: t.utenLisens ? new RegExp(t.utenLisens, 'iu') : null, formaalRx: t.formaal ? new RegExp(t.formaal, 'iu') : null, nacer: t.nace ? t.nace.split('|') : [] })) }));
+const AVH = (cfg.avhengigheter as { id: string; tekst: string; treff: Treff[] }[]).map((a) => ({ ...a, rx: new RegExp(`(?<![\p{L}])(?:${a.tekst})`, 'iu'), treff: a.treff.map((t) => ({ ...t, lisensRx: t.lisens ? new RegExp(t.lisens, 'iu') : null, utenRx: t.utenLisens ? new RegExp(t.utenLisens, 'iu') : null, formaalRx: t.formaal ? new RegExp(t.formaal, 'iu') : null, nacer: t.nace ? t.nace.split('|') : [] })) }));
 
 export function velgKandidater(tekst: string, radarens: { orgnr: string; grunn?: string; rang: number }[], selskaper: RadarSelskap[], omsetning: (orgnr: string) => number, maks = 10): KandidatSelskap[] {
   const poeng = new Map<string, { p: number; grunn: string }>();
@@ -27,7 +27,8 @@ export function velgKandidater(tekst: string, radarens: { orgnr: string; grunn?:
   }
   for (const k of radarens) legg(k.orgnr, [8, 4, 1][k.rang] ?? 0, k.grunn || '');
   const per = new Map(selskaper.map((s) => [s.orgnr, s]));
-  return [...poeng].filter(([o]) => per.has(o)).sort((a, b) => b[1].p - a[1].p || omsetning(b[0]) - omsetning(a[0])).slice(0, maks).map(([o, x]) => {
+  // Offentlige myndigheter er aktører, ikke salgsmuligheter
+  return [...poeng].filter(([o]) => per.has(o) && !per.get(o)!.offentlig).sort((a, b) => b[1].p - a[1].p || omsetning(b[0]) - omsetning(a[0])).slice(0, maks).map(([o, x]) => {
     const r = per.get(o)!;
     return { orgnr: o, navn: r.navn, naering: r.naceTekst?.slice(0, 2).join('; '), formaal: r.formaal?.slice(0, 220), lisenser: r.lisenser?.slice(0, 4), radarensGrunn: x.grunn.slice(0, 160) };
   });

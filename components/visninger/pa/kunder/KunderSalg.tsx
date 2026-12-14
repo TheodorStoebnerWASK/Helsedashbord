@@ -13,7 +13,9 @@ import { Notater } from '../../kunder';
 import { useHusk } from '../../../husk';
 
 const FASE: Record<RSak['fase'], string> = { tidlig: 'Tidlig signal', forslag: 'Til behandling', vedtatt: 'Vedtatt' };
-const STATUS: Record<string, string> = { bekreftet: 'Direkte berørt', sannsynlig: 'Mulig berørt', uavklart: 'Bransjetreff' };
+const STATUS: Record<string, string> = { bekreftet: 'Dokumentert kobling', sannsynlig: 'Sannsynlig kobling', uavklart: 'Mulig bransjetreff' };
+/** Tre synlige prioritetsnivåer */
+const PRIO: Record<string, string> = { høy: 'Høy prioritet', middels: 'Relevant for oppfølging', lav: 'Til orientering' };
 const profil = (orgnr: string) => `#kunder/pprofil/${orgnr}`;
 const kortNavn = (n: string) => n.replace(/\s+(?:AS|ASA|SA|ANS|DA|BA|SF|KF|IKS)$/u, '');
 const grenseFor = (dager: number) => new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);
@@ -79,8 +81,15 @@ export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad, r
         <h3 className={`ks-sak-tittel${s.tittelGod ? '' : ' ks-kildetittel'}`} title={s.tittelGod ? undefined : 'Kildesetning: saken har ikke fått en redaksjonell overskrift ennå'}><button className="lenkeknapp" onClick={(e) => { e.stopPropagation(); tilSak(s.id, side); }}>{s.tittel}</button></h3>
         <Bokmerke id={s.id} r={r} />
       </div>
-      <p className="ks-sak-tekst ks-klipp">{forsteSetning(s.hva)}</p>
-      {visBehov && <p className="ks-sak-tekst"><b>Mulig rådgivningsbehov:</b> {s.behov}</p>}
+      {visBehov ? (
+        // Salgsmulighet: de fire spørsmålene, én kort linje hver
+        <dl className="ks-fire">
+          <dt>Hva skjer?</dt><dd>{forsteSetning(s.hva)}</dd>
+          {s.betydning && <><dt>Hvorfor relevant?</dt><dd>{forsteSetning(s.betydning)}</dd></>}
+          {s.behov && <><dt>Hva kan vi bistå med?</dt><dd>{forsteSetning(s.behov)}</dd></>}
+          {(s.ki?.hvorforNaa || s.frist) && <><dt>Hvorfor nå?</dt><dd>{s.ki?.hvorforNaa ? forsteSetning(s.ki.hvorforNaa) : s.frist!.tekst}</dd></>}
+        </dl>
+      ) : <p className="ks-sak-tekst ks-klipp">{forsteSetning(s.hva)}</p>}
       {merknad && <p className="ks-sak-tekst dempet liten-tekst">{merknad}</p>}
       <LogoRad selskaper={selskaper} />
       <p className="ks-sak-meta">
@@ -89,7 +98,7 @@ export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad, r
         {s.avsender && <span>{s.avsender}</span>}
         {s.dato && <span>{dato(s.dato)}</span>}
         <Frist s={s} />
-        {s.prioritet === 'høy' && <span className="ks-prio">Høy prioritet</span>}
+        {s.prioritet === 'høy' && <span className="ks-prio">{PRIO.høy}</span>}
         {s.ki?.varsle && <span className="ks-ki-merke ks-ki-varsel">Nytt vesentlig funn</span>}
         {s.ki && !s.ki.ingenFunn && s.ki.sikkerhet === 'lav' && <span className="ks-ki-merke ks-ki-usikker">Til rådgivervurdering</span>}
         {!bareSalg && !selskaper.length && (s.bransjetreff || 0) > 0 && <span>{s.bransjetreff} bransjetreff, ingen direkte koblet</span>}
@@ -105,7 +114,7 @@ function Mer({ n, vist, sett }: { n: number; vist: number; sett: (n: number) => 
 
 // ---------- Saksprofil ----------
 // Fast struktur: overskrift, hva som vurderes, mulig betydning, mulig rådgivningsbehov, saksgang, selskaper og kilder.
-type SakSvar = { sak: RSak; folger: boolean; vurdering: { status: string; av: string; dato: string } | null; korreksjon: (SakKorreksjon & { av: string; dato: string }) | null; referansecase: Referansecase | null };
+type SakSvar = { sak: RSak; folger: boolean; vurdering: { status: string; art?: string; notat?: string; av: string; dato: string } | null; korreksjon: (SakKorreksjon & { av: string; dato: string }) | null; referansecase: Referansecase | null };
 const NIVA: Record<string, string> = { høy: 'Høy', middels: 'Middels', lav: 'Lav' };
 
 /** KI-analysen i standardformatet: status, prioritet med begrunnelse, betydning, hast og sikkerhet, og usikkerhet.
@@ -115,7 +124,7 @@ function KiBoks({ s }: { s: RSak }) {
   return (
     <div className={`ks-ki${k.ingenFunn ? ' ks-ki-ingen' : ''}`}>
       <p className="ks-ki-hode">
-        <b>KI-analyse</b>
+        <b>Vurdering</b>
         {!k.ingenFunn && <span className="ks-ki-merke">{k.status[0].toUpperCase() + k.status.slice(1)}</span>}
         {!k.ingenFunn && <span className="ks-ki-merke">{k.aktor}</span>}
         {k.varsle && <span className="ks-ki-merke ks-ki-varsel">Nytt vesentlig funn</span>}
@@ -125,8 +134,10 @@ function KiBoks({ s }: { s: RSak }) {
       {k.utdatert && <p className="advarsel liten-tekst">Saken har fått nye dokumenter etter analysen. Overskrift og vurdering kan være utdatert til neste kjøring.</p>}
       {k.grunnlag === 'ingress' && <p className="dempet liten-tekst">Fulltekst var ikke tilgjengelig. Bare tittel og ingress er lest.</p>}
       {k.ingenFunn ? <p className="liten-tekst">Ingen konkret, ny endring med betydning for næringslivet. {k.ingenFunnGrunn}</p> : <>
-        <p className="liten-tekst"><b>{NIVA[s.prioritet]} prioritet.</b> {k.prioritetGrunn}</p>
-        <ul className="ks-ki-niva"><li>Betydning: <b>{NIVA[k.betydning]}</b></li><li>Hast: <b>{NIVA[k.hast]}</b></li><li>Sikkerhet i grunnlaget: <b>{NIVA[k.sikkerhet]}</b></li></ul>
+        <p className="liten-tekst"><b>{PRIO[s.prioritet]}.</b> {k.prioritetGrunn}</p>
+        {k.hvorforNaa && <p className="liten-tekst"><b>Hvorfor nå:</b> {k.hvorforNaa}</p>}
+        {k.salgsmulighet === false && <p className="dempet liten-tekst">Ikke fremmet som salgsmulighet: analysen fant ingen konkret konsekvens for navngitte virksomheter eller noe tydelig rådgivningsbehov.</p>}
+        <ul className="ks-ki-niva"><li>Betydning: <b>{NIVA[k.betydning]}</b></li><li>Hast: <b>{NIVA[k.hast]}</b></li><li>Sikkerhet: <b>{NIVA[k.sikkerhet]}</b></li></ul>
         {k.tidspunkt && <p className="liten-tekst"><b>Følg opp:</b> {k.tidspunkt}</p>}
         {k.berorteTyper.length > 0 && <p className="liten-tekst"><b>Berørte typer virksomheter:</b> {k.berorteTyper.join(', ')}</p>}
         <details className="ks-detaljer">
@@ -143,11 +154,19 @@ function KiBoks({ s }: { s: RSak }) {
   );
 }
 
-/** Tilbakemelding: relevant / ikke relevant / usikker, korrigeringer og referansecase. Ingen KI-kall. */
+/** Tilbakemeldingsvalg: [nøkkel, lagret status, utdyping, tekst]. Lagres uten KI-kall. */
+const VALG = [
+  ['relevant', 'relevant', '', 'Relevant'], ['irrelevant', 'irrelevant', '', 'Ikke relevant'],
+  ['feilkobling', 'usikker', 'feilkobling', 'Feil selskapskobling'], ['feilvurdering', 'usikker', 'feilvurdering', 'Feil politisk vurdering'],
+  ['kjent', 'relevant', 'kjent', 'Allerede kjent'], ['godt', 'relevant', 'godt', 'Særlig godt funn'],
+] as const;
+
+/** Tilbakemelding, korrigeringer og casebank. Ingen KI-kall. */
 function Tilbakemelding({ d, r, oppdater }: { d: SakSvar; r: RTilstand; oppdater: () => void }) {
   const s = d.sak;
   const [vis, setVis] = useState<'' | 'korriger' | 'case'>('');
   const [melding, setMelding] = useState('');
+  const [grunn, setGrunn] = useState('');
   const [k, setK] = useState<Record<string, string | boolean | string[]>>({});
   const send = async (handling: string, data: Record<string, unknown>, tekst: string) => {
     try { await gjorRadar(handling, data, { last: false }); setMelding(tekst); setVis(''); setK({}); oppdater(); } catch (e) { setMelding(`Kunne ikke lagre: ${(e as Error).message}`); }
@@ -158,18 +177,27 @@ function Tilbakemelding({ d, r, oppdater }: { d: SakSvar; r: RTilstand; oppdater
     <div className="ks-tilbake">
       <p className="eyebrow">Din vurdering av funnet</p>
       <div className="knapperad">
-        {([['relevant', 'Relevant'], ['irrelevant', 'Ikke relevant'], ['usikker', 'Usikker']] as const).map(([st, n]) => (
-          <button key={st} className={`knapp knapp-lys liten${v === st ? ' aktiv' : ''}`} onClick={() => send('vurder', { id: s.signal, status: v === st ? null : st }, v === st ? 'Vurderingen er fjernet.' : `Markert som ${n.toLowerCase()}.`)}>{n}</button>
-        ))}
+        {VALG.map(([nøkkel, st, art, n]) => {
+          const aktiv = v === st && (d.vurdering?.art || '') === art;
+          return <button key={nøkkel} className={`knapp knapp-lys liten${aktiv ? ' aktiv' : ''}`} onClick={() => {
+            if (aktiv) return send('vurder', { id: s.signal, status: null }, 'Vurderingen er fjernet.');
+            send('vurder', { id: s.signal, status: st, art: art || undefined, notat: grunn || undefined }, `Registrert: ${n.toLowerCase()}.`);
+            if (art === 'feilkobling' || art === 'feilvurdering') setVis('korriger');
+          }}>{n}</button>;
+        })}
+      </div>
+      <input className="ks-grunn" value={grunn} onChange={(e) => setGrunn(e.target.value)} placeholder="Kort begrunnelse (valgfritt), registreres sammen med vurderingen" />
+      {d.vurdering?.notat && <p className="dempet liten-tekst">Begrunnelse: {d.vurdering.notat}</p>}
+      <div className="knapperad">
         <button className="lenkeknapp liten-tekst" onClick={() => setVis(vis === 'korriger' ? '' : 'korriger')}>Korriger</button>
-        <button className="lenkeknapp liten-tekst" onClick={() => setVis(vis === 'case' ? '' : 'case')}>{d.referansecase ? 'Referansecase ✓' : 'Marker som referansecase'}</button>
+        <button className="lenkeknapp liten-tekst" onClick={() => setVis(vis === 'case' ? '' : 'case')}>{d.referansecase ? 'I casebanken ✓' : 'Legg i casebanken'}</button>
       </div>
       {d.korreksjon && <p className="dempet liten-tekst">Korrigert av {navnPaa(r, d.korreksjon.av)} {new Date(d.korreksjon.dato).toLocaleDateString('nb-NO')}{s.korrigert?.length ? `: ${s.korrigert.join(', ')}` : ''}. <button className="lenkeknapp liten-tekst" onClick={() => send('korriger', { id: s.id, nullstill: true }, 'Korrigeringen er fjernet.')}>Fjern</button></p>}
       {melding && <p className="liten-tekst">{melding}</p>}
       {vis === 'korriger' && (
         <div className="ks-skjema">
           <label>Politisk status<select value={String(k.fase || '')} onChange={(e) => setK({ ...k, fase: e.target.value })}><option value="">Uendret ({FASE[s.fase]})</option><option value="tidlig">Tidlig signal</option><option value="forslag">Forslag og behandling</option><option value="vedtatt">Vedtatt</option></select></label>
-          <label>Prioritet<select value={String(k.prioritet || '')} onChange={(e) => setK({ ...k, prioritet: e.target.value })}><option value="">Uendret ({NIVA[s.prioritet]})</option><option value="høy">Høy</option><option value="middels">Middels</option><option value="lav">Lav</option></select></label>
+          <label>Prioritet<select value={String(k.prioritet || '')} onChange={(e) => setK({ ...k, prioritet: e.target.value })}><option value="">Uendret ({PRIO[s.prioritet]})</option><option value="høy">{PRIO.høy}</option><option value="middels">{PRIO.middels}</option><option value="lav">{PRIO.lav}</option></select></label>
           <label>Sektor<select value={String(k.sektor || '')} onChange={(e) => setK({ ...k, sektor: e.target.value })}><option value="">Uendret</option>{r.sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select></label>
           <label className="hake"><input type="checkbox" checked={!!k.historisk} onChange={(e) => setK({ ...k, historisk: e.target.checked })} /> Historisk referanse, ikke ny utvikling</label>
           <label>Riktig konsekvensvurdering<textarea rows={2} value={String(k.konsekvens || '')} onChange={(e) => setK({ ...k, konsekvens: e.target.value })} placeholder="La stå tom for å beholde" /></label>
@@ -243,7 +271,7 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
         <h2 className="sidetittel ks-profil-tittel">{s.tittel}</h2>
         <Bokmerke id={s.id} r={r} />
       </div>
-      <p className="ks-sak-meta"><span className={`ks-fase ks-fase-${s.fase}`}><i aria-hidden />{FASE[s.fase]}</span><span>{s.type}</span>{s.avsender && <span>{s.avsender}</span>}{s.prioritet === 'høy' && <span className="ks-prio">Høy prioritet</span>}</p>
+      <p className="ks-sak-meta"><span className={`ks-fase ks-fase-${s.fase}`}><i aria-hidden />{FASE[s.fase]}</span><span>{s.type}</span>{s.avsender && <span>{s.avsender}</span>}{s.prioritet === 'høy' && <span className="ks-prio">{PRIO.høy}</span>}</p>
       <ul className="ks-datoer">
         {s.publisert && <li><span>Publisert</span>{dato(s.publisert)}</li>}
         {s.dato && s.dato !== s.publisert && <li><span>Siste utvikling</span>{dato(s.dato)}</li>}
@@ -418,7 +446,7 @@ function Signaler({ r, alle }: { r: RTilstand; alle?: boolean }) {
         <div className="filterrad-kompakt">
           <label className="velger"><span className="eyebrow">Fase</span><select value={fase} onChange={(e) => setFase(e.target.value as '' | RSak['fase'])}><option value="">Alle</option><option value="tidlig">Tidlige signaler</option><option value="forslag">Til behandling</option><option value="vedtatt">Vedtatt</option></select></label>
           <label className="velger"><span className="eyebrow">Sakstype</span><select value={type} onChange={(e) => setType(e.target.value)}><option value="">Alle</option>{typer.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
-          <label className="velger"><span className="eyebrow">Prioritet</span><select value={prio} onChange={(e) => setPrio(e.target.value)}><option value="">Alle</option><option value="høy">Høy</option><option value="middels">Middels</option><option value="lav">Lav</option></select></label>
+          <label className="velger"><span className="eyebrow">Prioritet</span><select value={prio} onChange={(e) => setPrio(e.target.value)}><option value="">Alle</option><option value="høy">{PRIO.høy}</option><option value="middels">{PRIO.middels}</option><option value="lav">{PRIO.lav}</option></select></label>
           <label className="velger"><span className="eyebrow">Vis</span><select value={kun} onChange={(e) => setKun(e.target.value)}><option value="">Alle saker</option><option value="selskaper">Med berørte virksomheter</option><option value="kunder">Berører kunder</option>{r.meg && <option value="folger">Saker jeg følger</option>}</select></label>
         </div>
       )}

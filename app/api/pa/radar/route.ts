@@ -14,7 +14,7 @@ import { byggSaker, type Sak } from '@/lib/radar/sak';
 import { radarData } from '@/lib/radar/data';
 import { SEKTORER, HOVEDSEKTORER, POLITIKKOMRADER } from '@/lib/radar/sektorer';
 import { univers } from '@/lib/pa/univers';
-import { bransjerForNace, type RadarFil, type MulighetStatus, type Profil, type Varsling, type Vurdering } from '@/lib/radar/typer';
+import { bransjerForNace, type RadarFil, type MulighetStatus, type Profil, type Varsling, type Vurdering, type VurderingArt } from '@/lib/radar/typer';
 import maritimCfg from '@/config/maritim/selskaper.json';
 import kritiskCfg from '@/config/kritisk/selskaper.json';
 
@@ -141,7 +141,7 @@ export async function GET(req: NextRequest) {
   const grense90 = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
   const saker = alleSaker(data, radar, !!meg, muligeListe, kundeListe)
     .filter((x, i) => x.prioritert || (x.dato || '') >= grense90 || (x.frist?.dager ?? -1) >= 0 || i < 400).slice(0, 1500)
-    .map(({ ider: _i, ...x }) => ({ ...x, ki: x.ki ? { status: x.ki.status, prioritetGrunn: x.ki.prioritetGrunn, betydning: x.ki.betydning, hast: x.ki.hast, sikkerhet: x.ki.sikkerhet, varsle: x.ki.varsle, ingenFunn: x.ki.ingenFunn, grunnlag: x.ki.grunnlag, utdatert: x.ki.utdatert, dato: x.ki.dato, tidspunkt: x.ki.tidspunkt } : undefined, hendelser: x.hendelser.map((h) => ({ ...h, utdrag: [] })), selskaper: x.selskaper.filter((y) => y.status !== 'uavklart').slice(0, 12), bransjetreff: x.selskaper.filter((y) => y.status === 'uavklart').length }));
+    .map(({ ider: _i, ...x }) => ({ ...x, ki: x.ki ? { status: x.ki.status, prioritetGrunn: x.ki.prioritetGrunn, betydning: x.ki.betydning, hast: x.ki.hast, sikkerhet: x.ki.sikkerhet, varsle: x.ki.varsle, ingenFunn: x.ki.ingenFunn, grunnlag: x.ki.grunnlag, utdatert: x.ki.utdatert, dato: x.ki.dato, tidspunkt: x.ki.tidspunkt, hvorforNaa: x.ki.hvorforNaa, salgsmulighet: x.ki.salgsmulighet } : undefined, hendelser: x.hendelser.map((h) => ({ ...h, utdrag: [] })), selskaper: x.selskaper.filter((y) => y.status !== 'uavklart').slice(0, 12), bransjetreff: x.selskaper.filter((y) => y.status === 'uavklart').length }));
   // Alle eksisterende kunder (status «kunde» i Kunder og salg), med fulgte temaer fra eksponeringsprofilen
   const U = univers();
   const kundeliste = meg ? selskaper.filter((x) => x.kunde.some((k) => k.status === 'kunde')).map((x) => {
@@ -178,11 +178,12 @@ export async function POST(req: NextRequest) {
   if (h === 'vurder') {
     const status = b.status as Vurdering | null;
     if (status !== null && !['relevant', 'irrelevant', 'usikker'].includes(status as string)) return feil('Ugyldig vurdering');
+    const art = ['feilkobling', 'feilvurdering', 'kjent', 'godt'].includes(b.art as string) ? b.art as VurderingArt : undefined;
     if (!radarData().perId.has(id)) return feil('Fant ikke signalet', 404);
     await endreRadar((r) => {
       const før = r.vurderinger[id];
       if (!status) { delete r.vurderinger[id]; return; }
-      r.vurderinger[id] = { status, av: meg, dato: nå(), notat: tekst(b.notat, 600) || før?.notat, historikk: [...(før?.historikk || []), ...(før ? [{ status: før.status, av: før.av, dato: før.dato }] : [])].slice(-10) };
+      r.vurderinger[id] = { status, art, av: meg, dato: nå(), notat: tekst(b.notat, 600) || før?.notat, historikk: [...(før?.historikk || []), ...(før ? [{ status: før.status, av: før.av, dato: før.dato }] : [])].slice(-10) };
     });
     return Response.json({ ok: true });
   }
@@ -324,13 +325,15 @@ export async function POST(req: NextRequest) {
   if (h === 'referansecase') {
     // Rådgiverne markerer særlig gode (eller feilaktige) funn. Lagres internt; kan inneholde kundedialog og oppdrag.
     const sak = tekst(b.id, 300);
-    const art = ['godt funn', 'feilaktig funn', 'feil selskapskobling'].includes(String(b.art)) ? b.art as 'godt funn' : 'godt funn';
+    const art = ['godt funn', 'feilaktig funn', 'feil selskapskobling', 'referanse'].includes(String(b.art)) ? b.art as 'godt funn' : 'godt funn';
     const utfall = ['ingen', 'kundedialog', 'oppdrag'].includes(String(b.utfall)) ? b.utfall as 'ingen' : undefined;
     if (!sak) return feil('Mangler sak');
     await endreRadar((r) => {
       if (b.fjern) { delete (r.referansecaser ||= {})[sak]; return; }
       (r.referansecaser ||= {})[sak] = { sak, tittel: tekst(b.tittel, 200), art, hvorfor: tekst(b.hvorfor, 800) || undefined, selskaper: liste(b.selskaper, 20),
-        burdeTidligere: tekst(b.burdeTidligere, 600) || undefined, behov: tekst(b.behov, 600) || undefined, utfall, av: meg, dato: nå() };
+        burdeTidligere: tekst(b.burdeTidligere, 600) || undefined, behov: tekst(b.behov, 600) || undefined, utfall, av: meg, dato: nå(),
+        dokument: tekst(b.dokument, 300) || undefined, url: /^https?:\/\//.test(String(b.url || '')) ? tekst(b.url, 500) : undefined, formulering: tekst(b.formulering, 800) || undefined,
+        betydning: tekst(b.betydning, 800) || undefined, tidligst: /^\d{4}-\d{2}-\d{2}$/.test(String(b.tidligst || '')) ? String(b.tidligst) : undefined };
     });
     return Response.json({ ok: true });
   }

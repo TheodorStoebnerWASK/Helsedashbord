@@ -205,7 +205,7 @@ const FANER_PA = [
     { id: 'pmarked', navn: 'Markedsoversikt', skjult: true, fane: 'pselskaper' },
     { id: 'pteam', navn: 'Rådgiveroversikt', skjult: true, fane: 'pselskaper' },
     { id: 'ovselskaper', navn: 'Eksponeringsprofiler', skjult: true, fane: 'ovkunder' },
-    { id: 'ovrapporter', navn: 'Rapporter og varsling', skjult: true, fane: 'ovsammendrag', deler: [{ id: 'ovrapporter', navn: 'Ukesrapport' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }, { id: 'ovki', navn: 'KI-forbruk' }] },
+    { id: 'ovrapporter', navn: 'Rapporter og varsling', skjult: true, fane: 'ovsammendrag', deler: [{ id: 'ovrapporter', navn: 'Ukesrapport' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }, { id: 'ovki', navn: 'KI-agent' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [

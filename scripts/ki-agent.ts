@@ -9,7 +9,7 @@
 //  4. Rimelig modell analyserer alle kandidatene; grundig modell bare de få som får høy prioritet (egen pott).
 //  5. Alle kall går gjennom budsjettet (lib/ki/budsjett.ts). Ingen nye forsøk; første feil stopper kjøringen.
 //
-// Valg: --plattform=pa,helse  --maks=40  --tørr (ingen kall: viser kandidater og øvre kostnadsgrense)
+// Valg: --plattform=pa,helse  --maks=12  --tørr (ingen kall: viser kandidater og øvre kostnadsgrense)
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { bygg, muligheter, kundeoppfolging } from '@/lib/radar/visning';
@@ -24,11 +24,13 @@ import { univers } from '@/lib/pa/univers';
 const arg = (n: string, d = '') => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1] ?? d;
 const TØRR = process.argv.includes('--tørr') || process.argv.includes('--torr');
 const PLATTFORMER = arg('plattform', 'pa,helse').split(',');
-const MAKS = +arg('maks', '40');
+// Lavt tak inntil rådgiverne har vurdert kvaliteten på de første analysene
+const MAKS = +arg('maks', '12');
 const iDag = new Date();
 const dagerSiden = (d?: string) => (d ? (iDag.getTime() - new Date(d).getTime()) / 864e5 : 9999);
 const hash = (t: string) => createHash('sha256').update(t).digest('hex').slice(0, 16);
 
+let utenKandidat = 0;
 async function paKandidater(): Promise<{ grunnlag: SakGrunnlag; vekt: number }[]> {
   const radar = tomRadar(); // bare offentlige data i CI; kundestatus legges på i dashbordet
   const data = await bygg(radar);
@@ -48,9 +50,16 @@ async function paKandidater(): Promise<{ grunnlag: SakGrunnlag; vekt: number }[]
     const rang = { bekreftet: 0, sannsynlig: 1, uavklart: 2 } as const;
     const tekst = `${utdrag.map((u) => `${u.dokTittel} ${u.tekst} ${u.kontekst}`).join(' ')} ${sak.tittel}`;
     const kandidater = velgKandidater(tekst, sak.selskaper.map((k) => ({ orgnr: k.orgnr, grunn: k.grunn, rang: rang[k.status] })), data.selskaper, (o) => U.per.get(o)?.omsetningNok || 0);
+    // KI brukes bare til den individuelle vurderingen av en mulig salgsmulighet: saken må ha minst én konkret
+    // kandidat funnet av vanlig kode (avhengighet i lisens, formål eller næring, eller radarens direkte/sannsynlige
+    // kobling). Rene bransjetreff og saker uten selskaper håndteres av regelmotoren alene og koster ingenting.
+    const konkrete = kandidater.filter((k) => k.radarensGrunn?.startsWith('Avhengighet') || sak.selskaper.some((x) => x.orgnr === k.orgnr && x.status === 'bekreftet' && !/^Nevnt i kildeteksten/.test(x.grunn || ''))).slice(0, 10);
+    if (!konkrete.length) { utenKandidat++; continue; }
     const helFulltekst = signaler.some((s) => !s.metadata && data.dokumenter[s.dok]?.fulltekst);
-    const prioritet = sak.politisk * 0.5 + sak.kommersiell * 0.3 + (sak.fase === 'tidlig' ? 10 : 0) + ((sak.frist?.dager ?? 99) <= 30 ? 8 : 0) - dagerSiden(sak.dato) / 10;
-    ut.push({ vekt: prioritet, grunnlag: { id: sak.id, plattform: 'pa', tittelForelopig: sak.tittel, fase: sak.fase, art: sak.type, grunnlag: helFulltekst ? 'fulltekst' : 'ingress', utdrag, kandidater,
+    const prioritet = sak.politisk * 0.5 + sak.kommersiell * 0.3 + (sak.fase === 'tidlig' ? 10 : 0) + ((sak.frist?.dager ?? 99) <= 30 ? 8 : 0) - dagerSiden(sak.dato) / 10
+      // Saker der ordningen eller bestemmelsen virksomhetene er avhengige av er nevnt, går foran rene koblinger
+      + (konkrete.some((k) => k.radarensGrunn?.startsWith('Avhengighet')) ? 15 : 0);
+    ut.push({ vekt: prioritet, grunnlag: { id: sak.id, plattform: 'pa', tittelForelopig: sak.tittel, fase: sak.fase, art: sak.type, grunnlag: helFulltekst ? 'fulltekst' : 'ingress', utdrag, kandidater: konkrete,
       frist: sak.frist ? `${sak.frist.tekst}${sak.frist.dato ? ` (${sak.frist.dato.slice(0, 10)})` : ''}` : undefined,
       dokumenter: dokIder.map((id) => ({ id, versjon: (data.dokumenter[id] as { versjon?: string })?.versjon, hash: (data.dokumenter[id] as { hash?: string })?.hash?.slice(0, 16) })) } });
   }
@@ -63,12 +72,17 @@ function helseKandidater(): { grunnlag: SakGrunnlag; vekt: number }[] {
   if (!existsSync(fil)) return [];
   const a = JSON.parse(readFileSync(fil, 'utf8')) as { beslutningsforum: { dato: string; dokumenter?: { protokoll?: string }; saker: { sak: string; ider: string[]; tittel: string; beslutning: string; status: string }[] }[]; metoder: Record<string, { selskap?: string; legemiddel?: string }> };
   const ut: { grunnlag: SakGrunnlag; vekt: number }[] = [];
+  const sett = new Set<string>();
   for (const m of a.beslutningsforum || []) {
     if (dagerSiden(m.dato) > 60) continue;
     for (const s of m.saker) {
       const spesiell = s.status !== 'innfort' || /ikke innføres|ikke tas i bruk|begrens|vilkår|forutsetning|kun (?:til|ved)|avslutt/i.test(s.beslutning);
       if (!spesiell || !s.beslutning) continue;
       const met = s.ider.map((i) => a.metoder?.[i]).find(Boolean);
+      // Uten kjent leverandør er det ingen salgsmulighet å vurdere; vises som vanlig i Beslutningsforum
+      if (!met?.selskap) { utenKandidat++; continue; }
+      if (sett.has(s.ider[0])) continue; // samme metode i flere møter: siste beslutning holder
+      sett.add(s.ider[0]);
       const id = `bf-${s.sak}`;
       ut.push({ vekt: 40 + (s.status === 'ikke-innfort' ? 10 : 0), grunnlag: {
         id, plattform: 'helse', tittelForelopig: s.tittel.slice(0, 140), art: 'Beslutning i Beslutningsforum', fase: 'vedtatt', grunnlag: 'protokoll',
@@ -101,13 +115,14 @@ function allerede(g: SakGrunnlag, analyser: Record<string, KiAnalyse>) {
   const nye = alle.filter((x) => { const a = allerede(x.grunnlag, fil.analyser); if (a) { kj.logg.gjenbrukt++; return false; } return true; })
     .sort((a, b) => b.vekt - a.vekt);
   const denne = nye.slice(0, MAKS);
-  console.log(`KI: ${alle.length} kandidatsaker, ${kj.logg.gjenbrukt} allerede analysert, ${nye.length} nye. Brukt denne måneden: ${JSON.stringify(brukt)}; grenser ${JSON.stringify(g)}`);
+  console.log(`KI: ${alle.length} mulige salgsmuligheter til vurdering (${utenKandidat} saker uten konkret selskapskobling håndteres uten KI), ${kj.logg.gjenbrukt} allerede analysert, ${nye.length} nye. Brukt denne måneden: ${JSON.stringify(brukt)}; grenser ${JSON.stringify(g)}`);
 
   if (TØRR || !process.env.ANTHROPIC_API_KEY) {
     let sum = 0;
     for (let i = 0; i < denne.length; i += 5) sum += øvreGrense(MODELL_BILLIG, PRINSIPPER + denne.slice(i, i + 5).map((x) => sakTekst(x.grunnlag)).join('\n') + '#'.repeat(2500), 9000) || 0;
     console.log(`KI: ${TØRR ? 'tørrkjøring' : 'mangler ANTHROPIC_API_KEY'}; øvre kostnadsgrense for ${denne.length} saker med ${MODELL_BILLIG}: $${sum.toFixed(4)}`);
     for (const x of denne.slice(0, 15)) console.log(' ', x.grunnlag.plattform, Math.round(x.vekt), x.grunnlag.grunnlag, x.grunnlag.tittelForelopig.slice(0, 90), `(${x.grunnlag.kandidater.length} kandidater)`);
+    if (process.env.KI_VIS) for (const x of denne) console.log(JSON.stringify({ t: x.grunnlag.tittelForelopig.slice(0, 80), k: x.grunnlag.kandidater.map((k) => `${k.navn}: ${k.radarensGrunn}`), ...(process.env.KI_VIS === "2" ? { u: x.grunnlag.utdrag.slice(0, 3).map((u) => `[${u.dato} ${u.dokType} ${u.avsender || ""}${u.side ? " s." + u.side : ""}] ${u.tekst.slice(0, 450)}`), g: x.grunnlag.grunnlag, f: x.grunnlag.frist } : {}) }));
     if (!TØRR) { fil.ko = { tid: iDag.toISOString(), antall: nye.length, saker: nye.slice(0, 50).map((x) => x.grunnlag.id) }; skrivKi(fil, forbruk); }
     return;
   }
