@@ -2335,12 +2335,13 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .hero--kompakt .hero-team { max-width: none; }
 .hero--kompakt .hero-team .eyebrow { margin: 0; }
 .hero--kompakt .hero-team--rutenett ul { display: flex; gap: var(--space-4); margin-top: var(--space-2); }
-.hero--kompakt .hero-team li { width: 92px; font-size: 12px; gap: 6px; }
-.hero--kompakt .hero-team img, .hero--kompakt .hero-team .avatar { width: 76px !important; height: 76px !important; font-size: 24px !important; }
+/* Teambildene har samme størrelse som i de andre dashbordene (96 px, 72 px på mobil) */
+.hero--kompakt .hero-team li { width: 104px; }
+.hero--kompakt .hero-team img, .hero--kompakt .hero-team .avatar { width: 96px !important; height: 96px !important; font-size: 28px !important; }
 @media (max-width: 720px) {
   .hero--kompakt .hero-indre { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-  .hero--kompakt .hero-team li { width: 72px; font-size: 11px; }
-  .hero--kompakt .hero-team img, .hero--kompakt .hero-team .avatar { width: 56px !important; height: 56px !important; }
+  .hero--kompakt .hero-team li { width: 84px; }
+  .hero--kompakt .hero-team img, .hero--kompakt .hero-team .avatar { width: 72px !important; height: 72px !important; }
   body.pa-app .hero--kompakt h1 { font-size: 34px; }
 }
 

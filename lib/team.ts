@@ -18,8 +18,8 @@ const P: Record<string, TeamPerson> = {
 export const ALLE_PERSONER: TeamPerson[] = Object.values(P);
 export const TEAMS: Record<SektorId, TeamPerson[]> = {
   helse: [P.geiro, P.nicklas, P.sebastian, P.theodor, P.karen, P.bendik],
-  maritim: [P.rune, P.victoria, P.oyvind, P.sebastian, P.theodor],
-  kritisk: [P.oyvind, P.sebastian, P.bendik, P.rune],
+  maritim: [P.rune, P.victoria, P.oyvind, P.sebastian, P.theodor, P.bendik],
+  kritisk: [P.oyvind, P.sebastian, P.bendik, P.rune, P.theodor, P.victoria],
   pa: [P.sebastian, P.oyvind, P.bendik, P.theodor],
 };
 /** Teamet for dashbordet som vises (WA Helse som standard). */
