@@ -1,9 +1,9 @@
 // Felles KI-budsjett for WA Helse og WA Public Affairs. Grensene håndheves her i koden, ikke i instruksjonen til modellen.
 //
-//  - Absolutt grense: 0,50 USD per kjøring og 10 USD per måned, inkludert alle modellkall. Variabler kan bare senke grensene.
-//  - Månedsbudsjettet er delt i potter: løpende analyse (5,50), viktige saker (3,00) og manuelle analyser og testing (1,50).
+//  - Absolutt grense: 0,50 USD per kjøring og 20 USD per måned, inkludert alle modellkall. Variabler kan bare senke grensene.
+//  - Månedsbudsjettet er delt i potter: løpende analyse (11,00), viktige saker (6,00) og manuelle analyser og testing (3,00).
 //    Pottene summerer til månedsgrensen, så de automatiske kjøringene (GitHub Actions) og de manuelle (Vercel) kan aldri
-//    til sammen gå over 10 USD selv om de fører regnskap hver sitt sted.
+//    til sammen gå over 20 USD selv om de fører regnskap hver sitt sted.
 //  - Før hvert kall regnes en øvre grense for kostnaden (inndata anslått romslig fra tekstlengden, utdata = max_tokens).
 //    Er grensen høyere enn det som er igjen, gjøres ikke kallet. Har modellen ingen kjent pris, gjøres ikke kallet.
 //  - Ingen automatiske nye forsøk (maxRetries 0). Første feil stopper kjøringen. Kall som feiler etter at de kan ha blitt
@@ -23,11 +23,11 @@ export const PRIS: Record<string, [number, number]> = {
 };
 
 const tall = (v: string | undefined, d: number) => { const x = Number(v); return Number.isFinite(x) && x >= 0 ? x : d; };
-/** Grensene. Miljøvariabler kan senke dem, aldri heve dem over 0,50 / 10. */
+/** Grensene. Miljøvariabler kan senke dem, aldri heve dem over 0,50 / 20. */
 export function grenser() {
-  const maaned = Math.min(10, tall(process.env.KI_MAANED_USD ?? process.env.RADAR_KI_MAANED_USD, 10));
+  const maaned = Math.min(20, tall(process.env.KI_MAANED_USD ?? process.env.RADAR_KI_MAANED_USD, 20));
   const kjoring = Math.min(0.5, tall(process.env.KI_KJORING_USD ?? process.env.RADAR_KI_BUDSJETT_USD, 0.5));
-  let potter: Record<Pott, number> = { lopende: 5.5, viktig: 3, manuell: 1.5 };
+  let potter: Record<Pott, number> = { lopende: 11, viktig: 6, manuell: 3 };
   try { if (process.env.KI_POTTER) potter = { ...potter, ...JSON.parse(process.env.KI_POTTER) }; } catch { /* standardfordeling */ }
   // Fordelingen er justerbar, men summen kan aldri overstige månedsgrensen
   const sum = potter.lopende + potter.viktig + potter.manuell;

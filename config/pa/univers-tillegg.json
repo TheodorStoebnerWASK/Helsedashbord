@@ -1,6 +1,20 @@
 {
   "_kommentar": "Virksomheter som alltid tas med i markedsregisteret selv om de faller utenfor størrelsesutvalget. Bare org.nr. og en kort begrunnelse; ingen kundeopplysninger.",
   "orgnr": [
-    { "orgnr": "921695322", "navn": "Horde AS", "grunn": "Refinansiering og låneformidling, avhengig av gjeldsinformasjon (testcase)" }
+    {
+      "orgnr": "921695322",
+      "navn": "Horde AS",
+      "grunn": "Refinansiering og låneformidling, avhengig av gjeldsinformasjon (testcase)"
+    },
+    {
+      "orgnr": "983973736",
+      "navn": "Rørosmeieriet AS",
+      "grunn": "Meieri utenfor TINE, avhengig av prisutjevningsordningen for melk (testcase)"
+    },
+    {
+      "orgnr": "921534191",
+      "navn": "Hayon AS (Renteradar)",
+      "grunn": "Renteradar: refinansiering og rentesammenligning, avhengig av gjeldsinformasjon (testcase)"
+    }
   ]
 }

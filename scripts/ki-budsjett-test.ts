@@ -5,7 +5,7 @@ const sjekk = (navn: string, ok: boolean) => { console.log(`${ok ? 'OK ' : 'FEIL
 const svar = (inn: number, ut: number, model = 'claude-haiku-5-5') => async () => ({ model, usage: { input_tokens: inn, output_tokens: ut }, svar: 'x' });
 (async () => {
   process.env.KI_MAANED_USD = '50'; process.env.KI_KJORING_USD = '3';
-  sjekk('variabler kan ikke heve grensene over 10 / 0,50', grenser().maaned === 10 && grenser().kjoring === 0.5);
+  sjekk('variabler kan ikke heve grensene over 20 / 0,50', grenser().maaned === 20 && grenser().kjoring === 0.5);
   delete process.env.KI_MAANED_USD; delete process.env.KI_KJORING_USD;
   sjekk('ukjent modell gir ingen kostnadsberegning', øvreGrense('claude-ukjent', 'x', 100) === null);
 
@@ -23,13 +23,13 @@ const svar = (inn: number, ut: number, model = 'claude-haiku-5-5') => async () =
   sjekk('grense per kjøring: kallet hoppes over før det gjøres', r2 === null && !kalt && k2.logg.hoppetOver === 1);
 
   // 3) Månedsgrense og pott
-  const k3 = new KiKjoring({ lopende: 5.499, viktig: 0, manuell: 0 }, 'felles', 'test', 'lopende');
+  const k3 = new KiKjoring({ lopende: 10.999, viktig: 0, manuell: 0 }, 'felles', 'test', 'lopende');
   kalt = false;
   const r3 = await k3.kall({ modell: 'claude-haiku-5-5', maxTokens: 9000, innTekst: 'x'.repeat(20000), dokumenter: [], formaal: 't' }, async () => { kalt = true; return { model: 'claude-haiku-5-5', svar: 1 }; });
   sjekk('potten for løpende analyse er brukt opp: ingen kall', r3 === null && !kalt);
   const r3b = await k3.kall({ modell: 'claude-haiku-5-5', maxTokens: 9000, innTekst: 'x'.repeat(20000), dokumenter: [], formaal: 't', pott: 'viktig' }, svar(8000, 2000));
   sjekk('pott for viktige saker kan fortsatt brukes', r3b === 'x' && k3.logg.kall.length === 1 && k3.logg.kall[0].pott === 'viktig');
-  const k3c = new KiKjoring({ lopende: 5.5, viktig: 3, manuell: 1.49 }, 'felles', 'test', 'manuell');
+  const k3c = new KiKjoring({ lopende: 11, viktig: 6, manuell: 2.99 }, 'felles', 'test', 'manuell');
   sjekk('månedsgrensen: ingenting ledig når 9,99 er brukt', k3c.ledig('manuell') <= 0.01);
 
   // 4) Faktisk kostnad føres fra tokenbruk

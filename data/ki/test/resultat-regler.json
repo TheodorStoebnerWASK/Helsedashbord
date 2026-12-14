@@ -1,5 +1,5 @@
 {
- "tid": "2026-12-14T09:00:45.848Z",
+ "tid": "2026-12-14T09:27:36.954Z",
  "medKi": false,
  "kostnad": 0,
  "modeller": [],
@@ -11,11 +11,10 @@
    "1 oppdaget av grovsorteringen": true,
    "selskaper i forhåndsutvalget": [
     "Synnøve Finden AS: ja",
-    "Q-Meieriene AS: ja"
+    "Q-Meieriene AS: ja",
+    "Rørosmeieriet AS: ja"
    ],
-   "kjente hull": [
-    "Rørosmeieriet er ikke i selskapsuniverset (data/pa/marked.json)"
-   ]
+   "kjente hull": []
   },
   "t2": {
    "navn": "Horde: samtykkebasert innsyn i gjeldsopplysninger",
@@ -23,11 +22,10 @@
    "sendtVidere": 6,
    "1 oppdaget av grovsorteringen": true,
    "selskaper i forhåndsutvalget": [
-    "Horde AS: ja"
+    "Horde AS: ja",
+    "Hayon AS: ja"
    ],
-   "kjente hull": [
-    "Renteradar er ikke i selskapsuniverset"
-   ]
+   "kjente hull": []
   },
   "t3": {
    "navn": "Negativ: beskrivelse av produksjonsutvikling i jordbruksoppgjøret",

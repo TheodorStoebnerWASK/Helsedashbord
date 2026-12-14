@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/pa-selskaper.mjs', 'scripts/lib/selskaper.mjs', 'config/pa/radar-sektorer.json', '.github/workflows/pa-selskaper.yml']
+    paths: ['scripts/pa-selskaper.mjs', 'scripts/lib/selskaper.mjs', 'config/pa/radar-sektorer.json', 'config/pa/univers-tillegg.json', '.github/workflows/pa-selskaper.yml']
 
 permissions:
   contents: write

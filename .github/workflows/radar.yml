@@ -49,7 +49,7 @@ jobs:
         run: node scripts/radar.mjs --minutter=35 --parallelt=4 ${{ inputs.pa_nytt && format('--pa-nytt={0}', inputs.pa_nytt) || '' }}
       - name: KI-agent (WA Public Affairs og WA Helse)
         # Bare når repository-variabelen RADAR_KI er «på» og nøkkelen finnes. Alle kall går gjennom det felles budsjettet
-        # (lib/ki/budsjett.ts): absolutt grense 0,50 USD per kjøring og 10 USD per måned, ingen nye forsøk, stopp ved første feil.
+        # (lib/ki/budsjett.ts): absolutt grense 0,50 USD per kjøring og 20 USD per måned, ingen nye forsøk, stopp ved første feil.
         # Uten nøkkel gjøres en tørrkjøring som bare oppdaterer analysekøen.
         if: ${{ always() }}
         continue-on-error: true
@@ -60,7 +60,7 @@ jobs:
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || '' }}
           # Valgfrie variabler kan bare senke grensene
           KI_KJORING_USD: ${{ vars.RADAR_KI_BUDSJETT_USD || '0.5' }}
-          KI_MAANED_USD: ${{ vars.RADAR_KI_MAANED_USD || '10' }}
+          KI_MAANED_USD: ${{ vars.RADAR_KI_MAANED_USD || '20' }}
       - name: Lagre endringer
         run: |
           git config user.name "helsedashbord-bot"

@@ -2,7 +2,7 @@ name: KI-test (historiske caser)
 
 # Kjører den historiske testen av hele kjeden (fulltekst, grovsortering, selskapsutvalg og KI) på det faste testsettet
 # i data/ki/test. Bare manuelt (Actions → KI-test → Run workflow). Kostnaden føres i potten for manuelle analyser og
-# testing og er begrenset til 0,30 USD per testkjøring, innenfor de absolutte grensene på 0,50 / 10 USD.
+# testing og er begrenset til 0,30 USD per testkjøring, innenfor de absolutte grensene på 0,50 / 20 USD.
 on:
   workflow_dispatch: {}
 
