@@ -87,7 +87,7 @@ export function analyserSelskap(s: Selskap, acc: AccessData, opts: { nyheter?: N
   const anl: Anledning[] = [];
   for (const x of metoder) {
     if (x.fase === 'ikke-innfort' && x.dato >= dagerFra(-540)) {
-      anl.push({ type: 'Ikke innført', farge: '#E5402A', dato: x.dato, vekt: 3, navn: x.navn, tekst: `ble ikke innført ${datoKort(x.dato)} (${x.id}). Selskapet kan komme tilbake med nytt pristilbud eller ny dokumentasjon, og kan trenge hjelp med en ny runde.` });
+      anl.push({ type: 'Ikke innført', farge: '#E5402A', dato: x.dato, vekt: 3, navn: x.navn, tekst: `ble ikke innført i Beslutningsforum ${datoKort(x.dato)} (${x.id}${x.indikasjon ? `, ${x.indikasjon.slice(0, 90).toLowerCase()}` : ''}).` });
     }
     if (x.fase === 'vurdering' && x.bestilt && x.bestilt >= dagerFra(-730)) {
       anl.push({ type: 'Venter på beslutning', farge: '#2F86B8', dato: x.bestilt, vekt: 2, navn: x.navn, tekst: `metodevurdering bestilt ${datoKort(x.bestilt)}, ${mndSiden(x.bestilt)} ${mndSiden(x.bestilt) === 1 ? "måned" : "måneder"} siden (${x.id}).${nesteMote ? ` Neste møte i Beslutningsforum er ${datoKort(nesteMote)}.` : ''}` });
@@ -95,11 +95,14 @@ export function analyserSelskap(s: Selskap, acc: AccessData, opts: { nyheter?: N
   }
   for (const e of ema.filter((e) => e.dato >= aarSiden && (e.type === 'godkjent' || e.type === 'opinion'))) {
     const iNm = metoder.some((x) => x.m.tittel.toLowerCase().includes(e.navn.toLowerCase()));
-    anl.push({ type: e.type === 'godkjent' ? 'Ny EU-godkjenning' : 'Positiv CHMP-opinion', farge: '#8A5AB0', dato: e.dato, vekt: iNm ? 1 : 2.5, navn: e.navn, tekst: `${e.type === 'godkjent' ? 'fikk markedsføringstillatelse i EU' : 'fikk positiv anbefaling fra EMA'} ${datoKort(e.dato)}${e.omrade.length ? ` (${e.omrade.slice(0, 2).join(', ')})` : ''}. ${iNm ? 'Ligger allerede i Nye metoder.' : 'Ingen metode funnet i Nye metoder ennå: neste steg er Bestillerforum eller blåreseptsøknad.'}`, url: e.url });
+    anl.push({ type: e.type === 'godkjent' ? 'Ny EU-godkjenning' : 'Positiv CHMP-opinion', farge: '#8A5AB0', dato: e.dato, vekt: iNm ? 1 : 2.5, navn: e.navn, tekst: `${e.type === 'godkjent' ? 'fikk markedsføringstillatelse i EU' : 'fikk positiv anbefaling fra EMA'} ${datoKort(e.dato)}${e.omrade.length ? ` (${e.omrade.slice(0, 2).join(', ')})` : ''}. ${iNm ? 'Ligger allerede i Nye metoder.' : 'Ingen sak funnet i Nye metoder ennå.'}`, url: e.url });
   }
   const snart = pipeline.filter((x) => x.ferdig && x.ferdig >= idag.slice(0, 7) && x.ferdig.slice(0, 7) <= omAar);
   for (const x of [...snart].sort((a, b) => Number(!!b.norge) - Number(!!a.norge)).slice(0, 3)) {
-    anl.push({ type: 'Fase 3-resultat snart', farge: '#DDA21A', dato: x.ferdig!, vekt: x.norge ? 1.8 : 1.2, navn: x.legemiddel[0] || x.id, tekst: `mot ${x.tilstand[0]?.toLowerCase()}: hovedresultat ventes ${veienTilNorge(x.ferdig).tekst.replace(/^Resultat ventes /, '').split(',')[0]}.${x.norge ? ' Norske sykehus deltar i studien.' : ''}`, url: `https://clinicaltrials.gov/study/${x.id}` });
+    // Forventet ferdigdato er ikke et publisert resultat. Er datoen passert, sier vi det rett ut.
+    const passert = x.ferdig! < idag;
+    const naar = new Date(x.ferdig!).toLocaleDateString('nb-NO', { month: 'long', year: 'numeric' });
+    anl.push({ type: 'Fase 3-resultat snart', farge: '#DDA21A', dato: x.ferdig!, vekt: x.norge ? 1.8 : 1.2, navn: x.legemiddel[0] || x.id, tekst: `fase 3-studie mot ${x.tilstand[0]?.toLowerCase()}: ${passert ? `forventet ferdig ${naar} ifølge ClinicalTrials.gov, resultat ikke registrert` : `hovedresultat forventet ${naar} ifølge ClinicalTrials.gov`}.${x.norge ? ' Norske sykehus deltar.' : ''}`, url: `https://clinicaltrials.gov/study/${x.id}` });
   }
   const saksliste = sakslisteTreff(s, acc, merker);
   for (const t of saksliste) anl.push({ type: `På sakslisten: ${t.forum}`, farge: '#B5651D', dato: t.dato, vekt: 5, navn: t.tittel.split(/\s+(?:til|som|i kombinasjon)\s/)[0], tekst: `(${t.id}) skal opp i ${t.forum} ${datoKort(t.dato)}.`, url: t.url, urlTekst: 'Se sakslisten' });
