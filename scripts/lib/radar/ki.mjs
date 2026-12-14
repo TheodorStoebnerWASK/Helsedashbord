@@ -56,7 +56,10 @@ export async function kiAnalyse(signaler, dokumenter, { budsjettKjoring = 0.5, b
   // Trinn 1: rimelig gjennomgang i bunker
   // Bare potensielt relevante politiske signaler: ikke nektende setninger, gjentakelser eller treff uten kommersiell dimensjon
   // Kostnadseffektiv forhåndsfiltrering: nektende og avviste setninger, gjentakelser og treff uten kommersiell dimensjon sendes ikke
-  const kandidater = signaler.filter((s) => !s.ki && !s.negert && !s.avvist && s.gjentakelse?.art !== 'gjentatt' && s.dimensjoner?.length && s.type !== 'innspill')
+  // Høringer, representantforslag og journalposter (bare tittel og ingress) tas med selv uten kommersiell dimensjon:
+  // de er ofte det første konkrete varselet om en sak, og overskriften derfra er den som vises i saksmodellen.
+  const formell = (s) => s.metadata || ['horing', 'dok8'].includes(s.kilde);
+  const kandidater = signaler.filter((s) => !s.ki && !s.negert && !s.avvist && (s.gjentakelse?.art !== 'gjentatt' || formell(s)) && (s.dimensjoner?.length || formell(s)) && s.type !== 'innspill')
     .sort((a, b) => b.prioritet.total - a.prioritet.total).slice(0, maksBillig);
   for (let i = 0; i < kandidater.length && status.kostnad < tak; i += 15) {
     const del = kandidater.slice(i, i + 15);

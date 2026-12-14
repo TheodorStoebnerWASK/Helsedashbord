@@ -45,6 +45,9 @@ jobs:
           # KI-vurdering brukes bare når repository-variabelen RADAR_KI er satt til «på» (Settings → Secrets and variables →
           # Actions → Variables) og nøkkelen finnes. Uten dette er radaren helt regelbasert og koster ingenting.
           ANTHROPIC_API_KEY: ${{ vars.RADAR_KI == 'på' && secrets.ANTHROPIC_API_KEY || '' }}
+          # Kostnadstak i USD (valgfrie variabler; standard 0,5 per kjøring og 10 per måned)
+          RADAR_KI_BUDSJETT_USD: ${{ vars.RADAR_KI_BUDSJETT_USD || '0.5' }}
+          RADAR_KI_MAANED_USD: ${{ vars.RADAR_KI_MAANED_USD || '10' }}
       - name: Lagre endringer
         run: |
           git config user.name "helsedashbord-bot"
