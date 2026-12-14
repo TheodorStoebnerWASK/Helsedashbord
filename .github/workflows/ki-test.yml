@@ -30,7 +30,7 @@ jobs:
         run: npx tsx scripts/ki-test.ts ${{ vars.RADAR_KI == 'på' && '--ki' || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ vars.RADAR_KI == 'på' && secrets.ANTHROPIC_API_KEY || '' }}
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || '' }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || secrets.ANTHROPIC_WORKSPACE_ID || '' }}
       - name: Lagre resultat
         run: |
           git config user.name "helsedashbord-bot"

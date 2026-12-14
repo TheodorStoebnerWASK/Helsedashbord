@@ -57,7 +57,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ vars.RADAR_KI == 'på' && secrets.ANTHROPIC_API_KEY || '' }}
           # Nøkler som ikke er knyttet til et workspace hos Anthropic trenger workspace-ID (ikke hemmelig, repository-variabel)
-          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || '' }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || secrets.ANTHROPIC_WORKSPACE_ID || '' }}
           # Valgfrie variabler kan bare senke grensene
           KI_KJORING_USD: ${{ vars.RADAR_KI_BUDSJETT_USD || '0.5' }}
           KI_MAANED_USD: ${{ vars.RADAR_KI_MAANED_USD || '20' }}
