@@ -75131,5 +75131,23 @@
   "dato": "2026-12-14T09:00:23.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197044": {
+  "dep": 421,
+  "tittel": "Presseinvitasjon: Regjeringen legger frem ny demensplan",
+  "beskrivelse": "Torsdag 17. desember legger regjeringen frem ny demensplan hos Nasjonalforeningen for folkehelse. Pressen er velkommen til å delta.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-legger-frem-ny-demensplan/id3197044/",
+  "dato": "2026-12-14T09:40:37.000Z",
+  "type": "Presseinvitasjon",
+  "feed": "Nyhet"
+ },
+ "3197045": {
+  "dep": 545,
+  "tittel": "Presseinvitasjon: Korleis skal vi motvirke hets og hat i Noreg?",
+  "beskrivelse": "Arbeidarparti-regjeringa skal lage ein ny strategi mot hatytringar og ber no om innspel til strategien. Tysdag 15. desember inviterer kultur- og likestillingsministeren til innspelsmøte med mellom anna forskarar, organisasjonar og personar som har opplevd hets.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/korleis-skal-vi-motvirke-hets-og-hat-i-noreg/id3197045/",
+  "dato": "2026-12-14T09:49:50.000Z",
+  "type": "Presseinvitasjon",
+  "feed": "Nyhet"
  }
 }
