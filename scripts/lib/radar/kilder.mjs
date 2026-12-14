@@ -9,7 +9,7 @@
 import { pdfTilTekst, avsnittFraPdf, avsnittFraStortingXml, avsnittFraHtml, sha256 } from './tekst.mjs';
 
 const UA = { 'User-Agent': 'WA-radar/1.0 (politisk overvaking; kontakt via WergelandApenes)', 'Accept-Language': 'nb-NO,nb;q=0.9' };
-async function hent(url, { type = 'text', tid = 60000 } = {}) {
+export async function hent(url, { type = 'text', tid = 60000 } = {}) {
   let r;
   // Stortinget struper ved mange kall (429): vent og prøv igjen noen ganger
   for (let forsok = 0; ; forsok++) {
@@ -20,7 +20,7 @@ async function hent(url, { type = 'text', tid = 60000 } = {}) {
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return type === 'json' ? r.json() : type === 'buf' ? Buffer.from(await r.arrayBuffer()) : r.text();
 }
-const vent = (ms) => new Promise((r) => setTimeout(r, ms));
+export const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ── KUDOS ────────────────────────────────────────────────────────────────────
 export const KUDOS_TYPER = new Set(['Proposisjon til Stortinget', 'Melding til Stortinget', 'NOU', 'Forhåndsutredning', 'Evaluering', 'Strategi/plan', 'Tildelingsbrev', 'Instruks', 'Tilskuddsbrev', 'Veileder', 'Retningslinjer', 'KVU/KS1/KS2', 'Områdegjennomgang', 'Riksrevisjonsrapport', 'Kunnskapsoppsummering', 'Studie', 'Kartlegging']);

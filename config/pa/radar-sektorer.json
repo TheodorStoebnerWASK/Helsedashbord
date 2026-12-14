@@ -807,9 +807,11 @@
     "forsyningsberedskap"
    ],
    "nace": [
+    "25.3",
     "25.4",
     "30.3",
     "30.4",
+    "33.18",
     "80"
    ],
    "minAnsatte": 20

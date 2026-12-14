@@ -1,5 +1,5 @@
 {
-  "_kommentar": "Virksomheter som alltid tas med i markedsregisteret selv om de faller utenfor størrelsesutvalget. Bare org.nr. og en kort begrunnelse; ingen kundeopplysninger.",
+  "_kommentar": "Virksomheter som alltid tas med i markedsregisteret selv om de faller utenfor størrelsesutvalget eller næringskoden ikke viser hva de driver med. Bare org.nr., en kort begrunnelse og eventuelt sektor (legges først); ingen kundeopplysninger.",
   "orgnr": [
     {
       "orgnr": "921695322",
@@ -15,6 +15,96 @@
       "orgnr": "921534191",
       "navn": "Hayon AS (Renteradar)",
       "grunn": "Renteradar: refinansiering og rentesammenligning, avhengig av gjeldsinformasjon (testcase)"
+    },
+    {
+      "orgnr": "943753709",
+      "navn": "Kongsberg Gruppen ASA",
+      "grunn": "Konsernspiss for Kongsberg Defence & Aerospace (forsvar) og Kongsberg Maritime",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "978614582",
+      "navn": "Kongsberg Defence & Aerospace AS",
+      "grunn": "Forsvarsindustri: missiler, våpenstasjoner, luftvern",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "979984731",
+      "navn": "Nammo AS",
+      "grunn": "Konsernspiss for ammunisjons- og rakettmotorprodusenten Nammo",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "980038300",
+      "navn": "Nammo Raufoss AS",
+      "grunn": "Ammunisjon og rakettmotorer",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "979340354",
+      "navn": "Kitron AS",
+      "grunn": "Elektronikkproduksjon med stor andel leveranser til forsvarsindustrien",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "976605713",
+      "navn": "Kitron ASA",
+      "grunn": "Konsernspiss for Kitron (elektronikkproduksjon for forsvar og industri)",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "991191984",
+      "navn": "Chemring Nobel AS",
+      "grunn": "Sprengstoff og energetiske materialer til ammunisjon",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "934335724",
+      "navn": "Comrod AS",
+      "grunn": "Antenner og master til militære kjøretøy og fartøy",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "994608177",
+      "navn": "Galleon Embedded Computing AS",
+      "grunn": "Robuste datamaskiner til forsvar; i dialog med Forsvarsdepartementet om tilskuddsordningen",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "989660934",
+      "navn": "Saab Technologies Norway AS",
+      "grunn": "Forsvarselektronikk og systemer",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "979485190",
+      "navn": "Thales Norway AS",
+      "grunn": "Kryptoutstyr og kommunikasjonssystemer til forsvar",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "943828008",
+      "navn": "Rheinmetall Nordic AS",
+      "grunn": "Forsvarsmateriell og kjøretøy",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "917648689",
+      "navn": "Kongsberg Aviation Maintenance Services AS",
+      "grunn": "Vedlikehold av militære luftfartøy",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "943771030",
+      "navn": "GKN Aerospace Norway AS",
+      "grunn": "Flymotordeler, blant annet til F-35",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "992931183",
+      "navn": "Forsvars- og sikkerhetsindustriens forening (FSI)",
+      "grunn": "Bransjeforening for forsvarsindustrien",
+      "sektor": "forsvar"
     }
   ]
 }

@@ -2,12 +2,12 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { rensSignal } from './rens';
-import { BRANSJER, type DokInfo, type KildeInfo, type Kjoring, type Signal, type SignalVurdering } from './typer';
+import { BRANSJER, type DokInfo, type KildeInfo, type Kjoring, type Saksgang, type Signal, type SignalVurdering } from './typer';
 
 const MAPPE = join(process.cwd(), 'data/pa/radar');
 const les = <T,>(f: string, d: T): T => { try { return existsSync(join(MAPPE, f)) ? JSON.parse(readFileSync(join(MAPPE, f), 'utf8')) : d; } catch { return d; } };
 
-let cache: { signaler: Signal[]; perId: Map<string, Signal>; dokumenter: Record<string, DokInfo>; kilder: Record<string, KildeInfo>; logg: Kjoring[] } | null = null;
+let cache: { signaler: Signal[]; perId: Map<string, Signal>; dokumenter: Record<string, DokInfo>; kilder: Record<string, KildeInfo>; logg: Kjoring[]; prosess: Record<string, Saksgang> } | null = null;
 export function radarData() {
   if (cache) return cache;
   const signaler: Signal[] = [];
@@ -17,7 +17,7 @@ export function radarData() {
   // nabosetninger og dokumenttittel, f.eks. «behandling av begjæringer om tvangssalg» → helse)
   for (const s of signaler) { s.bransjer = BRANSJER.filter((b) => b.rx.test(s.utdrag)).map((b) => b.id); rensSignal(s); }
   signaler.sort((a, b) => String(b.dato || '').localeCompare(String(a.dato || '')) || b.prioritet.total - a.prioritet.total);
-  cache = { signaler, perId: new Map(signaler.map((s) => [s.id, s])), dokumenter: les('dokumenter.json', {}), kilder: les('kilder.json', {}), logg: les('logg.json', []) };
+  cache = { signaler, perId: new Map(signaler.map((s) => [s.id, s])), dokumenter: les('dokumenter.json', {}), kilder: les('kilder.json', {}), logg: les('logg.json', []), prosess: les('prosess.json', {}) };
   return cache;
 }
 

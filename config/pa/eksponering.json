@@ -1146,6 +1146,33 @@
       "myndigheter": []
     },
     {
+      "prefiks": "25.3",
+      "navn": "Forsvarsindustri",
+      "forretningsmodell": "Våpen og ammunisjon",
+      "lover": [
+        "sikkerhetsloven",
+        "eksportkontrolloven"
+      ],
+      "ordninger": [
+        "langtidsplanen for forsvarssektoren",
+        "forsvarsanskaffelse*",
+        "gjenkjøpsavtale*"
+      ],
+      "begreper": [
+        "forsvarsindustri*",
+        "forsvarsmateriell*",
+        "ammunisjon*",
+        "eksportkontroll*",
+        "forsvarsindustriell*",
+        "industrisamarbeid*",
+        "EDIP"
+      ],
+      "myndigheter": [
+        "Forsvarsdepartementet",
+        "Forsvarsmateriell"
+      ]
+    },
+    {
       "prefiks": "25.4",
       "navn": "Forsvarsindustri",
       "forretningsmodell": "Våpen og ammunisjon",
@@ -1162,7 +1189,37 @@
         "forsvarsindustri*",
         "forsvarsmateriell*",
         "ammunisjon*",
-        "eksportkontroll*"
+        "eksportkontroll*",
+        "forsvarsindustriell*",
+        "industrisamarbeid*",
+        "EDIP"
+      ],
+      "myndigheter": [
+        "Forsvarsdepartementet",
+        "Forsvarsmateriell"
+      ]
+    },
+    {
+      "prefiks": "33.18",
+      "navn": "Vedlikehold av militært materiell",
+      "forretningsmodell": "Reparasjon og vedlikehold av militære kjøretøy, fartøy og luftfartøy",
+      "lover": [
+        "sikkerhetsloven",
+        "eksportkontrolloven"
+      ],
+      "ordninger": [
+        "langtidsplanen for forsvarssektoren",
+        "forsvarsanskaffelse*",
+        "gjenkjøpsavtale*"
+      ],
+      "begreper": [
+        "forsvarsindustri*",
+        "forsvarsmateriell*",
+        "ammunisjon*",
+        "eksportkontroll*",
+        "forsvarsindustriell*",
+        "industrisamarbeid*",
+        "EDIP"
       ],
       "myndigheter": [
         "Forsvarsdepartementet",
@@ -1622,6 +1679,39 @@
       ],
       "begreper": [
         "revisjonsplikt*"
+      ]
+    }
+  ],
+  "sektorer": [
+    {
+      "sektor": "forsvar",
+      "utenNace": [
+        "80",
+        "81",
+        "84"
+      ],
+      "navn": "Forsvarsindustri",
+      "forretningsmodell": "Leveranser til forsvarssektoren",
+      "lover": [
+        "sikkerhetsloven",
+        "eksportkontrolloven"
+      ],
+      "ordninger": [
+        "langtidsplanen for forsvarssektoren",
+        "forsvarsanskaffelse*",
+        "gjenkjøpsavtale*"
+      ],
+      "begreper": [
+        "forsvarsindustri*",
+        "forsvarsmateriell*",
+        "eksportkontroll*",
+        "forsvarsindustriell*",
+        "industrisamarbeid*",
+        "EDIP"
+      ],
+      "myndigheter": [
+        "Forsvarsdepartementet",
+        "Forsvarsmateriell"
       ]
     }
   ]

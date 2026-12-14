@@ -2691,3 +2691,25 @@ body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); 
 .kat-folg { background: transparent; border: 1px solid currentColor; opacity: 0.7; }
 .tilbud { display: flex; flex-wrap: wrap; gap: 4px; }
 .tilbud-merke { font-size: 0.8rem; padding: 1px 8px; border: 1px solid var(--linje, #ccc); border-radius: 10px; }
+
+/* Saksprofil: nøkkeltall, analysedeler, kildegrunnlag og kompakt saksgang */
+.ks-begrenset { border-left: 3px solid #C98A1B; background: color-mix(in srgb, #C98A1B 8%, transparent); padding: 8px 12px; border-radius: 6px; font-size: 14px; max-width: 80ch; margin: 10px 0; }
+.ks-nokkeltall { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 820px; }
+.ks-nokkeltall li { border: 1px solid var(--linje, #e3e3e3); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.ks-nokkeltall b { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.1; font-weight: 700; }
+.ks-nokkeltall span { font-size: 13px; color: var(--text-secondary); line-height: 1.35; }
+.ks-deler { display: grid; gap: 16px; margin: 18px 0 8px; max-width: 80ch; }
+.ks-deler h3 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+.ks-deler p { margin: 0; font-size: 15px; line-height: 1.5; }
+.ks-deler .tilbud { margin-top: 6px; }
+.ks-endringer { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.ks-endringer li { font-size: 14px; line-height: 1.45; }
+.ks-endring-type { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-secondary); border: 1px solid var(--linje, #ddd); border-radius: 8px; padding: 0 6px; margin-right: 8px; }
+.ks-kat-sum { color: var(--text-secondary); margin: 6px 0; }
+.ks-kompakt .ks-steg-innhold { font-size: 14px; }
+.ks-relatert { opacity: .85; }
+.ks-journal { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; font-size: 13px; }
+.ks-journal li { display: grid; grid-template-columns: 90px 1fr; gap: 8px; }
+.ks-retning { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
+.ks-handlinger { margin-top: 24px; }
+@media (max-width: 600px) { .ks-journal li { grid-template-columns: 1fr; } }

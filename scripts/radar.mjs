@@ -12,7 +12,8 @@ import { finnSignaler, prioriter, merkGjentakelser, kjerne, DIMENSJONER, BRANSJE
 import { kortHash } from './lib/radar/tekst.mjs';
 import { nevnteSelskaper, selskaperISignal } from './lib/radar/selskapsnavn.mjs';
 import { eksternPart } from './lib/radar/ekstern.mjs';
-import { EKSTERNT } from './lib/radar/kilder.mjs';
+import { EKSTERNT, hent, vent } from './lib/radar/kilder.mjs';
+import { prosesshistorikk } from './lib/radar/prosess.mjs';
 
 const ROT = new URL('..', import.meta.url).pathname;
 const MAPPE = ROT + 'data/pa/radar/';
@@ -223,6 +224,14 @@ for (const k of Object.keys(kilder)) if (kilder[k] && typeof kilder[k] === 'obje
 }
 await writeFile(MAPPE + 'dokumenter.json', `{\n${Object.keys(dokumenter).sort().map((k) => `${JSON.stringify(k)}:${JSON.stringify(dokumenter[k])}`).join(',\n')}\n}\n`);
 await writeFile(MAPPE + 'kilder.json', JSON.stringify(kilder, null, 1));
+// Saksgangen bak høringene (eInnsyn): tidligere dokumenter, myndighetsdialog og høringssvar. Strukturert, uten KI.
+if (!KUN || KUN.has('prosess')) {
+  try {
+    const gml = await lesJson(MAPPE + 'prosess.json', {});
+    const ny = await prosesshistorikk({ dokumenter, gammel: gml, hent, vent, logg, maks: +arg('prosess-maks', 25) });
+    await writeFile(MAPPE + 'prosess.json', `{\n${Object.keys(ny).sort().map((k) => `${JSON.stringify(k)}:${JSON.stringify(ny[k])}`).join(',\n')}\n}\n`);
+  } catch (e) { logg(`Saksgang fra eInnsyn feilet: ${e.message}`); }
+}
 kjøringer.unshift({ tid: iso(), sekunder: Math.round((Date.now() - start) / 1000), kandidater: kandidater.length, ko: kø.length, behandlet, feilet, venter, iKo: iKø, nyeSignaler: nyeSignaler.length, signaler: signaler.size, ki: kiStatus.kjørt ? { billig: kiStatus.billig, grundig: kiStatus.grundig, kostnad: kiStatus.kostnad, feil: kiStatus.feil.slice(0, 3) } : { grunn: kiStatus.grunn }, paNytt: PA_NYTT || undefined });
 await writeFile(MAPPE + 'logg.json', JSON.stringify(kjøringer.slice(0, 60), null, 1));
 logg(`Ferdig: ${behandlet} analysert, ${feilet} feilet, ${venter} venter på svar, ${nyeSignaler.length} nye signaler, ${signaler.size} totalt (${Math.round((Date.now() - start) / 1000)} s)`);

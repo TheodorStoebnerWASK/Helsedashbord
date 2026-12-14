@@ -2,6 +2,24 @@
   "_kommentar": "Faste referansecaser for KI-agenten. Bare offentlige opplysninger. Rådgivernes egne caser (som kan inneholde kundedialog) lagres internt i Blob, ikke her. Casene sendes ikke med i modellkallene; lærdommen står kort i analyseprinsippene (lib/ki/agent.ts).",
   "caser": [
     {
+      "id": "fast-forsvarsindustri",
+      "tittel": "Forskriftsfestet tilskuddsordning for økt produksjonskapasitet i norsk forsvarsindustri",
+      "dokument": "Høring fra Forsvarsdepartementet (oktober 2026), med saksgang i offentlig journal (eInnsyn) fra 2024",
+      "url": "https://www.regjeringen.no/no/dokumenter/horing-av-forslag-til-forskriftsfestet-tilskuddordning-for-okt-produksjonskapasitet-i-norsk-forsvarsindustri/id3178998/",
+      "formulering": "Forslag om forskriftsfestet tilskuddordning for økt produksjonskapasitet i norsk forsvarsindustri (høringens tittel).",
+      "selskaper": [
+        "Galleon Embedded Computing AS",
+        "Chemring Nobel AS",
+        "Forsvars- og Sikkerhetsindustriens Forening"
+      ],
+      "betydning": "En varig tilskuddsordning for produksjonskapasitet gir forsvarsleverandører, særlig små og mellomstore, en ny finansieringskilde. Tildelingskriterier, beløpsgrenser og vilkår avgjør hvem som kan søke.",
+      "tidligst": "2025-12-03",
+      "behov": "Høringsinnspill om tildelingskriterier og vilkår, søknadsstrategi og dialog med departementet før forskriften fastsettes.",
+      "hvorfor": "Testcase for innhenting: RSS gir bare tittel og ingress. Anmodningsvedtaket (desember 2025), journalposter med industrien og arbeidsutkast til høringsnotat i eInnsyn viser saken før høringen. Høringsnotatet på regjeringen.no kunne ikke hentes automatisk, så beløpsgrenser, frist og kriterier må kontrolleres manuelt.",
+      "art": "referanse",
+      "verifisert": "Tittel og URL fra regjeringen.no-listen. Journalposter (Galleon, FSI, Chemring Nobel, departementsforeleggelser) fra eInnsyn. Høringsnotatet er ikke lest; ingen tall eller frister er hentet fra det."
+    },
+    {
       "id": "fast-synnove",
       "tittel": "Regjeringen vil fase ut konkurransefremmende tiltak i meierisektoren",
       "dokument": "Hurdalsplattformen (oktober 2021), trykt s. 18 (PDF-s. 20)",

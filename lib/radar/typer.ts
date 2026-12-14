@@ -41,6 +41,12 @@ export interface Signal {
   /** Satt ved innlesing: hvorfor treffet ikke er et nytt politisk signal (beskrivende merknad, budsjettlinje) */
   utelatt?: string;
 }
+/** Saksgangen bak en høring, fra eInnsyn (data/pa/radar/prosess.json, hentet av scripts/lib/radar/prosess.mjs) */
+export interface Saksgang {
+  hentet: string; sok: string; skjermet: number;
+  mapper: { id: string; saksnummer?: string; tittel: string; url: string }[];
+  poster: { dato?: string; retning: 'inn' | 'ut' | 'intern' | 'annet'; tittel: string; parter: string[]; mappe?: string }[];
+}
 export interface DokInfo {
   kilde: string; dokType: string; tittel: string; dato?: string; url?: string; avsender?: string; avsenderType?: string;
   status: 'analysert' | 'feilet' | 'venter' | 'i kø'; grunn?: string; fulltekst?: boolean; sider?: number; avsnitt?: number;
@@ -127,3 +133,7 @@ export type KoblingNiva = 'dokumentert' | 'sannsynlig' | 'mulig';
  *  Bare de to første kan gi salgsmuligheter, kundeoppfølging og varsler. */
 export const KOBLINGNAVN: Record<KoblingNiva, string> = { dokumentert: 'Dokumentert eksponering', sannsynlig: 'Begrunnet mulig eksponering', mulig: 'Generell bransjerelevans' };
 export interface Kobling { orgnr: string; navn: string; niva: KoblingNiva; grunn: string[]; kunde: boolean; ansvarlig?: string; sektorer: string[]; offentlig?: boolean; /** Koblingen bygger bare på den automatiske grunnprofilen (næringskode) */ grunnprofil?: boolean; /** Antall virksomheter som deler begrepet */ bredde?: number; /** Begrepet kommer fra en konsesjon hos Finanstilsynet */ lisens?: boolean }
+
+/** Hvordan en virksomhet er knyttet til en sak, fra sterkest til svakest */
+export type SelskapKategori = 'omtalt' | 'hoeringsinstans' | 'dialog' | 'regulatorisk' | 'sannsynlig' | 'bransje';
+export const KATEGORINAVN: Record<SelskapKategori, string> = { omtalt: 'Direkte omtalt i saken', hoeringsinstans: 'Høringsinstans eller aktør', dialog: 'Tidligere dialog med myndighetene i saken', regulatorisk: 'Dokumentert regulatorisk eksponering', sannsynlig: 'Sannsynlig eksponering', bransje: 'Generelt bransjetreff' };

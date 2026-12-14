@@ -9,7 +9,9 @@
 //  - sannsynlig = «Mulig berørt»: selskapet nevnes i signalsetningen, eller signalet nevner en konsesjon eller et
 //    begrep fra næringsprofilen som bare noen få virksomheter deler
 //  - uavklart = «Bransjetreff»: bare næringskode eller bransje. Gir aldri salgsmulighet og vises ikke blant logoene.
-import type { DokInfo, Kobling, MulighetTilstand, RadarFil, SakKorreksjon, Signal } from './typer';
+import type { DokInfo, Kobling, MulighetTilstand, RadarFil, SakKorreksjon, Saksgang, Signal } from './typer';
+import { radarData } from './data';
+import { nokkeltallFra, type Nokkeltall } from './nokkeltall';
 import { analyseForSak } from '@/lib/ki/lager';
 import type { KiAnalyse } from '@/lib/ki/agent';
 import { analyseFor } from './visning';
@@ -65,7 +67,46 @@ export function harSalgsgrunnlag(selskaper: SakSelskap[]): boolean {
   return selskaper.some((x) => !x.kunde && x.status !== 'uavklart' && x.mulighet && !bareOmtale(x));
 }
 
-export interface SakSelskap { orgnr: string; navn: string; logo?: string; status: KoblingStatus; kunde: boolean; grunn: string; mulighet?: string; tilstand?: MulighetTilstand['status']; ansvarlig?: string }
+/** Hvorfor virksomheten er med i saken. Høringsinstans eller omtale alene er ikke kommersiell berøring. */
+export { KATEGORINAVN, type SelskapKategori } from './typer';
+import type { SelskapKategori } from './typer';
+export interface SakSelskap { orgnr: string; navn: string; logo?: string; status: KoblingStatus; kunde: boolean; grunn: string; mulighet?: string; tilstand?: MulighetTilstand['status']; ansvarlig?: string; kategori?: SelskapKategori }
+export function kategoriFor(x: Pick<SakSelskap, 'grunn' | 'status'>): SelskapKategori {
+  const g = x.grunn || '';
+  if (/^Omtalt som høringsinstans|^Har sendt høringssvar/u.test(g)) return 'hoeringsinstans';
+  if (/^Tidligere myndighetsdialog|^Omtalt i saksgangen/u.test(g)) return 'dialog';
+  // Regulatorisk begrep fra grunnprofilen som deler få nok virksomheter: sannsynlig eksponering, men ikke nok alene for salg
+  if (x.status === 'uavklart') return /^Signalet nevner «/u.test(g) ? 'sannsynlig' : 'bransje';
+  if (/^Nevnt i kildeteksten/u.test(g)) return 'omtalt';
+  if (/i profilen|virksomheten har konsesjon|konsesjon for/u.test(g)) return 'regulatorisk';
+  return 'sannsynlig';
+}
+
+// Virksomhetene i markedsregisteret etter normalisert navn, for å kjenne igjen avsendere og navn i eInnsyn-titler
+const normNavn = (n: string) => n.toLowerCase().replace(/\((.*?)\)/g, ' ').replace(/\b(?:as|asa|sa|nuf|ab|ks|da|ans|sf|hf)\b\.?/g, ' ').replace(/[^\p{L}\d ]/gu, ' ').replace(/\s+/g, ' ').trim();
+let navneIndeks: { av: unknown; ix: Map<string, string> } | null = null;
+function navnTilOrgnr(): Map<string, string> {
+  const U = univers();
+  if (navneIndeks?.av === U.liste) return navneIndeks.ix;
+  navneIndeks = { av: U.liste, ix: new Map() };
+  for (const x of U.liste) { const n = normNavn(x.navn); if (n.length >= 6 && (n.includes(' ') || n.length >= 8)) navneIndeks.ix.set(n, x.orgnr); }
+  return navneIndeks.ix;
+}
+/** Virksomheter i registeret som er avsender/mottaker eller nevnes ved navn i en journalpost */
+function iJournalpost(p: Saksgang['poster'][number]): { orgnr: string; part: boolean }[] {
+  const ix = navnTilOrgnr(), ut = new Map<string, boolean>();
+  for (const part of p.parter) { const o = ix.get(normNavn(part)); if (o) ut.set(o, true); }
+  const ord = normNavn(p.tittel).split(' ');
+  for (let i = 0; i < ord.length; i++) for (let n = 5; n >= 1; n--) { const o = ix.get(ord.slice(i, i + n).join(' ')); if (o && !ut.has(o)) { ut.set(o, false); break; } }
+  return [...ut].map(([orgnr, part]) => ({ orgnr, part }));
+}
+// Særpregede ord i en tittel, for å finne andre steg i samme prosess (samme logikk som saksgangen i eInnsyn)
+const STOPPORD = new Set(['høring', 'høringsnotat', 'forslag', 'endringer', 'endring', 'forskrift', 'forskriften', 'forskriftsfestet', 'gjennomføring', 'regelverk', 'utkast', 'norsk', 'norske', 'norge', 'nasjonal', 'regjeringen', 'departementet', 'stortinget', 'eller', 'andre', 'under', 'etter', 'gjennom', 'mellom', 'knyttet', 'bestemmelser', 'arbeidet', 'videre', 'behov', 'sikre']);
+function stammerFra(t: string): string[] {
+  const ord = [...new Set(t.toLowerCase().replace(/^(?:høring(?:snotat)?|høringsbrev)\s*(?:[-–:]\s*|av\s+|om\s+)?/u, '').replace(/^(?:forslag|utkast)\s+(?:til|om)\s+/u, '').match(/[\p{L}\d]{7,}/gu) || [])].filter((o) => !STOPPORD.has(o));
+  return ord.sort((a, b) => b.length - a.length).slice(0, 3).map((o) => o.slice(0, Math.max(5, Math.min(8, o.length - 2))));
+}
+const datoTekst = (d?: string) => (d ? new Date(d).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' }) : 'udatert');
 /** Ett dokument i saksgangen, med de eksakte utdragene (side, kapittel og avsnitt) */
 export interface SakUtdrag { id: string; tekst: string; side?: number; avsnitt?: number; kapittel?: string }
 export interface SakHendelse { id: string; dato?: string; type: string; fase: Fase; tittel: string; dok?: string; url?: string; avsender?: string; utdrag: SakUtdrag[]; flere: number; dokumenter: number }
@@ -78,6 +119,14 @@ export interface Sak {
   selskaper: SakSelskap[]; antallSelskaper: number; bransje: number; kunder: number; /** Antall bransjetreff (sendes i listene i stedet for selskapene) */ bransjetreff?: number;
   frist?: { dato?: string; tekst: string; dager?: number; omtrentlig?: boolean };
   ikraft?: { tekst: string; vedtatt: boolean };
+  /** Om analysen bygger på selve dokumentteksten. «begrenset»: originaldokumentet kunne ikke hentes (bare tittel og ingress). */
+  kildegrunnlag: { status: 'fulltekst' | 'begrenset'; tekst?: string };
+  /** Saksgangen bak høringen fra eInnsyn (tidligere dokumenter, myndighetsdialog, høringssvar) */
+  saksgang?: Saksgang & { dok: string };
+  /** Inntil fire nøkkeltall fra kildeteksten (beløpsgrenser, rammer, satser) */
+  nokkeltall?: Nokkeltall[];
+  /** Andre steg i samme politiske prosess som er egne saker (f.eks. anmodningsvedtaket før høringen) */
+  relaterte?: { id: string; tittel: string; dato?: string; type: string }[];
   kategori: Kategori; vekt: number; politisk: number; kommersiell: number; prioritet: 'høy' | 'middels' | 'lav'; prioritert: boolean; tidskritisk: boolean;
   analyse: 'ki' | 'kontekst' | 'uavklart'; merknad?: string; salg: boolean; niva: string;
   dokTittel?: string; dokUrl?: string;
@@ -90,6 +139,7 @@ export interface SakKi {
   status: KiAnalyse['status']; aktor: string; prioritetGrunn: string; betydning: KiAnalyse['betydning']; hast: KiAnalyse['hast']; sikkerhet: KiAnalyse['sikkerhet'];
   tidspunkt: string; hvorforNaa?: string; salgsmulighet?: boolean; tjenester?: string[]; foreslatteSelskaper?: KiAnalyse['foreslatteSelskaper']; vindu?: KiAnalyse['vindu']; endringstype?: string; usikkerhet: KiAnalyse['usikkerhet']; kilde: KiAnalyse['kilde']; grunnlag: KiAnalyse['grunnlag']; berorteTyper: string[];
   modell: string; dato: string; dyp?: boolean; utdatert: boolean; ingenFunn: boolean; ingenFunnGrunn?: string; varsle: boolean;
+  endringer?: KiAnalyse['endringer'];
 }
 
 /** Legger KI-analysen på saken: overskrift, hva skjer, konsekvenser, behov, prioritet og bekreftede selskaper.
@@ -98,7 +148,9 @@ function brukKi(sak: Sak, dokIder: string[]) {
   const a = analyseForSak(sak.ider, dokIder);
   if (!a) return;
   sak.ki = { status: a.status, aktor: a.aktor, prioritetGrunn: a.prioritetGrunn, betydning: a.betydning, hast: a.hast, sikkerhet: a.sikkerhet, tidspunkt: a.tidspunkt, hvorforNaa: a.hvorforNaa, salgsmulighet: a.salgsmulighet, tjenester: a.tjenester, foreslatteSelskaper: a.foreslatteSelskaper, vindu: a.vindu, endringstype: a.endringstype, usikkerhet: a.usikkerhet, kilde: a.kilde,
-    grunnlag: a.grunnlag, berorteTyper: a.berorteTyper, modell: a.modell, dato: a.dato, dyp: a.dyp, utdatert: a.utdatert, ingenFunn: a.ingenFunn, ingenFunnGrunn: a.ingenFunnGrunn, varsle: a.varsle && !a.utdatert };
+    grunnlag: a.grunnlag, berorteTyper: a.berorteTyper, modell: a.modell, dato: a.dato, dyp: a.dyp, utdatert: a.utdatert, ingenFunn: a.ingenFunn, ingenFunnGrunn: a.ingenFunnGrunn, varsle: a.varsle && !a.utdatert, endringer: a.endringer?.length ? a.endringer : undefined };
+  // Nøkkeltall fra analysen (kontrollert mot utdragene) går foran dem vanlig kode fant
+  if (a.nokkeltall?.length && !a.utdatert) sak.nokkeltall = [...a.nokkeltall, ...(sak.nokkeltall || []).filter((x) => !a.nokkeltall!.some((y) => y.verdi === x.verdi))].slice(0, 4);
   sak.analyse = 'ki';
   if (a.ingenFunn) {
     // Analysen fant ingen reell, ny endring. Ny utvikling etter analysen gjør at regelvurderingen gjelder til neste analyse.
@@ -306,6 +358,24 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
         per.set(kb.orgnr, { orgnr: kb.orgnr, navn: info?.navn || kb.navn, logo: info?.logo, status, kunde: medKunder && kb.kunde, grunn: kb.grunn[0] || '', mulighet: status === 'uavklart' && !t ? før?.mulighet : harMul ? harMul.id : t ? mid : før?.mulighet, tilstand: t?.status ?? før?.tilstand, ansvarlig: t?.ansvarlig ?? før?.ansvarlig, rang: Math.min(rang, før?.rang ?? 9) });
       }
     }
+    // Saksgangen i eInnsyn: virksomheter som har skrevet til eller møtt myndighetene om saken, og høringssvar
+    const P = radarData().prosess;
+    const sgDok = [...dokListe].reverse().find((x) => P[x.dok]?.poster?.length);
+    const saksgang = sgDok ? { ...P[sgDok.dok], dok: sgDok.dok } : undefined;
+    if (saksgang) {
+      const høringsdato = (sgDok!.dato || '').slice(0, 10);
+      for (const p of saksgang.poster) for (const { orgnr, part } of iJournalpost(p)) {
+        const svar = part && p.retning === 'inn' && !!høringsdato && (p.dato || '') >= høringsdato && /høring|innspill|uttalelse|merknad/iu.test(p.tittel);
+        const grunn = svar ? `Har sendt høringssvar (${datoTekst(p.dato)}, eInnsyn)` : part ? `Tidligere myndighetsdialog i saken: «${p.tittel}» (${datoTekst(p.dato)}, eInnsyn)` : `Omtalt i saksgangen: «${p.tittel}» (${datoTekst(p.dato)}, eInnsyn)`;
+        const status: KoblingStatus = svar ? 'uavklart' : 'sannsynlig';
+        const rang = svar ? 2 : 1;
+        const før = per.get(orgnr);
+        if (før && før.rang <= rang) continue;
+        const info = U.per.get(orgnr);
+        if (!info) continue;
+        per.set(orgnr, { orgnr, navn: info.navn, logo: info.logo, status, kunde: medKunder && (før?.kunde ?? false), grunn, mulighet: før?.mulighet || (svar ? undefined : `${s.id}~${orgnr}`), tilstand: før?.tilstand ?? radar.muligheter[`${s.id}~${orgnr}`]?.status, ansvarlig: før?.ansvarlig, rang });
+      }
+    }
     const selskaper = [...per.values()].sort((x, y) => x.rang - y.rang || Number(y.kunde) - Number(x.kunde) || Number(!!y.logo) - Number(!!x.logo) || x.navn.localeCompare(y.navn, 'nb')).map(({ rang: _r, ...x }) => x);
     // Bransjetreff, omtale alene, enkeltsaker, rene henvisninger og mindretallsforslag gir ikke salgsmulighet
     const sakTekst = `${d?.tittel || ''} ${s.utdrag}`;
@@ -370,20 +440,41 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
       flere: Math.max(0, x.sig.length - 4), dokumenter: x.flereDok + 1,
     }));
     const funnetListe = liste.map((x) => (x.forste || x.funnet || '').slice(0, 10)).filter(Boolean).sort();
+    // Kildegrunnlag: hoveddokumentet (eller det nyeste) må være lest i fulltekst for at saken regnes som ferdig analysert
+    const hovedD = (hoved || sisteDok).d;
+    const begrenset = !!hovedD && hovedD.fulltekst === false;
+    const kildegrunnlag: Sak['kildegrunnlag'] = begrenset
+      ? { status: 'begrenset', tekst: `${hovedD!.grunn || 'Originaldokumentet kunne ikke hentes automatisk.'} Saken må kontrolleres mot originaldokumentet før den brukes som salgsmulighet.` }
+      : { status: 'fulltekst' };
+    const nokkeltall = nokkeltallFra(liste.map((x) => ({ tekst: x.utdrag, kilde: dokumenter[x.dok]?.tittel })));
     const sak: Sak = {
       id, tittel, tittelGod, type: art, fase, saertype: art === 'Utvalg og mandat' ? art : undefined, sektorer, avsender: ((hoved || sisteDok).d?.avsender || s.avsender || '').replace(/\s*\(.*\)$/, '').replace(/^Forslagsstillere:.*$/u, 'Stortingsrepresentanter'),
       publisert: dokListe[0].dato || undefined, dato: sisteDok.dato || undefined, funnet: funnetListe[0], sist: funnetListe[funnetListe.length - 1],
       hva, betydning, vurdering: betydning || '', behov: behov || behovFor(art, fase, frist, ikraft, (hoved || sisteDok).dato, iDag), behovAnalysert: !!behov,
       signal: s.id, signaler: liste.length, ider: liste.map((x) => x.id), hendelser,
       selskaper: selskaper.slice(0, 40), antallSelskaper: selskaper.length, bransje, kunder: kundeSett.size,
-      frist, ikraft, kategori: a.kategori, vekt, politisk, kommersiell, prioritet: stopp && stopp !== 'Bredt dokument der koblingen bare bygger på næringskode' ? 'lav' : prioritet, prioritert: prioritet !== 'lav' && tittelGod && kontekst.ok && !(stopp && !bredt),
+      frist, ikraft, kildegrunnlag, saksgang, nokkeltall: nokkeltall.length ? nokkeltall : undefined, kategori: a.kategori, vekt, politisk, kommersiell, prioritet: stopp && stopp !== 'Bredt dokument der koblingen bare bygger på næringskode' ? 'lav' : prioritet, prioritert: prioritet !== 'lav' && tittelGod && kontekst.ok && !(stopp && !bredt),
       tidskritisk: dager != null && dager >= 0 && dager <= 45,
       analyse: liste.some((x) => x.ki) ? 'ki' : kontekst.ok ? 'kontekst' : 'uavklart', merknad: stopp || kontekst.merknad, salg, niva,
       dokTittel: d?.tittel, dokUrl: d?.url,
     };
     if (!utenKi) brukKi(sak, dokListe.map((x) => x.dok));
     brukKorreksjon(sak, radar.korreksjoner?.[sak.id]);
+    for (const x of sak.selskaper) x.kategori = kategoriFor(x);
     ut.push(sak);
+  }
+  // Andre steg i samme prosess: saker med tre felles særpregede ord (fra den formelle sakens tittel).
+  // Slås ikke sammen (de kan ha andre avsendere og formål), men vises i saksgangen.
+  const FORMELL = new Set(['Høringsforslag', 'Utkast til høring', 'Lovforslag', 'Forslag fra regjeringen', 'Utredning', 'Utvalg og mandat']);
+  const UFORMELL = new Set(['Verbalforslag', 'Anmodningsvedtak', 'Komitémerknad', 'Politisk intensjon', 'Representantforslag', 'Svar fra statsråd', 'Vedtatt', 'Innstilling', 'Faglig anbefaling', 'Oppdrag til etat']);
+  const tekstFor = new Map(ut.filter((x) => UFORMELL.has(x.type)).map((x) => [x, `${x.tittel} ${x.hva}`.toLowerCase()]));
+  for (const sak of ut) {
+    if (!FORMELL.has(sak.type)) continue;
+    const st = stammerFra(sak.hendelser[sak.hendelser.length - 1]?.dok || sak.tittel);
+    if (st.length < 3) continue;
+    const rel = [...tekstFor].filter(([x, t]) => x.id !== sak.id && st.every((o) => t.includes(o))).map(([x]) => x)
+      .sort((a, b) => String(a.dato || '').localeCompare(String(b.dato || ''))).slice(0, 4);
+    if (rel.length) sak.relaterte = rel.map((x) => ({ id: x.id, tittel: x.tittel, dato: x.dato, type: x.type }));
   }
   return ut.sort((x, y) => Number(y.prioritert) - Number(x.prioritert) || y.vekt - x.vekt);
 }

@@ -186,6 +186,16 @@ TESTER.push(
   TESTER.push({ navn: 'Mineralloven: rapporteringskrav er ikke offentlige anskaffelser', art: 'saksmodell', sjekk: () => {
     const s = data.aktuelle.find((y) => /rapporteringskravet skal vurderes nærmere/.test(y.utdrag));
     return s ? [['betydning nevner ikke anskaffelser', !/anskaffelse/iu.test(analyseFor(s).betydning || '')]] : [['signalet finnes', false]]; } });
+  // Høringer der originaldokumentet ikke kan hentes: begrenset kildegrunnlag, ingen oppdiktede tall eller frister,
+  // saksgang fra offentlig journal og koblinger gruppert etter hvordan virksomheten er knyttet til saken
+  sak('Forsvarsindustri: tilskuddsordning for produksjonskapasitet', /tilskud+s?ordning for økt produksjonskapasitet i norsk forsvarsindustri/i, (x) => [
+    ['begrenset kildegrunnlag, eller nøkkeltall når fulltekst er lest', x.kildegrunnlag.status === 'begrenset' || !!x.nokkeltall?.length],
+    ['ingen frist uten fulltekst', x.kildegrunnlag.status === 'fulltekst' || !x.frist?.dato],
+    ['saksgang fra eInnsyn med tidligere myndighetsdialog', (x.saksgang?.poster.length || 0) > 0 && x.selskaper.some((y) => y.kategori === 'dialog')],
+    ['anmodningsvedtaket er et tidligere steg', !!x.relaterte?.some((y) => /Verbalforslag|Anmodningsvedtak/.test(y.type))],
+    ['Kongsberg, Nammo og Kitron er med, ikke som generelle bransjetreff', ['Kongsberg', 'Nammo', 'Kitron'].every((n) => x.selskaper.some((y) => y.navn.includes(n) && y.kategori !== 'bransje'))],
+    ['myndighetsdialog er ikke dokumentert berøring', x.selskaper.filter((y) => y.kategori === 'dialog').every((y) => y.status !== 'bekreftet')],
+    ['vektere er ikke forsvarsindustri', !x.selskaper.some((y) => /Securitas|Nokas|Avarn|G4S|vakt/i.test(y.navn))]]);
   sak('Petroleumsskatt: lovteknisk revisjon prioriteres ikke', /lovteknisk revisjon av petroleumsskatt/i, (x) => [['lav prioritet', x.prioritet === 'lav'], ['ingen salgsmulighet', !x.salg]]);
   TESTER.push({ navn: 'Prioritering: høy prioritet er sjelden', art: 'saksmodell', sjekk: () => {
     const p = saker.filter((x) => x.prioritert);

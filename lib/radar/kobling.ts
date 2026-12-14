@@ -47,7 +47,7 @@ export function lagIndeks(selskaper: RadarSelskap[]): Indeks {
     // Rådgiverne kan likevel legge spesifikke konsesjoner inn i profilen.
     const lisenser = [...new Set([...(p?.finanstilsynet?.lisenser || []), ...(s.lisenser || [])].map((l) => l.replace(/\s*\(.*\)$/, '')))];
     // Grunnprofilen: regulatoriske avhengigheter for virksomhetens næringskode og konsesjoner
-    const g = grunnprofil(s.nace, lisenser);
+    const g = grunnprofil(s.nace, lisenser, s.under?.[0]);
     if (g) { const kf = (art: string) => (t: string) => { const k = g.kildeFor[t] || g.kilder[0]; return k.startsWith('konsesjon for') ? `virksomheten har ${k}` : `${art} for ${k}`; }; legg(g.lover, kf('regelverk'), true); legg(g.ordninger, kf('ordning'), true); legg(g.begreper, kf('avhengighet'), true); }
     const strengt = s.registre.length === 1 && s.registre[0] === 'Markedsregisteret' && ['AS', 'ASA'].includes(s.form || '');
     return { s, navn: navnRx(s.navn, strengt), forste: (renNavn(s.navn).match(ORD)?.[0] || '').toLowerCase(), rang: 0 };

@@ -54,7 +54,7 @@ async function paKandidater(): Promise<{ grunnlag: SakGrunnlag; vekt: number }[]
     // KI brukes bare til den individuelle vurderingen av en mulig salgsmulighet: saken må ha minst én konkret
     // kandidat funnet av vanlig kode (avhengighet i lisens, formål eller næring, eller radarens direkte/sannsynlige
     // kobling). Rene bransjetreff og saker uten selskaper håndteres av regelmotoren alene og koster ingenting.
-    const konkrete = kandidater.filter((k) => k.radarensGrunn?.startsWith('Avhengighet') || sak.selskaper.some((x) => x.orgnr === k.orgnr && x.status === 'bekreftet' && !/^Nevnt i kildeteksten/.test(x.grunn || ''))).slice(0, 10);
+    const konkrete = kandidater.filter((k) => k.radarensGrunn?.startsWith('Avhengighet') || sak.selskaper.some((x) => x.orgnr === k.orgnr && ((x.status === 'bekreftet' && !/^Nevnt i kildeteksten/.test(x.grunn || '')) || /^Tidligere myndighetsdialog/.test(x.grunn || '')))).slice(0, 10);
     if (!konkrete.length) { utenKandidat++; continue; }
     const helFulltekst = signaler.some((s) => !s.metadata && data.dokumenter[s.dok]?.fulltekst);
     const prioritet = sak.politisk * 0.5 + sak.kommersiell * 0.3 + (sak.fase === 'tidlig' ? 10 : 0) + ((sak.frist?.dager ?? 99) <= 30 ? 8 : 0) - dagerSiden(sak.dato) / 10
@@ -62,7 +62,12 @@ async function paKandidater(): Promise<{ grunnlag: SakGrunnlag; vekt: number }[]
       + (konkrete.some((k) => k.radarensGrunn?.startsWith('Avhengighet')) ? 15 : 0);
     ut.push({ vekt: prioritet, grunnlag: { id: sak.id, plattform: 'pa', tittelForelopig: sak.tittel, fase: sak.fase, art: sak.type, grunnlag: helFulltekst ? 'fulltekst' : 'ingress', utdrag, kandidater: konkrete,
       frist: sak.frist ? `${sak.frist.tekst}${sak.frist.dato ? ` (${sak.frist.dato.slice(0, 10)})` : ''}` : undefined,
-      dokumenter: dokIder.map((id) => ({ id, versjon: (data.dokumenter[id] as { versjon?: string })?.versjon, hash: (data.dokumenter[id] as { hash?: string })?.hash?.slice(0, 16) })) } });
+      // Saksgangen fra eInnsyn (strukturert, hentet med kode) og andre steg i samme prosess
+      saksgang: sak.saksgang?.poster.slice(-25).map((p) => `${p.dato || ''} ${p.retning}: ${p.tittel}${p.parter.length ? ` (${p.parter.slice(0, 3).join(', ')})` : ''}`),
+      tidligereSteg: sak.relaterte?.map((r) => `${(r.dato || '').slice(0, 10)} ${r.type}: ${r.tittel.slice(0, 200)}`),
+      // Nye journalposter (for eksempel høringssvar) gir ny analyse når saksgangen har vokst vesentlig
+      dokumenter: [...dokIder.map((id) => ({ id, versjon: (data.dokumenter[id] as { versjon?: string })?.versjon, hash: (data.dokumenter[id] as { hash?: string })?.hash?.slice(0, 16) })),
+        ...(sak.saksgang ? [{ id: `einnsyn:${sak.saksgang.dok}`, versjon: String(Math.floor(sak.saksgang.poster.length / 8)) }] : [])] } });
   }
   return ut;
 }

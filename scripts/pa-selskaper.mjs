@@ -116,7 +116,10 @@ for (const sek of ['maritim', 'kritisk']) {
 const nevnt = new Set();
 try { for (const l of (await readFile(ROT + 'data/pa/radar/dokumenter.json', 'utf8')).split('\n')) { const m = l.match(/"orgnr":"(\d{9})"/g); if (m) for (const x of m) nevnt.add(x.slice(9, 18)); } } catch { /* ok */ }
 // Virksomheter rådgiverne har bedt om å ha med (små, men regulatorisk eksponerte), config/pa/univers-tillegg.json
-const tillegg = (await lesJson(ROT + 'config/pa/univers-tillegg.json', { orgnr: [] })).orgnr.map((x) => String(x.orgnr || x));
+const tilleggListe = (await lesJson(ROT + 'config/pa/univers-tillegg.json', { orgnr: [] })).orgnr;
+const tillegg = tilleggListe.map((x) => String(x.orgnr || x));
+// Sektor satt av rådgiverne legges først (næringskoden sier ikke alltid hva virksomheten driver med)
+const tilleggSektor = new Map(tilleggListe.filter((x) => x.sektor).map((x) => [String(x.orgnr), x.sektor]));
 for (const o of tillegg) andre.set(o, [...(andre.get(o) || []), 'Lagt til i markedsregisteret']);
 const mangler = [...new Set([...andre.keys(), ...nevnt])].filter((o) => !kandidater.has(o));
 await parallell(mangler, 6, async (o) => { const e = await json(`${BRREG}/enhetsregisteret/api/enheter/${o}`).catch(() => null); if (e) legg(e, andre.has(o) ? 'register' : 'radar'); });
@@ -169,6 +172,7 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
   // Reserve: virksomheter fra de andre dashbordene uten treff på næringskoden (se «reserve» i radar-sektorer.json)
   if (!u.length) { const r = cfg.reserve; const kode = e.naeringskode1?.kode || ''; const p = r && Object.keys(r.nace).filter((k) => kode.startsWith(k)).sort((x, y) => y.length - x.length)[0]; const ru = r?.orgnr[e.organisasjonsnummer] || (p && r.nace[p]); if (ru) u = [ru]; }
   const o = e.organisasjonsnummer;
+  const ts = tilleggSektor.get(o); if (ts) u = [ts, ...u.filter((x) => x !== ts)];
   const før = cache.get(o);
   let regnskap = før?.regnskap, konsernRegnskap = før?.konsernRegnskap, regnskapHentet = før?.regnskapHentet;
   if (!regnskapHentet || regnskapHentet < grense) {

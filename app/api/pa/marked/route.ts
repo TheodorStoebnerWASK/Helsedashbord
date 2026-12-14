@@ -242,7 +242,7 @@ export async function GET(req: NextRequest) {
     return Response.json({
       selskap: { ...s, ...rad(s, g), hovedNavn: s.hoved.map((h) => HOVEDNAVN[h] || h), underNavn: s.under.map((u) => SEKTORNAVN_RADAR[u] || u) },
       rad: rad(s, g), signaler, muligheter, profil: radarSel?.profil || null,
-      grunnprofil: grunnprofil([s.nace, s.nace2].filter(Boolean) as string[], s.lisenser || []), lisenser: s.lisenser || [], registre: radarSel?.registre || s.registre,
+      grunnprofil: grunnprofil([s.nace, s.nace2].filter(Boolean) as string[], s.lisenser || [], s.under?.[0]), lisenser: s.lisenser || [], registre: radarSel?.registre || s.registre,
     });
   }
 
