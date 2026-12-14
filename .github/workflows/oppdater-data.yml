@@ -42,10 +42,11 @@ jobs:
         if: matrix.sektor == 'helse'
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Hent og klassifiser
-        run: node scripts/update-data.mjs --ki --sektor=${{ matrix.sektor }} --ki-maks=1500
+        # Klassifisering av saker er sortering og filtrering: den gjøres med nøkkelordreglene, aldri med KI.
+        # KI-nøkkelen sendes derfor ikke hit. All KI-bruk går gjennom det felles budsjettet i scripts/lib/ki/budsjett.mjs.
+        run: node scripts/update-data.mjs --sektor=${{ matrix.sektor }}
         env:
           DOFFIN_API_KEY: ${{ secrets.DOFFIN_API_KEY }} # gratis nøkkel fra Doffins utviklerportal (bare kritisk infrastruktur bruker den)
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # Claude – legges inn under Settings → Secrets and variables → Actions
       - name: Lagre endringer
         run: |
           git config user.name "helsedashbord-bot"
