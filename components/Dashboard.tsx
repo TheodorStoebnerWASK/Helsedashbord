@@ -73,6 +73,7 @@ import { ProfilMeny } from './visninger/pa/overvaking/felles';
 import { PaMarkedsoversikt, PaSelskaper, PaSammenlign, PaSelskapsprofil, PaTeamOversikt } from './visninger/pa/marked/Marked';
 import { Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
 import { RadarRapporter, RadarVarsling, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
+import { KiForbruk } from './visninger/pa/overvaking/radar/KiForbruk';
 import { PaKalender } from './visninger/pa/oversikt/Kalender';
 import { PaOmrader } from './visninger/pa/oversikt/Omrader';
 import { PaEndringer } from './visninger/pa/oversikt/Endringer';
@@ -204,7 +205,7 @@ const FANER_PA = [
     { id: 'pmarked', navn: 'Markedsoversikt', skjult: true, fane: 'pselskaper' },
     { id: 'pteam', navn: 'Rådgiveroversikt', skjult: true, fane: 'pselskaper' },
     { id: 'ovselskaper', navn: 'Eksponeringsprofiler', skjult: true, fane: 'ovkunder' },
-    { id: 'ovrapporter', navn: 'Rapporter og varsling', skjult: true, fane: 'ovsammendrag', deler: [{ id: 'ovrapporter', navn: 'Ukesrapport' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }] },
+    { id: 'ovrapporter', navn: 'Rapporter og varsling', skjult: true, fane: 'ovsammendrag', deler: [{ id: 'ovrapporter', navn: 'Ukesrapport' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }, { id: 'ovki', navn: 'KI-forbruk' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
   { id: 'stortinget', navn: 'Stortinget', under: [
@@ -826,6 +827,7 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           {vis('ovrapporter') && <RadarRapporter />}
           {vis('ovvarsling') && <RadarVarsling />}
           {vis('ovkilder') && <RadarKilder />}
+          {vis('ovki') && <KiForbruk />}
           {vis('kundeoversikt') && <SektorAktuelt />}
           {vis('regulatorisk') && <KundeOversikt utenMoter />}
           {vis('moter') && (sektor !== 'pa' ? <Moter /> : <KundeMoter />)}

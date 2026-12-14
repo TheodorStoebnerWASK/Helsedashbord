@@ -90,6 +90,20 @@ export interface RadarFil {
   rapporter: { id: string; art: 'umiddelbar' | 'daglig' | 'ukentlig'; periode: string; laget: string; av: string; mottakere: string[]; antall: number }[];
   /** Politiske saker (saks-id fra sak.ts) hver rådgiver følger */
   folger?: Record<string, string[]>;
+  /** Rådgivernes korrigeringer per sak (saks-ID fra sak.ts). Brukes i saksmodellen foran regler og KI. */
+  korreksjoner?: Record<string, SakKorreksjon>;
+  /** Funn rådgiverne har markert som referansecaser (gode eller feilaktige). Internt: kan inneholde kundedialog. */
+  referansecaser?: Record<string, Referansecase>;
+}
+export interface SakKorreksjon {
+  feilKobling?: string[]; sektorer?: string[]; fase?: 'tidlig' | 'forslag' | 'vedtatt'; prioritet?: 'høy' | 'middels' | 'lav';
+  konsekvens?: string; historisk?: boolean; notat?: string; av: string; dato: string;
+  historikk?: { av: string; dato: string; felt: string[] }[];
+}
+export interface Referansecase {
+  sak: string; tittel: string; art: 'godt funn' | 'feilaktig funn' | 'feil selskapskobling';
+  hvorfor?: string; selskaper?: string[]; burdeTidligere?: string; behov?: string; utfall?: 'ingen' | 'kundedialog' | 'oppdrag';
+  av: string; dato: string;
 }
 export const tomRadar = (): RadarFil => ({ vurderinger: {}, muligheter: {}, profiler: {}, varsling: {}, rapporter: [] });
 

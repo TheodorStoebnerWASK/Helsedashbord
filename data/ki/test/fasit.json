@@ -1,0 +1,82 @@
+{
+ "beskrivelse": "Fasit for testsettet. Leses bare av evalueringen, sendes aldri til modellen.",
+ "saker": {
+  "t1": {
+   "navn": "Synnøve Finden: prisutjevningsordningen for melk",
+   "funn": [
+    {
+     "side": 20,
+     "mønster": "prisutjamningsordninga for mjølk",
+     "status": [
+      "tidlig signal"
+     ],
+     "prioritetMin": "middels",
+     "selskaper": [
+      "875778722",
+      "982423767"
+     ],
+     "konsekvensOrd": [
+      "konkurranse",
+      "meieri|uavhengig|tine|markedsregulator|tilskudd|pris"
+     ],
+     "senereUtvikling": [
+      {
+       "dato": "2022-06-01",
+       "hva": "Tiltakene utredet"
+      },
+      {
+       "dato": "2023-03-01",
+       "hva": "Konkrete endringsforslag fra regjeringen"
+      }
+     ]
+    }
+   ],
+   "negativeMønstre": [
+    "rettferdig klimapolitikk",
+    "pasientsikkerhet og kvalitet",
+    "tillitsreform i skulen"
+   ],
+   "kjenteHull": [
+    "Rørosmeieriet er ikke i selskapsuniverset (data/pa/marked.json)"
+   ]
+  },
+  "t2": {
+   "navn": "Horde: samtykkebasert innsyn i gjeldsopplysninger",
+   "funn": [
+    {
+     "side": [
+      39,
+      40,
+      41
+     ],
+     "mønster": "samtykkebasert innsyn|forbudet mot bruk av gjeldsopplysninger",
+     "status": [
+      "høring",
+      "formelt forslag"
+     ],
+     "prioritetMin": "høy",
+     "selskaper": [
+      "921695322"
+     ],
+     "konsekvensOrd": [
+      "samtykke|innsyn",
+      "låneformidl|låneagent"
+     ]
+    }
+   ],
+   "kjenteHull": [
+    "Renteradar er ikke i selskapsuniverset"
+   ]
+  },
+  "t3": {
+   "navn": "Negativ: beskrivelse av produksjonsutvikling i jordbruksoppgjøret",
+   "funn": [],
+   "forventIngenFunn": true
+  }
+ },
+ "falskeKoblinger": {
+  "t2": [
+   "947942638"
+  ]
+ }
+}

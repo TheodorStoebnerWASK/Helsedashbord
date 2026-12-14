@@ -9,7 +9,9 @@
 //  - sannsynlig = «Mulig berørt»: selskapet nevnes i signalsetningen, eller signalet nevner en konsesjon eller et
 //    begrep fra næringsprofilen som bare noen få virksomheter deler
 //  - uavklart = «Bransjetreff»: bare næringskode eller bransje. Gir aldri salgsmulighet og vises ikke blant logoene.
-import type { DokInfo, Kobling, MulighetTilstand, RadarFil, Signal } from './typer';
+import type { DokInfo, Kobling, MulighetTilstand, RadarFil, SakKorreksjon, Signal } from './typer';
+import { analyseForSak } from '@/lib/ki/lager';
+import type { KiAnalyse } from '@/lib/ki/agent';
 import { analyseFor } from './visning';
 import { ARTFASE, FORMALITET, artFor, budsjett, fokusert, historisk, lagTittel, objekt, prosess, tittelFraDok, tittelFraSignal, tittelOk, type Art, type Kategori } from './kvalitet';
 import { hovedsektorerFor } from './sektorer';
@@ -50,6 +52,62 @@ export interface Sak {
   kategori: Kategori; vekt: number; politisk: number; kommersiell: number; prioritet: 'høy' | 'middels' | 'lav'; prioritert: boolean; tidskritisk: boolean;
   analyse: 'ki' | 'kontekst' | 'uavklart'; merknad?: string; salg: boolean; niva: string;
   dokTittel?: string; dokUrl?: string;
+  /** KI-analysen i standardformat (lib/ki/agent.ts), når saken er analysert */
+  ki?: SakKi;
+  /** Rådgivernes korrigeringer som er brukt på saken */
+  korrigert?: string[];
+}
+export interface SakKi {
+  status: KiAnalyse['status']; aktor: string; prioritetGrunn: string; betydning: KiAnalyse['betydning']; hast: KiAnalyse['hast']; sikkerhet: KiAnalyse['sikkerhet'];
+  tidspunkt: string; usikkerhet: KiAnalyse['usikkerhet']; kilde: KiAnalyse['kilde']; grunnlag: KiAnalyse['grunnlag']; berorteTyper: string[];
+  modell: string; dato: string; dyp?: boolean; utdatert: boolean; ingenFunn: boolean; ingenFunnGrunn?: string; varsle: boolean;
+}
+
+/** Legger KI-analysen på saken: overskrift, hva skjer, konsekvenser, behov, prioritet og bekreftede selskaper.
+ *  Selskaper analysen ikke kunne begrunne flyttes til «uten nok begrunnelse» (med mindre en rådgiver har vurdert dem). */
+function brukKi(sak: Sak, dokIder: string[]) {
+  const a = analyseForSak(sak.ider, dokIder);
+  if (!a) return;
+  sak.ki = { status: a.status, aktor: a.aktor, prioritetGrunn: a.prioritetGrunn, betydning: a.betydning, hast: a.hast, sikkerhet: a.sikkerhet, tidspunkt: a.tidspunkt, usikkerhet: a.usikkerhet, kilde: a.kilde,
+    grunnlag: a.grunnlag, berorteTyper: a.berorteTyper, modell: a.modell, dato: a.dato, dyp: a.dyp, utdatert: a.utdatert, ingenFunn: a.ingenFunn, ingenFunnGrunn: a.ingenFunnGrunn, varsle: a.varsle && !a.utdatert };
+  sak.analyse = 'ki';
+  if (a.ingenFunn) {
+    // Analysen fant ingen reell, ny endring. Ny utvikling etter analysen gjør at regelvurderingen gjelder til neste analyse.
+    if (a.utdatert) return;
+    sak.prioritet = 'lav'; sak.prioritert = false; sak.salg = false; sak.merknad = a.ingenFunnGrunn || 'KI-analysen fant ingen konkret endring';
+    return;
+  }
+  if (a.overskrift && a.overskrift.length >= 12) { sak.tittel = a.overskrift; sak.tittelGod = true; }
+  if (a.hvaSkjer) sak.hva = toSetninger(a.hvaSkjer, 360, 2);
+  if (a.konsekvenser) { sak.betydning = a.konsekvenser; sak.vurdering = a.konsekvenser; }
+  if (a.behov) { sak.behov = a.behov; sak.behovAnalysert = true; }
+  sak.prioritet = a.prioritet;
+  sak.prioritert = a.prioritet !== 'lav';
+  sak.vekt = Math.round(sak.vekt * 0.5 + ({ høy: 90, middels: 60, lav: 20 }[a.prioritet]) * 0.5);
+  const bekreftet = new Map(a.selskaper.map((x) => [x.orgnr, x]));
+  const avvist = new Set(a.avviste);
+  for (const x of sak.selskaper) {
+    const k = bekreftet.get(x.orgnr);
+    if (k) { x.status = 'bekreftet'; x.grunn = k.hvorfor; continue; }
+    const vurdertAvRadgiver = x.tilstand && ['lagret', 'vurdert', 'overfort'].includes(x.tilstand);
+    if (avvist.has(x.orgnr) && !vurdertAvRadgiver && !a.utdatert) { x.status = 'uavklart'; x.grunn = 'Analysen fant ingen konkret sammenheng med virksomheten'; }
+  }
+  sak.selskaper.sort((p, q) => ({ bekreftet: 0, sannsynlig: 1, uavklart: 2 }[p.status]) - ({ bekreftet: 0, sannsynlig: 1, uavklart: 2 }[q.status]));
+  sak.salg = sak.tittelGod && sak.selskaper.some((x) => !x.kunde && x.status !== 'uavklart' && x.mulighet);
+}
+
+/** Rådgivernes korrigeringer går foran både regler og KI. */
+function brukKorreksjon(sak: Sak, k?: SakKorreksjon) {
+  if (!k) return;
+  const brukt: string[] = [];
+  if (k.feilKobling?.length) { const f = new Set(k.feilKobling); sak.selskaper = sak.selskaper.filter((x) => !f.has(x.orgnr)); sak.antallSelskaper = sak.selskaper.length; brukt.push('selskapskobling'); }
+  if (k.sektorer?.length) { sak.sektorer = k.sektorer; brukt.push('sektor'); }
+  if (k.fase) { sak.fase = k.fase; brukt.push('politisk status'); }
+  if (k.prioritet) { sak.prioritet = k.prioritet; sak.prioritert = k.prioritet !== 'lav' && sak.tittelGod; brukt.push('prioritet'); }
+  if (k.konsekvens) { sak.betydning = k.konsekvens; sak.vurdering = k.konsekvens; brukt.push('konsekvensvurdering'); }
+  if (k.historisk) { sak.prioritet = 'lav'; sak.prioritert = false; sak.salg = false; sak.merknad = 'Rådgiver: historisk referanse, ikke ny utvikling'; brukt.push('historisk referanse'); }
+  sak.salg = sak.salg && sak.selskaper.some((x) => !x.kunde && x.status !== 'uavklart' && x.mulighet);
+  sak.korrigert = brukt;
 }
 
 /** Hele setninger, høyst to og om lag 260 tegn. Avkorter aldri midt i et ord. */
@@ -89,7 +147,7 @@ const IKRAFT = /(?:tre(?:r|de|dt)?\s+i\s+kraft|ikrafttred\w*)[^.]{0,80}?((?:\d{1
  *  sak, og dokumenter om samme navngitte regelverk (i tittel eller ingress) slås sammen til én saksgang. Signaler fra
  *  brede dokumenter (budsjett, meldinger, NOU-er) følger saken for regelverket de nevner, ellers blir de egne saker. */
 export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Kobling[]; muligTotalt: number }>, dokumenter: Record<string, DokInfo>, radar: RadarFil,
-  muligheter: { id: string; signal: string; orgnr: string }[], kunder: { signal: string; orgnr: string }[], { medKunder = true, iDag = new Date() } = {}): Sak[] {
+  muligheter: { id: string; signal: string; orgnr: string }[], kunder: { signal: string; orgnr: string }[], { medKunder = true, iDag = new Date(), utenKi = false } = {}): Sak[] {
   const U = univers();
   const gyldige = aktuelle.filter((s) => {
     if (radar.vurderinger[s.id]?.status === 'irrelevant') return false;
@@ -256,7 +314,7 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
       flere: Math.max(0, x.sig.length - 4), dokumenter: x.flereDok + 1,
     }));
     const funnetListe = liste.map((x) => (x.forste || x.funnet || '').slice(0, 10)).filter(Boolean).sort();
-    ut.push({
+    const sak: Sak = {
       id, tittel, tittelGod, type: art, fase, saertype: art === 'Utvalg og mandat' ? art : undefined, sektorer, avsender: ((hoved || sisteDok).d?.avsender || s.avsender || '').replace(/\s*\(.*\)$/, '').replace(/^Forslagsstillere:.*$/u, 'Stortingsrepresentanter'),
       publisert: dokListe[0].dato || undefined, dato: sisteDok.dato || undefined, funnet: funnetListe[0], sist: funnetListe[funnetListe.length - 1],
       hva, betydning, vurdering: betydning || '', behov: behov || behovFor(art, fase, frist, ikraft), behovAnalysert: !!behov,
@@ -266,7 +324,10 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
       tidskritisk: dager != null && dager >= 0 && dager <= 45,
       analyse: liste.some((x) => x.ki) ? 'ki' : kontekst.ok ? 'kontekst' : 'uavklart', merknad: kontekst.merknad, salg, niva,
       dokTittel: d?.tittel, dokUrl: d?.url,
-    });
+    };
+    if (!utenKi) brukKi(sak, dokListe.map((x) => x.dok));
+    brukKorreksjon(sak, radar.korreksjoner?.[sak.id]);
+    ut.push(sak);
   }
   return ut.sort((x, y) => Number(y.prioritert) - Number(x.prioritert) || y.vekt - x.vekt);
 }

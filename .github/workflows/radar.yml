@@ -13,9 +13,14 @@ on:
         description: 'Analyser på nytt: et dokument-id, «feilet» eller «alle-regler» (tomt = bare nye og endrede dokumenter)'
         required: false
         default: ''
+      ki_torr:
+        description: 'KI-agent: bare tørrkjøring (viser kandidater og øvre kostnadsgrense, ingen kall)'
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
-    paths: ['scripts/radar.mjs', 'scripts/lib/radar/**', 'config/pa/radar.json', 'config/pa/radar-taksonomi.json', '.github/workflows/radar.yml']
+    paths: ['scripts/radar.mjs', 'scripts/ki-agent.ts', 'lib/ki/**', 'scripts/lib/radar/**', 'config/pa/radar.json', 'config/pa/radar-taksonomi.json', '.github/workflows/radar.yml']
 
 permissions:
   contents: write
@@ -40,19 +45,27 @@ jobs:
       - name: Installer pdftotext
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Hent og analyser
+        # Regelbasert: innhenting, fulltekst, grovsortering og signaler. Ingen KI her.
         run: node scripts/radar.mjs --minutter=35 --parallelt=4 ${{ inputs.pa_nytt && format('--pa-nytt={0}', inputs.pa_nytt) || '' }}
+      - name: KI-agent (WA Public Affairs og WA Helse)
+        # Bare når repository-variabelen RADAR_KI er «på» og nøkkelen finnes. Alle kall går gjennom det felles budsjettet
+        # (lib/ki/budsjett.ts): absolutt grense 0,50 USD per kjøring og 10 USD per måned, ingen nye forsøk, stopp ved første feil.
+        # Uten nøkkel gjøres en tørrkjøring som bare oppdaterer analysekøen.
+        if: ${{ always() }}
+        continue-on-error: true
+        run: npx tsx scripts/ki-agent.ts --plattform=pa,helse ${{ inputs.ki_torr && '--tørr' || '' }}
         env:
-          # KI-vurdering brukes bare når repository-variabelen RADAR_KI er satt til «på» (Settings → Secrets and variables →
-          # Actions → Variables) og nøkkelen finnes. Uten dette er radaren helt regelbasert og koster ingenting.
           ANTHROPIC_API_KEY: ${{ vars.RADAR_KI == 'på' && secrets.ANTHROPIC_API_KEY || '' }}
-          # Kostnadstak i USD (valgfrie variabler; standard 0,5 per kjøring og 10 per måned)
-          RADAR_KI_BUDSJETT_USD: ${{ vars.RADAR_KI_BUDSJETT_USD || '0.5' }}
-          RADAR_KI_MAANED_USD: ${{ vars.RADAR_KI_MAANED_USD || '10' }}
+          # Nøkler som ikke er knyttet til et workspace hos Anthropic trenger workspace-ID (ikke hemmelig, repository-variabel)
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID || '' }}
+          # Valgfrie variabler kan bare senke grensene
+          KI_KJORING_USD: ${{ vars.RADAR_KI_BUDSJETT_USD || '0.5' }}
+          KI_MAANED_USD: ${{ vars.RADAR_KI_MAANED_USD || '10' }}
       - name: Lagre endringer
         run: |
           git config user.name "helsedashbord-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pa/radar
+          git add data/pa/radar data/ki
           if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
           git commit -m "Oppdater politisk radar $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3 4; do

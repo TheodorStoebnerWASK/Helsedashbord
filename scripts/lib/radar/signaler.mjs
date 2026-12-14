@@ -33,6 +33,10 @@ export const REGLER = [
   // Vedtatte eller avtalte endringer i passiv form («Målprisen på melk økes med 3 øre», «Kraftig økning av driftstilskudd til melk»),
   // typisk i jordbruksoppgjør og budsjettavtaler. Bare når et konkret virkemiddel er subjekt.
   { id: 'endringsvedtak', type: 'forslag', rx: ord('\\p{L}*(?:tilskudd|tilskuddet|tilskuddene|målpris|målprisen|sats|satsen|satsene|avgift|avgiften|kvote|kvoten|kvotene|refusjon|refusjonen|fradrag|fradraget|egenandel|egenandelen)(?:\\s+[^.]{0,60}?)?\\s+(?:økes|reduseres|innføres|avvikles|fjernes|heves|senkes|trappes opp|kuttes|halveres|dobles)(?![\\p{L}])|(?:økes|reduseres|heves|senkes|kuttes|trappes opp) (?:\\p{L}+ ){0,2}?\\p{L}*(?:tilskudd|målpris|sats|avgift|kvote|refusjon|fradrag|egenandel)|(?:kraftig |betydelig )?(?:økning|reduksjon|kutt) (?:av|i) \\p{L}*(?:tilskudd|målpris|sats|avgift|kvote|refusjon|fradrag|egenandel)') },
+  // Indirekte formuleringer: endringen står ikke som «vil»/«foreslår», men som en vurdering, en presisering eller en utfasing.
+  // Fanger blant annet «finner grunn til å vurdere om praksisen bør stanses eller begrenses» (gjeldsinformasjon) og
+  // punktlister i politiske plattformer («Bevare …, men gradvis fase ut dei konkurransepolitiske tiltaka»), også på nynorsk.
+  { id: 'indirekte', type: 'intensjon', rx: ord('finner grunn til å (?:vurdere|se nærmere på|gjennomgå)|vurdere om (?:[\\p{L}-]+ ){1,5}(?:bør|skal|kan) (?:stanses|begrenses|avvikles|oppheves|endres|strammes inn|forbys|fases ut)|(?:det )?bes om en (?:gjennomgang|vurdering) av|vurderes å (?:avvikle|avskaffe|begrense|oppheve|innføre|fase ut)|foreslås å (?:begrense|avvikle|oppheve|forby|stanse|fase ut|innskrenke)|går (?:etter dette |derfor |på denne bakgrunn )?inn for å (?:presisere|begrense|stanse|avvikle|oppheve|forby|innføre|innskrenke)|gradvis (?:fase|fases|fasast|fasa) ut|(?:skal|vil|bør) (?:fases|fasast) ut|ta initiativ til å (?:avvikle|endre|begrense|gjennomgå)|vil komme tilbake (?:til|med)') },
   { id: 'administrativ', type: 'administrativ', rx: ord('(?:direktoratet|tilsynet|etaten|virksomheten|[a-zæøå]+direktoratet) skal (?:i \\d{4} )?(?:utrede|vurdere|kartlegge|levere|rapportere|utarbeide|følge opp|gjennomføre|etablere|innføre|bidra)|oppdrag(?:et)?:|rapporteres (?:til departementet )?innen') },
 ];
 
@@ -221,7 +225,7 @@ export function finnSignaler(dok, avsnitt, { maks = 40 } = {}) {
 
 /** Prioritet (0–100) med forklaring. Tidlige signaler nedprioriteres ikke automatisk: konkrethet teller bare 20 av 100. */
 export function prioriter(s, { iDag = new Date(), dokDato } = {}) {
-  const sterke = /avvikl|forbud|forby|krav|avgift|refusjon|konsesjon|anskaff|monopol|enerett|tak på|begrens|prisutjevning|tilskuddssats|finansieringsmodell/i.test(s.utdrag);
+  const sterke = /avvikl|fase ut|fasast ut|forbud|forby|krav|avgift|refusjon|konsesjon|anskaff|prisutjamning|konkurransepolitiske|samtykkebasert|monopol|enerett|tak på|begrens|prisutjevning|tilskuddssats|finansieringsmodell/i.test(s.utdrag);
   // Endring i en navngitt lov eller forskrift er kommersielt relevant selv når teksten ikke sier hvilket område den berører
   const regelverk = /(?<![\p{L}])(?:\p{L}+loven|\p{L}+lova|\p{L}+forskriften|forskrift om|lovforslag|lovendring|høringsnotat|regelverk)/iu.test(s.utdrag);
   let kommersiell = Math.min(40, Math.min(24, s.dimensjoner.length * 8) + (sterke ? 8 : 0) + (s.bransjer.length ? 8 : 0) + (regelverk ? (s.metadata ? 12 : 4) : 0));

@@ -10,7 +10,6 @@ import { existsSync } from 'node:fs';
 import { kudosListe, innstillinger, skriftligeSvar, representantforslag, horinger, einnsyn } from './lib/radar/kilder.mjs';
 import { finnSignaler, prioriter, merkGjentakelser, kjerne, DIMENSJONER, BRANSJER, finnMilepael } from './lib/radar/signaler.mjs';
 import { kortHash } from './lib/radar/tekst.mjs';
-import { kiAnalyse } from './lib/radar/ki.mjs';
 import { nevnteSelskaper, selskaperISignal } from './lib/radar/selskapsnavn.mjs';
 import { eksternPart } from './lib/radar/ekstern.mjs';
 import { EKSTERNT } from './lib/radar/kilder.mjs';
@@ -199,12 +198,10 @@ for (const k of kø) if (!dokumenter[k.id]) { dokumenter[k.id] = { kilde: k.kild
 // Prioriteten avhenger av dagens dato (tid til milepæl, alder) og av reglene: regnes på nytt for alle signaler
 for (const s of signaler.values()) s.prioritet = prioriter(s, { dokDato: s.dato });
 
-// ── 4. Valgfri KI-analyse (kostnadsstyrt) ────────────────────────────────────
-const måned = iso().slice(0, 7);
-const bruktMåned = kjøringer.filter((x) => x.tid?.startsWith(måned)).reduce((s, x) => s + (x.ki?.kostnad || 0), 0);
-const kiStatus = await kiAnalyse(nyeSignaler.filter((s) => s.prioritet.total >= 45), dokumenter, {
-  budsjettKjoring: +(process.env.RADAR_KI_BUDSJETT_USD || 0.5), budsjettIgjen: +(process.env.RADAR_KI_MAANED_USD || 10) - bruktMåned, logg,
-});
+// ── 4. KI-analyse ────────────────────────────────────────────────────────────
+// Gjøres ikke her lenger. KI-agenten (scripts/ki-agent.ts) kjøres som eget steg etter radaren, per sak og gjennom det
+// felles budsjettet for WA Helse og WA Public Affairs. Eldre signalvurderinger (s.ki) beholdes.
+const kiStatus = { kjørt: false, grunn: 'KI kjøres i eget steg (scripts/ki-agent.ts)' };
 
 // ── 5. Skriv ─────────────────────────────────────────────────────────────────
 const perMåned = new Map();

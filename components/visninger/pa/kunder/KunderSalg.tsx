@@ -5,6 +5,7 @@
 // selskap (tildel, notat, vurder, avvis, overfør) ligger i saksprofilen og skriver til de eksisterende registrene.
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment, Stat, useUnderside } from '../../../felles';
+import type { Referansecase, SakKorreksjon } from '@/lib/radar/typer';
 import { MedRadar, SignalDetalj, gjorRadar, lastRadar, tilRadar, tilSak, navnPaa, type RKundeRad, type RSak, type RTilstand } from '../overvaking/radar/felles';
 import { MulighetRad, ProfilDetalj, RadarMuligheter } from '../overvaking/radar/Muligheter';
 import { dato } from '../overvaking/felles';
@@ -89,6 +90,8 @@ export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad, r
         {s.dato && <span>{dato(s.dato)}</span>}
         <Frist s={s} />
         {s.prioritet === 'høy' && <span className="ks-prio">Høy prioritet</span>}
+        {s.ki?.varsle && <span className="ks-ki-merke ks-ki-varsel">Nytt vesentlig funn</span>}
+        {s.ki && !s.ki.ingenFunn && s.ki.sikkerhet === 'lav' && <span className="ks-ki-merke ks-ki-usikker">Til rådgivervurdering</span>}
         {!bareSalg && !selskaper.length && (s.bransjetreff || 0) > 0 && <span>{s.bransjetreff} bransjetreff, ingen direkte koblet</span>}
         {!bareSalg && selskaper.length > 0 && !direkte && <span>Mulige koblinger</span>}
       </p>
@@ -102,19 +105,111 @@ function Mer({ n, vist, sett }: { n: number; vist: number; sett: (n: number) => 
 
 // ---------- Saksprofil ----------
 // Fast struktur: overskrift, hva som vurderes, mulig betydning, mulig rådgivningsbehov, saksgang, selskaper og kilder.
-type SakSvar = { sak: RSak; folger: boolean };
+type SakSvar = { sak: RSak; folger: boolean; vurdering: { status: string; av: string; dato: string } | null; korreksjon: (SakKorreksjon & { av: string; dato: string }) | null; referansecase: Referansecase | null };
+const NIVA: Record<string, string> = { høy: 'Høy', middels: 'Middels', lav: 'Lav' };
+
+/** KI-analysen i standardformatet: status, prioritet med begrunnelse, betydning, hast og sikkerhet, og usikkerhet.
+ *  Fakta, mulige konsekvenser og vurderinger holdes adskilt. */
+function KiBoks({ s }: { s: RSak }) {
+  const k = s.ki; if (!k) return null;
+  return (
+    <div className={`ks-ki${k.ingenFunn ? ' ks-ki-ingen' : ''}`}>
+      <p className="ks-ki-hode">
+        <b>KI-analyse</b>
+        {!k.ingenFunn && <span className="ks-ki-merke">{k.status[0].toUpperCase() + k.status.slice(1)}</span>}
+        {!k.ingenFunn && <span className="ks-ki-merke">{k.aktor}</span>}
+        {k.varsle && <span className="ks-ki-merke ks-ki-varsel">Nytt vesentlig funn</span>}
+        {!k.ingenFunn && k.sikkerhet === 'lav' && <span className="ks-ki-merke ks-ki-usikker">Til rådgivervurdering</span>}
+        <span className="dempet liten-tekst">{new Date(k.dato).toLocaleDateString('nb-NO')}{k.dyp ? ' · grundig analyse' : ''}</span>
+      </p>
+      {k.utdatert && <p className="advarsel liten-tekst">Saken har fått nye dokumenter etter analysen. Overskrift og vurdering kan være utdatert til neste kjøring.</p>}
+      {k.grunnlag === 'ingress' && <p className="dempet liten-tekst">Fulltekst var ikke tilgjengelig. Bare tittel og ingress er lest.</p>}
+      {k.ingenFunn ? <p className="liten-tekst">Ingen konkret, ny endring med betydning for næringslivet. {k.ingenFunnGrunn}</p> : <>
+        <p className="liten-tekst"><b>{NIVA[s.prioritet]} prioritet.</b> {k.prioritetGrunn}</p>
+        <ul className="ks-ki-niva"><li>Betydning: <b>{NIVA[k.betydning]}</b></li><li>Hast: <b>{NIVA[k.hast]}</b></li><li>Sikkerhet i grunnlaget: <b>{NIVA[k.sikkerhet]}</b></li></ul>
+        {k.tidspunkt && <p className="liten-tekst"><b>Følg opp:</b> {k.tidspunkt}</p>}
+        {k.berorteTyper.length > 0 && <p className="liten-tekst"><b>Berørte typer virksomheter:</b> {k.berorteTyper.join(', ')}</p>}
+        <details className="ks-detaljer">
+          <summary>Grunnlag og usikkerhet</summary>
+          <dl className="ki-dl">
+            <dt>Dokumentert i kilden</dt><dd>{k.usikkerhet.fakta || '—'}</dd>
+            <dt>Mulige konsekvenser (vurdering)</dt><dd>{k.usikkerhet.mulig || '—'}</dd>
+            <dt>Agentens vurdering og uklarheter</dt><dd>{k.usikkerhet.vurdering || '—'}</dd>
+            <dt>Kilde</dt><dd><blockquote className="ks-utdrag">{k.kilde.sitat}{kilde(k.kilde) && <cite>{kilde(k.kilde)}</cite>}</blockquote></dd>
+          </dl>
+        </details>
+      </>}
+    </div>
+  );
+}
+
+/** Tilbakemelding: relevant / ikke relevant / usikker, korrigeringer og referansecase. Ingen KI-kall. */
+function Tilbakemelding({ d, r, oppdater }: { d: SakSvar; r: RTilstand; oppdater: () => void }) {
+  const s = d.sak;
+  const [vis, setVis] = useState<'' | 'korriger' | 'case'>('');
+  const [melding, setMelding] = useState('');
+  const [k, setK] = useState<Record<string, string | boolean | string[]>>({});
+  const send = async (handling: string, data: Record<string, unknown>, tekst: string) => {
+    try { await gjorRadar(handling, data, { last: false }); setMelding(tekst); setVis(''); setK({}); oppdater(); } catch (e) { setMelding(`Kunne ikke lagre: ${(e as Error).message}`); }
+  };
+  if (!r.meg) return null;
+  const v = d.vurdering?.status;
+  return (
+    <div className="ks-tilbake">
+      <p className="eyebrow">Din vurdering av funnet</p>
+      <div className="knapperad">
+        {([['relevant', 'Relevant'], ['irrelevant', 'Ikke relevant'], ['usikker', 'Usikker']] as const).map(([st, n]) => (
+          <button key={st} className={`knapp knapp-lys liten${v === st ? ' aktiv' : ''}`} onClick={() => send('vurder', { id: s.signal, status: v === st ? null : st }, v === st ? 'Vurderingen er fjernet.' : `Markert som ${n.toLowerCase()}.`)}>{n}</button>
+        ))}
+        <button className="lenkeknapp liten-tekst" onClick={() => setVis(vis === 'korriger' ? '' : 'korriger')}>Korriger</button>
+        <button className="lenkeknapp liten-tekst" onClick={() => setVis(vis === 'case' ? '' : 'case')}>{d.referansecase ? 'Referansecase ✓' : 'Marker som referansecase'}</button>
+      </div>
+      {d.korreksjon && <p className="dempet liten-tekst">Korrigert av {navnPaa(r, d.korreksjon.av)} {new Date(d.korreksjon.dato).toLocaleDateString('nb-NO')}{s.korrigert?.length ? `: ${s.korrigert.join(', ')}` : ''}. <button className="lenkeknapp liten-tekst" onClick={() => send('korriger', { id: s.id, nullstill: true }, 'Korrigeringen er fjernet.')}>Fjern</button></p>}
+      {melding && <p className="liten-tekst">{melding}</p>}
+      {vis === 'korriger' && (
+        <div className="ks-skjema">
+          <label>Politisk status<select value={String(k.fase || '')} onChange={(e) => setK({ ...k, fase: e.target.value })}><option value="">Uendret ({FASE[s.fase]})</option><option value="tidlig">Tidlig signal</option><option value="forslag">Forslag og behandling</option><option value="vedtatt">Vedtatt</option></select></label>
+          <label>Prioritet<select value={String(k.prioritet || '')} onChange={(e) => setK({ ...k, prioritet: e.target.value })}><option value="">Uendret ({NIVA[s.prioritet]})</option><option value="høy">Høy</option><option value="middels">Middels</option><option value="lav">Lav</option></select></label>
+          <label>Sektor<select value={String(k.sektor || '')} onChange={(e) => setK({ ...k, sektor: e.target.value })}><option value="">Uendret</option>{r.sektorer.map((x) => <option key={x.id} value={x.id}>{x.navn}</option>)}</select></label>
+          <label className="hake"><input type="checkbox" checked={!!k.historisk} onChange={(e) => setK({ ...k, historisk: e.target.checked })} /> Historisk referanse, ikke ny utvikling</label>
+          <label>Riktig konsekvensvurdering<textarea rows={2} value={String(k.konsekvens || '')} onChange={(e) => setK({ ...k, konsekvens: e.target.value })} placeholder="La stå tom for å beholde" /></label>
+          {s.selskaper.length > 0 && <fieldset><legend>Feil selskapskobling</legend>{s.selskaper.slice(0, 20).map((x) => (
+            <label key={x.orgnr} className="hake"><input type="checkbox" checked={((k.feil as string[]) || []).includes(x.orgnr)} onChange={(e) => setK({ ...k, feil: e.target.checked ? [...((k.feil as string[]) || []), x.orgnr] : ((k.feil as string[]) || []).filter((o) => o !== x.orgnr) })} /> {x.navn}</label>))}</fieldset>}
+          <label>Notat<input value={String(k.notat || '')} onChange={(e) => setK({ ...k, notat: e.target.value })} /></label>
+          <button className="knapp liten" onClick={() => send('korriger', { id: s.id, fase: k.fase || undefined, prioritet: k.prioritet || undefined, sektorer: k.sektor ? [k.sektor] : undefined, historisk: k.historisk ? true : undefined, konsekvens: k.konsekvens || undefined, feilKobling: k.feil, notat: k.notat }, 'Korrigeringen er lagret og brukes i saksmodellen.')}>Lagre korrigering</button>
+        </div>
+      )}
+      {vis === 'case' && (
+        <div className="ks-skjema">
+          <label>Art<select value={String(k.art || d.referansecase?.art || 'godt funn')} onChange={(e) => setK({ ...k, art: e.target.value })}><option value="godt funn">Særlig godt funn</option><option value="feilaktig funn">Feilaktig funn</option><option value="feil selskapskobling">Feil selskapskobling</option></select></label>
+          <label>Hvorfor var funnet relevant (eller feil)?<textarea rows={2} defaultValue={d.referansecase?.hvorfor} onChange={(e) => setK({ ...k, hvorfor: e.target.value })} /></label>
+          <label>Selskaper som faktisk ble berørt<input defaultValue={d.referansecase?.selskaper?.join(', ')} onChange={(e) => setK({ ...k, selskaper: e.target.value })} /></label>
+          <label>Hvorfor burde saken vært oppdaget tidligere?<textarea rows={2} defaultValue={d.referansecase?.burdeTidligere} onChange={(e) => setK({ ...k, burdeTidligere: e.target.value })} /></label>
+          <label>Rådgivningsbehov som oppstod<textarea rows={2} defaultValue={d.referansecase?.behov} onChange={(e) => setK({ ...k, behov: e.target.value })} /></label>
+          <label>Utfall<select value={String(k.utfall || d.referansecase?.utfall || 'ingen')} onChange={(e) => setK({ ...k, utfall: e.target.value })}><option value="ingen">Ingen kundedialog ennå</option><option value="kundedialog">Førte til kundedialog</option><option value="oppdrag">Førte til oppdrag</option></select></label>
+          <div className="knapperad">
+            <button className="knapp liten" onClick={() => send('referansecase', { id: s.id, tittel: s.tittel, art: k.art || d.referansecase?.art, hvorfor: k.hvorfor ?? d.referansecase?.hvorfor, selskaper: k.selskaper ?? d.referansecase?.selskaper, burdeTidligere: k.burdeTidligere ?? d.referansecase?.burdeTidligere, behov: k.behov ?? d.referansecase?.behov, utfall: k.utfall || d.referansecase?.utfall }, 'Referansecasen er lagret.')}>Lagre</button>
+            {d.referansecase && <button className="lenkeknapp liten-tekst" onClick={() => send('referansecase', { id: s.id, fjern: true }, 'Referansecasen er fjernet.')}>Fjern</button>}
+          </div>
+          <p className="dempet liten-tekst">Lagres internt og kan inneholde kundedialog. Brukes til å forbedre filtrering og analyseprinsipper.</p>
+        </div>
+      )}
+    </div>
+  );
+}
 const kilde = (u: { side?: number; avsnitt?: number; kapittel?: string }) => [u.kapittel ? `kap. ${u.kapittel}` : '', u.side ? `s. ${u.side}` : '', u.avsnitt ? `avsnitt ${u.avsnitt}` : ''].filter(Boolean).join(', ');
 export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: string }) {
   const [d, setD] = useState<SakSvar | null>(null);
   const [feil, setFeil] = useState('');
   const [aapen, setAapen] = useState<string | null>(null);
   const [visSignal, setVisSignal] = useState(false);
+  const [versjon, setVersjon] = useState(0);
   useEffect(() => {
-    let av = false; setD(null); setFeil(''); window.scrollTo({ top: 0 });
+    let av = false; if (!versjon) { setD(null); window.scrollTo({ top: 0 }); } setFeil('');
     fetch(`/api/pa/radar?del=sak&id=${encodeURIComponent(id)}`).then(async (x) => { const j = await x.json(); if (!x.ok) throw new Error(j.feil || `Feil ${x.status}`); if (!av) setD(j); })
       .catch((e) => { if (!av) setFeil((e as Error).message); });
     return () => { av = true; };
-  }, [id]);
+  }, [id, versjon]);
   const tilbake = <p className="tilbake"><a className="lenkeknapp" href={`#kunder/${side}`}>← Tilbake</a></p>;
   if (feil) return <>{tilbake}<p className="advarsel">Kunne ikke hente saken: {feil}</p></>;
   if (!d) return <>{tilbake}<p className="laster"><span className="spinner" /> Henter saken …</p></>;
@@ -162,6 +257,8 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
         <div><dt>Mulig rådgivningsbehov</dt><dd>{s.behov}{!s.behovAnalysert && <span className="dempet liten-tekst"> (typisk for denne fasen)</span>}</dd></div>
       </dl>
       {s.merknad && <p className="dempet liten-tekst">Merknad: {s.merknad}</p>}
+      <KiBoks s={s} />
+      <Tilbakemelding d={d} r={r} oppdater={() => setVersjon((x) => x + 1)} />
 
       <Seksjon tittel="Politisk saksgang">
         <ol className="ks-tidslinje">{s.hendelser.map((h) => (

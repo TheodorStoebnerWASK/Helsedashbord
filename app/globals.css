@@ -2646,3 +2646,27 @@ body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); 
   .ks-steg { grid-template-columns: 1fr; gap: 2px; }
 }
 .ks-sak-tittel.ks-kildetittel .lenkeknapp { font-weight: 500; font-size: 15px; color: var(--text-secondary); }
+
+/* KI-analyse i saksprofil og Access (WA Helse) */
+.ks-ki { border: 1px solid var(--linje, #e3e3e3); border-radius: 10px; padding: 12px 14px; margin: 14px 0; background: var(--flate, #fafafa); }
+.ks-ki-ingen { opacity: .85; }
+.ks-ki-hode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 6px; }
+.ks-ki-merke { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: rgba(91,155,200,.14); color: inherit; }
+.ks-ki-varsel { background: rgba(217,164,65,.2); }
+.ks-ki-usikker { background: rgba(150,150,150,.18); }
+.ks-ki-niva { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 4px 0 8px; font-size: 13px; }
+.ki-dl { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 6px 12px; margin: 8px 0; font-size: 13px; }
+.ki-dl dt { font-weight: 600; }
+.ki-dl dd { margin: 0; }
+@media (max-width: 640px) { .ki-dl { grid-template-columns: 1fr; } .ki-dl dd { margin-bottom: 6px; } }
+.ki-vurdering { margin-top: 6px; font-size: 13px; }
+.ki-vurdering summary { cursor: pointer; }
+.ki-prio { font-size: 12px; padding: 1px 8px; border-radius: 10px; margin-right: 6px; background: rgba(150,150,150,.16); }
+.ki-prio-høy { background: rgba(217,164,65,.25); }
+.ks-tilbake { margin: 10px 0 18px; }
+.ks-tilbake .knapperad { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ks-tilbake .aktiv { outline: 2px solid var(--aksent, #5B9BC8); }
+.ks-skjema { display: grid; gap: 8px; max-width: 560px; margin-top: 10px; font-size: 13px; }
+.ks-skjema label { display: grid; gap: 3px; }
+.ks-skjema label.hake { display: flex; gap: 6px; align-items: center; }
+.ks-skjema fieldset { border: 1px solid var(--linje, #e3e3e3); border-radius: 8px; padding: 6px 10px; max-height: 220px; overflow: auto; }

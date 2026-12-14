@@ -7,7 +7,7 @@ import { Graf } from '../Graf';
 import { useLat } from './Innspill';
 import { useNyheter, NyhetRad } from './Nyheter';
 import { datoKort } from '@/lib/analyse';
-import type { AccessData, BlaResept, BlaReseptSak, EmaHendelse, ForumMote, MarkedData, Metode } from '@/lib/types';
+import type { AccessData, AccessKi, BlaResept, BlaReseptSak, EmaHendelse, ForumMote, MarkedData, Metode } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
 
 const BSF: Record<string, { navn: string; farge: string }> = {
@@ -181,7 +181,24 @@ function BlaReseptSaker({ bla, norsk }: { bla: BlaResept; norsk: (n?: string) =>
   );
 }
 
-function MoteListe({ moter, kart, status, metoder, norsk, fokus }: { moter: ForumMote[]; kart: Record<string, { navn: string; farge: string }>; status: string[]; metoder: Record<string, Metode>; norsk: (n?: string) => string | null; fokus?: { dato: string; n: number } }) {
+/** KI-vurdering av en beslutning: konsekvens og mulig rådgivningsbehov. Detaljene ligger bak en utvidbar seksjon. */
+function KiVurdering({ a }: { a: AccessKi }) {
+  return (
+    <details className="ki-vurdering">
+      <summary><span className={`ki-prio ki-prio-${a.prioritet}`}>{a.prioritet === 'høy' ? 'Høy' : a.prioritet === 'middels' ? 'Middels' : 'Lav'} prioritet</span> Mulig betydning og rådgivningsbehov</summary>
+      <dl className="ki-dl">
+        {a.konsekvenser && <><dt>Konsekvenser</dt><dd>{a.konsekvenser}</dd></>}
+        {a.behov && <><dt>Rådgivningsbehov</dt><dd>{a.behov}</dd></>}
+        {a.tidspunkt && <><dt>Tidspunkt</dt><dd>{a.tidspunkt}</dd></>}
+        {a.prioritetGrunn && <><dt>Prioritet</dt><dd>{a.prioritetGrunn}</dd></>}
+        <dt>Usikkerhet</dt><dd>{[a.usikkerhet.mulig, a.usikkerhet.vurdering].filter(Boolean).join(' ')}</dd>
+      </dl>
+      <p className="dempet liten-tekst">KI-vurdering {new Date(a.dato).toLocaleDateString('nb-NO')} basert på beslutningsteksten i protokollen. Ikke en rådgivervurdering.</p>
+    </details>
+  );
+}
+
+function MoteListe({ moter, kart, status, metoder, norsk, fokus, ki }: { moter: ForumMote[]; kart: Record<string, { navn: string; farge: string }>; status: string[]; metoder: Record<string, Metode>; norsk: (n?: string) => string | null; fokus?: { dato: string; n: number }; ki?: Record<string, AccessKi> }) {
   const [antall, setAntall] = useState(6);
   const vis = moter.map((m) => ({ ...m, saker: (m.saker || []).filter((s) => !status.length || status.includes(s.status)) })).filter((m) => m.saker.length || (m.skannet && !status.length));
   useEffect(() => {
@@ -210,6 +227,7 @@ function MoteListe({ moter, kart, status, metoder, norsk, fokus }: { moter: Foru
                   <p className="element-tittel">{s.tittel}</p>
                   <Produsent m={metoder[s.ider[0]]} norsk={norsk} />
                   <p className="dempet liten-tekst">{s.beslutning}</p>
+                  {ki?.[`bf-${(s as { sak?: string }).sak}`] && !ki[`bf-${(s as { sak?: string }).sak}`].ingenFunn && <KiVurdering a={ki[`bf-${(s as { sak?: string }).sak}`]} />}
                 </div>
               </li>
             ))}
@@ -339,7 +357,7 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
         <div className="rutenett-sidepanel">
           <Seksjon tittel="Møter i Beslutningsforum">
             <Chips valg={Object.entries(BSF).map(([id, x]) => ({ id, navn: x.navn }))} valgt={bsfStatus} sett={setBsfStatus} farge={(id) => BSF[id].farge} />
-            <MoteListe moter={acc.beslutningsforum || []} kart={BSF} status={bsfStatus} metoder={acc.metoder || {}} norsk={norsk} fokus={bsfFokus} />
+            <MoteListe moter={acc.beslutningsforum || []} kart={BSF} status={bsfStatus} metoder={acc.metoder || {}} norsk={norsk} fokus={bsfFokus} ki={acc.ki} />
           </Seksjon>
           <aside>
             <BsfKalender acc={acc} velg={(dato) => { setBsfStatus([]); setBsfFokus({ dato, n: Date.now() }); }} />

@@ -15,15 +15,16 @@ Regler:
 
 export const kiTilgjengelig = () => !!process.env.ANTHROPIC_API_KEY;
 
-export async function vurderMulighet(s: Signal, d: DokInfo | undefined, sel: RadarSelskap | undefined, k: Kobling | undefined): Promise<MulighetKi> {
-  const { default: Anthropic } = await import('@anthropic-ai/sdk');
+export async function vurderMulighet(s: Signal, d: DokInfo | undefined, sel: RadarSelskap | undefined, k: Kobling | undefined, av = 'ukjent'): Promise<MulighetKi> {
   const { betaZodOutputFormat } = await import('@anthropic-ai/sdk/helpers/beta/zod');
   const { z } = await import('zod');
   const Skjema = z.object({
     nytt: z.string(), endres: z.string(), hvem: z.string(), avhengighet: z.string(), hvorfor: z.string(), milepael: z.string(), behov: z.string(),
     relevant: z.boolean(), begrunnelse: z.string(),
   });
-  const client = new Anthropic({ maxRetries: 2 });
+  const { kiKlient } = await import('@/lib/ki/budsjett');
+  const { manueltKall } = await import('@/lib/ki/manuell');
+  const client = await kiKlient(); // ingen nye forsøk; kallet går gjennom budsjettet under
   const p = sel?.profil;
   const selskap = [
     `Navn: ${sel?.navn || k?.navn}`, sel?.naceTekst?.length ? `Næring: ${sel.naceTekst.join('; ')}` : '', sel?.formaal ? `Formål: ${sel.formaal}` : '',
@@ -31,11 +32,15 @@ export async function vurderMulighet(s: Signal, d: DokInfo | undefined, sel: Rad
     p?.konsesjoner?.length ? `Konsesjoner: ${p.konsesjoner.join(', ')}` : '', p?.finanstilsynet?.lisenser?.length ? `Lisenser hos Finanstilsynet: ${p.finanstilsynet.lisenser.join(', ')}` : '',
     k?.grunn?.length ? `Hvorfor radaren koblet selskapet: ${k.grunn.join('; ')}` : '',
   ].filter(Boolean).join('\n');
-  const svar = await client.beta.messages.parse({
+  const innhold = `Dokument: ${d?.dokType || ''}: ${d?.tittel || ''} (${d?.avsender || s.avsender}, ${(s.dato || '').slice(0, 10)})\nSted: ${s.sted.kapittel || ''} ${s.sted.side ? `s. ${s.sted.side}` : ''}\nUtdrag: ${s.utdrag}\nKontekst: ${s.kontekst || ''}\n\nSelskap:\n${selskap}\n\nSvar på: 1) hva er faktisk nytt, 2) hva vurderes endret, 3) hvem står bak, 4) hvilken konkret kommersiell avhengighet berøres, 5) hvorfor akkurat dette selskapet er relevant, 6) neste dokumenterte milepæl, og et mulig rådgivningsbehov.`;
+  const svar = await manueltKall({ modell: MODELL, maxTokens: 4000, innTekst: SYSTEM + innhold + '#'.repeat(1500), dokumenter: [s.dok], formaal: 'selskapsvurdering', av }, async () => {
+  const r = await client.beta.messages.parse({
     model: MODELL, max_tokens: 4000,
     output_config: { effort: 'low', format: betaZodOutputFormat(Skjema) },
     system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: `Dokument: ${d?.dokType || ''}: ${d?.tittel || ''} (${d?.avsender || s.avsender}, ${(s.dato || '').slice(0, 10)})\nSted: ${s.sted.kapittel || ''} ${s.sted.side ? `s. ${s.sted.side}` : ''}\nUtdrag: ${s.utdrag}\nKontekst: ${s.kontekst || ''}\n\nSelskap:\n${selskap}\n\nSvar på: 1) hva er faktisk nytt, 2) hva vurderes endret, 3) hvem står bak, 4) hvilken konkret kommersiell avhengighet berøres, 5) hvorfor akkurat dette selskapet er relevant, 6) neste dokumenterte milepæl, og et mulig rådgivningsbehov.` }],
+    messages: [{ role: 'user', content: innhold }],
+  });
+  return { model: r.model, usage: r.usage, svar: r };
   });
   if (svar.stop_reason === 'refusal' || !svar.parsed_output) throw new Error('Modellen ga ikke noe svar');
   const r = svar.parsed_output;

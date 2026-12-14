@@ -136,7 +136,10 @@ export interface EmaHendelse {
   type: 'opinion' | 'godkjent' | 'avslag' | 'trukket'; dato: string; status: string; nm?: string[];
 }
 export interface Metode { tittel: string; selskap?: string; legemiddel?: string; h: { f: 'bf' | 'bsf'; d: string; s: string; b: string; u?: string }[] }
+/** KI-vurdering av en beslutning i Beslutningsforum (WA Helse), laget i radarkjøringen */
+export interface AccessKi { ingenFunn: boolean; grunn?: string; overskrift: string; konsekvenser: string; behov: string; tidspunkt: string; prioritet: 'høy' | 'middels' | 'lav'; prioritetGrunn: string; sikkerhet: string; usikkerhet: { fakta: string; mulig: string; vurdering: string }; dato: string; varsle: boolean }
 export interface AccessData {
+  ki?: Record<string, AccessKi>;
   oppdatert?: string; ema?: EmaHendelse[]; emaRegister?: { n: string; v?: string; i?: string; s?: string; u?: string }[]; beslutningsforum?: ForumMote[]; bestillerforum?: ForumMote[]; moteplan?: { beslutningsforum: string[]; kilde: string; hentet: string };
   blaresept?: BlaResept; metoder?: Record<string, Metode>;
 }

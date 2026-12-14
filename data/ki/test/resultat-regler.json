@@ -1,0 +1,38 @@
+{
+ "tid": "2026-12-14T09:00:45.848Z",
+ "medKi": false,
+ "kostnad": 0,
+ "modeller": [],
+ "resultat": {
+  "t1": {
+   "navn": "Synnøve Finden: prisutjevningsordningen for melk",
+   "signaler": 46,
+   "sendtVidere": 15,
+   "1 oppdaget av grovsorteringen": true,
+   "selskaper i forhåndsutvalget": [
+    "Synnøve Finden AS: ja",
+    "Q-Meieriene AS: ja"
+   ],
+   "kjente hull": [
+    "Rørosmeieriet er ikke i selskapsuniverset (data/pa/marked.json)"
+   ]
+  },
+  "t2": {
+   "navn": "Horde: samtykkebasert innsyn i gjeldsopplysninger",
+   "signaler": 24,
+   "sendtVidere": 6,
+   "1 oppdaget av grovsorteringen": true,
+   "selskaper i forhåndsutvalget": [
+    "Horde AS: ja"
+   ],
+   "kjente hull": [
+    "Renteradar er ikke i selskapsuniverset"
+   ]
+  },
+  "t3": {
+   "navn": "Negativ: beskrivelse av produksjonsutvikling i jordbruksoppgjøret",
+   "signaler": 2,
+   "sendtVidere": 2
+  }
+ }
+}

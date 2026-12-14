@@ -328,6 +328,7 @@ export function ProfilMeny() {
           <button role="menuitem" onClick={() => gaa('ovrapporter')}>Ukesrapport</button>
           {meg && <button role="menuitem" onClick={() => gaa('ovvarsling')}>Varsling</button>}
           <button role="menuitem" onClick={() => gaa('ovkilder')}>Innstillinger: kilder og kjøringer</button>
+          <button role="menuitem" onClick={() => gaa('ovki')}>Innstillinger: KI-forbruk</button>
           <button role="menuitem" className="profilmeny-ut" onClick={async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/login'; }}>Logg ut</button>
         </div>
       )}

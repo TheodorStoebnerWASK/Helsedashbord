@@ -32,7 +32,7 @@ const hvem = (id: string) => finnTeam(id)?.navn || 'WA Public Affairs';
 // Sakene regnes ut én gang per datagrunnlag (koblinger, vurderinger og muligheter), med og uten kundedata
 let sakCache: { nøkkel: unknown; tall: string; saker: Map<boolean, Sak[]> } | null = null;
 function alleSaker(data: Awaited<ReturnType<typeof bygg>>, radar: RadarFil, medKunder: boolean, ml?: ReturnType<typeof muligheter>, kl?: ReturnType<typeof kundeoppfolging>): Sak[] {
-  const tall = `${Object.keys(radar.muligheter).length}|${Object.keys(radar.vurderinger).length}|${JSON.stringify(radar.muligheter).length}`;
+  const tall = `${Object.keys(radar.muligheter).length}|${Object.keys(radar.vurderinger).length}|${JSON.stringify(radar.muligheter).length}|${JSON.stringify(radar.korreksjoner || {}).length}`;
   if (!sakCache || sakCache.nøkkel !== data.koblinger || sakCache.tall !== tall) sakCache = { nøkkel: data.koblinger, tall, saker: new Map() };
   let s = sakCache.saker.get(medKunder);
   if (!s) {
@@ -72,7 +72,9 @@ export async function GET(req: NextRequest) {
     const sak = alleSaker(data, radar, !!meg).find((x) => x.id === id);
     if (!sak) return feil('Fant ikke saken', 404);
     const { ider: _i, ...ren } = sak;
-    return Response.json({ sak: ren, folger: (radar.folger?.[meg] || []).includes(id) });
+    // Rådgivernes korrigering og en eventuell referansecase følger saken (bare for innloggede)
+    return Response.json({ sak: ren, folger: (radar.folger?.[meg] || []).includes(id), vurdering: radar.vurderinger[sak.signal] || null,
+      korreksjon: meg ? radar.korreksjoner?.[id] || null : null, referansecase: meg ? radar.referansecaser?.[id] || null : null });
   }
 
   if (del === 'selskapSaker') {
@@ -139,7 +141,7 @@ export async function GET(req: NextRequest) {
   const grense90 = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
   const saker = alleSaker(data, radar, !!meg, muligeListe, kundeListe)
     .filter((x, i) => x.prioritert || (x.dato || '') >= grense90 || (x.frist?.dager ?? -1) >= 0 || i < 400).slice(0, 1500)
-    .map(({ ider: _i, ...x }) => ({ ...x, hendelser: x.hendelser.map((h) => ({ ...h, utdrag: [] })), selskaper: x.selskaper.filter((y) => y.status !== 'uavklart').slice(0, 12), bransjetreff: x.selskaper.filter((y) => y.status === 'uavklart').length }));
+    .map(({ ider: _i, ...x }) => ({ ...x, ki: x.ki ? { status: x.ki.status, prioritetGrunn: x.ki.prioritetGrunn, betydning: x.ki.betydning, hast: x.ki.hast, sikkerhet: x.ki.sikkerhet, varsle: x.ki.varsle, ingenFunn: x.ki.ingenFunn, grunnlag: x.ki.grunnlag, utdatert: x.ki.utdatert, dato: x.ki.dato, tidspunkt: x.ki.tidspunkt } : undefined, hendelser: x.hendelser.map((h) => ({ ...h, utdrag: [] })), selskaper: x.selskaper.filter((y) => y.status !== 'uavklart').slice(0, 12), bransjetreff: x.selskaper.filter((y) => y.status === 'uavklart').length }));
   // Alle eksisterende kunder (status «kunde» i Kunder og salg), med fulgte temaer fra eksponeringsprofilen
   const U = univers();
   const kundeliste = meg ? selskaper.filter((x) => x.kunde.some((k) => k.status === 'kunde')).map((x) => {
@@ -216,7 +218,7 @@ export async function POST(req: NextRequest) {
     const sel = data.selskaper.find((x) => x.orgnr === orgnr);
     const k = data.koblinger.get(sid)?.liste.find((x) => x.orgnr === orgnr);
     let ki;
-    try { ki = await vurderMulighet(s, data.dokumenter[s.dok], sel, k); } catch (e) { return feil(`KI-analysen feilet: ${(e as Error).message.slice(0, 200)}`, 502); }
+    try { ki = await vurderMulighet(s, data.dokumenter[s.dok], sel, k, meg); } catch (e) { return feil(`${(e as Error).name === 'IkkeBudsjett' || /budsjett|beregnes/i.test((e as Error).message) ? '' : 'KI-analysen feilet: '}${(e as Error).message.slice(0, 200)}`, /budsjett|beregnes/i.test((e as Error).message) ? 429 : 502); }
     await endreRadar((r) => { const før = r.muligheter[id]; r.muligheter[id] = { ...(før || { status: 'ny' as MulighetStatus, av: meg, dato: nå() }), ki }; });
     return Response.json({ ok: true, ki });
   }
@@ -296,6 +298,40 @@ export async function POST(req: NextRequest) {
     if (!sak) return feil('Mangler sak');
     const pa = b.pa !== false;
     await endreRadar((r) => { const l = new Set((r.folger ||= {})[meg] || []); if (pa) l.add(sak); else l.delete(sak); r.folger[meg] = [...l].slice(-400); });
+    return Response.json({ ok: true });
+  }
+
+  if (h === 'korriger') {
+    // Korrigering av en sak: feil selskapskobling, sektor, politisk status, prioritet, konsekvens, historisk referanse.
+    // Ingen KI-kall. Brukes i saksmodellen foran regler og KI-analyse.
+    const sak = tekst(b.id, 300);
+    if (!sak) return feil('Mangler sak');
+    const fase = ['tidlig', 'forslag', 'vedtatt'].includes(String(b.fase)) ? b.fase as 'tidlig' : undefined;
+    const prioritet = ['høy', 'middels', 'lav'].includes(String(b.prioritet)) ? b.prioritet as 'høy' : undefined;
+    const feilKobling = liste(b.feilKobling, 40).filter((o) => ORGNR.test(o));
+    const sektorer = liste(b.sektorer, 6).filter((x) => SEKTORER.some((y) => y.id === x));
+    await endreRadar((r) => {
+      const før = (r.korreksjoner ||= {})[sak];
+      const felt = [feilKobling.length && 'selskapskobling', sektorer.length && 'sektor', fase && 'status', prioritet && 'prioritet', b.konsekvens && 'konsekvens', b.historisk !== undefined && 'historisk'].filter(Boolean) as string[];
+      r.korreksjoner[sak] = { ...(før || {}), ...(feilKobling.length ? { feilKobling: [...new Set([...(før?.feilKobling || []), ...feilKobling])] } : {}), ...(sektorer.length ? { sektorer } : {}),
+        ...(fase ? { fase } : {}), ...(prioritet ? { prioritet } : {}), ...(b.konsekvens ? { konsekvens: tekst(b.konsekvens, 600) } : {}), ...(b.historisk !== undefined ? { historisk: !!b.historisk } : {}),
+        notat: tekst(b.notat, 600) || før?.notat, av: meg, dato: nå(), historikk: [...(før?.historikk || []), { av: meg, dato: nå(), felt }].slice(-20) };
+      if (b.nullstill) delete r.korreksjoner[sak];
+    });
+    return Response.json({ ok: true });
+  }
+
+  if (h === 'referansecase') {
+    // Rådgiverne markerer særlig gode (eller feilaktige) funn. Lagres internt; kan inneholde kundedialog og oppdrag.
+    const sak = tekst(b.id, 300);
+    const art = ['godt funn', 'feilaktig funn', 'feil selskapskobling'].includes(String(b.art)) ? b.art as 'godt funn' : 'godt funn';
+    const utfall = ['ingen', 'kundedialog', 'oppdrag'].includes(String(b.utfall)) ? b.utfall as 'ingen' : undefined;
+    if (!sak) return feil('Mangler sak');
+    await endreRadar((r) => {
+      if (b.fjern) { delete (r.referansecaser ||= {})[sak]; return; }
+      (r.referansecaser ||= {})[sak] = { sak, tittel: tekst(b.tittel, 200), art, hvorfor: tekst(b.hvorfor, 800) || undefined, selskaper: liste(b.selskaper, 20),
+        burdeTidligere: tekst(b.burdeTidligere, 600) || undefined, behov: tekst(b.behov, 600) || undefined, utfall, av: meg, dato: nå() };
+    });
     return Response.json({ ok: true });
   }
 
