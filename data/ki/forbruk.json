@@ -1,6 +1,60 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-14T11:22:01.216Z-automatisk",
+   "tid": "2026-12-14T11:22:01.216Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0,
+   "kall": [
+    {
+     "tid": "2026-12-14T11:22:04.638Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0,
+     "inn": 0,
+     "ut": 0,
+     "anslag": 0.00718175,
+     "dokumenter": [
+      "kudos-a3754773-976f-4294-bd03-afc4054c5216",
+      "kudos-a36f7c35-fb54-4b06-a30e-2a22c0b1825c",
+      "stortinget-inns-202526-393l",
+      "stortinget-inns-202526-043l",
+      "einnsyn-jp_01m8v4t8yzena9bc1mvkd7k22b",
+      "einnsyn-jp_01m7a3jjdmemb9akxhwn6evhe8",
+      "stortinget-inns-202526-290s",
+      "stortinget-inns-202526-379s",
+      "stortinget-inns-202526-332s",
+      "einnsyn-jp_01m7w7e6dce76vh3b3f9ze306b",
+      "einnsyn-jp_01m8v465sxep9s0htfqc9yhnfh",
+      "einnsyn-jp_01m7mpzckweszv8w2d53fnnsxc",
+      "kudos-a3296ef5-847f-4e6b-b9af-43ef161c88dc",
+      "kudos-a2ec6469-1ffa-4fee-9a88-516e1ac53c3d",
+      "stortinget-inns-202526-038l",
+      "kudos-a2c66c15-f4f9-4b7a-bcad-c70c81353e91",
+      "stortinget-inns-202627-089l",
+      "stortinget-inns-202526-345s",
+      "einnsyn-jp_01m66d7jnqehva8zgfcqght21n",
+      "stortinget-inns-202526-065l",
+      "kudos-a35ef665-8033-43ef-a2e6-900937fd1753"
+     ],
+     "formaal": "løpende",
+     "feil": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid bearer token\"},\"request_id\":\"req_011Ci1XkdecaYV8Cui63bUhS\"}",
+     "pott": "lopende"
+    }
+   ],
+   "analyserteDokumenter": 0,
+   "funn": 0,
+   "ingenFunn": 0,
+   "gjenbrukt": 0,
+   "iKo": 23,
+   "hoppetOver": 0,
+   "feil": [
+    "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid bearer token\"},\"request_id\":\"req_011Ci1XkdecaYV8Cui63bUhS\"}"
+   ],
+   "stoppet": "feil fra API-et (ingen nye forsøk)"
+  },
+  {
    "id": "2026-12-14T11:03:38.961Z-automatisk",
    "tid": "2026-12-14T11:03:38.961Z",
    "plattform": "felles",
