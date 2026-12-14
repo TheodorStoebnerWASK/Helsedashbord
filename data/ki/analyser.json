@@ -1,14 +1,505 @@
 {
- "analyser": {},
+ "analyser": {
+  "pa:kudos-a3754773-976f-4294-bd03-afc4054c5216": {
+   "sak": "kudos-a3754773-976f-4294-bd03-afc4054c5216",
+   "plattform": "pa",
+   "signaler": [
+    "0805150ecaf4",
+    "bf9639beb913",
+    "ca53cf6f980c",
+    "1251a4f67a23",
+    "46c45f8d40e2",
+    "6f14a09bb648"
+   ],
+   "dokumenter": [
+    {
+     "id": "kudos-a3754773-976f-4294-bd03-afc4054c5216",
+     "versjon": "add6be01ddd34739454e8d8ef4c171f842757abde72487ce1bc92dd2fcc60c44",
+     "hash": "add6be01ddd34739"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": false,
+   "overskrift": "KUD vil ha målbare gevinstmål og rapportering fra Norsk Tipping",
+   "hvaSkjer": "KUD har i evalueringen anbefalt at Norsk Tipping setter målbare gevinstmål, tallfester innleie- og anskaffelsesbesparelser og rapporterer kostnader ved utfasing av eldre IT-systemer. Anbefalingene er rettet mot selskapet og er ikke vedtatt som krav.",
+   "konsekvenser": "Krav om gevinstrealisering, tallfestet rapportering og kostnadsoversikt for IT-overgang og innleie vil øke rapporteringsbyrden og kan styre valg av leverandører og gjennomføring av IT-utfasing.",
+   "behov": "Bistå Norsk Tipping med å forberede eierrapportering til KUD og med dialog om hvordan gevinstmål og rapportering settes opp.",
+   "hvorforNaa": "Evalueringen er et tidlig innspill til eierstyring. Selskapets svar på anbefalingene og KUDs oppfølging er ikke avklart, så det er tid til å påvirke formen på rapporteringen.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Myndighetskontakt",
+    "Rapporter, faktaark og kommunikasjonsunderlag"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "faglig anbefaling",
+   "salgsmulighet": true,
+   "status": "anbefaling",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "925836613",
+     "navn": "Norsk Tipping AS",
+     "hvorfor": "Anbefalingene gjelder direkte Norsk Tippings gevinstrealisering, anskaffelser, innleie, IT-utfasing og rapportering til eier.",
+     "art": "risiko",
+     "kobling": "dokumentert"
+    }
+   ],
+   "avviste": [
+    "956444586",
+    "976925130",
+    "980686531",
+    "977208068",
+    "979177003"
+   ],
+   "berorteTyper": [
+    "statlig eierstyring",
+    "IT og leverandører"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkrete krav til eier og rapportering, men kun anbefalinger og ingen frist eller vedtak.",
+   "betydning": "middels",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "6f14a09bb648",
+    "sitat": "Vi anbefaler at Norsk Tipping innfører en rutine for gevinstrealisering for større tiltak",
+    "dok": "kudos-a3754773-976f-4294-bd03-afc4054c5216",
+    "side": 75,
+    "kapittel": "5.2 Interne rutiner for effektivisering",
+    "avsnitt": 504
+   },
+   "usikkerhet": {
+    "fakta": "KUD har anbefalt målbar gevinstrealisering, tallfestet innleie og rapportering av IT-kostnader. Ingen frist er oppgitt.",
+    "mulig": "Strengere eierrapportering og krav til kostnadsdokumentasjon ved IT-endringer og anskaffelser.",
+    "vurdering": "Trolig relevant for oppfølging av eierdialogen. Om det blir krav er uavklart."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001423
+  },
+  "pa:stortinget-inns-202526-043l": {
+   "sak": "stortinget-inns-202526-043l",
+   "plattform": "pa",
+   "signaler": [
+    "c64cfad2f51a",
+    "7a189008cb07",
+    "01faefd867c1",
+    "22c5fc8c9ffa",
+    "52ea97f51d66",
+    "af23a4ec4ef2"
+   ],
+   "dokumenter": [
+    {
+     "id": "kudos-a36f7c35-fb54-4b06-a30e-2a22c0b1825c",
+     "versjon": "89f95926567ad9e4f26dbe23522b20b5e5dfbd30d736fce6756c5aefef133f37",
+     "hash": "89f95926567ad9e4"
+    },
+    {
+     "id": "stortinget-inns-202526-393l",
+     "versjon": "2026-06-01T09:49:25.000Z",
+     "hash": "e83c650275faf25c"
+    },
+    {
+     "id": "stortinget-inns-202526-043l",
+     "versjon": "2025-12-03T15:30:44.000Z",
+     "hash": "6815c149da12204b"
+    },
+    {
+     "id": "einnsyn-jp_01m8v4t8yzena9bc1mvkd7k22b",
+     "versjon": "1",
+     "hash": "3017df8d81c53888"
+    },
+    {
+     "id": "einnsyn-jp_01m7a3jjdmemb9akxhwn6evhe8",
+     "versjon": "3",
+     "hash": "7188bc5f164ef9c7"
+    },
+    {
+     "id": "stortinget-inns-202526-290s",
+     "versjon": "2026-05-15T10:50:24.000Z",
+     "hash": "74d4c2036a265a1d"
+    },
+    {
+     "id": "stortinget-inns-202526-379s",
+     "versjon": "2026-06-05T11:08:10.000Z",
+     "hash": "f2f92083edfbb29d"
+    },
+    {
+     "id": "stortinget-inns-202526-332s",
+     "versjon": "2026-06-02T12:39:25.000Z",
+     "hash": "5e06241c794d1e4a"
+    },
+    {
+     "id": "einnsyn-jp_01m7w7e6dce76vh3b3f9ze306b",
+     "versjon": "6",
+     "hash": "e9aa0e79e0455d91"
+    },
+    {
+     "id": "einnsyn-jp_01m8v465sxep9s0htfqc9yhnfh",
+     "versjon": "3",
+     "hash": "dd189e23e325690c"
+    },
+    {
+     "id": "einnsyn-jp_01m7mpzckweszv8w2d53fnnsxc",
+     "versjon": "6",
+     "hash": "34f2881810d7218b"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Prop. 37 L endrer hvitvaskingsloven for skadeforsikring og tydeliggjør frivillig rapportering til FIU, men ingen av kandidatene har dokumentert kobling til skadeforsikring eller til de foreslåtte bestemmelsene.",
+   "overskrift": "Prop. 37 L: unntak for skadeforsikring fra hvitvaskingsloven",
+   "hvaSkjer": "Finansdepartementet foreslår unntak for skadeforsikring fra hvitvaskingsloven og ny bestemmelse om frivillig rapportering til FIU. Forslaget er en proposisjon til Stortinget.",
+   "konsekvenser": "ikke oppgitt",
+   "behov": "ikke oppgitt",
+   "hvorforNaa": "ikke oppgitt",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "salgsmulighet": false,
+   "status": "formelt forslag",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "918713867",
+    "919932465",
+    "997523814",
+    "921695322",
+    "831247592"
+   ],
+   "berorteTyper": [
+    "forsikring",
+    "finansforetak"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Kandidatene er betalingsaktører, og kobling til endringene er ikke dokumentert.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "af23a4ec4ef2",
+    "sitat": "Departementet foreslår endringer i hvitvaskingsloven § 4 for å unnta skadeforsikring fra hvitvaskingsloven.",
+    "dok": "kudos-a36f7c35-fb54-4b06-a30e-2a22c0b1825c",
+    "side": 12,
+    "kapittel": "3.1.5 Departementets vurdering",
+    "avsnitt": 45
+   },
+   "usikkerhet": {
+    "fakta": "Forslaget gjelder skadeforsikring, frivillig FIU-rapportering og personopplysninger.",
+    "mulig": "Lempelser for forsikringsaktører kan påvirke aksessorisk forsikringsagentvirksomhet hos enkelte kandidater.",
+    "vurdering": "Ingen tydelig forretningsmessig konsekvens for kandidatene i denne listen."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001423
+  },
+  "pa:innfrakt-melk": {
+   "sak": "innfrakt-melk",
+   "plattform": "pa",
+   "signaler": [
+    "4748ea7d014a",
+    "a413af9a3ffd",
+    "2c0bdf29b822",
+    "3883d48e9093",
+    "885ae4efa2d5",
+    "907e1c7d25f7"
+   ],
+   "dokumenter": [
+    {
+     "id": "kudos-a3296ef5-847f-4e6b-b9af-43ef161c88dc",
+     "versjon": "e7b067e254a90f5b8e000a31f2744d4507e4beba91c788284a7c7b5c25d54dd1",
+     "hash": "e7b067e254a90f5b"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": false,
+   "overskrift": "Landbruksdirektoratet vil endre fordeling av innfraktkostnader for melk",
+   "hvaSkjer": "Landbruksdirektoratet vurderer nye modeller for oppsamlingskostnader i innfraktordningen, blant annet en nasjonal fordelingsnøkkel og lavere avkortning. Forslagene er faglige anbefalinger og ikke vedtatt.",
+   "konsekvenser": "Endret satsfastsettelse og avkortning kan øke eller redusere kostnadene for meierier som henter melk, og påvirke konkurransevilkår mellom meierier i ulike regioner.",
+   "behov": "Analysere konsekvensene av de ulike modellene for egne meierikunder og bistå med innspill til direktoratet og departementet.",
+   "hvorforNaa": "Evalueringen er et tidlig innspill før regelverket endres. Det er fortsatt mulig å påvirke modellvalg og satsprinsipper.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Analyse av politiske og regulatoriske rammevilkår",
+    "Myndighetskontakt"
+   ],
+   "vindu": "tidlig mulighet",
+   "endringstype": "faglig anbefaling",
+   "salgsmulighet": true,
+   "status": "anbefaling",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "947942638",
+     "navn": "Tine SA",
+     "hvorfor": "Meierisamvirke som henter melk og er avhengig av innfraktordningen. Endringer i satser og oppsamlingskostnader påvirker kostnadsbildet.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "982423767",
+     "navn": "Q-Meieriene AS",
+     "hvorfor": "Meieriselskap som innkjøper melk. Endret fordeling av oppsamlingskostnader kan påvirke innkjøpskostnad og konkurranse.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "875778722",
+     "navn": "Synnøve Finden AS",
+     "hvorfor": "Meieriselskap med melkeinnkjøp. Endret satsfastsettelse kan påvirke kostnadene ved innfrakt.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "983973736",
+     "navn": "Rørosmeieriet AS",
+     "hvorfor": "Mindre meieri med lokal melkeinnsamling. Mindre virksomhet kan være mer sårbar for endret satsfastsettelse.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "971142138"
+   ],
+   "berorteTyper": [
+    "meierier",
+    "melkeprodusenter",
+    "transport"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkrete modeller og satsforslag, men kostnadseffekt per aktør og vedtak er uavklart.",
+   "betydning": "middels",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "4748ea7d014a",
+    "sitat": "Direktoratet foreslår å endre ordlyden «tillegg» til «tilskudd» i § 8 første og andre ledd",
+    "dok": "kudos-a3296ef5-847f-4e6b-b9af-43ef161c88dc",
+    "side": 68,
+    "kapittel": "3 Oppsamlingskostnader",
+    "avsnitt": 412
+   },
+   "usikkerhet": {
+    "fakta": "Direktoratet anbefaler nye modeller og vurderer en nasjonal fordelingsnøkkel. Ingen frist er oppgitt.",
+    "mulig": "Endret fordeling av innfraktkostnader mellom meierier og regioner.",
+    "vurdering": "Konsekvensene for enkeltmeierier er ikke beregnet i kilden. Retningen er uklar."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001423
+  },
+  "pa:stortinget-inns-202526-065l": {
+   "sak": "stortinget-inns-202526-065l",
+   "plattform": "pa",
+   "signaler": [
+    "de68878416b8",
+    "1de9f2568889",
+    "9153a185b899",
+    "a893ee583cd1",
+    "26b1feb1dd18",
+    "31d8a086a421"
+   ],
+   "dokumenter": [
+    {
+     "id": "kudos-a2ec6469-1ffa-4fee-9a88-516e1ac53c3d",
+     "versjon": "5dc33667382ec7209dd00b66d3516ab253772fcce7c7f2eef59977c20a2d1868",
+     "hash": "5dc33667382ec720"
+    },
+    {
+     "id": "stortinget-inns-202526-038l",
+     "versjon": "2026-01-26T08:55:59.000Z",
+     "hash": "95a5d006013dc900"
+    },
+    {
+     "id": "kudos-a2c66c15-f4f9-4b7a-bcad-c70c81353e91",
+     "versjon": "c86f48b7d40da8ff84322916ca9422938d435a177330143534295912c4202272",
+     "hash": "c86f48b7d40da8ff"
+    },
+    {
+     "id": "stortinget-inns-202627-089l",
+     "versjon": "2026-12-04T15:20:54.000Z",
+     "hash": "3f8cbaecd857a808"
+    },
+    {
+     "id": "stortinget-inns-202526-345s",
+     "versjon": "2026-05-27T13:41:39.000Z",
+     "hash": "b0d145fcb221d956"
+    },
+    {
+     "id": "einnsyn-jp_01m66d7jnqehva8zgfcqght21n",
+     "versjon": "1",
+     "hash": "7944a43c187aed9c"
+    },
+    {
+     "id": "stortinget-inns-202526-065l",
+     "versjon": "2025-12-15T15:15:17.000Z",
+     "hash": "dc9fd88fc40ea123"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": false,
+   "overskrift": "Forslag om krav til rimelig forhold mellom leverandørbetalinger og motytelse",
+   "hvaSkjer": "Nærings- og fiskeridepartementet foreslår ny § 9a i lov om god handelsskikk om betalinger mellom leverandører og dagligvarekjeder. Forbrukerrådet er usikker på håndhevbarheten, og DLF har foreslått ny ordlyd.",
+   "konsekvenser": "Krav om at leverandørbetalinger står i rimelig forhold til motytelsen kan begrense avgifter for ulike tjenester og endre forhandlingsrommet med leverandører.",
+   "behov": "Analysere hva forslaget betyr for betalingsavtaler med leverandører og bistå med myndighetskontakt i behandlingen i Stortinget.",
+   "hvorforNaa": "Proposisjonen er i behandling og ordlyden kan fortsatt endres. Innspill fra bransjen er aktuelt nå.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Politisk strategi og posisjonering",
+    "Myndighetskontakt",
+    "Analyse av politiske og regulatoriske rammevilkår"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "salgsmulighet": true,
+   "status": "formelt forslag",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "894759372",
+     "navn": "Rema Distribusjon Norge AS",
+     "hvorfor": "Distribusjonsselskap for Rema. Betalinger fra leverandører som er omfattet av lov om god handelsskikk påvirker lønnsomheten i distribusjon.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "937846231",
+     "navn": "NG Kiwi Oslo Akershus AS",
+     "hvorfor": "Kiwi-detaljist i dagligvarekjeden. Leverandørbetalinger inngår i kostnad og marginer.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "936560288",
+     "navn": "Coop Norge SA",
+     "hvorfor": "Samvirke som koordinerer dagligvarehandel. Endret regulering av leverandørbetalinger rammer forhandlingsvilkår.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "915138357",
+     "navn": "Asko Sentrallager Kjøl AS",
+     "hvorfor": "Engrosvirksomhet for dagligvare og annen storhusholdning. Betalinger fra leverandører påvirker grossistmarginer.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "930622974",
+    "992684666",
+    "982081998",
+    "979487916",
+    "885316522",
+    "948432617"
+   ],
+   "berorteTyper": [
+    "dagligvarekjeder",
+    "grossister",
+    "leverandører"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret lovforslag med direkte effekt på betalingsvilkår, men kobling og konsekvens per selskap må avklares.",
+   "betydning": "middels",
+   "hast": "middels",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "a893ee583cd1",
+    "sitat": "betalinger skal stå i et rimelig forhold til kostnadene",
+    "dok": "kudos-a2c66c15-f4f9-4b7a-bcad-c70c81353e91",
+    "side": 19,
+    "kapittel": "4 Rimelig forhold mellom betalinger og tjenesteleveranser",
+    "avsnitt": 75
+   },
+   "usikkerhet": {
+    "fakta": "Departementet foreslår ny § 9a om betalinger mellom leverandører og dagligvarekjeder. Forbrukerrådet er usikker på håndhevbarhet. Ikrafttredelse er ikke oppgitt.",
+    "mulig": "Begrensede leverandørbetalinger og endrede forhandlingsvilkår for grossister og detaljister.",
+    "vurdering": "Ordlyden er ikke endelig. Konsekvensen avhenger av hva som vedtas om rimelighetsvurdering og håndheving."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001423
+  },
+  "pa:kudos-a35ef665-8033-43ef-a2e6-900937fd1753": {
+   "sak": "kudos-a35ef665-8033-43ef-a2e6-900937fd1753",
+   "plattform": "pa",
+   "signaler": [
+    "cc83ac7c6684",
+    "cde82622591e"
+   ],
+   "dokumenter": [
+    {
+     "id": "kudos-a35ef665-8033-43ef-a2e6-900937fd1753",
+     "versjon": "0768656bb1e9992daf5f3fab3c77e1c0e9a2e798d0e3190152500fd6df3054e1",
+     "hash": "0768656bb1e9992d"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-14",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Studien er statistisk metodikk om måling av energifattigdom. Den inneholder ingen ny endring eller forslag og ingen kandidat har en konkret konsekvens.",
+   "overskrift": "SSB-studie om måling av energifattigdom",
+   "hvaSkjer": "SSB beskriver begrensninger i måleindikatorer for energifattigdom. Studien er ikke et politisk forslag.",
+   "konsekvenser": "ikke oppgitt",
+   "behov": "ikke oppgitt",
+   "hvorforNaa": "ikke oppgitt",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [],
+   "vindu": "tidlig mulighet",
+   "endringstype": "enkeltsak",
+   "salgsmulighet": false,
+   "status": "tidlig signal",
+   "aktor": "annen",
+   "selskaper": [],
+   "avviste": [
+    "987059729",
+    "962986633",
+    "930187240",
+    "882973972",
+    "976944682",
+    "819449392",
+    "982584027",
+    "980489698",
+    "980335216",
+    "976894677"
+   ],
+   "berorteTyper": [],
+   "prioritet": "lav",
+   "prioritetGrunn": "Kun metodisk studie uten konkret endring.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "cc83ac7c6684",
+    "sitat": "vi må være forsiktige med å bruke disse målene",
+    "dok": "kudos-a35ef665-8033-43ef-a2e6-900937fd1753",
+    "side": 36,
+    "kapittel": "5.1 Hele befolkningen",
+    "avsnitt": 98
+   },
+   "usikkerhet": {
+    "fakta": "Studien beskriver måleutfordringer ved absolutte og relative indikatorer for energifattigdom.",
+    "mulig": "ikke oppgitt",
+    "vurdering": "Ingen grunnlag for rådgivning ut fra denne kilden."
+   },
+   "historisk": false,
+   "varsle": false,
+   "kostnad": 0.001423
+  }
+ },
  "ko": {
-  "tid": "2026-12-14T11:22:01.215Z",
-  "antall": 23,
+  "tid": "2026-12-14T11:35:18.666Z",
+  "antall": 18,
   "saker": [
-   "kudos-a3754773-976f-4294-bd03-afc4054c5216",
-   "stortinget-inns-202526-043l",
-   "innfrakt-melk",
-   "stortinget-inns-202526-065l",
-   "kudos-a35ef665-8033-43ef-a2e6-900937fd1753",
    "horing-3171815",
    "grunnrenteskatt",
    "gjeldsinformasjon",
