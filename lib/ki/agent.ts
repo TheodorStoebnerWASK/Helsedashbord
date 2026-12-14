@@ -29,6 +29,8 @@ Lærdom fra referansecaser (gjelder alle sektorer):
 Les sammenhengen før du konkluderer (omkringliggende avsnitt og kapitteloverskrift). Skill mellom: ny politisk intensjon, konkret forslag, faglig anbefaling, forslag fra opposisjonen, flertallsmerknad, vedtak, beskrivelse av eksisterende regelverk, historisk referanse, innspill fra høringsinstans, og enkeltsak eller administrativ avgjørelse.
 - En henvisning til en lov betyr ikke at loven skal endres. En søknad om samtykke etter petroleumsloven er en enkeltsak, ikke en mulig endring i petroleumsloven. En statsråds beskrivelse av hvordan sikkerhetsloven praktiseres er ikke et forslag om lovendring. Et svar på et skriftlig spørsmål er ikke en politisk intensjon uten mer grunnlag.
 - Et forslag fra ett parti er ikke regjeringens politikk eller et stortingsvedtak. En bransjeorganisasjon som uttaler seg i en høring er en høringsinstans, ikke en berørt virksomhet.
+- Sammenlign dokumentdatoene med dagens dato. En innstilling eller proposisjon fra en tidligere stortingssesjon er trolig ferdigbehandlet: skriv ikke at saken er «i behandling» uten at nyere dokumenter viser det.
+- En evaluering av ett enkelt selskap, eierstyring av et statlig selskap eller interne anbefalinger til én virksomhet er ikke en endring i rammevilkår for næringslivet. Behandle det som enkeltsak med mindre det foreslås nye regler.
 - Vær særlig oppmerksom på små forslag i omfattende dokumenter (budsjett, omnibusproposisjoner, høringsnotater med mange temaer). Skill mellom ulike forslag i samme dokument.
 
 Kommersiell betydning: forklar konkret hvordan virksomheten kan berøres: inntekter og lønnsomhet, kostnader, konkurransevilkår, tilgang til råvarer, data eller infrastruktur, markedsadgang, finansiering og støtteordninger, konsesjoner og tillatelser, rapporterings- og dokumentasjonskrav, etterspørsel, investeringer eller forretningsmodell. Kan du ikke forklare sammenhengen, er det ikke en salgsmulighet. Mindre virksomheter kan være mer avhengige av én ordning enn de store.
@@ -133,7 +135,7 @@ export function sakTekst(g: SakGrunnlag) {
  * Kaster BudsjettStopp ved API-feil (kjøringen skal avsluttes). Returnerer [] når budsjettet ikke strekker til.
  */
 export async function analyserBunke(kj: KiKjoring, bunke: SakGrunnlag[], { modell = MODELL_BILLIG, maxTokens = 9000, pott, formaal = 'løpende', ekstra = '' }: { modell?: string; maxTokens?: number; pott?: 'lopende' | 'viktig' | 'manuell'; formaal?: string; ekstra?: string } = {}): Promise<KiAnalyse[]> {
-  const brukerTekst = `${ekstra}Analyser hver sak for seg. Én oppføring per sak, med samme sak-ID.\n${bunke.map(sakTekst).join('\n')}`;
+  const brukerTekst = `Dagens dato: ${new Date().toISOString().slice(0, 10)}.\n${ekstra}Analyser hver sak for seg. Én oppføring per sak, med samme sak-ID.\n${bunke.map(sakTekst).join('\n')}`;
   const svar = await kj.kall({ modell, maxTokens, innTekst: PRINSIPPER + brukerTekst + '#'.repeat(2500), dokumenter: bunke.flatMap((g) => g.dokumenter.map((d) => d.id)), formaal, pott }, async () => {
     const klient = await kiKlient();
     const { betaZodOutputFormat } = await import('@anthropic-ai/sdk/helpers/beta/zod');

@@ -26,6 +26,7 @@ const TØRR = process.argv.includes('--tørr') || process.argv.includes('--torr'
 const PLATTFORMER = arg('plattform', 'pa,helse').split(',');
 // Lavt tak inntil rådgiverne har vurdert kvaliteten på de første analysene
 const MAKS = +arg('maks', '12');
+const BUNKE = 3;
 const iDag = new Date();
 const dagerSiden = (d?: string) => (d ? (iDag.getTime() - new Date(d).getTime()) / 864e5 : 9999);
 const hash = (t: string) => createHash('sha256').update(t).digest('hex').slice(0, 16);
@@ -119,7 +120,7 @@ function allerede(g: SakGrunnlag, analyser: Record<string, KiAnalyse>) {
 
   if (TØRR || !process.env.ANTHROPIC_API_KEY) {
     let sum = 0;
-    for (let i = 0; i < denne.length; i += 5) sum += øvreGrense(MODELL_BILLIG, PRINSIPPER + denne.slice(i, i + 5).map((x) => sakTekst(x.grunnlag)).join('\n') + '#'.repeat(2500), 9000) || 0;
+    for (let i = 0; i < denne.length; i += BUNKE) sum += øvreGrense(MODELL_BILLIG, PRINSIPPER + denne.slice(i, i + BUNKE).map((x) => sakTekst(x.grunnlag)).join('\n') + '#'.repeat(2500), 16000) || 0;
     console.log(`KI: ${TØRR ? 'tørrkjøring' : 'mangler ANTHROPIC_API_KEY'}; øvre kostnadsgrense for ${denne.length} saker med ${MODELL_BILLIG}: $${sum.toFixed(4)}`);
     for (const x of denne.slice(0, 15)) console.log(' ', x.grunnlag.plattform, Math.round(x.vekt), x.grunnlag.grunnlag, x.grunnlag.tittelForelopig.slice(0, 90), `(${x.grunnlag.kandidater.length} kandidater)`);
     if (process.env.KI_VIS) for (const x of denne) console.log(JSON.stringify({ t: x.grunnlag.tittelForelopig.slice(0, 80), k: x.grunnlag.kandidater.map((k) => `${k.navn}: ${k.radarensGrunn}`), ...(process.env.KI_VIS === "2" ? { u: x.grunnlag.utdrag.slice(0, 3).map((u) => `[${u.dato} ${u.dokType} ${u.avsender || ""}${u.side ? " s." + u.side : ""}] ${u.tekst.slice(0, 450)}`), g: x.grunnlag.grunnlag, f: x.grunnlag.frist } : {}) }));
@@ -130,11 +131,11 @@ function allerede(g: SakGrunnlag, analyser: Record<string, KiAnalyse>) {
   const ferdige = new Set<string>();
   const lagre = (a: KiAnalyse) => { fil.analyser[`${a.plattform}:${a.sak}`] = a; ferdige.add(a.sak); if (a.ingenFunn) kj.logg.ingenFunn++; else kj.logg.funn++; };
   try {
-    // Trinn 1: rimelig modell, fem saker per kall
-    for (let i = 0; i < denne.length && !kj.erStoppet; i += 5) {
-      const bunke = denne.slice(i, i + 5).map((x) => x.grunnlag);
+    // Trinn 1: rimelig modell, tre saker per kall (romslig max_tokens, så svaret ikke kuttes)
+    for (let i = 0; i < denne.length && !kj.erStoppet; i += BUNKE) {
+      const bunke = denne.slice(i, i + BUNKE).map((x) => x.grunnlag);
       const før = kj.logg.kostnad;
-      const svar = await analyserBunke(kj, bunke, { modell: MODELL_BILLIG, formaal: 'løpende' });
+      const svar = await analyserBunke(kj, bunke, { modell: MODELL_BILLIG, maxTokens: 16000, formaal: 'løpende' });
       if (!svar.length && kj.logg.kostnad === før) break; // budsjettet strekker ikke til
       const perSak = (kj.logg.kostnad - før) / Math.max(1, svar.length);
       for (const a of svar) lagre({ ...a, kostnad: Math.round(perSak * 1e6) / 1e6 });
