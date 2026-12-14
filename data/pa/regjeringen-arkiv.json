@@ -74684,6 +74684,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3196485": {
+  "dep": 165,
+  "tittel": "Forslag til endringer i integreringsloven mv. (regulere sekundærflytting blant flyktninger)",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/ny-side2/id3196485/",
+  "dato": "2026-12-14T18:00:23.000Z",
+  "type": "Høring",
+  "feed": "Dokument",
+  "fast": true
+ },
  "3196486": {
   "dep": 504,
   "tittel": "Presseinvitasjon: Overlevering av NOU om bustøtte",
@@ -75184,6 +75193,33 @@
   "beskrivelse": "Klima- og miljødepartementet sender på høring et forslag om å forby bruk av fossile brensler som olje og gass til indirekte fyring i industri som er omfattet av EUs klimakvotesystem.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/forslag-til-forbud-mot-bruk-av-fossile-brensler-til-indirekte-fyring-sendes-pa-horing/id3197103/",
   "dato": "2026-12-14T13:13:05.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197167": {
+  "dep": 165,
+  "tittel": "Foreslår å begrense sekundærflytting",
+  "beskrivelse": "Regjeringen sender nå på høring forslag om å begrense sekundærflytting for personer med flyktningbakgrunn i inntil ti år.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-sender-na-pa-horing-forslag-om-a-begrense-sekundarflytting-for-personer-med-flyktningbakgrunn-i-inntil-ti-ar/id3197167/",
+  "dato": "2026-12-14T18:30:21.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197182": {
+  "dep": 750,
+  "tittel": "Utdrag frå energiminister Terje Aaslands kalender for veke 51",
+  "beskrivelse": "Statsministeren og statsrådane har normalt desse faste postane i vekeprogrammet: Regjeringskonferanse torsdag kl. 12.30 og statsråd på Slottet fredag kl. 11.00. Det kan skje endringar i programmet på kort varsel.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/utdrag-fra-energiminister-terje-aaslands-kalender-for-veke-51/id3197182/",
+  "dato": "2026-12-14T15:07:08.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197201": {
+  "dep": 833,
+  "tittel": "Tettare handelssamarbeid med Sør-Amerika",
+  "beskrivelse": "Frihandelsavtalen med Mercosur gir norske bedrifter betre tilgang til marknadene i Sør-Amerika. På Mercosur-toppmøtet i Uruguay 4. desember trekte statssekretær Astrid Bergmål fram nye moglegheiter for norsk eksport og næringslivssamarbeid.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/tettare-handelssamarbeid-med-sor-amerika/id3197201/",
+  "dato": "2026-12-14T17:16:31.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
