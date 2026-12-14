@@ -74,6 +74,7 @@ import { PaMarkedsoversikt, PaSelskaper, PaSammenlign, PaSelskapsprofil, PaTeamO
 import { Selskapsprofiler } from './visninger/pa/overvaking/radar/Muligheter';
 import { RadarRapporter, RadarVarsling, RadarKilder } from './visninger/pa/overvaking/radar/Rapporter';
 import { KiForbruk } from './visninger/pa/overvaking/radar/KiForbruk';
+import { forhandslastRadar } from './visninger/pa/overvaking/radar/felles';
 import { PaKalender } from './visninger/pa/oversikt/Kalender';
 import { PaOmrader } from './visninger/pa/oversikt/Omrader';
 import { PaEndringer } from './visninger/pa/oversikt/Endringer';
@@ -614,6 +615,9 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const pa = sektor === 'pa' && hoved === 'stortinget';
   // Mobiltilpasning for WA Public Affairs (CSS under «.pa-app» i globals.css); de andre dashbordene berøres ikke
   useEffect(() => { document.body.classList.toggle('pa-app', sektor === 'pa'); return () => document.body.classList.remove('pa-app'); }, [sektor]);
+  // Saker, salgsmuligheter og sammendrag hentes i bakgrunnen med en gang WA Public Affairs åpnes, slik at de er klare
+  // når rådgiveren går til Kunder og salg (første utregning på serveren tar noen sekunder)
+  useEffect(() => { if (sektor !== 'pa') return; const t = setTimeout(forhandslastRadar, 300); return () => clearTimeout(t); }, [sektor]);
   // Hold aktiv fane synlig i de horisontalt rullbare menyene på mobil
   useEffect(() => {
     if (sektor !== 'pa') return;

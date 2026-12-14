@@ -61,6 +61,8 @@ export function lastRadar() {
     .finally(() => { clearTimeout(t); henter = null; lyttere.forEach((f) => f()); });
   return henter;
 }
+/** Starter hentingen i bakgrunnen hvis den ikke allerede er hentet eller på vei */
+export function forhandslastRadar() { if (!cache && !henter) void lastRadar(); }
 export function useRadar() {
   const [, tving] = useReducer((x: number) => x + 1, 0);
   useEffect(() => { lyttere.add(tving); if (!cache && !henter) lastRadar(); return () => { lyttere.delete(tving); }; }, []);

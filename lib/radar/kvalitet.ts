@@ -157,7 +157,15 @@ function raaTittel(s: Signal): string {
 }
 
 /** Setningen viser til et eldre dokument eller forslag (f.eks. «høringsnotat av 25. mai 2007»). Lovhenvisninger («lov 29. juni 2007 nr. 75») teller ikke. */
+// Resultatet avhenger bare av tekst og dato, så det gjenbrukes når samme signal analyseres flere ganger
+const histMemo = new Map<string, { aar: number; dato?: string } | null>();
 export function historisk(s: Pick<Signal, 'utdrag' | 'dato' | 'funnet'>): { aar: number; dato?: string } | null {
+  const k = `${s.dato || s.funnet || ''}|${s.utdrag}`;
+  if (histMemo.has(k)) return histMemo.get(k)!;
+  if (histMemo.size > 30_000) histMemo.clear();
+  const v = historiskRegn(s); histMemo.set(k, v); return v;
+}
+function historiskRegn(s: Pick<Signal, 'utdrag' | 'dato' | 'funnet'>): { aar: number; dato?: string } | null {
   const dokAar = Number((s.dato || s.funnet || '').slice(0, 4)) || new Date().getFullYear();
   const t = s.utdrag.replace(/(?:lov|forskrift)(?:en)? (?:av )?\d{1,2}\. \p{L}+ (?:19|20)\d{2} nr\.? ?\d+/giu, '');
   const rx = /(høringsnotat|høringsbrev|høring|forslag|proposisjon|prop\.|stortingsmelding|melding|NOU|rapport|utredning|brev|vedtak|avtale|anmodningsvedtak|innstilling)\w*[^.]{0,40}?(?:av|fra|i|datert) (?:(\d{1,2})\. (\p{L}+) )?((?:19|20)\d{2})/iu;

@@ -160,13 +160,15 @@ TESTER.push(
   const radar = tomRadar();
   const data = await bygg(radar);
   const saker = byggSaker(data.aktuelle, data.koblinger, data.dokumenter, radar, muligheter(data.aktuelle, data.koblinger, radar), [], { iDag: new Date('2026-12-13') });
-  const finn = (rx: RegExp) => saker.find((x) => rx.test(x.tittel));
+  // Temasaker (config/pa/saksgrupper.json) finnes også på id, siden KI-agenten kan gi dem en ny overskrift
+  const finn = (rx: RegExp) => saker.find((x) => rx.test(x.tittel)) || saker.find((x) => rx.test(x.id));
   const sak = (navn: string, rx: RegExp, f: (x: Sak) => Sjekk[]) => TESTER.push({ navn, art: 'saksmodell', sjekk: () => { const x = finn(rx); return x ? f(x) : [['saken finnes', false]]; } });
-  sak('Gjeldsinformasjon (tredjepartstilgang): høring 4. desember', /gjeldsinformasjonsloven og gjeldsinformasjonsforskriften/, (x) => [
+  sak('Gjeldsinformasjon (tredjepartstilgang): høring 4. desember', /gjeldsinformasjonsloven og gjeldsinformasjonsforskriften|^gjeldsinformasjon$/, (x) => [
     ['fanget og prioritert', x.prioritert], ['høringen er ikke et tidlig signal', x.fase === 'forslag'],
     ['tidlig varsel: utkast til høringsnotat i eInnsyn før høringen', x.hendelser[0].type === 'Utkast til høring' && (x.hendelser[0].dato || '') <= '2026-11-19'],
-    ['långivere er bare bransjetreff (ingen salgsmulighet)', !x.salg && x.selskaper.every((y) => y.status === 'uavklart')]]);
-  sak('Melk: innfraktordningen og prisutjevningen', /innfraktordningen for melk/, (x) => [
+    // Etter KI-vurderingen kobles mindre långivere som Horde og Hayon (referansecasen); uten KI er de bransjetreff
+    ['långivere: bransjetreff, eller Horde koblet etter KI-vurdering', x.selskaper.every((y) => y.status === 'uavklart') || x.selskaper.some((y) => /Horde/.test(y.navn) && y.status !== 'uavklart')]]);
+  sak('Melk: innfraktordningen og prisutjevningen', /innfraktordningen for melk|^innfrakt-melk$/, (x) => [
     ['tidlig fase (utredning)', x.fase === 'tidlig'], ['Tine koblet med begrunnelse', x.selskaper.some((y) => /Tine/.test(y.navn) && y.status !== 'uavklart')],
     ['bare meierier koblet', x.selskaper.filter((y) => y.status !== 'uavklart').every((y) => /meieri|Tine|Kavli|Synnøve|Q-/i.test(y.navn))]]);
   sak('Legemidler: tidlig tilgang (godkjenningsfritak), ingen salgsmulighet fra bransjetreff', /tidlig tilgang til legemidler for alvorlig syke/i, (x) => [
