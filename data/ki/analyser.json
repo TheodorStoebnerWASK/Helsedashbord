@@ -2295,9 +2295,9 @@
     "47602f1da1eb",
     "b2c62e1fac7a",
     "3baaf92e321a",
-    "d9f9e42e641f",
-    "c9bdea799035",
-    "95b9e29608eb"
+    "61a5f106a976",
+    "e30087cf4a28",
+    "f1115a00355c"
    ],
    "dokumenter": [
     {
@@ -2312,8 +2312,8 @@
     },
     {
      "id": "stortinget-inns-202627-008s",
-     "versjon": "2026-12-10T11:42:11.000Z",
-     "hash": "232513a7a60392e5"
+     "versjon": "2026-12-15T12:43:44.000Z",
+     "hash": "217f56175bb0e056"
     },
     {
      "id": "svar-127676",
@@ -2326,14 +2326,14 @@
      "hash": "eecaa80365a3690d"
     },
     {
-     "id": "stortinget-inns-202526-008s",
-     "versjon": "2025-12-15T11:34:50.000Z",
-     "hash": "3cff81837a54ec2e"
-    },
-    {
      "id": "stortinget-inns-202526-450s",
      "versjon": "2026-06-16T11:39:51.000Z",
      "hash": "7f78a9d0c1022f41"
+    },
+    {
+     "id": "stortinget-inns-202526-008s",
+     "versjon": "2025-12-15T11:34:50.000Z",
+     "hash": "3cff81837a54ec2e"
     },
     {
      "id": "stortinget-inns-202526-055s",
@@ -2354,16 +2354,13 @@
    "modell": "claude-haiku-5-5",
    "dato": "2026-12-15",
    "ingenFunn": false,
-   "overskrift": "Høring om endringer i CO2-kompensasjonsordningen for fiskeflåten fra 2027",
-   "hvaSkjer": "Nærings- og fiskeridepartementet sendte forslag til endringer i forskrift om midlertidig tilskudd som kompensasjon for CO2-avgift på drivstoff for fiske og fangst på høring 21. oktober 2026. Ordningens ramme for 2027 avhenger av Stortingets budsjettvedtak.",
-   "konsekvenser": "Ordningen dekker deler av drivstoffkostnaden for fiskefartøy, og endringene påvirker fartøyenes kostnader og etterspørsel etter drivstoff og bunkring. Stortingsmerknadene er delt: Frp og Senterpartiet vil fjerne CO2-avgiften for fiskeflåten, mens flertallet i finanskomiteen ber regjeringen vurdere CO2-avgiften på nytt senest i 2030. Innholdet i de konkrete endringene er ikke oppgitt i utdragene.",
-   "behov": "Politisk monitorering og analyse av rammevilkårene før budsjettvedtaket, slik at kundene kan forberede seg på endringene fra 2027.",
-   "hvorforNaa": "Høringsuttalelsene kom inn frem til 3. desember 2026, og endringene er tenkt å gjelde fra 1. januar 2027, så budsjettbehandlingen er nå avgjørende.",
-   "tidspunkt": "Ikrafttredelse 1. januar 2027 er planlagt. Høringsfrist er ikke oppgitt.",
-   "tjenester": [
-    "Analyse av politiske og regulatoriske rammevilkår",
-    "Løpende politisk monitorering"
-   ],
+   "overskrift": "Høring om endringer i CO2-kompensasjonsordningen for fiskeflåten",
+   "hvaSkjer": "Nærings- og fiskeridepartementet har sendt på høring forslag til endringer i forskriften om midlertidig tilskudd som kompensasjon for CO2-avgift på drivstoff for fiske og fangst. Endringene skal gjelde fra 1. januar 2027 for kompensasjon utbetalt i 2027.",
+   "konsekvenser": "Endringene gjelder kompensasjon for drivstoffavgift i fiskeflåten, ikke oppdrett. Virkningen for fartøy og rederier er ikke beskrevet i utdragene.",
+   "behov": "Ingen konkret WA-leveranse anbefales før innholdet i høringsnotatet er lest.",
+   "hvorforNaa": "Høringsuttalelser er registrert til 03.12.2026, og innstillingen fra finanskomiteen (Innst. 2 S) viser politisk uenighet om CO2-avgiften for fiskeflåten.",
+   "tidspunkt": "Endringer tre i kraft 1. januar 2027 for kompensasjon utbetalt i 2027; høringsfrist ikke oppgitt i kilden.",
+   "tjenester": [],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
    "foreslatteSelskaper": [],
@@ -2372,20 +2369,17 @@
    "aktor": "departement eller direktorat",
    "selskaper": [],
    "avviste": [
-    "988597627",
-    "938418837",
-    "938709599"
+    "988597627"
    ],
    "berorteTyper": [
     "fiskefartøy",
-    "fiskeflåten",
-    "drivstoffleverandører og bunkring"
+    "rederier i fiskeflåten"
    ],
-   "prioritet": "middels",
-   "prioritetGrunn": "Konkret forslag med budsjettkobling, men ingen kandidater i listen har dokumentert eller sannsynlig kommersiell kobling til ordningen.",
-   "betydning": "middels",
-   "hast": "middels",
-   "sikkerhet": "lav",
+   "prioritet": "lav",
+   "prioritetGrunn": "Høringen gjelder kompensasjon i fiskeflåten. Ingen kandidatselskaper i listen har en påvist kobling til ordningen, og Norges sjømatråd er en offentlig eksportfremmende aktør.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "middels",
    "kilde": {
     "utdrag": "47602f1da1eb",
     "sitat": "Høring om forslag om endringer i CO2-kompensasjonsordningen for fiskeflåten",
@@ -2394,15 +2388,15 @@
     "avsnitt": 1
    },
    "usikkerhet": {
-    "fakta": "Forslag om endringer i forskrift om midlertidig tilskudd for CO2-avgift til fiske og fangst. Ikrafttredelse 1. januar 2027. Kandidatene i listen er organisasjoner (Sjømatråd, Naturvernforbund, Sjømannsforbund), ikke virksomheter med dokumentert kobling til ordningen.",
-    "mulig": "Endret kompensasjonsnivå for fiskefartøy kan påvirke drivstofforbruk, lønnsomhet og bunkringsvolum langs kysten.",
-    "vurdering": "Grunnlaget er tittel og utdrag. Satser, vilkår og beløp må kontrolleres i høringsnotatet før videre rådgivning. Salgsmulighet vurderes ikke før identifiserte virksomheter med dokumentert kobling er funnet."
+    "fakta": "Høringsnotatet bekrefter at ordningen endres fra 1. januar 2027. Innspill er registrert fra blant annet Fiskeridirektoratet, Namdalskysten Næringsforening og Pelagisk Forening. Høringsfrist er ikke oppgitt i utdragene.",
+    "mulig": "Endringer i kompensasjon kan påvirke lønnsomheten for fartøy i fiskeflåten. Kandidatlisten inneholder ingen fiskerivirksomhet.",
+    "vurdering": "Norges sjømatråd er en offentlig aktør og er ikke vurdert som kommersielt berørt. Spesifikke endringer i ordningen må kontrolleres i høringsnotatet før vurdering av salgsmulighet."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [],
    "nokkeltall": [],
-   "kostnad": 0.001736
+   "kostnad": 0.002473
   },
   "pa:horing-3191224": {
    "sak": "horing-3191224",
@@ -3962,10 +3956,151 @@
     }
    ],
    "kostnad": 0.002549
+  },
+  "pa:havbruksskatt": {
+   "sak": "havbruksskatt",
+   "plattform": "pa",
+   "signaler": [
+    "c1524e613733",
+    "32f866742d3c",
+    "5f688f974a09"
+   ],
+   "dokumenter": [
+    {
+     "id": "stortinget-inns-202627-008s",
+     "versjon": "2026-12-15T12:43:44.000Z",
+     "hash": "217f56175bb0e056"
+    },
+    {
+     "id": "stortinget-inns-202526-377s",
+     "versjon": "2026-05-27T08:15:39.000Z",
+     "hash": "c73ab27b490253b7"
+    },
+    {
+     "id": "stortinget-inns-202526-008s",
+     "versjon": "2025-12-15T11:34:50.000Z",
+     "hash": "3cff81837a54ec2e"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-opus-5-5",
+   "dato": "2026-12-15",
+   "dyp": true,
+   "ingenFunn": false,
+   "overskrift": "Høyre foreslår havbruksskatt på 15 prosent uten bunnfradrag",
+   "hvaSkjer": "I Innst. 8 S (2026-2027) foreslår Høyre i sin egen merknad å sette havbruksskatten til 15 prosent og samtidig avvikle bunnfradraget. Fjerning av bunnfradraget gjentar Høyres forslag fra budsjettinnstillingen for 2026, mens satsnivået er nytt i kildene.",
+   "konsekvenser": "Ved gjennomføring får store oppdrettere lavere grunnrenteskatt, mens mindre aktører mister bunnfradraget som i dag skjermer deler av grunnrenten. Interessene i næringen er dermed delte. Forslaget er et opposisjonsforslag i budsjettbehandlingen og endrer ikke skatten nå.",
+   "behov": "Løpende politisk monitorering av Høyres og de borgerlige partienes havbruksskattepolitikk fram mot programarbeidet til valget i 2029, med vekt på hvordan bunnfradraget behandles.",
+   "hvorforNaa": "Innstillingen er datert i dag og viser Høyres konkrete satsforslag. Det er et tidlig signal om alternativ politikk, ikke en sak i reell behandling.",
+   "tidspunkt": "Ikke oppgitt. Kilden viser ingen frist eller planlagt behandling utover den pågående budsjettinnstillingen.",
+   "tjenester": [
+    "Løpende politisk monitorering",
+    "Politisk scenarioanalyse"
+   ],
+   "vindu": "tidlig mulighet",
+   "endringstype": "forslag fra opposisjonen",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "tidlig signal",
+   "aktor": "opposisjon",
+   "selskaper": [
+    {
+     "orgnr": "964118191",
+     "navn": "Mowi",
+     "hvorfor": "Mowi er Norges største lakseoppdretter, og en lavere sats gir den største absolutte skattelettelsen.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "966840528",
+     "navn": "Salmar Farming AS",
+     "hvorfor": "SalMar Farming driver matfiskoppdrett med høy grunnrente og vil få lavere havbruksskatt ved 15 prosent.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "961922976",
+     "navn": "Cermaq Norway",
+     "hvorfor": "Cermaq Norway driver lakseoppdrett i Nordland og Finnmark og blir direkte omfattet av en satsendring.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "985848718",
+     "navn": "Lerøy Midt AS",
+     "hvorfor": "Lerøy Midt driver matfiskoppdrett og får redusert havbruksskatt dersom satsen senkes.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "955750802",
+     "navn": "Nordlaks Oppdrett AS",
+     "hvorfor": "Nordlaks Oppdrett er et familieeid oppdrettsselskap der lavere sats og bortfall av bunnfradrag trekker hver sin vei.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "836597702",
+     "navn": "Seashore Sjø AS",
+     "hvorfor": "Seashore Sjø er en mindre oppdretter der bunnfradraget trolig utgjør en større andel av skattegrunnlaget, slik at bortfallet kan veie tyngre enn satskuttet.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "916146337",
+    "985940460",
+    "886813082",
+    "838065392"
+   ],
+   "berorteTyper": [
+    "lakseoppdrettere med matfisktillatelser",
+    "mindre oppdrettere som nyter godt av bunnfradraget"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Forslaget kommer fra et opposisjonsparti i en budsjettinnstilling og har ikke flertall i kildene. Bunnfradragsforslaget er en gjentakelse fra 2025. Det er relevant som signal om politikk etter 2029, men ikke som pågående endring.",
+   "betydning": "middels",
+   "hast": "lav",
+   "sikkerhet": "middels",
+   "kilde": {
+    "utdrag": "c1524e613733",
+    "sitat": "Havbruksskatten foreslås satt til 15 pst., samtidig som bunnfradraget avvikles.",
+    "dok": "stortinget-inns-202627-008s",
+    "kapittel": "Høyre",
+    "avsnitt": 147
+   },
+   "usikkerhet": {
+    "fakta": "Høyre foreslår i Innst. 8 S (2026-2027) 15 prosent havbruksskatt og avvikling av bunnfradraget. Høyre foreslo å fjerne bunnfradraget i Innst. 8 S (2025-2026). Innst. 377 S (2025-2026) gjengir en anmodning om markedsbasert prisfastsettelse og avvikling av prisrådet.",
+    "mulig": "Dersom de borgerlige partiene får flertall i 2029, kan sats og bunnfradrag bli endret. Det kan gi skattelettelse for store aktører og økt skatt for de minste.",
+    "vurdering": "Den første vurderingen som høy prioritet holder ikke. Det må kontrolleres om prisrådsforslaget i Innst. 377 S ble vedtatt og fulgt opp i budsjettet for 2027, fordi en slik oppfølging i så fall er den reelle endringen."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "skatt eller avgift",
+     "tekst": "Høyre foreslår at havbruksskatten settes til 15 prosent."
+    },
+    {
+     "type": "unntak og avgrensning",
+     "tekst": "Høyre foreslår å avvikle bunnfradraget, som i dag skjermer deler av grunnrenten og særlig betyr mye for mindre oppdrettere."
+    },
+    {
+     "type": "skatt eller avgift",
+     "tekst": "Innst. 377 S gjengir en anmodning om at havbruksskatten utmåles etter reelle markedspriser og at prisrådet avvikles. Om anmodningen ble vedtatt, går ikke fram av utdraget."
+    }
+   ],
+   "nokkeltall": [
+    {
+     "verdi": "15 pst.",
+     "hva": "Høyres foreslåtte sats for havbruksskatten"
+    }
+   ],
+   "kostnad": 0.122024
   }
  },
  "ko": {
-  "tid": "2026-12-15T12:10:25.591Z",
+  "tid": "2026-12-15T13:16:10.432Z",
   "antall": 0,
   "saker": []
  }

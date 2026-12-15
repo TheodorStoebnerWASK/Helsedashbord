@@ -1,6 +1,63 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-15T13:16:10.433Z-automatisk",
+   "tid": "2026-12-15T13:16:10.433Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0.126969,
+   "kall": [
+    {
+     "tid": "2026-12-15T13:16:13.593Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.004945,
+     "inn": 6267,
+     "ut": 6496,
+     "anslag": 0.009517,
+     "dokumenter": [
+      "stortinget-inns-202627-008s",
+      "stortinget-inns-202526-377s",
+      "stortinget-inns-202526-008s",
+      "horing-3180079",
+      "stortinget-inns-202627-002s",
+      "stortinget-inns-202627-008s",
+      "svar-127676",
+      "kudos-a2ec6469-67b9-411a-af09-1d0bcbbff568",
+      "stortinget-inns-202526-450s",
+      "stortinget-inns-202526-008s",
+      "stortinget-inns-202526-055s",
+      "dok8-dok8-202526-003s",
+      "einnsyn:horing-3180079"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    },
+    {
+     "tid": "2026-12-15T13:16:42.545Z",
+     "modell": "claude-opus-5-5",
+     "kostnad": 0.122024,
+     "inn": 2826,
+     "ut": 3395,
+     "anslag": 0.14659,
+     "dokumenter": [
+      "stortinget-inns-202627-008s",
+      "stortinget-inns-202526-377s",
+      "stortinget-inns-202526-008s"
+     ],
+     "formaal": "viktig sak",
+     "pott": "viktig"
+    }
+   ],
+   "analyserteDokumenter": 13,
+   "funn": 3,
+   "ingenFunn": 0,
+   "gjenbrukt": 29,
+   "iKo": 0,
+   "hoppetOver": 0,
+   "feil": []
+  },
+  {
    "id": "2026-12-15T12:10:25.592Z-automatisk",
    "tid": "2026-12-15T12:10:25.592Z",
    "plattform": "felles",
