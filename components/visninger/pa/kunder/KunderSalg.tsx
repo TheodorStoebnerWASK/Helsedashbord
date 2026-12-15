@@ -4,7 +4,7 @@
 // redaksjonell tittel, fase, vurdering og berørte selskaper (bekreftet, sannsynlig eller uavklart). Handlinger per
 // selskap (tildel, notat, vurder, avvis, overfør) ligger i saksprofilen og skriver til de eksisterende registrene.
 import { useEffect, useMemo, useState } from 'react';
-import { Seksjon, Segment, Stat, useUnderside } from '../../../felles';
+import { Seksjon, Segment, useUnderside } from '../../../felles';
 import { KATEGORINAVN, type Referansecase, type SakKorreksjon, type SelskapKategori } from '@/lib/radar/typer';
 import { MedRadar, SignalDetalj, gjorRadar, lastRadar, tilRadar, tilSak, navnPaa, type RKundeRad, type RSak, type RTilstand } from '../overvaking/radar/felles';
 import { MulighetRad, ProfilDetalj, RadarMuligheter } from '../overvaking/radar/Muligheter';
@@ -380,7 +380,7 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
       <Seksjon tittel="Originaldokumenter og kildeutdrag">
         <ul className="ks-kilder">{[...s.hendelser].reverse().map((h) => (
           <li key={h.id}>
-            <p className="ks-kilde-dok">{h.url ? <a href={h.url} target="_blank" rel="noreferrer"><b>{h.dok || h.tittel}</b></a> : <b>{h.dok || h.tittel}</b>}<span className="dempet liten-tekst"> · {h.type}{h.dato ? ` · ${dato(h.dato)}` : ''}</span></p>
+            <p className="ks-kilde-dok">{h.url ? <a href={h.url} target="_blank" rel="noreferrer"><b>{h.dok || h.tittel}</b></a> : <b>{h.dok || h.tittel}</b>}<span className="dempet liten-tekst"> · {h.type}{h.dato ? ` · ${dato(h.dato)}` : ''}</span>{h.fulltekstUrl && <> · <a className="liten-tekst" href={h.fulltekstUrl} target="_blank" rel="noreferrer">{h.fulltekstTittel || 'Høringsnotat'} (eInnsyn)</a></>}</p>
             {h.utdrag.length > 0 && (
               <details className="ks-detaljer"><summary>Kildeutdrag ({h.utdrag.length + h.flere})</summary>
                 {h.utdrag.map((u) => <blockquote key={u.id} className="ks-utdrag">{u.tekst}{kilde(u) && <cite>{kilde(u)}</cite>}</blockquote>)}
@@ -433,12 +433,7 @@ function Sammendrag({ r }: { r: RTilstand }) {
   const salg = ta(m.salg, 5), nye = ta(m.nye, 5), frister = m.frister.filter((s) => !brukt.has(s.id)).slice(0, 5);
   return (
     <div className="ks">
-      <div className="stats kompakt">
-        <Stat tall={m.salg.length} etikett="saker med salgsmuligheter" onClick={() => tilRadar('ovmuligheter')} />
-        <Stat tall={m.nye.length} etikett="prioriterte saker med ny utvikling" hint="siste 14 dager" onClick={() => tilRadar('ovsignaler')} />
-        {r.meg && <Stat tall={m.kunder.length} etikett="kunder med oppdateringer" hint="siste 14 dager" onClick={() => tilRadar('ovkunder')} />}
-        <Stat tall={m.frister.filter((s) => s.frist!.dager! <= 30).length} etikett="frister neste 30 dager" />
-      </div>
+      <Begreper n={{ signaler: m.nye.length, salg: m.salg.length, kunder: r.meg ? m.kunder.length : null, frister: m.frister.filter((s) => s.frist!.dager! <= 30).length }} />
       <Seksjon tittel="Aktuelle salgsmuligheter" hoyre={<a className="lenkeknapp" href="#kunder/ovmuligheter">Alle</a>}>
         {salg.length ? <ul className="ks-saker">{salg.map((s) => <SakKort key={s.id} s={s} side="ovsammendrag" bareSalg r={r} />)}</ul> : <p className="tomt">Ingen åpne salgsmuligheter.</p>}
       </Seksjon>
@@ -467,6 +462,27 @@ function Sammendrag({ r }: { r: RTilstand }) {
       </Seksjon>
       <p className="ks-diskret"><button className="lenkeknapp" onClick={() => tilRadar('ovrapporter')}>Lag ukesrapport</button> · <button className="lenkeknapp" onClick={() => tilRadar('ovvarsling')}>Varsling</button></p>
     </div>
+  );
+}
+
+/** Kort forklaring av begrepene i Kunder og salg, med lenke til fanen og hvor mange som er aktuelle nå */
+function Begreper({ n }: { n: { signaler: number; salg: number; kunder: number | null; frister: number } }) {
+  const B = [
+    { t: 'Politisk signal', fane: 'ovsignaler', tall: n.signaler, enhet: 'nye siste 14 dager', tekst: 'En sak fra Stortinget, regjeringen, høringer eller offentlige dokumenter som kan endre rammene for en bransje: forslag, høringer, meldinger, budsjett og vedtak.' },
+    { t: 'Salgsmulighet', fane: 'ovmuligheter', tall: n.salg, enhet: 'åpne nå', tekst: 'Et signal der kilden viser at bestemte selskaper berøres, og der det er tid til å påvirke. Kan tildeles en rådgiver og følges opp.' },
+    { t: 'Kundeoppfølging', fane: 'ovkunder', tall: n.kunder, enhet: 'kunder med nye saker', tekst: 'Saker som berører eksisterende kunder, slik at ansvarlig rådgiver kan varsle kunden tidlig.' },
+    { t: 'Pitchliste', fane: 'pselskaper', tall: null, enhet: '', tekst: 'Selskapsregisteret med status, ansvarlig, kontaktperson, fase, siste kontakt og neste møte. Her styres salgsarbeidet.' },
+  ];
+  return (
+    <section className="ks-begreper" aria-label="Begreper i Kunder og salg">
+      {B.map((b) => (
+        <a key={b.t} className="ks-begrep" href={`#kunder/${b.fane}`}>
+          <span className="ks-begrep-hode"><b>{b.t}</b>{b.tall != null && <span className="ks-begrep-tall">{b.tall} <span className="dempet">{b.enhet}</span></span>}</span>
+          <span className="ks-begrep-tekst">{b.tekst}</span>
+        </a>
+      ))}
+      <p className="ks-begrep-fase liten-tekst dempet"><b>Fase:</b> <i>Tidlig signal</i> betyr at saken er under utredning eller på høring, <i>Til behandling</i> at et forslag er lagt fram for Stortinget, og <i>Vedtatt</i> at endringen er besluttet. <b>Kobling til selskaper:</b> <i>Direkte berørt</i> betyr at kilden treffer selskapets egne produkter, konsesjoner eller ordninger, eller at en rådgiver eller KI-analysen har vurdert det som berørt. <i>Mulig berørt</i> betyr at selskapet eller et smalt bransjebegrep er nevnt i kilden, og <i>Bransjetreff</i> er bare treff på bransje eller næringskode og gir aldri salgsmulighet. {n.frister > 0 && <>{n.frister} relevante frister de neste 30 dagene.</>}</p>
+    </section>
   );
 }
 

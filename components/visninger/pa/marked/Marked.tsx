@@ -2,11 +2,15 @@
 // WA Public Affairs › Marked: markedsoversikt per hovedsektor, selskapsregister, sammenligning og selskapsprofil.
 // Bygger på selskapsuniverset fra Brønnøysundregistrene. Registeret er et markedsregister og ikke en salgsliste:
 // ingen selskaper blir prospekter fordi de står her. Kunderelasjon hentes fra de eksisterende CRM-ene (org.nr.).
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Seksjon, Segment, Stat, useUnderside } from '../../../felles';
 import { Graf } from '../../../Graf';
 import { Logo } from '../../Marked';
-import { KundeFelt, MoteDager, Notater, useKunder } from '../../kunder';
+import { KundeFelt, MoteDager, Notater, useKunder, STATUS_NAVN, STATUS_FARGE } from '../../kunder';
+import { KontaktListe } from '../../KundeKontakter';
+import { AnsvarligVelger } from '../../ks/Salgsoppfolging';
+import { nesteMote, sisteKontakt, faseNavn, FASE_FARGE } from '../../ks/felles';
+import { datoKort } from '@/lib/analyse';
 import { PaLogo, SakKort } from '../kunder/KunderSalg';
 import { dato } from '../overvaking/felles';
 import { tilRadar, useRadar, MULIGHETNAVN, KategoriMerke as KatMerke } from '../overvaking/radar/felles';
@@ -445,30 +449,48 @@ export function PaTeamOversikt() {
   );
 }
 
-/** Kompakt tabell: logo og navn, sektor, omsetning og vekst, ansatte, politiske signaler, kunderelasjon og ansvarlig */
+/** Pitchlisten som i WA Helse: status, ansvarlig og kontaktperson kan settes rett i tabellen, med fase, siste kontakt og neste møte
+ *  fra Kunder og salg. Politiske signaler og omsetning er det som skiller PA-listen. */
 function Pitchtabell({ rader, valgt, velg, folg }: { rader: Rad[]; valgt?: Set<string>; velg?: (orgnr: string) => void; folg?: ReturnType<typeof useFolgSelskap> }) {
+  const { data: kd, lagre } = useKunder();
+  const [apen, setApen] = useState<string | null>(null);
+  const idag = new Date().toISOString().slice(0, 10);
+  const kan = !!kd?.aktivert;
+  const kol = 9 + (velg ? 1 : 0);
   return (
     <div className="pitch-rull">
-      <table className="tabell pa-pitch-tabell">
-        <thead><tr><th>Selskap</th><th>Sektor</th><th className="tall-k">Omsetning</th><th className="tall-k">Ansatte</th><th className="tall-k">Signaler</th><th>Kunderelasjon</th><th>Ansvarlig</th><th aria-label="Valg" /></tr></thead>
+      <table className="tabell bred register pa-pitch-tabell">
+        <thead><tr><th>Selskap</th><th>Sektor</th><th>Status</th><th>Ansvarlig</th><th>Kontaktperson</th><th>Fase</th><th>Siste kontakt</th><th>Neste møte</th><th className="tall-k" title="Politiske signaler koblet til selskapet">Signaler</th>{velg && <th aria-label="Valg" />}</tr></thead>
         <tbody>
           {rader.map((r) => {
             const under = r.under.map((u) => UNDERNAVN[u] || '').filter(Boolean)[0];
-            const ansv = [...new Set((r.kunde || []).map((k) => k.ansvarlig).filter(Boolean))].join(', ');
+            const ki = kd?.kunder[r.orgnr];
+            const ansv = ki?.ansvarlig ?? (r.kunde || []).find((k) => k.sektor === 'WA Public Affairs')?.ansvarlig ?? '';
+            const kontakter = ki?.kontakter || [];
+            const sist = sisteKontakt(ki, idag), neste = nesteMote(ki, idag);
+            const erApen = apen === r.orgnr;
             return (
-              <tr key={r.orgnr} onClick={() => tilProfil(r.orgnr)}>
+              <Fragment key={r.orgnr}>
+              <tr className={`klikkbar${erApen ? ' apen' : ''}`} onClick={() => tilProfil(r.orgnr)}>
                 <td><span className="pa-pitch-navn"><PaLogo navn={r.navn} logo={r.logo} str={24} /><a href={profilLenkePa(r.orgnr)} onClick={(e) => e.stopPropagation()}><b>{r.navn}</b></a>{r.medlemmer ? <span className="dempet liten-tekst"> konsern</span> : null}</span></td>
-                <td className="liten-tekst">{under || <span className="dempet">–</span>}</td>
-                <td className="tall-k">{kr(r.omsetning)}{r.vekst != null && <em className={r.vekst >= 0 ? 'opp' : 'ned'}> {pst(r.vekst).replace(/,\d/, '')}</em>}</td>
-                <td className="tall-k">{tall(r.ansatte)}</td>
-                <td className="tall-k">{r.signaler ? <b>{r.signaler}</b> : <span className="dempet">–</span>}</td>
-                <td><Relasjon r={r} /></td>
-                <td className="liten-tekst">{ansv}</td>
-                <td onClick={(e) => e.stopPropagation()}>{velg && folg && valgt && <span className="pa-pitch-valg">
+                <td className="liten-tekst">{under || <span className="dempet">Ukjent</span>}{r.omsetning != null && <span className="dempet pa-pitch-oms">{kr(r.omsetning)} kr{r.vekst != null && <em className={r.vekst >= 0 ? 'opp' : 'ned'}> {pst(r.vekst).replace(/,\d/, '')}</em>}</span>}</td>
+                <td>{ki?.status ? <span className="status-merke" style={{ ['--sf' as string]: STATUS_FARGE[ki.status] }}>{STATUS_NAVN[ki.status]}</span> : r.relasjon !== 'ingen' ? <Relasjon r={r} /> : <span className="dempet">Øvrig</span>}</td>
+                <td onClick={(e) => e.stopPropagation()}>{kan ? <AnsvarligVelger verdi={ansv || undefined} sett={(v) => lagre(r.orgnr, { felt: { ansvarlig: v } })} /> : <span className="liten-tekst">{ansv}</span>}</td>
+                <td onClick={(e) => e.stopPropagation()} className="kontakt-celle">
+                  {kontakter.length > 0 && <span>{kontakter[0].navn}{kontakter.length > 1 && <span className="dempet"> +{kontakter.length - 1}</span>}</span>}
+                  {kan && <button className="lenkeknapp liten" aria-expanded={erApen} onClick={() => setApen(erApen ? null : r.orgnr)}>{erApen ? 'Lukk' : kontakter.length ? 'Endre' : '+ Kontakt'}</button>}
+                </td>
+                <td>{ki?.fase && <span style={{ color: FASE_FARGE[ki.fase] }}>{faseNavn(ki.fase)}</span>}</td>
+                <td className="nowrap">{sist ? datoKort(sist) : ''}</td>
+                <td className="nowrap">{neste ? datoKort(neste) : ''}</td>
+                <td className="tall-k">{r.signaler ? <b>{r.signaler}</b> : <span className="dempet">0</span>}</td>
+                {velg && <td onClick={(e) => e.stopPropagation()}>{folg && valgt && <span className="pa-pitch-valg">
                   <label className="liten-tekst" title="Sammenlign (inntil 6)"><input type="checkbox" checked={valgt.has(r.orgnr)} onChange={() => velg(r.orgnr)} aria-label={`Sammenlign ${r.navn}`} /></label>
                   {folg.fulgt.has(r.navn.toLowerCase()) ? <span className="dempet liten-tekst">Følger</span> : <button className="lenkeknapp liten-tekst" onClick={() => folg.sett(r)} title="Opprett et personlig overvåkingssøk på selskapsnavnet">Følg</button>}
-                </span>}</td>
+                </span>}</td>}
               </tr>
+              {erApen && <tr className="kontakt-utvidet"><td colSpan={kol}><KontaktListe s={{ nokkel: r.orgnr, navn: r.navn, orgnr: r.orgnr } as unknown as Selskap} kompakt /></td></tr>}
+              </Fragment>
             );
           })}
         </tbody>

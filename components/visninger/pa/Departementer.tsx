@@ -120,7 +120,6 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data.elementer, titler.join()]);
   const saker = useMemo(() => data.elementer.filter((e) => (e.type === 'sak' || e.type === 'horing') && dep.kat.includes(e.kategori)), [data.elementer, dep]);
-  const aapne = saker.filter((e) => e.type === 'sak' && (e.status === 'Til behandling' || e.status === 'Varslet'));
   const { liste: nyheter } = useNyheter();
   const omtale = useMemo(() => {
     const ord = [navn, dep.kort.length > 2 ? dep.kort : '', ...ledelse.map((p) => p.navn)].filter((x) => x && x !== navn.split(' ')[0]);
@@ -153,13 +152,6 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
 
       {fane === 'oversikt' && (
         <>
-          <div className="stats kompakt">
-            {b && <Stat tall={mrd(b.utgifter)} etikett={`utgifter i ${budsjett!.navn.replace(/ \(.*\)/, '')}`} onClick={() => setFane('budsjett')} />}
-            <Stat tall={aktuelle.length} etikett="vesentlige saker siste 3 mnd." onClick={() => setFane('prosesser')} />
-            <Stat tall={apneHor.length} etikett="åpne høringer" hint="Med kjent frist" onClick={() => setFane('horinger')} />
-            <Stat tall={aapne.length} etikett="saker på området til behandling på Stortinget" onClick={() => setFane('prosesser')} />
-            <Stat tall={sporsmal.length} etikett="spørsmål til statsråden" hint={`${sporsmal.filter((e) => e.type === 'skriftlig' && !e.besvartDato).length} venter på svar`} onClick={() => setFane('ledelse')} />
-          </div>
           <Seksjon tittel="Aktuelle saker" hoyre={<span className="dempet liten-tekst">Vesentlige forslag og dokumenter siste 3 måneder</span>}>
             <PubListe grupper={aktuelle} side={6} visDep={false} tom={dep.rss ? 'Ingen vesentlige forslag eller dokumenter de siste tre månedene.' : 'Departementet har ikke egen strøm på regjeringen.no.'} />
           </Seksjon>

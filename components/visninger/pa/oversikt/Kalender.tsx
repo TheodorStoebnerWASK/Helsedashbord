@@ -3,7 +3,7 @@
 // møter, innspill og påvirkningsarbeid. Bekreftede datoer (Stortinget, regjeringen.no) holdes adskilt fra omtrentlige
 // milepæler i budsjettprosessen.
 import { useEffect, useMemo, useState } from 'react';
-import { useData, Stat, Segment } from '../../../felles';
+import { useData, Segment } from '../../../felles';
 import type { Data } from '@/lib/types';
 import { depAvRss } from '../regjering/felles';
 import { fristFor, kortTittel, usePaStart, dagerTil } from './felles';
@@ -180,8 +180,6 @@ export function PaKalender() {
 
   const alle = useMemo(() => kalenderPa(data), [data]);
   const nå = Date.now();
-  const kommende = alle.filter((h) => new Date(h.dato).getTime() >= nå - 864e5 / 2);
-  const innen = (d: number) => kommende.filter((h) => !h.omtrentlig && new Date(h.dato).getTime() <= nå + d * 864e5);
   const utvalg = alle.filter((h) => (!type || h.type === type) && (!komite || h.komite === komite) && (!kat || h.kategori === kat) && (!kunFulgte || (!!h.ref && fulgte.has(h.ref))))
     .filter((h) => visning === 'maned' || new Date(h.dato).getTime() >= (passerte ? nå - 30 * 864e5 : nå - 864e5 / 2))
     .filter((h) => visning === 'maned' || new Date(h.dato).getTime() <= nå + 365 * 864e5)
@@ -194,12 +192,6 @@ export function PaKalender() {
 
   return (
     <div className="pa-kalender">
-      <div className="stats kompakt">
-        <Stat tall={innen(7).length} etikett="hendelser neste 7 dager" onClick={() => { setType(''); setVisning('liste'); }} />
-        <Stat tall={innen(30).length} etikett="hendelser neste 30 dager" onClick={() => { setType(''); setVisning('liste'); }} />
-        <Stat tall={kommende.filter((h) => h.type === 'frist').length} etikett="åpne innspillsfrister" hint="Stortinget og departementene" onClick={() => setType('frist')} />
-        <Stat tall={kommende.filter((h) => h.type === 'innstilling').length} etikett="kommende innstillingsfrister" onClick={() => setType('innstilling')} />
-      </div>
       <div className="lokale-filtre pa-kal-filtre">
         <Segment etikett="Type" verdi={type} sett={setType} valg={[{ id: '', navn: 'Alle' }, ...(Object.keys(KAL_NAVN) as KalType[]).map((t) => ({ id: t, navn: KAL_NAVN[t] }))]} />
         <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'liste', navn: 'Liste' }, { id: 'maned', navn: 'Måned' }]} />

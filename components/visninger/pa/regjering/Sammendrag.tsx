@@ -2,10 +2,11 @@
 // Regjeringen › Sammendrag: politiske prioriteringer, regulatoriske endringer og kommende beslutninger.
 // Nøkkeltall åpner riktig underfane med filter. Status og faser bygger bare på dokumenterte steg i kildene.
 import { useMemo } from 'react';
-import { useData, Stat } from '../../../felles';
+import { useData } from '../../../felles';
 import { FilterRad, useRegFilter, usePubliseringer, vesentlig, grupper, sokTreff, depTreff, depAvRss, datoKort, Laster, Kilde, dokNr, forsteSetning, forhandsvelg, type Pub } from './felles';
 import { useHoringer, dagerTil } from './Horinger';
-import { useProsess, prosessStatus, faserFor, MiniTidslinje, useUtvalg } from './Utredninger';
+import { useProsess, prosessStatus, faserFor, MiniTidslinje } from './Utredninger';
+import { slug } from './Ledelse';
 import { paGaTil } from '../oversikt/felles';
 
 const siden = (n: number) => new Date(Date.now() - n * 864e5).toISOString();
@@ -25,18 +26,16 @@ export function RegSammendrag() {
   const { liste, laster, feil } = usePubliseringer();
   const { horinger } = useHoringer();
   const prosess = useProsess();
-  const utvalg = useUtvalg();
   const treff = (p: Pub) => depTreff(f, p.dep) && (!f.omrade || p.kategori === f.omrade) && sokTreff(`${p.tittel} ${p.beskrivelse || ''}`, f.sok);
   const utvalgt = useMemo(() => liste.filter(treff), [liste, f]); // eslint-disable-line react-hooks/exhaustive-deps
   const etter = (n: number) => utvalgt.filter((p) => p.dato >= siden(n));
 
-  // ---------- Nøkkeltall ----------
-  const ves30 = useMemo(() => grupper(etter(30)).filter((g) => vesentlig(g.hoved) || g.andre.some((x) => vesentlig(x))), [utvalgt]); // eslint-disable-line react-hooks/exhaustive-deps
-  const regelverk90 = useMemo(() => grupper(etter(90).filter((p) => LOVFORSLAG(p) || FORSKRIFTSFORSLAG(p) || LOVHORING(p))), [utvalgt]); // eslint-disable-line react-hooks/exhaustive-deps
+  // ---------- Regjeringen og høringer ----------
+  const statsrader = useMemo(() => [...(data.hod?.personer || [])].filter((p) => p.statsraad || /^statsminister$/i.test(p.rolle)).sort((a, b) => Number(/^statsminister$/i.test(b.rolle)) - Number(/^statsminister$/i.test(a.rolle)) || (a.sortering ?? 99) - (b.sortering ?? 99)), [data.hod]);
+  const sekretarer = (data.hod?.personer || []).filter((p) => /statssekret/i.test(p.rolle)).length;
   const hor = useMemo(() => horinger.filter((h) => treff(h.p)), [horinger, f]); // eslint-disable-line react-hooks/exhaustive-deps
   const apne = hor.filter((h) => h.status === 'apen').sort((a, b) => a.frist!.localeCompare(b.frist!));
   const utenFrist = hor.filter((h) => h.status === 'ukjent' && h.p.dato >= siden(91)).length;
-  const pagaende = utvalg.filter((u) => u.status === 'pagar' && (u.oppnevnt?.dato || '') >= siden(3 * 365) && depTreff(f, u.dep) && sokTreff(u.navn, f.sok));
 
   // ---------- Siste politiske utvikling: 6 vesentlige saker, regelverk først innenfor siste 14 dager ----------
   const siste = useMemo(() => grupper(etter(45))
@@ -91,12 +90,29 @@ export function RegSammendrag() {
       <Laster laster={laster} feil={feil} tekst="Henter regjeringens publiseringer …" />
       {!laster && (
         <div className="pa-forside">
-          <div className="stats kompakt">
-            <Stat tall={ves30.length} etikett="vesentlige saker" hint="siste 30 dager" onClick={() => til('rpubliseringer', { status: 'v', periode: '30d', dep: f.dep, omrade: f.omrade, sok: f.sok })} />
-            <Stat tall={regelverk90.length} etikett="lov- og forskriftsforslag" hint="siste 90 dager" onClick={() => til('rpubliseringer', { status: 'v', periode: '90d', dep: f.dep, omrade: f.omrade, sok: f.sok || 'lov' })} />
-            <Stat tall={apne.length} etikett="åpne høringer med kjent frist" hint={utenFrist ? `${utenFrist} til uten oppgitt frist` : undefined} onClick={() => { forhandsvelg('rhoringer', { dep: f.dep, omrade: f.omrade, sok: f.sok }); paGaTil('regjering/rhoringer', { vis: 'apne' }); }} />
-            <Stat tall={pagaende.length} etikett="pågående utvalg" hint="oppnevnt siste 3 år" onClick={() => { forhandsvelg('rutredninger', { dep: f.dep, sok: f.sok }); paGaTil('regjering/rutredninger', { del: 'utvalg' }); }} />
-          </div>
+          <section className="reg-hero">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="reg-hero-bilde" src="/ledelse/regjeringen-store.jpg" alt="Regjeringen Støre samlet" width={1120} height={738} />
+            <div className="reg-hero-tekst">
+              <span className="eyebrow">Regjeringen Støre · Arbeiderpartiet</span>
+              <h2 className="reg-hero-tittel">{statsrader.length} statsråder, {sekretarer} statssekretærer</h2>
+              <p className="reg-hero-ingress">Ettpartiregjering fra Arbeiderpartiet med statsminister Jonas Gahr Støre. Regjeringen er avhengig av støtte fra andre partier for å få flertall på Stortinget.</p>
+              <div className="reg-hero-ansikter">
+                {statsrader.map((p) => (
+                  <a key={p.id || p.navn} href={`#regjering/rledelse/${slug(p.navn)}`} title={`${p.navn}, ${p.rolle}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {p.bilde ? <img src={`/ledelse/${p.bilde}`} alt={p.navn} width={40} height={40} loading="lazy" /> : <span>{p.navn.split(' ').map((x) => x[0]).slice(0, 2).join('')}</span>}
+                  </a>
+                ))}
+              </div>
+              <p className="reg-hero-lenker">
+                <a className="lenkeknapp" href="#regjering/rledelse">Politisk ledelse</a>
+                <a className="lenkeknapp" href="#regjering/etater">Departementene</a>
+                <button className="lenkeknapp" onClick={() => { forhandsvelg('rhoringer', { dep: f.dep, omrade: f.omrade, sok: f.sok }); paGaTil('regjering/rhoringer', { vis: 'apne' }); }}>{apne.length === 1 ? "1 åpen høring" : `${apne.length} åpne høringer`}</button>
+                <button className="lenkeknapp" onClick={() => til('rpubliseringer', { status: 'v', periode: '30d', dep: f.dep, omrade: f.omrade, sok: f.sok })}>Vesentlige saker siste 30 dager</button>
+              </p>
+            </div>
+          </section>
 
           <div className="pa-to-kolonner">
             <section className="pa-kort">

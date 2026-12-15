@@ -2730,3 +2730,87 @@ body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); 
 .sammensetning-tekst { text-align: center; }
 .maling-kilde { margin-top: var(--space-2); }
 .pa-salg-rad .ks-logoer { margin-top: 6px; }
+
+/* Regjeringen › Sammendrag: hero med regjeringsbildet og statsrådene */
+.reg-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; background: var(--surface-card); border: 1px solid var(--border-hairline); margin-bottom: var(--space-5); overflow: hidden; }
+.reg-hero-bilde { width: 100%; height: 100%; max-height: 360px; object-fit: cover; display: block; }
+.reg-hero-tekst { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.reg-hero-tittel { font-family: var(--font-serif, Georgia, serif); font-weight: 400; font-size: 1.65rem; line-height: 1.2; margin: 0; }
+.reg-hero-ingress { margin: 0; color: var(--text-secondary, #555); line-height: 1.5; }
+.reg-hero-ansikter { display: flex; flex-wrap: wrap; gap: 6px; }
+.reg-hero-ansikter a { display: block; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--surface-muted, #eee); border: 2px solid var(--surface-card); box-shadow: 0 0 0 1px var(--border-hairline); transition: transform .15s; }
+.reg-hero-ansikter a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px #E4202C; }
+.reg-hero-ansikter img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.reg-hero-ansikter span { display: grid; place-items: center; height: 100%; font-size: 12px; }
+.reg-hero-lenker { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: auto 0 0; padding-top: var(--space-3); border-top: 1px solid var(--border-hairline); }
+@media (max-width: 800px) { .reg-hero { grid-template-columns: 1fr; } .reg-hero-bilde { max-height: 220px; } .reg-hero-tekst { padding: var(--space-4); } }
+.pa-pitch-oms { display: block; font-size: 12px; }
+.pa-pitch-tabell .kontakt-celle { white-space: nowrap; }
+.pa-pitch-tabell .kontakt-celle .lenkeknapp { margin-left: 6px; }
+/* Kunder og salg › Sammendrag: forklaring av begrepene */
+.ks-begreper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-5); }
+.ks-begrep { display: flex; flex-direction: column; gap: 6px; padding: var(--space-3) var(--space-4); background: var(--surface-card); border: 1px solid var(--border-hairline); border-top: 3px solid var(--wa-red, #E4202C); color: inherit; text-decoration: none; transition: box-shadow .15s; }
+.ks-begrep:hover { box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+.ks-begrep-hode { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ks-begrep-tall { font-size: 13px; white-space: nowrap; }
+.ks-begrep-tekst { font-size: 13.5px; line-height: 1.45; color: var(--text-secondary, #555); }
+.ks-begrep-fase { grid-column: 1 / -1; margin: 0; line-height: 1.5; }
+@media (max-width: 900px) { .ks-begreper { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ks-begreper { grid-template-columns: 1fr; } }
+
+/* Økonomi › Sammendrag */
+.osam { display: flex; flex-direction: column; gap: var(--space-5); }
+.osam .seksjon { margin-bottom: 0; }
+.osam-topp { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-2); }
+.osam-status { font: var(--weight-light, 300) 22px/1.4 var(--font-serif); margin: 6px 0 0; max-width: 62rem; }
+.osam-nokkel-rad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border-hairline); border: 1px solid var(--border-hairline); }
+.osam-nokkel { display: flex; flex-direction: column; gap: 4px; background: var(--surface-card); padding: var(--space-4); color: inherit; text-decoration: none; min-width: 0; transition: background .15s; }
+.osam-nokkel:hover { background: var(--wa-neutral-100, #f6f5f2); }
+.osam-nokkel-tittel { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary, #666); }
+.osam-nokkel-tall { font: var(--weight-light, 300) 38px/1.1 var(--font-serif); color: var(--text-primary); }
+.osam-nokkel-endring { font-size: 13px; color: var(--text-secondary, #555); }
+.osam-nokkel-endring i { font-style: normal; font-size: 9px; color: #1F3A5F; vertical-align: 1px; }
+.osam-kurve { width: 100%; height: 44px; display: block; margin: 4px 0 2px; }
+.osam-nokkel-kilde { font-size: 11.5px; color: var(--text-tertiary, #8a877f); }
+.osam-to { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.osam-prognose { display: flex; flex-direction: column; }
+.osam-prog-rad { display: grid; grid-template-columns: minmax(140px, 1.6fr) repeat(4, minmax(42px, .6fr)) 84px; align-items: center; gap: 6px; padding: 9px 0; border-bottom: 1px solid var(--border-hairline); font-size: 14px; }
+.osam-prog-hode { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary, #666); padding-top: 0; }
+.osam-prog-hode em { font-style: normal; text-transform: none; letter-spacing: 0; color: var(--text-tertiary, #8a877f); }
+.osam-prog-hode span, .osam-prog-tall { text-align: right; font-variant-numeric: tabular-nums; }
+.osam-prog-tall.faktisk { color: var(--text-tertiary, #8a877f); }
+.osam-prog-kurve { display: flex; justify-content: flex-end; }
+.osam-prog-kurve .osam-kurve { width: 80px; height: 24px; margin: 0; }
+.osam-datoliste { list-style: none; margin: 0; padding: 0; }
+.osam-datoliste li { display: flex; gap: var(--space-3); align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); font-size: 14.5px; line-height: 1.4; }
+.osam-dato { flex: 0 0 44px; display: flex; flex-direction: column; align-items: center; border: 1px solid var(--border-hairline); background: var(--surface-card); font-size: 11px; text-transform: uppercase; color: var(--text-secondary, #666); padding: 3px 0; line-height: 1.1; }
+.osam-dato b { font: 400 20px/1.1 var(--font-serif); color: var(--text-primary); }
+.osam-budsjett-topp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-hairline); }
+.osam-budsjett-topp > div { display: flex; flex-direction: column; gap: 2px; }
+.osam-budsjett-tall { font: var(--weight-light, 300) 30px/1.15 var(--font-serif); }
+.osam-endring-tittel { font: 400 18px/1.3 var(--font-serif); margin: 0 0 var(--space-2); padding-left: 10px; border-left: 3px solid; }
+.osam-endring-tittel.opp { border-color: #2E9E6E; }
+.osam-endring-tittel.ned { border-color: #C8102E; }
+.osam-endringer ol { list-style: none; margin: 0; padding: 0; }
+.osam-endring { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 6px; column-gap: var(--space-3); row-gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); }
+.osam-endring:hover .osam-endring-navn { text-decoration: underline; }
+.osam-endring-navn { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.osam-endring-sum { font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.osam-endring-stolpe { grid-column: 1 / -1; background: var(--wa-neutral-100, #f1efea); height: 6px; }
+.osam-endring-stolpe i { display: block; height: 100%; }
+.osam-endringer:first-child .osam-endring-stolpe i { background: #2E9E6E; }
+.osam-endringer:last-child .osam-endring-stolpe i { background: #C8102E; }
+.osam-saker { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+.osam-saker li { display: flex; flex-direction: column; gap: 6px; background: var(--surface-card); border: 1px solid var(--border-hairline); padding: var(--space-3) var(--space-4); font-size: 14.5px; line-height: 1.4; }
+.osam-sak-meta { display: flex; justify-content: space-between; gap: 8px; }
+.osam-innganger { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.osam-innganger a { display: flex; flex-direction: column; gap: 4px; padding: var(--space-3) var(--space-4); border: 1px solid var(--border-hairline); border-top: 3px solid #1F3A5F; background: var(--surface-card); color: inherit; text-decoration: none; }
+.osam-innganger a:hover { box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+.osam-innganger span { font-size: 13px; color: var(--text-secondary, #555); }
+@media (max-width: 900px) {
+  .osam-nokkel-rad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .osam-to, .osam-budsjett-topp { grid-template-columns: 1fr; }
+  .osam-innganger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .osam-status { font-size: 18px; }
+}
+@media (max-width: 520px) { .osam-nokkel-rad, .osam-innganger { grid-template-columns: 1fr; } .osam-prog-rad { grid-template-columns: minmax(110px, 1.4fr) repeat(4, minmax(34px, .6fr)); } .osam-prog-kurve { display: none; } }

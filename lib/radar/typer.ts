@@ -50,6 +50,8 @@ export interface Saksgang {
 export interface DokInfo {
   kilde: string; dokType: string; tittel: string; dato?: string; url?: string; avsender?: string; avsenderType?: string;
   status: 'analysert' | 'feilet' | 'venter' | 'i kø'; grunn?: string; fulltekst?: boolean; sider?: number; avsnitt?: number;
+  /** Høringsnotat lest fra eInnsyn når regjeringen.no ikke kan hentes */
+  fulltekstUrl?: string; fulltekstTittel?: string;
   signaler?: number; kandidater?: number; versjonNr?: number; analysert?: string; ingress?: string; fjernet?: string[]; sistForsok?: string; forsok?: number;
   /** Selskaper fra de offentlige listene som nevnes i dokumentet */
   nevnte?: { orgnr: string; navn: string; side?: number; kapittel?: string; n?: number; utdrag: string }[];

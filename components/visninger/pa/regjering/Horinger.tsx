@@ -3,7 +3,7 @@
 // høringer uten oppgitt frist holdes adskilt og antas ikke å være åpne. Pressemeldinger om en høring kobles til høringen.
 import { useEffect, useMemo, useState } from 'react';
 import { usePaStart } from '../oversikt/felles';
-import { useData, Seksjon, Stat, Segment } from '../../../felles';
+import { useData, Seksjon, Segment } from '../../../felles';
 import { useInnspillPa } from '../stortinget/felles';
 import { FilterRad, useRegFilter, usePubliseringer, grupper, horingsfrist, iPeriode, sokTreff, depTreff, Laster, Kilde, CsvKnapp, lastNedCsv, depAvRss, datoKort, dokNr, forsteSetning, type Pub, type Gruppe } from './felles';
 import { FolgKnapp } from '../overvaking/felles';
@@ -55,7 +55,6 @@ export function RegHoringer() {
   const ukjenteNye = utvalg.filter((h) => h.status === 'ukjent' && h.p.dato >= tre).sort((a, b) => b.p.dato.localeCompare(a.p.dato));
   const nye = utvalg.filter((h) => h.p.dato >= tretti).sort((a, b) => b.p.dato.localeCompare(a.p.dato));
   const avsluttet = utvalg.filter((h) => (h.status === 'avsluttet' || (h.status === 'ukjent' && h.p.dato < tre)) && iPeriode(h.p.dato, f.periode)).sort((a, b) => (b.frist || b.p.dato).localeCompare(a.frist || a.p.dato));
-  const innen = (d: number) => apne.filter((h) => dagerTil(h.frist!) <= d).length;
   const oppfolging = (h: Horing) => {
     if (!h.lov) return [];
     const rx = new RegExp(`\\b${h.lov.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i');
@@ -70,12 +69,6 @@ export function RegHoringer() {
 
   return (
     <>
-      <div className="stats kompakt">
-        <Stat tall={apne.length} etikett="åpne høringer med kjent frist" hint={`I tillegg ${ukjenteNye.length} fra siste 3 måneder uten oppgitt frist`} onClick={() => setVis('apne')} />
-        <Stat tall={innen(7)} etikett="frister neste 7 dager" onClick={() => setVis('kalender')} />
-        <Stat tall={innen(30)} etikett="frister neste 30 dager" onClick={() => setVis('kalender')} />
-        <Stat tall={nye.length} etikett="høringer publisert siste 30 dager" onClick={() => setVis('nye')} />
-      </div>
       <div className="lokale-filtre">
         <Segment etikett="Vis" verdi={vis} sett={setVis} valg={[{ id: 'apne', navn: 'Åpne høringer' }, { id: 'nye', navn: 'Nylig publiserte' }, { id: 'avsluttet', navn: 'Avsluttede' }, { id: 'kalender', navn: 'Kalender' }]} />
       </div>

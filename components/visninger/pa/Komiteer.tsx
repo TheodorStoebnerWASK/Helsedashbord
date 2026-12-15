@@ -2,7 +2,7 @@
 // WA Public Affairs: alle Stortingets fagkomiteer. Oversikt med medlemmer, saker, høringer og spørsmål på komiteens
 // område (spørsmål har ingen komité, så de følger statsrådens område), og detaljer for én komité.
 import { useMemo, useState } from 'react';
-import { useData, ElementListe, PersonLenke, PartiMerke, Portrett, Stat, Segment, useUnderside } from '../../felles';
+import { useData, ElementListe, PersonLenke, PartiMerke, Portrett, Segment, useUnderside } from '../../felles';
 import { NyhetRad, useNyheter } from '../Nyheter';
 import { maneder, mndNavn, mndNokkel } from '@/lib/analyse';
 import { Graf } from '../../Graf';
@@ -207,13 +207,6 @@ function KomiteProfil({ k, komiteer, setValgt }: { k: Komite; komiteer: Komite[]
         {k.tema ? <>Politikkområde: <strong>{c.katNavn(k.tema)}</strong>{temaListe.length ? ` (${temaListe.slice(0, 6).join(', ')}${temaListe.length > 6 ? ' m.fl.' : ''})` : ''}. </> : null}
         <a href="https://www.stortinget.no/no/Representanter-og-komiteer/Komiteene/" target="_blank" rel="noreferrer">Ansvarsområdet på stortinget.no ↗</a>
       </p>
-      <div className="stats kompakt">
-        <Stat tall={k.medlemmer.length} etikett="medlemmer" onClick={() => til('komite-sammensetning')} />
-        <Stat tall={k.aapne.length} etikett="saker til behandling" onClick={() => visListe('aapne')} />
-        <Stat tall={innspill.length} etikett="åpne innspillsfrister" onClick={() => visListe('horinger')} />
-        <Stat tall={innstillinger.length} etikett="kommende innstillinger" hint="Med kjent frist" onClick={() => til('komite-aktuelt')} />
-        <Stat tall={behandlet.length} etikett="saker behandlet" hint="I valgt periode" onClick={() => visListe('behandlet')} />
-      </div>
 
       <div className="pa-to-kolonner like" id="komite-aktuelt">
         <section className="pa-kort">

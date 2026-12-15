@@ -1,8 +1,8 @@
 'use client';
 // Høringer i Stortingets komiteer: kalender, åpne innspillsfrister, kommende muntlige høringer, gjennomførte høringer
 // og høringsinnspill med søk på organisasjon. Regjeringens offentlige høringer ligger under Regjeringen.
-import { useMemo, useState } from 'react';
-import { useData, Seksjon, Stat, ElementListe, Segment } from '../../../felles';
+import { useMemo } from 'react';
+import { useData, Seksjon, ElementListe, Segment } from '../../../felles';
 import { Innspill } from '../../Innspill';
 import { datoTid } from '@/lib/analyse';
 import type { Element } from '@/lib/types';
@@ -31,12 +31,6 @@ export function Horinger() {
         <label className="velger"><span className="eyebrow">Komité</span>
           <select value={komite} onChange={(e) => setKomite(e.target.value)}><option value="">Alle komiteer</option>{Object.entries(data.komiteNavn).filter(([k]) => !SPESIELLE.has(k)).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
         </label>
-      </div>
-      <div className="stats kompakt">
-        <Stat tall={frister.length} etikett="åpne innspillsfrister" />
-        <Stat tall={muntlige.length} etikett="kommende muntlige høringer" />
-        <Stat tall={gjennomfort.length} etikett="gjennomførte høringer" hint="i valgt periode" />
-        <Stat tall={harInnspill ? Object.values(inn!).reduce((a, h) => a + h.innspill.length, 0).toLocaleString('nb-NO') : feil ? 'Feil' : inn ? '–' : '…'} etikett="skriftlige innspill hentet" />
       </div>
       {vis === 'kalender' && <>
         <div className="rutenett-2">

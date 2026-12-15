@@ -2,7 +2,7 @@
 // Utredninger og strategier: hvilke prosesser som pågår og hvordan de utvikler seg. Status og oppfølging bygger bare på
 // dokumenterte koblinger (dokumentnummer i senere dokumenter eller Stortingets saker), aldri på antakelser.
 import { useEffect, useMemo, useState } from 'react';
-import { useData, Segment, Stat } from '../../../felles';
+import { useData, Segment } from '../../../felles';
 import type { Element } from '@/lib/types';
 import { FilterRad, useRegFilter, usePubliseringer, grupper, dokNr, iPeriode, sokTreff, depTreff, Laster, Kilde, CsvKnapp, lastNedCsv, depAvRss, datoKort, forsteSetning, ord, likhet, horingsfrist, type Pub } from './felles';
 import { usePaStart } from '../oversikt/felles';
@@ -158,23 +158,9 @@ export function Utredninger() {
   const antall = (d: typeof DELER[number]) => (d.id === 'utvalg' ? utvalg.length : liste.filter((p) => d.test(p) && iPeriode(p.dato, f.periode) && depTreff(f, p.dep)).length);
   const aar = useMemo(() => [...new Set(liste.map((p) => p.dato.slice(0, 4)))].sort().reverse(), [liste]);
   const [antallVist, setAntallVist] = useState(25);
-  // Nøkkeltall
-  const ar = new Date(Date.now() - 365 * 864e5).toISOString();
-  const tall = useMemo(() => {
-    const nouer = liste.filter((p) => p.type === 'NOU' && p.dato >= ar);
-    const nouTre = grupper(liste.filter((p) => p.type === 'NOU' && p.dato >= new Date(Date.now() - 3 * 365 * 864e5).toISOString()));
-    const fulgt = nouTre.filter((g) => prosessStatus(g.hoved, prosess(g.hoved)).klasse !== 'ingen' && prosessStatus(g.hoved, prosess(g.hoved)).klasse !== 'levert').length;
-    return { pagar: utvalg.filter((u) => u.status === 'pagar'), levert12: utvalg.filter((u) => u.status === 'levert' && (u.levert || u.nou)!.dato >= ar).length, nouer: grupper(nouer).length, fulgt, nouTre: nouTre.length };
-  }, [liste, utvalg, prosess, ar]);
 
   return (
     <>
-      <div className="stats kompakt">
-        <Stat tall={tall.pagar.length} etikett="utvalg uten dokumentert leveranse" hint="Oppnevnt ifølge regjeringens nyheter" onClick={() => setDel('utvalg')} />
-        <Stat tall={tall.levert12} etikett="utvalg som har levert siste 12 mnd." onClick={() => setDel('utvalg')} />
-        <Stat tall={tall.nouer} etikett="nye NOU-er siste 12 mnd." onClick={() => { setDel('nou'); sett({ periode: '1y' }); }} />
-        <Stat tall={`${tall.fulgt} av ${tall.nouTre}`} etikett="NOU-er siste 3 år med dokumentert oppfølging" hint="Høring, proposisjon, melding eller Stortinget" onClick={() => { setDel('nou'); sett({ periode: '5y' }); }} />
-      </div>
       <div className="lokale-filtre"><Segment etikett="Vis" verdi={del} sett={(v) => { setDel(v); setAntallVist(25); }} valg={DELER.map((d) => ({ id: d.id, navn: `${d.navn} (${antall(d)})` }))} /></div>
       <FilterRad fl={fl} felt={flere ? ['sok', 'dep', 'omrade', 'periode'] : ['sok', 'dep']} aar={aar} sokTekst="Tema, tittel eller nummer (for eksempel «NOU 2025: 3»)" ekstra={<>
         {flere && del !== 'utvalg' && <label className="velger"><span className="eyebrow">Status</span>

@@ -63,7 +63,7 @@ const KILDER = [
   { id: 'stortinget', navn: 'Stortinget: innstillinger med komitémerknader og tilråding', frekvens: 'To ganger daglig', fulltekst: 'Ja (XML)', hent: () => innstillinger({ sesjoner: CFG.sesjoner, logg }) },
   { id: 'svar', navn: 'Stortinget: skriftlige spørsmål og statsrådenes svar', frekvens: 'To ganger daglig', fulltekst: 'Ja (svarteksten)', hent: async () => skriftligeSvar(dash.elementer) },
   { id: 'dok8', navn: 'Stortinget: representantforslag (Dokument 8)', frekvens: 'To ganger daglig', fulltekst: 'Ja (nettsiden)', hent: async () => representantforslag(dash.elementer) },
-  { id: 'horing', navn: 'Regjeringen: høringer (RSS)', frekvens: 'To ganger daglig', fulltekst: 'Nei, bare tittel og ingress. regjeringen.no stenger for automatisk henting av høringsnotatene', hent: async () => horinger(arkiv, depNavn) },
+  { id: 'horing', navn: 'Regjeringen: høringer (RSS, høringsnotat fra eInnsyn)', frekvens: 'To ganger daglig', fulltekst: 'Delvis: høringsnotatet hentes fra eInnsyn der en høringsinstans har publisert det (nytt forsøk hver uke). regjeringen.no stenger for automatisk henting', hent: async () => horinger(arkiv, depNavn, { dokumenter, logg }) },
   { id: 'einnsyn', navn: 'eInnsyn: departementenes journalposter (tidlige signaler)', frekvens: 'To ganger daglig', fulltekst: 'Nei, bare offentlig tittel', hent: () => einnsyn({ sokeord: CFG.einnsynSokeord, dager: CFG.einnsynDager, enheter, logg }) },
 ];
 const kandidater = [];
@@ -86,7 +86,7 @@ kilder.brreg ||= {};
 Object.assign(kilder.brreg, { id: 'brreg', navn: 'Enhetsregisteret (data.brreg.no)', frekvens: 'Ved oppslag i selskapsprofilen', fulltekst: 'Ikke aktuelt (registerdata)', merknad: 'Næringskode, formål og organisasjonsform til selskapsprofilene.' });
 kilder.ikkeTilgjengelig = {
   id: 'ikkeTilgjengelig', navn: 'Kartlagt, men ikke tilgjengelig for automatisk henting',
-  merknad: 'regjeringen.no (høringsnotater, høringssvar, dokumentsider) svarer 403 på automatiske forespørsler og hentes ikke. Proposisjoner, meldinger og NOU-er fås i stedet fra KUDOS. Direktoratenes egne nettsider har ikke felles åpent API; deres rapporter og veiledere kommer via KUDOS der de er registrert. EU/EØS-regulering (EUR-Lex) er ikke koblet på ennå. data.norge.no er en katalog over datasett, ikke en dokumentkilde.',
+  merknad: 'regjeringen.no (høringsnotater, høringssvar, dokumentsider) svarer 403 på automatiske forespørsler og hentes ikke. Høringsnotatene hentes i stedet fra eInnsyn der en høringsinstans har publisert høringsbrevet med vedlegg. Proposisjoner, meldinger og NOU-er fås i stedet fra KUDOS. Direktoratenes egne nettsider har ikke felles åpent API; deres rapporter og veiledere kommer via KUDOS der de er registrert. EU/EØS-regulering (EUR-Lex) er ikke koblet på ennå. data.norge.no er en katalog over datasett, ikke en dokumentkilde.',
 };
 
 // ── 2. Kø: nye, endrede og tidligere feilede dokumenter ─────────────────────
@@ -144,16 +144,21 @@ async function behandle(k) {
       dokumenter[k.id] = { ...før, ...reg, status: 'analysert', versjon: k.versjon };
       behandlet++; return;
     }
+    // Kilder som kan finne fulltekst underveis (høringer via eInnsyn) sier fra i svaret
+    if (r.fulltekst != null) { reg.fulltekst = r.fulltekst; if (r.grunn) k.grunn = r.grunn; if (r.filUrl) reg.fulltekstUrl = r.filUrl; if (r.dokTittel) reg.fulltekstTittel = r.dokTittel; }
+    const full = r.fulltekst ?? k.fulltekst;
     const dok = { ...reg, id: k.id };
-    let funn = k.fulltekst ? finnSignaler(dok, r.avsnitt) : metaSignal(k, r.avsnitt);
-    if (k.fulltekst && !funn.length && (k.kilde === 'dok8')) funn = metaSignal({ ...k, kilde: 'dok8' }, r.avsnitt).map((s) => ({ ...s, type: 'opposisjon', avsender: 'Stortingsrepresentanter (forslag)', handling: 'representantforslag' }));
+    let funn = full ? finnSignaler(dok, r.avsnitt) : metaSignal(k, r.avsnitt);
+    // Høringen er alltid et signal i seg selv, også når fulltekstanalysen ikke finner noe over terskelen
+    if (full && k.kilde === 'horing' && !funn.some((s) => s.type === 'horing')) funn.push(...metaSignal(k, [{ n: 1, kapittel: 'Tittel og ingress', tekst: `${k.tittel}. ${k.ingress || ''}` }]));
+    if (full && !funn.length && (k.kilde === 'dok8')) funn = metaSignal({ ...k, kilde: 'dok8' }, r.avsnitt).map((s) => ({ ...s, type: 'opposisjon', avsender: 'Stortingsrepresentanter (forslag)', handling: 'representantforslag' }));
     for (const s of funn) {
       s.dato = k.dato; s.kilde = k.kilde;
       s.tidligere = undefined;
     }
     // Selskaper fra de offentlige listene som nevnes i signalteksten eller i dokumentet (dokumentert kobling)
     for (const s of funn) { const o = selskaperISignal(s); if (o.length) s.selskaper = o; }
-    const nevnte = k.fulltekst ? nevnteSelskaper(r.avsnitt) : [];
+    const nevnte = full ? nevnteSelskaper(r.avsnitt) : [];
     // Gjentakelser av kjente intensjoner fra andre dokumenter
     for (const s of funn) merkGjentakelser([s], tidligereFor(s), k.dato);
     for (const s of funn) s.prioritet = prioriter(s, { dokDato: k.dato });

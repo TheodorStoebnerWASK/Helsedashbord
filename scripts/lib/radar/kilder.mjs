@@ -4,7 +4,8 @@
 //  - data.stortinget.no: innstillinger (XML med kapitler, komitémerknader og tilråding)
 //  - stortinget.no: skriftlige svar fra statsrådene og representantforslag (Dokument 8)
 //  - regjeringen.no RSS (allerede hentet til regjeringen-arkiv.json): høringer. regjeringen.no stenger for
-//    automatisk henting av dokumentsidene, så høringsnotatene registreres bare med tittel og ingress.
+//    automatisk henting av dokumentsidene; høringsnotatet hentes i stedet fra eInnsyn der en høringsinstans har
+//    publisert det, ellers registreres bare tittel og ingress.
 //  - eInnsyn (api.einnsyn.no): journalposter fra departementene som tidlige signaler (bare tittel)
 import { pdfTilTekst, avsnittFraPdf, avsnittFraStortingXml, avsnittFraHtml, sha256 } from './tekst.mjs';
 
@@ -133,15 +134,75 @@ export function representantforslag(elementer, { dager = 400 } = {}) {
   }).filter(Boolean);
 }
 
-// ── Regjeringen: høringer (bare metadata) ────────────────────────────────────
-export function horinger(arkiv, depNavn, { dager = 120 } = {}) {
+// ── Regjeringen: høringer ────────────────────────────────────────────────────
+// regjeringen.no stenger for automatisk henting av høringsnotatene. Mange høringsinstanser (kommuner, etater)
+// journalfører høringsbrevet med vedlegg i eInnsyn og publiserer filene der. Vi søker opp høringen i eInnsyn og
+// bruker høringsnotatet (eller høringsbrevet) derfra når teksten beviselig gjelder samme høring.
+// Høringssvar og uttalelser fra instansene brukes aldri: bare departementets eget utsendte dokument.
+const ORD_STOPP = new Set(['høring', 'høyring', 'forslag', 'om', 'til', 'av', 'i', 'og', 'med', 'for', 'endringer', 'endringar', 'endring', 'på', 'fra', 'frå', 'mv', 'm.m.', 'utkast', 'nye', 'ny', 'den', 'det', 'en', 'et', 'ei']);
+const kjerneord = (t) => [...new Set(t.toLowerCase().replace(/[^a-zæøå0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !ORD_STOPP.has(w)))];
+const likhet = (a, b) => { const A = kjerneord(a), B = new Set(kjerneord(b)); return A.length ? A.filter((w) => B.has(w)).length / A.length : 0; };
+const DOK_PRIORITET = [[/h[øo]y?ringsnotat|h[øo]yringsnotat/i, 0], [/utkast til|lovutkast|forskriftsutkast/i, 1], [/h[øo]y?ringsbrev|h[øo]yringsbrev|h[øo]ring|h[øo]yring/i, 2]];
+const IKKE_NOTAT = /h[øo]y?ringssvar|h[øo]yringsfr[åa]segn|uttalelse|innspill|innspel|svar p[åa]|liste over h[øo]y?ringsinstanser|adresseliste|mottakerliste/i;
+
+/** Finner høringsnotatet (eller høringsbrevet) i eInnsyn. Gir null når ingen publisert fil passer. */
+export async function horingFraEinnsyn(tittel, { logg = () => {} } = {}) {
+  const kjerne = tittel.replace(/^(h[øo]y?ring|h[øo]yring)\s*(av|om|-|–|:)?\s*/i, '').replace(/\s+/g, ' ').trim();
+  if (kjerneord(kjerne).length < 2) return null;
+  let j;
+  try { j = await hent(`https://api.einnsyn.no/search?query=${encodeURIComponent(kjerne.slice(0, 90))}&limit=40`, { type: 'json', tid: 30000 }); }
+  catch (e) { logg(`  eInnsyn-søk feilet: ${e.message}`); return null; }
+  const poster = (j.items || []).filter((x) => x.entity === 'Journalpost' && x.dokumentbeskrivelse?.length && !IKKE_NOTAT.test(x.offentligTittel || '') && likhet(kjerne, x.offentligTittel || '') >= 0.6).slice(0, 8);
+  const filer = [];
+  for (const x of poster) {
+    for (const db of x.dokumentbeskrivelse.slice(0, 6)) {
+      let d;
+      try { d = await hent(`https://api.einnsyn.no/dokumentbeskrivelse/${db}?expand=dokumentobjekt`, { type: 'json', tid: 20000 }); } catch { continue; }
+      const t = d.tittel || '';
+      const o = (d.dokumentobjekt || []).find((y) => y.id && (!y.format || /pdf/i.test(y.format)));
+      if (!o || IKKE_NOTAT.test(t)) continue;
+      const rang = DOK_PRIORITET.find(([rx]) => rx.test(t))?.[1] ?? (likhet(kjerne, t) >= 0.5 ? 1 : 3);
+      // Selve filen ligger på API-et; einnsyn.no-lenken er visningssiden for brukerne
+      filer.push({ url: `https://api.einnsyn.no/dokumentobjekt/${o.id}/download`, visning: o.url || `https://einnsyn.no/dokumentobjekt/${o.id}/download`, tittel: t, rang, journalpost: x.id });
+    }
+    if (filer.some((f) => f.rang === 0)) break;
+    await vent(250);
+  }
+  filer.sort((a, b) => a.rang - b.rang);
+  for (const f of filer.slice(0, 4)) {
+    try {
+      const buf = await hent(f.url, { type: 'buf', tid: 90000 });
+      if (buf.subarray(0, 5).toString() !== '%PDF-') continue;
+      const tekst = await pdfTilTekst(buf, { maksSider: 300 });
+      // Kontroll: teksten må handle om samme høring (de fleste kjerneordene fra tittelen finnes i dokumentet)
+      if (likhet(kjerne, tekst.slice(0, 40000)) < 0.7) continue;
+      const { avsnitt, sider } = avsnittFraPdf(tekst);
+      if (avsnitt.length < 5) continue;
+      return { avsnitt, sider, hash: sha256(buf), dokTittel: f.tittel, filUrl: f.visning, journalpost: f.journalpost, notat: f.rang === 0 };
+    } catch (e) { logg(`  eInnsyn-fil feilet: ${String(e.message).slice(0, 100)}`); }
+  }
+  return null;
+}
+
+const ukeNr = () => { const d = new Date(); const start = Date.UTC(d.getUTCFullYear(), 0, 1); return `${d.getUTCFullYear()}-${Math.ceil(((d - start) / 864e5 + new Date(start).getUTCDay() + 1) / 7)}`; };
+export function horinger(arkiv, depNavn, { dager = 120, dokumenter = {}, logg = () => {} } = {}) {
   const grense = Date.now() - dager * 864e5;
-  return Object.entries(arkiv).filter(([, x]) => x.type === 'Høring' && new Date(x.dato) >= grense).map(([id, x]) => ({
-    id: `horing-${id}`, kilde: 'horing', dokType: 'Høringsnotat', tittel: x.tittel.replace(/&#xD;|\s+/g, ' ').trim(), dato: x.dato, url: x.lenke, rang: 1,
-    avsender: depNavn[x.dep] || 'Departement', avsenderType: 'departement', versjon: 'meta', fulltekst: false, ingress: x.beskrivelse,
-    grunn: 'regjeringen.no stenger for automatisk henting av høringsnotatet. Bare tittel og ingress er analysert.',
-    hent: async () => ({ avsnitt: [{ n: 1, kapittel: 'Tittel og ingress (RSS)', tekst: `${x.tittel}. ${x.beskrivelse || ''}`.replace(/\s+/g, ' ') }], hash: sha256(x.tittel + (x.beskrivelse || '')) }),
-  }));
+  return Object.entries(arkiv).filter(([, x]) => x.type === 'Høring' && new Date(x.dato) >= grense).map(([id, x]) => {
+    const tittel = x.tittel.replace(/&#xD;|\s+/g, ' ').trim();
+    const før = dokumenter[`horing-${id}`];
+    // Funnet i fulltekst: behold versjonen. Ellers nytt forsøk i eInnsyn hver uke (instansene journalfører etter hvert).
+    const versjon = før?.fulltekst && før.versjon ? før.versjon : `ei-${ukeNr()}`;
+    return {
+      id: `horing-${id}`, kilde: 'horing', dokType: 'Høringsnotat', tittel, dato: x.dato, url: x.lenke, rang: 1,
+      avsender: depNavn[x.dep] || 'Departement', avsenderType: 'departement', versjon, fulltekst: false, ingress: x.beskrivelse,
+      grunn: 'Høringsnotatet er ikke publisert i eInnsyn ennå, og regjeringen.no stenger for automatisk henting. Bare tittel og ingress er analysert.',
+      hent: async () => {
+        const ei = await horingFraEinnsyn(tittel, { logg });
+        if (ei) return { ...ei, fulltekst: true, grunn: `Lest i fulltekst fra eInnsyn (${ei.dokTittel || 'høringsdokument'}, journalført hos en høringsinstans).` };
+        return { avsnitt: [{ n: 1, kapittel: 'Tittel og ingress (RSS)', tekst: `${x.tittel}. ${x.beskrivelse || ''}`.replace(/\s+/g, ' ') }], hash: sha256(x.tittel + (x.beskrivelse || '')) };
+      },
+    };
+  });
 }
 
 // ── eInnsyn: tidlige signaler fra departementenes journaler ──────────────────

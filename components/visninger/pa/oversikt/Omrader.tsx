@@ -2,7 +2,7 @@
 // WA Public Affairs › Oversikt › Politikkområder: de overordnede politikkområdene i et kompakt rutenett, og en egen
 // side per område med underkategorier, saker, høringer, aktører og utvikling over tid.
 import { useMemo } from 'react';
-import { useData, Seksjon, Stat, PersonLenke, useUnderside } from '../../../felles';
+import { useData, Seksjon, PersonLenke, useUnderside } from '../../../felles';
 import { Graf } from '../../../Graf';
 import { maneder, mndNavn } from '@/lib/analyse';
 import { SPORSMAL_TYPER, type Element } from '@/lib/types';
@@ -88,12 +88,6 @@ function OmradeSide({ id, tilbake }: { id: string; tilbake: () => void }) {
     <div className="pa-omrade-side">
       <button className="lenkeknapp tilbake" onClick={tilbake}>← Alle politikkområder</button>
       <h2 className="pa-side-tittel"><i className="prikk" style={{ background: k.farge }} /> {k.navn}</h2>
-      <div className="stats kompakt">
-        <Stat tall={prosesser.length} etikett="aktuelle prosesser" hint="saker til behandling eller varslet" />
-        <Stat tall={nyeForslag.length} etikett="nye lov- og forskriftsforslag" hint="siste 90 dager" />
-        <Stat tall={frister.filter((h) => h.type === 'frist').length} etikett="åpne innspillsfrister" onClick={() => paGaTil('oversikt/kalender', { type: 'frist' })} />
-        <Stat tall={milepaler.length} etikett="kommende milepæler" hint="innstillingsfrister og behandling i salen" />
-      </div>
       <div className="pa-to-kolonner">
         <Seksjon tittel="Aktuelle prosesser">
           {prosesser.length === 0 ? <p className="tomt">Ingen saker til behandling.</p> : (

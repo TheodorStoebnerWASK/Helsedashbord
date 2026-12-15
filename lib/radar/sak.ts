@@ -109,7 +109,7 @@ function stammerFra(t: string): string[] {
 const datoTekst = (d?: string) => (d ? new Date(d).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' }) : 'udatert');
 /** Ett dokument i saksgangen, med de eksakte utdragene (side, kapittel og avsnitt) */
 export interface SakUtdrag { id: string; tekst: string; side?: number; avsnitt?: number; kapittel?: string }
-export interface SakHendelse { id: string; dato?: string; type: string; fase: Fase; tittel: string; dok?: string; url?: string; avsender?: string; utdrag: SakUtdrag[]; flere: number; dokumenter: number }
+export interface SakHendelse { id: string; dato?: string; type: string; fase: Fase; tittel: string; dok?: string; url?: string; /** Fulltekst hentet fra en annen kilde enn url (høringsnotat i eInnsyn) */ fulltekstUrl?: string; fulltekstTittel?: string; avsender?: string; utdrag: SakUtdrag[]; flere: number; dokumenter: number }
 export interface Sak {
   id: string; tittel: string; tittelGod: boolean; type: string; fase: Fase; saertype?: string; sektorer: string[]; avsender: string;
   /** Datoer: første publisering, siste reelle utvikling (dokumentdato), og når systemet fant saken */
@@ -434,7 +434,7 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     }
     const hendelser: SakHendelse[] = steg.slice(-12).map((x) => ({
       id: x.dok, dato: x.dato || undefined, type: x.art, fase: x.fase, tittel: (tittelFraDok(x.d) && tittelOk(tittelFraDok(x.d)) ? tittelFraDok(x.d)! : x.d?.tittel) || lagTittel(x.sig[0]),
-      dok: x.d?.tittel, url: x.d?.url, avsender: (x.d?.avsender || x.sig[0].avsender || '').replace(/\s*\(.*\)$/, '').replace(/^Forslagsstillere:.*$/u, 'Forslagsstillerne'),
+      dok: x.d?.tittel, url: x.d?.url, fulltekstUrl: x.d?.fulltekstUrl, fulltekstTittel: x.d?.fulltekstTittel, avsender: (x.d?.avsender || x.sig[0].avsender || '').replace(/\s*\(.*\)$/, '').replace(/^Forslagsstillere:.*$/u, 'Forslagsstillerne'),
       utdrag: [...x.sig].sort((p, q) => (p.sted.side ?? 0) - (q.sted.side ?? 0) || (p.sted.avsnitt ?? 0) - (q.sted.avsnitt ?? 0)).slice(0, 4)
         .map((y) => ({ id: y.id, tekst: y.utdrag.length > 700 ? `${y.utdrag.slice(0, y.utdrag.lastIndexOf(' ', 700))} …` : y.utdrag, side: y.sted.side, avsnitt: y.sted.avsnitt, kapittel: y.sted.kapittel })),
       flere: Math.max(0, x.sig.length - 4), dokumenter: x.flereDok + 1,
