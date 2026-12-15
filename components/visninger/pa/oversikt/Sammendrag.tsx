@@ -8,7 +8,8 @@ import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { useMalinger, partiId, POP } from '../malinger/felles';
 import { kalenderPa, KAL_NAVN, type KalHendelse, type KalType } from './Kalender';
 import { CalendarClock, Coins, FileText, Gavel, MessagesSquare, Scale, Send, Vote, type LucideIcon } from 'lucide-react';
-import { tilRadar, tilSak, useRadar } from '../overvaking/radar/felles';
+import { tilRadar, tilSak, useRadar, type RSak } from '../overvaking/radar/felles';
+import { LogoRad } from '../kunder/KunderSalg';
 import {
   utvikling, UTVIKLING_NAVN, ansvarlig, kildeNavn, apneHoringer, paGaTil, dagerSiden, grupperProsess, utenRef, kortSakstittel, type Utvikling,
 } from './felles';
@@ -56,23 +57,37 @@ export function PaSammendrag() {
 // ---------- Det politiske bildet ----------
 function SisteMaling() {
   const { d, feil } = useMalinger();
-  if (!d?.malinger?.length) return <section className="pa-kort"><h3 className="pa-kort-tittel">Siste meningsmåling</h3><p className="tomt">{feil ? 'Kunne ikke laste målingene.' : 'Laster …'}</p></section>;
+  const [vis, setVis] = useState<'siste' | 'snitt'>('siste');
+  if (!d?.malinger?.length) return <section className="pa-kort"><h3 className="pa-kort-tittel">Meningsmålinger</h3><p className="tomt">{feil ? 'Kunne ikke laste målingene.' : 'Laster …'}</p></section>;
   const ms = [...d.malinger].sort((a, b) => a.d.localeCompare(b.d));
   const siste = ms[ms.length - 1];
   // Forrige sammenlignbare måling: samme byrå (og oppdragsgiver når den finnes)
   const forrige = [...ms].reverse().find((m) => m !== siste && m.b === siste.b && (!siste.o || m.o === siste.o)) || [...ms].reverse().find((m) => m !== siste && m.b === siste.b);
-  const rader = d.partier.filter((p) => p !== 'Andre' && siste.p[p] != null)
-    .map((p) => ({ p, id: partiId(p), v: siste.p[p] as number, e: forrige?.p[p] != null ? Math.round(((siste.p[p] as number) - (forrige.p[p] as number)) * 10) / 10 : null }))
+  // Snittet for forrige hele måned (Poll of polls), sammenlignet med måneden før
+  const forrigeMnd = (() => { const x = new Date(); x.setDate(1); x.setMonth(x.getMonth() - 1); return x.toISOString().slice(0, 7); })();
+  const si = d.snitt?.findIndex((x) => x.mnd === forrigeMnd) ?? -1;
+  const iSnitt = si >= 0 ? si : (d.snitt?.length || 0) - 1;
+  const snitt = iSnitt >= 0 ? d.snitt[iSnitt] : undefined;
+  const forSnitt = iSnitt > 0 ? d.snitt[iSnitt - 1] : undefined;
+  const antall = snitt ? ms.filter((m) => m.d.startsWith(snitt.mnd)).length : 0;
+  const brukSnitt = vis === 'snitt' && !!snitt;
+  const na = brukSnitt ? snitt!.p : siste.p;
+  const før = brukSnitt ? forSnitt?.p : forrige?.p;
+  const rader = d.partier.filter((p) => p !== 'Andre' && na[p] != null && (na[p] as number) > 0)
+    .map((p) => ({ p, id: partiId(p), v: na[p] as number, e: før?.[p] != null && (før[p] as number) > 0 ? Math.round(((na[p] as number) - (før[p] as number)) * 10) / 10 : null }))
     .sort((a, b) => b.v - a.v);
   const maks = Math.max(...rader.map((r) => r.v), 1);
   const dato = (s: string) => new Date(s).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
     <section className="pa-kort">
       <div className="pa-kort-hode">
-        <h3 className="pa-kort-tittel">Siste meningsmåling</h3>
+        <h3 className="pa-kort-tittel">Meningsmålinger</h3>
         <a className="lenkeknapp" href="#opinion/msammendrag">Målinger</a>
       </div>
-      <p className="dempet liten-tekst">{siste.b}{siste.o ? ` for ${siste.o}` : ''}, {dato(siste.d)}. Endring fra forrige {siste.b}-måling{forrige ? ` (${dato(forrige.d)})` : ''}.</p>
+      {snitt && <Segment verdi={vis} sett={setVis} etikett="Måling eller snitt" valg={[{ id: 'siste', navn: 'Siste måling' }, { id: 'snitt', navn: `Snitt ${mndNavn(snitt.mnd)}` }]} />}
+      <p className="dempet liten-tekst maling-kilde">{brukSnitt
+        ? `Snitt av ${antall} målinger i ${mndNavn(snitt!.mnd)}.${forSnitt ? ` Endring fra ${mndNavn(forSnitt.mnd)}.` : ''}`
+        : `${siste.b}${siste.o ? ` for ${siste.o}` : ''}, ${dato(siste.d)}. Endring fra forrige ${siste.b}-måling${forrige ? ` (${dato(forrige.d)})` : ''}.`}</p>
       <ul className="maling-staver">
         {rader.map((r) => (
           <li key={r.p}>
@@ -126,9 +141,9 @@ function Sammensetning() {
       </div>
       {beregnet && <Segment verdi={vis} sett={setVis} valg={[{ id: 'faktisk', navn: 'Faktisk' }, { id: 'beregnet', navn: `Beregnet (${mndNavn(beregnet.mnd)})` }]} />}
       <Halvsirkel mandater={mandater} regjering={regjering} />
-      <p className="liten-tekst sammensetning-tekst">
-        {vis === 'faktisk' ? `${sum} representanter.` : `Beregnet av Poll of polls fra snittet i ${mndNavn(beregnet!.mnd)}.`}
-        {' '}Flertall krever {flertall} mandater. Regjeringen ({[...regjering].map((p) => PARTIER[p]?.kort === 'A' ? 'Ap' : PARTIER[p]?.kort || p).join(', ') || 'ukjent'}) har {regSum}{regSum >= flertall ? ', som er flertall.' : `, ${flertall - regSum} fra flertall.`}
+      <p className="dempet liten-tekst sammensetning-tekst">
+        {vis === 'faktisk' ? `${sum} representanter på Stortinget nå.` : `Beregnet av Poll of polls fra snittet i ${mndNavn(beregnet!.mnd)}.`}
+        {' '}Regjeringen ({[...regjering].map((p) => PARTIER[p]?.kort === 'A' ? 'Ap' : PARTIER[p]?.kort || p).join(', ') || 'ukjent'}) har {regSum}{regSum >= flertall ? ' mandater, som er flertall.' : ` mandater, ${flertall - regSum} fra flertall.`}
       </p>
     </section>
   );
@@ -154,13 +169,14 @@ export function FaktiskOgBeregnet() {
   );
 }
 
-/** Halvsirkel med én prikk per mandat, partiene fra venstre mot høyre. Regjeringspartiene har mørk ring. */
+/** Halvsirkel med én prikk per mandat, partiene fra venstre mot høyre. Den stiplede linjen på toppen markerer flertall,
+ *  og staven under viser regjeringspartienes mandater mot flertallsgrensen. */
 export function Halvsirkel({ mandater, regjering }: { mandater: Record<string, number>; regjering: Set<string> }) {
   const rang = (k: string) => { const i = PARTI_REKKEFOLGE.indexOf(k); return i < 0 ? 99 : i; };
   const liste = Object.entries(mandater).filter(([, n]) => n > 0).sort((a, b) => rang(a[0]) - rang(b[0]));
   const n = liste.reduce((a, [, m]) => a + m, 0);
   if (!n) return null;
-  const R = 100, r0 = 42;
+  const R = 100, r0 = 46;
   const rader = Math.max(1, Math.min(10, Math.round(Math.sqrt((n * (R - r0)) / (Math.PI * (R + r0) / 2)))));
   const radier = Array.from({ length: rader }, (_, i) => (rader === 1 ? (R + r0) / 2 : r0 + ((R - r0) * i) / (rader - 1)));
   const tot = radier.reduce((a, b) => a + b, 0);
@@ -173,27 +189,42 @@ export function Halvsirkel({ mandater, regjering }: { mandater: Record<string, n
     for (let j = 0; j < m; j++) { const v = m === 1 ? Math.PI / 2 : Math.PI - (Math.PI * j) / (m - 1); seter.push({ x: R + r * Math.cos(v), y: R - r * Math.sin(v), v }); }
   });
   seter.sort((a, b) => b.v - a.v || a.y - b.y);
-  const prikk = Math.min(((R - r0) / rader) * 0.42, ...radier.map((r, k) => ((Math.PI * r) / Math.max(1, perRad[k] - 1)) * 0.42));
+  const prikk = Math.min(((R - r0) / rader) * 0.4, ...radier.map((r, k) => ((Math.PI * r) / Math.max(1, perRad[k] - 1)) * 0.4));
   let i = 0;
   const farget = liste.flatMap(([p, m]) => Array.from({ length: m }, () => ({ ...seter[i++], p })));
+  const flertall = Math.floor(n / 2) + 1;
+  const reg = liste.filter(([p]) => regjering.has(p));
+  const regSum = reg.reduce((a, [, m]) => a + m, 0);
+  const kort = (p: string) => (PARTIER[p]?.kort === 'A' ? 'Ap' : PARTIER[p]?.kort || p);
+  const pad = prikk + 4;
   return (
     <figure className="halvsirkel" aria-label="Mandater etter parti">
-      <svg viewBox={`${-prikk - 1} ${-prikk - 1} ${2 * R + 2 * prikk + 2} ${R + 2 * prikk + 2}`} role="img">
+      <svg viewBox={`${-pad} ${-pad} ${2 * R + 2 * pad} ${R + pad + 2}`} role="img">
+        <line x1={R} y1={-pad + 1} x2={R} y2={R - r0 + prikk + 2} className="halvsirkel-flertall" />
         {farget.map((s, k) => (
-          <circle key={k} cx={s.x} cy={s.y} r={prikk} fill={partiFarge(s.p)} stroke={regjering.has(s.p) ? '#0A0A0A' : 'none'} strokeWidth={regjering.has(s.p) ? prikk * 0.35 : 0}>
+          <circle key={k} cx={s.x} cy={s.y} r={prikk} fill={partiFarge(s.p)}>
             <title>{`${PARTIER[s.p]?.navn || s.p}: ${mandater[s.p]}${regjering.has(s.p) ? ' (regjering)' : ''}`}</title>
           </circle>
         ))}
-        <text x={R} y={R - 4} textAnchor="middle" className="halvsirkel-tall">{n}</text>
+        <text x={R} y={R - 12} textAnchor="middle" className="halvsirkel-tall">{n}</text>
+        <text x={R} y={R + 1} textAnchor="middle" className="halvsirkel-etikett">MANDATER</text>
       </svg>
       <figcaption className="halvsirkel-legende">
         {liste.map(([p, m]) => (
           <span key={p} className={regjering.has(p) ? 'regjering' : ''} title={regjering.has(p) ? 'Regjeringsparti' : undefined}>
-            <i className="prikk" style={{ background: partiFarge(p) }} />{PARTIER[p]?.kort === 'A' ? 'Ap' : PARTIER[p]?.kort || p} <b>{m}</b>
+            <i className="prikk" style={{ background: partiFarge(p) }} />{kort(p)} <b>{m}</b>
           </span>
         ))}
-        {regjering.size > 0 && <span className="dempet"><i className="prikk regjering-ring" /> = regjering</span>}
       </figcaption>
+      {reg.length > 0 && (
+        <div className="flertall-stav" aria-label={`Regjeringen har ${regSum} av ${n} mandater. Flertall er ${flertall}.`}>
+          <div className="flertall-spor">
+            {reg.map(([p, m]) => <i key={p} style={{ width: `${(m / n) * 100}%`, background: partiFarge(p) }} title={`${kort(p)}: ${m}`} />)}
+            <span className="flertall-merke" style={{ left: `${(flertall / n) * 100}%` }} />
+          </div>
+          <div className="flertall-tekst"><span>Regjeringen <b>{regSum}</b></span><span>Flertall <b>{flertall}</b></span></div>
+        </div>
+      )}
     </figure>
   );
 }
@@ -307,30 +338,43 @@ function Milepaler() {
 }
 
 // ---------- Fra Kunder og salg ----------
-// Bygger på den felles saksmodellen: én rad per politisk sak, bare saker som har passert kontekstkontrollene.
+// To korte lister fra den felles saksmodellen: nye salgsmuligheter med logoene til de berørte virksomhetene,
+// og nye saker som berører eksisterende kunder. Bare saker som har passert kontekstkontrollene.
 function OvervakingFunn() {
   const { r, feil: rf } = useRadar();
   const feil = !r && rf ? 'Kunder og salg svarte ikke. Prøv igjen senere.' : '';
-  const funn = useMemo(() => {
-    if (!r) return [];
-    const grense = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-    return r.saker.filter((s) => s.kategori !== 'folg' && s.analyse !== 'uavklart' && (s.sist || s.dato || '') >= grense).slice(0, 3);
+  const { salg, kunder } = useMemo(() => {
+    if (!r) return { salg: [], kunder: [] };
+    const siden = (dager: number) => new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);
+    const nyest = (a: RSak, b: RSak) => (b.dato || '').localeCompare(a.dato || '') || b.vekt - a.vekt;
+    const salg = r.saker.filter((s) => s.salg && s.tittelGod && (s.dato || '') >= siden(30)).sort(nyest).slice(0, 4);
+    const kunder = r.saker.filter((s) => s.kategori !== 'folg' && (s.dato || '') >= siden(14) && s.selskaper.some((x) => x.kunde && x.status !== 'uavklart')).sort(nyest).slice(0, 4);
+    return { salg, kunder };
   }, [r]);
   const dato = (s?: string) => (s ? new Date(s).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : '');
+  const rad = (s: RSak, side: string, sel: RSak['selskaper']) => (
+    <li key={s.id} className="pa-salg-rad">
+      <span className="pa-dato">{dato(s.dato)}</span>
+      <span>
+        <button className="lenkeknapp pa-funn-tittel" onClick={() => tilSak(s.id, side)}>{s.tittel}</button>
+        <span className="dempet liten-tekst pa-funn-meta">{[s.type, s.avsender, s.frist?.dager != null && s.frist.dager >= 0 ? `frist om ${s.frist.dager} d` : '', s.kildegrunnlag?.status === 'begrenset' ? 'begrenset kildegrunnlag' : ''].filter(Boolean).join(' · ')}</span>
+        <LogoRad selskaper={sel} max={5} />
+      </span>
+    </li>
+  );
+  const tom = (t: string) => <p className="tomt">{feil || (!r ? <><span className="spinner" /> Henter …</> : t)}</p>;
   return (
-    <Seksjon tittel="Viktigste nye politiske signaler" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Politiske signaler</a>}>
-      {feil ? <p className="tomt">{feil}</p> : !r ? <p className="tomt"><span className="spinner" /> Henter …</p> : funn.length === 0 ? <p className="tomt">Ingen nye kommersielt relevante signaler siste to uker.</p> : (
-        <ul className="pa-funn">
-          {funn.map((s) => (
-            <li key={s.id}>
-              <span className="pa-dato">{dato(s.sist || s.dato)}</span>
-              <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilSak(s.id)}>{s.tittel}</button>
-                <span className="dempet liten-tekst pa-funn-meta">{s.type} · {s.avsender}{s.antallSelskaper ? ` · ${s.antallSelskaper} berørte virksomheter` : ''}</span></span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Seksjon>
+    <div className="pa-to-kolonner">
+      <Seksjon tittel="Nye salgsmuligheter" hoyre={<a className="lenkeknapp" href="#kunder/ovmuligheter">Salgsmuligheter</a>}>
+        {!salg.length ? tom('Ingen nye salgsmuligheter siste 30 dager.') : <ul className="pa-funn">{salg.map((s) => rad(s, 'ovmuligheter', s.selskaper.filter((x) => !x.kunde && x.status !== 'uavklart')))}</ul>}
+      </Seksjon>
+      {/* Kundeopplysninger bare for innloggede rådgivere, som i Kunder og salg */}
+      {r?.meg ? (
+        <Seksjon tittel="Saker som berører kundene" hoyre={<a className="lenkeknapp" href="#kunder/ovkunder">Kundeoppfølging</a>}>
+          {!kunder.length ? tom('Ingen nye saker som berører kundene siste to uker.') : <ul className="pa-funn">{kunder.map((s) => rad(s, 'ovkunder', s.selskaper.filter((x) => x.kunde && x.status !== 'uavklart')))}</ul>}
+        </Seksjon>
+      ) : <div />}
+    </div>
   );
 }
 

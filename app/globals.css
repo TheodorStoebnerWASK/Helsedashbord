@@ -2713,3 +2713,20 @@ body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); 
 .ks-retning { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); }
 .ks-handlinger { margin-top: 24px; }
 @media (max-width: 600px) { .ks-journal li { grid-template-columns: 1fr; } }
+
+/* Oversikt: mandatfigur med flertallslinje og regjeringsstav, målingsvalg og salgslister */
+.halvsirkel svg { max-width: 380px; }
+.halvsirkel-tall { font: var(--weight-light) 26px/1 var(--font-serif); }
+.halvsirkel-etikett { font: 600 5.5px/1 var(--font-sans, sans-serif); letter-spacing: .12em; fill: var(--text-muted); }
+.halvsirkel-flertall { stroke: var(--text-muted); stroke-width: .6; stroke-dasharray: 2 2; }
+.halvsirkel-legende { gap: 4px 14px; margin-top: var(--space-3); }
+.halvsirkel-legende .regjering .prikk { box-shadow: none; }
+.flertall-stav { max-width: 380px; margin: var(--space-3) auto 0; }
+.flertall-spor { position: relative; height: 8px; background: var(--border-hairline); display: flex; }
+.flertall-spor i { display: block; height: 100%; }
+.flertall-merke { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dashed var(--text-primary); }
+.flertall-tekst { display: flex; justify-content: space-between; margin-top: 4px; font: var(--type-body-sm); color: var(--text-secondary); }
+.flertall-tekst b { color: var(--text-primary); font-weight: 600; }
+.sammensetning-tekst { text-align: center; }
+.maling-kilde { margin-top: var(--space-2); }
+.pa-salg-rad .ks-logoer { margin-top: 6px; }
