@@ -66912,7 +66912,7 @@
   "feed": "Nyhet"
  },
  "3173253": {
-  "dep": 709,
+  "dep": 504,
   "tittel": "Presseinvitasjon: Næringsministeren og kommunal- og distriktsministeren inviterer til møte om Fensfeltet",
   "beskrivelse": "Onsdag 23. september kl.12.00 møter næringsminister Cecilie Myrseth og kommunal- og distriktsminister Bjørnar Skjæran pressen om Fensfeltet.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/presseinvitasjon-naringsministeren-og-kommunal-og-distriktsministeren-inviterer-til-mote-om-fensfeltet/id3173253/",
@@ -74388,6 +74388,16 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3196018": {
+  "dep": 586,
+  "tittel": "Høring av rapporten Med andre ord Videreutvikling av Nasjonalt kvalifikasjonsrammeverk for livslang læring",
+  "beskrivelse": "Kunnskapsdepartementet sender med dette på høring rapporten «Med andre ord – Videreutvikling av Nasjonalt kvalifikasjonsrammeverk for livslang læring». Rapporten er utarbeidet av Direktoratet for høyere utdanning og kompetanse (HK-dir) i samarbeid med Nasjonalt organ for kvalitet i utdanningen (NOKUT), på oppdrag fra Kunnskapsdepartementet.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/med-andre-ord-videreutvikling-av-nasjonalt-kvalifikasjonsrammeverk-for-livslang-laring/id3196018/",
+  "dato": "2026-12-15T07:00:23.000Z",
+  "type": "Høring",
+  "feed": "Dokument",
+  "fast": true
+ },
  "3196019": {
   "dep": 709,
   "tittel": "Presseinvitasjon: Vil mobilisere mer privat kapital til norske vekstbedrifter",
@@ -75205,6 +75215,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197178": {
+  "dep": 463,
+  "tittel": "Vi må forsterke IT-sikkerhetssystemene våre – lanserer veikart for overgang til kvantesikker kryptografi",
+  "beskrivelse": "Den siste utviklingen innen kunstig intelligens (KI) understreker behovet for at norske virksomheter og myndigheter raskt øker IT-sikkerheten og bytter til kvantesikker kryptografi. Nasjonal sikkerhetsmyndighet (NSM) har i samråd med Justis- og beredskapsdepartementet utarbeidet et nasjonalt veikart for å få fortgang i denne overgangen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/vi-ma-forsterke-it-sikkerhetssystemene-vare-lanserer-veikart-for-overgang-til-kvantesikker-kryptografi/id3197178/",
+  "dato": "2026-12-15T05:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197182": {
   "dep": 750,
   "tittel": "Utdrag frå energiminister Terje Aaslands kalender for veke 51",
@@ -75214,12 +75233,57 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197195": {
+  "dep": 586,
+  "tittel": "Høyring: Forslag til endringar for fagskular, høgskular og universitet i Nasjonalt kvalifikasjonsrammeverk",
+  "beskrivelse": "Direktoratet for høgare utdanning og kompetanse har utarbeidd forslag til nye og reviderte overordna skildringar for nivåa 5 til 8 i Nasjonalt kvalifikasjonsrammeverk (NKR). Departementet ber no om å få innspel på dette forslaget.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/hoyring-forslag-til-endringar-for-fagskular-hogskular-og-universitet-i-nasjonalt-kvalifikasjonsrammeverk/id3197195/",
+  "dato": "2026-12-15T07:00:22.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197201": {
   "dep": 833,
   "tittel": "Tettare handelssamarbeid med Sør-Amerika",
   "beskrivelse": "Frihandelsavtalen med Mercosur gir norske bedrifter betre tilgang til marknadene i Sør-Amerika. På Mercosur-toppmøtet i Uruguay 4. desember trekte statssekretær Astrid Bergmål fram nye moglegheiter for norsk eksport og næringslivssamarbeid.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/tettare-handelssamarbeid-med-sor-amerika/id3197201/",
   "dato": "2026-12-14T17:16:31.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197212": {
+  "dep": 833,
+  "tittel": "Norge gir 200 millioner kroner for å styrke atomsikkerheten i Ukraina",
+  "beskrivelse": "Russlands angrep på Ukrainas energiforsyning øker faren for atomulykker. Nå gir Norge 200 millioner kroner til Det internasjonale atomenergibyrået (IAEA) for å gjøre ukrainske kjernekraftverk tryggere.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-gir-200-millioner-kroner-for-a-styrke-atomsikkerheten-i-ukraina/id3197212/",
+  "dato": "2026-12-15T07:15:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197219": {
+  "dep": 750,
+  "tittel": "Regjeringen utvider påmeldingsfristen for Norgespris",
+  "beskrivelse": "Tirsdag 5. januar 2027 åpnes det for bestilling av Norgespris for 2027. Dersom du bestiller Norgespris innen 20. januar vil du få Norgespris for hele januar.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/",
+  "dato": "2026-12-15T07:00:22.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197222": {
+  "dep": 709,
+  "tittel": "Presseinvitasjon: Næringsministeren besøker norske helseteknologibedrifter",
+  "beskrivelse": "Onsdag 16. desember besøker næringsminister Cecilie Myrseth Forskningsparken i Oslo saman med Investinor. Her får ho møte tre norske selskap som utviklar nye løysingar innan helse og medisin.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/presseinvitasjon-naringsministeren-besoker-norske-helseteknologibedrifter/id3197222/",
+  "dato": "2026-12-15T07:38:44.000Z",
+  "type": "Presseinvitasjon",
+  "feed": "Nyhet"
+ },
+ "3197223": {
+  "dep": 709,
+  "tittel": "Redningsmann Adrian Willyson Brask hedres for sin tapperhet til sjøs",
+  "beskrivelse": "Adrian Willyson Brask ble mandag 14. desember 2026 hedret etter sin død med FNs sjøfartsorganisasjons (IMO) høyeste utmerkelse for tapperhet til sjøs. Prisen ble overrakt under en seremoni i London, der familien mottok medaljen på hans vegne. IMO la særlig vekt på Brasks ekstraordinære mot og selvoppofrelse.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/redningsmann-adrian-willyson-brask-hedres-for-sin-tapperhet-til-sjos/id3197223/",
+  "dato": "2026-12-15T08:06:18.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
