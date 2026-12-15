@@ -82,7 +82,6 @@ function SelskapDetalj({ s, k }: { s: Selskap; k: ReturnType<typeof useKoblinger
 }
 
 function Selskaper({ marked, k }: { marked: MarkedData; k: ReturnType<typeof useKoblinger> }) {
-  const { katFarge } = useData();
   const [sektor, setSektor] = useState(marked.sektorer[0]?.id || '');
   const [sorter, setSorter] = useState<'omsetning' | 'ansatte' | 'resultat' | 'omtale'>('omsetning');
   const [apen, setApen] = useState<string | null>(null);
@@ -92,16 +91,6 @@ function Selskaper({ marked, k }: { marked: MarkedData; k: ReturnType<typeof use
     const v = (s: Selskap) => sorter === 'omsetning' ? s.omsetningNok ?? -1 : sorter === 'ansatte' ? s.ansatte ?? -1 : sorter === 'resultat' ? (s.regnskap?.[0]?.resultat ?? -Infinity) : (k.nyh.get(s.nokkel)?.length || 0);
     return [...l].sort((a, b) => v(b) - v(a));
   }, [marked, sektor, sorter, k]);
-
-  const spec: GrafSpec = useMemo(() => {
-    const topp = liste.filter((s) => s.omsetningNok).sort((a, b) => b.omsetningNok! - a.omsetningNok!).slice(0, 15);
-    const aar = topp[0]?.regnskap?.[0]?.aar;
-    return {
-      id: `marked-oms-${sektor}`, tittel: `Største selskaper i Norge: ${sek?.navn}`, undertittel: `Driftsinntekter ${aar || ''}, millioner kroner`, form: 'liggende', enhet: 'mill. kr', kilde: KILDE,
-      kategorier: topp.map((s) => s.navn),
-      serier: [{ navn: 'Omsetning', data: topp.map((s) => Math.round(s.omsetningNok! / 1e6)), farge: katFarge(sek?.kategori || '') }],
-    };
-  }, [liste, sektor, sek, katFarge]);
 
   return (
     <>
@@ -132,7 +121,7 @@ function Selskaper({ marked, k }: { marked: MarkedData; k: ReturnType<typeof use
           </p>
         );
       })()}
-      <div className="rutenett-sidepanel">
+      <div>
         <Seksjon tittel={sek?.navn || ''}>
           <ul className="selskaper">
             {liste.map((s, i) => {
@@ -157,7 +146,6 @@ function Selskaper({ marked, k }: { marked: MarkedData; k: ReturnType<typeof use
           </ul>
           <p className="dempet liten-tekst">Tall for det norske selskapet (ikke konsernet globalt), fra siste innleverte årsregnskap. Selskaper som rapporterer i euro er regnet om til kroner for sorteringen. Listen redigeres i <code>config/selskaper.json</code>.</p>
         </Seksjon>
-        <aside><Graf spec={spec} /></aside>
       </div>
     </>
   );

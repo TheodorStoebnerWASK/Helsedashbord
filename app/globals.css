@@ -392,7 +392,8 @@ html:has(.login) { background: var(--surface-inverse); }
 .selskap-rad:hover { background: var(--surface-card, #fff); }
 .selskap-rad .nr { color: var(--text-muted); font: var(--type-body-sm); }
 .selskap-navn { display: flex; flex-direction: column; min-width: 0; }
-.selskap-navn strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.selskap-navn strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selskap-navn > span, .selskap-rad .tall span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .selskap-rad .tall { display: flex; flex-direction: column; font: var(--type-body-sm); }
 .selskap-rad .tall b { font-weight: 600; font-size: 15px; }
 .selskap-rad .tall span { color: var(--text-muted); font-size: 12px; }
