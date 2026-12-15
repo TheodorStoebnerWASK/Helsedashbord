@@ -68211,7 +68211,7 @@
   "feed": "Nyhet"
  },
  "3174281": {
-  "dep": 833,
+  "dep": 380,
   "tittel": "Statsbudsjettet 2027: Regjeringen viderefører sterk støtte til Ukraina",
   "beskrivelse": "Regjeringen foreslår å videreføre den norske støtten til Ukraina med totalt 85 milliarder kroner i 2027. Støtten fordeles med 70 milliarder kroner til militære formål og 15 milliarder kroner til sivil og humanitær støtte gjennom Nansen-programmet. Dette vil øke den totale rammen for Nansen-programmet til 344,5 milliarder kroner for perioden 2023–2030.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-videreforer-sterk-stotte-til-ukraina/id3174281/",
@@ -75206,6 +75206,16 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197111": {
+  "dep": 750,
+  "tittel": "Høring - Forslag om endringer i havenergilova - kraftforsyningssikkerhet- og beredskap",
+  "beskrivelse": "Energidepartementet sender med dette på høring forslag til endringer i lov 4. juni 2010 nr. 21 om fornybar energiproduksjon til havs (havenergilova).",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-om-endringer-i-havenergilova-kraftforsyningssikkerhet-og-beredskap/id3197111/",
+  "dato": "2026-12-15T09:07:05.000Z",
+  "type": "Høring",
+  "feed": "Dokument",
+  "fast": true
+ },
  "3197167": {
   "dep": 165,
   "tittel": "Foreslår å begrense sekundærflytting",
@@ -75284,6 +75294,32 @@
   "beskrivelse": "Adrian Willyson Brask ble mandag 14. desember 2026 hedret etter sin død med FNs sjøfartsorganisasjons (IMO) høyeste utmerkelse for tapperhet til sjøs. Prisen ble overrakt under en seremoni i London, der familien mottok medaljen på hans vegne. IMO la særlig vekt på Brasks ekstraordinære mot og selvoppofrelse.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/redningsmann-adrian-willyson-brask-hedres-for-sin-tapperhet-til-sjos/id3197223/",
   "dato": "2026-12-15T08:06:18.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197263": {
+  "dep": 165,
+  "tittel": "Eksperter leverer sin utredning om kompensasjon for merarbeid",
+  "beskrivelse": "I dag leverte de to ekspertene sin utredning med forslag til helhetlige løsninger som forhindrer forskjellsbehandling av deltidsansatte når det gjelder kompensasjon for merarbeid, og som samtidig sikrer at det i størst mulig grad lønner seg å velge heltid.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/eksperter-leverer-sin-utredning-om-kompensasjon-for-merarbeid/id3197263/",
+  "dato": "2026-12-15T09:30:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197274": {
+  "dep": 833,
+  "tittel": "Norge gir 800 millioner kroner til høyere utdanning og forskning i Afrika",
+  "beskrivelse": "Regjeringen viderefører satsingen på høyere utdanning og forskning i utviklingsland med inntil 800 millioner kroner over seks år.  Pengene skal bidra til å styrke universiteter og forskningsinstitusjoner i Afrika sør for Sahara. Programmet skal gi flere tilgang til høyere utdanning av god kvalitet, bidra til å utdanne kvalifisert arbeidskraft og styrke forskning som kan løse samfunnsutfordringer.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norge-gir-800-millioner-kroner-til-hoyere-utdanning-og-forskning-i-afrika/id3197274/",
+  "dato": "2026-12-15T10:05:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197316": {
+  "dep": 833,
+  "tittel": "Statement from Minister Eide on conversation with Foreign Minister Yair Lapid",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/statement-from-minister-eide-on-conversation-with-foreign-minister-yair-lapid/id3197316/",
+  "dato": "2026-12-15T10:21:34.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
