@@ -2814,3 +2814,35 @@ body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); 
   .osam-status { font-size: 18px; }
 }
 @media (max-width: 520px) { .osam-nokkel-rad, .osam-innganger { grid-template-columns: 1fr; } .osam-prog-rad { grid-template-columns: minmax(110px, 1.4fr) repeat(4, minmax(34px, .6fr)); } .osam-prog-kurve { display: none; } }
+
+/* Opinion › Sammendrag: like høye kort øverst */
+.maling-topp { align-items: stretch; }
+.maling-topp > div { display: flex; flex-direction: column; min-width: 0; }
+.maling-topp > div > .graf { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+.maling-flertall-kort .graf-fot { margin-top: auto; }
+
+
+/* Bygg et flertall */
+.bygg-flertall { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-3); }
+.bf-status { display: flex; align-items: center; gap: var(--space-3); }
+.bf-sum { font: var(--weight-light, 300) 52px/1 var(--font-serif); min-width: 2.2ch; }
+.bygg-flertall.kompakt .bf-sum { font-size: 36px; }
+.bf-tekst { display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
+.bf-ja { color: #1F7A4D; }
+.bf-nei { color: #A33; }
+.bf-stolpe { position: relative; display: flex; height: 26px; margin-top: 12px; background: var(--bf-tom, #E4E1DA); }
+.bf-stolpe i { display: block; height: 100%; border-right: 1px solid var(--surface-card, #fff); transition: background .2s; }
+.bf-linje { position: absolute; top: -6px; bottom: -6px; border-left: 2px dashed #0A0A0A; }
+.bf-linje em { position: absolute; top: -18px; left: -9px; font-style: normal; font-size: 11px; }
+.bf-partier { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bf-parti { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--border-hairline); background: var(--surface-card); cursor: pointer; font: inherit; font-size: 13px; opacity: .55; filter: grayscale(.8); transition: opacity .15s, filter .15s, box-shadow .15s; }
+.bf-parti img { height: 18px; object-fit: contain; }
+.bf-parti.på { opacity: 1; filter: none; box-shadow: inset 0 -3px 0 var(--pf); }
+.bf-parti:hover { opacity: 1; }
+.bf-n { font-variant-numeric: tabular-nums; font-weight: 500; }
+.bf-kort { font-weight: 600; color: var(--pf); }
+.bf-forslag { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.bf-apne { margin-top: var(--space-2); }
+.bf-apne > summary { cursor: pointer; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary, #555); }
+.maling-topp .maling-endringer { margin: 10px 0 0; min-height: 22px; display: block; }
+.maling-topp .maling-endringer:not(.maling-flertall) { display: flex; }

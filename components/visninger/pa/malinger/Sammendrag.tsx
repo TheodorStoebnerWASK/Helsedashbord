@@ -3,6 +3,7 @@
 // fylkesmålinger, partiutviklingen og partiene rundt sperregrensen. Tallene står i grafene og tabellene, ikke i egen tekst.
 import { useMemo, useState } from 'react';
 import { Seksjon } from '../../../felles';
+import { ByggFlertall } from '../ByggFlertall';
 import { Graf } from '../../../Graf';
 import type { GrafSpec } from '@/lib/graf';
 import { partiLogo } from '@/lib/parti';
@@ -85,8 +86,6 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
   const iBlokk = (p: string) => blokker.findIndex((k) => k.partier.includes(partiId(p) || ''));
   const mPartier = [...partier, ...(d.partier.includes('Andre') ? ['Andre'] : [])].filter((p) => (s.m[p] || 0) > 0)
     .sort((a, b) => (iBlokk(a) - iBlokk(b)) || ((s.m[b] || 0) - (s.m[a] || 0)));
-  const kat = [...blokker.map((k) => k.navn), ...(mPartier.some((p) => iBlokk(p) < 0) ? ['Andre'] : [])];
-  const sumBlokk = kat.map((_, i) => mPartier.filter((p) => (i < blokker.length ? iBlokk(p) === i : iBlokk(p) < 0)).reduce((a, p) => a + (s.m[p] || 0), 0));
 
   const mulige = KONSTELLASJONER.filter((k) => k.type !== 'blokk')
     .map((k) => ({ k, sum: mPartier.filter((p) => k.partier.includes(partiId(p) || '')).reduce((a, p) => a + (s.m[p] || 0), 0) }))
@@ -103,15 +102,8 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
     ],
     merknad: 'Snittet er et enkelt gjennomsnitt av enkeltmålingene. Feilmarginen i én måling er opptil ±3 poeng.',
   };
-  const mandat: GrafSpec = {
-    id: 'pa-m-sammendrag-mandater', tittel: 'Beregnede mandater',
-    undertittel: `Mandater per blokk, ${mndLang(s.mnd)} (${nMnd} målinger${uferdig ? ', måneden er ikke ferdig' : ''}). Flertall er ${FLERTALL} av 169`,
-    kilde: `${POP} (mandatberegning)`, datatype: 'maling', form: 'liggende', stablet: true, enhet: 'mandater',
-    kategorier: kat.map((k, i) => `${k} ${sumBlokk[i]}`),
-    serier: mPartier.map((p) => ({ navn: kortNavn(p), farge: farge(p), data: kat.map((_, i) => ((i < blokker.length ? iBlokk(p) === i : iBlokk(p) < 0) ? s.m[p] || 0 : null)) })),
-    referanselinjer: [{ verdi: FLERTALL, tekst: `Flertall ${FLERTALL}` }],
-    merknad: 'Blokkene er en forenkling. Mandatene er beregnet fra månedssnittet, ikke fra én måling.',
-  };
+  const mId = Object.fromEntries(mPartier.filter((p) => partiId(p)).map((p) => [partiId(p)!, s.m[p] || 0]));
+
   return (
       <div className="rutenett-2 maling-topp">
         <div>
@@ -122,11 +114,16 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
           </div>
         </div>
         <div>
-          <Graf spec={mandat} />
-          <div className="maling-endringer">
-            {mPartier.map((p) => <span key={p}><Logo p={p} /> <strong>{s.m[p]}</strong></span>)}
-          </div>
-          <p className="liten-tekst maling-flertall"><span className="dempet">Mulige flertall:</span> {mulige.length ? mulige.map((x, i) => <span key={x.k.id}>{i ? ' · ' : ''}{x.k.navn.replace(/ \(.*\)$/, '')} <strong>{x.sum}</strong></span>) : 'ingen av de kjente konstellasjonene'}. <a href="#opinion/mmandat">Flertallskalkulator</a></p>
+          <figure className="graf maling-flertall-kort">
+            <figcaption className="graf-hode"><div>
+              <span className="datatype datatype-maling">Meningsmåling</span>
+              <h3>Bygg et flertall</h3>
+              <p className="dempet">Beregnede mandater, {mndLang(s.mnd)} ({nMnd} målinger{uferdig ? ', måneden er ikke ferdig' : ''}). Klikk partiene av og på. Flertall er {FLERTALL} av 169.</p>
+            </div></figcaption>
+            <ByggFlertall mandater={mId} start={['A', 'Sp', 'SV']} />
+            <figcaption className="graf-fot"><span>Kilde: {POP} (mandatberegning). Blokkene er en forenkling; mandatene er beregnet fra månedssnittet, ikke fra én måling.</span></figcaption>
+          </figure>
+          <p className="liten-tekst maling-flertall maling-endringer"><span className="dempet">Etablerte flertall nå:</span> {mulige.length ? mulige.map((x, i) => <span key={x.k.id}>{i ? ' · ' : ''}{x.k.navn.replace(/ \(.*\)$/, '')} <strong>{x.sum}</strong></span>) : 'ingen av de kjente konstellasjonene'}. <a href="#opinion/mmandat">Flertallskalkulator med historikk</a></p>
         </div>
       </div>
   );
