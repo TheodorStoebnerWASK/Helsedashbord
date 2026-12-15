@@ -10,6 +10,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { hentLogo, domeneFra, gjettDomene } from './lib/selskaper.mjs';
+import { hentSektorregistre } from './lib/sektorregistre.mjs';
 
 const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.split('=')[1] : process.argv.includes(`--${n}`) ? true : d; };
 const MAKS = Number(arg('maks', 3400));
@@ -59,6 +60,17 @@ const hovedFor = Object.fromEntries(cfg.hovedsektorer.flatMap((h) => h.under.map
 const tilleggListe = (await lesJson(ROT + 'config/pa/univers-tillegg.json', { orgnr: [] })).orgnr;
 const tillegg = tilleggListe.map((x) => String(x.orgnr || x));
 const TILLEGG = new Set(tillegg);
+// Offentlige sektorregistre (Nkoms datasenteroperatører m.fl., scripts/lib/sektorregistre.mjs): virksomhetene tas
+// alltid med, får registreringen som dokumentert regulatorisk eksponering og plasseres i registerets undersektor
+const sr = await hentSektorregistre(ROT + 'data/pa/sektorregistre.json');
+for (const l of sr.logg) logg(l);
+const srPer = new Map();
+for (const r of Object.values(sr.data)) for (const x of r.enheter) {
+  srPer.set(x.orgnr, [...(srPer.get(x.orgnr) || []), { register: r.navn, under: r.under, tekst: `Registrert ${r.navn.replace(/^Nkom: /, '')} hos Nkom${x.merknad ? ` (${x.merknad})` : ''}` }]);
+  TILLEGG.add(x.orgnr);
+}
+// Næringskoder som ikke sier hva virksomheten driver med; der får registerets undersektor forrang
+const GENERELL_NACE = /^(62|63\.1|68|70|74|35\.3|82|64\.2)/;
 // Undersektorene sorteres med det mest presise næringskodetreffet først; den første er virksomhetens primære
 const treffUnder = (kode, inst) => under
   .map((s) => ({ id: s.id, l: Math.max(-1, ...s.nace.filter((p) => kode?.startsWith(p)).map((p) => p.length), inst && s.instsektor?.includes(inst) ? 0 : -1) }))
@@ -123,13 +135,18 @@ try { for (const l of (await readFile(ROT + 'data/pa/radar/dokumenter.json', 'ut
 // Sektor satt av rådgiverne legges først (næringskoden sier ikke alltid hva virksomheten driver med)
 const tilleggSektor = new Map(tilleggListe.filter((x) => x.sektor).map((x) => [String(x.orgnr), x.sektor]));
 for (const o of tillegg) andre.set(o, [...(andre.get(o) || []), 'Lagt til i markedsregisteret']);
+for (const [o, l] of srPer) andre.set(o, [...new Set([...(andre.get(o) || []), ...l.map((x) => x.register)])]);
 const mangler = [...new Set([...andre.keys(), ...nevnt])].filter((o) => !kandidater.has(o));
 await parallell(mangler, 6, async (o) => { const e = await json(`${BRREG}/enhetsregisteret/api/enheter/${o}`).catch(() => null); if (e) legg(e, andre.has(o) ? 'register' : 'radar'); });
 for (const [o, x] of kandidater) { if (andre.has(o)) x.kilder.add('register'); if (nevnt.has(o)) x.kilder.add('radar'); }
 logg(`Kandidater: ${kandidater.size} (${mangler.length} hentet fra andre registre og radaren)`);
 
 // ── 2. Avgrensning: alltid med fra registre/radar og organisasjoner; ellers de største per undersektor ──
-const alltid = [...kandidater.values()].filter((x) => x.kilder.has('register') || x.kilder.has('radar') || x.kilder.has('bank'));
+// Virksomheter som allerede er i registeret og fortsatt oppfyller kravene, beholder plassen. Nye virksomheter får bare
+// ledige plasser, slik at kuraterte og eksisterende virksomheter aldri fortrenges når registeret utvides.
+const gammel = await lesJson(FIL, { selskaper: [] });
+const tidligere = new Set((gammel.selskaper || []).map((s) => s.orgnr));
+const alltid = [...kandidater.values()].filter((x) => x.kilder.has('register') || x.kilder.has('radar') || x.kilder.has('bank') || tidligere.has(x.e.organisasjonsnummer));
 const rest = [...kandidater.values()].filter((x) => !alltid.includes(x));
 const plass = Math.max(0, MAKS - alltid.length);
 let valgt = rest;
@@ -153,7 +170,6 @@ logg(`Utvalg: ${utvalg.length} virksomheter`, JSON.stringify(telling));
 if (BARE_UTVALG) process.exit(0);
 
 // ── 3. Regnskap (Regnskapsregisteret). Hentes på nytt etter REGNSKAP_DAGER dager ─────
-const gammel = await lesJson(FIL, { selskaper: [] });
 const cache = new Map((gammel.selskaper || []).map((s) => [s.orgnr, s]));
 const grense = new Date(Date.now() - REGNSKAP_DAGER * 864e5).toISOString();
 const lesRegnskap = (r) => {
@@ -175,6 +191,10 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
   if (!u.length) { const r = cfg.reserve; const kode = e.naeringskode1?.kode || ''; const p = r && Object.keys(r.nace).filter((k) => kode.startsWith(k)).sort((x, y) => y.length - x.length)[0]; const ru = r?.orgnr[e.organisasjonsnummer] || (p && r.nace[p]); if (ru) u = [ru]; }
   const o = e.organisasjonsnummer;
   const ts = tilleggSektor.get(o); if (ts) u = [ts, ...u.filter((x) => x !== ts)];
+  for (const r of srPer.get(o) || []) {
+    if (!r.under || u.includes(r.under)) continue;
+    u = !ts && (!u.length || GENERELL_NACE.test(e.naeringskode1?.kode || '')) ? [r.under, ...u] : [...u, r.under];
+  }
   const før = cache.get(o);
   let regnskap = før?.regnskap, konsernRegnskap = før?.konsernRegnskap, regnskapHentet = før?.regnskapHentet;
   if (!regnskapHentet || regnskapHentet < grense) {
@@ -212,6 +232,7 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
     formaal: (e.vedtektsfestetFormaal || e.aktivitet || []).join(' ').replace(/\s+/g, ' ').trim().slice(0, 400) || undefined,
     under: u, hoved, registre: [...new Set([...(andre.get(o) || []), ...(kilder.has('radar') ? ['Nevnt i myndighetsdokumenter'] : [])])],
     regnskap, konsernRegnskap, regnskapHentet, lisenser, lisenserHentet,
+    sektorregistre: srPer.get(o)?.map((x) => x.tekst),
     omsetningNok: siste?.omsetning != null ? Math.round(siste.omsetning * (KURS[siste.valuta] || 1)) : null,
     logo: finnLogo(o), logoForsok: før?.logoForsok, logoV: før?.logoV, logoDomene: før?.logoDomene,
   });
