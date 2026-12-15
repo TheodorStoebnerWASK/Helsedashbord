@@ -1,6 +1,6 @@
 // Kostnadsoversikt for KI-agenten (felles for WA Helse og WA Public Affairs). Bare lesing; ingen KI-kall.
 import { grenser, bruktIMåned, måned, POTTNAVN, type Kjoring, type Pott } from '@/lib/ki/budsjett';
-import { lesAnalyser } from '@/lib/ki/lager';
+import { lesAnalyserForVisning as lesAnalyser } from '@/lib/ki/lager';
 import { samletForbruk } from '@/lib/ki/manuell';
 import { lesRadar } from '@/lib/radar/visning';
 import { brukerFraCookie, COOKIE_BRUKER } from '@/lib/overvaking/lager';

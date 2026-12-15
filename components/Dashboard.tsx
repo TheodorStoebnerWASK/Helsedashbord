@@ -1,4 +1,5 @@
 'use client';
+import { Metode } from './Metode';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Data } from '@/lib/types';
 import { sok, sesjonKort, datoTid, sesjonerI, settMndStart } from '@/lib/analyse';
@@ -205,7 +206,7 @@ const FANER_PA = [
     { id: 'psammenlign', navn: 'Sammenlign', skjult: true, fane: 'pselskaper' },
     { id: 'pmarked', navn: 'Markedsoversikt', skjult: true, fane: 'pselskaper' },
     { id: 'pteam', navn: 'Rådgiveroversikt', skjult: true, fane: 'pselskaper' },
-    { id: 'ovselskaper', navn: 'Eksponeringsprofiler', skjult: true, fane: 'ovkunder' },
+    { id: 'ovselskaper', navn: 'Kunde- og selskapsprofiler', skjult: true, fane: 'ovkunder' },
     { id: 'ovrapporter', navn: 'Rapporter og varsling', skjult: true, fane: 'ovsammendrag', deler: [{ id: 'ovrapporter', navn: 'Ukesrapport' }, { id: 'ovvarsling', navn: 'Varsling' }, { id: 'ovkilder', navn: 'Kilder og kjøringer' }, { id: 'ovki', navn: 'KI-agent' }] },
   ] },
   { id: 'nyheter', navn: 'Nyheter', under: [] },
@@ -289,154 +290,22 @@ const FILTRE_START: Filtre = { sesjon: 'p:2025-2029', kategorier: [], sok: '', k
 const MED_FILTER = new Set<string>(['oversikt', 'politikk', 'kunder', 'stortinget', 'regjering']);
 
 // Kort forklaring øverst i hver visning
+// Metodeforklaring per visning (eldre kart for WA Helse; vises ikke i løpende tekst)
 const INTRO: Record<string, string> = {
-  kalender: 'Her kan du se hva som skjer de neste månedene: høringer, høringsfrister, frister for komiteens innstilling, debatter i salen og viktige datoer i budsjettåret.',
-  temaer: 'Her kan du utforske helsepolitikken tema for tema, fra kreft og legemiddeltilgang til psykisk helse og digitalisering. Klikk på et tema for undertemaer, utvikling over tid og alle saker.',
-  endringer: 'Her kan du se saker som kan bety omfattende endringer: nye lover og forskrifter, reformer, endret finansiering og nedleggelser. Sakene flagges automatisk ut fra nøkkelord, og grunnen står under hver sak.',
-  polsammendrag: 'Helsepolitikken i korte trekk: spørsmål og saker på Stortinget, høringer på gang, det siste fra departementet og i mediene, og de store endringene. Detaljene ligger i fanene til høyre.',
-  sporsmal: 'Her kan du lese alle helsespørsmål fra stortingsrepresentantene: skriftlige spørsmål, spørretimen og interpellasjoner. Grafer og sammenligninger ligger under Statistikk.',
-  spstat: 'Her kan du sammenligne helsespørsmålene etter parti, representant og tema, og se utviklingen over tid.',
-  sakstat: 'Her kan du se sakene i Stortinget fordelt på dokumenttype, og hvilke partier som står bak representantforslagene.',
-  debstat: 'Her kan du se hvilke partier og representanter som deltar mest i helsedebattene og spørretimen.',
-  saker: 'Her kan du følge sakene Stortinget behandler og høringene i komiteene, med status, saksordfører og frister.',
-  innspill: 'Her kan du se hvem som har levert høringsinnspill eller deltatt i komiteens høringer, og hva de har sagt.',
-  debatter: 'Her kan du lese hva representantene og statsrådene har sagt i helsedebattene i Stortinget og i spørretimen.',
-  voteringer: 'Her kan du se hvordan partiene har stemt i helsesaker, og hvor ofte de stemmer likt med hverandre.',
-  komite: 'Her kan du bli kjent med Helse- og omsorgskomiteen: medlemmene, rollene og hvor aktive de er.',
-  regjeringen: 'Her kan du følge Helse- og omsorgsdepartementet: nyheter, dokumenter og høringer, og se den politiske ledelsen.',
-  beslutning: 'Her kan du se alle beslutninger i Beslutningsforum om nye legemidler og metoder skal tas i bruk i sykehusene, møte for møte, med beslutning og selskap.',
-  bestilling: 'Her kan du se hva Bestillerforum har bestilt: hvilke legemidler og metoder som skal vurderes, og hvilken type vurdering de får.',
-  ema: 'Her kan du følge EMA: hvilke legemidler som har fått positiv anbefaling, godkjenning, avslag eller trukket søknaden i EU de siste to årene.',
-  metode: 'Her kan du søke opp et legemiddel, et selskap eller en metode og se hele løpet fra EMA og bestilling til beslutning.',
-  blaresept: 'Her kan du følge det politiske løpet for legemidler på blå resept, og hva som skjer på Stortinget og hos etatene.',
-  selskaper: 'Her kan du se de største helseselskapene i Norge per sektor, med ansatte, omsetning og resultat. Klikk på et selskap for regnskap, EMA-saker, studier og omtale.',
-  nyheter: 'Her kan du lese siste nytt fra Dagens Medisin, Medwatch og helsemyndighetene, sortert etter tema. Velg kilder og tidsrom, eller søk i nyhetene.',
-  radar: 'Her kan du velge et selskap og analysere det: anledninger til kontakt, metoder i Nye metoder, blå resept, pipeline, konkurrenter og omtale.',
-  kundeoversikt: 'Startsiden for kunde- og salgsarbeidet. Her ser du ukens møter, hva som krever oppfølging nå, nytt hos kundene og prospektene, og nye salgsmuligheter. Det viktigste står øverst. Filtrer på rådgiver, sektor og kundestatus. Filtrene gjelder bare den fanen du står i. Klikk på et selskap for å åpne profilen.',
-  moter: 'Alle kundemøter, kommende og gjennomførte. Filtrer på rådgiver, sektor og kundestatus, og legg inn nye møter. Hvert møte knyttes til selskapet og vises i selskapsprofilen og i Salgsoppfølging.',
-  kontakter: 'Registeret over alle selskapene: kunder, prospekter og øvrige selskaper. Søk og filtrer, og klikk på et selskap for profilen med kontaktpersoner, ansvarlig rådgiver, kundestatus, saker, salgsmuligheter, møtehistorikk og notater. Under «Kontaktinfo» finner du alle kontaktpersonene samlet, og kan laste dem ned som CSV.',
-  pitch: 'Verktøyet for det aktive salgsarbeidet. Her ser du hvem som skal kontaktes, hvilke tilbud som er sendt og hvilke prospekter som trenger oppfølging. Sett ansvarlig rådgiver, fase, siste kontakt, avtalt møte og neste steg direkte i tabellen. Alt lagres med en gang og deles med teamet.',
-  salg: 'Hvem bør vi kontakte nå, og hvorfor? Selskapene står i prioritert rekkefølge: beslutninger som er nære, ferske regulatoriske hendelser og flere grunner samtidig kommer først. Hvert selskap har en kort begrunnelse, hvor tidskritisk saken er og et anbefalt neste steg. Vil du se hva som skjer i markedet, bruk Regulatoriske saker. Vil du følge bestemte kunder, produkter eller temaer, bruk Egne søkelister.',
-  kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, terapiområder, ledelse og kontaktpersoner, hva som er aktuelt i Nye metoder og hos DMP, og teamets notater.',
-  lister: 'Hva skjer for bestemte kunder, produkter eller temaer? Lag egne søkelister, for eksempel for en kunde eller et produkt. Du ser alle treff i Stortinget, regjeringen, høringsinnspill, debatter og nyheter.',
-  regulatorisk: 'Hva skjer i markedet og i prosessene? Detaljert oversikt over de regulatoriske prosessene for kundene og prospektene: siste beslutninger i Nye metoder, kommende sakslister, blå resept hos DMP og nytt fra EMA. Velg «Alle selskaper» for å se hele markedet. Alt her er hentet automatisk.',
+  ema: 'EMA-saker de siste to årene.',
+  selskaper: 'Ansatte, omsetning og resultat per sektor.',
+  kundeoversikt: 'Filtrene gjelder bare fanen du står i.',
+  kontakter: 'Kontaktinfo kan lastes ned som CSV.',
+  pitch: 'Endringer lagres og deles med teamet.',
+  salg: 'Prioritering etter hendelse, tidspunkt og kunderelasjon. Rådgivningsforslag er ikke bekreftede behov.',
+  regulatorisk: 'Viser Nye metoder, DMP og EMA for kunder og prospekter. Velg «Alle selskaper» for hele markedet.',
 };
 
-// WA Helse: én forklaring per underfane (gjelder alle visningene i den), med ord fra brukerne selv.
+// WA Helse: metodeforklaring per underfane. Ingen løpende introtekster: fanenavnet sier hva siden er.
 const INTRO_GRUPPE: Record<string, string> = {
-  pitch: 'Her følger vi opp kunder og prospekter. Se hvem som skal kontaktes, hvilke møter som er avtalt, og hva som er neste steg i salgsarbeidet.',
-  kontakter: 'Søk blant selskaper i helsemarkedet, våre kunder og prospekter. Klikk på et selskap for å se kontaktpersoner, økonomi, aktuelle saker og vår dialog med selskapet.',
-  salg: 'Selskaper vi bør vurdere å kontakte, basert på utviklingen i helsemarkedet, regulatoriske prosesser og politiske beslutninger.',
-  moter: 'Oversikt over kommende og avholdte møter med kunder og prospekter. Møtene knyttes automatisk til selskapet og den ansvarlige rådgiveren.',
-  mitt: 'Dine kunder, prospekter, møter og oppfølginger samlet på ett sted.',
-  selskaper: 'Utforsk det norske helsemarkedet. Se de største selskapene innen hver sektor, sammenlign økonomi og ansatte, og gå videre til selskapsprofilene.',
-  kommer: 'Følg legemidler under utvikling og legemidler som nærmer seg det norske markedet. Se hvilke selskaper som står bak, og hvor langt de har kommet i godkjenningsprosessen.',
-  beslutning: 'Følg veien fra godkjenning av et legemiddel til offentlig finansiering og tilgang for norske pasienter.',
-  nyheter: 'Siste nytt fra helsemediene og helsemyndighetene. Følg utviklingen i helsemarkedet, eller se saker som er relevante for dine kunder og prospekter.',
-  // Oversikt har egen overskrift og ingress i visningen
-  kalender: 'Kommende høringsfrister, stortingsbehandlinger, beslutninger og viktige datoer i budsjettåret.',
-  polalle: 'Søk i stortingssaker, høringer, spørsmål, debatter og regjeringsdokumenter. Se hva som er foreslått, diskutert og vedtatt.',
-  temaer: 'Følg den politiske utviklingen innen ulike helseområder. Se aktuelle saker, hva politikerne har sagt, og hvordan oppmerksomheten har utviklet seg over tid.',
-  komite: 'Sentrale aktører i norsk helsepolitikk. Se hvem som har ansvar for ulike områder, hvilke saker de arbeider med, og hva de har sagt om ulike helsetemaer.',
-  polstat: 'All politisk statistikk samlet: aktivitet over tid, spørsmål, saker og høringer, debatter og voteringer. Velg stortingsperiode øverst på hver side.',
+  polstat: 'Velg stortingsperiode på den aktuelle statistikksiden.',
 };
 
-// Forklaringene for WA Maritim og WA Kritisk infrastruktur, med fagfeltets egne ord
-const introSektor = (): Record<string, string> => {
-  const s = S();
-  return {
-    polsammendrag: `${s.politikken} i korte trekk: spørsmål og saker på Stortinget, høringer på gang, det siste fra departementet og i mediene, og de store endringene. Detaljene ligger i fanene til høyre.`,
-    kalender: 'Her kan du se hva som skjer de neste månedene: høringer, høringsfrister, frister for komiteens innstilling, debatter i salen og viktige datoer i budsjettåret.',
-    temaer: `Her kan du utforske ${s.politikken.toLowerCase()} tema for tema. Klikk på et tema for utvikling over tid og alle saker.`,
-    endringer: 'Her kan du se saker som kan bety omfattende endringer: nye lover og forskrifter, reformer, nye ordninger og nedleggelser. Sakene flagges automatisk ut fra nøkkelord, og grunnen står under hver sak.',
-    sporsmal: `Her kan du lese alle ${s.sp} fra stortingsrepresentantene: skriftlige spørsmål, spørretimen og interpellasjoner. Spørsmål til ${s.ministeren} er alltid med. Grafer og sammenligninger ligger under Statistikk.`,
-    spstat: `Her kan du sammenligne ${s.sp} etter parti, representant og tema, og se utviklingen over tid.`,
-    sakstat: 'Her kan du se sakene i Stortinget fordelt på dokumenttype, og hvilke partier som står bak representantforslagene.',
-    debstat: `Her kan du se hvilke partier og representanter som deltar mest i ${s.debattene} og spørretimen.`,
-    saker: `Her kan du følge sakene Stortinget behandler og høringene i ${s.komite.toLowerCase()} og andre komiteer, med status, saksordfører og frister.`,
-    innspill: 'Her kan du se hvem som har levert høringsinnspill eller deltatt i komiteens høringer, og hva de har sagt.',
-    debatter: `Her kan du lese hva representantene og statsrådene har sagt i ${s.debattene} i Stortinget og i spørretimen.`,
-    voteringer: `Her kan du se hvordan partiene har stemt i ${s.saker}, og hvor ofte de stemmer likt med hverandre.`,
-    komite: `Sentrale aktører i ${s.politikken.toLowerCase()}: ${s.komite}, regjeringen og departementene, etatene og organisasjonene. Se hvem som har ansvar, hvilke saker de arbeider med og hva de har sagt.`,
-    polalle: 'Søk i stortingssaker, høringer, spørsmål, debatter og regjeringsdokumenter. Se hva som er foreslått, diskutert og vedtatt.',
-    polstat: 'All politisk statistikk samlet: aktivitet over tid, spørsmål, saker og høringer, debatter og voteringer. Velg stortingsperiode øverst på hver side.',
-    regjeringen: `Her kan du følge ${s.dep}: nyheter, dokumenter og høringer, og se den politiske ledelsen.`,
-    etater: `Her finner du departementene, direktoratene, tilsynene og etatene som betyr mest for ${s.feltet}, og hvor ofte de nevnes i sakene.`,
-    marked: s.id === 'kritisk'
-      ? 'Her finner du virksomhetene innen kritisk infrastruktur, fra kraft og nett til vei, bane, havn og vann og avløp. Filtrer på offentlig eide for å se de offentlige aktørene. Klikk på en virksomhet for vinkel, kontakter og notater.'
-      : 'Her finner du de største selskapene og organisasjonene i maritim sektor: rederier, offshore, verft, leverandører, havner, havbruk, fiskeri og sjømat. Klikk på et selskap for vinkel, kontakter og notater.',
-    anbud: 'Her ser du offentlige anbud på kommunikasjon, rådgivning, beredskap og markedsføring, med frist, oppdragsgiver og hvem som vant. Velg «Kritisk infrastruktur» for anbud fra vei, bane, kraft, vann og avløp, havner og beredskap, eller «Alle offentlige» for resten.',
-    pitch: 'Her følger vi opp kunder og prospekter. Se hvem som skal kontaktes, hvilke møter som er avtalt, og hva som er neste steg i salgsarbeidet. Pitchlisten fra Excel kan importeres nederst.',
-    moter: 'Oversikt over kommende og avholdte møter med kunder og prospekter. Møtene knyttes automatisk til selskapet og den ansvarlige rådgiveren.',
-    kontakter: `Søk blant selskapene i ${s.id === 'kritisk' ? 'kritisk infrastruktur' : 'maritim sektor'}, våre kunder og prospekter. Klikk på et selskap for å se kontaktpersoner, økonomi, aktuelle saker og vår dialog med selskapet.`,
-    mitt: 'Dine kunder, prospekter, møter og oppfølginger samlet på ett sted.',
-    nyheter: 'Her kan du lese siste nytt fra fagmediene, sortert etter tema. Velg kilder og tidsrom, eller søk i nyhetene.',
-    kundeoversikt: `Her ser du hva som skjer med kundene og prospektene: saker i fagmediene, omtale i Stortinget og fra departementet, høringsinnspill${s.id === 'kritisk' ? ' og anbud' : ''}. Øverst står ukens møter. Velg et navn under «Hvem hos WA» for å se bare dine kunder.`,
-    salg: `Selskaper vi bør vurdere å kontakte. Her ser du selskaper som ikke er kunder ennå, rangert etter hvor mye som skjer rundt dem: høringsinnspill, omtale i politikken${s.id === 'kritisk' ? ', anbud' : ''}, saker i fagmediene og store endringer i regnskapet.`,
-    kundekort: 'Her finner du alt om ett selskap samlet: hva de driver med, regnskap, ledelse og kontaktpersoner, hva som er aktuelt i mediene og politikken, og teamets notater.',
-    ...(s.id === 'pa' ? {
-      temaer: 'Her kan du utforske norsk politikk område for område. Områdene følger Stortingets fagkomiteer: saker får området til komiteen de ligger i, spørsmål området til statsråden de stilles til. Klikk på et område for utvikling over tid og alle saker.',
-      sporsmal: 'Alle spørsmål fra stortingsrepresentantene til regjeringen: skriftlige spørsmål, spørretimen og interpellasjoner. Filtrer på representant, parti, statsråd, område, besvart og tidsrom. Åpne et spørsmål for å lese spørsmål og svar, og finn lignende spørsmål med ett klikk.',
-      ssammendrag: 'Det viktigste som skjer på Stortinget nå: hva som kommer opp i salen, saker med frist for innstilling, høringer og innspillsfrister, nye forslag, siste vedtak og hvor aktiviteten øker. Sammensetningen står øverst.',
-      representanter: 'Alle stortingsrepresentantene. Søk og filtrer på parti, komité, valgdistrikt og verv, sammenlign aktiviteten på et område, eller åpne en profil med verv, bakgrunn, spørsmål, forslag, saksordførerskap og debattinnlegg. Antall er aktivitet, ikke innflytelse.',
-      partier: 'Partiene på Stortinget med seter, ledelse og aktivitet. Sammenlign partiene på et område, også per representant.',
-      horinger: 'Høringene i Stortingets komiteer: åpne innspillsfrister, kommende muntlige høringer, gjennomførte høringer og innspillene. Søk på en organisasjon for å se hvor den har deltatt. Regjeringens høringer ligger under Regjeringen.',
-      adagsorden: 'Hvilke politikkområder som får oppmerksomhet på Stortinget, nå og over tid fra 2009, i antall og som andel av alt.',
-      aaktivitet: 'Hvor mye Stortinget og partiene gjør: saker, forslag, saksordførerskap, spørsmål og behandlingstid, i antall og per representant.',
-      avoteringer: 'Hvordan partiene stemmer, hvem de stemmer med og hvor ofte forslag blir vedtatt eller forkastet.',
-      ahoringer: 'Hvor mange høringer komiteene holder, på hvilke områder, og hvilke organisasjoner som deltar mest.',
-      aregjering: 'Forholdet mellom regjeringen og Stortinget: hvem som spør hvilke statsråder, svartider og utviklingen over tid.',
-      spstat: 'Her kan du sammenligne spørsmålene etter parti, representant og område, og se utviklingen over tid.',
-      saker: 'Alle sakene Stortinget behandler, med filtre for komité, sakstype, status, saksordfører og dato. Åpne en sak for saksgangen, innstillingen, vedtaket og voteringene. Her finner du også siste vedtak og anmodningsvedtakene.',
-      voteringer: 'Her kan du se hvordan partiene har stemt i sakene i Stortinget, og hvor ofte de stemmer likt med hverandre.',
-      komiteer: 'Stortingets fagkomiteer. Åpne en komité for sammensetning, saker, frister og aktivitet.',
-      regjeringen: 'Her finner du alle statsrådene og alt departementene publiserer: nyheter, pressemeldinger, høringer, NOU-er, proposisjoner og meldinger. Velg departement for å snevre inn.',
-      etater: 'Departementene med statsråd, budsjett, vesentlige saker og åpne høringer. Åpne et departement for hele profilen.',
-      rsammendrag: 'Følg regjeringens politiske prioriteringer, regulatoriske endringer og kommende beslutninger.',
-      rledelse: 'Statsrådene, statssekretærene og de politiske rådgiverne, med profil for hver person.',
-      rforvaltning: 'Departementene og de underliggende virksomhetene: organisasjonskart, alle statlige virksomheter og hvem som har ansvar for et fagområde.',
-      rhoringer: 'Departementenes høringer, sortert etter frist. Stortingets komitéhøringer ligger under Stortinget.',
-      rutredninger: 'Utvalg, NOU-er, utredninger, meldinger, strategier og handlingsplaner, med dokumentert oppfølging.',
-      rpubliseringer: 'Alt departementene publiserer på regjeringen.no, med vesentlige saker markert.',
-      vsammendrag: 'Velgeratferd, politiske prioriteringer og holdninger over tid. Basert på norsk valgforskning og valgstatistikk.',
-      vvandring: 'Hvordan velgerne beveget seg mellom partiene: velgerstrømmer, hvor hvert partis velgere kom fra og gikk, netto vinning og tap siden 1989, lojalitet, mobilisering av hjemmesittere, når velgerne bestemte seg og taktisk stemmegivning. Velg stortingsvalg eller lokalvalg.',
-      vprofil: 'Hvem stemmer hva: partivalg etter kjønn, alder, utdanning, inntekt, arbeid, sektor, yrke og innvandringsbakgrunn. Se hva en gruppe stemmer, et partis oppslutning over tid eller sammenlign to valg.',
-      vsaker: 'Sakene velgerne stemmer på og partiene som eier dem. Velg et politikkområde for å se viktighet over tid, viktighet etter parti, sakseierskap, medienes dagsorden og hva velgerne mener på området.',
-      vholdning: 'Velgernes holdninger og tillit: venstre-høyre, skillelinjer og polarisering, tillit til Stortinget, regjeringen, partiene og politikerne, regjeringspreferanser, politisk interesse og mediebruk.',
-      vhistorikk: 'Valgresultater fra 1945: oppslutning, mandater og blokker, valgdeltakelse, resultater per fylke og forskjellen mellom storting, fylke og kommune. Velg valgtype, periode og partier.',
-      pastat: 'Her ser du hele Stortinget i tall: spørsmål og saker per komité og parti, hvem som spør hvem, svartider og utviklingen over tid.',
-      nyheter: 'Her kan du lese politiske nyheter fra riksmediene, næringslivsavisene, de politiske fagmediene og regionavisene. Bare saker som handler om politikk tas med. Velg kilder og tidsrom, eller søk i nyhetene.',
-      kalender: 'Her kan du se hva som skjer på Stortinget de neste ukene: dagsorden i salen, høringer, høringsfrister, frister for komiteenes innstillinger og datoene i budsjettåret.',
-      nokkeltall: 'Konjunkturene: prisvekst, styringsrente, BNP, ledighet og kronekurs. SSB og Norges Bank.',
-      budsjett: 'Valgt budsjettår og -versjon: hovedtall, utgifter per departement og programområde og de største endringene.',
-      osammendrag: 'Utviklingen i norsk økonomi, politiske budsjettprioriteringer og endringer i næringslivets rammevilkår.',
-      bendring: 'Sammenlign budsjettår og -versjoner per departement, programområde, kapittel og post, i løpende eller faste priser.',
-      bpost: 'Alle kapitler og poster med endring fra året før. Åpne en post for historikk, kilde og dokumenter.',
-      bprosess: 'Hvor budsjettet står i behandlingen, kommende milepæler og budsjettsakene i Stortinget.',
-      pregjering: 'Regjeringenes budsjettforslag siden 2013: hovedbudskap, satsinger og kutt i egne ord, og de største endringene.',
-      finanspolitikk: 'Oljepengebruken mot handlingsregelen, budsjettimpulsen, anslag mot utfall og fondets verdi siden 2006.',
-      prioriteringer: 'Fordelingen mellom politikkområdene over tid i kroner, faste priser, realvekst og andel av budsjettet.',
-      skatt: 'Skatte- og avgiftsendringer, satser og historikk, og de politiske sakene om skatt og avgift.',
-      naering: 'Bransjenes økonomiske utvikling, politiske rammevilkår, offentlige virkemidler og aktuelle saker.',
-      noff: 'Offentlig forvaltnings inntekter, utgifter og overskudd og statens petroleumsinntekter.',
-      nhus: 'Reallønn, boligpriser, gjeld og konsum.',
-      narbeid: 'Ledighet, sysselsetting, ledige stillinger, sykefravær og uføretrygd.',
-      nnaering: 'Konkurser, produktivitet og verdiskaping per næring.',
-      nlang: 'Forsørgerbrøken, produktivitetsveksten og BNP over tid.',
-      nint: 'Norge mot Sverige, Danmark, Finland og EU.',
-      nprognose: 'SSBs prognoser, adskilt fra observerte tall.',
-      malinger: 'Her ser du alle meningsmålingene fra Poll of polls: stortingsvalg siden 2008, og lokale målinger for fylkesting og kommunestyrer. Nå viser snittet, endringene og mandatene i dag; Over tid viser utviklingen med valg, regjeringsskifter og andre hendelser, blokkene og valgkampene; Byråer viser forskjellene mellom byråene og hvor godt målingene traff valgresultatet. Dataene oppdateres hver dag.',
-      msammendrag: '',
-      mparti: 'Partienes oppslutning over tid med felles filtre: periode, månedssnitt, glidende snitt eller enkeltmålinger, partier, institutt og oppdragsgiver, og en valgfri politisk tidslinje. Under finner du endringer, ett partis samlede historikk, sammenligning av to partier og forskjellene mellom instituttene.',
-      mmandat: 'Mandatfordelingen etter Poll of polls sin siste beregning, en flertallskalkulator for selvvalgte partier, hva sperregrensen betyr for mandatene og utviklingen i mandater per parti og blokk. Etablerte samarbeid er skilt fra kombinasjoner som bare er matematisk mulige.',
-      mhistorisk: 'Hele målingshistorikken siden 2008: partiene på samme tidspunkt i hver stortingsperiode, regjeringspartienes utvikling fra tiltredelse, valgkampene med felles tidsakse, målingene mot valgresultatene, instituttenes treffsikkerhet og partienes rekorder.',
-      mlokal: 'Kommunestyre- og fylkestingsmålinger i kart: største parti, endring fra lokalvalget 2023 og hvor gammel siste måling er. Klikk en kommune eller et fylke for siste måling, valgresultat, historikk og mulige flertall. Kommuner uten ferske målinger er grå.',
-      markiv: 'Alle enkeltmålinger for storting, kommunestyre og fylkesting. Filtrer etter dato, institutt, oppdragsgiver, kommune og fylke, sorter etter parti, lag graf av utvalget eller huk av flere målinger for å sammenligne dem.',
-      kommuner: 'Her ser du kommunestyrene etter valget i 2023 i et interaktivt kart: største parti, ordfører og fordelingen av representantene. Klikk på en kommune for detaljene, de valgte representantene og lokale målinger.',
-      fylker: 'Her ser du fylkestingene etter valget i 2023: største parti, fylkesordfører og fordelingen av representantene. Klikk på et fylke for detaljene, de valgte representantene og lokale målinger.',
-    } : {}),
-  };
-};
 
 const ALLE_DASHBORD = [{ id: 'helse', navn: 'WA Helse', sti: '/' }, { id: 'maritim', navn: 'WA Maritim', sti: '/maritim' }, { id: 'kritisk', navn: 'WA Kritisk infrastruktur', sti: '/kritisk' }, { id: 'pa', navn: 'WA Public Affairs', sti: '/pa' }];
 
@@ -471,41 +340,26 @@ function DashbordVelger() {
   );
 }
 
-// WA Public Affairs: korte forklaringer for Oversikt og Nyheter
-const INTRO_PA: Record<string, string> = {
-  temaer: 'Politikkområdene med aktuelle prosesser, nye forslag, høringer og milepæler. Klikk på et område for beslutningstakere og signaler fra Overvåking.',
-  endringer: 'Saker som kan gi store endringer, samlet per prosess fra forslag og høring til vedtak. Vurderingen er automatisk og bygger på nøkkelord.',
-  nyheter: '',
-  // Sammendragene forklarer seg selv
-  ssammendrag: '', rsammendrag: '', osammendrag: '', vsammendrag: '', msammendrag: '',
-  // Korte, konkrete introer
-  representanter: 'Alle stortingsrepresentantene. Klikk på et navn for profil.',
-  partier: 'Partiene på Stortinget: seter, ledelse og aktivitet.',
-  komiteer: 'Fagkomiteene. Klikk på en komité for sammensetning, saker og frister.',
-  saker: 'Alle saker til behandling og siste vedtak.',
-  regjeringen: 'Statsrådene og alt departementene publiserer.',
-  rforvaltning: 'Departementene og de underliggende virksomhetene.',
-  vvandring: 'Hvordan velgerne beveget seg mellom partiene.',
-  vprofil: 'Partivalg etter kjønn, alder, utdanning, inntekt, yrke og bakgrunn.',
-  vsaker: 'Sakene velgerne stemmer på, og partiene som eier dem.',
-  vholdning: 'Holdninger, polarisering og tillit til politiske institusjoner.',
-  vhistorikk: 'Valgresultater fra 1945 for storting, fylke og kommune.',
-  mparti: 'Partienes oppslutning over tid.',
-  mmandat: 'Mandatfordeling, flertallskalkulator og sperregrensen.',
-  mhistorisk: 'Målingshistorikken siden 2008 og målingene mot valgresultatene.',
-  mlokal: 'Kommunestyremålinger i kart.',
-  mfylke: 'Fylkestingsmålinger i kart.',
-  markiv: 'Alle enkeltmålinger for storting, kommunestyre og fylkesting.',
-  kommuner: 'Kommunestyrene etter valget i 2023, ordførere og lokale målinger.',
-  fylker: 'Fylkestingene etter valget i 2023, fylkesordførere og lokale målinger.',
-  kalender: 'Kommende behandlinger, høringer og frister.',
+// WA Public Affairs: forklaringer som hører hjemme i metode, ikke i løpende visning
+const METODE_PA: Record<string, string> = {
+  vhistorikk: 'Valgresultater fra 1945.',
+  mhistorisk: 'Målinger fra 2008.',
+  kommuner: 'Kommunestyrene etter valget i 2023.',
+  fylker: 'Fylkestingene etter valget i 2023.',
+  representanter: 'Antall er aktivitet, ikke innflytelse.',
+  temaer: 'Områdene følger Stortingets fagkomiteer: saker får området til komiteen de ligger i, spørsmål området til statsråden de stilles til.',
+};
+// Maritim og Kritisk: bare metode og forbehold. Fanenavnet sier hva siden er.
+const METODE_SEKTOR: Record<string, string> = {
+  endringer: 'Automatisk utvalg basert på nøkkelord. Grunnen står under hver sak.',
+  salg: 'Rangert etter aktivitet rundt selskapet: høringsinnspill, politisk omtale, anbud og saker i fagmediene. Rangeringen er ikke en vurdering av kjøpsvilje.',
+  moter: 'Møtene knyttes automatisk til selskapet og ansvarlig rådgiver.',
 };
 
 export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   settSektor(sektor);
   const { faner: FANER_AKTIV, FORELDER, GRUPPE, SIDER } = KART[sektor];
 
-  const INTRO_AKTIV = sektor === 'helse' ? INTRO : sektor === 'pa' ? { ...introSektor(), ...INTRO_PA } : introSektor();
   const [data, setData] = useState<Data | null>(null);
   const [feil, setFeil] = useState('');
   const [hoved, setHoved] = useState<Hoved>('oversikt');
@@ -772,10 +626,13 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
           })()}
           {(() => {
             // WA Helse: forklaringen for underfanen. Visninger uten egen fane (profilen) har ingen.
-            const t = sektor === 'helse' ? INTRO_GRUPPE[GRUPPE[aktivUnder]?.id || hoved] : INTRO_AKTIV[aktivUnder || hoved];
+            const t = sektor === 'helse' ? INTRO_GRUPPE[GRUPPE[aktivUnder]?.id || hoved] || INTRO[aktivUnder || hoved] : '';
             // Ingen ingress på enkeltsider (en sak, en profil) i Politikk
             const enkelside = sektor !== 'pa' && hoved === 'politikk' && !!tredje && !tredje.startsWith('type:') && aktivUnder !== 'komite';
-            return t && aktivUnder !== 'profil' && !enkelside && !(sektor !== 'pa' && aktivUnder === 'temaer' && tema) ? <p className="visning-intro">{t}</p> : null;
+            if (aktivUnder === 'profil' || enkelside || (sektor !== 'pa' && aktivUnder === 'temaer' && tema)) return null;
+            // Forklaringen av metode og forbehold ligger i en lukket metodeboks. Ingen innledende ingress.
+            const m = sektor === 'helse' ? t : sektor === 'pa' ? METODE_PA[aktivUnder || hoved] : METODE_SEKTOR[aktivUnder || hoved];
+            return m ? <Metode tittel="Om visningen">{m}</Metode> : null;
           })()}
           {sektor !== 'pa' && <MoteImport />}
           {vis('sammendrag') && (sektor !== 'pa' ? <Salgsforside /> : <PaSammendrag />)}

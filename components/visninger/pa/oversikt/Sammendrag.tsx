@@ -34,8 +34,8 @@ export function PaSammendrag() {
       <div className="stats">
         <Stat tall={tall.nye7.length} etikett="nye politiske saker" hint="siste 7 dager" onClick={() => paGaTil('oversikt/endringer', { periode: '7', store: false })} />
         <Stat tall={tall.horinger.length} etikett="åpne høringer" hint={tall.depNye.length ? `med kjent frist, ${tall.depNye.length} til uten oppgitt frist` : 'med kjent frist'} onClick={() => paGaTil('oversikt/kalender', { type: 'frist' })} />
-        {radar && radar.signaler > 0 && <Stat tall={radar.signaler} etikett="relevante politiske signaler" hint={radar.analyserte ? `siste 14 dager, ${radar.analyserte} analysert` : 'siste 14 dager, regelbasert'} onClick={() => tilRadar('ovsignaler', {})} />}
-        {radar && radar.kandidater > 0 && <Stat tall={radar.kandidater} etikett="salgskandidater til vurdering" hint="analysert, ikke behandlet" onClick={() => tilRadar('ovmuligheter', {})} />}
+        {radar && radar.signaler > 0 && <Stat tall={radar.signaler} etikett="Politiske signaler" hint={radar.analyserte ? `siste 14 dager, ${radar.analyserte} analysert` : 'siste 14 dager, regelbasert'} onClick={() => tilRadar('ovsignaler', {})} />}
+        {radar && radar.kandidater > 0 && <Stat tall={radar.kandidater} etikett="Salgsmuligheter til vurdering" hint="analysert, ikke behandlet" onClick={() => tilRadar('ovmuligheter', {})} />}
         {(!radar || !radar.kandidater) && <Stat tall={tall.tilBeh.length} etikett="saker til behandling" hint="på Stortinget" onClick={() => paGaTil('stortinget/saker', { status: 'Til behandling' })} />}
       </div>
 
@@ -345,7 +345,7 @@ function Milepaler() {
 // og nye saker som berører eksisterende kunder. Bare saker som har passert kontekstkontrollene.
 function OvervakingFunn() {
   const { r, feil: rf } = useRadar();
-  const feil = !r && rf ? 'Kunder og salg svarte ikke. Prøv igjen senere.' : '';
+  const feil = !r && rf ? 'Kunne ikke hente salgsmuligheter og kundesaker.' : '';
   const { salg, kunder } = useMemo(() => {
     if (!r) return { salg: [], kunder: [] };
     const siden = (dager: number) => new Date(Date.now() - dager * 864e5).toISOString().slice(0, 10);

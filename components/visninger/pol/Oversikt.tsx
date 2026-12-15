@@ -93,7 +93,6 @@ export function PolOversikt() {
   return (
     <div className="pol-oversikt">
       <h2 className="side-tittel">{S().politikken} akkurat nå</h2>
-      <p className="visning-intro">Viktige saker, kommende beslutninger og utviklingen på Stortinget og i regjeringen.</p>
 
       <div className="stats">
         <Stat tall={tall.viktige.length} etikett="viktige saker siste 30 dager" hint="Automatisk vurdert" onClick={() => gaTil('polalle', { type: 'viktige' })} />

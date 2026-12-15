@@ -69,10 +69,10 @@ function SakListe() {
         </div>
         <Seksjon tittel={`Til behandling (${tilBeh.length})`}>
           {tilBeh.length ? <ul className="elementer">{tilBeh.slice(0, 12).map((e) => <SakKort key={e.id} e={e} />)}</ul> : <p className="tomt">Ingen saker til behandling i utvalget.</p>}
-          {tilBeh.length > 12 && <p className="dempet liten-tekst">Viser de 12 med nærmeste frist for innstilling. Alle står i listen under.</p>}
+          {tilBeh.length > 12 && <p className="dempet liten-tekst">De 12 sakene med nærmest innstillingsfrist.</p>}
         </Seksjon>
         <Seksjon tittel={`Alle saker i utvalget (${saker.length})`}><ElementListe liste={saker} tom={alle.length ? 'Ingen saker passer med filtrene.' : 'Ingen saker i valgt periode og område.'} /></Seksjon>
-        <p className="dempet liten-tekst">Datoen er når saken sist ble oppdatert hos Stortinget. Klikk «Åpne saken» for saksgang, dokumenter, innstilling, vedtak og voteringer.</p>
+        <p className="dempet liten-tekst">Dato for siste oppdatering hos Stortinget.</p>
       </>}
       {vis === 'vedtak' && <SisteVedtak />}
       {vis === 'anmodning' && <Anmodning />}

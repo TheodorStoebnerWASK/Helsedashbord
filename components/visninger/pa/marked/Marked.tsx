@@ -404,7 +404,7 @@ function Teamkort({ per, valgt }: { per?: Record<string, { kunde: number; prospe
       return (
         <a key={p.id} className={`team-kort${valgt === p.id ? ' valgt' : ''}`} href={`#kunder/pteam/${p.id}`} title={`Oversikt for ${p.fullt}`}>
           <img src={`/team/${p.id}.jpg`} alt="" width={44} height={44} />
-          <span><b>{p.navn}</b><span className="dempet liten-tekst">{n ? `${n.kunde} kunde${n.kunde === 1 ? '' : 'r'} · ${n.prospekt} prospekt${n.prospekt === 1 ? '' : 'er'}` : 'Ingen ansvar registrert'}</span></span>
+          <span><b>{p.navn}</b><span className="dempet liten-tekst">{n ? `${n.kunde} kunde${n.kunde === 1 ? '' : 'r'} · ${n.prospekt} prospekt${n.prospekt === 1 ? '' : 'er'}` : 'Ingen ansvarlig'}</span></span>
         </a>
       );
     })}</div>
@@ -646,7 +646,7 @@ function ProfilSaker({ orgnr, reserve }: { orgnr: string; reserve: ProfilData['s
         {bransje.length > 0 && (
           <details className="ks-detaljer">
             <summary>Bransjetreff uten nok begrunnelse ({bransje.length})</summary>
-            <p className="dempet liten-tekst">Saker som gjelder bransjen eller næringskoden, men der kilden ikke viser at akkurat dette selskapet er berørt.</p>
+            <p className="dempet liten-tekst">Bransjetreff uten dokumentert selskapskobling.</p>
             <ul className="ks-saker">{bransje.map((x) => <SakKort key={x.id} s={x} merknad={merk(x)} />)}</ul>
           </details>
         )}

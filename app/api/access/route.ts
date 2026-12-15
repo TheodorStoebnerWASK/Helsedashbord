@@ -1,5 +1,5 @@
 import data from '@/data/access.json';
-import { lesAnalyser } from '@/lib/ki/lager';
+import { lesAnalyserForVisning as lesAnalyser } from '@/lib/ki/lager';
 
 // Store data lastes bare når fanen åpnes. Beskyttet av middleware som resten.
 export const dynamic = 'force-static';

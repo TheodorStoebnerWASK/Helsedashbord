@@ -156,7 +156,7 @@ export function Kontaktinfo() {
             </div>
           </div>
         ))}
-        <p className="dempet liten-tekst">Daglig leder og styreleder hentes fra Brønnøysundregistrene. E-post og mobil legger dere inn selv; det lagres privat og vises bare for innloggede.</p>
+        <p className="dempet liten-tekst">Ledelse: Brønnøysundregistrene. Kontaktopplysninger registreres av teamet og krever innlogging.</p>
       </Seksjon>
     </>
   );

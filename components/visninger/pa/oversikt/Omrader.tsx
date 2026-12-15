@@ -112,8 +112,8 @@ function OmradeSide({ id, tilbake }: { id: string; tilbake: () => void }) {
         <Seksjon tittel="Høringer og frister" hoyre={<button className="lenkeknapp" onClick={() => paGaTil('oversikt/kalender')}>Kalender</button>}>
           {frister.filter((h) => h.type === 'frist' || h.type === 'horing').length === 0 ? <p className="tomt">Ingen kjente frister fremover.</p> : <ul className="pa-kal-kompakt">{frister.filter((h) => h.type === 'frist' || h.type === 'horing').slice(0, 6).map((h) => <KalRadKompakt key={h.id} h={h} />)}</ul>}
         </Seksjon>
-        <Seksjon tittel="Kommende milepæler">
-          {milepaler.length === 0 ? <p className="tomt">Ingen kjente milepæler fremover.</p> : <ul className="pa-kal-kompakt">{milepaler.slice(0, 6).map((h) => <KalRadKompakt key={h.id} h={h} />)}</ul>}
+        <Seksjon tittel="Kommende hendelser">
+          {milepaler.length === 0 ? <p className="tomt">Ingen kjente kommende hendelser.</p> : <ul className="pa-kal-kompakt">{milepaler.slice(0, 6).map((h) => <KalRadKompakt key={h.id} h={h} />)}</ul>}
         </Seksjon>
       </div>
       <div className="pa-to-kolonner">
@@ -174,7 +174,7 @@ function OmradeSide({ id, tilbake }: { id: string; tilbake: () => void }) {
   );
 }
 
-/** Signaler fra Overvåking i dokumenter som hører til politikkområdet. Bare signaler som har passert kontekstkontrollene. */
+/** Politiske signaler i dokumenter som hører til politikkområdet. Bare signaler som har passert kontekstkontrollene. */
 function OmradeSignaler({ urler }: { urler: Set<string> }) {
   const r = useAlleSignaler();
   const liste = useMemo(() => {
@@ -185,8 +185,8 @@ function OmradeSignaler({ urler }: { urler: Set<string> }) {
       .filter((s) => { const k = s.prosess || s.dok; if (sett.has(k)) return false; sett.add(k); return true; }).slice(0, 5);
   }, [r, urler]);
   return (
-    <Seksjon tittel="Signaler fra Overvåking" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Overvåking</a>}>
-      {!r ? <p className="tomt"><span className="spinner" /> Henter …</p> : liste.length === 0 ? <p className="tomt">Ingen politiske signaler i dokumentene på området.</p> : (
+    <Seksjon tittel="Politiske signaler" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Overvåking</a>}>
+      {!r ? <p className="tomt"><span className="spinner" /> Henter …</p> : liste.length === 0 ? <p className="tomt">Ingen registrerte signaler på området.</p> : (
         <ul className="pa-funn">{liste.map((s) => (
           <li key={s.id}><span className="pa-dato">{s.dato ? new Date(s.dato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) : ''}</span>
             <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilRadar('ovsignaler', { id: s.id })}>{s.tittel}</button>

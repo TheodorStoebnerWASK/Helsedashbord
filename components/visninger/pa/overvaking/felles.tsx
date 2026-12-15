@@ -232,7 +232,7 @@ export function TilgangValg({ tilgang, medlemmer, meg, sett }: { tilgang: Tilgan
           <button key={x} type="button" role="radio" aria-checked={tilgang === x} className={tilgang === x ? 'på' : ''} onClick={() => sett(x, medlemmer)}>{TILGANG_NAVN[x]}</button>
         ))}
       </div>
-      <p className="dempet liten-tekst">{tilgang === 'personlig' ? 'Bare du ser dette.' : tilgang === 'delt' ? 'Synlig for kollegene du velger. Hver person har sin egen lesestatus.' : 'Synlig for alle i Wergeland Apenes, som kan abonnere i stedet for å lage et likt søk.'}</p>
+      <p className="dempet liten-tekst">{tilgang === 'personlig' ? 'Bare du ser dette.' : tilgang === 'delt' ? 'Bare valgte kolleger har tilgang. Lesestatus er personlig.' : 'Alle i WA kan se og abonnere på søket.'}</p>
       {tilgang === 'delt' && (
         <>
           <div className="chips">

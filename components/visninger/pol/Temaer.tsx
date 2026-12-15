@@ -108,7 +108,7 @@ function TemaOversikt({ apne }: { apne: (id: string) => void }) {
         );
       })}
       <Graf spec={graf} onPunkt={(k) => apne(topp[k].t.id)} />
-      <p className="dempet liten-tekst">Et tema kan høre til flere grupper. Temaene bygger på den automatiske sorteringen av sakene (KI fra 2021, nøkkelord før), og noen få er søkebaserte.</p>
+      <p className="dempet liten-tekst">Temaene kan overlappe. KI-sortering fra 2021, nøkkelord før 2021; enkelte temaer bygger på søk.</p>
     </div>
   );
 }

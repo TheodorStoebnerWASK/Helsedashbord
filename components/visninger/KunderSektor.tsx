@@ -16,6 +16,7 @@ import { S, api } from '@/lib/sektor';
 import { signalerFor, TREFF_FARGE, TREFF_NAVN, type AnbudKort, type Signaler, type Treff } from '@/lib/sektorSignal';
 import type { InnspillData, KundeStatus, MarkedData, Selskap } from '@/lib/types';
 import type { SektorKategori } from '@/lib/sektorMarked';
+import { helSetning } from '@/lib/tekst';
 
 type Data = MarkedData & { kategorier: SektorKategori[] };
 const mill = (n?: number | null) => (n == null ? '–' : `${(n / 1e6).toLocaleString('nb-NO', { maximumFractionDigits: Math.abs(n) >= 1e10 ? 0 : 1 })} mill.`);
@@ -44,7 +45,7 @@ export function TreffRad({ t, s, status }: { t: Treff; s?: Selskap; status?: Kun
       <span className="besl-merke" style={{ ['--bf' as string]: t.type === 'nyhet' ? kildeFarge(t.kilde, data.nyhetskilder) : TREFF_FARGE[t.type] }}>{kilde}</span>
       <div>
         {t.url ? <a href={t.url} target="_blank" rel="noreferrer"><b>{t.tittel}</b></a> : <b>{t.tittel}</b>}
-        {t.tekst && <span className="liten-tekst"> {t.tekst.slice(0, 160)}{t.tekst.length > 160 ? ' …' : ''}</span>}
+        {t.tekst && <span className="liten-tekst"> {helSetning(t.tekst, 160)}</span>}
         <div className="liten-tekst dempet">{s && <><SelskapNavn s={s} status={status} liten /> · </>}{datoKort(t.dato)}</div>
       </div>
     </li>

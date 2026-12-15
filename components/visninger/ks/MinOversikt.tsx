@@ -17,6 +17,7 @@ import { Firma, NesteSteg } from './Salgsoppfolging';
 import { HvemErDu } from './Registrering';
 import { FulgtPolitikk } from '../pol/Folg';
 import { useSignaler, TreffRad } from '../KunderSektor';
+import { helSetning } from '@/lib/tekst';
 
 export function MinOversikt() {
   const [id] = useUnderside();
@@ -51,7 +52,7 @@ export function MinOversikt() {
   if (!p) return (
     <div className="hvem-boks">
       <HvemErDu />
-      <p className="dempet liten-tekst">Velg deg selv for å se dine kunder, prospekter og møter. Valget huskes på denne maskinen. Du kan også velge en kollega under.</p>
+      <p className="dempet liten-tekst">Velg rådgiver. Valget huskes i nettleseren.</p>
       <div className="team-oversikt">{team().map((x) => <a key={x.id} className="team-kort" href={`#kunder/mitt/${x.id}`}><img src={`/team/${x.id}.jpg`} alt="" width={44} height={44} /><span><b>{x.navn}</b></span></a>)}</div>
     </div>
   );
@@ -150,7 +151,7 @@ export function MinOversikt() {
 }
 
 function Hendelse({ a }: { a: Anledning }) {
-  return <div className="liten-tekst"><span className="anledning-type" style={{ color: a.farge }}>{a.type}</span> {a.navn} {a.tekst.slice(0, 120)}{a.tekst.length > 120 ? ' …' : ''} <span className="dempet">({datoKort(a.dato.slice(0, 10))})</span></div>;
+  return <div className="liten-tekst"><span className="anledning-type" style={{ color: a.farge }}>{a.type}</span> {a.navn} {helSetning(a.tekst, 120)} <span className="dempet">({datoKort(a.dato.slice(0, 10))})</span></div>;
 }
 
 /** WA Maritim og WA Kritisk infrastruktur: det siste om rådgiverens kunder og prospekter, og selskaper uten status som omtales mye. */

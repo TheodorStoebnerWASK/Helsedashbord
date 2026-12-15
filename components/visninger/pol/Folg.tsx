@@ -19,7 +19,7 @@ export function FulgtPolitikk() {
   }), [temaer, data, temaNavn]);
   if (!fulgte.length && !temaer.length) return (
     <Seksjon tittel="Politikk du følger">
-      <p className="dempet">Du følger ingen saker eller temaer ennå. Trykk «Følg saken» på en sak eller «Følg temaet» på en temaside under Politikk, så vises de her.</p>
+      <p className="dempet">Du følger ingen saker eller temaer ennå.</p>
     </Seksjon>
   );
   return (

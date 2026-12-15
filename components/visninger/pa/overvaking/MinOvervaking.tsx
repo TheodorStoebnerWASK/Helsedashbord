@@ -55,7 +55,7 @@ function Innhold({ t }: { t: Tilstand & { meg: string } }) {
       {tomt && (
         <div className="ov-kom-i-gang">
           <h3>Sett opp overvåkingen din</h3>
-          <p className="dempet">Fest et nøkkelord, lag et overvåkingssøk eller følg en sak. Nye treff dukker opp her når dataene oppdateres.</p>
+          <p className="dempet">Følg en sak eller opprett et søk for å få nye treff her.</p>
           <div className="ov-knapper">
             <button className="knapp" onClick={() => tilOvervaking('ovsok', { ny: '1' })}>Lag ditt første overvåkingssøk</button>
             <button className="knapp knapp--stille" onClick={() => tilOvervaking('ovfelles')}>Se felles overvåking</button>
@@ -149,7 +149,7 @@ function Strom({ liste, lagret }: { liste: Treff[]; lagret: Set<string> }) {
     <>
       <ul className="ov-treffliste">{liste.slice(0, antall).map((x) => <TreffRad key={x.dok.id} x={x} lagret={lagret.has(x.dok.id)} />)}</ul>
       {antall < liste.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 50)}>Vis flere ({liste.length - antall} til)</button>}
-      <p className="dempet liten-tekst">Søkene dekker tittel, ingress og emneord, ikke fulltekst i dokumentene. Treff som er eldre enn 120 dager, regnes ikke som nye.</p>
+      <p className="dempet liten-tekst">Søk i tittel, ingress og emneord, ikke fulltekst. Treff eldre enn 120 dager regnes ikke som nye.</p>
     </>
   );
 }

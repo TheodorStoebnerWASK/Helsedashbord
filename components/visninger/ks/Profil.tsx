@@ -137,7 +137,7 @@ function Profil({ s, marked }: { s: Selskap & { egenSektor?: string }; marked: M
             {!helse && <label className="velger liten bred"><span className="eyebrow">Merknad</span><FritekstFelt verdi={k.merknad || ''} lagre={(v) => sett({ merknad: v })} /></label>}
           </div>
           {feil && <p className="feilmelding">{feil}</p>}
-          <p className="dempet liten-tekst">Endringene lagres med en gang. {egen ? 'Selskapet er lagt inn av teamet uten org.nr.' : 'Navn, ledelse og regnskap kommer fra Brønnøysundregistrene og oppdateres automatisk.'}{k.endret ? ` Sist endret ${datoKort(k.endret.slice(0, 10))}${k.endretAv ? ` av ${k.endretAv}` : ''}.` : ''}</p>
+          <p className="dempet liten-tekst">Endringene lagres med en gang. {egen ? 'Selskapet er lagt inn av teamet uten org.nr.' : 'Navn, ledelse og regnskap: Brønnøysundregistrene.'}{k.endret ? ` Sist endret ${datoKort(k.endret.slice(0, 10))}${k.endretAv ? ` av ${k.endretAv}` : ''}.` : ''}</p>
         </div>
       )}
       <nav className="profil-nav" aria-label="Seksjoner i profilen">

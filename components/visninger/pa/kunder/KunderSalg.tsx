@@ -3,6 +3,7 @@
 // Alle visningene bygger på den felles saksmodellen fra serveren (lib/radar/sak.ts): én rad per politisk sak, med
 // redaksjonell tittel, fase, vurdering og berørte selskaper (bekreftet, sannsynlig eller uavklart). Handlinger per
 // selskap (tildel, notat, vurder, avvis, overfør) ligger i saksprofilen og skriver til de eksisterende registrene.
+import { Metode } from '@/components/Metode';
 import { useEffect, useMemo, useState } from 'react';
 import { Seksjon, Segment, useUnderside } from '../../../felles';
 import { KATEGORINAVN, type Referansecase, type SakKorreksjon, type SelskapKategori } from '@/lib/radar/typer';
@@ -90,14 +91,14 @@ export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad, r
         <Bokmerke id={s.id} r={r} />
       </div>
       {visBehov ? (
-        // Salgsmulighet: de fire spørsmålene, én kort linje hver
+        // Salgsmuligheter: de fire spørsmålene, én kort linje hver
         <dl className="ks-fire">
           <dt>Hva skjer?</dt><dd>{forsteSetning(s.hva)}</dd>
           {s.betydning && <><dt>Hvorfor relevant?</dt><dd>{forsteSetning(s.betydning)}</dd></>}
           {s.behov && <><dt>Hva kan vi bistå med?</dt><dd>{forsteSetning(s.behov)}{s.ki?.tjenester?.length ? <span className="tilbud">{s.ki.tjenester.map((t) => <span key={t} className="tilbud-merke">{t}</span>)}</span> : null}</dd></>}
           <dt>Hvorfor nå?</dt><dd>{s.ki?.hvorforNaa ? forsteSetning(s.ki.hvorforNaa) : hvorforNaRegel(s)}</dd>
         </dl>
-      ) : <p className="ks-sak-tekst ks-klipp">{forsteSetning(s.hva)}</p>}
+      ) : <p className="ks-sak-tekst">{forsteSetning(s.hva)}</p>}
       {merknad && <p className="ks-sak-tekst dempet liten-tekst">{merknad}</p>}
       <LogoRad selskaper={selskaper} />
       <p className="ks-sak-meta">
@@ -108,8 +109,8 @@ export function SakKort({ s, side = 'ovsignaler', visBehov, bareSalg, merknad, r
         <Frist s={s} />
         {s.prioritet === 'høy' && <span className="ks-prio">{PRIO.høy}</span>}
         {s.kildegrunnlag?.status === 'begrenset' && <span className="ks-ki-merke ks-ki-usikker" title="Originaldokumentet er ikke lest. Må kontrolleres før saken brukes som salgsmulighet.">Begrenset kildegrunnlag</span>}
-        {s.ki?.varsle && <span className="ks-ki-merke ks-ki-varsel">Nytt vesentlig funn</span>}
-        {s.ki && !s.ki.ingenFunn && s.ki.sikkerhet === 'lav' && <span className="ks-ki-merke ks-ki-usikker">Til rådgivervurdering</span>}
+        {s.ki?.varsle && <span className="ks-ki-merke ks-ki-varsel">Ny utvikling</span>}
+        {s.ki && !s.ki.ingenFunn && s.ki.sikkerhet === 'lav' && <span className="ks-ki-merke ks-ki-usikker">Til vurdering</span>}
         {!bareSalg && !selskaper.length && (s.bransjetreff || 0) > 0 && <span>{s.bransjetreff} bransjetreff, ingen direkte koblet</span>}
         {!bareSalg && selskaper.length > 0 && !direkte && <span>Mulige koblinger</span>}
       </p>
@@ -137,15 +138,15 @@ function KiBoks({ s }: { s: RSak }) {
         <b>Vurdering</b>
         {!k.ingenFunn && <span className="ks-ki-merke">{k.status[0].toUpperCase() + k.status.slice(1)}</span>}
         {!k.ingenFunn && <span className="ks-ki-merke">{k.aktor}</span>}
-        {k.varsle && <span className="ks-ki-merke ks-ki-varsel">Nytt vesentlig funn</span>}
-        {!k.ingenFunn && k.sikkerhet === 'lav' && <span className="ks-ki-merke ks-ki-usikker">Til rådgivervurdering</span>}
+        {k.varsle && <span className="ks-ki-merke ks-ki-varsel">Ny utvikling</span>}
+        {!k.ingenFunn && k.sikkerhet === 'lav' && <span className="ks-ki-merke ks-ki-usikker">Til vurdering</span>}
         <span className="dempet liten-tekst">{new Date(k.dato).toLocaleDateString('nb-NO')}{k.dyp ? ' · grundig analyse' : ''}</span>
       </p>
       {k.utdatert && <p className="advarsel liten-tekst">Saken har fått nye dokumenter etter analysen. Overskrift og vurdering kan være utdatert til neste kjøring.</p>}
-      {k.grunnlag === 'ingress' && <p className="dempet liten-tekst">Fulltekst var ikke tilgjengelig. Bare tittel og ingress er lest.</p>}
-      {k.ingenFunn ? <p className="liten-tekst">Ingen konkret, ny endring med betydning for næringslivet. {k.ingenFunnGrunn}</p> : <>
+      {k.grunnlag === 'ingress' && <p className="dempet liten-tekst">Kun tittel og ingress er lest. Fulltekst ikke tilgjengelig.</p>}
+      {k.ingenFunn ? <p className="liten-tekst">Ingen ny relevant endring. {k.ingenFunnGrunn}</p> : <>
         <p className="liten-tekst"><b>{PRIO[s.prioritet]}.</b> {k.prioritetGrunn}</p>
-        {k.salgsmulighet === false && <p className="dempet liten-tekst">Ikke fremmet som salgsmulighet: analysen fant ingen konkret konsekvens for navngitte virksomheter eller noe tydelig rådgivningsbehov.</p>}
+        {k.salgsmulighet === false && <p className="dempet liten-tekst">Ingen konkret selskapskonsekvens eller rådgivningsmulighet identifisert.</p>}
         <ul className="ks-ki-niva"><li>Betydning: <b>{NIVA[k.betydning]}</b></li><li>Hast: <b>{NIVA[k.hast]}</b></li><li>Sikkerhet: <b>{NIVA[k.sikkerhet]}</b></li></ul>
         {k.tidspunkt && <p className="liten-tekst"><b>Følg opp:</b> {k.tidspunkt}</p>}
         {k.berorteTyper.length > 0 && <p className="liten-tekst"><b>Berørte typer virksomheter:</b> {k.berorteTyper.join(', ')}</p>}
@@ -299,7 +300,7 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
       <ul className="ks-datoer">
         <li><span>{s.frist?.dato ? 'Neste frist' : 'Frist / neste steg'}</span>{s.frist ? (s.frist.dato ? `${dato(s.frist.dato)}${s.frist.omtrentlig ? ' (omtrentlig)' : ''}` : s.frist.tekst) : <span className="dempet">Ikke funnet i kildene</span>}</li>
         {s.ikraft && <li><span>{s.ikraft.vedtatt ? 'Ikrafttredelse' : 'Foreslått ikrafttredelse'}</span>{s.ikraft.tekst}</li>}
-        {s.funnet && <li className="dempet"><span>Funnet av systemet</span>{dato(s.funnet)}{gammelFunnet ? ' (eldre dokument)' : ''}</li>}
+        {s.funnet && <li className="dempet"><span>Først registrert</span>{dato(s.funnet)}{gammelFunnet ? ' (eldre dokument)' : ''}</li>}
       </ul>
       {begrenset && <p className="ks-begrenset"><b>Begrenset kildegrunnlag.</b> {s.kildegrunnlag.tekst}</p>}
 
@@ -315,8 +316,8 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
         <section><h3>Hva skjer?</h3><p>{s.hva}</p>
           {!!k?.endringer?.length && <ul className="ks-endringer">{k.endringer.map((e, i) => <li key={i}><span className="ks-endring-type">{e.type[0].toUpperCase() + e.type.slice(1)}</span>{e.tekst}</li>)}</ul>}
         </section>
-        <section><h3>Kommersiell betydning</h3><p>{s.betydning || <span className="dempet">Ikke vurdert. Kilden sier ikke noe konkret om konsekvenser for virksomheter.</span>}</p></section>
-        <section><h3>Hva kan vi bistå med?</h3><p>{s.behov}{!s.behovAnalysert && <span className="dempet liten-tekst"> (typisk for denne fasen)</span>}</p>
+        <section><h3>Kommersiell betydning</h3><p>{s.betydning || <span className="dempet">Kommersiell betydning ikke vurdert.</span>}</p></section>
+        <section><h3>Hva kan vi bistå med?</h3><p>{s.behov}</p>
           {!!k?.tjenester?.length && <p className="tilbud">{k.tjenester.map((t) => <span key={t} className="tilbud-merke">{t}</span>)}</p>}
         </section>
         <section><h3>Hvorfor nå?</h3><p>{k?.hvorforNaa || hvorforNaRegel(s)}</p></section>
@@ -332,14 +333,14 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
           <details className="ks-detaljer" open={visAlle} onToggle={(e) => setVisAlle((e.target as HTMLDetailsElement).open)}>
             <summary>Vis alle virksomheter med begrunnelse ({synlige.length})</summary>
             {grupper.map(([g, l]) => <div key={g} className="ks-gruppe"><p className="eyebrow">{KATEGORINAVN[g]} ({l.length})</p>{selskapListe(l)}</div>)}
-            <p className="dempet liten-tekst">En høringsinstans eller tidligere dialog med myndighetene er ikke i seg selv en salgsmulighet. Koblingen må vurderes av en rådgiver.</p>
+            <p className="dempet liten-tekst">Høringsdeltakelse og myndighetsdialog er ikke alene grunnlag for salg.</p>
           </details>
         )}
         {!!k?.foreslatteSelskaper?.length && <p className="liten-tekst"><b>Forslag utenfor selskapsregisteret</b> (må kontrolleres før de legges i pitchlisten): {k.foreslatteSelskaper.map((x) => `${x.navn} (${x.hvorfor})`).join('; ')}</p>}
         {bransje.length > 0 && (
           <details className="ks-detaljer">
             <summary>{KATEGORINAVN.bransje} ({s.antallSelskaper - synlige.length})</summary>
-            <p className="dempet liten-tekst">Treff ut fra næringskode eller sektor alene. De gir ikke salgsmuligheter før en rådgiver har vurdert dem.</p>
+            <p className="dempet liten-tekst">Bransjetreff. Selskapskoblingen er ikke vurdert.</p>
             {selskapListe(bransje)}
           </details>
         )}
@@ -392,10 +393,10 @@ export function SaksProfil({ id, r, side }: { id: string; r: RTilstand; side: st
       </Seksjon>
 
       <details className="ks-detaljer">
-        <summary>Vurdering, sikkerhet og grunnlag</summary>
+        <summary>Analysegrunnlag</summary>
         <KiBoks s={s} />
         <details className="ks-detaljer" open={visSignal} onToggle={(e) => setVisSignal((e.target as HTMLDetailsElement).open)}>
-          <summary>Teknisk analyse av hovedsignalet</summary>
+          <summary>Teknisk analyse</summary>
           {visSignal && <SignalDetalj id={s.signal} r={r} />}
         </details>
       </details>
@@ -437,11 +438,11 @@ function Sammendrag({ r }: { r: RTilstand }) {
       <Seksjon tittel="Aktuelle salgsmuligheter" hoyre={<a className="lenkeknapp" href="#kunder/ovmuligheter">Alle</a>}>
         {salg.length ? <ul className="ks-saker">{salg.map((s) => <SakKort key={s.id} s={s} side="ovsammendrag" bareSalg r={r} />)}</ul> : <p className="tomt">Ingen åpne salgsmuligheter.</p>}
       </Seksjon>
-      <Seksjon tittel="Viktigste nye politiske signaler" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Alle</a>}>
+      <Seksjon tittel="Nye politiske signaler" hoyre={<a className="lenkeknapp" href="#kunder/ovsignaler">Alle</a>}>
         {nye.length ? <ul className="ks-saker">{nye.map((s) => <SakKort key={s.id} s={s} side="ovsammendrag" r={r} />)}</ul> : <p className="tomt">Ingen nye signaler de siste 14 dagene.</p>}
       </Seksjon>
       {r.meg && (
-        <Seksjon tittel="Oppdateringer for eksisterende kunder" hoyre={<a className="lenkeknapp" href="#kunder/ovkunder">Kundeoppfølging</a>}>
+        <Seksjon tittel="Nytt for kundene" hoyre={<a className="lenkeknapp" href="#kunder/ovkunder">Kundeoppfølging</a>}>
           {m.kunder.length ? (
             <ul className="ks-kunder">{m.kunder.slice(0, 5).map((k) => { const l = m.kundeSaker.get(k.orgnr)!; return (
               <li key={k.orgnr}>
@@ -449,16 +450,16 @@ function Sammendrag({ r }: { r: RTilstand }) {
                 <span><a href={profil(k.orgnr)}><b>{k.navn}</b></a> <span className="dempet liten-tekst">{k.ansvarlig ? `ansvarlig ${k.ansvarlig}` : 'ingen ansvarlig'}</span><br />
                   <button className="lenkeknapp" onClick={() => tilSak(l[0].id, 'ovsammendrag')}>{l[0].tittel}</button>{l.length > 1 && <span className="dempet liten-tekst"> og {l.length - 1} til</span>}</span>
               </li>); })}</ul>
-          ) : <p className="tomt">Ingen nye signaler som berører kundene.</p>}
+          ) : <p className="tomt">Ingen nye kundesaker registrert.</p>}
         </Seksjon>
       )}
-      <Seksjon tittel="Kommende relevante frister">
+      <Seksjon tittel="Kommende frister">
         {frister.length ? (
           <ul className="pa-funn">{frister.map((s) => (
             <li key={s.id}><span className="pa-dato">{s.frist!.dato ? dato(s.frist!.dato) : `${s.frist!.dager} d`}</span>
               <span><button className="lenkeknapp pa-funn-tittel" onClick={() => tilSak(s.id, 'ovsammendrag')}>{s.tittel}</button><span className="dempet liten-tekst pa-funn-meta">{s.frist!.tekst}</span></span></li>
           ))}</ul>
-        ) : <p className="tomt">Ingen frister de neste 60 dagene.</p>}
+        ) : <p className="tomt">Ingen kjente frister de neste 60 dagene.</p>}
       </Seksjon>
       <p className="ks-diskret"><button className="lenkeknapp" onClick={() => tilRadar('ovrapporter')}>Lag ukesrapport</button> · <button className="lenkeknapp" onClick={() => tilRadar('ovvarsling')}>Varsling</button></p>
     </div>
@@ -468,20 +469,23 @@ function Sammendrag({ r }: { r: RTilstand }) {
 /** Kort forklaring av begrepene i Kunder og salg, med lenke til fanen og hvor mange som er aktuelle nå */
 function Begreper({ n }: { n: { signaler: number; salg: number; kunder: number | null; frister: number } }) {
   const B = [
-    { t: 'Politisk signal', fane: 'ovsignaler', tall: n.signaler, enhet: 'nye siste 14 dager', tekst: 'En sak fra Stortinget, regjeringen, høringer eller offentlige dokumenter som kan endre rammene for en bransje: forslag, høringer, meldinger, budsjett og vedtak.' },
-    { t: 'Salgsmulighet', fane: 'ovmuligheter', tall: n.salg, enhet: 'åpne nå', tekst: 'Et signal der kilden viser at bestemte selskaper berøres, og der det er tid til å påvirke. Kan tildeles en rådgiver og følges opp.' },
-    { t: 'Kundeoppfølging', fane: 'ovkunder', tall: n.kunder, enhet: 'kunder med nye saker', tekst: 'Saker som berører eksisterende kunder, slik at ansvarlig rådgiver kan varsle kunden tidlig.' },
-    { t: 'Pitchliste', fane: 'pselskaper', tall: null, enhet: '', tekst: 'Selskapsregisteret med status, ansvarlig, kontaktperson, fase, siste kontakt og neste møte. Her styres salgsarbeidet.' },
+    { t: 'Politiske signaler', fane: 'ovsignaler', tall: n.signaler, enhet: 'nye siste 14 dager' },
+    { t: 'Salgsmuligheter', fane: 'ovmuligheter', tall: n.salg, enhet: 'åpne nå' },
+    { t: 'Kundeoppfølging', fane: 'ovkunder', tall: n.kunder, enhet: 'kunder med nye saker' },
+    { t: 'Pitchliste', fane: 'pselskaper', tall: null, enhet: '' },
   ];
   return (
-    <section className="ks-begreper" aria-label="Begreper i Kunder og salg">
+    <section className="ks-begreper" aria-label="Kunder og salg">
       {B.map((b) => (
         <a key={b.t} className="ks-begrep" href={`#kunder/${b.fane}`}>
           <span className="ks-begrep-hode"><b>{b.t}</b>{b.tall != null && <span className="ks-begrep-tall">{b.tall} <span className="dempet">{b.enhet}</span></span>}</span>
-          <span className="ks-begrep-tekst">{b.tekst}</span>
         </a>
       ))}
-      <p className="ks-begrep-fase liten-tekst dempet"><b>Fase:</b> <i>Tidlig signal</i> betyr at saken er under utredning eller på høring, <i>Til behandling</i> at et forslag er lagt fram for Stortinget, og <i>Vedtatt</i> at endringen er besluttet. <b>Kobling til selskaper:</b> <i>Direkte berørt</i> betyr at kilden treffer selskapets egne produkter, konsesjoner eller ordninger, eller at en rådgiver eller KI-analysen har vurdert det som berørt. <i>Mulig berørt</i> betyr at selskapet eller et smalt bransjebegrep er nevnt i kilden, og <i>Bransjetreff</i> er bare treff på bransje eller næringskode og gir aldri salgsmulighet. {n.frister > 0 && <>{n.frister} relevante frister de neste 30 dagene.</>}</p>
+      {n.frister > 0 && <p className="ks-begrep-fase liten-tekst dempet">{n.frister} frister de neste 30 dagene.</p>}
+      <Metode tittel="Status og selskapskobling">
+        <p><b>Status:</b> Under utredning, på høring, til behandling i Stortinget og vedtatt er ulike statuser. Fasen <i>Tidlig signal</i> omfatter utredning og høring, <i>Til behandling</i> et forslag som er lagt fram for Stortinget, og <i>Vedtatt</i> en besluttet endring.</p>
+        <p><b>Selskapskobling:</b> <i>Direkte berørt</i> betyr dokumentert kobling: kilden gjelder selskapets egne produkter, konsesjoner eller ordninger, eller en rådgiver har bekreftet koblingen. <i>Mulig berørt</i> betyr sannsynlig berørt: selskapet eller et smalt bransjebegrep er nevnt i kilden. <i>Bransjetreff</i> bygger bare på bransje eller næringskode og er ikke vurdert per selskap. En KI-vurdering eller høringsdeltakelse dokumenterer ikke alene at et selskap omfattes.</p>
+      </Metode>
     </section>
   );
 }
@@ -540,13 +544,13 @@ function Signaler({ r, alle }: { r: RTilstand; alle?: boolean }) {
           <label className="velger"><span className="eyebrow">Vis</span><select value={kun} onChange={(e) => setKun(e.target.value)}><option value="">Alle saker</option><option value="selskaper">Med berørte virksomheter</option><option value="kunder">Berører kunder</option>{r.meg && <option value="folger">Saker jeg følger</option>}</select></label>
         </div>
       )}
-      <p className="dempet liten-tekst">{alle ? `${liste.length} saker i databasen${Number(periode) ? ` med utvikling siste ${periode} dager` : ''}. Sortert etter siste utvikling.` : `${liste.length} prioriterte saker med ny utvikling siste ${periode} dager. Sortert etter politisk betydning og kommersiell relevans.`}</p>
+      <p className="dempet liten-tekst">{alle ? `${liste.length} saker i databasen${Number(periode) ? ` med utvikling siste ${periode} dager` : ''}. Sortert etter siste utvikling.` : `${liste.length} prioriterte saker med ny utvikling siste ${periode} dager.`}</p>
       {liste.length ? <ul className="ks-saker">{liste.slice(0, vist).map((s) => <SakKort key={s.id} s={s} side={side} r={r} />)}</ul>
         : <p className="tomt">{alle ? 'Ingen saker med disse valgene.' : <>Ingen prioriterte saker med ny utvikling i perioden. {periode !== '90' && <button className="lenkeknapp" onClick={() => setPeriode(periode === '7' ? '30' : '90')}>Utvid til {periode === '7' ? '30' : '90'} dager</button>}</>}</p>}
       <Mer n={liste.length} vist={vist} sett={setVist} />
       {eldre.length > 0 && (
         <Seksjon tittel="Eldre saker som fortsatt er aktuelle">
-          <p className="dempet liten-tekst">Ingen ny utvikling i perioden, men en kommende frist eller milepæl.</p>
+          <p className="dempet liten-tekst">Ingen ny utvikling i perioden. Saken har en kommende frist eller hendelse.</p>
           <ul className="ks-saker">{eldre.map((s) => <SakKort key={s.id} s={s} side={side} r={r} />)}</ul>
         </Seksjon>
       )}
@@ -583,7 +587,7 @@ function Salg({ r }: { r: RTilstand }) {
           <select value={ansvarlig} onChange={(e) => setAnsvarlig(e.target.value)} aria-label="Ansvarlig rådgiver"><option value="">Alle rådgivere</option><option value="uten">Uten ansvarlig</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
           <label className="liten-tekst ks-avkrysning"><input type="checkbox" checked={uavklarte} onChange={(e) => setUavklarte(e.target.checked)} /> Vis også saker med usikker kontekst</label>
         </div>
-        <p className="dempet liten-tekst">{liste.length} saker. Åpne en sak for å tildele, vurdere, avvise eller overføre per selskap. Ingen kontaktes automatisk.</p>
+        <p className="dempet liten-tekst">{liste.length} saker. Ingen kontaktes automatisk.</p>
         {liste.length ? <ul className="ks-saker">{liste.slice(0, vist).map((s) => <SakKort key={s.id} s={s} side="ovmuligheter" visBehov bareSalg={!uavklarte} r={r} />)}</ul> : <p className="tomt">Ingen salgsmuligheter med disse valgene.</p>}
         <Mer n={liste.length} vist={vist} sett={setVist} />
       </>}

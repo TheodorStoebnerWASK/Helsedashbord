@@ -52,6 +52,8 @@ export interface DokInfo {
   status: 'analysert' | 'feilet' | 'venter' | 'i kø'; grunn?: string; fulltekst?: boolean; sider?: number; avsnitt?: number;
   /** Høringsnotat lest fra eInnsyn når regjeringen.no ikke kan hentes */
   fulltekstUrl?: string; fulltekstTittel?: string;
+  /** Høringsfristen slik den står i høringsbrevet eller høringsnotatet (null: lest, men ingen frist funnet) */
+  horingsfrist?: { dato: string; tekst: string; sitat?: string } | null;
   signaler?: number; kandidater?: number; versjonNr?: number; analysert?: string; ingress?: string; fjernet?: string[]; sistForsok?: string; forsok?: number;
   /** Selskaper fra de offentlige listene som nevnes i dokumentet */
   nevnte?: { orgnr: string; navn: string; side?: number; kapittel?: string; n?: number; utdrag: string }[];

@@ -48,7 +48,7 @@ export function Regjeringen() {
         <div className="infoboks">
           <h3>Om kilden</h3>
           <p>Hentes fra regjeringen.no sine RSS-strømmer for {S().id === 'pa' ? 'alle departementene' : S().dep}{S().id === 'kritisk' ? ' (Justis- og beredskapsdepartementet bare når saken gjelder kritisk infrastruktur)' : ''}: nyheter og pressemeldinger, høringer, NOU-er, proposisjoner, stortingsmeldinger, strategier og forskrifter.</p>
-          <p className="dempet">RSS-strømmene viser bare de siste ca. 100 publiseringene. Dashbordet lagrer alt fortløpende, så historikken bygges opp og blir mer komplett for hver dag. Nyheter før mai 2026 kan derfor mangle.</p>
+          <p className="dempet">RSS dekker om lag de siste 100 publiseringene per strøm. Nyheter før mai 2026 kan mangle.</p>
           <p><a href={S().depUrl} target="_blank" rel="noreferrer">{S().dep} på regjeringen.no ↗</a></p>
         </div>
       </div>

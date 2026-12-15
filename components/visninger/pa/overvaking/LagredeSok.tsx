@@ -164,7 +164,7 @@ function Skjema({ t, sok, ferdig }: { t: Tilstand & { meg: string }; sok: Sok | 
             <span className="eyebrow">Geografi <span className="dempet">(representantens valgdistrikt, og regionaviser)</span></span>
             <Chips valg={fylker.map((f) => ({ id: f, navn: f }))} valgt={filter.fylker || []} sett={(v) => settF('fylker', v)} />
           </div>
-          <p className="dempet liten-tekst">Tomme avgrensninger betyr alt. Dokumenter som mangler et felt (for eksempel komité for nyhetsartikler), faller bort når du avgrenser på det feltet.</p>
+          <p className="dempet liten-tekst">Ingen avgrensning betyr alle treff. Treff uten valgt felt utelates ved filtrering på feltet.</p>
 
           <h3 className="ov-h3">Hvem kan se søket</h3>
           <TilgangValg tilgang={tilgang} medlemmer={medlemmer} meg={t.meg} sett={(a, m) => { setTilgang(a); setMedlemmer(m); }} />
@@ -176,7 +176,7 @@ function Skjema({ t, sok, ferdig }: { t: Tilstand & { meg: string }; sok: Sok | 
             <button className="knapp" disabled={lagrer || !navn.trim() || !!tolket.feil} onClick={lagre}>{lagrer ? 'Lagrer …' : sok ? 'Lagre endringene' : 'Lagre søket'}</button>
             <button className="knapp knapp--stille" onClick={() => ferdig()}>Avbryt</button>
           </div>
-          {!sok && <p className="dempet liten-tekst">Treffene som finnes nå, regnes som sett. Etter at søket er lagret, vises bare nye treff som nye.</p>}
+          {!sok && <p className="dempet liten-tekst">Eksisterende treff markeres som lest når søket lagres.</p>}
         </div>
         <Forhandsvisning uttrykk={uttrykk} filter={filter} gyldig={!tolket.feil} katNavn={katNavn} />
       </div>

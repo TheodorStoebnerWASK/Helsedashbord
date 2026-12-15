@@ -29,8 +29,8 @@ export function accessVurdering(a: Anledning): AccessVurdering {
     const passert = d < 0;
     return { fase: 'pre', kategori: passert ? 'folg' : 'tidlig', tilgangslop: 'Før markedsføringstillatelse',
       hvorforNa: passert
-        ? `Forventet ferdigdato (${mnd(a.dato)}) er passert uten kjent resultat i registeret. Følg med på publisering og EMA-søknad.`
-        : `Resultatet ventes ${mnd(a.dato)}. Handlingsrommet er størst før søknad og bestilling, mens posisjonene i fagmiljøet ennå ikke er låst.`,
+        ? `Forventet ferdigdato (${mnd(a.dato)}) er passert. Resultat ikke registrert. Følg resultatpublisering og eventuell EMA-søknad.`
+        : `Resultatet ventes ${mnd(a.dato)}. Avklar norske tilgangsplaner før eventuell søknad og bestilling.`,
       tilbud: ['Kartlegging av norsk klinisk praksis', 'KOL-kartlegging', 'Kjernebudskap om sykdom og pasientbehov'] };
   }
   if (t === 'Positiv CHMP-opinion') {
@@ -39,53 +39,53 @@ export function accessVurdering(a: Anledning): AccessVurdering {
     const kontakt = a.vekt >= 2 && fersk;
     return { fase: 'pre', kategori: kontakt ? 'kontakt' : 'folg', tilgangslop: 'Positiv CHMP-anbefaling, ikke markedsføringstillatelse ennå',
       hvorforNa: a.vekt < 2
-        ? 'Saken ligger allerede i Nye metoder. Anbefalingen gir en inngang til å følge opp vurderingsløpet.'
+        ? 'Saken er allerede i Nye metoder. Avklar behov for bistand i vurderingsløpet.'
         : fersk
-          ? 'Markedsføringstillatelse i EU ventes normalt innen et par måneder, og ingen sak finnes i Nye metoder ennå. Bestillingen er første flaskehals, og forarbeidet bør starte før den.'
-          : 'Anbefalingen er over tre måneder gammel, og EU-vedtaket er trolig fattet uten at det er registrert her. Ingen sak er funnet i Nye metoder; det sier ikke at selskapet ikke har startet.',
+          ? 'Positiv CHMP-anbefaling. Ingen registrert sak i Nye metoder. Avklar norsk tilgangsløp og behov for tidlig forarbeid.'
+          : 'CHMP-anbefalingen er over tre måneder gammel. EU-vedtak og norsk tilgangsstatus må kontrolleres.',
       tilbud: a.vekt >= 2 ? ['Analyse av tidligere metodevurderinger og avslagsbegrunnelser', 'Interessentkartlegging', 'Saksmonitorering'] : ['Saksmonitorering'] };
   }
   if (t === 'Ny EU-godkjenning') {
     const fersk = siden <= 120;
     return { fase: 'pre', kategori: a.vekt >= 2 && fersk ? 'kontakt' : 'folg', tilgangslop: 'Markedsføringstillatelse i EU, norsk tilgangsløp ikke kjent',
       hvorforNa: a.vekt >= 2
-        ? `Godkjent i EU${fersk ? ' nylig' : ''}, men ingen sak er funnet i Nye metoder. Det sier ikke at selskapet ikke har startet; riktig tilgangsløp (sykehus eller blå resept) må avklares.`
+        ? `Godkjent i EU${fersk ? ' nylig' : ''}. Ingen sak registrert i Nye metoder. Norsk tilgangsløp må avklares.`
         : 'Saken ligger allerede i Nye metoder.',
       tilbud: a.vekt >= 2 ? ['Analyse av tidligere metodevurderinger og avslagsbegrunnelser', 'Interessentkartlegging', 'Koordinering med market access-teamet'] : ['Saksmonitorering'] };
   }
   if (t.startsWith('På sakslisten')) {
     const bf = /Beslutningsforum/.test(t);
     return { fase: 'under', kategori: 'kontakt', tilgangslop: 'Sykehuslegemiddel i Nye metoder',
-      hvorforNa: bf ? `Saken skal behandles i Beslutningsforum ${new Date(a.dato).toLocaleDateString('nb-NO')}. Beslutningen kan gi behov for kommunikasjon uansett utfall.` : `Saken er på sakslisten i Bestillerforum ${new Date(a.dato).toLocaleDateString('nb-NO')}. Bestillingen avgjør løpet videre.`,
+      hvorforNa: bf ? `Beslutningsforum behandler saken ${new Date(a.dato).toLocaleDateString('nb-NO')}. Avklar beredskap for utfallet.` : `Saken er på sakslisten i Bestillerforum ${new Date(a.dato).toLocaleDateString('nb-NO')}. Avklar planlagt vurderingsløp.`,
       tilbud: bf ? ['Kommunikasjonsberedskap og politisk plan ved avslag', 'Kronikker og medieinnsalg', 'Dialog med pasientorganisasjoner'] : ['Analyse av tidligere metodevurderinger og avslagsbegrunnelser', 'Saksmonitorering', 'Koordinering med market access-teamet'] };
   }
   if (t === 'Venter på beslutning') {
     return { fase: 'under', kategori: 'folg', tilgangslop: 'Sykehuslegemiddel i Nye metoder',
-      hvorforNa: 'Metodevurderingen pågår. Arbeid mot fagmiljø og pasienter har størst effekt før vurderingen er ferdig og prisforhandlingene starter.',
+      hvorforNa: 'Metodevurderingen pågår. Avklar om norsk klinisk praksis og pasientbehov er tilstrekkelig belyst.',
       tilbud: ['Kjernebudskap om sykdom og pasientbehov', 'Roundtable', 'Saksmonitorering'] };
   }
   if (t === 'Blå resept under behandling') {
     return { fase: 'under', kategori: 'folg', tilgangslop: 'Blå resept (DMP)',
-      hvorforNa: 'Refusjonssaken er under behandling hos DMP. Klokkestopp er vanlig og ikke i seg selv et problem; saken blir aktuell for oss ved avslag eller dersom den krever budsjettmessig prioritering.',
+      hvorforNa: 'Refusjonsvurdering pågår hos DMP. Klokkestopp alene gir ikke grunnlag for kontakt. Vurder finansieringsløpet og eventuelt politisk behov.',
       tilbud: ['Saksmonitorering', 'Politisk analyse'] };
   }
   if (t === 'Ikke innført') {
     const fersk = siden <= 120;
     return { fase: 'etter', kategori: fersk ? 'kontakt' : 'folg', tilgangslop: 'Sykehuslegemiddel i Nye metoder',
       hvorforNa: fersk
-        ? 'Avslag i Beslutningsforum begrunnes med pris, og et nytt pristilbud gir en ny runde. Perioden fram til ny behandling er inngangen til å løfte sykdomsbyrde og pasientbehov.'
-        : 'Avslaget er over fire måneder gammelt. Aktuelt igjen ved nytt pristilbud, ny indikasjon eller ny behandling.',
+        ? 'Legemiddelet er ikke innført for den aktuelle indikasjonen. Avklar avslagsgrunnlaget og planene videre. Vurder behov for avslagsanalyse og kommunikasjonsberedskap.'
+        : 'Avslaget er over fire måneder gammelt. Følg eventuell ny pris, indikasjon eller behandling.',
       tilbud: ['Analyse av tidligere metodevurderinger og avslagsbegrunnelser', 'Pasienthistorier', 'Kommunikasjonsberedskap og politisk plan ved avslag'] };
   }
   if (t === 'Avslag blå resept') {
     const fersk = siden <= 180;
     return { fase: 'etter', kategori: fersk ? 'politisk' : 'folg', tilgangslop: 'Blå resept (DMP)',
       hvorforNa: fersk
-        ? 'Avslag på blå resept kan følges opp med ny søknad eller som politisk sak dersom refusjonen krever budsjettmessig prioritering.'
-        : 'Avslaget er eldre. Aktuelt igjen ved ny søknad eller politisk initiativ.',
+        ? 'Avslag på blå resept. Avklar grunnlaget og eventuell ny søknad eller politisk finansieringsprosess.'
+        : 'Eldre avslag. Følg eventuell ny søknad eller politisk utvikling.',
       tilbud: ['Politisk analyse', 'Budsjettinnspill', 'Pasienthistorier'] };
   }
-  if (t === 'Blå resept avgjort') return { fase: 'etter', kategori: 'folg', tilgangslop: 'Blå resept (DMP)', hvorforNa: 'Saken er avgjort. Til orientering.', tilbud: [] };
+  if (t === 'Blå resept avgjort') return { fase: 'etter', kategori: 'folg', tilgangslop: 'Blå resept (DMP)', hvorforNa: 'Avgjort. Til orientering.', tilbud: [] };
   if (t === 'Politisk sak') return { fase: 'politisk', kategori: 'politisk', tilgangslop: 'Politisk og budsjettmessig', hvorforNa: a.tekst, tilbud: ['Politisk strategi', 'Høringsinnspill', 'Møter med beslutningstakere'] };
   return { fase: 'under', kategori: 'folg', tilgangslop: '', hvorforNa: '', tilbud: [] };
 }

@@ -87,9 +87,8 @@ export function analyser(s: Signal, kob: Kobling[] = [], iDag = new Date()): Ana
       if (niva === 'kommersiell') {
         const hva = dims.filter((d) => STERKE.has(d) || d === 'kostnad' || d === 'rapportering').map((d) => (DIMNAVN[d] || d).toLowerCase());
         const hvem = sektorer.map((x) => SEKTORNAVN_RADAR[x] || x);
-        const deler = [hva.length ? `Kan påvirke ${hva.slice(0, 3).join(', ')}` : 'Kan påvirke rammevilkårene', hvem.length ? `for ${hvem.slice(0, 3).join(', ').toLowerCase()}` : ''];
-        // Uten konkret dimensjon gis ingen generell «kan påvirke rammevilkårene»-tekst
-        if (hva.length) betydning = `${deler.filter(Boolean).join(' ')}.` + (begr.length ? ` Berører virksomheter med ${begr.some((k) => k.niva === 'dokumentert') ? 'dokumentert eksponering' : 'regulatoriske avhengigheter'} som nevnes i signalet.` : '');
+        // Regelmotoren påstår ingen virkning ut fra kategorilisten: kategoriene vises for seg, og vurderingen står åpen
+        if (hva.length) betydning = `Kommersiell betydning ikke vurdert. Kategorier: ${hva.slice(0, 3).join(', ')}${hvem.length ? `; sektor: ${hvem.slice(0, 3).join(', ').toLowerCase()}` : ''}.`;
       }
     }
   }

@@ -112,7 +112,7 @@ export function SammenlignSelskaper({ marked, acc }: { marked: MarkedData; acc: 
 
   return (
     <>
-      <p className="ingress">Velg opptil seks selskaper og sammenlign dem. Alle grafene kan kopieres, lastes ned som PNG eller legges i en redigerbar PowerPoint.</p>
+      <p className="ingress">Sammenlign inntil seks selskaper. Eksporter grafer som PNG eller PowerPoint.</p>
       <div className="lokale-filtre">
         <label className="velger">
           <span className="eyebrow">{helse ? 'Sektor' : 'Kategori'}</span>

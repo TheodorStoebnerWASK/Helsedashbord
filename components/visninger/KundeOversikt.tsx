@@ -13,6 +13,7 @@ import { datoKort } from '@/lib/analyse';
 import { rxAv, kommendeSakslister, kundeSignaler } from '@/lib/kundesignal';
 import { delTittel } from '@/lib/selskapsanalyse';
 import type { AccessData, KundeData, KundeStatus, MarkedData, Selskap } from '@/lib/types';
+import { helSetning } from '@/lib/tekst';
 
 /** WA Helse, WA Maritim og WA Kritisk infrastruktur har én felles selskapsprofil (Kunder og salg › Pitchliste › profil), uansett hvor man klikker. */
 const harProfil = () => S().id !== 'pa';
@@ -264,7 +265,7 @@ export function KundeOversikt({ utenMoter = false }: { utenMoter?: boolean } = {
                     <li key={i} className={kst === 'kunde' || kst === 'prospekt' ? 'uthevet' : ''}>
                       <span className="besl-merke" style={{ ['--bf' as string]: r.merke.farge }}>{r.merke.navn}</span>
                       <div>
-                        {r.url ? <a href={r.url} target="_blank" rel="noreferrer"><b>{r.navn}</b></a> : <b>{r.navn}</b>} <span className="liten-tekst">{r.tekst.slice(0, 170)}{r.tekst.length > 170 ? ' …' : ''}</span>
+                        {r.url ? <a href={r.url} target="_blank" rel="noreferrer"><b>{r.navn}</b></a> : <b>{r.navn}</b>} <span className="liten-tekst">{helSetning(r.tekst, 170)}</span>
                         <div className="liten-tekst dempet">{r.s ? <SelskapNavn s={r.s} status={kst} liten /> : r.firma} · {r.ekstra}</div>
                       </div>
                     </li>
@@ -290,7 +291,7 @@ export function KundeOversikt({ utenMoter = false }: { utenMoter?: boolean } = {
               })}</ul>
             )}
             {!bare && aapneBla.length > 15 && <p className="dempet liten-tekst">Viser 15 av {aapneBla.length}. Alle under <a href="#marked/blaresept">Marked › Blå resept</a>.</p>}
-            {acc.blaresept && <p className="dempet liten-tekst">Klokkestopp betyr at DMP venter på svar fra firmaet. Kilde: <a href={acc.blaresept.kilde} target="_blank" rel="noreferrer">DMP</a>. Avgjorte saker ligger under «Blå resept» i Siste beslutninger.</p>}
+            {acc.blaresept && <p className="dempet liten-tekst">Klokkestopp: DMP avventer svar fra leverandøren. Kilde: <a href={acc.blaresept.kilde} target="_blank" rel="noreferrer">DMP</a>. Avgjorte saker ligger under «Blå resept» i Siste beslutninger.</p>}
           </Seksjon>
           <Seksjon tittel="Kommende sakslister">
             {sakslister.length === 0 ? (

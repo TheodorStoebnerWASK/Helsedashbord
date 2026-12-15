@@ -189,7 +189,7 @@ function PersonProfil({ p, lukk }: { p: HodPerson; lukk: () => void }) {
         ...(p.statsraad ? [{ id: 'sporsmal' as const, navn: `Spørsmål fra Stortinget og svar (${sporsmal.length})` }] : []),
       ]} /></div>
       {vis === 'saker' && <PubListe grupper={saker} side={10} visDep={false} tom="Ingen vesentlige saker fra departementet siste seks måneder." />}
-      {vis === 'saker' && <p className="dempet liten-tekst">Vesentlige saker fra departementet personen er en del av. Saken er ikke nødvendigvis personens eget ansvarsområde.</p>}
+      {vis === 'saker' && <p className="dempet liten-tekst">Saker fra departementet, ikke nødvendigvis personens ansvarsområde.</p>}
       {vis === 'uttalelser' && <PubListe grupper={grupper(uttalelser)} side={10} visDep={false} tom="Ingen nyheter på regjeringen.no nevner personen ved navn i perioden vi har data for." />}
       {vis === 'taler' && <PubListe grupper={grupper(taler)} side={10} visGrunn={false} visDep={false} tom="Ingen taler eller innlegg fra departementet i dataene." />}
       {vis === 'sporsmal' && <ElementListe liste={sporsmal} tom="Ingen spørsmål til statsråden i inneværende periode." />}

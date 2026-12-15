@@ -2,6 +2,7 @@
 // Overvåking › Salgsmuligheter og Kundeoppfølging (med eksponeringsprofilene). Muligheter bygger på dokumenterte eller
 // sannsynlige koblinger mellom et signal og et selskap. Ingen kontakt tas automatisk; overføring legger selskapet
 // inn i Kunder og salg som prospekt med begrunnelse og kilde.
+import { Metode } from '@/components/Metode';
 import { useEffect, useState } from 'react';
 import { Seksjon, Segment } from '../../../../felles';
 import { BRANSJENAVN, DIMNAVN, TYPENAVN, type Profil, type RadarSelskap } from '@/lib/radar/typer';
@@ -57,7 +58,7 @@ function Muligheter({ r, bareSelskap }: { r: RTilstand; bareSelskap?: boolean })
           <select value={niva} onChange={(e) => setNiva(e.target.value)} aria-label="Kobling"><option value="">Alle koblinger</option><option value="dokumentert">Nevnt i kilden</option><option value="sannsynlig">Konkret eksponering</option><option value="mulig">Lagt til manuelt</option></select>
         </div>
         {!bareSelskap && <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'sak', navn: 'Per politisk sak' }, { id: 'selskap', navn: 'Per selskap' }]} />}
-        <details className="dempet liten-tekst rd-om"><summary>Slik lages kandidatene</summary>Kandidater lages automatisk når et nytt signal fra myndighetene har en dokumentert eller sannsynlig kobling til et selskap som ikke er kunde. Historiske referanser, budsjettlinjer og bransjetreff alene gir ikke kandidater. En kandidat er ikke vurdert før en rådgiver har gjort det. Systemet kontakter ingen.</details>
+        <details className="dempet liten-tekst rd-om"><summary>Slik lages kandidatene</summary>Kandidater identifiseres automatisk når et nytt signal har en dokumentert eller sannsynlig kobling til et selskap som ikke er kunde. Historiske referanser, budsjettlinjer og bransjetreff alene gir ikke kandidater. Kandidatene er ikke godkjent av rådgiver. Ingen kontaktes automatisk.</details>
         {visning === 'sak' ? <PerSak liste={r.muligheter.filter(passer)} r={r} perId={perId} vis={(id) => { setFokus(id); setVisning('selskap'); }} /> : kort.length === 0 ? <p className="tomt">Ingen salgsmuligheter med disse valgene.</p> : (
           <ol className="salgskort">{kort.slice(0, antall).map((k, i) => <Salgskort key={k.orgnr} nr={i + 1} liste={k.liste} r={r} perId={perId} />)}</ol>
         )}
@@ -102,8 +103,8 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
       </div>
       <dl className="salgskort-punkter">
         <div><dt>Hva har skjedd</dt><dd>{ki?.nytt || s?.tittel || m.signal}{s && <span className="dempet"> · {s.avsender}{s.dato ? `, ${dato(s.dato)}` : ''}</span>}</dd></div>
-        <div><dt>Hvorfor relevant</dt><dd>{ki?.hvorfor || m.grunn.join('; ')}{ki?.avhengighet ? <><br /><span className="dempet">Kommersiell avhengighet: {ki.avhengighet}</span></> : null}</dd></div>
-        <div><dt>Mulig rådgivningsbehov</dt><dd>{t?.behov || ki?.behov || s?.radgivningsbehov || <span className="dempet">Ikke vurdert ennå</span>}</dd></div>
+        <div><dt>Hvorfor relevant</dt><dd>{ki?.hvorfor || m.grunn.join('; ')}{ki?.avhengighet ? <><br /><span className="dempet">Berørt del av virksomheten: {ki.avhengighet}</span></> : null}</dd></div>
+        <div><dt>Hva kan vi bistå med?</dt><dd>{t?.behov || ki?.behov || s?.radgivningsbehov || <span className="dempet">Ikke vurdert ennå</span>}</dd></div>
         <div><dt>Neste milepæl</dt><dd>{ki?.milepael || (s?.milepael ? milepaelTekst(s.milepael) : <span className="dempet">Ikke oppgitt i kilden</span>)}</dd></div>
         <div><dt>Anbefalt neste steg</dt><dd>{nesteSteg(m, s)}</dd></div>
         <div><dt>Kildegrunnlag</dt><dd>{s ? <>{s.dokUrl ? <a href={s.dokUrl} target="_blank" rel="noreferrer">{s.dokTittel}</a> : s.dokTittel}{sted(s) ? `, ${sted(s)}` : ''} · <TypeMerke type={s.type} /> · {m.niva === 'dokumentert' ? 'selskapet er nevnt i kilden' : m.niva === 'sannsynlig' ? 'begrunnet eksponering i selskapsprofilen' : 'lagt til manuelt'}{m.flere?.length ? <span className="dempet"> · samme prosess i {m.flere.length} andre dokument{m.flere.length === 1 ? '' : 'er'}</span> : null}</> : m.signal}</dd></div>
@@ -115,7 +116,7 @@ function Salgskort({ nr, liste, r, perId }: { nr: number; liste: RMulighet[]; r:
             <dt>Kommersiell avhengighet</dt><dd>{ki.avhengighet}</dd><dt>Hvorfor dette selskapet</dt><dd>{ki.hvorfor}</dd><dt>Neste milepæl</dt><dd>{ki.milepael}</dd>
             <dt>Begrunnelse</dt><dd>{ki.begrunnelse}</dd>
           </dl>
-          <p className="dempet liten-tekst">KI-vurdering basert på kildeutdraget. Kontroller mot kilden før kontakt.</p>
+          <p className="dempet liten-tekst">KI-vurdering. Kontroller kilden før kontakt.</p>
         </details>
       )}
       {rest.length > 0 && (
@@ -177,7 +178,7 @@ export function MulighetRad({ m, s, r, aapen, sett }: { m: RMulighet; s?: RSigna
           </dl>
           {r.meg ? (
             <div className="rd-handlinger">
-              <label><span className="eyebrow">Mulig rådgivningsbehov</span><textarea rows={2} value={behov} onChange={(e) => setBehov(e.target.value)} placeholder={s?.radgivningsbehov || 'Hva kan WA hjelpe selskapet med?'} /></label>
+              <label><span className="eyebrow">Hva kan vi bistå med?</span><textarea rows={2} value={behov} onChange={(e) => setBehov(e.target.value)} placeholder={s?.radgivningsbehov || 'Hva kan WA hjelpe selskapet med?'} /></label>
               <label><span className="eyebrow">Internt notat</span><textarea rows={2} value={notat} onChange={(e) => setNotat(e.target.value)} /></label>
               <div className="ov-knapper">
                 <select value={t?.ansvarlig || ''} onChange={(e) => kjor('mulighet', { ansvarlig: e.target.value })} aria-label="Ansvarlig rådgiver"><option value="">Ingen ansvarlig</option>{r.radgivere.map((p) => <option key={p.id} value={p.id}>{p.fullt}</option>)}</select>
@@ -228,7 +229,7 @@ function Kunder({ r }: { r: RTilstand }) {
           <select value={ansvarlig} onChange={(e) => setAnsvarlig(e.target.value)} aria-label="Ansvarlig"><option value="">Alle ansvarlige</option>{r.radgivere.map((p) => <option key={p.id} value={p.navn}>{p.fullt}</option>)}</select>
           <select value={team} onChange={(e) => setTeam(e.target.value)} aria-label="Kundeteam"><option value="">Alle kundeteam</option><option value="helse">WA Helse</option><option value="maritim">WA Maritim</option><option value="kritisk">WA Kritisk infrastruktur</option><option value="pa">WA Public Affairs</option></select>
         </div>
-        <p className="dempet liten-tekst">Kunder (status «kunde» i Kunder og salg) som berøres av nye signaler fra myndighetene. Bare dokumenterte koblinger (kunden er nevnt) og sannsynlige koblinger (konkret regelverk, ordning eller konsesjon i kundeprofilen) tas med; bransje alene er ikke nok.</p>
+        <p className="dempet liten-tekst">Nye saker med dokumentert eller sannsynlig betydning for eksisterende kunder. Bransjetreff alene tas ikke med.</p>
         {liste.length === 0 ? <p className="tomt">Ingen signaler som berører kundene.</p> : (
           <ul className="rd-kundeliste">{liste.map(([orgnr, g]) => (
             <li key={orgnr} className={valgt === orgnr ? 'aapen' : ''}>
@@ -278,7 +279,7 @@ function KundeHandlinger({ orgnr, navn, rader, r, perId }: { orgnr: string; navn
       {feil && <p className="advarsel liten-tekst">{feil}</p>}
       {notat && <><textarea className="rd-kundenotat" rows={10} value={notat} onChange={(e) => setNotat(e.target.value)} />
         <div className="ov-knapper"><button className="knapp knapp--stille" onClick={() => navigator.clipboard?.writeText(notat)}>Kopier</button><button className="knapp knapp--stille" onClick={() => setNotat('')}>Lukk</button></div>
-        <p className="dempet liten-tekst">Notatet lages av kildene og titlene over. Det sendes ikke; kopier det inn der det skal brukes.</p></>}
+        <p className="dempet liten-tekst">Notatet sendes ikke automatisk. Kopier teksten til ønsket kanal.</p></>}
       <h4>Interne notater</h4>
       <Notater nokkel={orgnr} />
     </div>
@@ -297,7 +298,7 @@ function Profiler({ r }: { r: RTilstand }) {
   return (
     <div className="ov rd">
       <Seksjon tittel="Selskapsprofiler">
-        <p className="dempet liten-tekst">Eksponeringsprofilene bygger på selskapene i Marked (WA Helse, WA Maritim, WA Kritisk infrastruktur) og Kunder og salg, med organisasjonsnummer som nøkkel. Næringskode og formål hentes fra Brønnøysund og konsesjoner fra Finanstilsynet. Lover, ordninger, konsesjoner og begreper i profilen gir sannsynlige koblinger når de nevnes i et signal.</p>
+        <Metode>Profilene bygger på Brønnøysundregistrene, Finanstilsynets registre og selskapene i Marked og Kunder og salg, med organisasjonsnummer som nøkkel. Treff på ordninger eller konsesjoner i et signal gir en sannsynlig kobling, ikke bevis på at selskapet er berørt.</Metode>
         <div className="rd-filter">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Søk etter selskap eller org.nr." aria-label="Søk etter selskap" />
           {r.meg && <form onSubmit={async (e) => { e.preventDefault(); setFeil(''); try { await gjorRadar('profil', { orgnr: nytt.replace(/\s/g, ''), nytt: true }, { last: false }); setValgt(nytt.replace(/\s/g, '')); setNytt(''); setQ(q); } catch (x) { setFeil((x as Error).message); } }}>
@@ -517,7 +518,7 @@ function SakKort({ s, liste: l, r, kunder, vis }: { s?: RSignal; liste: RMulighe
         <ul className="sakkort-selskaper">{sortert.map((m) => (
           <li key={m.id}>
             <Logoboks orgnr={m.orgnr} navn={m.navn} r={r} />
-            <span className="sakkort-sel-navn"><a href={`#kunder/pprofil/${m.orgnr}`}>{m.navn}</a><span className="sakkort-dempet">{m.niva === 'dokumentert' ? 'Nevnt i kilden' : m.niva === 'sannsynlig' ? 'Begrunnet eksponering' : 'Lagt til manuelt'} · {MULIGHETNAVN[m.tilstand?.status || 'ny']}{m.tilstand?.ansvarlig ? ` · ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></span>
+            <span className="sakkort-sel-navn"><a href={`#kunder/pprofil/${m.orgnr}`}>{m.navn}</a><span className="sakkort-dempet">{m.niva === 'dokumentert' ? 'Nevnt i kilden' : m.niva === 'sannsynlig' ? 'Begrunnet kobling' : 'Lagt til manuelt'} · {MULIGHETNAVN[m.tilstand?.status || 'ny']}{m.tilstand?.ansvarlig ? ` · ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></span>
             <span className="sakkort-sel-knapper">
               <button className="lenkeknapp" onClick={() => vis(m.id)}>Detaljer</button>
               {!['overfort'].includes(m.tilstand?.status || '') && <button className="lenkeknapp" disabled={!!jobber} onClick={() => confirm(`Overføre ${m.navn} til salgsoppfølging? Selskapet legges inn som prospekt med kilde og begrunnelse. Ingen kontaktes.`) && alle('overfor', {}, [m], `${m.navn} er overført til salgsoppfølging. Ingen er kontaktet.`)}>Overfør</button>}

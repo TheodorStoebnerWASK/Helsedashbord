@@ -184,7 +184,7 @@ export function PaVelgere({ del, deler }: { del?: '2025' | '2023' | 'tid'; deler
       </Seksjon>}
 
       {vis.has('netto25') && <Seksjon tittel="Netto vinning og tap 2021-2025" hoyre={<Segment valg={partiValg} verdi={nettoParti} sett={setNettoParti} etikett="Parti" />}>
-        <p className="dempet">Netto overganger viser hva partiet sitter igjen med når velgere har gått begge veier. Søyler over null betyr at partiet vant velgere fra motparten, søyler under null at det tapte.</p>
+        <p className="dempet">Netto velgervandring mellom partiene. Positive tall er nettogevinst, negative tall nettotap.</p>
         <Graf spec={netto25} />
         <p className="dempet liten-tekst">Panelet fra valgundersøkelsen 2025 (de samme velgerne spurt ved begge valg). Grunnlaget er velgere som stemte ved minst ett av valgene, mens seriene for 1989-2021 bruker alle i panelet. Tallene for 2021-2025 er derfor ikke direkte sammenlignbare med den lange serien og vises for seg.</p>
       </Seksjon>}

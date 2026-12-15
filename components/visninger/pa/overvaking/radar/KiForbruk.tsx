@@ -16,7 +16,7 @@ interface Svar {
 }
 type Case = { id: string; tittel: string; dokument?: string; url?: string; formulering?: string; selskaper: string[]; betydning?: string; tidligst?: string; behov?: string; hvorfor?: string; art?: string; utfall?: string; fast: boolean };
 const ARTER: [string, string][] = [['relevant', 'Relevant'], ['irrelevant', 'Ikke relevant'], ['feilkobling', 'Feil selskapskobling'], ['feilvurdering', 'Feil politisk vurdering'], ['kjent', 'Allerede kjent'], ['godt', 'Særlig godt funn'], ['usikker', 'Usikker']];
-const FELT: [keyof Case, string, boolean][] = [['tittel', 'Overskrift', false], ['dokument', 'Originaldokument (tittel, side, kapittel)', false], ['url', 'Lenke til originalkilden', false], ['formulering', 'Relevant formulering', true], ['selskaper', 'Berørte selskaper (kommaseparert)', false], ['betydning', 'Kommersiell betydning', true], ['tidligst', 'Kunne vært oppdaget (ÅÅÅÅ-MM-DD)', false], ['behov', 'Mulig rådgivningsbehov', true], ['hvorfor', 'Hvorfor signalet var viktig', true]];
+const FELT: [keyof Case, string, boolean][] = [['tittel', 'Overskrift', false], ['dokument', 'Originaldokument (tittel, side, kapittel)', false], ['url', 'Lenke til originalkilden', false], ['formulering', 'Relevant formulering', true], ['selskaper', 'Berørte selskaper (kommaseparert)', false], ['betydning', 'Kommersiell betydning', true], ['tidligst', 'Kunne vært oppdaget (ÅÅÅÅ-MM-DD)', false], ['behov', 'Hva kan vi bistå med?', true], ['hvorfor', 'Hvorfor signalet var viktig', true]];
 const usd = (x: number) => `$${x.toFixed(x < 1 ? 3 : 2)}`;
 const tid = (t: string) => new Date(t).toLocaleString('nb-NO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -28,7 +28,7 @@ export function KiForbruk() {
   if (!d) return <p className="laster"><span className="spinner" /> Henter …</p>;
   return (
     <div className="ks">
-      <p className="dempet liten-tekst">Tekniske innstillinger for KI-agenten. Felles budsjett for WA Helse og WA Public Affairs. Absolutt grense {usd(d.grenser.kjoring)} per kjøring og {usd(d.grenser.maaned)} per måned, håndhevet før hvert modellkall. KI brukes aldri når noen åpner sider, søker eller filtrerer.</p>
+      <p className="dempet liten-tekst">Felles KI-budsjett for WA Helse og WA Public Affairs: {usd(d.grenser.kjoring)} per kjøring og {usd(d.grenser.maaned)} per måned. Grensene håndheves før modellkall. Ingen KI-kall ved sidevisning, søk eller filtrering.</p>
       <div className="stats kompakt">
         <Stat tall={usd(d.brukt)} etikett={`brukt i ${new Date(`${d.maaned}-01`).toLocaleDateString('nb-NO', { month: 'long' })}`} />
         <Stat tall={usd(d.igjen)} etikett="igjen denne måneden" />
@@ -57,7 +57,7 @@ export function KiForbruk() {
       <Seksjon tittel="Tilbakemeldinger fra rådgivere">
         <ul className="ks-ki-niva">{ARTER.map(([k, n]) => <li key={k}>{n}: <b>{d.tilbakemeldinger.arter[k] || 0}</b></li>)}</ul>
         {d.tilbakemeldinger.siste.length > 0 && <details className="ks-detaljer"><summary>Siste begrunnelser</summary><ul className="liten-tekst">{d.tilbakemeldinger.siste.map((t, i) => <li key={i}>{tid(t.tid)} · {ARTER.find((a) => a[0] === t.art)?.[1] || t.art}: {t.notat}</li>)}</ul></details>}
-        <p className="dempet liten-tekst">Tilbakemeldingene brukes til å justere prioritering, koblingsregler og analyseprinsipper etter kontroll. Enkeltvurderinger endrer ikke reglene automatisk.</p>
+        <p className="dempet liten-tekst">Tilbakemeldinger gjennomgås før analysereglene endres.</p>
       </Seksjon>
       <Casebank caser={d.casebank} />
       <Seksjon tittel="Kildedekning">

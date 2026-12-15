@@ -62,7 +62,7 @@ export function MoteImport() {
           }}>{lagrer ? 'Legger inn …' : `Legg inn ${nye.length} ${nye.length === 1 ? 'møte' : 'møter'}`}</button>}
           <button className="knapp knapp--stille" onClick={lukk}>{ferdig ? 'Ferdig' : 'Avbryt'}</button>
         </div>
-        <p className="dempet liten-tekst">Møter bakover i tid lagres som avholdt og oppdaterer siste kontakt. Ansvarlig og kommentar som allerede er satt på selskapet, endres ikke.</p>
+        <p className="dempet liten-tekst">Tidligere møter lagres som avholdt og oppdaterer siste kontakt. Ansvarlig og kommentar beholdes.</p>
       </div>
     </div>
   );

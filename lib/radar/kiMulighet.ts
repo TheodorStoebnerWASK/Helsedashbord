@@ -2,6 +2,7 @@
 // (knapp i Salgsmuligheter og Kundeoppfølging), og bare når ANTHROPIC_API_KEY er satt i Vercel.
 // Svarer på de seks spørsmålene: hva er nytt, hva endres, hvem står bak, hvilken kommersiell avhengighet,
 // hvorfor akkurat dette selskapet, og neste dokumenterte milepæl. Kildeutdraget endres aldri.
+import { helSetning } from '@/lib/tekst';
 import type { DokInfo, Kobling, MulighetKi, RadarSelskap, Signal } from './typer';
 
 const MODELL = process.env.RADAR_KI_MULIGHET || 'claude-opus-5-5';
@@ -11,7 +12,8 @@ Regler:
 - «milepael» skal bare fylles ut med en milepæl som står i kilden; ellers «Ikke oppgitt i kilden».
 - Omtale av historiske forslag eller ordinære budsjettbevilgninger er ikke nye signaler.
 - En generell bransjetilknytning er ikke nok: «relevant» skal bare være sann når en konkret kommersiell avhengighet (regelverk, konsesjon, ordning, finansiering, datatilgang, krav) for akkurat dette selskapet berøres.
-- Skriv kort og konkret på norsk bokmål. Ingen lange tankestreker.`;
+- «avhengighet» og «begrunnelse» beskriver selskapets konkrete avhengighet av det som endres (produkt, konsesjon, ordning, inntekt), ikke en omskriving av næringskoden.
+Språk: Skriv for erfarne rådgivere i WA. Kort, aktivt bokmål. Ingen lærebokforklaringer, reklamespråk, lange tankestreker eller standardfraser om rammevilkår, handlingsrom og posisjonering. Forklar den konkrete sammenhengen, eller si hva som ikke er kjent. Hvert felt er én til to hele setninger innenfor 500 tegn (hvem og milepael 200). Ingen konstruerte datoer, faktapåstander eller rådgivningsbehov.`;
 
 export const kiTilgjengelig = () => !!process.env.ANTHROPIC_API_KEY;
 
@@ -44,6 +46,6 @@ export async function vurderMulighet(s: Signal, d: DokInfo | undefined, sel: Rad
   });
   if (svar.stop_reason === 'refusal' || !svar.parsed_output) throw new Error('Modellen ga ikke noe svar');
   const r = svar.parsed_output;
-  const kort = (t: string, n = 500) => t.slice(0, n);
+  const kort = (t: string, n = 500) => helSetning(t, n);
   return { modell: svar.model, dato: new Date().toISOString().slice(0, 10), nytt: kort(r.nytt), endres: kort(r.endres), hvem: kort(r.hvem, 200), avhengighet: kort(r.avhengighet), hvorfor: kort(r.hvorfor), milepael: kort(r.milepael, 200), behov: kort(r.behov), relevant: r.relevant, begrunnelse: kort(r.begrunnelse) };
 }

@@ -1718,7 +1718,7 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .pa-underkat .tall { font-variant-numeric: tabular-nums; }
 
 /* Store endringer: prosesser */
-.pa-prosesser { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.pa-prosesser { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .pa-prosess { background: var(--surface-card); border: 1px solid var(--border-hairline); border-left: 3px solid var(--fase, var(--border-strong)); padding: var(--space-3) var(--space-4); }
 .pa-prosess.fase-forslag, .fase-merke.fase-forslag { --fase: #2F86B8; }
 .pa-prosess.fase-horing, .fase-merke.fase-horing { --fase: #B4502D; }
@@ -1729,7 +1729,8 @@ a.pa-kal-tittel:hover { text-decoration: underline; }
 .pa-prosess-tittel { display: block; font-weight: 600; font-size: 16px; color: var(--text-primary); text-decoration: none; line-height: 1.35; }
 .pa-prosess-tittel:hover { text-decoration: underline; }
 .pa-prosess-om { margin: 4px 0; font: var(--type-body-sm); color: var(--text-secondary); }
-.pa-prosess-fakta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 6px 0; font: var(--type-body-sm); }
+.pa-prosess-fakta { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 6px 0; font: var(--type-body-sm); }
+.pa-prosess-fakta > div { min-width: 0; max-width: 100%; }
 .pa-prosess-fakta dt { color: var(--text-muted); }
 .pa-prosess-fakta dd { margin: 0; }
 .pa-prosess-dok summary { cursor: pointer; font: var(--type-body-sm); color: var(--text-secondary); }
@@ -2987,3 +2988,13 @@ body.pa-app .rd-prosess-felt dt { font-weight: 600; color: var(--text-primary); 
 .st-partiliste li { grid-template-columns: 26px minmax(0, 1.4fr) minmax(0, 1fr) 26px; }
 .st-parti-navn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-parti-navn em { font-size: 9px; padding: 1px 4px; font-family: inherit; }
+
+/* Diskret metodeforklaring (components/Metode.tsx) */
+.metode-tips { margin: 0 0 var(--space-4); font: var(--type-body-sm); color: var(--text-secondary); }
+.metode-tips summary { cursor: pointer; display: inline-block; font-size: 12.5px; color: var(--text-secondary); list-style: none; }
+.metode-tips summary::-webkit-details-marker { display: none; }
+.metode-tips summary::before { content: 'ⓘ '; }
+.metode-tips[open] summary { margin-bottom: var(--space-2); }
+.metode-tips-tekst { max-width: 75ch; padding: var(--space-2) var(--space-3); border-left: 2px solid var(--border-hairline); }
+.metode-tips-tekst p { margin: 0 0 var(--space-2); }
+.metode-tips-tekst p:last-child { margin-bottom: 0; }

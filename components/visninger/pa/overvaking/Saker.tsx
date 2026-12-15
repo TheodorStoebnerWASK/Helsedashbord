@@ -133,7 +133,7 @@ function SakSide({ s, t, tilbake }: { s: Tilstand['saker'][number]; t: Tilstand 
                   <ol className="sak-tidslinje">{x.hendelser.map((h, i) => <li key={i} className={h.dato > new Date().toISOString().slice(0, 10) ? 'fremtid' : ''}><time>{dato(h.dato)}</time> {h.url ? <a href={h.url} target="_blank" rel="noreferrer">{h.tekst}</a> : h.tekst}</li>)}</ol>
                 )}
               </Seksjon>
-              {x.vedtak && <Seksjon tittel="Vedtak"><p className="liten-tekst">{x.vedtak}</p>{x.anmodning && <p className="dempet liten-tekst">Vedtaket ber regjeringen om å gjøre noe. Oppfølgingen rapporteres normalt i budsjettproposisjonen fra departementet.</p>}</Seksjon>}
+              {x.vedtak && <Seksjon tittel="Vedtak"><p className="liten-tekst">{x.vedtak}</p></Seksjon>}
             </div>
             <div>
               <Seksjon tittel={`Dokumenter (${x.dokumenter.length})`}>
@@ -149,7 +149,7 @@ function SakSide({ s, t, tilbake }: { s: Tilstand['saker'][number]; t: Tilstand 
               </Seksjon>
               {x.tematisk.length > 0 && (
                 <Seksjon tittel="Tematisk relatert">
-                  <p className="dempet liten-tekst">Saker om lignende tema. Ikke en dokumentert del av samme prosess.</p>
+                  <p className="dempet liten-tekst">Tematisk relaterte saker. Ingen bekreftet sammenheng i saksgangen.</p>
                   <ul className="enkel-liste">{x.tematisk.map((l, i) => <li key={i}><a href={l.intern || l.url} target={l.intern ? undefined : '_blank'} rel="noreferrer">{l.tittel}</a><span className="dempet liten-tekst"> · {l.grunn}</span></li>)}</ul>
                 </Seksjon>
               )}

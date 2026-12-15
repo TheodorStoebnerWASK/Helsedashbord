@@ -1,4 +1,5 @@
 'use client';
+import { Metode } from '@/components/Metode';
 import { FristLinje } from '../FristLinje';
 // WA Public Affairs › Oversikt › Kalender: kommende behandlinger, høringer og frister, til bruk i planleggingen av
 // møter, innspill og påvirkningsarbeid. Bekreftede datoer (Stortinget, regjeringen.no) holdes adskilt fra omtrentlige
@@ -39,7 +40,7 @@ function budsjettaret(aar: number): KalHendelse[] {
     h(5, 12, 'Revidert nasjonalbudsjett (RNB) legges fram', ''),
     h(6, 19, 'Revidert nasjonalbudsjett vedtas', ''),
     h(8, 25, 'Augustkonferansen: regjeringen lukker budsjettet', ''),
-    h(10, 7, 'Statsbudsjettet (Prop. 1 S) legges fram', 'Arbeidet med neste års budsjett starter allerede på senhøsten'),
+    h(10, 7, 'Statsbudsjettet (Prop. 1 S) legges fram', ''),
     h(10, 25, 'Budsjetthøringer i fagkomiteene', 'Innspill og komitéhøringer'),
     h(11, 20, 'Budsjettforhandlinger og budsjettforlik', ''),
     h(12, 12, 'Finansdebatt og vedtak av statsbudsjettet', ''),
@@ -211,11 +212,11 @@ export function PaKalender() {
       </div>
       <p className="pa-kal-forklaring liten-tekst">
         {(Object.keys(KAL_NAVN) as KalType[]).map((t) => <span key={t} className={`pa-kal-${t}`} title={KAL_FORKLARING[t]}><i />{KAL_NAVN[t]}</span>)}
-        <span className="dempet">«Bekreftet» er datoer fra Stortinget og regjeringen.no. «Varslet periode» er anslag eller perioder som «høsten 2026»; de vises uten konstruert dato. Saker uten kjent dato står nederst.</span>
-      </p>
+        </p>
+      <Metode>Bekreftet: dato fra Stortinget eller regjeringen.no. Varslet periode: omtrentlig tidsangivelse, vist uten konstruert dato. Saker uten kjent dato står nederst.</Metode>
       {visning === 'maned' ? <Maned hendelser={utvalg} mnd={mnd} settMnd={setMnd} /> : (
         <>
-          {perMnd.size === 0 && <p className="tomt">Ingen hendelser i valgt utvalg.</p>}
+          {perMnd.size === 0 && <p className="tomt">Ingen hendelser i utvalget.</p>}
           {[...perMnd.entries()].map(([m, liste]) => (
             <section key={m} className="pa-kal-maned">
               <h3 className="pa-mnd-tittel">{mndNavn(m)} <span className="dempet">({liste.length})</span></h3>
@@ -260,7 +261,6 @@ function Maned({ hendelser, mnd, settMnd }: { hendelser: KalHendelse[]; mnd: str
         ))}
       </div>
       {valgt && <ul className="pa-kal-liste">{vist.map((h) => <KalRad key={h.id} h={h} />)}</ul>}
-      {!valgt && <p className="dempet liten-tekst">Klikk på en dag for å se hendelsene.</p>}
     </div>
   );
 }

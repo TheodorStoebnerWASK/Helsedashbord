@@ -2,6 +2,8 @@
 // WA Public Affairs › Oversikt › Store endringer: vesentlige politiske og regulatoriske utviklingstrekk. Dokumenter som
 // hører til samme politiske prosess (høring, proposisjon, stortingssak, høring i komiteen) vises som én sak der
 // datagrunnlaget gjør det mulig å koble dem, med status, ansvarlig og neste kjente milepæl.
+import { Metode } from '@/components/Metode';
+import { helSetning } from '@/lib/tekst';
 import { useEffect, useMemo, useState } from 'react';
 import { useData, Segment } from '../../../felles';
 import type { Data, Element } from '@/lib/types';
@@ -59,12 +61,12 @@ function byggProsesser(data: Data): Prosess[] {
     else if (horing.length) { fase = 'horing'; const kjentFrist = [...horing].map(fristFor).some(Boolean);
       // Departementenes høringer varer normalt minst seks uker. Uten kjent frist: «på høring» de første 6 ukene, deretter «trolig avsluttet».
       const sisteHoring = horing[horing.length - 1].dato || '';
-      status = apenFrist ? 'På høring' : kjentFrist ? 'Høringsfristen er ute' : (Date.now() - Date.parse(sisteHoring)) < 42 * 864e5 ? 'Sendt på høring (frist ikke oppgitt i dataene)' : 'Høringen er trolig avsluttet'; }
+      status = apenFrist ? 'På høring' : kjentFrist ? 'Høringsfristen er ute' : (Date.now() - Date.parse(sisteHoring)) < 42 * 864e5 ? 'På høring, frist ikke registrert' : 'Høringen er trolig avsluttet'; }
     else if (reg.some((d) => d.dokType === 'Proposisjon')) status = 'Lagt fram for Stortinget';
     else if (reg.some((d) => d.dokType === 'Stortingsmelding')) status = 'Melding til Stortinget';
     else if (reg.some((d) => d.dokType === 'NOU')) status = 'Utredning (NOU)';
     else if (reg.some((d) => d.dokType === 'Strategi/plan')) status = 'Strategi eller plan';
-    // Neste kjente milepæl
+    // Neste steg
     const kandidater: { dato: string; tekst: string }[] = [];
     if (apenFrist) kandidater.push({ dato: apenFrist, tekst: 'Høringsfrist' });
     for (const d of docs) if (d.type === 'horing') for (const t of d.tider || []) if (t.tid >= nå && !/skriftlig/i.test(t.sted || '')) kandidater.push({ dato: t.tid, tekst: 'Høring i komiteen' });
@@ -118,7 +120,7 @@ export function PaEndringer() {
         </label>
         <label className="bryter"><input type="checkbox" checked={kunStore} onChange={(e) => setKunStore(e.target.checked)} /> Bare store endringer</label>
       </div>
-      <p className="dempet liten-tekst pa-forklaring">En høring om en lovendring er ikke det samme som en vedtatt lovendring: fasen viser hvor langt saken har kommet. Dokumenter med samme tittel eller som hører til samme stortingssak, er koblet automatisk. «Stor endring» er en automatisk vurdering ut fra innholdet (for eksempel lov- og forskriftsendringer, reformer og finansiering).</p>
+      <Metode>Fasen viser hvor langt saken har kommet: på høring, til behandling eller vedtatt. Dokumenter grupperes automatisk etter tittel og stortingssak. Store endringer flagges etter innhold. Grupperingen må kontrolleres.</Metode>
       {utvalg.length === 0 && <p className="tomt">Ingen saker i utvalget.</p>}
       <ul className="pa-prosesser">
         {utvalg.slice(0, antall).map((p) => (
@@ -130,10 +132,10 @@ export function PaEndringer() {
               <span className="dempet liten-tekst">Sist oppdatert {datoKort(p.sist)}</span>
             </div>
             <a className="pa-prosess-tittel" href={p.docs[p.docs.length - 1].url} target="_blank" rel="noreferrer">{p.tittel}</a>
-            {p.om && <p className="pa-prosess-om">{p.om.length > 220 ? p.om.slice(0, 220) + ' …' : p.om}</p>}
+            {p.om && <p className="pa-prosess-om">{helSetning(p.om, 260)}</p>}
             <dl className="pa-prosess-fakta">
               <div><dt>Ansvarlig</dt><dd>{p.ansvarlig.join(', ') || 'Ukjent'}</dd></div>
-              <div><dt>Neste kjente milepæl</dt><dd>{p.neste ? `${p.neste.tekst} ${datoKort(p.neste.dato)}` : 'Ingen kjent dato'}</dd></div>
+              <div><dt>Neste steg</dt><dd>{p.neste ? `${p.neste.tekst} ${datoKort(p.neste.dato)}` : 'Dato ikke kjent'}</dd></div>
             </dl>
             <details className="pa-prosess-dok">
               <summary>{p.docs.length} {p.docs.length === 1 ? 'dokument' : 'dokumenter'}{p.koblet ? ' · koblet automatisk' : ''}</summary>

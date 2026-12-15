@@ -18,6 +18,7 @@ import {
 import { datoKort } from '@/lib/analyse';
 import { analyserSelskap, type Anledning } from '@/lib/selskapsanalyse';
 import type { AccessData, KundeInfo, KundeStatus, MarkedData, PitchFase, Selskap } from '@/lib/types';
+import { helSetning } from '@/lib/tekst';
 
 const helg = () => [0, 6].includes(new Date().getDay());
 const BEHOV_FARGE: Record<Behov['type'], string> = { mote: '#C77D1A', tilbud: '#7A4FB0', ny: '#2F86B8', kontakt: '#B0601A', kunde: '#2E9E6E', ansvarlig: '#8A877F' };
@@ -142,7 +143,7 @@ export function KsOversikt() {
                       <SelskapNavn s={s} status={ki.status} liten />
                       <div className="liten-tekst">{b.tekst}</div>
                       <div className="dempet liten-tekst">{[ki.fase && FASE_NAVN[ki.fase], ki.ansvarlig ? `ansvarlig ${ki.ansvarlig}` : 'ingen ansvarlig', ki.sistKontakt && `sist kontakt ${datoKort(ki.sistKontakt)}`].filter(Boolean).join(' · ')}</div>
-                      {ki.kommentar && <div className="dempet liten-tekst">«{ki.kommentar.slice(0, 140)}{ki.kommentar.length > 140 ? ' …' : ''}»</div>}
+                      {ki.kommentar && <div className="dempet liten-tekst">«{helSetning(ki.kommentar, 140)}»</div>}
                     </div>
                   </li>
                 );
@@ -160,7 +161,7 @@ export function KsOversikt() {
                 {utvikling.slice(0, 8).map(({ s, a }) => (
                   <li key={s.nokkel}>
                     <SelskapNavn s={s} status={k(s.nokkel)?.status} liten />
-                    {a!.anl.slice(0, 2).map((x, i) => <div key={i} className="liten-tekst"><span className="anledning-type" style={{ color: x.farge }}>{x.type}</span> {x.navn} {x.tekst.slice(0, 110)}{x.tekst.length > 110 ? ' …' : ''}</div>)}
+                    {a!.anl.slice(0, 2).map((x, i) => <div key={i} className="liten-tekst"><span className="anledning-type" style={{ color: x.farge }}>{x.type}</span> {x.navn} {helSetning(x.tekst, 110)}</div>)}
                   </li>
                 ))}
               </ul>
@@ -173,7 +174,7 @@ export function KsOversikt() {
                 {nye.slice(0, 6).map(({ s, a }) => (
                   <li key={s.nokkel}>
                     <SelskapNavn s={s} liten />
-                    <div className="liten-tekst"><span className="anledning-type" style={{ color: a.anl[0].farge }}>{a.anl[0].type}</span> {a.anl[0].navn} {a.anl[0].tekst.slice(0, 110)}{a.anl[0].tekst.length > 110 ? ' …' : ''}</div>
+                    <div className="liten-tekst"><span className="anledning-type" style={{ color: a.anl[0].farge }}>{a.anl[0].type}</span> {a.anl[0].navn} {helSetning(a.anl[0].tekst, 110)}</div>
                   </li>
                 ))}
               </ul>

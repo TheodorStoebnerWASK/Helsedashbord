@@ -74,7 +74,7 @@ For HVER sak, returner:
 - "temaer": 1–3 tema-id-er fra listen, mest relevant først: ${taks.temaer.map((t) => `"${t.id}" (${t.navn})`).join(', ')}, eller "annet"
 - "stikkord": 1–3 korte, konkrete stikkord på norsk (f.eks. "pollenvarsling", "fødeavdeling Kristiansund", "CAR-T")
 - "storEndring": true KUN hvis saken gjelder eller varsler en omfattende endring i regelverk, finansiering, prioriteringer eller struktur (f.eks. lovendringer, nye forskrifter, endrede terskelverdier, reformer, nedleggelser, nye finansieringsmodeller). Vanlige enkeltspørsmål om enkeltpasienter eller lokale forhold er false.
-- "begrunnelse": maks 15 ord, kun hvis storEndring er true
+- "begrunnelse": maks 15 ord, kun hvis storEndring er true. Si hvilken endring som utløste klassifiseringen (for eksempel «Forslag om ny sektoravgift for omsetningskonsesjonærer»), ikke at saken er viktig. Én hel setning på bokmål, ingen lange tankestreker.
 Svar KUN med JSON: {"resultater": [ ... ]}`;
 
 // KI-klassifisering med Claude (Anthropic API). Krever ANTHROPIC_API_KEY (GitHub-secret i Actions).

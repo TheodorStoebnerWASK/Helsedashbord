@@ -27,7 +27,7 @@ function useHistorikk() {
 export function PolitiskAnalyse({ del }: { del: AnalyseDel }) {
   return (
     <>
-      <p className="dempet liten-tekst">Tallene viser aktivitet: hvor mye som skjer og hvem som er aktive. De sier ikke noe om standpunkter eller gjennomslag. Standpunkter ligger under Partiene, gjennomslag under Saker og vedtak.</p>
+      <p className="dempet liten-tekst">Tallene måler aktivitet, ikke standpunkter eller gjennomslag.</p>
       {del === 'adagsorden' && <Dagsorden />}
       {del === 'aaktivitet' && <Aktivitet />}
       {del === 'avoteringer' && <VoteringerDel />}

@@ -232,7 +232,7 @@ export function fokusert(d?: DokInfo): boolean {
 const BREDT = /bevilgninger på statsbudsjettet|statsbudsjettet for|nasjonalbudsjettet|revidert nasjonalbudsjett|tilleggsbevilgninger|omprioriteringer/iu;
 
 /** Formell status for ett dokument: hvor langt saken har kommet, uten å anta faser */
-export type Art = 'Utkast til høring' | 'Innstilling' | 'Lovforslag' | 'Høringsforslag' | 'Representantforslag' | 'Verbalforslag' | 'Anmodningsvedtak' | 'Komitémerknad' | 'Forslag fra regjeringen' | 'Utvalg og mandat' | 'Faglig anbefaling' | 'Utredning' | 'Politisk intensjon' | 'Oppdrag til etat' | 'Svar fra statsråd' | 'Riksrevisjonen' | 'Vedtatt' | 'Gjennomføring' | 'Høringsinnspill';
+export type Art = 'Utkast til høring' | 'Innstilling' | 'Lovforslag' | 'Høringsforslag' | 'Representantforslag' | 'Verbalforslag' | 'Anmodningsvedtak' | 'Komitémerknad' | 'Forslag fra regjeringen' | 'Utvalg og mandat' | 'Faglig anbefaling' | 'Utredning' | 'Politisk intensjon' | 'Oppdrag til etat' | 'Svar fra statsråd' | 'Riksrevisjonen' | 'Vedtatt' | 'Gjennomføring' | 'Høringsinnspill' | 'Administrativt';
 export function artFor(s: Signal, d?: DokInfo): Art {
   const t = s.ki?.type || s.type;
   const dt = d?.dokType || '';
@@ -240,6 +240,8 @@ export function artFor(s: Signal, d?: DokInfo): Art {
   // Journalposter i eInnsyn: et utkast til høringsnotat er et tidlig, konkret varsel; et høringsbrev er selve høringen
   if (dt === 'Journalpost') {
     // Svar på skriftlige spørsmål og søknader i enkeltsaker er ikke politiske intensjoner
+    // Administrative journalposter (utsatt frist, kvitteringer, oversendelser) hører bare til historikken
+    if (/utsatt (?:høringsfrist|frist)|forlenget (?:høringsfrist|frist)|kvittering|oversendelse av|purring|påminnelse/iu.test(d?.tittel || '')) return 'Administrativt';
     if (/svar (?:på )?spørsmål|spørsmål nr\.? ?\d+|skriftlig (?:spørsmål|besvarelse)/iu.test(d?.tittel || '')) return 'Svar fra statsråd';
     if (/søknad om (?:samtykke|tillatelse|konsesjon|dispensasjon|godkjenning)/iu.test(d?.tittel || '')) return 'Gjennomføring';
     if (/utkast til (?:høringsnotat|lovforslag|forskrift|proposisjon)|departementsforeleggelse|foreleggelse/iu.test(d?.tittel || '')) return 'Utkast til høring';
@@ -272,12 +274,12 @@ export function artFor(s: Signal, d?: DokInfo): Art {
 export const ARTFASE: Record<Art, 'tidlig' | 'forslag' | 'vedtatt'> = {
   'Utkast til høring': 'tidlig', Innstilling: 'forslag', Lovforslag: 'forslag', Høringsforslag: 'forslag', Representantforslag: 'forslag', Verbalforslag: 'forslag', Anmodningsvedtak: 'vedtatt', Komitémerknad: 'forslag', 'Forslag fra regjeringen': 'forslag',
   'Utvalg og mandat': 'tidlig', 'Faglig anbefaling': 'tidlig', Utredning: 'tidlig', 'Politisk intensjon': 'tidlig', 'Oppdrag til etat': 'tidlig', 'Svar fra statsråd': 'tidlig', Riksrevisjonen: 'tidlig',
-  Vedtatt: 'vedtatt', Gjennomføring: 'vedtatt', Høringsinnspill: 'tidlig',
+  Vedtatt: 'vedtatt', Gjennomføring: 'vedtatt', Høringsinnspill: 'tidlig', Administrativt: 'tidlig',
 };
 /** Hvor sikker og formell kilden er (brukes i prioriteringen) */
 export const FORMALITET: Record<Art, number> = {
   'Utkast til høring': 20, Innstilling: 28, Lovforslag: 30, Høringsforslag: 28, Vedtatt: 26, Anmodningsvedtak: 26, Gjennomføring: 18, Verbalforslag: 20, 'Forslag fra regjeringen': 18, 'Utvalg og mandat': 22, 'Faglig anbefaling': 16, Utredning: 12,
-  'Politisk intensjon': 14, Komitémerknad: 10, Representantforslag: 10, 'Oppdrag til etat': 10, 'Svar fra statsråd': 8, Riksrevisjonen: 6, Høringsinnspill: 4,
+  'Politisk intensjon': 14, Komitémerknad: 10, Representantforslag: 10, 'Oppdrag til etat': 10, 'Svar fra statsråd': 8, Riksrevisjonen: 6, Høringsinnspill: 4, Administrativt: 0,
 };
 
 const UTEN_ART = (t: string) => t.replace(/^(?:en|et|ei|eit|ein)\s+/u, '');

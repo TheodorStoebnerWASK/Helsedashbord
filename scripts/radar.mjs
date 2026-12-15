@@ -7,9 +7,9 @@
 // Ingenting her bruker kundedata: selskapskoblingen gjøres på serveren mot de private profilene.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { kudosListe, innstillinger, skriftligeSvar, representantforslag, horinger, einnsyn } from './lib/radar/kilder.mjs';
-import { finnSignaler, prioriter, merkGjentakelser, kjerne, DIMENSJONER, BRANSJER, finnMilepael } from './lib/radar/signaler.mjs';
-import { kortHash } from './lib/radar/tekst.mjs';
+import { kudosListe, innstillinger, skriftligeSvar, representantforslag, horinger, einnsyn, horingsfristFraEinnsyn } from './lib/radar/kilder.mjs';
+import { finnSignaler, prioriter, merkGjentakelser, kjerne, DIMENSJONER, BRANSJER, finnMilepael, finnHoringsfrist } from './lib/radar/signaler.mjs';
+import { kortHash, pdfTilTekst } from './lib/radar/tekst.mjs';
 import { nevnteSelskaper, selskaperISignal } from './lib/radar/selskapsnavn.mjs';
 import { eksternPart } from './lib/radar/ekstern.mjs';
 import { EKSTERNT, hent, vent } from './lib/radar/kilder.mjs';
@@ -139,6 +139,9 @@ async function behandle(k) {
     const r = await k.hent();
     if (r.avsender) reg.avsender = r.avsender;
     if (r.ingress) reg.ingress = r.ingress.slice(0, 600);
+    // Høringsfristen hentes fra selve høringsbrevet eller høringsnotatet (aldri fra en ikrafttredelse)
+    if (k.kilde === 'horing' && r.fulltekst) { const f = finnHoringsfrist(r.avsnitt.map((a) => a.tekst).join(' '), k.dato); reg.horingsfrist = f || null; }
+    else if (før?.horingsfrist !== undefined) reg.horingsfrist = før.horingsfrist;
     // Samme innhold som før (f.eks. ny metadata, men lik PDF): ingen ny analyse
     if (før?.hash === r.hash && før.status === 'analysert' && PA_NYTT !== k.id && PA_NYTT !== 'alle-regler') {
       dokumenter[k.id] = { ...før, ...reg, status: 'analysert', versjon: k.versjon };
@@ -200,6 +203,27 @@ await Promise.all(Array.from({ length: PARALLELT }, async () => {
 // Kandidater som ikke ble behandlet i denne kjøringen registreres som ventende (synlig i kilderegisteret)
 let iKø = 0;
 for (const k of kø) if (!dokumenter[k.id]) { dokumenter[k.id] = { kilde: k.kilde, dokType: k.dokType, tittel: k.tittel, dato: k.dato, url: k.url, avsender: k.avsender, versjon: k.versjon, status: 'i kø', fulltekst: k.fulltekst }; iKø++; }
+
+// Høringer som er lest i fulltekst før fristuttrekket fantes: hent originalfilen på nytt (høyst 20 per kjøring)
+let fristHentet = 0;
+for (const [id, d] of Object.entries(dokumenter)) {
+  if (fristHentet >= 20 || Date.now() - start > (MINUTTER + 3) * 6e4) break;
+  if (d.kilde !== 'horing' || !d.fulltekst) continue;
+  // Notatet uten frist: høringsbrevet sjekkes én gang (fristen står som regel der)
+  const brev = d.horingsfrist === null && !d.horingsbrevSjekket && Date.now() - new Date(d.dato || 0) < 120 * 864e5;
+  if (!(d.horingsfrist === undefined && d.fulltekstUrl) && !brev) continue;
+  fristHentet++;
+  try {
+    if (brev) { d.horingsfrist = (await horingsfristFraEinnsyn(d.tittel, d.dato, finnHoringsfrist, { logg })) || null; d.horingsbrevSjekket = iso().slice(0, 10); }
+    else {
+      const buf = await hent(d.fulltekstUrl.replace('https://einnsyn.no/dokumentobjekt/', 'https://api.einnsyn.no/dokumentobjekt/'), { type: 'buf', tid: 90000 });
+      if (buf.subarray(0, 5).toString() !== '%PDF-') continue;
+      d.horingsfrist = finnHoringsfrist(await pdfTilTekst(buf, { maksSider: 300 }), d.dato) || null;
+    }
+  } catch (e) { logg(`  høringsfrist ${id}: ${String(e.message).slice(0, 100)}`); }
+  await vent(300);
+}
+if (fristHentet) logg(`Høringsfrist: sjekket ${fristHentet} høringsdokumenter`);
 
 // Prioriteten avhenger av dagens dato (tid til milepæl, alder) og av reglene: regnes på nytt for alle signaler
 for (const s of signaler.values()) s.prioritet = prioriter(s, { dokDato: s.dato });

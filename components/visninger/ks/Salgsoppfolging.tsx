@@ -239,7 +239,7 @@ export function Salgsoppfolging() {
           </div>
         )}
         {liste.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 60)}>Vis flere ({liste.length - antall} til)</button>}
-        <p className="dempet liten-tekst">Endringer lagres med en gang og deles med teamet. Siste kontakt er siste registrerte kontakt eller avholdte møte. Klikk på et selskap for profilen med møter, kontaktpersoner og notater. Kundestatus og salgsfase settes hver for seg, og den ene endrer aldri den andre.</p>
+        <p className="dempet liten-tekst">Endringer lagres og deles med teamet. Siste kontakt omfatter registrert kontakt og avholdte møter. Kundestatus og salgsfase endres uavhengig av hverandre.</p>
         <details className="sekundaer">
           <summary>{S().id === 'helse' ? 'Import og sikkerhetskopi' : 'Import'}</summary>
           {S().id === 'helse' ? <><NewbizImport selskaper={marked.selskaper} /><Sikkerhetskopi /></> : <PitchlisteImport selskaper={marked.selskaper} />}

@@ -77,7 +77,7 @@ export async function gjorRadar(handling: string, data: Record<string, unknown> 
 }
 export function MedRadar({ children }: { children: (r: RTilstand) => ReactNode }) {
   const { r, feil } = useRadar();
-  if (!r && !feil) return <p className="laster"><span className="spinner" /> Henter radaren …</p>;
+  if (!r && !feil) return <p className="laster"><span className="spinner" /> Henter politiske signaler …</p>;
   if (!r) return <p className="advarsel">Kunne ikke hente Overvåking: {feil} <button className="lenkeknapp" onClick={() => { feilmelding = ''; lyttere.forEach((f) => f()); lastRadar(); }}>Prøv igjen</button></p>;
   return <>{children(r)}</>;
 }
@@ -211,32 +211,32 @@ export function SignalDetalj({ id, r }: { id: string; r: RTilstand }) {
         {s.dagens && <p className="liten-tekst dempet">Dagens ordning ifølge kilden: «{s.dagens}»</p>}
         {s.hist && <p className="liten-tekst advarsel">Teksten viser til {s.hist.dato ? dato(s.hist.dato) : `et dokument fra ${s.hist.aar}`}. Dette er en historisk referanse, ikke et nytt signal.</p>}
         <p className="liten-tekst"><b>Hvem:</b> {s.aktor}{s.forslagsstiller ? ` (${s.forslagsstiller})` : ''}{s.politiskStatus ? <> · <b>Status:</b> {s.politiskStatus}</> : null}{s.stortingsstatus ? <> · <b>I Stortinget:</b> {s.stortingsstatus.url ? <a href={s.stortingsstatus.url} target="_blank" rel="noreferrer">{s.stortingsstatus.tekst}</a> : s.stortingsstatus.tekst}</> : null}</p>
-        {!s.analysert && <p className="liten-tekst dempet">Til vurdering, ikke analysert. Funnet er basert på søkeord i teksten og er ikke en ferdig vurdert salgsmulighet.</p>}
+        {!s.analysert && <p className="liten-tekst dempet">Nøkkelordstreff. Saken er ikke analysert.</p>}
         {(s.negert || s.avvist) && <p className="liten-tekst dempet">{s.negert ? 'Setningen er nektende (noe skal ikke gjøres). ' : ''}{s.avvist ? 'Forslaget er avvist eller fikk ikke flertall.' : ''}</p>}
       </section>
       <section>
-        <h4>Kommersiell betydning <span className="dempet liten-tekst">{ki ? 'radarens vurdering (KI), kontroller mot kilden' : 'radarens vurdering (regelbasert)'}</span></h4>
-        {s.betydning ? <p>{s.betydning}</p> : <p className="dempet">Ingen konkret kommersiell konsekvens er funnet.</p>}
+        <h4>Kommersiell betydning <span className="dempet liten-tekst">{ki ? 'KI-vurdering. Kontroller kilden.' : 'Regelbasert vurdering'}</span></h4>
+        {s.betydning ? <p>{s.betydning}</p> : <p className="dempet">Ingen konkret kommersiell konsekvens identifisert.</p>}
         {s.konsekvenser?.length ? <ul className="rd-kons">{s.konsekvenser.map((k, i) => <li key={i} className={k.art}><b>{k.art === 'risiko' ? 'Risiko' : 'Mulighet'}:</b> {k.tekst}</li>)}</ul> : null}
-        {s.venter && <p className="liten-tekst dempet"><KategoriMerke k="venter" /> Signalet kan være viktig, men den kontekstuelle analysen er ikke gjort. Det merkes derfor ikke «Bør vurderes raskt» før det er analysert eller vurdert av en rådgiver.</p>}
+        {s.venter && <p className="liten-tekst dempet"><KategoriMerke k="venter" /> Ikke analysert. Prioritet må vurderes.</p>}
       </section>
       <section>
         <h4>Virksomheter som kan berøres</h4>
-        {sterke.length === 0 ? <p className="dempet liten-tekst">Ingen virksomheter med dokumentert eller begrunnet eksponering.</p> : (
+        {sterke.length === 0 ? <p className="dempet liten-tekst">Ingen dokumenterte eller sannsynlige selskapskoblinger.</p> : (
           <ul className="rd-koblinger">{sterke.map((k) => <KoblingRad key={k.orgnr} k={k} sid={s.id} r={r} tilstand={d.muligheter[`${s.id}~${k.orgnr}`]} ferdig={last} />)}</ul>
         )}
         {d.muligTotalt > 0 && (
-          <p className="liten-tekst dempet">Generell bransjerelevans: {d.muligTotalt} virksomheter i samme sektor. Det er ingen selskapsanalyse og gir ikke salgsmuligheter. {mulige.length > 0 && <button className="lenkeknapp" onClick={() => setVisMulig(!visMulig)}>{visMulig ? 'Skjul' : `Vis ${Math.min(mulige.length, d.muligTotalt)}`}</button>}</p>
+          <p className="liten-tekst dempet">Generell bransjerelevans: {d.muligTotalt} virksomheter i samme sektor. Ikke vurdert per selskap. {mulige.length > 0 && <button className="lenkeknapp" onClick={() => setVisMulig(!visMulig)}>{visMulig ? 'Skjul' : `Vis ${Math.min(mulige.length, d.muligTotalt)}`}</button>}</p>
         )}
         {visMulig && <ul className="rd-koblinger">{mulige.map((k) => <KoblingRad key={k.orgnr} k={k} sid={s.id} r={r} tilstand={d.muligheter[`${s.id}~${k.orgnr}`]} ferdig={last} />)}</ul>}
       </section>
       <section>
-        <h4>Mulig rådgivningsbehov <span className="dempet liten-tekst">{s.radgivningsbehov || d.signal.ki?.behov ? 'KI' : 'ut fra fasen i prosessen'}</span></h4>
+        <h4>Hva kan vi bistå med? <span className="dempet liten-tekst">{s.radgivningsbehov || d.signal.ki?.behov ? 'KI' : 'ut fra fasen i prosessen'}</span></h4>
         <p>{s.radgivningsbehov || d.signal.ki?.behov || behovFraFase(s)}</p>
       </section>
       <section>
         <h4>Neste milepæl</h4>
-        {s.milepael ? <p>{milepaelTekst(s.milepael)}{s.milepael.omtrentlig ? ' (omtrentlig)' : ''}{s.milepael.dato && dagerTil(s.milepael.dato) >= 0 ? <span className="dempet"> · om {dagerTil(s.milepael.dato)} dager</span> : null} <Frist s={s} /></p> : <p className="dempet">Ingen dokumentert milepæl i kilden.</p>}
+        {s.milepael ? <p>{milepaelTekst(s.milepael)}{s.milepael.omtrentlig ? ' (omtrentlig)' : ''}{s.milepael.dato && dagerTil(s.milepael.dato) >= 0 ? <span className="dempet"> · om {dagerTil(s.milepael.dato)} dager</span> : null} <Frist s={s} /></p> : <p className="dempet">Ingen kjent neste hendelse.</p>}
       </section>
       <section>
         <h4>Kilde</h4>
@@ -253,7 +253,7 @@ export function SignalDetalj({ id, r }: { id: string; r: RTilstand }) {
         <dl className="rd-felt">
           <dt>Analysenivå</dt><dd>{NIVATEKST[s.niva] || s.niva}</dd>
           <dt>Kategori</dt><dd><KategoriMerke k={s.kategori} tidskritisk={s.tidskritisk} /> {s.grunnlag?.join(' · ')}</dd>
-          <dt>KI-analyse</dt><dd>{ki ? `Gjort (${s.kiModell})` : 'Ikke gjort. KI-analysen kjører bare når den er slått på for radaren.'}{s.kiVurdering ? ` · ${s.kiVurdering}` : ''}</dd>
+          <dt>KI-analyse</dt><dd>{ki ? `Gjort (${s.kiModell})` : 'KI-analyse ikke gjennomført. Krever at KI er aktivert.'}{s.kiVurdering ? ` · ${s.kiVurdering}` : ''}</dd>
           <dt>Datoer</dt><dd>Dokumentdato {s.dato ? dato(s.dato) : 'ukjent'} · funnet av radaren {dato(s.funnet)}{s.hist ? ` · historisk referanse til ${s.hist.dato || s.hist.aar}` : ''}</dd>
           {s.prosess && <><dt>Politisk prosess</dt><dd>{s.prosess}</dd></>}
           {s.dimensjoner.length > 0 && <><dt>Kommersielle dimensjoner (ord i teksten)</dt><dd>{s.dimensjoner.map((x) => DIMNAVN[x] || x).join(', ')}</dd></>}

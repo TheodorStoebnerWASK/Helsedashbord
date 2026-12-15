@@ -6,6 +6,7 @@ import { Segment, Stat } from '../felles';
 import { useLat } from './Innspill';
 import { useHusk } from '../husk';
 import { datoKort } from '@/lib/analyse';
+import { helSetning } from '@/lib/tekst';
 
 interface Anbud {
   id: string; tittel: string; type: string; oppdragsgiver: string[]; sted?: string; publisert?: string; frist?: string;
@@ -76,7 +77,7 @@ export function Anbud() {
               <div>
                 <h3 className="element-tittel"><a href={a.url} target="_blank" rel="noreferrer">{a.tittel} ↗</a></h3>
                 <p className="liten-tekst"><b>{a.oppdragsgiver.join(', ')}</b>{a.sted ? ` · ${a.sted}` : ''}</p>
-                {a.beskrivelse && <p className="liten-tekst dempet">{a.beskrivelse.slice(0, 320)}{a.beskrivelse.length > 320 ? ' …' : ''}</p>}
+                {a.beskrivelse && <p className="liten-tekst dempet">{helSetning(a.beskrivelse, 320)}</p>}
                 {a.vinnere.length > 0 && <p className="liten-tekst">Tildelt: <b>{a.vinnere.join(', ')}</b></p>}
                 <div className="element-merker">
                   {a.omrader.map((o) => <span key={o} className="stikkord">{o}</span>)}

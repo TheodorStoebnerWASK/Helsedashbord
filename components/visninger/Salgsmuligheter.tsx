@@ -289,7 +289,7 @@ export function Salgsmuligheter() {
         {rader.length > antall && <button className="knapp knapp--stille" onClick={() => setAntall(antall + 20)}>Vis flere ({rader.length - antall} til)</button>}{antall > 20 && <button className="knapp knapp--stille" onClick={() => setAntall(20)}>Vis færre</button>}
         <details className="metodeboks">
           <summary>Slik rangeres listen</summary>
-          <p className="dempet liten-tekst">Kategori først (Kontakt nå, Tidlig mulighet og Politisk mulighet foran Følg videre), deretter hendelsens tyngde, hvor aktuell den er og eksisterende kunderelasjon. «Hva har skjedd?» er hentet fra Nye metoder, DMP, EMA og ClinicalTrials.gov. «Hvorfor kontakte nå?» og «Hva kan vi tilby?» er forslag ut fra Access-modellen, ikke bekreftede behov hos selskapet.</p>
+          <p className="dempet liten-tekst">Prioritering etter kategori, hendelse, tidspunkt og kunderelasjon. Forslag til bistand bygger på Access-modellen, ikke på bekreftede kundebehov. Kilder: Nye metoder, DMP, EMA og ClinicalTrials.gov.</p>
         </details>
       </Seksjon>
     </>

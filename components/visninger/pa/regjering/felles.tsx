@@ -126,7 +126,8 @@ export function horingsfrist(p: { beskrivelse?: string; dato: string }): string 
 export function forsteSetning(t?: string, maks = 220) {
   if (!t) return '';
   const s = t.replace(/\s+/g, ' ').trim().split(/(?<=[a-zæøå)»"]{2}[.!?])\s+(?=[A-ZÆØÅ«"])/)[0] || t;
-  return s.length > maks ? `${s.slice(0, maks).replace(/\s+\S*$/, '')} …` : s;
+  // Én hel setning vises helt opp til nesten dobbel ramme; bare lengre tekst kortes ved et ordskille
+  return s.length > maks * 1.8 ? `${s.slice(0, maks).replace(/\s+\S*$/, '')} …` : s;
 }
 const lovNavn = (t: string) => /\b([\wæøåÆØÅ-]{3,}(?:loven|lova|lov)|[\wæøåÆØÅ-]*(?:forskriften|forskrifta|forskrift|forordningen|forordning|direktivet|direktiv))\b/i.exec(t)?.[1];
 const GREP = /\b(foreslår|foreslo|legger fram|innfører|avvikler|fjerner|skjerper|strammer inn|øker|kutter|oppretter|legger ned|sender på høring|har bestemt|vedtok|fastsetter|fastsatt|setter av|bevilger|lanserer|utvider|forlenger|endrer|innføres|avvikles)\b/i;

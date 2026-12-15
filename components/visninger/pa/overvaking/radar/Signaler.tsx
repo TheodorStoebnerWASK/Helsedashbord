@@ -42,7 +42,7 @@ function Innhold({ r }: { r: RTilstand }) {
         <Segment etikett="Sorter" verdi={sorter} sett={setSorter} valg={[{ id: 'kategori', navn: 'Viktigst' }, { id: 'dato', navn: 'Dokumentdato' }, { id: 'funnet', navn: 'Nyeste funn' }]} />
       </>}>
         <Filterlinje f={f} sett={sett} hovedsektorer={r.hovedsektorer} />
-        <p className="dempet liten-tekst">{liste.length} av {r.signaler.length} politiske signaler. Råtreff (historiske referanser, budsjettlinjer, gjentakelser og nektende setninger) lagres, men vises ikke her.</p>
+        <p className="dempet liten-tekst">{liste.length} av {r.signaler.length} politiske signaler. Råtreff er skjult.</p>
         {liste.length === 0 ? <p className="tomt">Ingen signaler med disse filtrene.</p> : visning === 'liste' ? (
           <ul className="rd-liste">{forst.slice(0, antall).map((s) => <SignalRad key={s.id} s={s} r={r} aapen={aapen === s.id} sett={setAapen} />)}</ul>
         ) : (

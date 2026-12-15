@@ -73,7 +73,7 @@ import type { SelskapKategori } from './typer';
 export interface SakSelskap { orgnr: string; navn: string; logo?: string; status: KoblingStatus; kunde: boolean; grunn: string; mulighet?: string; tilstand?: MulighetTilstand['status']; ansvarlig?: string; kategori?: SelskapKategori }
 export function kategoriFor(x: Pick<SakSelskap, 'grunn' | 'status'>): SelskapKategori {
   const g = x.grunn || '';
-  if (/^Omtalt som høringsinstans|^Har sendt høringssvar/u.test(g)) return 'hoeringsinstans';
+  if (/^Omtalt som høringsinstans|^Har sendt høringssvar|^Offentlig virksomhet i saken|^Interesseorganisasjon i saken/u.test(g)) return 'hoeringsinstans';
   if (/^Tidligere myndighetsdialog|^Omtalt i saksgangen/u.test(g)) return 'dialog';
   // Regulatorisk begrep fra grunnprofilen som deler få nok virksomheter: sannsynlig eksponering, men ikke nok alene for salg
   if (x.status === 'uavklart') return /^Signalet nevner «/u.test(g) ? 'sannsynlig' : 'bransje';
@@ -106,6 +106,27 @@ function stammerFra(t: string): string[] {
   const ord = [...new Set(t.toLowerCase().replace(/^(?:høring(?:snotat)?|høringsbrev)\s*(?:[-–:]\s*|av\s+|om\s+)?/u, '').replace(/^(?:forslag|utkast)\s+(?:til|om)\s+/u, '').match(/[\p{L}\d]{7,}/gu) || [])].filter((o) => !STOPPORD.has(o));
   return ord.sort((a, b) => b.length - a.length).slice(0, 3).map((o) => o.slice(0, Math.max(5, Math.min(8, o.length - 2))));
 }
+// Prosesser slås ikke sammen bare fordi de nevner samme lov: de må også dele et særpreget tema (sektoravgift,
+// gjeldsopplysninger) eller minst to lovnavn. Ellers blir en omnibushøring om energiloven og en egen høring om
+// sektoravgift i energiloven til én sak.
+const TEMASTOPP = new Set([...STOPPORD, 'departementsforeleggelse', 'foreleggelse', 'høringsnotatet', 'høringsbrev', 'høringsfrist', 'høringsfristen', 'høringsinnspill', 'høringssvar', 'innstilling', 'komiteen', 'proposisjon', 'utsatt', 'forslaget', 'endringene', 'kommune', 'fylkeskommune', 'statsforvalteren', 'stortingsrepresentantene', 'representantforslag', 'undersøkelse', 'myndighetenes', 'tilsvarende', 'oppfølging', 'oversendelse']);
+const LOVORD = /^[\p{L}]{3,}(?:loven|lova|lovens|lovforskriften|forskriften|forskrifta|forskrift|lov)$/u;
+function temaord(t: string): Set<string> {
+  return new Set((t.toLowerCase().match(/[\p{L}]{7,}/gu) || []).filter((o) => !TEMASTOPP.has(o) && !LOVORD.test(o) && !/departement/u.test(o)).map((o) => o.slice(0, 7)));
+}
+function lovnavn(t: string): Set<string> {
+  return new Set((t.toLowerCase().match(/[\p{L}]{4,}(?:loven|lova|lovens|forskriften|forskrifta)\b/gu) || []).map((o) => o.replace(/(?:ens|en|a)$/u, '')));
+}
+const deler = (a: Set<string>, b: Set<string>) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n; };
+/** Rollen virksomheten har i en sak: myndigheter og interesseorganisasjoner er høringsinstanser, ikke kunder for saken */
+export type Rolle = 'virksomhet' | 'myndighet' | 'organisasjon';
+export function rolleFor(info?: { form?: string; instsektor?: string }): Rolle {
+  if (!info) return 'virksomhet';
+  if (/^(?:ORGL|STAT|FYLK|KOMM|SF)$/u.test(info.form || '') && /^6/u.test(info.instsektor || '6')) return 'myndighet';
+  if (/^6[15]/u.test(info.instsektor || '')) return 'myndighet';
+  if ((info.form === 'FLI' || info.form === 'STI') && info.instsektor === '7000') return 'organisasjon';
+  return 'virksomhet';
+}
 const datoTekst = (d?: string) => (d ? new Date(d).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' }) : 'udatert');
 /** Ett dokument i saksgangen, med de eksakte utdragene (side, kapittel og avsnitt) */
 export interface SakUtdrag { id: string; tekst: string; side?: number; avsnitt?: number; kapittel?: string }
@@ -117,7 +138,10 @@ export interface Sak {
   hva: string; betydning?: string; vurdering: string; behov?: string; behovAnalysert: boolean;
   signal: string; signaler: number; ider: string[]; hendelser: SakHendelse[];
   selskaper: SakSelskap[]; antallSelskaper: number; bransje: number; kunder: number; /** Antall bransjetreff (sendes i listene i stedet for selskapene) */ bransjetreff?: number;
-  frist?: { dato?: string; tekst: string; dager?: number; omtrentlig?: boolean };
+  frist?: { dato?: string; tekst: string; dager?: number; omtrentlig?: boolean; /** Dokumentet fristen er lest fra */ kilde?: string };
+  /** Første spor i eInnsyn før originaldokumentet ble publisert. Forsprang regnes bare når posten faktisk ble
+   *  registrert av systemet før publiseringen (ikke når den er hentet i ettertid). */
+  tidligVarsel?: { dato: string; tittel: string; dagerFor: number; registrert?: string; forsprang: number };
   ikraft?: { tekst: string; vedtatt: boolean };
   /** Om analysen bygger på selve dokumentteksten. «begrenset»: originaldokumentet kunne ikke hentes (bare tittel og ingress). */
   kildegrunnlag: { status: 'fulltekst' | 'begrenset'; tekst?: string };
@@ -205,23 +229,26 @@ export function toSetninger(t?: string, maks = 260, antall = 2): string {
   let ut = '';
   for (const s of setn.slice(0, antall)) { if ((ut + s).length > maks && ut) break; ut += s; }
   ut = ut.trim().replace(/\u2024/g, '.');
-  if (ut.length > maks) ut = `${ut.slice(0, ut.lastIndexOf(' ', maks))} …`;
+  // Én lang setning (typisk et anmodningsvedtak) beholdes hel; bare tekst uten setningsgrense kortes ved et ordskille
+  if (ut.length > maks * 1.8) ut = `${ut.slice(0, ut.lastIndexOf(' ', maks))} …`;
   return ut.charAt(0).toUpperCase() + ut.slice(1);
 }
 
 const RANG: Record<Fase, number> = { tidlig: 0, forslag: 1, vedtatt: 2 };
 const dokDato = (s: Signal, d?: DokInfo) => (d?.dato || s.dato || s.funnet || '').slice(0, 10);
 /** Typisk rådgivningsbehov ut fra hvor saken står, når den ikke er analysert */
-function behovFor(art: Art, fase: Fase, frist?: Sak['frist'], ikraft?: Sak['ikraft'], dato?: string, iDag = new Date()): string {
+function behovFor(art: Art, fase: Fase, frist?: Sak['frist'], ikraft?: Sak['ikraft'], dato?: string, iDag = new Date()): string | undefined {
   // Avsluttet høring: ikke foreslå høringssvar. Uten registrert frist regnes en høring eldre enn seks uker som avsluttet.
   const avsluttet = art === 'Høringsforslag' && (frist?.dato ? (frist.dager ?? 0) < 0 : !!dato && (iDag.getTime() - new Date(dato).getTime()) / 864e5 > 42);
-  if (avsluttet) return 'Høringen er avsluttet. Oppfølging mot departementet før endelig forskrift eller proposisjon, og mot Stortinget dersom saken skal dit.';
-  if (art === 'Høringsforslag') return `Høringssvar${frist?.dato ? ` innen ${new Date(frist.dato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' })}` : ''} og dialog med departementet om utformingen.`;
+  if (avsluttet) return 'Høringen er avsluttet. Videre behandling må avklares før kontakt.';
+  // Ukjent frist: ingen standardforslag om høringssvar
+  if (art === 'Høringsforslag') return frist?.dato ? `Høringssvar innen ${new Date(frist.dato).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' })} og dialog med departementet om utformingen.` : 'Høringsfristen er ikke registrert. Kontroller fristen i høringsbrevet.';
   if (art === 'Lovforslag' || art === 'Forslag fra regjeringen') return 'Innspill til komiteen før innstillingen, og konsekvensvurdering for berørte virksomheter.';
-  if (art === 'Representantforslag' || art === 'Verbalforslag' || art === 'Komitémerknad') return 'Følge komitébehandlingen og vurdere om berørte virksomheter bør gi innspill.';
+  if (art === 'Representantforslag' || art === 'Verbalforslag' || art === 'Komitémerknad') return 'Avklar før komiteens innstilling om berørte virksomheter bør gi innspill.';
   if (art === 'Utvalg og mandat' || art === 'Utredning' || art === 'Faglig anbefaling') return 'Innspill mens saken utredes, før et forslag sendes på høring.';
   if (fase === 'vedtatt') return `Tilpasning til de nye reglene${ikraft ? ` (${ikraft.tekst})` : ''} og dialog med forvaltningen om gjennomføringen.`;
-  return 'Følge utviklingen og vurdere tidlig posisjonering før et konkret forslag foreligger.';
+  // Ingen konkret hendelse å følge: ikke opprett et rådgivningsforslag
+  return undefined;
 }
 const TEKNISK = /lovteknisk|teknisk(?:e)? (?:endring|justering)|språklig(?:e)? endring|redaksjonell(?:e)? endring|oppretting av feil|rettinger av feil|opprydding/iu;
 const IKRAFT = /(?:tre(?:r|de|dt)?\s+i\s+kraft|ikrafttred\w*)[^.]{0,80}?((?:\d{1,2}\.\s+\p{L}+\s+)?(?:19|20)\d{2})/iu;
@@ -245,7 +272,9 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
   const far = new Map<string, string>();
   const finn = (x: string): string => { const f = far.get(x); if (!f || f === x) return x; const r = finn(f); far.set(x, r); return r; };
   const forent = (a: string, b: string) => { const ra = finn(a), rb = finn(b); if (ra !== rb) far.set(rb, ra); };
-  const hovedProsess = new Map<string, string>();
+  const perProsess = new Map<string, string[]>();
+  const temaFor = new Map<string, Set<string>>(), loverFor = new Map<string, Set<string>>();
+  const sammeProsess = (a: string, b: string) => deler(temaFor.get(a)!, temaFor.get(b)!) >= 1 || deler(loverFor.get(a)!, loverFor.get(b)!) >= 2;
   const perDok = new Map<string, Signal[]>();
   for (const s of gyldige) (perDok.get(s.dok) || perDok.set(s.dok, []).get(s.dok)!).push(s);
   const fokDok = [...perDok.keys()].filter((k) => fokusert(dokumenter[k])).sort((a, b) => String(dokumenter[a]?.dato || '').localeCompare(String(dokumenter[b]?.dato || '')));
@@ -253,13 +282,20 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     const d = dokumenter[k];
     const tekst = `${d.tittel} ${d.ingress || ''}`.toLowerCase();
     far.set(`d:${k}`, `d:${k}`);
-    for (const s of perDok.get(k)!) {
-      const p = prosess(s);
-      if (!p || !tekst.includes(p)) continue;
-      const før = hovedProsess.get(p);
-      if (før) forent(før, `d:${k}`); else hovedProsess.set(p, `d:${k}`);
+    temaFor.set(k, temaord(tekst)); loverFor.set(k, lovnavn(tekst));
+    for (const p of new Set(perDok.get(k)!.map((s) => prosess(s)).filter((x): x is string => !!x))) {
+      if (!tekst.includes(p)) continue;
+      const liste = perProsess.get(p) || perProsess.set(p, []).get(p)!;
+      for (const c of liste) if (sammeProsess(k, c)) forent(`d:${c}`, `d:${k}`);
+      liste.push(k);
     }
   }
+  // Signaler i brede dokumenter følger en sak bare når utdraget deler sakens tema, ellers blir lovnavnet en egen sak
+  const prosessSak = (s: Signal, p: string): string => {
+    const t = temaord(s.utdrag);
+    const c = (perProsess.get(p) || []).filter((x) => deler(t, temaFor.get(x)!) >= 1);
+    return c.length ? finn(`d:${c[c.length - 1]}`) : `p:${p}`;
+  };
   const grupper = new Map<string, Signal[]>();
   // Dokumenter som i seg selv gjelder en felles endringsprosess, samles helt; ellers flyttes bare de treffende signalene
   const dokGruppe = new Map<string, string>();
@@ -268,7 +304,7 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     const p = prosess(s);
     const tema = dokGruppe.get(s.dok) || gruppeFor(s, undefined);
     if (tema) { (grupper.get(`t:${tema}`) || grupper.set(`t:${tema}`, []).get(`t:${tema}`)!).push(s); continue; }
-    const k = fokusert(dokumenter[s.dok]) ? finn(`d:${s.dok}`) : p && hovedProsess.has(p) ? finn(hovedProsess.get(p)!) : p ? `p:${p}` : `s:${s.id}`;
+    const k = fokusert(dokumenter[s.dok]) ? finn(`d:${s.dok}`) : p ? prosessSak(s, p) : `s:${s.id}`;
     (grupper.get(k) || grupper.set(k, []).get(k)!).push(s);
   }
   const mulPerSignal = new Map<string, { id: string; orgnr: string }[]>();
@@ -291,10 +327,14 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
       const fase = sig.map((x) => ARTFASE[artFor(x, d)]).sort((a, b) => RANG[b] - RANG[a])[0];
       return { dok, d, sig, art, fase, dato: dokDato(sig[0], d) };
     }).sort((a, b) => a.dato.localeCompare(b.dato));
-    const sisteDok = dokListe[dokListe.length - 1];
-    const fase = dokListe.map((x) => x.fase).sort((a, b) => RANG[b] - RANG[a])[0];
-    // Hoveddokumentet: det siste dokumentet som i seg selv er saken, ellers dokumentet med det viktigste signalet
-    const fok = dokListe.filter((x) => fokusert(x.d)).sort((x, y) => FORMALITET[y.art] - FORMALITET[x.art] || y.dato.localeCompare(x.dato));
+    // Administrative journalposter (utsatt frist o.l.) vises bare i historikken og styrer aldri dato, fase eller ansvarlig
+    const sentrale = dokListe.filter((x) => x.art !== 'Administrativt');
+    const sisteDok = sentrale[sentrale.length - 1] || dokListe[dokListe.length - 1];
+    const fase = (sentrale.length ? sentrale : dokListe).map((x) => x.fase).sort((a, b) => RANG[b] - RANG[a])[0];
+    // Hoveddokumentet: det mest formelle dokumentet som i seg selv er saken. Originalkilden (høringsnotat,
+    // proposisjon) går foran journalposter av samme slag, slik at en nyere journalpost ikke overstyrer ansvarlig og dato.
+    const erJp = (x: { d?: DokInfo }) => x.d?.dokType === 'Journalpost';
+    const fok = sentrale.filter((x) => fokusert(x.d)).sort((x, y) => FORMALITET[y.art] - FORMALITET[x.art] || Number(erJp(x)) - Number(erJp(y)) || y.dato.localeCompare(x.dato));
     const hoved = fok[0];
     const s = hoved ? hoved.sig[0] : etterVekt[0];
     const a = analyseFor(s);
@@ -365,8 +405,9 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     if (saksgang) {
       const høringsdato = (sgDok!.dato || '').slice(0, 10);
       for (const p of saksgang.poster) for (const { orgnr, part } of iJournalpost(p)) {
-        const svar = part && p.retning === 'inn' && !!høringsdato && (p.dato || '') >= høringsdato && /høring|innspill|uttalelse|merknad/iu.test(p.tittel);
-        const grunn = svar ? `Har sendt høringssvar (${datoTekst(p.dato)}, eInnsyn)` : part ? `Tidligere myndighetsdialog i saken: «${p.tittel}» (${datoTekst(p.dato)}, eInnsyn)` : `Omtalt i saksgangen: «${p.tittel}» (${datoTekst(p.dato)}, eInnsyn)`;
+        const svar = part && p.retning === 'inn' && /høring|innspill|uttalelse|merknad/iu.test(p.tittel);
+        const tidligere = svar && !!høringsdato && (p.dato || '') < høringsdato;
+        const grunn = svar ? `Har sendt høringssvar${tidligere ? ' i en tidligere høring' : ''} (${datoTekst(p.dato)}, eInnsyn)` : part ? `Tidligere myndighetsdialog i saken: «${p.tittel}» (${datoTekst(p.dato)}, eInnsyn)` : `Omtalt i saksgangen: «${p.tittel}» (${datoTekst(p.dato)}, eInnsyn)`;
         const status: KoblingStatus = svar ? 'uavklart' : 'sannsynlig';
         const rang = svar ? 2 : 1;
         const før = per.get(orgnr);
@@ -399,7 +440,12 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     const periode = !fram ? sisteDok.sig.map((x) => x.milepael).find((m) => m && (m.periode || !m.dato) && !/^(?:19|20)\d{2}$/.test(m.periode || '')
       // En varslet høring er allerede passert når saken er et lovforslag, en høring eller en innstilling
       && !(/høring/iu.test(`${m.periode || ''} ${m.tekst}`) && ['Lovforslag', 'Høringsforslag', 'Innstilling', 'Komitémerknad', 'Verbalforslag'].includes(sisteDok.art))) : undefined;
-    const frist = fram ? { dato: fram.dato, tekst: fram.tekst, dager: Math.round((new Date(fram.dato!).getTime() - iDag.getTime()) / 864e5), omtrentlig: fram.omtrentlig } : periode ? { tekst: periode.periode || periode.tekst } : undefined;
+    // Høringsfristen leses fra originalkilden (høringsnotat eller høringsbrev) og går foran milepæler i signalene.
+    // Bare hoveddokumentets frist brukes når den er passert; en annen høring i saken teller bare med åpen frist.
+    const hfDok = [...dokListe].reverse().find((x) => x.d?.horingsfrist?.dato && !erJp(x) && (x === hoved || x.d.horingsfrist.dato >= idag));
+    const hf = hfDok?.d?.horingsfrist;
+    const frist: Sak['frist'] = hf ? { dato: hf.dato, tekst: 'Høringsfrist', dager: Math.round((new Date(hf.dato).getTime() - iDag.getTime()) / 864e5), kilde: hfDok!.d!.tittel }
+      : fram ? { dato: fram.dato, tekst: fram.tekst, dager: Math.round((new Date(fram.dato!).getTime() - iDag.getTime()) / 864e5), omtrentlig: fram.omtrentlig } : periode ? { tekst: periode.periode || periode.tekst } : undefined;
     // Ikrafttredelse: foreslått (i et forslag) eller vedtatt (i et vedtak)
     // Bare datoer etter første dokument (eldre datoer er gjeldende regler eller direktivets egen dato)
     const aarFør = Number((dokListe[0].dato || '0').slice(0, 4));
@@ -439,7 +485,14 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
         .map((y) => ({ id: y.id, tekst: y.utdrag.length > 700 ? `${y.utdrag.slice(0, y.utdrag.lastIndexOf(' ', 700))} …` : y.utdrag, side: y.sted.side, avsnitt: y.sted.avsnitt, kapittel: y.sted.kapittel })),
       flere: Math.max(0, x.sig.length - 4), dokumenter: x.flereDok + 1,
     }));
-    const funnetListe = liste.map((x) => (x.forste || x.funnet || '').slice(0, 10)).filter(Boolean).sort();
+    // Først registrert: datoen systemet lagret signalet, ikke dokumentdatoen
+    const funnetListe = liste.map((x) => (x.funnet || x.forste || '').slice(0, 10)).filter(Boolean).sort();
+    const original = hoved && !erJp(hoved) ? hoved : undefined;
+    const tidlige = original ? sentrale.filter((x) => erJp(x) && x.dato && x.dato < original.dato) : [];
+    const dagMellom = (a: string, b: string) => Math.round((new Date(b).getTime() - new Date(a).getTime()) / 864e5);
+    const registrert = tidlige.flatMap((x) => x.sig.map((y) => (y.funnet || '').slice(0, 10))).filter(Boolean).sort()[0];
+    const tidligVarsel: Sak['tidligVarsel'] = tidlige.length ? { dato: tidlige[0].dato, tittel: tidlige[0].d?.tittel || '', dagerFor: dagMellom(tidlige[0].dato, original!.dato), registrert,
+      forsprang: registrert && registrert < original!.dato ? dagMellom(registrert, original!.dato) : 0 } : undefined;
     // Kildegrunnlag: hoveddokumentet (eller det nyeste) må være lest i fulltekst for at saken regnes som ferdig analysert
     const hovedD = (hoved || sisteDok).d;
     const begrenset = !!hovedD && hovedD.fulltekst === false;
@@ -449,7 +502,7 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     const nokkeltall = nokkeltallFra(liste.map((x) => ({ tekst: x.utdrag, kilde: dokumenter[x.dok]?.tittel })));
     const sak: Sak = {
       id, tittel, tittelGod, type: art, fase, saertype: art === 'Utvalg og mandat' ? art : undefined, sektorer, avsender: ((hoved || sisteDok).d?.avsender || s.avsender || '').replace(/\s*\(.*\)$/, '').replace(/^Forslagsstillere:.*$/u, 'Stortingsrepresentanter'),
-      publisert: dokListe[0].dato || undefined, dato: sisteDok.dato || undefined, funnet: funnetListe[0], sist: funnetListe[funnetListe.length - 1],
+      publisert: (original || dokListe[0]).dato || undefined, tidligVarsel, dato: sisteDok.dato || undefined, funnet: funnetListe[0], sist: funnetListe[funnetListe.length - 1],
       hva, betydning, vurdering: betydning || '', behov: behov || behovFor(art, fase, frist, ikraft, (hoved || sisteDok).dato, iDag), behovAnalysert: !!behov,
       signal: s.id, signaler: liste.length, ider: liste.map((x) => x.id), hendelser,
       selskaper: selskaper.slice(0, 40), antallSelskaper: selskaper.length, bransje, kunder: kundeSett.size,
@@ -460,7 +513,16 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     };
     if (!utenKi) brukKi(sak, dokListe.map((x) => x.dok));
     brukKorreksjon(sak, radar.korreksjoner?.[sak.id]);
-    for (const x of sak.selskaper) x.kategori = kategoriFor(x);
+    // Myndigheter og interesseorganisasjoner er høringsinstanser i saken, ikke salgsmuligheter
+    for (const x of sak.selskaper) {
+      const r = rolleFor(U.per.get(x.orgnr));
+      if (r !== 'virksomhet' && !(x.tilstand && ['lagret', 'vurdert', 'overfort'].includes(x.tilstand))) {
+        x.status = 'uavklart'; x.mulighet = undefined;
+        if (!/^Har sendt høringssvar/u.test(x.grunn)) x.grunn = `${r === 'myndighet' ? 'Offentlig virksomhet' : 'Interesseorganisasjon'} i saken: ${x.grunn.replace(/^Tidligere myndighetsdialog i saken: /u, '')}`;
+      }
+      x.kategori = kategoriFor(x);
+    }
+    sak.salg = sak.salg && harSalgsgrunnlag(sak.selskaper);
     ut.push(sak);
   }
   // Andre steg i samme prosess: saker med tre felles særpregede ord (fra den formelle sakens tittel).

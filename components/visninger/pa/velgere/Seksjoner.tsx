@@ -302,7 +302,7 @@ function Saker({ t, s }: P) {
       </Seksjon>
       <PaVelgere deler={['saker25']} />
       <Seksjon tittel="Sakseierskap: hvilket parti har best politikk på saken?">
-        <p className="dempet">Andelen velgere som mener partiet har best politikk på området. Endringen viser utviklingen fra 2021.</p>
+        <p className="dempet">Andel som mener partiet har best politikk på området. Endring fra 2021.</p>
         <div className="rutenett-2">
           {t55 && <RapportGraf key={`55${f.omrade}`} t={{ ...t55, kolonner: t55.kolonner, data: t55.data }} startKolonne={kolIOmr(t55)[0]} />}
           {t55e && <RapportGraf key={`55e${f.omrade}`} t={t55e} startKolonne={kolIOmr(t55e)[0]} />}

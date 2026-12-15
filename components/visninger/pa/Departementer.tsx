@@ -1,6 +1,7 @@
 'use client';
 // WA Public Affairs: alle departementene som kort, og en profil per departement med interne faner: oversikt,
 // politisk ledelse, embetsverket, underliggende virksomheter, politiske prosesser, budsjett og dokumenter.
+import { Metode } from '@/components/Metode';
 import { useEffect, useMemo, useState } from 'react';
 import { useData, Seksjon, ElementListe, Stat, Segment, useUnderside } from '../../felles';
 import { Graf } from '../../Graf';
@@ -89,7 +90,7 @@ export function Departementer() {
         ))}
       </div>
       {!vis.length && <p className="tomt">Ingen treff.</p>}
-      <p className="dempet liten-tekst">Budsjett: utgifter på departementets budsjettområde i {bNavn || 'statsbudsjettet'} (Gul bok), inkludert lån og fond. Vesentlige saker: siste 90 dager. Åpne høringer: med kjent frist som ikke er passert. Virksomheter: direkte underliggende virksomheter i Enhetsregisteret, uten domstolene.</p>
+      <Metode>Budsjett: utgifter på departementets budsjettområde i {bNavn || 'statsbudsjettet'} (Gul bok), inkludert lån og fond. Vesentlige saker: siste 90 dager. Åpne høringer: med kjent frist som ikke er passert. Virksomheter: direkte underliggende virksomheter i Enhetsregisteret, uten domstolene.</Metode>
     </>
   );
 }
@@ -150,7 +151,7 @@ function Departement({ dep, lukk, budsjett }: { dep: Dep; lukk: () => void; buds
 
       {fane === 'oversikt' && (
         <>
-          <Seksjon tittel="Aktuelle saker" hoyre={<span className="dempet liten-tekst">Vesentlige forslag og dokumenter siste 3 måneder</span>}>
+          <Seksjon tittel="Aktuelle saker" hoyre={<span className="dempet liten-tekst">Vesentlige saker siste 90 dager</span>}>
             <PubListe grupper={aktuelle} side={6} visDep={false} tom={dep.rss ? 'Ingen vesentlige forslag eller dokumenter de siste tre månedene.' : 'Departementet har ikke egen strøm på regjeringen.no.'} />
           </Seksjon>
           <Prioriteringer dep={dep} />

@@ -67,7 +67,7 @@ function Rapporter({ r }: { r: RTilstand }) {
               <section><h4>Per område</h4>{Object.entries(rap.perOmrade).map(([o, l]) => <p key={o} className="liten-tekst"><b>{o}:</b> {l.map((s) => s.tittel).join(' · ')}</p>)}</section>
             )}
             {art !== 'umiddelbar' && <>
-              <section><h4>{art === 'ukentlig' ? '2. Salgsmuligheter (høyst ti)' : 'Nye salgsmuligheter'}</h4>{rap.muligheter.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.muligheter.map((m) => <li key={m.id}><b>{m.navn}</b> ({m.niva === 'dokumentert' ? 'nevnt i kilden' : 'begrunnet eksponering'}): {m.signal?.tittel} <span className="dempet liten-tekst">· {m.grunn[0]}{m.analysert ? '' : ' · til vurdering, ikke analysert'}{m.tilstand?.ansvarlig ? ` · ansvarlig ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul>}</section>
+              <section><h4>{art === 'ukentlig' ? '2. Salgsmuligheter (høyst ti)' : 'Nye salgsmuligheter'}</h4>{rap.muligheter.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.muligheter.map((m) => <li key={m.id}><b>{m.navn}</b> ({m.niva === 'dokumentert' ? 'nevnt i kilden' : 'begrunnet kobling'}): {m.signal?.tittel} <span className="dempet liten-tekst">· {m.grunn[0]}{m.analysert ? '' : ' · til vurdering, ikke analysert'}{m.tilstand?.ansvarlig ? ` · ansvarlig ${navnPaa(r, m.tilstand.ansvarlig)}` : ''}</span></li>)}</ul>}</section>
               <section><h4>{art === 'ukentlig' ? '3. ' : ''}Oppdateringer for eksisterende kunder</h4>{rap.kunder.length === 0 ? <p className="tomt">Ingen.</p> : <ul className="rd-enkel">{rap.kunder.map((k) => <li key={k.id}><b>{k.navn}</b>{k.ansvarlig ? ` (${k.ansvarlig})` : ''}: {k.signal?.tittel} <span className="dempet liten-tekst">· {k.grunn[0]}</span></li>)}</ul>}</section>
               <section><h4>{art === 'ukentlig' ? '4. ' : ''}Kommende milepæler (60 dager)</h4>{rap.milepaler.length === 0 ? <p className="tomt">Ingen dokumenterte milepæler.</p> : <ul className="rd-enkel">{rap.milepaler.map((s) => <li key={s.id}><b>{dato(s.milepael?.dato)}</b>: {s.tittel} <span className="dempet liten-tekst">· {milepaelTekst(s.milepael)} · {s.dokTittel}</span></li>)}</ul>}</section>
               {art === 'ukentlig' ? (
@@ -82,7 +82,7 @@ function Rapporter({ r }: { r: RTilstand }) {
         {r.meg && rap && (
           <div className="rd-levering skjul-utskrift">
             <h4>Registrer levering</h4>
-            <p className="dempet liten-tekst">Dashbordet har ingen godkjent e-posttjeneste, så rapporter sendes ikke på e-post. Rapporten leveres her i dashbordet (og som PDF). Registrer hvem som har fått den; samme rapport kan ikke registreres to ganger for samme mottaker og periode. Kundeinformasjon vises bare for innloggede rådgivere.</p>
+            <p className="dempet liten-tekst">Rapporter er tilgjengelige her og som PDF. Ingen e-postutsendelse. Mottakere kan registreres én gang per rapportperiode. Kundeinformasjon krever innlogging.</p>
             <div className="chips">{r.radgivere.filter((p) => p.pa).map((p) => <button key={p.id} className={`chip${mottakere.includes(p.id) ? ' på' : ''}`} onClick={() => setMottakere(mottakere.includes(p.id) ? mottakere.filter((x) => x !== p.id) : [...mottakere, p.id])}>{p.fullt}</button>)}</div>
             <button className="knapp knapp--stille" onClick={registrer}>Registrer som delt i dashbordet</button>
             {melding && <p className="liten-tekst">{melding}</p>}
@@ -109,7 +109,7 @@ function UkeSaker({ rap }: { rap: Rapport }) {
     ))}</ol>
   ));
   return <>
-    <section><h4>1. Ukens viktigste saker</h4><Liste l={rap.ukensSaker} tom="Ingen nye saker med kommersiell betydning." /></section>
+    <section><h4>1. Ukens viktigste saker</h4><Liste l={rap.ukensSaker} tom="Ingen nye kommersielt relevante saker registrert." /></section>
     <section><h4>2. Tidlige signaler</h4><Liste l={rap.tidligeSaker} tom="Ingen nye tidlige signaler." /></section>
     <section><h4>3. Salgsmuligheter</h4><Liste l={rap.salgSaker} tom="Ingen nye salgsmuligheter." /></section>
     {rap.kundeSaker.length > 0 && <section><h4>4. Oppdateringer for eksisterende kunder</h4>
@@ -152,7 +152,7 @@ function VarslingOppsett({ r }: { r: RTilstand }) {
   return (
     <div className="ov rd">
       <Seksjon tittel="Varsling">
-        <p className="dempet liten-tekst">Velg hvilke rapporter du vil ha og hva de skal dekke. Varslene vises i dashbordet. E-post er ikke satt opp fordi dashbordet ikke har en godkjent e-posttjeneste.</p>
+        <p className="dempet liten-tekst">Velg rapporter og innhold. Varsler vises i dashbordet. E-post er ikke satt opp.</p>
         <div className="rd-valg">
           <label><input type="checkbox" checked={v.umiddelbar} onChange={(e) => setV({ ...v, umiddelbar: e.target.checked })} /> Umiddelbare varsler (prioritet 75 eller høyere med konkret selskapskobling)</label>
           <label><input type="checkbox" checked={v.daglig} onChange={(e) => setV({ ...v, daglig: e.target.checked })} /> Daglig oppsummering per område</label>
@@ -200,7 +200,7 @@ function Kilder({ r }: { r: RTilstand }) {
         </Seksjon>
       )}
       <Seksjon tittel="Kilderegister">
-        <p className="dempet liten-tekst">Radaren leser fulltekst der kildene tillater det. Dokumenter som ikke er hentet eller analysert, vises nedenfor og regnes aldri som analysert.</p>
+        <p className="dempet liten-tekst">Viser dokumenter som ikke er hentet eller analysert. De teller ikke som analyserte.</p>
         <div className="tabell-wrap"><table className="tabell">
           <thead><tr><th>Kilde</th><th>Aktiv</th><th>Sist vellykket</th><th>Frekvens</th><th>Fulltekst</th><th className="tall">Dokumenter</th><th className="tall">Analysert</th><th className="tall">Signaler</th><th>Merknad</th></tr></thead>
           <tbody>{kilder.map(([id, k]) => (

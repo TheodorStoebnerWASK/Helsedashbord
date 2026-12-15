@@ -53,6 +53,27 @@
       "hvorfor": "Hovedtemaet var utvidelse av registrene. Den viktigste endringen for disse selskapene lå langt inne i høringsnotatet.",
       "art": "referanse",
       "verifisert": "Ordrett sitat fra s. 39 kontrollert mot PDF. Se også s. 41: «Departementet går etter dette inn for å presisere forbudet mot bruk av gjeldsopplysninger i gjeldsinformasjonsforskriften § 6». Dato 3.4.2025 er PDF-ens opprettelsesdato; dokumentet har ingen trykt dato."
+    },
+    {
+      "id": "einnsyn-gjeldsinformasjon",
+      "tittel": "Forslag om strengere regler for markedsføring med gjeldsopplysninger",
+      "dokument": "Høring fra Barne- og familiedepartementet 4. desember 2026 (gjeldsinformasjonsloven og gjeldsinformasjonsforskriften), med journalposter i eInnsyn fra 11. november 2026",
+      "url": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-gjeldsinformasjonsloven-og-gjeldsinformasjonsforskriften-endringer-i-bruken-av-gjeldsopplysninger/id3195787/",
+      "formulering": "Forslag til endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften - Endringer i bruken av gjeldsopplysninger (høringens tittel).",
+      "selskaper": [
+        "Horde AS",
+        "Axo Finans AS",
+        "Lendo AS",
+        "Zen Finans AS",
+        "Uno Finans AS",
+        "Sambla Group AS"
+      ],
+      "betydning": "Forbudet mot å bruke gjeldsopplysninger til markedsføring foreslås å omfatte data hentet via kundens eget innsyn. Låneformidlere og refinansieringsapper som bygger tilbud på slike data, kan få færre muligheter til å nå kunder. Avhengigheten må kartlegges per virksomhet.",
+      "tidligst": "2026-11-11",
+      "behov": "Høringsinnspill om forbrukernytte, konkurranse og avgrensning av forbudet før høringsfristen 15. januar 2027.",
+      "hvorfor": "Eksempel på tidlig varsling i eInnsyn: departementsforeleggelse 11. november, utkast 19. november og ny foreleggelse 27. november, 23 dager før høringen ble publisert. Forspranget er bare reelt når journalposten registreres da den kommer; her ble postene hentet i ettertid (11. desember), så forspranget ble ikke brukt. Lærdom for alle sektorer: frist, ansvarlig og publiseringsdato tas fra originalkilden, ikke fra nyere journalposter; høringsinstanser (offentlige virksomheter og organisasjoner) er ikke salgsmuligheter; skill gjeldende forbud fra foreslått innskjerping. Den tidligere høringen om samme lov (april 2025) bør kobles som eget steg.",
+      "art": "referanse",
+      "verifisert": "Datoer og titler fra journalpostene i eInnsyn og høringsnotatet. Høringsfristen er lest fra høringsnotatet (15. januar 2027)."
     }
   ]
 }

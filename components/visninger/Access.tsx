@@ -9,6 +9,7 @@ import { useNyheter, NyhetRad } from './Nyheter';
 import { datoKort } from '@/lib/analyse';
 import type { AccessData, AccessKi, BlaResept, BlaReseptSak, EmaHendelse, ForumMote, MarkedData, Metode } from '@/lib/types';
 import type { GrafSpec } from '@/lib/graf';
+import { helSetning } from '@/lib/tekst';
 
 const BSF: Record<string, { navn: string; farge: string }> = {
   innfort: { navn: 'Innført', farge: '#2E9E6E' },
@@ -218,7 +219,7 @@ function MoteListe({ moter, kart, status, metoder, norsk, fokus, ki }: { moter: 
             {m.dokumenter.saksliste && <a className="lenkeknapp liten" href={m.dokumenter.saksliste} target="_blank" rel="noreferrer">Saksliste</a>}
             {m.dokumenter.sakspapirer && <a className="lenkeknapp liten" href={m.dokumenter.sakspapirer} target="_blank" rel="noreferrer">Sakspapirer</a>}
           </h4>
-          {m.skannet && <p className="dempet liten-tekst">Protokollen er en skannet PDF og kan ikke leses automatisk. Åpne den for å se beslutningene.</p>}
+          {m.skannet && <p className="dempet liten-tekst">Skannet protokoll. Se beslutningene i originaldokumentet.</p>}
           <ul className="elementer">
             {m.saker.map((s, i) => (
               <li key={i} className="element">
@@ -264,7 +265,7 @@ function MetodeKort({ id, m, ema, norsk }: { id: string; m: Metode; ema?: EmaHen
             <li key={i}>
               <time>{datoKort(h.d)}</time> {h.f === 'bf' ? 'Bestillerforum' : 'Beslutningsforum'}: <b>{(h.f === 'bf' ? BF : BSF)[h.s]?.navn || h.s}</b>
               {h.u && <> · <a href={h.u} target="_blank" rel="noreferrer">protokoll</a></>}
-              <span className="dempet liten-tekst"> · {h.b.slice(0, 220)}{h.b.length > 220 ? ' …' : ''}</span>
+              <span className="dempet liten-tekst"> · {helSetning(h.b, 220)}</span>
             </li>
           ))}
         </ol>
@@ -376,7 +377,7 @@ export function Access({ visning, gaTil }: { visning: AccessVisning; gaTil: (v: 
       )}
       {visning === 'ema' && (
         <Seksjon tittel={`Alle EMA-vedtak siste to år (${emaVis.length})`}>
-          <p className="dempet liten-tekst">Alt EMA har behandlet, også avslag, trukne søknader, generika og biotilsvarende. «Anbefalt eller godkjent i EU» viser bare de nye legemidlene som ennå ikke er i Nye metoder, med selskap og vei til Norge.</p>
+          <p className="dempet liten-tekst">Alle EMA-saker, også avslag, trukne søknader, generika og biotilsvarende. Det andre utvalget viser nye legemidler uten registrert sak i Nye metoder.</p>
           <div className="lokale-filtre">
             <Chips valg={(Object.keys(EMA) as EmaHendelse['type'][]).map((id) => ({ id, navn: EMA[id].navn }))} valgt={emaType} sett={setEmaType} farge={(id) => EMA[id].farge} />
             <Chips valg={[{ id: 'orphan', navn: 'Sjeldne (orphan)' }, { id: 'prime', navn: 'PRIME' }, { id: 'atmp', navn: 'Avansert terapi (ATMP)' }, { id: 'betinget', navn: 'Betinget godkjenning' }]} valgt={emaFlagg} sett={setEmaFlagg} />

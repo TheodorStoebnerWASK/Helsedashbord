@@ -155,7 +155,7 @@ export function Selskapsradar({ fast }: { fast?: string } = {}) {
                   ))}
                 </ul>
               )}
-              <p className="dempet liten-tekst">Laget automatisk fra Nye metoder, EMA og ClinicalTrials.gov. Sjekk detaljene før du tar kontakt.</p>
+              <p className="dempet liten-tekst">Kilder: Nye metoder, EMA og ClinicalTrials.gov. Kontroller før kontakt.</p>
             </Seksjon>
             <Seksjon tittel="Siste 12 måneder">
               {r.hend.length === 0 ? <p className="tomt">Ingen hendelser.</p> : (
@@ -218,7 +218,7 @@ export function Selskapsradar({ fast }: { fast?: string } = {}) {
                 </table>
               )}
               {r.pipeline.length > 10 && <button className="lenkeknapp liten" onClick={() => setVisAllePipeline(!visAllePipeline)}>{visAllePipeline ? 'Vis færre' : `Vis alle ${r.pipeline.length}`}</button>}
-              <p className="dempet liten-tekst">Sortert med de som er nærmest markedet først. Se Marked, Pipeline for forklaring.</p>
+              <p className="dempet liten-tekst">Sortert etter nærhet til markedet.</p>
             </Seksjon>
             <aside>{grafer.map((g) => <Graf key={g.id} spec={g} />)}</aside>
           </div>

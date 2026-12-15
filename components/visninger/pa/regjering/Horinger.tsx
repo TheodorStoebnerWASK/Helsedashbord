@@ -91,7 +91,7 @@ export function RegHoringer() {
                 {apne.length ? <HoringTabell liste={apne} oppf={oppfolging} /> : <p className="tomt">Ingen åpne høringer med frist oppgitt i kilden.</p>}
               </Seksjon>
               <Seksjon tittel={`Frist ikke oppgitt i kilden, publisert siste 3 måneder (${ukjenteNye.length})`}>
-                <p className="dempet liten-tekst">Disse kan være åpne. Fristen står på høringssiden på regjeringen.no, som ikke kan hentes automatisk. Sjekk fristen i originalkilden.</p>
+                <p className="dempet liten-tekst">Høringsfrist må kontrolleres på regjeringen.no.</p>
                 <HoringTabell liste={ukjenteNye} oppf={oppfolging} />
               </Seksjon>
             </>
@@ -148,7 +148,7 @@ function HoringTabell({ liste, oppf, side = 20 }: { liste: Horing[]; oppf: (h: H
                       {h.omtale.map((q) => <li key={q.id}><span className="dempet">Pressemelding {datoKort(q.dato)}:</span> <a href={q.url} target="_blank" rel="noreferrer">{q.tittel}</a></li>)}
                       {o.map((x) => <li key={x.u}><span className="dempet">Senere sak om samme lov, {datoKort(x.d)}:</span> <a href={x.u} target={x.u.startsWith('#') ? undefined : '_blank'} rel="noreferrer">{x.t}</a></li>)}
                     </ul>
-                    {o.length > 0 && <p className="dempet liten-tekst">Senere saker er koblet fordi de gjelder samme lov ({h.lov}). Det er en tematisk sammenheng, ikke en bekreftet oppfølging av denne høringen.</p>}
+                    {o.length > 0 && <p className="dempet liten-tekst">Saker om samme lov ({h.lov}). Ingen bekreftet sammenheng i saksgangen.</p>}
                   </td></tr>
                 ),
               ];

@@ -78,8 +78,7 @@ export function Moter() {
         )}
       </Seksjon>
       <p className="dempet liten-tekst">
-        Et møte hører til ett selskap og vises også i selskapsprofilen. Det registreres bare her i dashbordet; det sendes ingen kalenderinvitasjon.
-        Et nytt møte gjør selskapet til prospekt bare hvis det ikke har status fra før, og kundestatusen endres aldri automatisk.
+        Møtet vises på selskapsprofilen. Ingen kalenderinvitasjon sendes. Selskaper uten status blir prospekter; øvrig kundestatus beholdes.
       </p>
     </>
   );
