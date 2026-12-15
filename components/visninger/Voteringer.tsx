@@ -94,7 +94,7 @@ export function Voteringer() {
   useEffect(() => {
     const navn = partier.map((p) => PARTIER[p]?.kort || p);
     // Partilogo foran forkortelsen på begge aksene
-    const rik = Object.fromEntries(partier.map((p, i) => { const l = partiLogo(p); return [`l${i}`, l ? { height: 18, width: Math.round(18 * Math.min(l.forhold, 2)), backgroundColor: { image: l.src } } : {}]; }));
+    const rik = Object.fromEntries(partier.map((p, i) => { const l = partiLogo(p); return [`l${i}`, l ? { height: 18, width: Math.round(18 * Math.min(l.forhold, 2)), backgroundColor: { image: l.src.replace(/-ikon\.png$/, '-ikon-s.png') } } : {}]; }));
     const etikett = (_: string, i: number) => (partiLogo(partier[i]) ? `{l${i}|} ${navn[i]}` : navn[i]);
     const celler = [];
     for (let i = 0; i < partier.length; i++) for (let j = 0; j < partier.length; j++) {

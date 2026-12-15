@@ -107,7 +107,7 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
   return (
       <div className="rutenett-2 maling-topp">
         <div>
-          <Graf spec={snitt} />
+          <Graf spec={snitt} hoyde={240} />
           <div className="maling-endringer" aria-label="Endring fra forrige 30 dager">
             <span className="dempet">Endring</span>
             {rader.map((r) => <span key={r.p}><Logo p={r.p} /> <Endring v={r.e} /></span>)}
@@ -118,7 +118,7 @@ function Topp({ d, partier }: { d: MalingData; partier: string[] }) {
             <figcaption className="graf-hode"><div>
               <span className="datatype datatype-maling">Meningsmåling</span>
               <h3>Bygg et flertall</h3>
-              <p className="dempet">Beregnede mandater, {mndLang(s.mnd)} ({nMnd} målinger{uferdig ? ', måneden er ikke ferdig' : ''}). Klikk partiene av og på. Flertall er {FLERTALL} av 169.</p>
+              <p className="dempet">Beregnede mandater, {mndLang(s.mnd)} ({nMnd} målinger{uferdig ? ', måneden er ikke ferdig' : ''}). Klikk partiene av og på.</p>
             </div></figcaption>
             <ByggFlertall mandater={mId} start={['A', 'Sp', 'SV']} />
             <figcaption className="graf-fot"><span>Kilde: {POP} (mandatberegning). Blokkene er en forenkling; mandatene er beregnet fra månedssnittet, ikke fra én måling.</span></figcaption>

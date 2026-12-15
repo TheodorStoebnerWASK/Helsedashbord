@@ -97,7 +97,7 @@ export function RegSammendrag() {
               <span className="eyebrow">Regjeringen Støre · Arbeiderpartiet</span>
               <h2 className="reg-hero-tittel">{statsrader.length} statsråder, {sekretarer} statssekretærer</h2>
               <p className="reg-hero-ingress">Ettpartiregjering fra Arbeiderpartiet med statsminister Jonas Gahr Støre. Regjeringen er avhengig av støtte fra andre partier for å få flertall på Stortinget.</p>
-              <div className="reg-hero-ansikter">
+              <div className="reg-hero-ansikter" style={{ ['--per-rad' as string]: Math.ceil(statsrader.length / Math.max(1, Math.ceil(statsrader.length / 12))) }}>
                 {statsrader.map((p) => (
                   <a key={p.id || p.navn} href={`#regjering/rledelse/${slug(p.navn)}`} title={`${p.navn}, ${p.rolle}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}

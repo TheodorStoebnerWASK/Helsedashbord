@@ -2,8 +2,11 @@
 // Sammendrag for Stortinget: kort inngangsside med sammensetning, nøkkeltall, neste i salen, innstillingsfrister,
 // høringer, nye forslag og siste vedtak. Spørsmål, trender og aktivitetsstatistikk ligger i egne faner.
 import { useMemo } from 'react';
-import { useData, Seksjon, Stat, PartiMerke } from '../../../felles';
-import { PARTIER, PARTI_REKKEFOLGE, partiFarge, partiKort } from '@/lib/parti';
+import { useData, Seksjon, PartiMerke } from '../../../felles';
+import { Halvsirkel } from '../Halvsirkel';
+import { ByggFlertall } from '../ByggFlertall';
+import { FristLinje } from '../FristLinje';
+import { PARTIER, PARTI_REKKEFOLGE, partiFarge, partiLogo } from '@/lib/parti';
 import type { Element } from '@/lib/types';
 import { datoKort, datoTid } from '@/lib/analyse';
 import { dagerTil } from './felles';
@@ -51,39 +54,52 @@ export function StortingSammendrag() {
   const iSalen = forsteDag ? salen.filter((x) => x.dato.slice(0, 10) === forsteDag) : [];
   return (
     <>
-      <div className="stats kompakt">
-        <Stat tall={`${regSeter} av ${sum}`} etikett="seter bak regjeringen" hint={[...regjering].map((p) => PARTIER[p]?.navn).join(', ') || 'ukjent'} />
-        <Stat tall={tilBeh.length} etikett="saker til behandling" hint={`${medFrist.filter((e) => dagerTil(e.frister?.avgivelsesfrist) <= 14).length} med innstilling innen 14 dager`} />
-        <Stat tall={kommende.length} etikett="høringer og innspillsfrister" hint="kommende" />
-        <Stat tall={nye.length} etikett="nye forslag" hint="siste 30 dager" />
-      </div>
-      <Seksjon tittel="Sammensetning" hoyre={alle('#stortinget/partier', 'Partiene')}>
-        <div className="st-sammensetning">
-          {partier.map((p) => <span key={p} className="partistolpe" style={{ background: partiFarge(p), flex: seter[p] }} title={`${PARTIER[p]?.navn}: ${seter[p]}`}>{seter[p] >= 5 ? `${partiKort(p)} ${seter[p]}` : seter[p]}</span>)}
-          <i className="flertall-linje" style={{ left: `${(85 / sum) * 100}%` }} title="85 mandater gir flertall" />
+      <section className="st-hero">
+        <div className="st-hero-sirkel">
+          <Halvsirkel partier={partier.map((p) => ({ id: p, n: seter[p] }))} farge={partiFarge} navn={(p) => PARTIER[p]?.navn || p} />
+          <p className="dempet liten-tekst st-hero-merknad">{regSeter < 85 ? `Regjeringen trenger ${85 - regSeter} mandater fra andre partier.` : 'Regjeringen har flertall.'}</p>
         </div>
-        <p className="dempet liten-tekst">85 av {sum} gir flertall (streken). Regjeringen: {[...regjering].map((p) => <span key={p}><PartiMerke parti={p} /> </span>)}{regSeter < 85 ? `trenger ${85 - regSeter} mandater fra andre partier.` : 'flertall.'}</p>
-      </Seksjon>
-      <div className="rutenett-2">
+        <div className="st-hero-tekst">
+          <span className="eyebrow">Stortinget 2025–2029</span>
+          <h2 className="st-hero-tittel">{regSeter} av {sum} mandater bak regjeringen</h2>
+          <ul className="st-partiliste">
+            {partier.map((p) => { const l = partiLogo(p); return (
+              <li key={p} className={regjering.has(p) ? 'reg' : undefined}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <span className="st-parti-logo">{l ? <img src={l.src} alt="" /> : <PartiMerke parti={p} />}</span>
+                <span className="st-parti-navn">{PARTIER[p]?.navn}{regjering.has(p) && <em> regjering</em>}</span>
+                <span className="st-parti-stolpe"><i style={{ width: `${(seter[p] / Math.max(...partier.map((x) => seter[x]))) * 100}%`, background: partiFarge(p) }} /></span>
+                <b>{seter[p]}</b>
+              </li>); })}
+          </ul>
+          <div className="st-hero-lenker">
+            <a href="#stortinget/saker"><b>{tilBeh.length}</b> saker til behandling</a>
+            <a href="#stortinget/horinger"><b>{kommende.length}</b> høringer og frister</a>
+            <a href="#stortinget/saker"><b>{nye.length}</b> nye forslag siste 30 dager</a>
+          </div>
+          <details className="bf-apne"><summary>Bygg et flertall</summary><ByggFlertall mandater={seter} start={[...regjering]} kompakt /></details>
+        </div>
+      </section>
+      <div className="rutenett-2 st-kort">
         <Seksjon tittel={forsteDag ? `I salen ${datoKort(forsteDag)}` : 'I salen'} hoyre={alle('#oversikt/kalender', 'Kalender')}>
           {iSalen.length ? <ul className="kalender">{iSalen.slice(0, 5).map((x, i) => <li key={i}><time>{x.dato.slice(11, 16) || ''}</time>{x.sakId ? <a href={`#stortinget/saker/sak-${x.sakId}`}>{kort(x.tekst)}</a> : <span>{kort(x.tekst)}</span>}{x.komite ? <span className="dempet liten-tekst">{data.komiteNavn[x.komite]}</span> : null}</li>)}</ul> : <p className="tomt">Dagsorden for neste møte er ikke publisert.</p>}
           {iSalen.length > 5 ? <p className="dempet liten-tekst">{iSalen.length - 5} saker til denne dagen.</p> : null}
         </Seksjon>
         <Seksjon tittel="Innstillingsfrister" hoyre={alle('#stortinget/saker')}>
-          {medFrist.length ? <ul className="kalender">{medFrist.slice(0, 5).map((e) => <li key={e.id}><time className={dagerTil(e.frister?.avgivelsesfrist) <= 7 ? 'haster' : ''}>{datoKort(e.frister?.avgivelsesfrist)}</time><a href={`#stortinget/saker/${e.id}`}>{kort(e.tittel)}</a><span className="dempet liten-tekst">{data.komiteNavn[e.komite || '']}</span></li>)}</ul> : <p className="tomt">Ingen kommende frister.</p>}
+          {medFrist.length ? <ul className="kalender">{medFrist.slice(0, 5).map((e) => <li key={e.id}><span className="st-rad-topp"><time className={dagerTil(e.frister?.avgivelsesfrist) <= 7 ? 'haster' : ''}>{datoKort(e.frister?.avgivelsesfrist)}</time><FristLinje til={e.frister!.avgivelsesfrist!} etikett="Frist" /></span><a href={`#stortinget/saker/${e.id}`}>{kort(e.tittel)}</a><span className="dempet liten-tekst">{data.komiteNavn[e.komite || '']}</span></li>)}</ul> : <p className="tomt">Ingen kommende frister.</p>}
         </Seksjon>
       </div>
-      <div className="rutenett-2">
+      <div className="rutenett-2 st-kort">
         <Seksjon tittel="Høringer og innspillsfrister" hoyre={alle('#stortinget/horinger')}>
-          {kommende.length ? <ul className="kalender">{kommende.slice(0, 5).map(({ h, t }) => <li key={h.id}><time className={dagerTil(t) <= 7 ? 'haster' : ''}>{h.frist === t ? 'Frist ' : ''}{datoTid(t)}</time><a href={h.url} target="_blank" rel="noreferrer">{kort(h.tittel)}</a><span className="dempet liten-tekst">{data.komiteNavn[h.komite || '']}</span></li>)}</ul> : <p className="tomt">Ingen kommende høringer.</p>}
+          {kommende.length ? <ul className="kalender">{kommende.slice(0, 5).map(({ h, t }) => <li key={h.id}><span className="st-rad-topp"><time className={dagerTil(t) <= 7 ? 'haster' : ''}>{h.frist === t ? 'Frist ' : ''}{datoTid(t)}</time><FristLinje til={t} etikett={h.frist === t ? 'Frist' : 'Høring'} /></span><a href={h.url} target="_blank" rel="noreferrer">{kort(h.tittel)}</a><span className="dempet liten-tekst">{data.komiteNavn[h.komite || '']}</span></li>)}</ul> : <p className="tomt">Ingen kommende høringer.</p>}
         </Seksjon>
         <Seksjon tittel="Nye forslag" hoyre={alle('#stortinget/saker')}>
-          {nye.length ? <ul className="kalender">{nye.slice(0, 5).map((e) => <li key={e.id}><time>{datoKort(nyDato(e))}</time><a href={`#stortinget/saker/${e.id}`}>{kort(e.tittel)}</a><span className="dempet liten-tekst">{e.dokType}{e.forslagstillere?.length ? `, ${[...new Set(e.forslagstillere.map((x) => partiKort(data.personer[x]?.parti)))].join(', ')}` : ''}</span></li>)}</ul> : <p className="tomt">Ingen nye forslag siste 30 dager.</p>}
+          {nye.length ? <ul className="kalender">{nye.slice(0, 5).map((e) => <li key={e.id}><time>{datoKort(nyDato(e))}</time><a href={`#stortinget/saker/${e.id}`}>{kort(e.tittel)}</a><span className="dempet liten-tekst st-forslag-meta">{e.dokType}{e.forslagstillere?.length ? <> · {[...new Set(e.forslagstillere.map((x) => data.personer[x]?.parti).filter(Boolean))].map((p) => <PartiMerke key={p} parti={p} />)}</> : ''}</span></li>)}</ul> : <p className="tomt">Ingen nye forslag siste 30 dager.</p>}
         </Seksjon>
       </div>
-      <Seksjon tittel="Siste vedtak" hoyre={alle('#stortinget/saker')}>
-        {vedtak.length ? <ul className="kalender">{vedtak.map(([s, x]) => <li key={s}><time>{datoKort(x.t)}</time><a href={`#stortinget/saker/sak-${s}`}>{kort(data.voteringSaker?.[s]?.tittel || '')}</a><span className="dempet liten-tekst">{x.v + x.f ? `${x.v} vedtatt, ${x.f} forkastet` : `${x.n} voteringer`}</span></li>)}</ul> : <p className="tomt">Ingen voteringer registrert.</p>}
-      </Seksjon>
+      <div className="st-kort st-kort--en"><Seksjon tittel="Siste vedtak" hoyre={alle('#stortinget/saker')}>
+        {vedtak.length ? <ul className="kalender">{vedtak.map(([s, x]) => <li key={s}><time>{datoKort(x.t)}</time><a href={`#stortinget/saker/sak-${s}`}>{kort(data.voteringSaker?.[s]?.tittel || '')}</a><span className="dempet liten-tekst st-vedtak-meta">{x.v + x.f ? <><span className="st-vedtak-stolpe"><i className="ja" style={{ flex: x.v }} /><i className="nei" style={{ flex: x.f }} /></span>{x.v} vedtatt, {x.f} forkastet</> : `${x.n} voteringer`}</span></li>)}</ul> : <p className="tomt">Ingen voteringer registrert.</p>}
+      </Seksjon></div>
     </>
   );
 }

@@ -111,7 +111,7 @@ export function lagEchartsOpsjon(spec: GrafSpec, bredde?: number): EChartsOption
         },
         rich: {
           d: { fontStyle: 'italic' as const, color: WA.muted, fontFamily: FONT, fontSize: 12 },
-          ...Object.fromEntries((spec.kategoriBilder || []).map((b, i) => [`b${i}`, b ? { height: liggende ? 18 : 26, width: Math.round((liggende ? 18 : 26) * Math.min(b.forhold, 2)), backgroundColor: { image: b.src } } : {}])),
+          ...Object.fromEntries((spec.kategoriBilder || []).map((b, i) => [`b${i}`, b ? { height: liggende ? 18 : 26, width: Math.round((liggende ? 18 : 26) * Math.min(b.forhold, 2)), backgroundColor: { image: b.src.replace(/-ikon\.png$/, '-ikon-s.png') } } : {}])),
         },
       } : {}),
     },

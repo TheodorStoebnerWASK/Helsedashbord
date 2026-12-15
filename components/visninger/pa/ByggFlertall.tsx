@@ -18,8 +18,6 @@ export function ByggFlertall({ mandater, start = ['A', 'Sp', 'SV'], kompakt }: {
   const flertall = sum >= FLERTALL;
   const kjent = KONSTELLASJONER.find((k) => k.partier.length === valgt.length && k.partier.every((x) => valgt.includes(x)));
   const veksle = (p: string) => setValgt((v) => (v.includes(p) ? v.filter((x) => x !== p) : [...v, p]));
-  // Valgte partier først i søylen, i fast rekkefølge
-  const rekke = [...partier.filter((p) => valgt.includes(p)), ...partier.filter((p) => !valgt.includes(p))];
   const forslag = KONSTELLASJONER.filter((k) => k.partier.some((p) => (mandater[p] || 0) > 0));
   return (
     <div className={`bygg-flertall${kompakt ? ' kompakt' : ''}`}>
@@ -31,9 +29,12 @@ export function ByggFlertall({ mandater, start = ['A', 'Sp', 'SV'], kompakt }: {
           {valgt.length > 0 && <span className="dempet liten-tekst">{kjent ? `${TYPE_NAVN[kjent.type]}${kjent.periode ? `, ${kjent.periode}` : ''}` : 'Bare et regnestykke, ikke et etablert samarbeid'}</span>}
         </span>
       </div>
-      <div className="bf-stolpe" role="img" aria-label={`${sum} av ${totalt} mandater valgt`}>
-        {rekke.map((p) => <i key={p} style={{ width: `${(mandater[p] / totalt) * 100}%`, background: valgt.includes(p) ? partiFarge(p) : 'var(--bf-tom, #E4E1DA)' }} title={`${navn(p)}: ${mandater[p]}`} />)}
-        <span className="bf-linje" style={{ left: `${(FLERTALL / totalt) * 100}%` }}><em>{FLERTALL}</em></span>
+      <div className="bf-skala">
+        <div className="bf-stolpe" role="img" aria-label={`${sum} av ${totalt} mandater valgt`}>
+          {partier.filter((p) => valgt.includes(p)).map((p) => <i key={p} style={{ width: `${(mandater[p] / totalt) * 100}%`, background: partiFarge(p) }} title={`${navn(p)}: ${mandater[p]}`} />)}
+          <span className="bf-linje" style={{ left: `${(FLERTALL / totalt) * 100}%` }} />
+        </div>
+        <div className="bf-akse"><span>0</span><span style={{ left: `${(FLERTALL / totalt) * 100}%` }}>{FLERTALL}</span><span>{totalt}</span></div>
       </div>
       <div className="bf-partier" role="group" aria-label="Velg partier">
         {partier.map((p) => {
@@ -49,8 +50,8 @@ export function ByggFlertall({ mandater, start = ['A', 'Sp', 'SV'], kompakt }: {
       </div>
       {!kompakt && (
         <div className="bf-forslag">
-          {forslag.map((k) => <button key={k.id} className="lenkeknapp liten-tekst" onClick={() => setValgt(k.partier.filter((p) => (mandater[p] || 0) > 0))}>{k.navn.replace(/ \(.*\)$/, '')}</button>)}
-          <button className="lenkeknapp liten-tekst" onClick={() => setValgt([])}>Nullstill</button>
+          {forslag.map((k) => <button key={k.id} className={`bf-forslag-knapp${kjent?.id === k.id ? ' valgt' : ''}`} onClick={() => setValgt(k.partier.filter((p) => (mandater[p] || 0) > 0))}>{k.navn.replace(/ \(.*\)$/, '')}</button>)}
+          <button className="bf-forslag-knapp bf-nullstill" onClick={() => setValgt([])}>Nullstill</button>
         </div>
       )}
     </div>
