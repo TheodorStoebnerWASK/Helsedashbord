@@ -12,7 +12,7 @@ import { existsSync } from 'node:fs';
 import { hentLogo, domeneFra, gjettDomene } from './lib/selskaper.mjs';
 
 const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.split('=')[1] : process.argv.includes(`--${n}`) ? true : d; };
-const MAKS = Number(arg('maks', 3300));
+const MAKS = Number(arg('maks', 3400));
 const REGNSKAP_DAGER = Number(arg('regnskap-dager', 30));
 const BARE_UTVALG = !!arg('bare-utvalg', false);
 const ROT = new URL('..', import.meta.url).pathname;
