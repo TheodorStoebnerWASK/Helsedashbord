@@ -49800,7 +49800,7 @@
   "fast": true
  },
  "3094496": {
-  "dep": 463,
+  "dep": 421,
   "tittel": "Høring av NOU 2025: 2 Samfunnsvern og omsorg",
   "beskrivelse": "Helse- og omsorgsdepartementet og Justis- og beredskapsdepartementet sender med dette NOU 2025: 2 Samfunnsvern og omsorg på høring. \n\nRegjeringen oppnevnte 20. juni 2023 Straffereaksjonsutvalget for å evaluere ordningene med forvaring og de strafferettslige særreaksjonene tvungent psykisk helsevern og tvungen omsorg, og å utrede ivaretakelsen av domfelte og innsatte med alvorlige psykiske lidelser eller utviklingshemming. Utvalget skulle også evaluere ordningen med statlig finansiert prøveløslatelse av forvaringsdømte til plassering i institusjon eller kommunal boenhet, og særlig se på hvordan kvinner og barn og unge under 24 år bør ivaretas.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing-av-nou-2025-2-samfunnsvern-og-omsorg/id3094496/",
@@ -50847,7 +50847,7 @@
   "fast": true
  },
  "3099180": {
-  "dep": 463,
+  "dep": 298,
   "tittel": "Høring – Rapport fra ekspertgruppen om tiltak for barn som begår gjentatt eller alvorlig kriminalitet",
   "beskrivelse": "Justis- og beredskapsdepartementet og Barne- og familiedepartementet sender med dette på høring De er våre barn – Om å holde hodet kaldt og hjertet varmt. Rapport fra ekspertgruppen om tiltak for barn som begår gjentatt eller alvorlig kriminalitet.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing-rapport-fra-ekspertgruppen-om-tiltak-for-barn-som-begar-gjentatt-eller-alvorlig-kriminalitet/id3099180/",
@@ -74603,6 +74603,15 @@
   "feed": "Dokument",
   "fast": true
  },
+ "3196243": {
+  "dep": 545,
+  "tittel": "Endringar i lovar og reglar frå 1. januar 2027 frå Kultur- og likestillingsdepartementet",
+  "beskrivelse": "Her er oversyn over viktige regelendringar frå 1. januar 2027 på Kultur- og likestillingsdepartementet sitt ansvarsområde.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/endringar-i-lovar-og-reglar-fra-1.-januar-2027-fra-kultur-og-likestillingsdepartementet/id3196243/",
+  "dato": "2026-12-15T12:40:53.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3196244": {
   "dep": 504,
   "tittel": "Regjeringen tar grep for mer ombygging og klimavennlig bygging",
@@ -75187,6 +75196,16 @@
   "dato": "2026-12-14T10:15:43.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197049": {
+  "dep": 165,
+  "tittel": "Mulige beredskapsløsninger for kvalifisering av flyktninger ved fremtidige høye ankomster",
+  "beskrivelse": "By- og regionsforskingsinstituttet NIBR har, på oppdrag fra Arbeids- og inkluderingsdepartementet, utredet alternative beredskapsløsninger for kvalifisering av flyktninger ved fremtidige høye ankomster.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/mulige-beredskapslosninger-for-kvalifisering-av-flyktninger-ved-fremtidige-hoye-ankomster/id3197049/",
+  "dato": "2026-12-15T12:53:14.000Z",
+  "type": "Rapport",
+  "feed": "Dokument",
+  "fast": true
  },
  "3197100": {
   "dep": 668,
