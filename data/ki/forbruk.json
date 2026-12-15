@@ -1,6 +1,67 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-15T12:10:25.592Z-automatisk",
+   "tid": "2026-12-15T12:10:25.592Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0.009869,
+   "kall": [
+    {
+     "tid": "2026-12-15T12:10:29.498Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.004771,
+     "inn": 10185,
+     "ut": 5364,
+     "anslag": 0.0099825,
+     "dokumenter": [
+      "kudos-a36f7c35-fb54-4b06-a30e-2a22c0b1825c",
+      "stortinget-inns-202526-393l",
+      "stortinget-inns-202526-043l",
+      "einnsyn-jp_01m8v4t8yzena9bc1mvkd7k22b",
+      "einnsyn-jp_01m7a3jjdmemb9akxhwn6evhe8",
+      "stortinget-inns-202526-379s",
+      "einnsyn-jp_01m7w7e6dce76vh3b3f9ze306b",
+      "einnsyn-jp_01m8v465sxep9s0htfqc9yhnfh",
+      "einnsyn-jp_01m7mpzckweszv8w2d53fnnsxc",
+      "kudos-a2ec6469-1ffa-4fee-9a88-516e1ac53c3d",
+      "kudos-a2c66c15-f4f9-4b7a-bcad-c70c81353e91",
+      "stortinget-inns-202627-089l",
+      "einnsyn-jp_01m66d7jnqehva8zgfcqght21n",
+      "stortinget-inns-202526-065l",
+      "stortinget-inns-202627-014s"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    },
+    {
+     "tid": "2026-12-15T12:10:53.322Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.005098,
+     "inn": 6028,
+     "ut": 8819,
+     "anslag": 0.00952475,
+     "dokumenter": [
+      "horing-3178089",
+      "einnsyn:horing-3178089",
+      "stortinget-inns-202627-034s",
+      "stortinget-inns-202526-112s",
+      "stortinget-inns-202526-212s"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    }
+   ],
+   "analyserteDokumenter": 20,
+   "funn": 4,
+   "ingenFunn": 1,
+   "gjenbrukt": 25,
+   "iKo": 0,
+   "hoppetOver": 0,
+   "feil": []
+  },
+  {
    "id": "2026-12-15T10:50:40.896Z-automatisk",
    "tid": "2026-12-15T10:50:40.896Z",
    "plattform": "felles",

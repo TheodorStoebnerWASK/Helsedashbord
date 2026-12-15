@@ -38,24 +38,14 @@
      "hash": "7188bc5f164ef9c7"
     },
     {
-     "id": "stortinget-inns-202526-290s",
-     "versjon": "2026-05-15T10:50:24.000Z",
-     "hash": "74d4c2036a265a1d"
-    },
-    {
      "id": "stortinget-inns-202526-379s",
      "versjon": "2026-06-05T11:08:10.000Z",
      "hash": "f2f92083edfbb29d"
     },
     {
-     "id": "stortinget-inns-202526-332s",
-     "versjon": "2026-06-02T12:39:25.000Z",
-     "hash": "5e06241c794d1e4a"
-    },
-    {
      "id": "einnsyn-jp_01m7w7e6dce76vh3b3f9ze306b",
-     "versjon": "6",
-     "hash": "e9aa0e79e0455d91"
+     "versjon": "5",
+     "hash": "0c3ed72f2db55520"
     },
     {
      "id": "einnsyn-jp_01m8v465sxep9s0htfqc9yhnfh",
@@ -70,21 +60,23 @@
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
-   "ingenFunn": true,
-   "ingenFunnGrunn": "Prop. 37 L endrer hvitvaskingsloven for skadeforsikring og tydeliggjør frivillig rapportering til FIU, men ingen av kandidatene har dokumentert kobling til skadeforsikring eller til de foreslåtte bestemmelsene.",
-   "overskrift": "Prop. 37 L: unntak for skadeforsikring fra hvitvaskingsloven",
-   "hvaSkjer": "Finansdepartementet foreslår unntak for skadeforsikring fra hvitvaskingsloven og ny bestemmelse om frivillig rapportering til FIU. Forslaget er en proposisjon til Stortinget.",
-   "konsekvenser": "ikke oppgitt",
-   "behov": "ikke oppgitt",
-   "hvorforNaa": "ikke oppgitt",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
+   "overskrift": "Prop. 37 L: unntak for skadeforsikring fra hvitvaskingsloven og frivillig FIU-rapportering",
+   "hvaSkjer": "Finansdepartementet foreslår å unnta skadeforsikring fra hvitvaskingsloven og å innføre en ny § 16-2 a i finansforetaksloven for frivillig rapportering til FIU. Proposisjonen er datert 2026-12-11 og er under Stortingets behandling.",
+   "konsekvenser": "For skadeforsikringsselskaper faller antihvitvaskingsplikter bort, noe som kan redusere kostnader til kundetiltak og rapportering. Usikkerheten gjelder hvilke forsikringsprodukter som omfattes, og hvordan det påvirker forsikringsselskapenes ansvar for kundekjennskap.",
+   "behov": "Vurdere om unntaket og den nye frivillige rapporteringshjemmelen berører forsikringsvirksomheter og gi innspill til Finans Norge eller Cefor før vedtak.",
+   "hvorforNaa": "Proposisjonen er fremmet 2026-12-11 og fulgt av høringsinnspill fra Cefor, Finans Norge og Finanstilsynet.",
    "tidspunkt": "ikke oppgitt",
-   "tjenester": [],
+   "tjenester": [
+    "Analyse av politiske og regulatoriske rammevilkår"
+   ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
    "salgsmulighet": false,
    "status": "formelt forslag",
-   "aktor": "departement eller direktorat",
+   "aktor": "regjeringen",
    "selskaper": [],
    "avviste": [
     "918713867",
@@ -94,11 +86,14 @@
     "831247592"
    ],
    "berorteTyper": [
-    "forsikring",
-    "finansforetak"
+    "skadeforsikring",
+    "kredittinstitusjoner",
+    "betalingstjenesteytere",
+    "e-pengeutstedere",
+    "skatterådgivere"
    ],
    "prioritet": "lav",
-   "prioritetGrunn": "Kandidatene er betalingsaktører, og kobling til endringene er ikke dokumentert.",
+   "prioritetGrunn": "Kandidatlisten (e-pengeforetak og betalingsforetak) har ingen dokumentert kobling til de foreslåtte endringene i kilden.",
    "betydning": "lav",
    "hast": "lav",
    "sikkerhet": "lav",
@@ -111,13 +106,15 @@
     "avsnitt": 45
    },
    "usikkerhet": {
-    "fakta": "Forslaget gjelder skadeforsikring, frivillig FIU-rapportering og personopplysninger.",
-    "mulig": "Lempelser for forsikringsaktører kan påvirke aksessorisk forsikringsagentvirksomhet hos enkelte kandidater.",
-    "vurdering": "Ingen tydelig forretningsmessig konsekvens for kandidatene i denne listen."
+    "fakta": "Proposisjonen foreslår unntak for skadeforsikring og ny § 16-2 a i finansforetaksloven om frivillig FIU-rapportering. Arbeidsgruppen omtaler også mulig beløpsgrense for kontanter, uten å foreslå den.",
+    "mulig": "Endringene kan påvirke compliance-kostnader for forsikringsselskaper og gi nye vilkår for skatterådgivere under hvitvaskingsloven.",
+    "vurdering": "Kandidatselskapene er betalingsaktører, og kilden viser ingen direkte kobling til dem. Kontroller i originaldokumentet om beløpsgrensen er foreslått eller bare utredet."
    },
    "historisk": false,
    "varsle": false,
-   "kostnad": 0.001423
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.00159
   },
   "pa:innfrakt-melk": {
    "sak": "innfrakt-melk",
@@ -360,22 +357,17 @@
    "plattform": "pa",
    "signaler": [
     "de68878416b8",
-    "1de9f2568889",
-    "9153a185b899",
     "a893ee583cd1",
-    "26b1feb1dd18",
-    "31d8a086a421"
+    "a6840287743b",
+    "8b6041d88cb3",
+    "a8ff73d5a632",
+    "c1cd413919c2"
    ],
    "dokumenter": [
     {
      "id": "kudos-a2ec6469-1ffa-4fee-9a88-516e1ac53c3d",
      "versjon": "5dc33667382ec7209dd00b66d3516ab253772fcce7c7f2eef59977c20a2d1868",
      "hash": "5dc33667382ec720"
-    },
-    {
-     "id": "stortinget-inns-202526-038l",
-     "versjon": "2026-01-26T08:55:59.000Z",
-     "hash": "95a5d006013dc900"
     },
     {
      "id": "kudos-a2c66c15-f4f9-4b7a-bcad-c70c81353e91",
@@ -386,11 +378,6 @@
      "id": "stortinget-inns-202627-089l",
      "versjon": "2026-12-04T15:20:54.000Z",
      "hash": "3f8cbaecd857a808"
-    },
-    {
-     "id": "stortinget-inns-202526-345s",
-     "versjon": "2026-05-27T13:41:39.000Z",
-     "hash": "b0d145fcb221d956"
     },
     {
      "id": "einnsyn-jp_01m66d7jnqehva8zgfcqght21n",
@@ -405,82 +392,92 @@
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
+   "dato": "2026-12-15",
    "ingenFunn": false,
-   "overskrift": "Forslag om å sikre rimelig forhold mellom leverandørbetalinger og motytelser i dagligvare",
-   "hvaSkjer": "Nærings- og fiskeridepartementet har fremmet Prop. 112 L (2025, 2026) med forslag til ny § 9a om betalinger mellom leverandører og dagligvarekjeder, grossister og detaljister. Forbrukerrådet og andre høringsinstanser har gitt innspill om hvordan bestemmelsen bør formuleres og håndheves.",
-   "konsekvenser": "Kjedene og grossistene kan få begrenset adgang til å ta betalt fra leverandører for tjenester som i dag finansieres gjennom avtalte betalinger. Dette kan påvirke marginer, avtalestruktur og leverandørforhold for dagligvarekjedene.",
-   "behov": "Analyse av hvordan bestemmelsen kan påvirke avtalemodeller, og bistand til innspill og posisjonering overfor departementet og Stortingets næringskomité.",
-   "hvorforNaa": "Proposisjonen er fremmet, og Stortinget behandler saken nå. Posisjoner kan fortsatt påvirkes i komitébehandlingen.",
-   "tidspunkt": "ikke oppgitt",
+   "overskrift": "Prop. 112 L: krav om rimelig forhold for leverandørbetalinger og strengere skriftlighet",
+   "hvaSkjer": "Proposisjonen foreslår en ny § 9a om at leverandørbetalinger til dagligvarekjeder skal stå i rimelig forhold til motytelsen. Innstillingen fra næringskomiteen er datert 2026-12-04 og støtter strengere skriftlighetskrav.",
+   "konsekvenser": "Grossister og distributører kan få plikt til å dokumentere sammenhengen mellom leverandørbetalinger og motytelse. Plikten kan endre hvordan de avtaler innkjøpsbetalinger og tjenester med leverandører.",
+   "behov": "Analyse av hvordan § 9a og skriftlighetskravet kan påvirke leverandøravtaler i Asko, Rema og Coop-systemet.",
+   "hvorforNaa": "Næringskomiteen har avgitt innstilling 2026-12-04, og proposisjonen er i Stortingets behandling.",
+   "tidspunkt": "Stortingsbehandling pågår; vedtak og ikrafttredelse ikke oppgitt.",
    "tjenester": [
     "Analyse av politiske og regulatoriske rammevilkår",
-    "Politisk strategi og posisjonering",
-    "Myndighetskontakt"
+    "Høringsinnspill"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
    "salgsmulighet": true,
    "status": "formelt forslag",
-   "aktor": "regjeringen",
+   "aktor": "departement eller direktorat",
    "selskaper": [
-    {
-     "orgnr": "936560288",
-     "navn": "Coop Norge SA",
-     "hvorfor": "Coop Norge SA er grossist- og interesseorganisasjon for dagligvarekjeden. Leverandørbetalinger som omfattes av § 9a påvirker kjedens avtalegrunnlag.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
     {
      "orgnr": "894759372",
      "navn": "Rema Distribusjon Norge AS",
-     "hvorfor": "Rema Distribusjon Norge AS driver grossistvirksomhet for dagligvare. Betalinger fra leverandører for logistikk og distribusjon kan omfattes av bestemmelsen.",
+     "hvorfor": "Rema Distribusjon Norge AS driver logistikk og distribusjon, og leverandørbetalinger for distribusjonstjenester kan rammes av kravet til rimelig forhold.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
-     "orgnr": "937846231",
-     "navn": "NG Kiwi Oslo Akershus AS",
-     "hvorfor": "NG Kiwi Oslo Akershus AS driver dagligvarekjede i Kiwi-kjeden. Avtalte leverandørbetalinger som omfattes av § 9a kan påvirke inntektsgrunnlaget.",
+     "orgnr": "915138357",
+     "navn": "Asko Sentrallager Kjøl AS",
+     "hvorfor": "Asko Sentrallager Kjøl AS engrosinnkjøper og lagrer varer, og avtaler med leverandører kan berøres av skriftlighetskravet.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "936560288",
+     "navn": "Coop Norge SA",
+     "hvorfor": "Coop Norge SA er interesseorganisasjon og fellesfunksjon for samvirkelagene, og fellesavtaler med leverandører kan berøres.",
      "art": "risiko",
      "kobling": "sannsynlig"
     }
    ],
    "avviste": [
-    "915138357",
     "930622974",
     "992684666",
     "982081998",
     "979487916",
     "885316522",
+    "937846231",
     "948432617"
    ],
    "berorteTyper": [
+    "leverandører",
     "dagligvarekjeder",
-    "grossister",
-    "leverandører"
+    "grossister"
    ],
    "prioritet": "middels",
-   "prioritetGrunn": "Konkret lovforslag med direkte betydning for kjedenes avtalemodeller. Konsekvensene må avklares mot kjedenes faktiske avtalestruktur.",
+   "prioritetGrunn": "Konkret lovforslag med direkte effekt på leverandøravtaler, men omfanget per selskap og endelig ordlyd må avklares.",
    "betydning": "middels",
    "hast": "middels",
-   "sikkerhet": "høy",
+   "sikkerhet": "middels",
    "kilde": {
-    "utdrag": "a893ee583cd1",
-    "sitat": "Forbrukerrådet viser til at det i utgangspunktet høres fornuftig ut at betalinger skal stå i et rimelig forhold til kostnadene, men er usikre på om forslaget innebærer et krav som er nødvendig eller mulig å håndheve på en rasjonell måte.",
-    "dok": "kudos-a2c66c15-f4f9-4b7a-bcad-c70c81353e91",
-    "side": 19,
-    "kapittel": "4 Rimelig forhold mellom betalinger og tjenesteleveranser",
-    "avsnitt": 75
+    "utdrag": "8b6041d88cb3",
+    "sitat": "Komiteen mener at skriftlighetskrav vil øke insentivene til å inngå klarere avtaler",
+    "dok": "stortinget-inns-202627-089l",
+    "kapittel": "Økt krav til skriftlighet",
+    "avsnitt": 41
    },
    "usikkerhet": {
-    "fakta": "Prop. 112 L (2025, 2026) datert 18. september 2026 foreslår ny § 9a. Forbrukerrådet er usikker på om kravet er mulig å håndheve. De øvrige utdragene i saken gjelder anskaffelsesloven og er ikke relevante for dagligvare.",
-    "mulig": "Begrensninger i leverandørbetalinger, endret avtalestruktur og mulig tilsyns- og rapporteringsbehov for dagligvarekjeder og grossister.",
-    "vurdering": "Saken er reell og konkret, men det er uklart hvor strengt bestemmelsen blir utformet etter behandlingen. Kjedenes faktiske avtaler må kartlegges før rådgivning."
+    "fakta": "Proposisjonen foreslår ny § 9a om rimelig forhold mellom betalinger og verdien av motytelsen. Komiteen støtter strengere skriftlighetskrav. Vedtak er ikke oppgitt i kildene.",
+    "mulig": "Kravene kan øke dokumentasjonsbehovet og endre hvordan kjeder og grossister forhandler leverandørbetalinger.",
+    "vurdering": "Forbrukerrådet er usikker på om kravet kan håndheves. Ordlyden kan endres i behandlingen. Kontroller i originalproposisjonen hvilke betalinger som omfattes."
    },
    "historisk": false,
    "varsle": false,
-   "kostnad": 0.00174
+   "endringer": [
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Ny § 9a: leverandørbetalinger til dagligvarekjeder, grossister og detaljister skal stå i rimelig forhold til motytelsen."
+    },
+    {
+     "type": "rapporteringskrav",
+     "tekst": "Strengere skriftlighetskrav for avtaler om betalinger og ytelser mellom leverandører og dagligvarekjeder."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.00159
   },
   "pa:stortinget-inns-202526-078l": {
    "sak": "stortinget-inns-202526-078l",
@@ -3707,10 +3704,268 @@
    "endringer": [],
    "nokkeltall": [],
    "kostnad": 0.002514
+  },
+  "pa:pengespillforskrift": {
+   "sak": "pengespillforskrift",
+   "plattform": "pa",
+   "signaler": [
+    "0b6668007e76"
+   ],
+   "dokumenter": [
+    {
+     "id": "stortinget-inns-202627-014s",
+     "versjon": "2026-12-14T12:54:22.000Z",
+     "hash": "677c2c5e9a71d0ab"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Verbalforslag om praktisering av markedsføringsregler for ideelle lotterier. Ingen konkret regelendring og ingen dokumentert kobling til kandidatselskapene.",
+   "overskrift": "",
+   "hvaSkjer": "",
+   "konsekvenser": "",
+   "behov": "",
+   "hvorforNaa": "",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [],
+   "vindu": "etter beslutning",
+   "endringstype": "enkeltsak",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "tidlig signal",
+   "aktor": "stortingsflertall",
+   "selskaper": [],
+   "avviste": [
+    "925836613",
+    "956444586",
+    "976925130",
+    "980686531",
+    "977208068",
+    "979177003"
+   ],
+   "berorteTyper": [],
+   "prioritet": "lav",
+   "prioritetGrunn": "Verbalforslaget gjelder ideelle lotterier og ikke kommersielle pengespillaktører.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "0b6668007e76",
+    "sitat": "Stortinget ber regjeringen sikre en tydelig og forutsigbar praktisering av regelverket for moderat markedsføring av ideelle lotterier",
+    "dok": "stortinget-inns-202627-014s",
+    "kapittel": "Komiteens merknader",
+    "avsnitt": 925
+   },
+   "usikkerhet": {
+    "fakta": "Innstilling Innst. 14 S fra familie- og kulturkomiteen, datert 2026-12-14, inneholder en anmodning til regjeringen om praktisering av regelverket for ideelle lotterier.",
+    "mulig": "Praktiseringen kan påvirke markedsføringsrammene for ideelle lotterier, som kan konkurrere med kommersielle pengespillaktører.",
+    "vurdering": "Ingen konkrete endringer i regelverket er oppgitt. Kandidatselskapene har ingen kobling til ideelle lotterier i kilden."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.00159
+  },
+  "pa:horing-3178089": {
+   "sak": "horing-3178089",
+   "plattform": "pa",
+   "signaler": [
+    "86b6e32f4f7f",
+    "6c9e058d35e8",
+    "bcd5fe8f7b27",
+    "553e8df3dffc",
+    "ae57e6fa77d6",
+    "b446ece6a6e4"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3178089",
+     "versjon": "ei-2026-51",
+     "hash": "a038403ad8e54124"
+    },
+    {
+     "id": "einnsyn:horing-3178089",
+     "versjon": "1"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
+   "overskrift": "Høring om forenklinger i eiendomsmeglingsregelverket: kurskrav og rapportering",
+   "hvaSkjer": "Finanstilsynet foreslår å fjerne godkjenningskravet for etterutdanningskurs fra andre arrangører og å endre rapporteringen av KRT-1012 fra halvårlig til årlig. For utleiemegling skal foretak sende melding med politiattest i stedet for søknad om personlig tillatelse.",
+   "konsekvenser": "Kursarrangører som i dag søker godkjenning slipper søknadsplikten, men emnekravet i forskriftens § 4-2 består. Eiendomsmeglingsforetak får lavere rapporteringsbyrde, mens dokumentasjonsplikten for vandel og egnethet skjerpes ved utleiemegling.",
+   "behov": "Høringsinnspill om kurs- og rapporteringskrav innen 4. januar 2027, dersom kunder er berørt.",
+   "hvorforNaa": "Høringen er åpen til 4. januar 2027, og forslaget er sendt ut for høring i oktober 2026.",
+   "tidspunkt": "Høringsfrist 2027-01-04; ikrafttredelse ikke oppgitt.",
+   "tjenester": [],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "871281602"
+   ],
+   "berorteTyper": [
+    "eiendomsmeglingsforetak",
+    "kursarrangører"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Ingen identifiserte kandidater er kommersielt berørt; endringene gjelder bransjen generelt.",
+   "betydning": "lav",
+   "hast": "middels",
+   "sikkerhet": "middels",
+   "kilde": {
+    "utdrag": "86b6e32f4f7f",
+    "sitat": "Finanstilsynet foreslår å fjerne kravet i eiendomsmeglingsforskriften § 4-10 tredje ledd, om at andre arrangører må søke Finanstilsynet om godkjenning av kurs som relevant etterutdanning.",
+    "dok": "horing-3178089",
+    "side": 8,
+    "kapittel": "4.3 Finanstilsynets vurderinger",
+    "avsnitt": 21
+   },
+   "usikkerhet": {
+    "fakta": "Høringsnotat fra Finansdepartementet (16.10.2026) om fjerning av godkjenningskrav for kurs, halvårlig til årlig rapportering for KRT-1012 og melding i stedet for personlig tillatelse ved utleiemegling.",
+    "mulig": "Lettere inngang for kursleverandører og lavere rapporteringsbyrde for meglerforetak, med færre søknader til Finanstilsynet.",
+    "vurdering": "Kandidatlisten (Spekter) er arbeidsgiverforening og ikke kommersielt berørt. Ingen selskaper kan knyttes til endringen med dokumentert kobling. Det er ikke oppgitt hvem som leverer etterutdanningskurs."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "vilkår og kvalifikasjonskrav",
+     "tekst": "Godkjenningskravet for kurs fra andre arrangører i § 4-10 tredje ledd fjernes, mens emnekravet i § 4-2 består."
+    },
+    {
+     "type": "rapporteringskrav",
+     "tekst": "KRT-1010 forblir halvårlig, mens KRT-1012 går fra halvårlig til årlig rapportering."
+    },
+    {
+     "type": "vilkår og kvalifikasjonskrav",
+     "tekst": "Ved utleiemegling sendes melding med politiattest til Finanstilsynet i stedet for søknad om personlig tillatelse."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.002549
+  },
+  "pa:arbeidsmiljølov": {
+   "sak": "arbeidsmiljølov",
+   "plattform": "pa",
+   "signaler": [
+    "ce7077248a44",
+    "26cb2d3f06fa",
+    "969a24c38893",
+    "63fad3089630",
+    "eb3cb8376752",
+    "20cab140b010"
+   ],
+   "dokumenter": [
+    {
+     "id": "stortinget-inns-202627-034s",
+     "versjon": "2026-11-20T08:30:15.000Z",
+     "hash": "b93cccf0045149b0"
+    },
+    {
+     "id": "stortinget-inns-202526-112s",
+     "versjon": "2026-02-12T16:44:16.000Z",
+     "hash": "12c9a7192fa8b4eb"
+    },
+    {
+     "id": "stortinget-inns-202526-212s",
+     "versjon": "2026-04-15T09:32:27.000Z",
+     "hash": "dd324483d07240fb"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
+   "overskrift": "Stortinget ber regjeringen oppheve generelt forbud mot innleie fra bemanningsselskap",
+   "hvaSkjer": "Arbeids- og sosialkomiteen ber regjeringen fremme forslag om å oppheve det generelle forbudet mot innleie fra bemanningsselskap i arbeidsmiljøloven § 14-12. Innstillingen ber også om endringer i § 11-3 og § 10-8 om arbeidstid for unge og søndagsarbeid.",
+   "konsekvenser": "Oppheving av innleieforbudet ville endre konkurransevilkårene for bemanningsselskaper og for virksomheter som henter inn personell. Endret arbeidstid for 15, 18-åringer og søndagsarbeid gjelder særlig detaljhandel og serveringsvirksomhet.",
+   "behov": "Løpende politisk monitorering av regjeringens oppfølging av innstillingen.",
+   "hvorforNaa": "Innstillingen fra 20. november 2026 er ny, men regjeringens forslag er ikke fremmet i kildene.",
+   "tidspunkt": "Ikke oppgitt; regjeringens forslag er ikke fremmet i kildene.",
+   "tjenester": [
+    "Løpende politisk monitorering",
+    "Politisk scenarioanalyse"
+   ],
+   "vindu": "tidlig mulighet",
+   "endringstype": "flertallsmerknad",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "tidlig signal",
+   "aktor": "stortingsflertall",
+   "selskaper": [],
+   "avviste": [
+    "914670705",
+    "976388097",
+    "990666466",
+    "876862522",
+    "837105382",
+    "975967093",
+    "912696553",
+    "994073621",
+    "927088428"
+   ],
+   "berorteTyper": [
+    "bemanningsselskaper",
+    "innleiekunder",
+    "detaljhandel og servering"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret og potensielt stort for bemanningsbransjen, men regjeringens forslag mangler og kandidatlisten har ingen dokumentert kobling.",
+   "betydning": "middels",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "ce7077248a44",
+    "sitat": "Stortinget ber regjeringen fremme forslag om å endre arbeidsmiljøloven § 14-12 slik at det generelle forbudet mot innleie fra bemanningsselskap oppheves.",
+    "dok": "stortinget-inns-202627-034s",
+    "kapittel": "Innledning",
+    "avsnitt": 11
+   },
+   "usikkerhet": {
+    "fakta": "Innst. 34 S (2026-2027) datert 20.11.2026 inneholder anmodning til regjeringen om å oppheve innleieforbudet og endre § 11-3 og § 10-8. Ingen regjeringsforslag er dokumentert.",
+    "mulig": "Større konkurranse for bemanningsselskaper og økt fleksibilitet for innleiekunder; endret arbeidstid for unge og søndagsarbeid.",
+    "vurdering": "Det er ikke oppgitt om anmodningen er vedtatt. Innst. 212 S ba om HMS-forslag innen november 2026, og oppfølging er ikke dokumentert. Kandidatlisten (alkohol- og drikkevareprodusenter) har ingen dokumentert kobling til innleie eller arbeidstid; dette må kontrolleres i originalinnstillingen."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "vilkår og kvalifikasjonskrav",
+     "tekst": "Forslag om å oppheve det generelle forbudet mot innleie fra bemanningsselskap i § 14-12, som anmodning til regjeringen og ikke som regjeringsforslag."
+    },
+    {
+     "type": "unntak og avgrensning",
+     "tekst": "Flere 15, 18-åringer skal kunne arbeide til midnatt etter forslag om endring i § 11-3 annet ledd."
+    },
+    {
+     "type": "vilkår og kvalifikasjonskrav",
+     "tekst": "Endring i § 10-8 fjerde ledd for å tillate mer enn tre søndager på rad."
+    },
+    {
+     "type": "vilkår og kvalifikasjonskrav",
+     "tekst": "Forslag om å gjøre det mulig å jobbe fem søndager på rad, fra komiteens anmodning i Innst. 112 S (2025-2026)."
+    }
+   ],
+   "nokkeltall": [
+    {
+     "verdi": "mellom 15 og 18 år",
+     "hva": "aldersgruppe med foreslått utvidet arbeidstid til midnatt"
+    }
+   ],
+   "kostnad": 0.002549
   }
  },
  "ko": {
-  "tid": "2026-12-15T10:50:40.894Z",
+  "tid": "2026-12-15T12:10:25.591Z",
   "antall": 0,
   "saker": []
  }
