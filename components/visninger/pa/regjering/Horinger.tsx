@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { usePaStart } from '../oversikt/felles';
 import { useData, Seksjon, Segment } from '../../../felles';
 import { useInnspillPa } from '../stortinget/felles';
+import { FristLinje } from '../FristLinje';
 import { FilterRad, useRegFilter, usePubliseringer, grupper, horingsfrist, iPeriode, sokTreff, depTreff, Laster, Kilde, CsvKnapp, lastNedCsv, depAvRss, datoKort, dokNr, forsteSetning, type Pub, type Gruppe } from './felles';
 import { FolgKnapp } from '../overvaking/felles';
 import { useHusk } from '../../../husk';
@@ -121,7 +122,7 @@ function HoringTabell({ liste, oppf, side = 20 }: { liste: Horing[]; oppf: (h: H
     <>
       <div className="tabell-rull">
         <table className="tabell kompakt reg-horinger">
-          <thead><tr><th>Høring</th><th>Departement</th><th>Politikkområde</th><th>Publisert</th><th>Høringsfrist</th><th className="tall">Dager igjen</th><th>Status</th></tr></thead>
+          <thead><tr><th>Høring</th><th>Departement</th><th>Politikkområde</th><th>Publisert</th><th>Høringsfrist</th><th>Tidslinje</th><th>Status</th></tr></thead>
           <tbody>
             {liste.slice(0, antall).map((h) => {
               const d = h.frist ? dagerTil(h.frist) : null;
@@ -134,7 +135,7 @@ function HoringTabell({ liste, oppf, side = 20 }: { liste: Horing[]; oppf: (h: H
                   <td className="dempet">{katNavn(h.p.kategori)}</td>
                   <td>{datoKort(h.p.dato)}</td>
                   <td>{h.frist ? datoKort(h.frist) : <span className="dempet">ikke oppgitt</span>}</td>
-                  <td className="tall">{d != null && d >= 0 ? d : ''}</td>
+                  <td>{h.frist && d != null && d >= -14 ? <FristLinje fra={h.p.dato} til={h.frist} etikett="Frist" /> : ''}</td>
                   <td><span className={`reg-hstatus reg-hstatus-${h.status}`}>{STATUS_NAVN[h.status]}</span></td>
                 </tr>,
                 apen === h.p.id && (
@@ -172,7 +173,8 @@ function HoringKalender({ apne }: { apne: Horing[] }) {
           <ul className="pa-kal-liste">{l.map((h) => (
             <li key={h.p.id} className="pa-kal-rad pa-kal-frist">
               <span className={`kal-blokk${dagerTil(h.frist!) <= 3 ? ' snart' : ''}`}><b>{Number(h.frist!.slice(8, 10))}</b><span>{new Date(h.frist!).toLocaleDateString('nb-NO', { month: 'short' })}</span></span>
-              <span><span className="pa-kal-type">Høringsfrist · {depAvRss(h.p.dep)?.kort}</span><a className="pa-kal-tittel" href={h.p.url} target="_blank" rel="noreferrer">{h.p.tittel.replace(/^(Høring|Høyring)\s*[-–:]\s*/i, '')}</a></span>
+              <span><span className="pa-kal-type">Høringsfrist · {depAvRss(h.p.dep)?.kort}</span><a className="pa-kal-tittel" href={h.p.url} target="_blank" rel="noreferrer">{h.p.tittel.replace(/^(Høring|Høyring)\s*[-–:]\s*/i, '')}</a>
+                <FristLinje fra={h.p.dato} til={h.frist!} bred /></span>
             </li>
           ))}</ul>
         </section>

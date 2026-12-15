@@ -1,4 +1,5 @@
 'use client';
+import { FristLinje } from '../FristLinje';
 // WA Public Affairs › Oversikt › Kalender: kommende behandlinger, høringer og frister, til bruk i planleggingen av
 // møter, innspill og påvirkningsarbeid. Bekreftede datoer (Stortinget, regjeringen.no) holdes adskilt fra omtrentlige
 // milepæler i budsjettprosessen.
@@ -156,6 +157,7 @@ function KalRad({ h }: { h: KalHendelse }) {
         {h.url ? <a href={h.url} target="_blank" rel="noreferrer" className="pa-kal-tittel">{h.tittel}</a> : <span className="pa-kal-tittel">{h.tittel}</span>}
         {(h.detalj || h.komite) && <span className="dempet liten-tekst">{[h.komite ? data.komiteNavn[h.komite] : null, h.detalj].filter(Boolean).join(' · ')}</span>}
       </span>
+      {!h.omtrentlig && h.type !== 'budsjett' && <FristLinje til={h.dato} etikett={h.type === 'salen' ? 'Behandling' : h.type === 'horing' ? 'Høring' : 'Frist'} />}
     </li>
   );
 }

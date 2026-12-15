@@ -33,12 +33,10 @@ function useBudsjett() {
 
 const SORT = [{ id: 'navn', navn: 'Navn' }, { id: 'budsjett', navn: 'Budsjett' }, { id: 'horinger', navn: 'Åpne høringer' }, { id: 'aktivitet', navn: 'Aktivitet siste 90 dager' }];
 
-/** Statsrådens portrett (regjeringen.no), riksvåpenet bare når bilde mangler. */
-function DepBilde({ personer, stor }: { personer: { navn: string; bilde?: string }[]; stor?: boolean }) {
-  const medBilde = personer.filter((p) => p.bilde).slice(0, 2);
+/** Regjeringens logo for departementene; statsrådenes portretter står under Politisk ledelse. */
+function DepBilde({ stor }: { personer?: { navn: string; bilde?: string }[]; stor?: boolean }) {
   const b = stor ? 64 : 44;
-  if (!medBilde.length) return <img src="/logo/riksvapen.png" alt="" width={b - 4} height={b} className="dep-logo" />; // eslint-disable-line @next/next/no-img-element
-  return <span className="dep-portretter">{medBilde.map((p) => <img key={p.navn} src={`/ledelse/${p.bilde}`} alt={p.navn} width={b * 0.8} height={b} className="dep-portrett" />)}</span>; // eslint-disable-line @next/next/no-img-element
+  return <img src="/ledelse/regjeringen-logo.png" alt="Regjeringen" width={Math.round(b * 250 / 274)} height={b} className="dep-logo" />; // eslint-disable-line @next/next/no-img-element
 }
 
 export function Departementer() {

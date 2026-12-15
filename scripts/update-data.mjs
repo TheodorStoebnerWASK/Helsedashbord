@@ -15,7 +15,7 @@ import { hentKomiteHistorikk, komiteVerv } from './lib/komitehistorikk.mjs';
 import { hentStortinget } from './lib/stortinget.mjs';
 import { hentNyheter, KILDER as NYHETSKILDER, KILDER_PER_SEKTOR } from './lib/nyheter.mjs';
 import { hentEma, hentNyeMetoder, byggMetoder, hentMoteplan, hentBlaresept } from './lib/access.mjs';
-import { hentSelskaper } from './lib/selskaper.mjs';
+import { hentSelskaper, hentLogo, domeneFra } from './lib/selskaper.mjs';
 import { hentLedelseBilder } from './lib/ledelseBilder.mjs';
 import { hentEtater } from './lib/etater.mjs';
 import { hentStatsforvaltning } from './lib/statsforvaltning.mjs';
@@ -472,6 +472,23 @@ await writeFile(debattFil, JSON.stringify(debatter));
       try { await writeFile(sfFil, JSON.stringify(await hentStatsforvaltning({ logg, departementer: etatCfg.etater, eiere: await lesJson(ROT + 'config/pa/statseierskap.json', {}) }))); }
       catch (e) { logg(`ADVARSEL: statsforvaltningen feilet (${e.message})`); }
     }
+    // Logoer for statlige virksomheter (nettstedets ikon), lagret som public/logo/<orgnr>.<ext>. Inntil 120 nye forsøk per
+    // kjøring; mislykkede forsøkes igjen etter 30 dager. Kartet orgnr → logo ligger i data/pa/etatslogoer.json.
+    try {
+      const sf = await lesJson(sfFil, { enheter: {} });
+      const lgFil = DATA + 'etatslogoer.json';
+      const lg = await lesJson(lgFil, { logo: {}, forsok: {} });
+      const ko = Object.entries(sf.enheter || {}).filter(([o, e]) => e.w && !lg.logo[o] && !(lg.forsok[o] && Date.now() - Date.parse(lg.forsok[o]) < 30 * 864e5)).slice(0, 120);
+      let nye = 0;
+      for (let i = 0; i < ko.length; i += 6) {
+        await Promise.all(ko.slice(i, i + 6).map(async ([o, e]) => {
+          const l = await hentLogo({ nokkel: o, navn: e.n, domene: domeneFra(e.w) }, `${ROT}public/logo`, null).catch(() => null);
+          if (l) { lg.logo[o] = l; delete lg.forsok[o]; nye++; } else lg.forsok[o] = new Date().toISOString();
+        }));
+      }
+      await writeFile(lgFil, JSON.stringify(lg));
+      logg(`Etatslogoer: ${nye} nye av ${ko.length} forsøkt, ${Object.keys(lg.logo).length} totalt`);
+    } catch (e) { logg(`ADVARSEL: etatslogoer feilet (${e.message})`); }
     const fdbFil = DATA + 'forvaltningsdatabasen.json';
     if (await gammel(fdbFil)) {
       try {

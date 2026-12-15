@@ -1,5 +1,5 @@
 'use client';
-// Publiseringer: hele arkivet og den løpende strømmen fra regjeringen.no. Kompakt strøm til venstre, analyse til høyre.
+// Publiseringer: hele arkivet og den løpende strømmen fra regjeringen.no. Bred strøm med statsrådens portrett ved hver sak; analysen ligger i et sammenleggbart panel.
 // Høringer og utredninger har egne sider; her lenkes det videre.
 import { useMemo, useState } from 'react';
 import { useData, Segment } from '../../../felles';
@@ -81,15 +81,16 @@ export function Publiseringer() {
       </>} />
       <Laster laster={laster} feil={feil} tekst="Henter publiseringene …" />
       {!laster && (
-        <div className="rutenett-sidepanel pa-nyhet-oppsett">
-          <section>
+        <>
+          <section className="reg-pub-bred">
             <h2 className="pa-del-tittel">{bareVes ? 'Vesentlige saker' : 'Publiseringer'} <span className="dempet">({g.length.toLocaleString('nb-NO')} saker, {filtrert.length.toLocaleString('nb-NO')} publiseringer)</span></h2>
             <p className="dempet liten-tekst">Publiseringer om samme sak samme dag er slått sammen. Høringer med frist: <a href="#regjering/rhoringer">Høringer</a>. NOU-er og strategier med oppfølging: <a href="#regjering/rutredninger">Utredninger og strategier</a>.</p>
-            <PubListe grupper={g} side={20} tom="Ingen publiseringer med disse filtrene." />
+            <PubListe grupper={g} side={25} medBilde tom="Ingen publiseringer med disse filtrene." />
             <div className="rad-hoyre"><CsvKnapp onClick={() => lastNedCsv('regjeringen-publiseringer', ['Dato', 'Departement', 'Type', 'Tittel', 'Vesentlig', 'Lenke'], filtrert.map((p) => [p.dato.slice(0, 10), depAvRss(p.dep)?.rent, pubType(p), p.tittel, vesentlig(p)?.grunn, p.url]))} /></div>
           </section>
-          <aside className="pa-medieanalyse">
-            <h2 className="pa-del-tittel">Analyse</h2>
+          <details className="pa-analysepanel">
+            <summary>Analyse av publiseringene</summary>
+            <div className="pa-medieanalyse">
             <Graf spec={tidSpec} />
             <Graf spec={depSpec} />
             <section className="pa-kort">
@@ -103,8 +104,9 @@ export function Publiseringer() {
               ) : <p className="tomt">Ingen områder med tydelig økning.</p>}
             </section>
             <Graf spec={typeSpec} />
-          </aside>
-        </div>
+            </div>
+          </details>
+        </>
       )}
       <Kilde kilde="regjeringen.no, RSS-strømmer per departement og dokumenttype" oppdatert={data.meta.oppdatert}
         merknad="Hver strøm viser de siste ca. 100 publiseringene, og dashbordet lagrer alt fortløpende. NOU-er og meldinger går tilbake til 1990-tallet, nyhetene bare noen måneder for departementer som publiserer mye. «Vesentlig» settes ut fra dokumenttypen og innholdet, og sakstypen står ved saken." />

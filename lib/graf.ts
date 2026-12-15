@@ -105,13 +105,13 @@ export function lagEchartsOpsjon(spec: GrafSpec, bredde?: number): EChartsOption
       hideOverlap: linje && !spec.skraEtiketter,
       ...(spec.kategoriBilder || spec.kategoriStil ? {
         formatter: (v: string, i: number) => {
-          if (spec.kategoriBilder?.[i]) return `{b${i}|}`;
+          if (spec.kategoriBilder?.[i]) return liggende ? `{b${i}|}  ${v}` : `{b${i}|}`;
           if (spec.kategoriStil?.[i] === 'dempet') return `{d|${v}}`;
           return v;
         },
         rich: {
           d: { fontStyle: 'italic' as const, color: WA.muted, fontFamily: FONT, fontSize: 12 },
-          ...Object.fromEntries((spec.kategoriBilder || []).map((b, i) => [`b${i}`, b ? { height: 26, width: Math.round(26 * Math.min(b.forhold, 2)), backgroundColor: { image: b.src } } : {}])),
+          ...Object.fromEntries((spec.kategoriBilder || []).map((b, i) => [`b${i}`, b ? { height: liggende ? 18 : 26, width: Math.round((liggende ? 18 : 26) * Math.min(b.forhold, 2)), backgroundColor: { image: b.src } } : {}])),
         },
       } : {}),
     },

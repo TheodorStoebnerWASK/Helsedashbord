@@ -70,15 +70,16 @@ export function PaNyheter() {
   const saker = useMemo(() => grupperSaker(utvalg), [utvalg]);
 
   // ---------- Analyse ----------
-  const toppSpec: GrafSpec = useMemo(() => {
+  const topp = useMemo(() => {
     const m = new Map<string, number>();
     for (const n of utvalg) if (n.kat) m.set(n.kat, (m.get(n.kat) || 0) + 1);
-    const topp = [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
-    return {
-      id: `pa-nyheter-topp-${periode}`, tittel: 'Mest omtalte politikkområder', undertittel: `Antall artikler siste ${periode} dager, valgte medier`, form: 'liggende', enhet: 'artikler', datatype: 'medieanalyse',
-      kategorier: topp.map(([id]) => katNavn(id)), serier: [{ navn: 'Artikler', data: topp.map(([, n]) => n), fargerPerPunkt: topp.map(([id]) => katFarge(id)) }], kilde: KILDE,
-    };
-  }, [utvalg, periode, katNavn, katFarge]);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  }, [utvalg]);
+  const medieTopp = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const n of utvalg) m.set(n.k, (m.get(n.k) || 0) + 1);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  }, [utvalg]);
 
   const aktiveKilder = kilder.filter((k) => forst.has(k.id));
   const tidSpec: GrafSpec = useMemo(() => {
@@ -157,42 +158,73 @@ export function PaNyheter() {
         </label>
         <Segment etikett="Periode" verdi={periode} sett={setPeriode} valg={[{ id: '7', navn: '7 dager' }, { id: '30', navn: '30 dager' }, { id: '90', navn: '90 dager' }]} />
       </div>
-      <section>
+      <div className="pa-nyheter-grid">
+        <section className="pa-nyheter-strom">
           <h2 className="pa-del-tittel">Nyheter <span className="dempet">({saker.length} saker{saker.length !== utvalg.length ? `, ${utvalg.length} artikler` : ''})</span></h2>
           {saker.length === 0 && <p className="tomt">Ingen artikler i utvalget.</p>}
           <ul className="pa-nyhetsliste">
-            {saker.slice(0, antall).map(({ n, andre }) => (
-              <li key={n.url}>
-                <span className="pa-nyhet-meta"><i className="prikk" style={{ background: kildeFarge(n.k, kilder) }} /><b>{navnAv(n.k)}</b> <time>{tid(n.d)}</time></span>
+            {saker.slice(0, antall).map(({ n, andre }, i) => (
+              <li key={n.url} className={i === 0 ? 'pa-nyhet-topp' : undefined} style={{ ['--kf' as string]: kildeFarge(n.k, kilder) }}>
+                <span className="pa-nyhet-meta"><i className="prikk" style={{ background: kildeFarge(n.k, kilder) }} /><b>{navnAv(n.k)}</b> <time>{tid(n.d)}</time>
+                  {n.kat && <button type="button" className="pa-nyhet-kat" onClick={() => setKat(kat === n.kat ? '' : n.kat!)} title="Filtrer på politikkområdet"><i className="prikk" style={{ background: katFarge(n.kat) }} />{katNavn(n.kat)}</button>}
+                  {andre.length > 0 && <span className="pa-nyhet-antall" title="Antall medier som omtaler saken">{andre.length + 1} medier</span>}
+                </span>
                 <a className="pa-nyhet-tittel" href={n.url} target="_blank" rel="noreferrer">{n.t}{n.p && <span className="pluss" title="Krever abonnement"> +</span>}</a>
                 {n.i && <p className="pa-nyhet-ingress">{n.i}</p>}
-                {andre.length > 0 && <span className="pa-nyhet-andre dempet liten-tekst">Også omtalt i {andre.map((x, i) => <span key={x.url}>{i ? ', ' : ''}<a href={x.url} target="_blank" rel="noreferrer" title={x.t}>{navnAv(x.k)}</a></span>)}</span>}
+                {andre.length > 0 && <span className="pa-nyhet-andre dempet liten-tekst">Også omtalt i {andre.map((x, j) => <span key={x.url}>{j ? ', ' : ''}<a href={x.url} target="_blank" rel="noreferrer" title={x.t}>{navnAv(x.k)}</a></span>)}</span>}
               </li>
             ))}
           </ul>
           {antall < saker.length && <button className="knapp knapp--stille vis-flere" onClick={() => setAntall(antall + 50)}>Vis flere ({saker.length - antall} til)</button>}
-      </section>
+        </section>
+        <aside className="pa-nyheter-side">
+          <section className="pa-kort">
+            <h3 className="pa-kort-tittel">Mest omtalt</h3>
+            <p className="dempet liten-tekst">Artikler siste {periode} dager i utvalget. Klikk for å filtrere.</p>
+            {topp.length === 0 ? <p className="tomt">Ingen artikler med politikkområde.</p> : (
+              <ul className="pa-toppliste">
+                {topp.map(([id, n]) => (
+                  <li key={id}>
+                    <button type="button" className={kat === id ? 'valgt' : undefined} onClick={() => setKat(kat === id ? '' : id)}>
+                      <span className="pa-toppliste-navn"><i className="prikk" style={{ background: katFarge(id) }} />{katNavn(id)}</span>
+                      <span className="pa-toppliste-tall">{n}</span>
+                      <span className="pa-toppliste-stolpe"><i style={{ width: `${(n / topp[0][1]) * 100}%`, background: katFarge(id) }} /></span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <section className="pa-kort">
+            <h3 className="pa-kort-tittel">Økende oppmerksomhet</h3>
+            <p className="dempet liten-tekst">Siste {okning.n} dager mot de {okning.n} dagene før. Bare medier som var med i begge periodene ({okning.med.length} av {aktiveKilder.length}).</p>
+            {okning.med.length === 0 ? <p className="tomt">For kort datagrunnlag ennå. De fleste mediene ble lagt til i november og desember 2026.</p>
+              : okning.rader.length === 0 ? <p className="tomt">Ingen politikkområder med tydelig økning (minst 3 artikler).</p> : (
+              <ul className="pa-okning">
+                {okning.rader.map((r) => (
+                  <li key={r.k}><button type="button" onClick={() => setKat(kat === r.k ? '' : r.k)}><i className="prikk" style={{ background: katFarge(r.k) }} /><span>{katNavn(r.k)}</span>
+                    <b className="pa-okning-tall">+{r.na - r.for}</b><span className="dempet liten-tekst">{r.for} → {r.na}</span></button></li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <section className="pa-kort">
+            <h3 className="pa-kort-tittel">Mest aktive medier</h3>
+            <ul className="pa-toppliste pa-toppliste--medier">
+              {medieTopp.map(([id, n]) => (
+                <li key={id}><span className="pa-toppliste-navn"><i className="prikk" style={{ background: kildeFarge(id, kilder) }} />{navnAv(id)}</span><span className="pa-toppliste-tall">{n}</span>
+                  <span className="pa-toppliste-stolpe"><i style={{ width: `${(n / medieTopp[0][1]) * 100}%`, background: kildeFarge(id, kilder) }} /></span></li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
       <details className="pa-analysepanel">
-        <summary>Medieanalyse</summary>
-        <div className="pa-medieanalyse">
-          <Graf spec={toppSpec} />
+        <summary>Medieanalyse over tid</summary>
+        <div className="pa-medieanalyse pa-medieanalyse--bred">
           <Graf spec={tidSpec} kontroller={
             <Segment etikett="Vis" verdi={tidVis} sett={setTidVis} valg={[{ id: 'samlet', navn: 'Samlet' }, { id: 'grupper', navn: 'Per mediekategori' }, { id: 'valgte', navn: medier.length ? 'Valgte medier' : 'Per medium' }]} />
           } />
-          <section className="pa-kort">
-            <h3 className="pa-kort-tittel">Politikkområder med økende oppmerksomhet</h3>
-            <p className="dempet liten-tekst">Siste {okning.n} dager mot de {okning.n} dagene før{String(okning.n) !== periode ? ' (for kort mediehistorikk til å sammenligne lengre perioder)' : ''}. Bare medier som var med i begge periodene ({okning.med.length} av {aktiveKilder.length}).</p>
-            {okning.med.length === 0 ? <p className="tomt">For kort datagrunnlag: de fleste mediene ble lagt til i november og desember 2026. Velg en kortere periode, eller vent til mediene har vært med i to hele perioder.</p>
-              : okning.rader.length === 0 ? <p className="tomt">Ingen politikkområder med tydelig økning (minst 3 artikler).</p> : (
-              <table className="tabell kompakt">
-                <thead><tr><th>Politikkområde</th><th className="tall">Nå</th><th className="tall">Før</th><th className="tall">Endring</th></tr></thead>
-                <tbody>{okning.rader.map((r) => (
-                  <tr key={r.k}><td><i className="prikk" style={{ background: katFarge(r.k) }} /> {katNavn(r.k)}</td><td className="tall">{r.na}</td><td className="tall">{r.for}</td>
-                    <td className="tall">+{r.na - r.for}{r.for >= 5 ? ` (+${Math.round(((r.na - r.for) / r.for) * 100)} %)` : ''}</td></tr>
-                ))}</tbody>
-              </table>
-            )}
-          </section>
           <details className="pa-dekning">
             <summary>Datadekning per medium</summary>
             <ul>

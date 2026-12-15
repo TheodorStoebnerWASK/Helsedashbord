@@ -6,7 +6,7 @@ import { HeatmapChart } from 'echarts/charts';
 import { GridComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { useData, Seksjon, Segment, PartiMerke } from '../felles';
-import { PARTIER, PARTI_REKKEFOLGE } from '@/lib/parti';
+import { PARTIER, PARTI_REKKEFOLGE, partiLogo } from '@/lib/parti';
 import { FONT, WA, kopierBilde, lastNed, filnavn } from '@/lib/graf';
 import { datoKort, filterNavn } from '@/lib/analyse';
 import type { Votering } from '@/lib/types';
@@ -93,6 +93,9 @@ export function Voteringer() {
   }, [partier.join()]);
   useEffect(() => {
     const navn = partier.map((p) => PARTIER[p]?.kort || p);
+    // Partilogo foran forkortelsen på begge aksene
+    const rik = Object.fromEntries(partier.map((p, i) => { const l = partiLogo(p); return [`l${i}`, l ? { height: 18, width: Math.round(18 * Math.min(l.forhold, 2)), backgroundColor: { image: l.src } } : {}]; }));
+    const etikett = (_: string, i: number) => (partiLogo(partier[i]) ? `{l${i}|} ${navn[i]}` : navn[i]);
     const celler = [];
     for (let i = 0; i < partier.length; i++) for (let j = 0; j < partier.length; j++) {
       if (i === j) continue;
@@ -103,9 +106,9 @@ export function Voteringer() {
     inst.current?.setOption({
       animation: false,
       textStyle: { fontFamily: FONT },
-      grid: { left: 60, right: 10, top: 40, bottom: 10 },
-      xAxis: { type: 'category', data: navn, position: 'top', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: WA.ink, fontSize: 13, fontFamily: FONT } },
-      yAxis: { type: 'category', data: navn, inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: WA.ink, fontSize: 13, fontFamily: FONT } },
+      grid: { left: 84, right: 10, top: 44, bottom: 10 },
+      xAxis: { type: 'category', data: navn, position: 'top', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { interval: 0, color: WA.ink, fontSize: 12, fontFamily: FONT, formatter: etikett, rich: rik } },
+      yAxis: { type: 'category', data: navn, inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: WA.ink, fontSize: 13, fontFamily: FONT, formatter: etikett, rich: rik } },
       tooltip: {
         backgroundColor: '#fff', borderColor: WA.line, textStyle: { color: WA.ink, fontFamily: FONT, fontSize: 12 },
         formatter: (p: { value: [number, number, number] }) => {

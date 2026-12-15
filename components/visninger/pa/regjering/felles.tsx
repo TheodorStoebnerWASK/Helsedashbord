@@ -34,7 +34,7 @@ export function useFil<T>(url: string) {
 }
 export interface ArkivPost { id: string; dep?: number; t: string; b?: string; u: string; d: string; k: string; n?: 1 }
 export const useArkiv = () => useFil<{ antall: number; poster: ArkivPost[] }>('/api/pa/regjeringsarkiv');
-export interface SfEnhet { n: string; t: string; f?: string; o?: string; a?: number; nk?: string; w?: string; k?: string; r?: string; s?: string; d?: string; eier?: string; l?: string }
+export interface SfEnhet { n: string; t: string; f?: string; o?: string; a?: number; nk?: string; w?: string; k?: string; r?: string; s?: string; d?: string; eier?: string; l?: string; lg?: string }
 export interface SfFil { oppdatert: string; kilde: string; enheter: Record<string, SfEnhet> }
 export const useStatsforvaltning = () => useFil<SfFil>('/api/pa/statsforvaltning');
 export interface FdbNode { id: number; n: string; tf?: number; c?: FdbNode[] }
@@ -290,13 +290,14 @@ export function CsvKnapp({ onClick, tekst = 'Last ned (CSV)' }: { onClick: () =>
 }
 
 /** Én publisering i kompakt form, med dubletter og begrunnelse for vesentlige endringer. */
-export function PubRad({ p, andre = [], visGrunn = true, visDep = true }: { p: Pub; andre?: Pub[]; visGrunn?: boolean; visDep?: boolean }) {
-  const { katNavn } = useData();
+export function PubRad({ p, andre = [], visGrunn = true, visDep = true, medBilde = false }: { p: Pub; andre?: Pub[]; visGrunn?: boolean; visDep?: boolean; medBilde?: boolean }) {
+  const { katNavn, data } = useData();
   const [apen, setApen] = useState(false);
   const v = visGrunn ? vesentlig(p) : null;
   const dep = depAvRss(p.dep);
   return (
-    <li className={`element reg-pub${v ? ' vesentlig' : ''}`}>
+    <li className={`element reg-pub${v ? ' vesentlig' : ''}${medBilde ? ' reg-pub--bilde' : ''}`}>
+      {medBilde && <PubBilde dep={dep} personer={data.hod?.personer || []} />}
       <div className="element-meta">
         <span className="type type-regjering">{pubType(p)}{p.omtaler ? ` om ${p.omtaler === 'Strategi/plan' ? 'strategi' : p.omtaler.toLowerCase()}` : ''}</span>
         <time>{datoKort(p.dato)}</time>
@@ -317,12 +318,24 @@ export function PubRad({ p, andre = [], visGrunn = true, visDep = true }: { p: P
   );
 }
 
-export function PubListe({ grupper: g, side = 25, tom = 'Ingen treff.', visGrunn = true, visDep = true }: { grupper: Gruppe[]; side?: number; tom?: string; visGrunn?: boolean; visDep?: boolean }) {
+/**
+ * Bilde ved en publisering: portrettet av statsråden i departementet som publiserte (regjeringen.no sine egne
+ * illustrasjonsbilder kan ikke hentes automatisk). Ellers regjeringens logo.
+ */
+function PubBilde({ dep, personer }: { dep?: Dep; personer: { navn: string; bilde?: string; statsraad?: boolean; rolle: string; departement?: string }[] }) {
+  const sr = dep && personer.find((x) => (dep.kort === 'SMK' ? /^statsminister$/i.test(x.rolle) : x.statsraad && (x.departement || '').startsWith(dep.rent)) && x.bilde);
+  // eslint-disable-next-line @next/next/no-img-element
+  return sr ? <img className="reg-pub-bilde" src={`/ledelse/${sr.bilde}`} alt="" title={`${sr.navn}, ${dep!.rent}`} width={56} height={70} loading="lazy" />
+    // eslint-disable-next-line @next/next/no-img-element
+    : <img className="reg-pub-bilde reg-pub-bilde--logo" src="/ledelse/regjeringen-logo.png" alt="" width={56} height={70} loading="lazy" />;
+}
+
+export function PubListe({ grupper: g, side = 25, tom = 'Ingen treff.', visGrunn = true, visDep = true, medBilde = false }: { grupper: Gruppe[]; side?: number; tom?: string; visGrunn?: boolean; visDep?: boolean; medBilde?: boolean }) {
   const [antall, setAntall] = useState(side);
   if (!g.length) return <p className="tomt">{tom}</p>;
   return (
     <>
-      <ul className="elementer">{g.slice(0, antall).map((x) => <PubRad key={x.hoved.id} p={x.hoved} andre={x.andre} visGrunn={visGrunn} visDep={visDep} />)}</ul>
+      <ul className="elementer">{g.slice(0, antall).map((x) => <PubRad key={x.hoved.id} p={x.hoved} andre={x.andre} visGrunn={visGrunn} visDep={visDep} medBilde={medBilde} />)}</ul>
       {antall < g.length && <button className="knapp knapp-lys vis-flere" onClick={() => setAntall(antall + side * 2)}>Vis flere ({g.length - antall} igjen)</button>}
     </>
   );

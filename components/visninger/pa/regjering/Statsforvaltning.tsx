@@ -37,7 +37,7 @@ const COFOG: Record<string, RegExp> = {
   familie: /kultur|fritid|religion|sosial/i, kommunal: /alminnelig offentlig|bolig/i, energi: /miljø|energi|brensel/i, samferdsel: /transport|samferdsel/i, justis: /orden|sikkerhet|rettsvesen/i, utenriks: /forsvar|utenriks/i,
 };
 
-export interface Node { id: string; n: string; orgnr?: string; tf?: number; type?: string; a?: number; c: Node[] }
+export interface Node { id: string; n: string; orgnr?: string; tf?: number; type?: string; a?: number; lg?: string; c: Node[] }
 export interface Virk { orgnr: string; e: SfEnhet; fdbId?: string; tf?: number; tfNavn?: string; cofog?: string; type: string; dep?: string }
 export function useVirksomheter() {
   const { d: sf, feil: f1 } = useStatsforvaltning();
@@ -53,6 +53,12 @@ export function useVirksomheter() {
     });
   }, [sf, fdb]);
   return { liste, sf, fdb, laster: !sf && !f1, feil: f1 || f2 };
+}
+/** Logo fra virksomhetens nettsted, ellers forbokstaver. */
+export function VirkLogo({ e, str = 22 }: { e: SfEnhet; str?: number }) {
+  const kort = (/\(([A-ZÆØÅ]{2,6})\)/.exec(e.n)?.[1] || e.n.split(/\s+/).filter((w) => /^[A-ZÆØÅ]/.test(w)).map((w) => w[0]).join('')).slice(0, 3);
+  // eslint-disable-next-line @next/next/no-img-element
+  return e.lg ? <img className="virk-logo" src={e.lg} alt="" width={str} height={str} loading="lazy" /> : <span className="virk-logo virk-logo--tekst" style={{ width: str, height: str, fontSize: Math.round(str * 0.36) }}>{kort}</span>;
 }
 export const virkTypeNavn = (v: Virk) => v.tfNavn || TYPE_NAVN[v.type] || v.type;
 
@@ -72,7 +78,7 @@ export function byggTre(depOrgnr: string, sf: SfFil | null, fdb: FdbFil | null, 
       const forste = !!orgnr && !telt.has(orgnr);
       if (orgnr) telt.add(orgnr);
       const barn = (x.c || []).flatMap(conv);
-      const node: Node = { id: String(x.id), n: x.n.trim(), orgnr, tf: x.tf, a: orgnr && forste ? sf?.enheter[orgnr]?.a : undefined, type: orgnr ? sf?.enheter[orgnr]?.t : undefined, c: barn };
+      const node: Node = { id: String(x.id), n: x.n.trim(), orgnr, tf: x.tf, a: orgnr && forste ? sf?.enheter[orgnr]?.a : undefined, type: orgnr ? sf?.enheter[orgnr]?.t : undefined, lg: orgnr ? sf?.enheter[orgnr]?.lg : undefined, c: barn };
       if (x === tre) return [node];
       if (intern && !medEmbetsverk) return barn;
       if (!intern && medEmbetsverk) return [];
@@ -86,7 +92,7 @@ export function byggTre(depOrgnr: string, sf: SfFil | null, fdb: FdbFil | null, 
     const o = e.o && sf.enheter[e.o]?.d === depOrgnr ? e.o : depOrgnr;
     barnAv.set(o, [...(barnAv.get(o) || []), nr]);
   }
-  const lag = (nr: string, dybde: number): Node => ({ id: nr, n: sf.enheter[nr]?.n || nr, orgnr: nr, type: sf.enheter[nr]?.t, a: sf.enheter[nr]?.a, c: dybde > 3 ? [] : (barnAv.get(nr) || []).map((b) => lag(b, dybde + 1)).sort((x, y) => (y.a || 0) - (x.a || 0)) });
+  const lag = (nr: string, dybde: number): Node => ({ id: nr, n: sf.enheter[nr]?.n || nr, orgnr: nr, type: sf.enheter[nr]?.t, a: sf.enheter[nr]?.a, lg: sf.enheter[nr]?.lg, c: dybde > 3 ? [] : (barnAv.get(nr) || []).map((b) => lag(b, dybde + 1)).sort((x, y) => (y.a || 0) - (x.a || 0)) });
   return { rot: lag(depOrgnr, 0), kilde: 'brreg' };
 }
 const tellNoder = (n: Node): number => 1 + n.c.reduce((s, c) => s + tellNoder(c), 0);
@@ -169,6 +175,8 @@ function OrgDiagram({ rot }: { rot: Node }) {
     return (
       <div className={`orgd-boks niva-${Math.min(niva, 2)}`} style={{ borderLeftColor: f }}>
         <div className="orgd-boks-hode">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {n.lg && <img className="virk-logo orgd-logo" src={n.lg} alt="" width={22} height={22} loading="lazy" />}
           {n.orgnr ? <a href={`#regjering/rforvaltning/${n.orgnr}`}>{n.n}</a> : <span>{n.n}</span>}
           <span className="dempet liten-tekst">{[navn, n.a && `${n.a.toLocaleString('nb-NO')} ansatte`].filter(Boolean).join(' · ')}</span>
         </div>
@@ -252,7 +260,7 @@ function Alle({ liste }: { liste: Virk[] }) {
           <thead><tr><th>Virksomhet</th><th>Type</th><th>Departement</th><th>Leder</th><th className="tall">Utgifter</th><th className="tall">Ansatte</th></tr></thead>
           <tbody>{vis.slice(0, antall).map((v) => { const b = budsjett(v.orgnr); const dp = depAvOrgnr(v.dep); return (
             <tr key={v.orgnr} className="klikkbar" onClick={() => { location.hash = `regjering/rforvaltning/${v.orgnr}`; }}>
-              <td><a href={`#regjering/rforvaltning/${v.orgnr}`}>{v.e.n}</a></td><td className="dempet">{virkTypeNavn(v)}</td>
+              <td><span className="virk-navn"><VirkLogo e={v.e} /><a href={`#regjering/rforvaltning/${v.orgnr}`}>{v.e.n}</a></span></td><td className="dempet">{virkTypeNavn(v)}</td>
               <td>{dp ? dp.kort : <span className="dempet">{v.e.s === '6100' ? 'ikke knyttet' : 'utenfor'}</span>}</td>
               <td>{v.e.l || ''}</td>
               <td className="tall nowrap">{b ? `${(b.v / 1e6).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} mrd.` : ''}</td>
@@ -348,6 +356,7 @@ function VirksomhetProfil({ orgnr, lukk, liste, sf, fdb }: { orgnr: string; lukk
     <>
       <div className="lokale-filtre"><button className="knapp knapp--naken" onClick={lukk}>← Statsforvaltningen</button></div>
       <div className="dep-hode">
+        <VirkLogo e={v.e} str={56} />
         <div>
           <span className="eyebrow">{virkTypeNavn(v)}</span>
           <h2 className="pa-tittel">{v.e.n}</h2>

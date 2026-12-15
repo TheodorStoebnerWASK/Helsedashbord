@@ -7,6 +7,7 @@ import { Innspill } from '../../Innspill';
 import { datoTid } from '@/lib/analyse';
 import type { Element } from '@/lib/types';
 import { useInnspillPa, dagerTil } from './felles';
+import { FristLinje } from '../FristLinje';
 import { FolgKnapp } from '../overvaking/felles';
 import { useHusk } from '../../../husk';
 
@@ -57,8 +58,9 @@ function HoringRad({ h, dato, etikett }: { h: Element; dato: string; etikett: st
   const d = dagerTil(dato);
   return (
     <li>
-      <time className={d >= 0 && d <= 7 ? 'haster' : ''}>{etikett} {datoTid(dato)}{d >= 0 ? ` (om ${d} d)` : ''}</time>
+      <span className="hr-topp"><time className={d >= 0 && d <= 7 ? 'haster' : ''}>{etikett} {datoTid(dato)}</time>{d >= 0 && <FristLinje til={dato} etikett={etikett} />}</span>
       <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a>
+      
       <span className="dempet liten-tekst">
         {data.komiteNavn[h.komite || '']}{h.skriftlig ? ' · skriftlig høring' : ''}{h.tider?.find((t) => t.sted && t.sted !== 'skriftlig')?.sted ? ` · ${h.tider.find((t) => t.sted && t.sted !== 'skriftlig')!.sted}` : ''}
         {h.saker?.length ? <> · <a href={`#stortinget/saker/sak-${h.saker[0]}`}>saken</a></> : null}
