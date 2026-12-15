@@ -675,6 +675,11 @@
       "navn": "Nscale Norway DC DA",
       "grunn": "Datasenterprosjekt (Nscale); datasenterforskriften og krafttilgang",
       "sektor": "datasenter"
+    },
+    {
+      "orgnr": "918399046",
+      "navn": "Blostrupmoen Norge AS",
+      "grunn": "Grossist av medisinske varer; falt ut av søket per næringskode 15.12.2026 og er lagt tilbake"
     }
   ]
 }

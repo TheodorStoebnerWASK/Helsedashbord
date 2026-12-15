@@ -136,16 +136,26 @@ try { for (const l of (await readFile(ROT + 'data/pa/radar/dokumenter.json', 'ut
 const tilleggSektor = new Map(tilleggListe.filter((x) => x.sektor).map((x) => [String(x.orgnr), x.sektor]));
 for (const o of tillegg) andre.set(o, [...(andre.get(o) || []), 'Lagt til i markedsregisteret']);
 for (const [o, l] of srPer) andre.set(o, [...new Set([...(andre.get(o) || []), ...l.map((x) => x.register)])]);
-const mangler = [...new Set([...andre.keys(), ...nevnt])].filter((o) => !kandidater.has(o));
-await parallell(mangler, 6, async (o) => { const e = await json(`${BRREG}/enhetsregisteret/api/enheter/${o}`).catch(() => null); if (e) legg(e, andre.has(o) ? 'register' : 'radar'); });
+// Virksomheter som allerede er i registeret, hentes enkeltvis når søket per næringskode ikke fant dem (søket gir
+// høyst 10 000 treff per kode, og rekkefølgen ved like mange ansatte varierer). De beholdes hvis de fortsatt er aktive
+// og oppfyller størrelsesgrensen.
+const gammel = await lesJson(FIL, { selskaper: [] });
+const tidligere = new Set((gammel.selskaper || []).map((s) => s.orgnr));
+const mangler = [...new Set([...andre.keys(), ...nevnt, ...tidligere])].filter((o) => !kandidater.has(o));
+await parallell(mangler, 6, async (o) => {
+  const e = await json(`${BRREG}/enhetsregisteret/api/enheter/${o}`).catch(() => null);
+  if (!e) return;
+  if (andre.has(o) || nevnt.has(o)) { legg(e, andre.has(o) ? 'register' : 'radar'); return; }
+  const u = treffUnder(e.naeringskode1?.kode, e.institusjonellSektorkode?.kode);
+  const grense = u.length ? Math.min(...u.map((id) => under.find((x) => x.id === id).minAnsatte ?? 0)) : Infinity;
+  if ((e.antallAnsatte ?? 0) >= grense) legg(e, 'tidligere');
+});
 for (const [o, x] of kandidater) { if (andre.has(o)) x.kilder.add('register'); if (nevnt.has(o)) x.kilder.add('radar'); }
 logg(`Kandidater: ${kandidater.size} (${mangler.length} hentet fra andre registre og radaren)`);
 
 // ── 2. Avgrensning: alltid med fra registre/radar og organisasjoner; ellers de største per undersektor ──
 // Virksomheter som allerede er i registeret og fortsatt oppfyller kravene, beholder plassen. Nye virksomheter får bare
 // ledige plasser, slik at kuraterte og eksisterende virksomheter aldri fortrenges når registeret utvides.
-const gammel = await lesJson(FIL, { selskaper: [] });
-const tidligere = new Set((gammel.selskaper || []).map((s) => s.orgnr));
 const alltid = [...kandidater.values()].filter((x) => x.kilder.has('register') || x.kilder.has('radar') || x.kilder.has('bank') || tidligere.has(x.e.organisasjonsnummer));
 const rest = [...kandidater.values()].filter((x) => !alltid.includes(x));
 const plass = Math.max(0, MAKS - alltid.length);
