@@ -4698,6 +4698,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197111": {
+  "dep": 750,
+  "tittel": "Høring - Forslag om endringer i havenergilova - kraftforsyningssikkerhet- og beredskap",
+  "beskrivelse": "Energidepartementet sender med dette på høring forslag til endringer i lov 4. juni 2010 nr. 21 om fornybar energiproduksjon til havs (havenergilova).",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-om-endringer-i-havenergilova-kraftforsyningssikkerhet-og-beredskap/id3197111/",
+  "dato": "2026-12-15T09:07:05.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
  "3197178": {
   "dep": 463,
   "tittel": "Vi må forsterke IT-sikkerhetssystemene våre – lanserer veikart for overgang til kvantesikker kryptografi",
