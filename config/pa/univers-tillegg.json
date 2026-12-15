@@ -669,6 +669,12 @@
       "navn": "Aspelin Reitan Eiendom AS",
       "grunn": "Eiendomsselskap etter omorganiseringen av Aspelin Ramm; plan- og bygningsloven",
       "sektor": "bygg"
+    },
+    {
+      "orgnr": "935927382",
+      "navn": "Nscale Norway DC DA",
+      "grunn": "Datasenterprosjekt (Nscale); datasenterforskriften og krafttilgang",
+      "sektor": "datasenter"
     }
   ]
 }
