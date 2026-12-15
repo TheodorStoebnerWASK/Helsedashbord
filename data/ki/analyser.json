@@ -826,14 +826,19 @@
    "sak": "gjeldsinformasjon",
    "plattform": "pa",
    "signaler": [
-    "fc89f12a93d5",
-    "c5f867f91c9b",
-    "6000dea55fa2",
-    "6fba0e539d61",
-    "bdbc692e693b",
-    "316687bf9d86"
+    "f053aa463ebd",
+    "015dfd28f72b",
+    "8fdc4feb4357",
+    "8ff6d14a820e",
+    "c24eb99125ce",
+    "df9551e5bfd4"
    ],
    "dokumenter": [
+    {
+     "id": "horing-3195787",
+     "versjon": "ei-2026-51",
+     "hash": "f0ecb6e47d144117"
+    },
     {
      "id": "einnsyn-jp_01m9t3e9x7e15sx0qen0hv70fj",
      "versjon": "1",
@@ -860,14 +865,9 @@
      "hash": "2def5042c685a90c"
     },
     {
-     "id": "horing-3195787",
-     "versjon": "meta",
-     "hash": "67d293e5d92a4cc1"
-    },
-    {
      "id": "einnsyn-jp_01m9d90z44e6j9vmvwrxnk4pqf",
-     "versjon": "16",
-     "hash": "cea70e5d1f67e16b"
+     "versjon": "19",
+     "hash": "e067eb57f217108c"
     },
     {
      "id": "einnsyn-jp_01m9dqq0qbe2f9yn8jh73exx32",
@@ -889,24 +889,38 @@
      "versjon": "5"
     }
    ],
-   "grunnlag": "ingress",
-   "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
+   "grunnlag": "fulltekst",
+   "modell": "claude-opus-5-5",
+   "dato": "2026-12-15",
+   "dyp": true,
    "ingenFunn": false,
-   "overskrift": "Nytt høringsforslag om utvidet gjeldsinformasjon og bruk av gjeldsopplysninger",
-   "hvaSkjer": "Barne- og familiedepartementet har 4. desember 2026 sendt forslag til endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften på høring, etter departementsforeleggelse i november. Digitaliseringsdirektoratet har sendt høringsbrev om endringer i bruken av gjeldsopplysninger.",
-   "konsekvenser": "Låneformidlere med lisens for låneformidling og refinansieringsmodeller bygget på gjeldsdata har sannsynligvis avhengighet av ordningen. Endringer i hvilke gjeldstyper som registreres og hvordan opplysningene kan brukes, kan påvirke tilgang til data og dermed konkurransevilkår. Utdragene er kun tittel og ingress, så omfanget er ikke bekreftet.",
-   "behov": "Analysere om forslaget endrer tilgang til gjeldsopplysninger for låneformidlere og utarbeide høringsinnspill før fristen.",
-   "hvorforNaa": "Høringen er nylig åpnet 4. desember 2026, og innspill kan fortsatt påvirke utformingen før forslaget er endelig.",
-   "tidspunkt": "ikke oppgitt (høringsfrist er ikke angitt i kilden)",
+   "overskrift": "Forslag om forbud mot bruk av gjeldsopplysninger til målrettet lånemarkedsføring",
+   "hvaSkjer": "Barne- og familiedepartementet sendte 4. desember 2026 på høring et forslag om ny § 12 a i gjeldsinformasjonsloven. Den forbyr bruk av gjeldsopplysninger til markedsføring, inkludert segmentering og målrettede tilbud om kreditt, også når opplysningene er hentet via den registrertes eget innsyn. Departementet drøfter i tillegg regler mot profilering og monito",
+   "konsekvenser": "Forslaget rammer forretningsmodellen til låneformidlere og apper for refinansiering og gjeldsoversikt. Disse bruker samtykkebasert innhenting av gjeldsdata til å segmentere kunder, varsle om refinansiering og presentere lånetilbud. Når forbudet også gjelder opplysninger fra den registrerte, lukkes innsynsløsningen som kanal for kommersiell bruk. Det kan svekke kundeanskaffelse og konverteringsrater. En eventuell begrensning av monitorering kan ramme løpende gjeldsvarsler som produkt. Interessene",
+   "behov": "Utvikle en felles posisjon og dokumentasjon for formidlere og fintech-aktører om forbrukernytte og konkurranse, og kanalisere den inn i høringssvar og møter med BFD om avgrensning og unntak i § 12 a.",
+   "hvorforNaa": "Høringen ble nettopp åpnet. Utformingen av forbudet, definisjonen av markedsføring og unntakene i forskriftshjemmelen er fortsatt åpne, og Konkurransetilsynets innvendinger gir et faglig grunnlag å bygge på.",
+   "tidspunkt": "Høringsfrist ikke oppgitt i utdragene. Må kontrolleres i høringsbrevet.",
    "tjenester": [
-    "Analyse av politiske og regulatoriske rammevilkår",
     "Høringsinnspill",
+    "Alliansebygging og bransjesamarbeid",
     "Myndighetskontakt"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
-   "foreslatteSelskaper": [],
+   "foreslatteSelskaper": [
+    {
+     "navn": "Gjeldsregisteret AS",
+     "hvorfor": "Er gjeldsinformasjonsforetak og leverer opplysningene. Forbudet og eventuelle monitoreringsregler påvirker bruken av foretakets innsynsløsning."
+    },
+    {
+     "navn": "Norsk Gjeldsinformasjon AS",
+     "hvorfor": "Er gjeldsinformasjonsforetak og berøres av nye regler for bruk av opplysningene som utleveres."
+    },
+    {
+     "navn": "Kredittbanken ASA",
+     "hvorfor": "Sendte høringssvar i den forrige gjeldsinformasjonshøringen i 2025. Som mindre kredittyter berøres banken av Konkurransetilsynets poeng om informasjonstilgang."
+    }
+   ],
    "salgsmulighet": true,
    "status": "høring",
    "aktor": "departement eller direktorat",
@@ -914,102 +928,105 @@
     {
      "orgnr": "997523814",
      "navn": "Lendo AS",
-     "hvorfor": "Lendo har låneformidling og betalingstjenester med kontoinformasjon, og er avhengig av gjeldsdata.",
-     "art": "mulighet",
+     "hvorfor": "Lendo er låneformidler og betalingsforetak med kontoinformasjonstjenester. Målrettede lånetilbud basert på gjeldsdata er kjernen i modellen.",
+     "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "998543320",
      "navn": "Axo Finans AS",
-     "hvorfor": "Axo Finans har låneformidling og aksessorisk forsikringsagentvirksomhet, og er avhengig av gjeldsdata.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "921670605",
-     "navn": "Zen Finans AS",
-     "hvorfor": "Zen Finans er agent for bank i formidling av lån, og er avhengig av gjeldsdata.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "921320639",
-     "navn": "Uno Finans AS",
-     "hvorfor": "Uno Finans har låneformidling som kjerneaktivitet, og er avhengig av gjeldsdata.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
+     "hvorfor": "Axo Finans er låneformidler med refinansiering som hovedprodukt. Selskapet sendte høringssvar i den forrige gjeldsinformasjonshøringen i 2025.",
+     "art": "risiko",
+     "kobling": "dokumentert"
     },
     {
      "orgnr": "917454000",
      "navn": "Sambla Group AS",
-     "hvorfor": "Sambla Group gir økonomisk rådgivning og formidler finansielle tjenester med låneformidlingslisens.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "987214597",
-     "navn": "Eiendomsfinans Drift AS",
-     "hvorfor": "Eiendomsfinans Drift formidler lån mellom låntakere og utlånsaktører.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "994887203",
-     "navn": "Consort AS",
-     "hvorfor": "Consort har låneformidling og forsikringsformidling, med kundesenter som kan være avhengig av gjeldsdata.",
-     "art": "mulighet",
+     "hvorfor": "Sambla er låneformidler med markedsaktiviteter for kreditt i formålet. Segmentering og målrettede tilbud omfattes direkte av forslaget.",
+     "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "921695322",
      "navn": "Horde AS",
-     "hvorfor": "Horde har låneformidling og betalingstjenester, og kan være avhengig av gjeldsdata.",
-     "art": "mulighet",
+     "hvorfor": "Horde utvikler programvare og har lisens som betalingsforetak og låneformidler. Modellen tilsier gjeldsoversikt og refinansieringsvarsler, som rammes av forbudet og av eventuelle monitoreringsregler.",
+     "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
-     "orgnr": "920423205",
-     "navn": "Okida Finans AS",
-     "hvorfor": "Okida Finans utvikler finansieringsløsninger med låneformidlingslisens.",
-     "art": "mulighet",
+     "orgnr": "921670605",
+     "navn": "Zen Finans AS",
+     "hvorfor": "Zen Finans er låneformidler som formidler kunder til banker. Bruk av gjeldsdata til tilbud om refinansiering rammes.",
+     "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
-     "orgnr": "921534191",
-     "navn": "Hayon AS",
-     "hvorfor": "Hayon har låneformidling og driver forbrukerstøtte innen økonomi.",
-     "art": "mulighet",
+     "orgnr": "921320639",
+     "navn": "Uno Finans AS",
+     "hvorfor": "Uno Finans er låneformidler. Målretting basert på gjeldsopplysninger omfattes av forbudet.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "987214597",
+     "navn": "Eiendomsfinans Drift AS",
+     "hvorfor": "Eiendomsfinans er låneformidler. Selskapet er mindre og trolig mer avhengig av effektiv kundeanskaffelse basert på gjeldsdata.",
+     "art": "risiko",
      "kobling": "sannsynlig"
     }
    ],
-   "avviste": [],
+   "avviste": [
+    "831247592",
+    "918713867",
+    "919932465"
+   ],
    "berorteTyper": [
     "låneformidlere",
-    "refinansieringsaktører",
-    "gjeldsrådgivning"
+    "refinansierings- og gjeldsoversiktsapper",
+    "kontoinformasjonstjenester",
+    "mindre kredittytere",
+    "gjeldsinformasjonsforetak"
    ],
-   "prioritet": "middels",
-   "prioritetGrunn": "Konkret høring med mulig betydning for flere låneformidlere, men innholdet er ikke lest i originaldokumentet.",
-   "betydning": "middels",
-   "hast": "middels",
-   "sikkerhet": "lav",
+   "prioritet": "høy",
+   "prioritetGrunn": "Et konkret lovforslag på høring rammer kjernen i forretningsmodellen til identifiserbare låneformidlere. Utformingen av unntakene står fortsatt åpen.",
+   "betydning": "høy",
+   "hast": "høy",
+   "sikkerhet": "høy",
    "kilde": {
-    "utdrag": "316687bf9d86",
-    "sitat": "Høring - forslag til endringer i gjeldsinformasjonsloven og gjeldsinformasjonsforskriften",
+    "utdrag": "8fdc4feb4357",
+    "sitat": "forbudet omfatter blant annet segmentering og selektering av personer for å målrette anbefalinger, varsler eller tilbud om lån eller andre kredittprodukter",
     "dok": "horing-3195787",
-    "kapittel": "Tittel og ingress (RSS)",
-    "avsnitt": 1
+    "side": 45,
+    "kapittel": "6 Retten til dataportabilitet | Datatilsynet",
+    "avsnitt": 96
    },
    "usikkerhet": {
-    "fakta": "Høringen er registrert 4. desember 2026. Kilden gir kun tittel og ingress, og frist og konkrete endringer er ikke oppgitt.",
-    "mulig": "Endringer i gjeldsregistrering og bruk av gjeldsopplysninger kan påvirke låneformidleres tilgang til data.",
-    "vurdering": "Kontroller i originaldokumentet hvilke gjeldstyper som foreslås, hvem som får tilgang, høringsfrist og ikrafttredelse før pitch. Bare tittel og ingress er lest."
+    "fakta": "BFDs høringsnotat av 4. desember 2026 foreslår ny § 12 a med forbud mot bruk av gjeldsopplysninger til markedsføring, også når opplysningene kommer fra den registrerte. Forslaget gir en forskriftshjemmel for nærmere regler og unntak. Konkurransetilsynet har vært kritisk. Regler mot profilering og monitorering er bare drøftet som et spørsmål.",
+    "mulig": "Forbudet kan svekke kundeanskaffelse og refinansieringsvarsler. Monitoreringsregler kan ramme gjeldsoversiktsprodukter. Unntak i forskrift kan dempe virkningen.",
+    "vurdering": "Endringen er reell og ny, og høy prioritet er riktig. Høringsfristen er ikke oppgitt og må kontrolleres. Det må også avklares hvilket standpunkt departementet tar i pkt. 6.6.3 om profilering og monitorering. Graden av avhengighet per selskap er ikke dokumentert."
    },
    "historisk": false,
-   "varsle": false,
-   "endringer": [],
+   "varsle": true,
+   "endringer": [
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Ny § 12 a forbyr bruk av gjeldsopplysninger til markedsføring, inkludert segmentering og målrettede varsler og tilbud om kreditt."
+    },
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Forbudet gjelder også opplysninger som er utlevert fra den registrerte via innsynsløsningen."
+    },
+    {
+     "type": "unntak og avgrensning",
+     "tekst": "En forskriftshjemmel skal fastsette hva som regnes som markedsføring, og kan åpne for unntak."
+    },
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Departementet drøfter regler som begrenser profilering og monitorering av gjeldsutvikling for å fremme kreditt."
+    }
+   ],
    "nokkeltall": [],
-   "kostnad": 0.00204
+   "kostnad": 0.146137
   },
   "pa:konsesjonskraft-pris": {
    "sak": "konsesjonskraft-pris",
@@ -2288,8 +2305,8 @@
    "dokumenter": [
     {
      "id": "horing-3180079",
-     "versjon": "meta",
-     "hash": "620f687687b4f0ba"
+     "versjon": "ei-2026-51",
+     "hash": "1392e455ea807ccf"
     },
     {
      "id": "stortinget-inns-202627-002s",
@@ -2338,17 +2355,17 @@
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
+   "dato": "2026-12-15",
    "ingenFunn": false,
-   "overskrift": "Forslag om endringer i CO2-kompensasjonsordningen for fiskeflåten fra 2027",
-   "hvaSkjer": "Nærings- og fiskeridepartementet har sendt forslag om endringer i forskriften om midlertidig tilskudd som kompensasjon for CO2-avgift på drivstoff for fiske og fangst på høring. Stortingsflertallet har ikke vedtatt avvikling av CO2-avgiften, men et mindretall i finanskomiteen og næringskomiteen foreslår å fjerne avgiften.",
-   "konsekvenser": "Endringene gjelder kompensasjon for drivstoffavgift og får virkning fra 1. januar 2027, men ordningens ramme avhenger av budsjettvedtaket. Rederier og fiskefartøy med høy drivstoffbruk er direkte berørt, og utfallet kan påvirke lønnsomheten i flåten. Mindretallsforslagene om å fjerne avgiften er ikke vedtatt.",
-   "behov": "Analyse av hvordan endringene i kompensasjonen slår ut for ulike fartøygrupper, og høringsinnspill med konkrete beregninger før frist.",
-   "hvorforNaa": "Høringen er under behandling og forslagene til 2027 er ikke låst. Innspill om fordelingen av kompensasjonen kan fortsatt påvirke utformingen.",
-   "tidspunkt": "ikke oppgitt",
+   "overskrift": "Høring om endringer i CO2-kompensasjonsordningen for fiskeflåten fra 2027",
+   "hvaSkjer": "Nærings- og fiskeridepartementet sendte forslag til endringer i forskrift om midlertidig tilskudd som kompensasjon for CO2-avgift på drivstoff for fiske og fangst på høring 21. oktober 2026. Ordningens ramme for 2027 avhenger av Stortingets budsjettvedtak.",
+   "konsekvenser": "Ordningen dekker deler av drivstoffkostnaden for fiskefartøy, og endringene påvirker fartøyenes kostnader og etterspørsel etter drivstoff og bunkring. Stortingsmerknadene er delt: Frp og Senterpartiet vil fjerne CO2-avgiften for fiskeflåten, mens flertallet i finanskomiteen ber regjeringen vurdere CO2-avgiften på nytt senest i 2030. Innholdet i de konkrete endringene er ikke oppgitt i utdragene.",
+   "behov": "Politisk monitorering og analyse av rammevilkårene før budsjettvedtaket, slik at kundene kan forberede seg på endringene fra 2027.",
+   "hvorforNaa": "Høringsuttalelsene kom inn frem til 3. desember 2026, og endringene er tenkt å gjelde fra 1. januar 2027, så budsjettbehandlingen er nå avgjørende.",
+   "tidspunkt": "Ikrafttredelse 1. januar 2027 er planlagt. Høringsfrist er ikke oppgitt.",
    "tjenester": [
-    "Høringsinnspill",
-    "Analyse av politiske og regulatoriske rammevilkår"
+    "Analyse av politiske og regulatoriske rammevilkår",
+    "Løpende politisk monitorering"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
@@ -2364,31 +2381,31 @@
    ],
    "berorteTyper": [
     "fiskefartøy",
-    "rederier",
-    "fiske og fangst"
+    "fiskeflåten",
+    "drivstoffleverandører og bunkring"
    ],
    "prioritet": "middels",
-   "prioritetGrunn": "Kandidatlisten består av Sjømatrådet, Norges Naturvernforbund og Norsk Sjømannsforbund, som ikke er kommersielle kunder med dokumentert kobling til ordningen. Relevansen for næringen er reell, men identifiserbare kommersielle berørte mangle",
+   "prioritetGrunn": "Konkret forslag med budsjettkobling, men ingen kandidater i listen har dokumentert eller sannsynlig kommersiell kobling til ordningen.",
    "betydning": "middels",
    "hast": "middels",
-   "sikkerhet": "middels",
+   "sikkerhet": "lav",
    "kilde": {
     "utdrag": "47602f1da1eb",
     "sitat": "Høring om forslag om endringer i CO2-kompensasjonsordningen for fiskeflåten",
     "dok": "horing-3180079",
-    "kapittel": "Tittel og ingress (RSS)",
+    "kapittel": "Tittel og ingress",
     "avsnitt": 1
    },
    "usikkerhet": {
-    "fakta": "Høringsnotatet er fra 21. oktober 2026 og gjelder endringer i forskrift om midlertidig tilskudd for CO2-avgift på drivstoff for fiske og fangst. Høringsfrist er ikke oppgitt i kildene. Konkrete endringer i satser og vilkår er ikke hentet ut.",
-    "mulig": "Endret kompensasjonsnivå eller fordeling mellom fartøygrupper kan påvirke driftsøkonomien i flåten og leverandørkjeden.",
-    "vurdering": "Originaldokumentet må kontrolleres for satser, beløpsgrenser og fordelingsregler før vurdering av kommersiell betydning. Mindretallsforslagene i Innst. 2 S og Innst. 8 S er ikke vedtatt. Stortingets oppmodningsvedtak fra 6. oktober om avvikling av avgiften må følges opp i regjeringens forslag."
+    "fakta": "Forslag om endringer i forskrift om midlertidig tilskudd for CO2-avgift til fiske og fangst. Ikrafttredelse 1. januar 2027. Kandidatene i listen er organisasjoner (Sjømatråd, Naturvernforbund, Sjømannsforbund), ikke virksomheter med dokumentert kobling til ordningen.",
+    "mulig": "Endret kompensasjonsnivå for fiskefartøy kan påvirke drivstofforbruk, lønnsomhet og bunkringsvolum langs kysten.",
+    "vurdering": "Grunnlaget er tittel og utdrag. Satser, vilkår og beløp må kontrolleres i høringsnotatet før videre rådgivning. Salgsmulighet vurderes ikke før identifiserte virksomheter med dokumentert kobling er funnet."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [],
    "nokkeltall": [],
-   "kostnad": 0.001358
+   "kostnad": 0.001736
   },
   "pa:horing-3191224": {
    "sak": "horing-3191224",
@@ -2399,8 +2416,8 @@
    "dokumenter": [
     {
      "id": "horing-3191224",
-     "versjon": "meta",
-     "hash": "bc940d99c728d10a"
+     "versjon": "ei-2026-51",
+     "hash": "1410abf320152566"
     },
     {
      "id": "einnsyn:horing-3191224",
@@ -2409,16 +2426,18 @@
    ],
    "grunnlag": "ingress",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
-   "ingenFunn": true,
-   "ingenFunnGrunn": "Kun tittel og ingress er lest. Høringen gjelder utdanningsinstitusjonenes bruk av kunstig intelligens og gir ingen konkret endring i rammevilkårene for næringslivet som kan forklares ut fra kilden. Kandidatene er offentlige og faglige organ",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
    "overskrift": "NOU om kunstig intelligens i høyere utdanning sendt på høring",
-   "hvaSkjer": "Kunnskapsdepartementet sendte NOU 2026:14 på høring 10. november 2026. Høringssvar er mottatt frem til 7. desember, og Legeforeningen har bedt om utsatt frist.",
-   "konsekvenser": "Ikke oppgitt. Kilden viser ikke konkrete tiltak som rammer leverandører, data eller markedsadgang.",
-   "behov": "Ingen konkret bistand foreslås før originaldokumentet er lest og eventuelle forslag til tiltak for leverandører er identifisert.",
-   "hvorforNaa": "Høringen er i sluttfasen og innspillsfristen er ikke oppgitt i kilden.",
-   "tidspunkt": "ikke oppgitt",
-   "tjenester": [],
+   "hvaSkjer": "Kunnskapsdepartementet sendte NOU 2026: 14 om kunstig intelligens i høyere utdanning på høring 10. november 2026. Innholdet i anbefalingene er ikke lest, bare tittel og ingress.",
+   "konsekvenser": "Mulig betydning for leverandører av undervisningsteknologi, KI-verktøy og læremidler til universiteter og høyskoler dersom anbefalingene om bruk og krav i sektoren følges opp. Konkrete krav eller endringer er ikke oppgitt i utdragene.",
+   "behov": "Høringsinnspill og politisk monitorering etter gjennomgang av originaldokumentet.",
+   "hvorforNaa": "Høringen er i gang med innspill frem til 7. desember 2026, og anbefalingene kan legge rammene for sektoren før den politiske oppfølgingen.",
+   "tidspunkt": "Høringsfrist er ikke oppgitt. Legeforeningen ba 3. desember 2026 om utsatt frist.",
+   "tjenester": [
+    "Høringsinnspill",
+    "Løpende politisk monitorering"
+   ],
    "vindu": "aktuell mulighet",
    "endringstype": "faglig anbefaling",
    "foreslatteSelskaper": [],
@@ -2433,10 +2452,10 @@
    ],
    "berorteTyper": [
     "universiteter og høyskoler",
-    "utdanningsinstitusjoner"
+    "leverandører av KI og undervisningsteknologi"
    ],
    "prioritet": "lav",
-   "prioritetGrunn": "Ingen identifiserte kandidater med kommersiell kobling, og ingen konkrete endringer i kilden.",
+   "prioritetGrunn": "Bare tittel og ingress er lest. Kandidatene er organisasjoner og ingen virksomhet har dokumentert kobling til forslagene.",
    "betydning": "lav",
    "hast": "lav",
    "sikkerhet": "lav",
@@ -2444,19 +2463,19 @@
     "utdrag": "9a9ca13fcab9",
     "sitat": "Høring NOU 2026: 14 Kunstig intelligens i høyere utdanning: I kunnskapens tjeneste",
     "dok": "horing-3191224",
-    "kapittel": "Tittel og ingress (RSS)",
+    "kapittel": "Tittel og ingress",
     "avsnitt": 1
    },
    "usikkerhet": {
-    "fakta": "Kilden viser at NOU 2026:14 er sendt på høring av Kunnskapsdepartementet 10. november 2026, med ulike høringssvar i saksgangen.",
-    "mulig": "Anbefalinger om AI i utdanning kan indirekte påvirke leverandører av læringsverktøy, men dette er ikke dokumentert.",
-    "vurdering": "Originaldokumentet er ikke lest. Må kontrolleres for konkrete krav til leverandører, datahåndtering og innkjøp før vurdering endres. Bare tittel og ingress er lest."
+    "fakta": "NOU 2026: 14 sendt på høring av Kunnskapsdepartementet. Kun tittel og ingress er lest. Høringsfrist er ikke oppgitt.",
+    "mulig": "Krav eller anbefalinger om bruk av KI i undervisning og vurdering kan påvirke etterspørselen etter KI- og undervisningsteknologi.",
+    "vurdering": "I originaldokumentet må det kontrolleres hvilke forslag som gjelder anskaffelser, personvern, krav til leverandører og tidsplan. Salgsmulighet vurderes først etter dette. Bare tittel og ingress er lest."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [],
    "nokkeltall": [],
-   "kostnad": 0.001344
+   "kostnad": 0.001736
   },
   "pa:horing-3191007": {
    "sak": "horing-3191007",
@@ -2528,31 +2547,33 @@
    "sak": "horing-3191049",
    "plattform": "pa",
    "signaler": [
-    "64ce22883834"
+    "6cdad7448ce7",
+    "25c488a74e44",
+    "3a3cd362fc8a",
+    "f3f1478428fb"
    ],
    "dokumenter": [
     {
      "id": "horing-3191049",
-     "versjon": "meta",
-     "hash": "948fff352272d4d8"
+     "versjon": "ei-2026-51",
+     "hash": "108215b0b5a9cd62"
     },
     {
      "id": "einnsyn:horing-3191049",
      "versjon": "3"
     }
    ],
-   "grunnlag": "ingress",
+   "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
+   "dato": "2026-12-15",
    "ingenFunn": false,
-   "overskrift": "Ny lov om datadeling for korttidsutleie av overnattingssteder",
-   "hvaSkjer": "Nærings- og fiskeridepartementet sendte lovforslaget på høring 5. november 2026 og sendte korrigert høringsnotat 25. november. Den Norske Vertsforeningen har gitt høringsuttalelse 2. desember.",
-   "konsekvenser": "Plattformer for korttidsutleie kan få plikt til å samle inn og dele data med myndighetene. Dette gir kostnader til systemer og dokumentasjon, og kan påvirke forretningsmodellen til Airbnb.",
-   "behov": "Myndighetskontakt og høringsinnspill for å avklare omfang, datatyper og gjennomføringsfrister for plattformene i lovforslaget.",
-   "hvorforNaa": "Lovforslaget er i høringsfasen, og korrigert versjon av høringsnotatet er sendt ut. Det er fortsatt mulig å påvirke gjennomføringen i norsk rett.",
+   "overskrift": "Ny lov gjennomfører EU-forordning om data fra korttidsutleie i Norge",
+   "hvaSkjer": "Nærings- og fiskeridepartementet sendte forslag til lov om gjennomføring av forordning (EU) 2024/1028 på høring 5. november 2026. Den Norske Vertsforeningen leverte høringsuttalelse 2. desember 2026.",
+   "konsekvenser": "Forordningen gjøres gjeldende som norsk lov, og innsamling og deling av data fra korttidsutleie reguleres. Digitale plattformer for korttidsutleie må forholde seg til dataregimet. Høringsinstansene har ulike interesser, blant annet plattformer, utleiere og tilsyn.",
+   "behov": "Bistå med vurdering av dataplikter og utarbeidelse av eventuelt høringssvar, dersom det fortsatt er mulig å levere.",
+   "hvorforNaa": "Høringsuttalelser er levert, og frist er ikke oppgitt i kilden. Registreringsplikt vurderes separat i regjeringen.",
    "tidspunkt": "ikke oppgitt",
    "tjenester": [
-    "Myndighetskontakt",
     "Høringsinnspill",
     "Analyse av politiske og regulatoriske rammevilkår"
    ],
@@ -2561,7 +2582,7 @@
    "foreslatteSelskaper": [
     {
      "navn": "Airbnb Inc",
-     "hvorfor": "Plattformen for korttidsutleie er sannsynligvis den virksomheten som påføres plikter om innsamling og deling av data. Airbnb er mottaker av høringen."
+     "hvorfor": "Digital plattform for korttidsutleie og mottaker av høringsbrevet; direkte berørt av forordningens datadeling."
     }
    ],
    "salgsmulighet": false,
@@ -2572,66 +2593,69 @@
     "950956828"
    ],
    "berorteTyper": [
-    "plattformer for korttidsutleie",
-    "utleiere av overnattingssteder"
+    "digitale plattformer for korttidsutleie",
+    "utleiere av overnattingssteder",
+    "offentlige myndigheter"
    ],
    "prioritet": "middels",
-   "prioritetGrunn": "Konkret lovforslag med datapliktter for plattformer. Omfanget for enkeltselskaper må avklares, og tidsfristen er ikke oppgitt.",
+   "prioritetGrunn": "Direkte berørt plattform er identifisert, men omfang av dataplikter og registreringsplikt er uavklart.",
    "betydning": "middels",
    "hast": "middels",
    "sikkerhet": "middels",
    "kilde": {
-    "utdrag": "64ce22883834",
-    "sitat": "Høring - lov om innsamling og deling av data knyttet til korttidsutleie av overnattingssteder",
+    "utdrag": "6cdad7448ce7",
+    "sitat": "gjelder som lov.",
     "dok": "horing-3191049",
-    "kapittel": "Tittel og ingress (RSS)",
-    "avsnitt": 1
+    "side": 9,
+    "kapittel": "4 Økonomiske og administrative konsekvenser",
+    "avsnitt": 25
    },
    "usikkerhet": {
-    "fakta": "Lovforslaget gjennomfører EU-forordning 2024/1028 om innsamling og deling av data knyttet til korttidsutleie. Korrigert høringsnotat er sendt 25. november og endrer punkt 3.2 om Svalbard.",
-    "mulig": "Plattformer for korttidsutleie kan få plikter til å samle inn og dele data med myndighetene, med kostnader til systemer og dokumentasjon.",
-    "vurdering": "Lovens detaljer, høringsfrist og ikrafttredelse er ikke oppgitt i kilden. Originaldokumentet må kontrolleres for datatyper, rapporteringsfrekvens og sanksjoner før rådgivning. Bare tittel og ingress er lest."
+    "fakta": "Forordning (EU) 2024/1028 gjennomføres ved lov. Det er ikke besluttet registreringsplikt for korttidsutleie.",
+    "mulig": "Plikter for plattformer til å dele data med myndigheter, avhengig av forordningens innhold som ikke er gjengitt i kilden.",
+    "vurdering": "Forordningens dataplikter er ikke lest i originaldokumentet. Kontroller artikkel 4 og tidsfrister før rådgivning."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [
     {
      "type": "rapporteringskrav",
-     "tekst": "Plattformer for korttidsutleie skal samle inn og dele data med myndighetene, i tråd med EU-forordning 2024/1028."
+     "tekst": "Innsamling og deling av data om korttidsutleie reguleres gjennom forordningen. Eventuell registreringsplikt er ikke vedtatt."
     }
    ],
    "nokkeltall": [],
-   "kostnad": 0.001344
+   "kostnad": 0.002176
   },
   "pa:horing-3190669": {
    "sak": "horing-3190669",
    "plattform": "pa",
    "signaler": [
-    "38a6dd57aa40"
+    "a3439ebeea8f",
+    "003d2f1d14b8"
    ],
    "dokumenter": [
     {
      "id": "horing-3190669",
-     "versjon": "meta",
-     "hash": "d142626881b74796"
+     "versjon": "ei-2026-51",
+     "hash": "9c553c8ea520620f"
     },
     {
      "id": "einnsyn:horing-3190669",
      "versjon": "3"
     }
    ],
-   "grunnlag": "ingress",
+   "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
+   "dato": "2026-12-15",
    "ingenFunn": false,
-   "overskrift": "Forslag om 10 prosent økning i gebyrer for Norsk akkreditering",
-   "hvaSkjer": "Nærings- og fiskeridepartementet sender forslag om å øke alle gebyrsatser for Norsk akkrediterings tjenester med 10 prosent på høring. Endringen skal gjøre tjenestene mer selvfinansierende.",
-   "konsekvenser": "Høyere kostnader for virksomheter som bruker NAs akkrediteringstjenester, særlig sertifiseringsorganer og laboratorier. Ingen av kandidatene har dokumentert tilknytning til gebyrene.",
-   "behov": "Kartlegge kostnadseffekten for kunder med akkrediteringsbehov dersom enkelte melder inn interesse.",
-   "hvorforNaa": "Høringen er i gang med mottatte innspill, men frist er ikke oppgitt i kilden.",
+   "overskrift": "Forslag om 10 prosent økning av gebyrer for Norsk akkreditering",
+   "hvaSkjer": "Nærings- og fiskeridepartementet foreslår å øke alle gebyrsatsene for Norsk akkrediterings tjenester med 10 prosent. Justis- og beredskapsdepartementet leverte høringsuttalelse 9. desember 2026.",
+   "konsekvenser": "Høyere kostnad for virksomheter som bruker NAs akkrediteringstjenester, og tiltaket skal gjøre tjenestene mer selvfinansierende. Kandidatlisten inneholder ingen virksomhet med dokumentert kobling til gebyrene, så kommersiell relevans for WA er lav.",
+   "behov": "Ingen konkret bistand identifisert; vurder kun ved henvendelse fra akkrediterte kunder.",
+   "hvorforNaa": "Høringsfrist er ikke oppgitt i kilden, og høringsuttalelser er allerede mottatt.",
    "tidspunkt": "ikke oppgitt",
    "tjenester": [
-    "Analyse av politiske og regulatoriske rammevilkår"
+    "Løpende politisk monitorering"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
@@ -2644,41 +2668,40 @@
     "971074337"
    ],
    "berorteTyper": [
-    "akkrediterte laboratorier",
-    "sertifiseringsorganer"
+    "virksomheter som bruker NAs akkrediteringstjenester"
    ],
    "prioritet": "lav",
-   "prioritetGrunn": "Kun tittel og ingress er lest. Det mangler kobling til identifiserbare selskaper, og kandidaten er en fagforening uten kommersiell berørthet.",
+   "prioritetGrunn": "Generell gebyrøkning uten identifiserte kommersielle kandidater.",
    "betydning": "lav",
    "hast": "lav",
    "sikkerhet": "middels",
    "kilde": {
-    "utdrag": "38a6dd57aa40",
-    "sitat": "Høring av forslag til endringer i forskrift om gebyrer for Norsk akkrediterings tjenester",
+    "utdrag": "003d2f1d14b8",
+    "sitat": "Departementet foreslår å øke alle gebyrsatsene fra dagens nivå med 10 pst.",
     "dok": "horing-3190669",
-    "kapittel": "Tittel og ingress (RSS)",
+    "side": 1,
     "avsnitt": 1
    },
    "usikkerhet": {
-    "fakta": "Forslaget øker alle gebyrsatser med 10 prosent (høringsnotat datert 2. november 2026).",
-    "mulig": "Økte kostnader for akkrediterte virksomheter og tjenestebrukere.",
-    "vurdering": "Landsorganisasjonen i Norge er ikke kommersielt berørt og bør fjernes fra kandidatlisten. Beløpsgrenser, frist og ikrafttredelse må kontrolleres i originaldokumentet. Bare tittel og ingress er lest."
+    "fakta": "Forslag om 10 prosent økning av alle gebyrsatser i forskriften fra 2021. Ikrafttredelse er ikke oppgitt.",
+    "mulig": "Økte kostnader for akkrediterte virksomheter og bedre finansiering av NA.",
+    "vurdering": "Lav relevans for WA. Kandidatlisten er ikke relevant for gebyrendringen."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [
     {
      "type": "beløpsgrense eller sats",
-     "tekst": "Alle gebyrsatser for Norsk akkrediterings tjenester økes med 10 prosent."
+     "tekst": "Alle gebyrsatsene for NAs tjenester økes med 10 prosent fra dagens nivå."
     }
    ],
    "nokkeltall": [
     {
-     "verdi": "10 pst.",
+     "verdi": "10 pst",
      "hva": "Økning av alle gebyrsatser for NAs tjenester"
     }
    ],
-   "kostnad": 0.00149
+   "kostnad": 0.002176
   },
   "pa:horing-3196181": {
    "sak": "horing-3196181",
@@ -2839,15 +2862,790 @@
     }
    ],
    "kostnad": 0.00149
+  },
+  "pa:stortinget-inns-202526-277l": {
+   "sak": "stortinget-inns-202526-277l",
+   "plattform": "pa",
+   "signaler": [
+    "d93f1f163c39",
+    "1eb432853f10",
+    "abf90b57002f",
+    "ac084b5e91fb",
+    "062344c7455e",
+    "0747d71c6df6"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3193444",
+     "versjon": "ei-2026-51",
+     "hash": "63dd81747f76e5a3"
+    },
+    {
+     "id": "horing-3176605",
+     "versjon": "ei-2026-51",
+     "hash": "fd8299dfe24fd64d"
+    },
+    {
+     "id": "kudos-a2ec6469-a1e7-4ef6-9abc-5dfd6a33a418",
+     "versjon": "2fd119ca62472b5e8b737e9ae977e74807c9a47b32536e8d186b4c4446c8c444",
+     "hash": "2fd119ca62472b5e"
+    },
+    {
+     "id": "kudos-a306cb93-5fc1-44f1-b8a9-86b5540a810b",
+     "versjon": "4e7ddf038049b095a041f47f3ef527f82ba6bad2114584361a50f71e80e68052",
+     "hash": "4e7ddf038049b095"
+    },
+    {
+     "id": "einnsyn-jp_01m85adv70ee583t2wvvmwc72a",
+     "versjon": "3",
+     "hash": "e11925a442b80510"
+    },
+    {
+     "id": "stortinget-inns-202526-277l",
+     "versjon": "2026-05-14T10:44:52.000Z",
+     "hash": "bc431622df9daa14"
+    },
+    {
+     "id": "stortinget-inns-202526-140s",
+     "versjon": "2026-02-25T15:58:16.000Z",
+     "hash": "d6164abdf64b5e3b"
+    },
+    {
+     "id": "einnsyn-jp_01m9tg2794enwvc1mq8a79d89v",
+     "versjon": "1",
+     "hash": "34f6a6036b632154"
+    },
+    {
+     "id": "einnsyn-jp_01m899jq3seqa90nx0j58zva54",
+     "versjon": "1",
+     "hash": "d02336e26c8cf94f"
+    },
+    {
+     "id": "einnsyn-jp_01m6k7ah3se18s929azr07bqwx",
+     "versjon": "3",
+     "hash": "af64b3a8cca17d37"
+    },
+    {
+     "id": "einnsyn-jp_01m6rg3qwnevet6phz0tsv5fwz",
+     "versjon": "2",
+     "hash": "f9d42d59007f1cb8"
+    },
+    {
+     "id": "einnsyn-jp_01m7acgn1be2tt91y1e0wq9sbz",
+     "versjon": "1",
+     "hash": "0cf4bfe1e6f2317d"
+    },
+    {
+     "id": "einnsyn-jp_01m6p0c3dve13ttch198eba6md",
+     "versjon": "1",
+     "hash": "3ea8ce11d8247864"
+    },
+    {
+     "id": "einnsyn-jp_01m75hch68e6y83xqnaz86g4dy",
+     "versjon": "3",
+     "hash": "41db33086547b605"
+    },
+    {
+     "id": "stortinget-inns-202526-255s",
+     "versjon": "2026-05-13T10:06:21.000Z",
+     "hash": "ed2e829a8a5f8184"
+    },
+    {
+     "id": "einnsyn-jp_01m8z3m8n5e02s6x7cqmp3fjkd",
+     "versjon": "1",
+     "hash": "b3a977ca9c467864"
+    },
+    {
+     "id": "einnsyn-jp_01m88zhpkdevk8c6tw7gzxefea",
+     "versjon": "2",
+     "hash": "bf4018da5660d73b"
+    },
+    {
+     "id": "einnsyn-jp_01m89189f7ep48c43jbvybbdkz",
+     "versjon": "20",
+     "hash": "3dc7f02d85ee58a7"
+    },
+    {
+     "id": "einnsyn-jp_01m89ghvxdecqsmc8thn52tqny",
+     "versjon": "3",
+     "hash": "6a7639c573da3580"
+    },
+    {
+     "id": "einnsyn-jp_01m8bb1zm7e8b8tp0npy4ega95",
+     "versjon": "3",
+     "hash": "6a7639c573da3580"
+    },
+    {
+     "id": "einnsyn-jp_01m8bhf16qemhbgabywpet1phx",
+     "versjon": "1",
+     "hash": "ee5fc4c8963a7dea"
+    },
+    {
+     "id": "einnsyn-jp_01m8bt9qdwev2v3jd2k660xfhk",
+     "versjon": "1",
+     "hash": "262769ee0998a939"
+    },
+    {
+     "id": "einnsyn-jp_01m890dj6ne8s8z87myhgt62bb",
+     "versjon": "1",
+     "hash": "0976789685fd3782"
+    },
+    {
+     "id": "einnsyn-jp_01m6nt5n4kefkbdxkad723ak6q",
+     "versjon": "4",
+     "hash": "8428b6e7b086aef7"
+    },
+    {
+     "id": "einnsyn-jp_01m9e2ghn0e14sm04ab18t96n2",
+     "versjon": "1",
+     "hash": "513155a7cf5b1b11"
+    },
+    {
+     "id": "einnsyn-jp_01m9e2gm2qeppryfamr1497g9n",
+     "versjon": "1",
+     "hash": "ccb43264a244f5c6"
+    },
+    {
+     "id": "einnsyn-jp_01m9e2gy9pewm8gwmpe8y74gsg",
+     "versjon": "1",
+     "hash": "97090d3dabe4ba71"
+    },
+    {
+     "id": "einnsyn-jp_01m9e2hd10eg0a3tx7pqx9q2vr",
+     "versjon": "1",
+     "hash": "e2276b98badc5fd5"
+    },
+    {
+     "id": "einnsyn-jp_01m90x62mge1qbf5r11npfrh91",
+     "versjon": "1",
+     "hash": "14f1fab8fd86886a"
+    },
+    {
+     "id": "einnsyn-jp_01m8txz58deaas59p6cmrvah73",
+     "versjon": "3",
+     "hash": "6ff21929de1fdd3a"
+    },
+    {
+     "id": "einnsyn-jp_01m90x56d8e4ftj5kkyftww4s7",
+     "versjon": "3",
+     "hash": "6ff21929de1fdd3a"
+    },
+    {
+     "id": "einnsyn-jp_01m8p4dswaerm83zzmyjaff7mv",
+     "versjon": "4",
+     "hash": "4877327cddb3a3ed"
+    },
+    {
+     "id": "einnsyn-jp_01m90x5g00esdrect435jjtgzq",
+     "versjon": "4",
+     "hash": "4877327cddb3a3ed"
+    },
+    {
+     "id": "einnsyn:horing-3193444",
+     "versjon": "1"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
+   "overskrift": "Ny sektoravgift til RME for digital infrastruktur og rapportering",
+   "hvaSkjer": "Energidepartementet har sendt på høring forslag om ny lovbestemmelse i energiloven § 4-12 som gir hjemmel for en sektoravgift til Reguleringsmyndigheten for energi. Avgiften skal dekke kostnader ved digital infrastruktur og digitalisering av rapporteringsløsninger.",
+   "konsekvenser": "Omsetningskonsesjonærer kan få en ny årlig avgiftsplikt som øker kostnadene i sluttbrukermarkedet. Avgiftens størrelse og fordeling er ikke oppgitt i utdragene, så omfanget per selskap er uavklart.",
+   "behov": "Analysere kostnadseffekten for omsetningskonsesjonærer og forberede høringsinnspill om avgiftens grunnlag og fordeling.",
+   "hvorforNaa": "Høringen er i gang og innspill mottas fortsatt (siste registrerte svar 2026-12-07), men frist er ikke oppgitt.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Høringsinnspill",
+    "Analyse av politiske og regulatoriske rammevilkår"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": true,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "976944682",
+     "navn": "Fjordkraft AS",
+     "hvorfor": "Omsetning av elektrisk kraft i sluttbrukermarkedet. Vil sannsynligvis være omfattet av avgiften som omsetningskonsesjonær.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "819449392",
+     "navn": "Entelios AS",
+     "hvorfor": "Omsetning av energi i bedriftsmarkedet. Vil sannsynligvis være omfattet av avgiften som omsetningskonsesjonær.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "982584027",
+     "navn": "Fortum Strøm AS",
+     "hvorfor": "Omsetning av energirelaterte produkter. Vil sannsynligvis være omfattet av avgiften som omsetningskonsesjonær.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "987059729",
+    "962986633",
+    "914829674",
+    "930187240",
+    "882973972",
+    "980489698",
+    "980335216"
+   ],
+   "berorteTyper": [
+    "omsetningskonsesjonærer",
+    "kraftleverandører i sluttbrukermarkedet"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret avgiftsforslag med identifiserbare kandidater, men kobling til konsesjon og kostnadsnivå må kontrolleres.",
+   "betydning": "middels",
+   "hast": "middels",
+   "sikkerhet": "middels",
+   "kilde": {
+    "utdrag": "d93f1f163c39",
+    "sitat": "Forslaget innebærer en ny lovbestemmelse i energiloven § 4-12, som gir hjemmel for en ny sektoravgift til Reguleringsmyndigheten for energi (RME).",
+    "dok": "horing-3193444",
+    "side": 1,
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høringsnotat fra Energidepartementet datert 2026-11-18. Avgiftens størrelse og fordeling er ikke oppgitt i utdragene.",
+    "mulig": "Omsetningskonsesjonærer kan få en ny årlig kostnad. Fordelingen mellom selskapene er uavklart.",
+    "vurdering": "Kandidatene er valgt på næringskode og lisens, og kilden dokumenterer ikke konsesjonen direkte. Kontroller mot høringsnotatet. Fjernvarmehøringen fra oktober 2026 er en egen sak og er ikke vurdert her."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "skatt eller avgift",
+     "tekst": "Ny sektoravgift for omsetningskonsesjonærer som finansierer RMEs arbeid med digital infrastruktur og rapporteringsløsninger."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.00255
+  },
+  "pa:horing-3173614": {
+   "sak": "horing-3173614",
+   "plattform": "pa",
+   "signaler": [
+    "17ae8195feae",
+    "5ebe7347de51"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3173614",
+     "versjon": "ei-2026-51",
+     "hash": "03ee0d9f23b31d36"
+    },
+    {
+     "id": "horing-3196485",
+     "versjon": "ei-2026-51",
+     "hash": "84cfe0c8b038e4d8"
+    },
+    {
+     "id": "einnsyn:horing-3196485",
+     "versjon": "1"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Kun tittel og ingress er lest. Kandidatene er valgt på næringskode, og kilden dokumenterer ingen kobling mot barnehagedrift.",
+   "overskrift": "Forslag om regulering av sekundærflytting blant flyktninger",
+   "hvaSkjer": "ikke oppgitt",
+   "konsekvenser": "ikke oppgitt",
+   "behov": "ikke oppgitt",
+   "hvorforNaa": "ikke oppgitt",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [],
+   "vindu": "tidlig mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "tidlig signal",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "971272643",
+    "991926577",
+    "975717771",
+    "991127402",
+    "989932543",
+    "998514983",
+    "925606316",
+    "971475099",
+    "930301280",
+    "927321939"
+   ],
+   "berorteTyper": [],
+   "prioritet": "lav",
+   "prioritetGrunn": "Kun ingress er lest, og det er ingen dokumentert kobling til kandidatene.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "5ebe7347de51",
+    "sitat": "Forslag til endringer i integreringsloven mv. (regulere sekundærflytting blant flyktninger)",
+    "dok": "horing-3196485",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Kun tittel og ingress er lest. Forslaget gjelder regulering av sekundærflytting blant flyktninger i integreringsloven m.m.",
+    "mulig": "ikke oppgitt",
+    "vurdering": "Originaldokumentet må leses før det vurderes om barnehager eller andre tjenesteleverandører berøres. Bare tittel og ingress er lest."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.00255
+  },
+  "pa:stortinget-inns-202526-344l": {
+   "sak": "stortinget-inns-202526-344l",
+   "plattform": "pa",
+   "signaler": [
+    "a71cd4bbd9f2",
+    "aed8b6c2854f",
+    "b7ce0bc06f99",
+    "224ce8a35c33",
+    "b9e44c82e900",
+    "fb654880ebb3"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3178971",
+     "versjon": "ei-2026-51",
+     "hash": "55f797531a0b6084"
+    },
+    {
+     "id": "einnsyn-jp_01m6nx1htje5raqa1k5n8f4sv8",
+     "versjon": "1",
+     "hash": "ef9fd90dd2fe51da"
+    },
+    {
+     "id": "stortinget-inns-202526-448s",
+     "versjon": "2026-06-12T09:42:43.000Z",
+     "hash": "343af1721cf49159"
+    },
+    {
+     "id": "stortinget-inns-202627-100s",
+     "versjon": "2026-12-07T13:07:17.000Z",
+     "hash": "dc3686366dfbdeec"
+    },
+    {
+     "id": "stortinget-inns-202526-339l",
+     "versjon": "2026-06-02T12:40:05.000Z",
+     "hash": "91ec43a2139764d5"
+    },
+    {
+     "id": "stortinget-inns-202526-071l",
+     "versjon": "2025-12-18T07:38:17.000Z",
+     "hash": "7da71c3cef4e27a7"
+    },
+    {
+     "id": "stortinget-inns-202526-344l",
+     "versjon": "2026-05-27T11:06:41.000Z",
+     "hash": "e771170d9f912b22"
+    },
+    {
+     "id": "kudos-a239db91-0dc1-45a3-a571-71cb41a5af55",
+     "versjon": "6937ab2241cdf6dc3332e6d3a12beac0b4d8f7d95fab649b3bec9c53c7578b03",
+     "hash": "6937ab2241cdf6dc"
+    },
+    {
+     "id": "einnsyn:horing-3178971",
+     "versjon": "6"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
+   "overskrift": "Ny tannhelselov flytter stønad til spesialisthelsetjenesten og utvider plikter",
+   "hvaSkjer": "Helse- og omsorgsdepartementet sendte forslaget til ny lov om fylkeskommunale tannhelsetjenester på høring 16. november 2026. Høringsnotatet er datert 19. oktober 2026 og foreslår flere endringer i ansvar, finansiering og registreringsplikt.",
+   "konsekvenser": "Fylkeskommunen får utvidet ansvar og skal trolig inngå flere avtaler med private tilbydere ved utvidet offentlig ansvar, noe som kan gi markedsadgang for private tannhelseaktører. Refusjon for behandling i andre EØS-land utvides til prioriterte pasientgrupper. Endringer i folketrygdens stønad kan påvirke pasientenes betalingsevne og etterspørsel.",
+   "behov": "Høringsinnspill og analyse av rammevilkårene for private tilbydere, ved behov for bistand i høringsprosessen.",
+   "hvorforNaa": "Høringen pågår med flere forespørsler om utsatt frist, og endringene vil legge grunnlaget for fylkeskommunenes avtaler med private tilbydere.",
+   "tidspunkt": "Høringsfrist er ikke oppgitt. Utsatt frist er etterspurt av Den norske tannlegeforening og Troms fylkeskommune.",
+   "tjenester": [
+    "Høringsinnspill",
+    "Analyse av politiske og regulatoriske rammevilkår"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "870167962"
+   ],
+   "berorteTyper": [
+    "private tannhelsetilbydere",
+    "fylkeskommuner",
+    "pasienter i prioriterte grupper",
+    "helseforetak"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret lovforslag med mulig markedsadgang for private tilbydere, men kandidatene er organisasjoner og ingen konkret tannhelsevirksomhet er identifisert.",
+   "betydning": "middels",
+   "hast": "middels",
+   "sikkerhet": "middels",
+   "kilde": {
+    "utdrag": "b9e44c82e900",
+    "sitat": "Departementet foreslår derfor at registreringsplikten videreføres i ny tannhelsetjenestelov, men med noe endret ordlyd for å tydeliggjøre at registreringsplikten, i likhet med meldeplikten etter helsepersonelloven § 18, gjelder privat helsepersonell som yter tannhelsetjenester i fylket.",
+    "dok": "horing-3178971",
+    "side": 239,
+    "kapittel": "20.9.4 Medvirkning",
+    "avsnitt": 545
+   },
+   "usikkerhet": {
+    "fakta": "Høringsnotat datert 19. oktober 2026 om ny lov om fylkeskommunale tannhelsetjenester. Forslag om overføring av midler til spesialisthelsetjenesten og avvikling av stønadspunkter i folketrygden. Høringsfrist ikke oppgitt.",
+    "mulig": "Flere avtaler med private tilbydere, økt plikt for fylkeskommunen til opplæring og registrering, og endret finansiering av tannbehandling.",
+    "vurdering": "Kandidaten Den norske tannlegeforening er en medlemsorganisasjon og ikke en kommersiell virksomhet. Konkrete private tilbydere er ikke identifisert. Ikrafttredelse og kostnadsvirkninger er ikke oppgitt i utdragene."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "markedstilgang",
+     "tekst": "Pasienter i lovpålagte prioriterte grupper får refusjon for behandling i andre EØS-land på samme nivå som i Norge."
+    },
+    {
+     "type": "finansieringsmulighet",
+     "tekst": "Midler fra stønadspunktene i folketrygdforskriften 5-6 og 5-6 a overføres til spesialisthelsetjenesten og avvikles som stønad."
+    },
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Fylkeskommunen skal medvirke til opplæring i tillegg til videre- og etterutdanning."
+    },
+    {
+     "type": "rapporteringskrav",
+     "tekst": "Registreringsplikten for privat helsepersonell som yter tannhelsetjenester videreføres med endret ordlyd, og meldeplikten til fylkeskommunen innføres igjen."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.001736
+  },
+  "pa:horing-3196018": {
+   "sak": "horing-3196018",
+   "plattform": "pa",
+   "signaler": [
+    "69962a4bad8d"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3196018",
+     "versjon": "ei-2026-51",
+     "hash": "a78197bf158f0b99"
+    },
+    {
+     "id": "einnsyn:horing-3196018",
+     "versjon": "9"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
+   "overskrift": "Høring av NKR-rapport om videreutvikling av kvalifikasjonsrammeverket",
+   "hvaSkjer": "Kunnskapsdepartementet sender rapporten Med andre ord fra HK-dir og NOKUT på høring 15. desember 2026. Innspill fra høringsrunden i september og oktober 2026 er allerede mottatt.",
+   "konsekvenser": "Endrede nivåbeskrivelser i NKR kan påvirke hvordan fagskole- og høgskoleutdanninger klassifiseres og utformes. Organisasjonene i høringen har ulike interesser i rammeverket.",
+   "behov": "Kartlegge hvilke utdanningstilbud som berøres av nivåbeskrivelsene før fristen for høringssvar.",
+   "hvorforNaa": "Høringen er nylig sendt, og kilden oppgir ikke frist. Innspill til nivåbeskrivelsene kan fortsatt påvirke innholdet.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Høringsinnspill",
+    "Analyse av politiske og regulatoriske rammevilkår"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "998632307",
+     "navn": "Fagskolen Kristiania AS",
+     "hvorfor": "Fagskole med yrkesrettede studier. NKR-nivåer kan påvirke klassifisering og krav til egne tilbud, men dette er ikke bekreftet i ingressen.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "915635520",
+     "navn": "Vid Vitenskapelige Høgskole AS",
+     "hvorfor": "Høgskole som tilbyr høyere utdanning. Endrede nivåbeskrivelser kan påvirke egne studieprogrammer.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "971032146",
+    "960893506",
+    "971435755",
+    "884026172",
+    "970134646",
+    "971574747",
+    "971422505",
+    "952151266"
+   ],
+   "berorteTyper": [
+    "høyere utdanning",
+    "fagskoleutdanning"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Kun ingress er lest, og kommersiell kobling er ikke dokumentert.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "69962a4bad8d",
+    "sitat": "Høring av rapporten Med andre ord Videreutvikling av Nasjonalt kvalifikasjonsrammeverk for livslang læring",
+    "dok": "horing-3196018",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Kunnskapsdepartementet sender rapporten på høring. Høringsfrist er ikke oppgitt.",
+    "mulig": "Endrede nivåbeskrivelser kan påvirke utdanningstilbud i fagskole og høgskole.",
+    "vurdering": "Originaldokumentet er ikke lest. Kontroller hvilke endringer i nivåbeskrivelsene som foreslås og fristen for høringssvar. Bare tittel og ingress er lest."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.002176
+  },
+  "pa:horing-3195128": {
+   "sak": "horing-3195128",
+   "plattform": "pa",
+   "signaler": [
+    "bb172a176818"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3195128",
+     "versjon": "ei-2026-51",
+     "hash": "7949c497aece78a8"
+    },
+    {
+     "id": "einnsyn:horing-3195128",
+     "versjon": "2"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Høringen gjelder et program for offisiell statistikk som SSB utarbeider. Dokumentet inneholder ingen endringer i rettigheter, plikter, tilgang til data eller rammevilkår for virksomheter. Spekter og Den Norske Advokatforening er høringsinst",
+   "overskrift": "Høring om nasjonalt statistikkprogram 2028-2031",
+   "hvaSkjer": "Finansdepartementet har sendt SSBs forslag til nasjonalt program for offisiell statistikk 2028-2031 på høring. Høringssvar er innkommet fra blant andre Sirk AS.",
+   "konsekvenser": "Ikke oppgitt i kilden. Programmet ser ut til å videreføre eksisterende statistikkvirksomhet uten vesentlige endringer for næringslivet.",
+   "behov": "Ingen konkret bistand foreslått.",
+   "hvorforNaa": "Høringen er avsluttet, og det er ikke identifisert konkret betydning for kandidatselskapene.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [],
+   "vindu": "aktuell mulighet",
+   "endringstype": "enkeltsak",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "871281602",
+    "936575668"
+   ],
+   "berorteTyper": [],
+   "prioritet": "lav",
+   "prioritetGrunn": "Gjelder statistikkprogram uten identifisert kommersiell påvirkning.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "bb172a176818",
+    "sitat": "Høring - forslag til nasjonalt statistikkprogram 2028-2031",
+    "dok": "horing-3195128",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høringsnotatet er kun lest i tittel og ingress. Originaldokumentet er ikke lest.",
+    "mulig": "Ingen identifiserte konsekvenser for næringslivet.",
+    "vurdering": "Ingen handling nødvendig. Dersom originaldokumentet inneholder nye datakrav eller tilgangsregler for virksomheter, må dette kontrolleres. Bare tittel og ingress er lest."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.001066
+  },
+  "pa:horing-3191919": {
+   "sak": "horing-3191919",
+   "plattform": "pa",
+   "signaler": [
+    "8720c04f733d",
+    "a9fd066015a6",
+    "2cdd4035da78",
+    "5ace78253639"
+   ],
+   "dokumenter": [
+    {
+     "id": "kudos-a328d364-7ce2-4978-b413-5bdc3755692f",
+     "versjon": "e481d22668147e005b492e50b03a2130dd0e40518421d97dd43d536988284c8d",
+     "hash": "e481d22668147e00"
+    },
+    {
+     "id": "horing-3191919",
+     "versjon": "ei-2026-51",
+     "hash": "9a7a0cf05affebdc"
+    },
+    {
+     "id": "einnsyn:horing-3191919",
+     "versjon": "0"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": false,
+   "overskrift": "NOU foreslår krav om egenberedskap for alle virksomheter i matsystemet",
+   "hvaSkjer": "Utvalget i NOU 2026:13 Matsystemet mot 2050 anbefaler at alle virksomheter i matsystemet etablerer egenberedskap, og at det utvikles bransjestandarder. Landbruks- og matdepartementet har sendt utredningen på høring.",
+   "konsekvenser": "Kravet medfører nye investeringsbehov, bufferkapasitet og lagerhold for virksomhetene i matsystemet. Bransjestandarder kan skape etterspørsel etter beredskapsplanlegging og dokumentasjon. Animalia AS kan påvirkes både som bransjeaktør og som mulig leverandør av standarder.",
+   "behov": "Bistå Animalia med høringsinnspill om utforming, kostnadsfordeling og rolle i utviklingen av bransjestandarder.",
+   "hvorforNaa": "Utredningen er på høring nå, og innspill kan fortsatt påvirke hvordan kravet utformes før posisjonene låses.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Høringsinnspill",
+    "Analyse av politiske og regulatoriske rammevilkår"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "faglig anbefaling",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": true,
+   "status": "anbefaling",
+   "aktor": "utvalg eller fagmiljø",
+   "selskaper": [
+    {
+     "orgnr": "919117060",
+     "navn": "Animalia AS",
+     "hvorfor": "Animalia er kjøtt- og eggbransjens felles selskap og leverer tjenester til bransjen. Et krav om egenberedskap og bransjestandarder vil påvirke bransjens behov for veiledning og tjenester.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [],
+   "berorteTyper": [
+    "matsystemets virksomheter",
+    "kjøtt- og eggbransjen"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret anbefaling med kostnadsvirkning for mange virksomheter, men kravet er ikke vedtatt og kobling til Animalia er sannsynlig, ikke dokumentert.",
+   "betydning": "middels",
+   "hast": "middels",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "8720c04f733d",
+    "sitat": "Utvalget anbefaler at det stilles krav om at alle virksomheter i matsystemet etablerer egenberedskap basert på den generiske veilederen fra Direktoratet for samfunnssikkerhet og beredskap, herunder behov for å utvikle bransjestandarder.",
+    "dok": "kudos-a328d364-7ce2-4978-b413-5bdc3755692f",
+    "side": 400,
+    "kapittel": "26.2 Et motstandsdyktig matsystem",
+    "avsnitt": 1398
+   },
+   "usikkerhet": {
+    "fakta": "Utvalget anbefaler krav om egenberedskap for alle virksomheter i matsystemet. Kilden oppgir økte kostnader for næringslivet. Høringsfrist er ikke oppgitt i kildene.",
+    "mulig": "Nye investeringer i bufferkapasitet og lagerhold, og etterspørsel etter bransjestandarder og beredskapstjenester.",
+    "vurdering": "Dette er en utvalgsanbefaling, ikke regjeringens forslag. Det er uklart hvilke virksomheter kravet vil omfatte og om bransjestandarder blir frivillige eller pålagte. Høringsfristen må kontrolleres før høringssvar foreslås."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Alle virksomheter i matsystemet skal etablere egenberedskap basert på DSBs generiske veileder, med mulig utvikling av bransjestandarder."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.001066
+  },
+  "pa:horing-3191243": {
+   "sak": "horing-3191243",
+   "plattform": "pa",
+   "signaler": [
+    "f6bf10009713"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3191243",
+     "versjon": "ei-2026-51",
+     "hash": "92fbe83247b230a3"
+    },
+    {
+     "id": "einnsyn:horing-3191243",
+     "versjon": "1"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Høringen gjelder utredning av en pilotordning for beboerrabatt på FOT-ruter. Den endrer ikke rammevilkår for virksomheter, og ingen kandidatselskaper har en påviselig forretningsmodell knyttet til ordningen. LO og Virke er høringsinstanser,",
+   "overskrift": "Høring om pilotordning for beboerrabatt i Lofoten og Vesterålen",
+   "hvaSkjer": "Samferdselsdepartementet har sendt Transportøkonomisk institutts utredning om en pilotordning for beboerrabatt på FOT-ruter i Lofoten og Vesterålen på høring. Høringen har frist 15. desember 2026.",
+   "konsekvenser": "Ikke oppgitt i kilden. Ordningen kan påvirke inntekter for ruteoperatører, men det er ikke identifisert noen operatør i kandidatlisten.",
+   "behov": "Ingen konkret bistand foreslått.",
+   "hvorforNaa": "Høringsfristen er i dag, og det er ikke identifisert kommersiell påvirkning som gir grunnlag for oppfølging.",
+   "tidspunkt": "15.12.2026",
+   "tjenester": [],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "971074337",
+    "970134646"
+   ],
+   "berorteTyper": [],
+   "prioritet": "lav",
+   "prioritetGrunn": "Utredning av pilot med begrenset kommersiell betydning og ingen identifisert berørt kandidat.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "f6bf10009713",
+    "sitat": "Høring - Utredning av pilotordning for beboerrabatt i Lofoten og Vesterålen",
+    "dok": "horing-3191243",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høringsnotatet er kun lest i tittel og ingress. Høringsfristen 15.12.2026 fremgår av saksgangen.",
+    "mulig": "Mulig påvirkning på inntekter og prising for ruteoperatører på FOT-ruter, dersom piloten gjennomføres.",
+    "vurdering": "Ingen konkret kommersiell inngang identifisert. Dersom originaldokumentet viser at ruteoperatører må kompensere rabatten eller få endrede tilskudd, må saken vurderes på nytt. Beløpsgrenser og finansieringsmodell må kontrolleres. Bare tittel og ingress er lest."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.001066
   }
  },
  "ko": {
-  "tid": "2026-12-14T14:33:29.134Z",
-  "antall": 4,
+  "tid": "2026-12-15T09:22:09.223Z",
+  "antall": 1,
   "saker": [
-   "horing-3195128",
-   "horing-3191919",
-   "horing-3191243",
    "horing-3191986"
   ]
  }
