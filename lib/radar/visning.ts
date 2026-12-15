@@ -86,7 +86,7 @@ export function muligheter(aktuelle: Signal[], per: Map<string, { liste: Kobling
     // Begrepet må treffe en svært avgrenset gruppe (inntil 5), eller komme fra en konkret konsesjon (inntil 8 virksomheter). Bransjetreff gir aldri salgsmulighet.
     const viktig = a.kategori === 'raskt' || a.kategori === 'venter';
     for (const k of liste) {
-      if (k.niva === 'mulig' || k.kunde || k.offentlig) continue;
+      if (k.niva === 'mulig' || k.kunde || k.offentlig || k.ikkeSalg) continue;
       if (k.grunnprofil && !(viktig && ((k.bredde ?? 99) <= 5 || (k.lisens && (k.bredde ?? 99) <= 8)))) continue;
       if (k.niva === 'dokumentert' && !a.egenRelevans && !k.grunn.some((g) => g.startsWith('Signalet nevner'))) continue;
       const id = `${s.id}~${k.orgnr}`;

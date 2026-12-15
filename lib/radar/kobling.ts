@@ -139,7 +139,7 @@ export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks,
     const { s } = indeks.selskaper[i];
     const n = dokNevnt.get(s.orgnr);
     if (n && niva !== 'mulig') grunn.push(`Nevnt også et annet sted i dokumentet${n.side ? ` (s. ${n.side})` : ''}`);
-    ut.push({ r: indeks.selskaper[i].rang, orgnr: s.orgnr, navn: s.navn, niva, grunn, kunde: s.kunde.some((k) => k.status === 'kunde'), ansvarlig: s.kunde.find((k) => k.ansvarlig)?.ansvarlig, sektorer: s.kunde.map((k) => k.sektor), offentlig: s.offentlig || undefined, grunnprofil: niva === 'sannsynlig' && !presis.has(i) ? true : undefined, bredde: bredde.get(i)?.n, lisens: bredde.get(i)?.lisens || undefined });
+    ut.push({ r: indeks.selskaper[i].rang, orgnr: s.orgnr, navn: s.navn, niva, grunn, kunde: s.kunde.some((k) => k.status === 'kunde'), ansvarlig: s.kunde.find((k) => k.ansvarlig)?.ansvarlig, sektorer: s.kunde.map((k) => k.sektor), offentlig: s.offentlig || undefined, ikkeSalg: (s.ikkeSalg && !s.kunde.some((k) => k.status === 'kunde')) || undefined, grunnprofil: niva === 'sannsynlig' && !presis.has(i) ? true : undefined, bredde: bredde.get(i)?.n, lisens: bredde.get(i)?.lisens || undefined });
   }
   ut.sort((a, b) => RANG[a.niva] - RANG[b.niva] || Number(b.kunde) - Number(a.kunde) || Number(!!b.ansvarlig) - Number(!!a.ansvarlig) || a.r - b.r);
   // Bransjerelevans vises bare som et begrenset utvalg (kunder og selskaper med ansvarlig rådgiver først)

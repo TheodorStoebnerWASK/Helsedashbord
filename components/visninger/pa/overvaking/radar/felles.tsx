@@ -309,7 +309,7 @@ function KoblingRad({ k, sid, r, tilstand, ferdig }: { k: Kobling; sid: string; 
       <span className={`rd-niva rd-niva-${k.niva}`} title={KOBLINGNAVN[k.niva]}>{k.niva === 'dokumentert' ? 'Dokumentert' : k.niva === 'sannsynlig' ? 'Begrunnet' : 'Bransje'}</span>
       <b>{k.navn}</b>{k.kunde && <span className="rd-kunde"> Kunde</span>}{k.offentlig && <span className="dempet liten-tekst"> · offentlig aktør</span>}{k.ansvarlig && <span className="dempet liten-tekst"> · ansvarlig {k.ansvarlig}</span>}
       <ul className="rd-grunn liten-tekst">{k.grunn.map((g, i) => <li key={i}>{g}</li>)}</ul>
-      {r.meg && !k.kunde && !k.offentlig && (
+      {r.meg && !k.kunde && !k.offentlig && !k.ikkeSalg && (
         tilstand ? <span className="liten-tekst dempet">Salgsmulighet: {MULIGHETNAVN[tilstand.status]}{tilstand.overfortTil ? ` til ${tilstand.overfortTil}` : ''}</span>
           : <button className="lenkeknapp liten-tekst" onClick={() => lagre('lagret')}>Lagre som salgsmulighet</button>
       )}

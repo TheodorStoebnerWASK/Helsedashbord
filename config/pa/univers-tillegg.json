@@ -105,6 +105,528 @@
       "navn": "Forsvars- og sikkerhetsindustriens forening (FSI)",
       "grunn": "Bransjeforening for forsvarsindustrien",
       "sektor": "forsvar"
+    },
+    {
+      "orgnr": "920210023",
+      "navn": "Gjeldsregisteret AS",
+      "grunn": "Gjeldsregister med konsesjon fra Finansdepartementet; avhengig av gjeldsinformasjonsloven",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "920013015",
+      "navn": "Norsk Gjeldsinformasjon AS",
+      "grunn": "Gjeldsregister med konsesjon; avhengig av gjeldsinformasjonsloven",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "920438679",
+      "navn": "Experian Gjeldsregister AS",
+      "grunn": "Gjeldsregister (Experian); avhengig av gjeldsinformasjonsloven",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "995515164",
+      "navn": "Klarna Norge AS",
+      "grunn": "Betalingsløsninger og kreditt; avhengig av finansavtaleloven og betalingsregelverk",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "920970931",
+      "navn": "Ztl Payment Solution AS",
+      "grunn": "Betalingsinfrastruktur; avhengig av betalingstjenesteregelverket",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "927393204",
+      "navn": "Bare Bitcoin AS",
+      "grunn": "Kryptotjenester; registrert hos Finanstilsynet etter hvitvaskingsloven og MiCA",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "971525061",
+      "navn": "Folketrygdfondet",
+      "grunn": "Forvalter Statens pensjonsfond Norge; statlig forvaltningsorgan",
+      "sektor": "kapital"
+    },
+    {
+      "orgnr": "911572656",
+      "navn": "Uber Norway AS",
+      "grunn": "Plattform for persontransport; avhengig av yrkestransportloven og drosjeregulering",
+      "sektor": "transport"
+    },
+    {
+      "orgnr": "925589799",
+      "navn": "Bolt Services No AS",
+      "grunn": "Plattform for persontransport; avhengig av drosjeregulering",
+      "sektor": "transport"
+    },
+    {
+      "orgnr": "921825749",
+      "navn": "Voi Technology Norway AS",
+      "grunn": "Utleie av elsparkesykler; avhengig av kommunale tillatelser og vegtrafikkregelverk",
+      "sektor": "transport"
+    },
+    {
+      "orgnr": "922260575",
+      "navn": "Ryde Technology AS",
+      "grunn": "Utleie av elsparkesykler; avhengig av kommunale tillatelser",
+      "sektor": "transport"
+    },
+    {
+      "orgnr": "913865227",
+      "navn": "Alstom Transport Norway AS",
+      "grunn": "Leverandør av tog og signalanlegg; avhengig av jernbaneinvesteringer og anskaffelser",
+      "sektor": "transport"
+    },
+    {
+      "orgnr": "917082308",
+      "navn": "Bane Nor SF",
+      "grunn": "Statsforetak for jernbaneinfrastruktur; store anskaffelser og avhengig av Nasjonal transportplan",
+      "sektor": "transport"
+    },
+    {
+      "orgnr": "984599730",
+      "navn": "Møller Mobility Group AS",
+      "grunn": "Bilimport og mobilitet; avhengig av bilavgifter og elbilpolitikk",
+      "sektor": "transport"
+    },
+    {
+      "orgnr": "840744302",
+      "navn": "Bilimportørenes Landsforening",
+      "grunn": "Bransjeforening for bilimportører; bilavgifter og kjøretøyregelverk",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "984469403",
+      "navn": "Norges Bilbransjeforbund",
+      "grunn": "Bransjeforening for bilbransjen; bilavgifter og kjøretøyregelverk",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "888003142",
+      "navn": "Maritime Robotics AS",
+      "grunn": "Ubemannede fartøy og droner; avhengig av forsvarsanskaffelser og eksportkontroll",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "882136752",
+      "navn": "Radionor Communications AS",
+      "grunn": "Radiokommunikasjon for forsvar; avhengig av eksportkontroll og forsvarsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "915546684",
+      "navn": "Nfm Group AS",
+      "grunn": "Leverandør til forsvarssektoren; avhengig av forsvarsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "929054849",
+      "navn": "Eidel AS",
+      "grunn": "Elektronikkproduksjon for forsvar; avhengig av forsvarsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "987307749",
+      "navn": "Squarehead Technology AS",
+      "grunn": "Akustiske sensorer og droneforsvar; avhengig av forsvarsanskaffelser og eksportkontroll",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "946183253",
+      "navn": "Bertel O. Steen Defence & Security AS",
+      "grunn": "Leverandør av forsvarskjøretøy; avhengig av forsvarsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "915649912",
+      "navn": "Eelume AS",
+      "grunn": "Undervannsroboter; avhengig av forsvars- og havromsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "920207766",
+      "navn": "Ubiq Aerospace AS",
+      "grunn": "Avisingssystemer for droner; avhengig av forsvarsanskaffelser og eksportkontroll",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "932478102",
+      "navn": "Six Robotics AS",
+      "grunn": "Robotikk og droner; avhengig av forsvarsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "985974799",
+      "navn": "Norwegian Special Mission AS",
+      "grunn": "Spesialfly og overvåking; avhengig av forsvars- og beredskapsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "918699856",
+      "navn": "Fjord Defence AS",
+      "grunn": "Forsvarsmateriell; avhengig av forsvarsanskaffelser og eksportkontroll",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "991872108",
+      "navn": "Nordic Shelter AS",
+      "grunn": "Feltleirer og shelter; avhengig av forsvarsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "981648447",
+      "navn": "Pratt & Whitney Military Norway AS",
+      "grunn": "Vedlikehold av militære flymotorer; avhengig av forsvarsanskaffelser",
+      "sektor": "forsvar"
+    },
+    {
+      "orgnr": "916531710",
+      "navn": "Heimdall Power AS",
+      "grunn": "Sensorer for kraftnettet; avhengig av nettregulering (RME)",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "916276338",
+      "navn": "Tibber AS",
+      "grunn": "Strømleverandør og smarthjem; avhengig av sluttbrukerregulering og nettleie",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "999164137",
+      "navn": "Zaptec ASA",
+      "grunn": "Ladeutstyr; avhengig av elbilpolitikk og produktregelverk",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "920292046",
+      "navn": "Easee AS",
+      "grunn": "Ladeutstyr; avhengig av elbilpolitikk og produktregelverk",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "915501680",
+      "navn": "Otovo ASA",
+      "grunn": "Solcelleanlegg; avhengig av plusskundeordning og støtteordninger",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "979938799",
+      "navn": "Nel ASA",
+      "grunn": "Elektrolysører for hydrogen; avhengig av hydrogenstrategi og Enova",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "925767522",
+      "navn": "Hystar AS",
+      "grunn": "Elektrolysører for hydrogen; avhengig av hydrogenstrategi og Enova",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "923118926",
+      "navn": "Norsk E-fuel AS",
+      "grunn": "Produksjon av e-drivstoff; avhengig av omsetningskrav og støtte",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "925904082",
+      "navn": "Vårgrønn AS",
+      "grunn": "Havvind; avhengig av havenergiloven og utlysningsrunder",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "932214202",
+      "navn": "Ventyr Sn Ii AS",
+      "grunn": "Havvind (Ventyr); avhengig av havenergiloven og utlysningsrunder",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "989796739",
+      "navn": "Nordic Mining ASA",
+      "grunn": "Mineralutvinning; avhengig av mineralloven og utslippstillatelser",
+      "sektor": "industri"
+    },
+    {
+      "orgnr": "991457429",
+      "navn": "Norsk Titanium AS",
+      "grunn": "Metall-3D-printing for luftfart og forsvar; avhengig av eksportkontroll",
+      "sektor": "industri"
+    },
+    {
+      "orgnr": "914483549",
+      "navn": "Norske Skog ASA",
+      "grunn": "Papirindustri; avhengig av kraftpris, CO2-kompensasjon og skogpolitikk",
+      "sektor": "industri"
+    },
+    {
+      "orgnr": "917015961",
+      "navn": "Beyonder AS",
+      "grunn": "Batteriteknologi; avhengig av batteristrategi og støtteordninger",
+      "sektor": "industri"
+    },
+    {
+      "orgnr": "996819000",
+      "navn": "Vow ASA",
+      "grunn": "Avfallsbehandling og biokarbon; avhengig av avfallsregelverk og klimavirkemidler",
+      "sektor": "miljo"
+    },
+    {
+      "orgnr": "916305656",
+      "navn": "Facebook Norway AS",
+      "grunn": "Meta i Norge; avhengig av DSA, personvern og markedsføringsregler",
+      "sektor": "ikt"
+    },
+    {
+      "orgnr": "929956885",
+      "navn": "Tiktok Norway AS",
+      "grunn": "TikTok i Norge; avhengig av DSA, personvern og aldersgrenser",
+      "sektor": "ikt"
+    },
+    {
+      "orgnr": "966058102",
+      "navn": "Apple AB NUF",
+      "grunn": "Apple i Norge; avhengig av DMA, forbrukerregelverk og konkurranseregler",
+      "sektor": "ikt"
+    },
+    {
+      "orgnr": "921416873",
+      "navn": "Amazon Web Services Emea Sarl, Norwegian Branch NUF",
+      "grunn": "Skytjenester; avhengig av datasenterregulering, sikkerhetsloven og anskaffelser",
+      "sektor": "ikt"
+    },
+    {
+      "orgnr": "939319891",
+      "navn": "Oracle Norge AS",
+      "grunn": "Skytjenester og programvare; avhengig av offentlige anskaffelser og sikkerhetsloven",
+      "sektor": "ikt"
+    },
+    {
+      "orgnr": "914526647",
+      "navn": "Reitan Retail AS",
+      "grunn": "Dagligvarekjede; avhengig av dagligvaretilsyn og konkurranseregler",
+      "sektor": "dagligvare"
+    },
+    {
+      "orgnr": "982254604",
+      "navn": "Rema 1000 Norge AS",
+      "grunn": "Dagligvarekjede; avhengig av dagligvaretilsyn og konkurranseregler",
+      "sektor": "dagligvare"
+    },
+    {
+      "orgnr": "910747711",
+      "navn": "Orkla ASA",
+      "grunn": "Merkevareprodusent; avhengig av tollvern, RÅK-ordningen og dagligvaretilsyn",
+      "sektor": "mat"
+    },
+    {
+      "orgnr": "977263646",
+      "navn": "Kjøpmannshuset Norge AS",
+      "grunn": "Dagligvarekjede; avhengig av dagligvaretilsyn",
+      "sektor": "dagligvare"
+    },
+    {
+      "orgnr": "939678670",
+      "navn": "Norges Bondelag",
+      "grunn": "Næringsorganisasjon for bønder; jordbruksoppgjøret og landbrukspolitikk",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "970167943",
+      "navn": "Norsk Bonde- Og Småbrukarlag",
+      "grunn": "Næringsorganisasjon for bønder; jordbruksoppgjøret",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "975349330",
+      "navn": "Norske Landbrukstenester",
+      "grunn": "Landsorganisasjon for landbrukets avløsertjenester",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "938752826",
+      "navn": "Norges Skogeierforbund",
+      "grunn": "Næringsorganisasjon for skogeiere; skogpolitikk og EU-regelverk",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "974461021",
+      "navn": "Sjømat Norge",
+      "grunn": "Næringsorganisasjon for sjømat; havbruksskatt og fiskeripolitikk",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "971273127",
+      "navn": "Nho Mat Og Drikke",
+      "grunn": "Bransjeforening for mat og drikke; avgifter og tollvern",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "971491671",
+      "navn": "Nho Service Og Handel",
+      "grunn": "Bransjeforening for handel og service",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "970168168",
+      "navn": "Nho Transport",
+      "grunn": "Bransjeforening for transport; kollektiv- og godstransport",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "968908383",
+      "navn": "Nho Elektro",
+      "grunn": "Bransjeforening for elektro",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "971274409",
+      "navn": "Sirk Norge",
+      "grunn": "Returselskap for emballasje; produsentansvar",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "987627166",
+      "navn": "Norsk Fjernvarme Og Overskuddsenergi",
+      "grunn": "Bransjeforening for fjernvarme",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "974425025",
+      "navn": "Norsk Bioenergiforening",
+      "grunn": "Bransjeforening for bioenergi",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "979610548",
+      "navn": "Boligprodusentenes Forening",
+      "grunn": "Bransjeforening for boligprodusenter; plan- og bygningsloven",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "950850493",
+      "navn": "Norske Boligbyggelags Landsforbund SA",
+      "grunn": "Interesseorganisasjon for boligbyggelag; boligpolitikk",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "987179384",
+      "navn": "Rif",
+      "grunn": "Bransjeforening for rådgivende ingeniører; anskaffelser og byggeregler",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "937052766",
+      "navn": "Obos BBL",
+      "grunn": "Boligbyggelag og eiendom; plan- og bygningsloven og boligpolitikk",
+      "sektor": "bygg"
+    },
+    {
+      "orgnr": "992587776",
+      "navn": "Selvaag Bolig ASA",
+      "grunn": "Boligutvikling; plan- og bygningsloven",
+      "sektor": "bygg"
+    },
+    {
+      "orgnr": "923265562",
+      "navn": "Mustad Eiendom AS",
+      "grunn": "Næringseiendom; plan- og bygningsloven",
+      "sektor": "bygg"
+    },
+    {
+      "orgnr": "985081654",
+      "navn": "Malling & Co Forvaltning AS",
+      "grunn": "Eiendomsforvaltning; eiendomsregelverk",
+      "sektor": "bygg"
+    },
+    {
+      "orgnr": "886581432",
+      "navn": "Aker ASA",
+      "grunn": "Industriinvestor; eierskap i energi, sjømat og industri",
+      "sektor": "kapital"
+    },
+    {
+      "orgnr": "938702675",
+      "navn": "Af Gruppen ASA",
+      "grunn": "Entreprenør; offentlige anskaffelser og byggeregler",
+      "sektor": "bygg"
+    },
+    {
+      "orgnr": "963865724",
+      "navn": "Norconsult ASA",
+      "grunn": "Rådgivende ingeniører; offentlige anskaffelser",
+      "sektor": "radgivning"
+    },
+    {
+      "orgnr": "944384448",
+      "navn": "Stiftelsen Kirkens Bymisjon",
+      "grunn": "Ideell velferdsaktør; avhengig av offentlige anskaffelser og tilskudd",
+      "sektor": "omsorg"
+    },
+    {
+      "orgnr": "938498318",
+      "navn": "Frelsesarmeen",
+      "grunn": "Ideell velferdsaktør; avhengig av offentlige anskaffelser og tilskudd",
+      "sektor": "omsorg"
+    },
+    {
+      "orgnr": "970168001",
+      "navn": "Norske Kvinners Sanitetsforening",
+      "grunn": "Ideell helse- og velferdsaktør",
+      "sektor": "omsorg"
+    },
+    {
+      "orgnr": "826157062",
+      "navn": "Læringsverkstedet Gruppen AS",
+      "grunn": "Privat barnehagekjede; avhengig av barnehageloven og finansiering",
+      "sektor": "utdanning"
+    },
+    {
+      "orgnr": "980018563",
+      "navn": "Norlandia Barnehagene AS",
+      "grunn": "Privat barnehagekjede; avhengig av barnehageloven og finansiering",
+      "sektor": "utdanning"
+    },
+    {
+      "orgnr": "983993737",
+      "navn": "Norske Fag- Og Friskolers Landsforbund",
+      "grunn": "Interesseorganisasjon for friskoler; friskoleloven",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "971538910",
+      "navn": "Kristne Friskolers Forbund",
+      "grunn": "Interesseorganisasjon for kristne friskoler; friskoleloven",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "924927194",
+      "navn": "Ocean Oasis AS",
+      "grunn": "Landbasert havbruk og FoU; avhengig av akvakulturregelverk",
+      "sektor": "sjomat"
+    },
+    {
+      "orgnr": "924544511",
+      "navn": "Norwegian Hydrogen AS",
+      "grunn": "Hydrogenproduksjon; avhengig av hydrogenstrategi og Enova",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "992943718",
+      "navn": "Kitemill AS",
+      "grunn": "Luftbåren vindkraft; avhengig av energiregelverk og støtteordninger",
+      "sektor": "energi"
+    },
+    {
+      "orgnr": "926867970",
+      "navn": "Avarn Security Group Holding AS",
+      "grunn": "Morselskap i Avarn-konsernet (konsernregnskap)",
+      "sektor": "vakt"
+    },
+    {
+      "orgnr": "889158212",
+      "navn": "Sector Alarm Holding AS",
+      "grunn": "Morselskap i Sector Alarm-konsernet (konsernregnskap)",
+      "sektor": "vakt"
     }
   ]
 }

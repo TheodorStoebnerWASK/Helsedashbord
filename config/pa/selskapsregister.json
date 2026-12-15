@@ -1,0 +1,2421 @@
+{
+ "_kommentar": "Intern styring av selskapsregisteret i WA Public Affairs. «salg» angir om virksomheten kan inngå i salgsarbeidet; false betyr at den bare brukes som politisk aktør (analyse, interessentkart, høringer). Konsern kobles bare når morselskapet leverer konsernregnskap til Regnskapsregisteret og datterselskapet er registrert i konsern. Ingen kundeopplysninger.",
+ "kontrollert": "2026-12-15",
+ "salg": [
+  {
+   "orgnr": "986399445",
+   "navn": "Innovasjon Norge",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "987414502",
+   "navn": "Fellesordningen For Avtalefestet Pensjon",
+   "salg": false,
+   "grunn": "Avtalefestet pensjonsordning styrt av partene i arbeidslivet"
+  },
+  {
+   "orgnr": "940231531",
+   "navn": "Bankenes Sikringsfond",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "971346329",
+   "navn": "Ryfylke Landbrukstenester SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971358017",
+   "navn": "Norske Landbrukstenester Hordaland SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971454709",
+   "navn": "Landbrukstenester Hå SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971347961",
+   "navn": "Haugaland Avløysarlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971344091",
+   "navn": "Time & Klepp Avløysarlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971386843",
+   "navn": "Levanger Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "974254514",
+   "navn": "Landbrukstenester Folgefonna SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "974249413",
+   "navn": "Dalane Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "871343012",
+   "navn": "Dalane Og Gjesdal Landbrukstenester SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971297158",
+   "navn": "Landbrukstjenester Nord Østerdal SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971382112",
+   "navn": "Landbrukstjenester I Sør-trøndelag SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971325429",
+   "navn": "Landbrukstjenester Telemark SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971338504",
+   "navn": "Avløysarlaget Nord-jæren SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "979271603",
+   "navn": "Landbrukstjenester Sør SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971252855",
+   "navn": "Landbrukstjenester Østfold SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971365145",
+   "navn": "Nlt Sunnfjord SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971365994",
+   "navn": "Landbrukstenester Nordfjord SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971321040",
+   "navn": "Vestfold Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971384425",
+   "navn": "Landbrukstjenester Midt-trøndelag SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "976041593",
+   "navn": "Avløserlaget I Lillehammerregionen SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971380365",
+   "navn": "Indre Fosen Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971364068",
+   "navn": "Ytre Sogn Og Sunnfjord Landbrukstenester SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971579250",
+   "navn": "Landbrukstjenester Gauldal Og Røros SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971268832",
+   "navn": "Landbrukstjenester Akershus SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971291850",
+   "navn": "Landbrukstjenester Hedmarken SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "871366802",
+   "navn": "Vest Landbrukstenester SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971381973",
+   "navn": "Rennebu Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971354488",
+   "navn": "Etne Avløysarlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971295937",
+   "navn": "Landbrukstjenester Øst SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "975931366",
+   "navn": "Helgeland Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971388870",
+   "navn": "Namdal Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "862929802",
+   "navn": "Oppdal Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971357991",
+   "navn": "Norske Landsbrukstenester Voss SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "977162548",
+   "navn": "Landbrukstjenester Fosen SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971375426",
+   "navn": "Nlt Indre Nordmøre SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971300329",
+   "navn": "Lesja Og Dovre Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971364610",
+   "navn": "Jølster Landbrukstenester SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971394560",
+   "navn": "Landbrukstjenester Salten Og Lofoten SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971380837",
+   "navn": "Åfjord Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971355018",
+   "navn": "Sveio Avløysarlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971535857",
+   "navn": "Fron Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971386665",
+   "navn": "Frosta Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971385669",
+   "navn": "Innherred Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971369353",
+   "navn": "Vanylven Landbrukstenester SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "979516185",
+   "navn": "Landbrukstjenester Buskerud SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971512628",
+   "navn": "Nordre Land Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971356359",
+   "navn": "Landbrukstenester Sunnhordland SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "970921621",
+   "navn": "Landbrukstjenesten Midtre Hålogaland SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971537906",
+   "navn": "Valdres Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971307145",
+   "navn": "Vang Avløysarlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971521465",
+   "navn": "Vestre Slidre Avløysarlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "955290844",
+   "navn": "Verdal Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971300809",
+   "navn": "Skjåk Avløysarlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971515880",
+   "navn": "Landbrukstjenester Indre Østfold SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "871528942",
+   "navn": "Landbrukstjenester Hadeland - Toten SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971391529",
+   "navn": "Brønnøy Landbrukstjenester SA",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "959690219",
+   "navn": "Florølandets Transportarbeiderlag",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "971105380",
+   "navn": "Brevik Losse & Lastearbeider Forening",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "971075252",
+   "navn": "Fagforbundet",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "884026172",
+   "navn": "Utdanningsforbundet",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "971032146",
+   "navn": "Ks-kommunesektorens Organisasjon",
+   "salg": false,
+   "grunn": "Kommunesektorens organisasjon (myndighetsnær)"
+  },
+  {
+   "orgnr": "971074337",
+   "navn": "Landsorganisasjonen I Norge",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "960893506",
+   "navn": "Norsk Sykepleierforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "940698332",
+   "navn": "Den Norske Turistforening Oslo Og Omegn",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971420782",
+   "navn": "Tekna-teknisk-naturvitenskapelig Forening",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "856331482",
+   "navn": "Nito - Norges Ingeniør - Og Teknologorganisasjon",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "960474341",
+   "navn": "Den Norske Legeforening",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "950956828",
+   "navn": "Fellesforbundet",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "970217215",
+   "navn": "Delta",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "946846856",
+   "navn": "Dnt Stavanger Og Omegn",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971435755",
+   "navn": "Forbundet Styrke",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "939798617",
+   "navn": "Handel Og Kontor I Norge",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "983646670",
+   "navn": "Trondhjems Svømme & Livredningsklub",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "977355311",
+   "navn": "Klemetsrud Idrettslag",
+   "salg": false,
+   "grunn": "Idrettslag eller lokal klubb"
+  },
+  {
+   "orgnr": "971480270",
+   "navn": "Parat",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "871096082",
+   "navn": "Norsk Arbeidsmandsforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "918303391",
+   "navn": "Oslo Badstuforening",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "970168419",
+   "navn": "Norsk Psykologforening",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "970088466",
+   "navn": "Studentersamfundet I Trondhjem",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "967371696",
+   "navn": "Econa",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "990615233",
+   "navn": "Aalesunds Svømme Og Livredningsklubb",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "923338713",
+   "navn": "Nabolagsfabrikken",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "980331105",
+   "navn": "Finansforbundet",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "971422505",
+   "navn": "Forskerforbundet",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "971021373",
+   "navn": "Norges Handelshøyskoles Studentforening",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "994889125",
+   "navn": "Psykiatrialliansen Bil",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "970168087",
+   "navn": "Norges Juristforbund",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "870953852",
+   "navn": "Fo (fellesorganisasjonen)",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "938709599",
+   "navn": "Norsk Sjømannsforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "993062189",
+   "navn": "Asker Idrettsråd",
+   "salg": false,
+   "grunn": "Idrettslag eller lokal klubb"
+  },
+  {
+   "orgnr": "840414892",
+   "navn": "Norsk Fysioterapeutforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "970323910",
+   "navn": "Pensjonistforbundet",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971277270",
+   "navn": "Samfunnsviterne",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "995415542",
+   "navn": "Kongsvinger Danseklubb - Victory Dance",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971122900",
+   "navn": "Bergens Kunstforening",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971518669",
+   "navn": "Norges Livredningsselskap Romerike Krets",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "871000352",
+   "navn": "Politiets Fellesforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "970167986",
+   "navn": "Negotia",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "954402762",
+   "navn": "Dnt Sunnmøre",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "990283710",
+   "navn": "Sædalen Idrettslag",
+   "salg": false,
+   "grunn": "Idrettslag eller lokal klubb"
+  },
+  {
+   "orgnr": "937454392",
+   "navn": "Lagunen Senterforening",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "997633970",
+   "navn": "Nøtterøy Turn",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "920021220",
+   "navn": "Rykkinn Frivilligsentral",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "975680800",
+   "navn": "Skjoldtun Kvinne- Og Familielag",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "971103647",
+   "navn": "Norsk Nærings- Og Nytelsesmiddelarbeiderforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "919899476",
+   "navn": "Paintnsip AS",
+   "salg": false,
+   "grunn": "Lokal virksomhet uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "971112964",
+   "navn": "Fellesforbundet Avdeling 670",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "880522892",
+   "navn": "El Og It Forbundet",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "982708257",
+   "navn": "Creo - Forbundet For Kunst Og Kultur",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "971424079",
+   "navn": "Norske Selskab",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "871097682",
+   "navn": "Fellesforbundet Avd 600 Bygningsarbeidernes Fagforening",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "971460458",
+   "navn": "Nesbru Kvinne- Og Familielag",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "938429596",
+   "navn": "Norsk Journalistlag",
+   "salg": false,
+   "grunn": "Profesjonsorganisasjon for arbeidstakere"
+  },
+  {
+   "orgnr": "940469376",
+   "navn": "Lederne",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "979255489",
+   "navn": "Haugesund Håndverkerforening",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "972422169",
+   "navn": "Dnt Telemark",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "933540103",
+   "navn": "Roan Frivilligsentral",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "995224089",
+   "navn": "Sarpsborg Danseklubb",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "995596431",
+   "navn": "Å Grendalag",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "870167962",
+   "navn": "Den Norske Tannlegeforening",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "993841994",
+   "navn": "2dance Danseklubb",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "956386977",
+   "navn": "Bergen Og Hordaland Turlag",
+   "salg": false,
+   "grunn": "Lokal forening eller frivillig organisasjon"
+  },
+  {
+   "orgnr": "974266997",
+   "navn": "Norsk Sjøoffisersforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "970167935",
+   "navn": "Det Norske Maskinistforbund",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "970169237",
+   "navn": "Farmasiforbundet",
+   "salg": false,
+   "grunn": "Fagforening eller arbeidstakerorganisasjon"
+  },
+  {
+   "orgnr": "968765043",
+   "navn": "Concept Communication AS",
+   "salg": false,
+   "grunn": "Kommunikasjons- eller reklamebyrå (konkurrent)"
+  },
+  {
+   "orgnr": "980129942",
+   "navn": "Try AS",
+   "salg": false,
+   "grunn": "Kommunikasjons- eller reklamebyrå (konkurrent)"
+  },
+  {
+   "orgnr": "924607386",
+   "navn": "Abmarketing AS",
+   "salg": false,
+   "grunn": "Kommunikasjons- eller reklamebyrå (konkurrent)"
+  },
+  {
+   "orgnr": "927445875",
+   "navn": "Dentsu Norge AS",
+   "salg": false,
+   "grunn": "Kommunikasjons- eller reklamebyrå (konkurrent)"
+  },
+  {
+   "orgnr": "985087776",
+   "navn": "Publicis Communications Norway AS",
+   "salg": false,
+   "grunn": "Kommunikasjons- eller reklamebyrå (konkurrent)"
+  },
+  {
+   "orgnr": "991045449",
+   "navn": "Wpp Media Norway AS",
+   "salg": false,
+   "grunn": "Kommunikasjons- eller reklamebyrå (konkurrent)"
+  },
+  {
+   "orgnr": "983744516",
+   "navn": "Folkehelseinstituttet",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "971349077",
+   "navn": "Havforskningsinstituttet",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "988983837",
+   "navn": "Nibio - Norsk Institutt For Bioøkonomi",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "971274042",
+   "navn": "Meteorologisk Institutt",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "970955623",
+   "navn": "Veterinærinstituttet",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "970188290",
+   "navn": "Norges Geologiske Undersøkelse",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "971022264",
+   "navn": "Norsk Polarinstitutt",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "874761222",
+   "navn": "Statens Arbeidsmiljøinstitutt",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "974761017",
+   "navn": "Politihøgskolen",
+   "salg": false,
+   "grunn": "Offentlig myndighet eller forvaltningsnær institusjon"
+  },
+  {
+   "orgnr": "971364041",
+   "navn": "Landbrukstenester Sogn SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "971299738",
+   "navn": "Gjøvik Avløserlag SA",
+   "salg": false,
+   "grunn": "Lokalt avløserlag"
+  },
+  {
+   "orgnr": "931505068",
+   "navn": "Night & Day Security AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "931761447",
+   "navn": "Raven Security AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "916122225",
+   "navn": "Sos Event Security AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "997504755",
+   "navn": "Vaktcompaniet AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "985402264",
+   "navn": "Hønefoss Vaktselskap AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "926284983",
+   "navn": "Sentrum Vekter AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "914852633",
+   "navn": "Agder Sikkerhet AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "994344943",
+   "navn": "Nilsens Vakttjenester AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "911596571",
+   "navn": "City Security Group AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "931539124",
+   "navn": "Central Security AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "988769762",
+   "navn": "Vekter Og Alarmservice AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "920223982",
+   "navn": "Vaktgruppen Romerike AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "915942415",
+   "navn": "M-16 Akershus Vaktselskap AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "924860405",
+   "navn": "Nasjonal Vaktservice AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "917933286",
+   "navn": "Nidaros Security AS",
+   "salg": true,
+   "grunn": "Vaktselskap; flyttes til vakt og sikkerhet"
+  },
+  {
+   "orgnr": "997234731",
+   "navn": "Armita Invest AS",
+   "salg": false,
+   "grunn": "Enkeltbutikk eller bakeri uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "941240801",
+   "navn": "Haugli Bakeri Butikk AS",
+   "salg": false,
+   "grunn": "Enkeltbutikk eller bakeri uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "931449826",
+   "navn": "Kioskdrift Guttormsen AS",
+   "salg": false,
+   "grunn": "Enkeltbutikk eller bakeri uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "927984695",
+   "navn": "Butikkdrift Tka AS",
+   "salg": false,
+   "grunn": "Enkeltbutikk eller bakeri uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "911859459",
+   "navn": "Butikkdrift Kristiansen AS",
+   "salg": false,
+   "grunn": "Enkeltbutikk eller bakeri uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "919429461",
+   "navn": "Dagligvare Stabekk AS",
+   "salg": false,
+   "grunn": "Enkeltbutikk eller bakeri uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "914055105",
+   "navn": "Baker Østby AS",
+   "salg": false,
+   "grunn": "Enkeltbutikk eller bakeri uten selvstendig politisk eksponering"
+  },
+  {
+   "orgnr": "967727970",
+   "navn": "Orion Pharma AS",
+   "salg": true,
+   "grunn": "Legemiddelselskap eller grossist med regulatorisk eksponering"
+  },
+  {
+   "orgnr": "920498175",
+   "navn": "Castle Hills AS",
+   "salg": true,
+   "grunn": "Legemiddelselskap eller grossist med regulatorisk eksponering"
+  },
+  {
+   "orgnr": "976313682",
+   "navn": "Swedish Orphan Biovitrum AS",
+   "salg": true,
+   "grunn": "Legemiddelselskap eller grossist med regulatorisk eksponering"
+  },
+  {
+   "orgnr": "987592567",
+   "navn": "Oslo Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "926180711",
+   "navn": "Kristiansand Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "945510552",
+   "navn": "Trondheim Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "989049267",
+   "navn": "Molde Og Romsdal Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "963706820",
+   "navn": "Karmsund Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "971035714",
+   "navn": "Tromsø Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "980564355",
+   "navn": "Aurland Hamnevesen KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "814502112",
+   "navn": "Husøy Terminalen AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "986712720",
+   "navn": "Kristiansund Og Nordmøre Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "927008181",
+   "navn": "Fjord Base Holding AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "984030460",
+   "navn": "Sandnes Havneterminal AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "970937099",
+   "navn": "Borg Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "979322151",
+   "navn": "Remøy Management AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "933665003",
+   "navn": "Westport Moss AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "860982242",
+   "navn": "Nordfjord Service Terminal AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "931666002",
+   "navn": "Lossing AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "932610310",
+   "navn": "Inchcape Shipping Services AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "974789019",
+   "navn": "Narvik Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "928888312",
+   "navn": "Fjord Shipping AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "987644095",
+   "navn": "Cmb.tech Norway AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "933239098",
+   "navn": "Ålesundregionens Havnevesen IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "971035684",
+   "navn": "Mo I Rana Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "947044834",
+   "navn": "Samskip AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "970940510",
+   "navn": "Grenland Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "931717235",
+   "navn": "Drammen Havn AS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "970541012",
+   "navn": "Arendal Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "974795027",
+   "navn": "Hammerfest Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "970542493",
+   "navn": "Bodø Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "942139241",
+   "navn": "Larvik Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "971033339",
+   "navn": "Moss Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "914531748",
+   "navn": "Helgeland Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "971035749",
+   "navn": "Harstad Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "871185212",
+   "navn": "Stavangerregionen Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "986833927",
+   "navn": "Brønnøy Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "812829572",
+   "navn": "Båtsfjord Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "976470923",
+   "navn": "Vardø Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "985755930",
+   "navn": "Sortland Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "974761521",
+   "navn": "Florø Hamn Kinn Kommune KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "974795035",
+   "navn": "Alta Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "922203083",
+   "navn": "Kirkenes Havn Sør-varanger Kommunalt Foretak",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "992636459",
+   "navn": "Nordkappregionen Havn IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "914525861",
+   "navn": "Nord-trøndelag Havn Rørvik IKS",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "871034982",
+   "navn": "Sandnes Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "990742715",
+   "navn": "Mosjøen Havn KF",
+   "salg": true,
+   "grunn": "Havn eller terminal; avhengig av havne- og farvannsloven og transportpolitikk"
+  },
+  {
+   "orgnr": "996953556",
+   "navn": "Mer Film AS",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "931868780",
+   "navn": "Artistfellesskapet AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "931176765",
+   "navn": "Aurora Kino AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "991892931",
+   "navn": "Folketeateret Oslo AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "932243725",
+   "navn": "Jsg Event AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "979177003",
+   "navn": "Totonor Eiendom AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "980686531",
+   "navn": "Spilleriet AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "891287062",
+   "navn": "Pstereo AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "912238504",
+   "navn": "Terminalen Byscene AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "974773201",
+   "navn": "Haugesund Kino Og Konserthus KF",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "992614145",
+   "navn": "Polaris Media ASA",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "985072612",
+   "navn": "Tou Scene AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "976260090",
+   "navn": "Klippen Lydsystemer AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "988067075",
+   "navn": "Oi! Trøndersk Mat Og Drikke AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "983569285",
+   "navn": "2entertain Norge AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "927007665",
+   "navn": "Skur 53 AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "923938575",
+   "navn": "Østfold Teater AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "988238244",
+   "navn": "Kinosør AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "926917161",
+   "navn": "Svømmehallen Scene AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "975965961",
+   "navn": "Chat Noir AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "985257965",
+   "navn": "Tv Visjon Norge AS",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "932354314",
+   "navn": "Sykehusklovnene STI",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "914250633",
+   "navn": "Spygames AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "915449158",
+   "navn": "Nexiko AS",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "927608413",
+   "navn": "Fiskepiren AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "933882152",
+   "navn": "Happy Sheriff AS",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "977208068",
+   "navn": "Momarken Toto AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "998404398",
+   "navn": "Havferd AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "985421013",
+   "navn": "Feelgood Film Og Tv AS",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "983489257",
+   "navn": "Bergen Kino AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "988770914",
+   "navn": "Filmreaktor AS",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "971276223",
+   "navn": "Nordic Black Theatre STI",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "923941703",
+   "navn": "Watch Media Norway AS",
+   "salg": true,
+   "grunn": "Medie- eller produksjonsselskap; avhengig av mediestøtte og insentivordninger"
+  },
+  {
+   "orgnr": "917910146",
+   "navn": "Eventi AS",
+   "salg": false,
+   "grunn": "Lokal scene, eventselskap, kino eller spillsted"
+  },
+  {
+   "orgnr": "948554062",
+   "navn": "Studentsamskipnaden Sio",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "947506579",
+   "navn": "Sit Studentsamskipnaden I Gjøvik, Ålesund Og Trondheim",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "958673027",
+   "navn": "Norges Arktiske Studentsamskipnad",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "944383832",
+   "navn": "Norges Automobil-forbund",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "954676250",
+   "navn": "Studentsamskipnaden I Stavanger",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "957914330",
+   "navn": "Kfuk-kfum Norge",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "914458811",
+   "navn": "Studentsamskipnaden I Sørøst-norge",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "943762236",
+   "navn": "Human Etisk Forbund",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "955222261",
+   "navn": "Studentsamskipnaden I Ås",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "951103217",
+   "navn": "Nord Studentsamskipnad",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "970148698",
+   "navn": "Amnesty International Norge",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "985833362",
+   "navn": "Stiftelsen Antidoping Norge",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "982820898",
+   "navn": "Stine Sofies Stiftelse",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "956204860",
+   "navn": "Studentsamskipnaden I Innlandet",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "956792150",
+   "navn": "Norges Jeger- Og Fiskerforbund",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "952330071",
+   "navn": "Stiftelsen Wwf Verdens Naturfond",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "970221115",
+   "navn": "Framtiden I Våre Hender",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "985828806",
+   "navn": "Regnskogfondet",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "971043059",
+   "navn": "Forent / Foreint",
+   "salg": false,
+   "grunn": "Fagforening"
+  },
+  {
+   "orgnr": "875627422",
+   "navn": "Kulturskolerådet",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "915972438",
+   "navn": "Unicef-komiteen I Norge STI",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "970133410",
+   "navn": "Trygg Trafikk",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "936575668",
+   "navn": "Den Norske Advokatforening",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "971160047",
+   "navn": "Norges Musikkorps Forbund",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "971454415",
+   "navn": "Oslofjordens Friluftsråd",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "996009041",
+   "navn": "Stiftelsen Geitmyra Matkultursenter For Barn",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "975926494",
+   "navn": "Stiftelsen Asta",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "971021160",
+   "navn": "Rådgivning Om Spiseforstyrrelser",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "971275510",
+   "navn": "Noah - For Dyrs Rettigheter",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "984913885",
+   "navn": "Stiftelsen Nordnorsk Vitensenter",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "994248243",
+   "navn": "Operatørenes Forening For Beredskap",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "979469241",
+   "navn": "Den Norske Turistforening",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "970167994",
+   "navn": "Fortidsminneforeningen",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "933632105",
+   "navn": "Born To Play STI",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "911184354",
+   "navn": "Trondhjems Turistforening",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "943838240",
+   "navn": "4h Norge",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "991497137",
+   "navn": "Riksscene For Nasjonal Og Internasjonal Folkemusikk, Joik Og Folkedans STI",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "994316206",
+   "navn": "The Association For The Extractive Industries Transparency Initiative (eiti)",
+   "salg": false,
+   "grunn": "Sekretariat for internasjonalt initiativ"
+  },
+  {
+   "orgnr": "938418837",
+   "navn": "Norges Naturvernforbund",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "971279362",
+   "navn": "Stiftelsen Miljømerking I Norge",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "970954406",
+   "navn": "Funksjonshemmedes Fellesorganisasjon Ffo",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "986327401",
+   "navn": "Stiftelsen Miljøfyrtårn",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "971486201",
+   "navn": "Juridisk Rådgivning For Kvinner",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "940426987",
+   "navn": "Unge Kunstneres Samfund",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "918493352",
+   "navn": "Joy Norge",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "966804130",
+   "navn": "Iogt I Norge",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "936181813",
+   "navn": "Stiftelsen Pomo",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "950948728",
+   "navn": "Studentsamskipnaden I Volda",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "919814888",
+   "navn": "Stiftelsen Maritastiftelsen & Erikshjälpen Second Hand",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "971492937",
+   "navn": "Antirasistisk Senter STI",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "948778599",
+   "navn": "Miljøstiftelsen Bellona",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "913552490",
+   "navn": "Stiftelsen Design Og Arkitektur Norge",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "979560540",
+   "navn": "Föreningen Greenpeace Norden",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "977182697",
+   "navn": "Stiftelsen Grid-arendal",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "980342689",
+   "navn": "Stiftelsen Arkivet",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "926353667",
+   "navn": "Kulturbanken",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "971273003",
+   "navn": "Hovedorganisasjonen Ka",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "935300770",
+   "navn": "Stiftelsen Den Rosa Sko",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "838111092",
+   "navn": "Nordisk Skibsrederforening",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "951000175",
+   "navn": "Studentsamskipnaden I Østfold",
+   "salg": false,
+   "grunn": "Forvaltningsnær institusjon (studentsamskipnad)"
+  },
+  {
+   "orgnr": "994451952",
+   "navn": "Stiftelsen Verdighetsenteret",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "971274859",
+   "navn": "Fn-sambandet I Norge",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "984143028",
+   "navn": "Zero Emission Resource Organisation STI",
+   "salg": true,
+   "grunn": "Nasjonal interesse- eller bransjeorganisasjon med eget påvirkningsarbeid"
+  },
+  {
+   "orgnr": "877155102",
+   "navn": "Raftostiftelsen",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "970554823",
+   "navn": "Ungdom Og Fritid - Landsforeningen For Fritidsklubber Og Ungdomshus",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "927441594",
+   "navn": "Fram",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "963456425",
+   "navn": "Studentenes Og Akademikernes Internasjonale Hjelpefond",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "933011275",
+   "navn": "Ungdom I Aktivitet Norge (ua)",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "970168990",
+   "navn": "Norges Husflidslag",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "993006661",
+   "navn": "Noref Senter For Internasjonal Konfliktløsning STI",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "993737593",
+   "navn": "Det Europeiske Wergelandsenteret STI",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "871545472",
+   "navn": "Foreningen For Omplassering Av Dyr Fod",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "971274018",
+   "navn": "Norges Kfuk Kfum Speidere",
+   "salg": false,
+   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+  },
+  {
+   "orgnr": "970955992",
+   "navn": "Norsk Utenrikspolitisk Institutt",
+   "salg": false,
+   "grunn": "Statlig forskningsinstitutt (forvaltningsorgan)"
+  },
+  {
+   "orgnr": "971525061",
+   "navn": "Folketrygdfondet",
+   "salg": false,
+   "grunn": "Statlig forvaltningsorgan"
+  },
+  {
+   "orgnr": "916305656",
+   "navn": "Facebook Norway AS",
+   "salg": true,
+   "grunn": "Næringskoden gir feil bilde; virksomheten er regulatorisk eksponert"
+  },
+  {
+   "orgnr": "911572656",
+   "navn": "Uber Norway AS",
+   "salg": true,
+   "grunn": "Næringskoden gir feil bilde; virksomheten er regulatorisk eksponert"
+  },
+  {
+   "orgnr": "939678670",
+   "navn": "Norges Bondelag",
+   "salg": true,
+   "grunn": "Næringskoden gir feil bilde; virksomheten er regulatorisk eksponert"
+  },
+  {
+   "orgnr": "950850493",
+   "navn": "Norske Boligbyggelags Landsforbund SA",
+   "salg": true,
+   "grunn": "Næringskoden gir feil bilde; virksomheten er regulatorisk eksponert"
+  }
+ ],
+ "konsern": [
+  {
+   "orgnr": "992147377",
+   "navn": "Avarn Security Aviation AS",
+   "mor": "926867970",
+   "morNavn": "Avarn Security Group Holding AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "912041557",
+   "navn": "Avarn Security Service AS",
+   "mor": "926867970",
+   "morNavn": "Avarn Security Group Holding AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "915453597",
+   "navn": "Sector Alarm Drift AS",
+   "mor": "889158212",
+   "morNavn": "Sector Alarm Holding AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "915453732",
+   "navn": "Sector Alarm Als AS",
+   "mor": "889158212",
+   "morNavn": "Sector Alarm Holding AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "980038300",
+   "navn": "Nammo Raufoss AS",
+   "mor": "979984731",
+   "morNavn": "Nammo AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "979340354",
+   "navn": "Kitron AS",
+   "mor": "976605713",
+   "morNavn": "Kitron ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "894759372",
+   "navn": "Rema Distribusjon Norge AS",
+   "mor": "914526647",
+   "morNavn": "Reitan Retail AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "971047917",
+   "navn": "Norgesgruppen Data AS",
+   "mor": "819731322",
+   "morNavn": "Norgesgruppen ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "932783649",
+   "navn": "Meny Mlh AS",
+   "mor": "819731322",
+   "morNavn": "Norgesgruppen ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "985315728",
+   "navn": "Norgesgruppen Spar Midt-norge AS",
+   "mor": "819731322",
+   "morNavn": "Norgesgruppen ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "993224146",
+   "navn": "Norgesgruppen Hr-tjenester AS",
+   "mor": "819731322",
+   "morNavn": "Norgesgruppen ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "982187001",
+   "navn": "Rema Distribusjon Import AS",
+   "mor": "914526647",
+   "morNavn": "Reitan Retail AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "911610744",
+   "navn": "Mowi Feed AS",
+   "mor": "964118191",
+   "morNavn": "Mowi ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "932538032",
+   "navn": "Lerøy Havbruk Service AS",
+   "mor": "975350940",
+   "morNavn": "Lerøy Seafood Group ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "993373710",
+   "navn": "Wilhelmsen Global Business Services AS",
+   "mor": "995277905",
+   "morNavn": "Wilh. Wilhelmsen Holding ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "937270062",
+   "navn": "Norsk Gjenvinning AS",
+   "mor": "937270151",
+   "morNavn": "Ng Nordic AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "983413161",
+   "navn": "Norsk Gjenvinning Metall AS",
+   "mor": "937270151",
+   "morNavn": "Ng Nordic AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "989717316",
+   "navn": "Thon Gardermoen AS",
+   "mor": "938050287",
+   "morNavn": "Thon Holding AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "966840528",
+   "navn": "Salmar Farming AS",
+   "mor": "960514718",
+   "morNavn": "Salmar ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "985848718",
+   "navn": "Lerøy Midt AS",
+   "mor": "975350940",
+   "morNavn": "Lerøy Seafood Group ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "985940460",
+   "navn": "Lerøy Aurora AS",
+   "mor": "975350940",
+   "morNavn": "Lerøy Seafood Group ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "886813082",
+   "navn": "Lerøy Vest AS",
+   "mor": "975350940",
+   "morNavn": "Lerøy Seafood Group ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "935509920",
+   "navn": "Måsøval Drift AS",
+   "mor": "933792854",
+   "morNavn": "Måsøval AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "937543948",
+   "navn": "Salmar Settefisk AS",
+   "mor": "960514718",
+   "morNavn": "Salmar ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "917056595",
+   "navn": "Lerøy Fossen AS",
+   "mor": "975350940",
+   "morNavn": "Lerøy Seafood Group ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "932986493",
+   "navn": "Måsøval Harvest AS",
+   "mor": "933792854",
+   "morNavn": "Måsøval AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "985057265",
+   "navn": "Sporveien T-banen AS",
+   "mor": "915070434",
+   "morNavn": "Sporveien AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "985057192",
+   "navn": "Sporveien Trikken AS",
+   "mor": "915070434",
+   "morNavn": "Sporveien AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "917374988",
+   "navn": "Vy Tog AS",
+   "mor": "984661177",
+   "morNavn": "Vygruppen AS",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "954630668",
+   "navn": "Wilhelmsen Marine Personnel (norway) AS",
+   "mor": "995277905",
+   "morNavn": "Wilh. Wilhelmsen Holding ASA",
+   "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  }
+ ],
+ "sektor": [
+  {
+   "orgnr": "915826946",
+   "navn": "Siemens Energy AS",
+   "under": [
+    "energi",
+    "industri"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "921186061",
+   "navn": "Hitachi Energy Norway AS",
+   "under": [
+    "energi",
+    "industri"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "827459232",
+   "navn": "Fred. Olsen Renewables AS",
+   "under": [
+    "energi"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "925544590",
+   "navn": "Deep Wind Offshore AS",
+   "under": [
+    "energi"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "929625021",
+   "navn": "Norsk Kjernekraft AS",
+   "under": [
+    "energi"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "974533014",
+   "navn": "Autostore AS",
+   "under": [
+    "ikt",
+    "industri"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "932597187",
+   "navn": "Stack Infrastructure Norway Opco AS",
+   "under": [
+    "ikt"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "922949891",
+   "navn": "Bulk Infrastructure Group AS",
+   "under": [
+    "ikt"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "996838196",
+   "navn": "Alk-abellò Nordic NUF",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "922884889",
+   "navn": "Chiesi Pharma Ab Filial Norge NUF",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "927997894",
+   "navn": "Almirall AS",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "990646066",
+   "navn": "Nykode Therapeutics ASA",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "935506220",
+   "navn": "Oncoinvent Solutions AS",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "994297422",
+   "navn": "Thor Medical ASA",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "985012059",
+   "navn": "Navamedic ASA",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "967598593",
+   "navn": "Photocure ASA",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "920777457",
+   "navn": "Daiichi Sankyo Nordics Aps - Norway Filial NUF",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "814380572",
+   "navn": "Boston Scientific Nordic Ab Filial Norge NUF",
+   "under": [
+    "medtek"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "891043082",
+   "navn": "Nordicneurolab AS",
+   "under": [
+    "medtek"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "979819234",
+   "navn": "Gentian AS",
+   "under": [
+    "medtek"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "982749042",
+   "navn": "Pharmaq Analytiq AS",
+   "under": [
+    "legemidler",
+    "sjomat"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "995153637",
+   "navn": "Vaxxinova Norway AS",
+   "under": [
+    "legemidler",
+    "sjomat"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "921695322",
+   "navn": "Horde AS",
+   "under": [
+    "fintech"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "967727970",
+   "navn": "Orion Pharma AS",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "976313682",
+   "navn": "Swedish Orphan Biovitrum AS",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "920498175",
+   "navn": "Castle Hills AS",
+   "under": [
+    "legemidler"
+   ],
+   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  }
+ ],
+ "internasjonale": [
+  {
+   "id": "snap",
+   "navn": "Snap Inc.",
+   "sektor": "ikt",
+   "grunn": "Plattform for sosiale medier; DSA, aldersgrenser og personvern. Norsk enhet ikke bekreftet i Brreg."
+  },
+  {
+   "id": "nvidia",
+   "navn": "Nvidia",
+   "sektor": "ikt",
+   "grunn": "Brikker og KI-infrastruktur; eksportkontroll, datasentre og KI-regelverk. Ingen norsk enhet i Brreg."
+  },
+  {
+   "id": "openai",
+   "navn": "OpenAI",
+   "sektor": "ikt",
+   "grunn": "KI-tjenester; KI-forordningen, personvern og opphavsrett. Ingen norsk enhet i Brreg."
+  },
+  {
+   "id": "cip",
+   "navn": "Copenhagen Infrastructure Partners",
+   "sektor": "energi",
+   "grunn": "Investor i havvind; havenergiloven og utlysningsrunder. Norske prosjektselskaper har egne navn."
+  }
+ ]
+}

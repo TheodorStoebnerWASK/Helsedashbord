@@ -73,7 +73,7 @@ import type { SelskapKategori } from './typer';
 export interface SakSelskap { orgnr: string; navn: string; logo?: string; status: KoblingStatus; kunde: boolean; grunn: string; mulighet?: string; tilstand?: MulighetTilstand['status']; ansvarlig?: string; kategori?: SelskapKategori }
 export function kategoriFor(x: Pick<SakSelskap, 'grunn' | 'status'>): SelskapKategori {
   const g = x.grunn || '';
-  if (/^Omtalt som høringsinstans|^Har sendt høringssvar|^Offentlig virksomhet i saken|^Interesseorganisasjon i saken/u.test(g)) return 'hoeringsinstans';
+  if (/^Omtalt som høringsinstans|^Har sendt høringssvar|^Offentlig virksomhet i saken|^Interesseorganisasjon i saken|^Politisk aktør i saken/u.test(g)) return 'hoeringsinstans';
   if (/^Tidligere myndighetsdialog|^Omtalt i saksgangen/u.test(g)) return 'dialog';
   // Regulatorisk begrep fra grunnprofilen som deler få nok virksomheter: sannsynlig eksponering, men ikke nok alene for salg
   if (x.status === 'uavklart') return /^Signalet nevner «/u.test(g) ? 'sannsynlig' : 'bransje';
@@ -119,12 +119,14 @@ function lovnavn(t: string): Set<string> {
 }
 const deler = (a: Set<string>, b: Set<string>) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n; };
 /** Rollen virksomheten har i en sak: myndigheter og interesseorganisasjoner er høringsinstanser, ikke kunder for saken */
-export type Rolle = 'virksomhet' | 'myndighet' | 'organisasjon';
-export function rolleFor(info?: { form?: string; instsektor?: string }): Rolle {
+export type Rolle = 'virksomhet' | 'myndighet' | 'organisasjon' | 'aktor';
+export function rolleFor(info?: { form?: string; instsektor?: string; salg?: boolean }): Rolle {
   if (!info) return 'virksomhet';
   if (/^(?:ORGL|STAT|FYLK|KOMM|SF)$/u.test(info.form || '') && /^6/u.test(info.instsektor || '6')) return 'myndighet';
   if (/^6[15]/u.test(info.instsektor || '')) return 'myndighet';
   if ((info.form === 'FLI' || info.form === 'STI') && info.instsektor === '7000') return 'organisasjon';
+  // Tatt ut av salgsarbeidet i selskapsregisteret: politisk aktør (analyse, interessentkart, høringer), ikke kunde
+  if (info.salg === false) return 'aktor';
   return 'virksomhet';
 }
 const datoTekst = (d?: string) => (d ? new Date(d).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' }) : 'udatert');
@@ -376,7 +378,7 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
       const okX = kontekstanalyse(x).ok;
       bransje = Math.max(bransje, k?.muligTotalt || 0);
       for (const kb of k?.liste || []) {
-        if (kb.niva === 'mulig' || kb.offentlig) continue;
+        if (kb.niva === 'mulig' || kb.offentlig || kb.ikkeSalg) continue;
         const mid = `${x.id}~${kb.orgnr}`;
         const t = radar.muligheter[mid];
         if (t?.status === 'avvist') continue;
@@ -516,9 +518,10 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
     // Myndigheter og interesseorganisasjoner er høringsinstanser i saken, ikke salgsmuligheter
     for (const x of sak.selskaper) {
       const r = rolleFor(U.per.get(x.orgnr));
-      if (r !== 'virksomhet' && !(x.tilstand && ['lagret', 'vurdert', 'overfort'].includes(x.tilstand))) {
+      // Kunder og muligheter som allerede er i salgsarbeid beholdes; de vurderes for seg
+      if (r !== 'virksomhet' && !(x.tilstand && ['lagret', 'vurdert', 'overfort'].includes(x.tilstand)) && !(r === 'aktor' && x.kunde)) {
         x.status = 'uavklart'; x.mulighet = undefined;
-        if (!/^Har sendt høringssvar/u.test(x.grunn)) x.grunn = `${r === 'myndighet' ? 'Offentlig virksomhet' : 'Interesseorganisasjon'} i saken: ${x.grunn.replace(/^Tidligere myndighetsdialog i saken: /u, '')}`;
+        if (!/^Har sendt høringssvar/u.test(x.grunn)) x.grunn = `${r === 'myndighet' ? 'Offentlig virksomhet' : r === 'aktor' ? 'Politisk aktør' : 'Interesseorganisasjon'} i saken: ${x.grunn.replace(/^Tidligere myndighetsdialog i saken: /u, '')}`;
       }
       x.kategori = kategoriFor(x);
     }

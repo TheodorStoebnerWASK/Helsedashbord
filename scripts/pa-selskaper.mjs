@@ -54,6 +54,11 @@ const lesJson = async (f, d) => (existsSync(f) ? JSON.parse(await readFile(f, 'u
 const cfg = await lesJson(ROT + 'config/pa/radar-sektorer.json', { sektorer: [], hovedsektorer: [] });
 const under = cfg.sektorer.filter((s) => s.nace?.length);
 const hovedFor = Object.fromEntries(cfg.hovedsektorer.flatMap((h) => h.under.map((u) => [u, h.id])));
+// Virksomheter rådgiverne har bedt om å ha med (små, men regulatorisk eksponerte), config/pa/univers-tillegg.json.
+// De tas med også når organisasjonsformen ellers utelates (BBL, statsforetak), fordi de er kontrollert enkeltvis.
+const tilleggListe = (await lesJson(ROT + 'config/pa/univers-tillegg.json', { orgnr: [] })).orgnr;
+const tillegg = tilleggListe.map((x) => String(x.orgnr || x));
+const TILLEGG = new Set(tillegg);
 // Undersektorene sorteres med det mest presise næringskodetreffet først; den første er virksomhetens primære
 const treffUnder = (kode, inst) => under
   .map((s) => ({ id: s.id, l: Math.max(-1, ...s.nace.filter((p) => kode?.startsWith(p)).map((p) => p.length), inst && s.instsektor?.includes(inst) ? 0 : -1) }))
@@ -63,7 +68,7 @@ const treffUnder = (kode, inst) => under
 const kandidater = new Map();
 const legg = (e, kilde) => {
   // Norges Bank (sentralbanken) er en myndighet, ikke et marked
-  if (!e?.organisasjonsnummer || UTELAT_FORM.has(e.organisasjonsform?.kode) || offentlig(e) || e.institusjonellSektorkode?.kode === '3100' || e.konkurs || e.underAvvikling || e.underTvangsavviklingEllerTvangsopplosning || e.slettedato) return;
+  if (!e?.organisasjonsnummer || (!TILLEGG.has(e.organisasjonsnummer) && (UTELAT_FORM.has(e.organisasjonsform?.kode) || offentlig(e))) || e.institusjonellSektorkode?.kode === '3100' || e.konkurs || e.underAvvikling || e.underTvangsavviklingEllerTvangsopplosning || e.slettedato) return;
   const kode = e.naeringskode1?.kode;
   const u = treffUnder(kode, e.institusjonellSektorkode?.kode);
   const før = kandidater.get(e.organisasjonsnummer);
@@ -115,9 +120,6 @@ for (const sek of ['maritim', 'kritisk']) {
 // Selskaper radaren nevner ved navn i myndighetenes dokumenter
 const nevnt = new Set();
 try { for (const l of (await readFile(ROT + 'data/pa/radar/dokumenter.json', 'utf8')).split('\n')) { const m = l.match(/"orgnr":"(\d{9})"/g); if (m) for (const x of m) nevnt.add(x.slice(9, 18)); } } catch { /* ok */ }
-// Virksomheter rådgiverne har bedt om å ha med (små, men regulatorisk eksponerte), config/pa/univers-tillegg.json
-const tilleggListe = (await lesJson(ROT + 'config/pa/univers-tillegg.json', { orgnr: [] })).orgnr;
-const tillegg = tilleggListe.map((x) => String(x.orgnr || x));
 // Sektor satt av rådgiverne legges først (næringskoden sier ikke alltid hva virksomheten driver med)
 const tilleggSektor = new Map(tilleggListe.filter((x) => x.sektor).map((x) => [String(x.orgnr), x.sektor]));
 for (const o of tillegg) andre.set(o, [...(andre.get(o) || []), 'Lagt til i markedsregisteret']);

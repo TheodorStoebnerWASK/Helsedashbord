@@ -178,6 +178,10 @@ export async function GET(req: NextRequest) {
         signaler: (e?.dok || 0) + (e?.sann || 0), dokumentert: e?.dok || 0, relasjon: relasjon(k), kunde: k?.map((y) => ({ sektor: SEKTORNAVN[y.sektor] || y.sektor, status: y.status, ansvarlig: finnTeam(y.ansvarlig || '')?.navn || y.ansvarlig })), manuell: true } as ReturnType<typeof rad> & { manuell: boolean });
     }
     if (sok) rader = rader.filter((r) => r.navn.toLowerCase().includes(sok) || r.orgnr.includes(sok));
+    // Virksomheter som er tatt ut av salgsarbeidet (selskapsregisteret), vises bare ved søk eller når de allerede er
+    // kunde eller prospekt. De er fortsatt med i politisk analyse, interessentkart og høringer.
+    let utenforSalg = 0;
+    if (!sok) { const for0 = rader.length; rader = rader.filter((r) => U.per.get(r.orgnr)?.salg !== false || r.relasjon !== 'ingen'); utenforSalg = for0 - rader.length; }
     const ansvarlige = [...new Set(rader.flatMap((r) => (r.kunde || []).map((k) => k.ansvarlig).filter(Boolean)))].sort() as string[];
     if (hoved) rader = rader.filter((r) => r.hoved[0] === hoved);
     if (under) rader = rader.filter((r) => r.under[0] === under);
@@ -208,7 +212,7 @@ export async function GET(req: NextRequest) {
     rader.sort(cmp[sorter] || cmp.omsetning);
     const fylker = [...new Set(U.liste.map((s) => s.fylke).filter(Boolean))].sort() as string[];
     return Response.json({
-      totalt: rader.length, skjulteDatter, side, per, rader: rader.slice((side - 1) * per, side * per),
+      totalt: rader.length, skjulteDatter, utenforSalg, side, per, rader: rader.slice((side - 1) * per, side * per),
       // Kunder og prospekter per rådgiver (teamkortene øverst i Pitchlisten), på tvers av alle kunderegistrene
       perAnsvarlig: (() => { const m: Record<string, { kunde: number; prospekt: number }> = {}; for (const l of g.kunde.values()) { const sett = new Set<string>(); for (const k of l) { const id = finnTeam(k.ansvarlig || '')?.id; if (!id || sett.has(id + k.status)) continue; sett.add(id + k.status); m[id] ||= { kunde: 0, prospekt: 0 }; if (k.status === 'kunde') m[id].kunde++; else if (k.status === 'prospekt') m[id].prospekt++; } } return m; })(),
       valg: { sektorer: HOVEDSEKTORER.map((h) => ({ id: h.id, navn: h.navn, antall: U.liste.filter((x) => x.hoved[0] === h.id).length, under: h.under.map((u) => ({ id: u, navn: SEKTORNAVN_RADAR[u] || u, antall: U.liste.filter((x) => x.under[0] === u).length })) })), fylker, ansvarlige, storrelser: STR.map((x) => x[2]), omsetning: OMS.map((x) => x[2]), relasjoner: REL_NAVN },

@@ -131,12 +131,14 @@ export interface RadarSelskap {
   under?: string[]; lisenser?: string[];
   /** Offentlig eller administrativ aktør (helseforetak, direktorat, kommune): kan kobles, men blir aldri salgsmulighet */
   offentlig?: boolean;
+  /** Tatt ut av salgsarbeidet i selskapsregisteret (politisk aktør): kan kobles, men blir ikke salgsmulighet */
+  ikkeSalg?: boolean;
 }
 export type KoblingNiva = 'dokumentert' | 'sannsynlig' | 'mulig';
 /** dokumentert = dokumentert selskapseksponering, sannsynlig = begrunnet mulig eksponering, mulig = generell bransjerelevans.
  *  Bare de to første kan gi salgsmuligheter, kundeoppfølging og varsler. */
 export const KOBLINGNAVN: Record<KoblingNiva, string> = { dokumentert: 'Dokumentert eksponering', sannsynlig: 'Begrunnet mulig eksponering', mulig: 'Generell bransjerelevans' };
-export interface Kobling { orgnr: string; navn: string; niva: KoblingNiva; grunn: string[]; kunde: boolean; ansvarlig?: string; sektorer: string[]; offentlig?: boolean; /** Koblingen bygger bare på den automatiske grunnprofilen (næringskode) */ grunnprofil?: boolean; /** Antall virksomheter som deler begrepet */ bredde?: number; /** Begrepet kommer fra en konsesjon hos Finanstilsynet */ lisens?: boolean }
+export interface Kobling { orgnr: string; navn: string; niva: KoblingNiva; grunn: string[]; kunde: boolean; ansvarlig?: string; sektorer: string[]; offentlig?: boolean; ikkeSalg?: boolean; /** Koblingen bygger bare på den automatiske grunnprofilen (næringskode) */ grunnprofil?: boolean; /** Antall virksomheter som deler begrepet */ bredde?: number; /** Begrepet kommer fra en konsesjon hos Finanstilsynet */ lisens?: boolean }
 
 /** Hvordan en virksomhet er knyttet til en sak, fra sterkest til svakest */
 export type SelskapKategori = 'omtalt' | 'hoeringsinstans' | 'dialog' | 'regulatorisk' | 'sannsynlig' | 'bransje';

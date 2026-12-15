@@ -27,8 +27,8 @@ export function velgKandidater(tekst: string, radarens: { orgnr: string; grunn?:
   }
   for (const k of radarens) legg(k.orgnr, [8, 4, 1][k.rang] ?? 0, k.grunn || '');
   const per = new Map(selskaper.map((s) => [s.orgnr, s]));
-  // Offentlige myndigheter er aktører, ikke salgsmuligheter
-  return [...poeng].filter(([o]) => per.has(o) && !per.get(o)!.offentlig).sort((a, b) => b[1].p - a[1].p || omsetning(b[0]) - omsetning(a[0])).slice(0, maks).map(([o, x]) => {
+  // Offentlige myndigheter og virksomheter tatt ut av salgsarbeidet er aktører, ikke salgsmuligheter
+  return [...poeng].filter(([o]) => per.has(o) && !per.get(o)!.offentlig && !(per.get(o)!.ikkeSalg && !per.get(o)!.kunde.some((k) => k.status === 'kunde'))).sort((a, b) => b[1].p - a[1].p || omsetning(b[0]) - omsetning(a[0])).slice(0, maks).map(([o, x]) => {
     const r = per.get(o)!;
     return { orgnr: o, navn: r.navn, naering: r.naceTekst?.slice(0, 2).join('; '), formaal: r.formaal?.slice(0, 220), lisenser: r.lisenser?.slice(0, 4), radarensGrunn: x.grunn.slice(0, 160) };
   });

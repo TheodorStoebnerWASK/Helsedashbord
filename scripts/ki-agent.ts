@@ -54,7 +54,8 @@ async function paKandidater(): Promise<{ grunnlag: SakGrunnlag; vekt: number }[]
     // KI brukes bare til den individuelle vurderingen av en mulig salgsmulighet: saken må ha minst én konkret
     // kandidat funnet av vanlig kode (avhengighet i lisens, formål eller næring, eller radarens direkte/sannsynlige
     // kobling). Rene bransjetreff og saker uten selskaper håndteres av regelmotoren alene og koster ingenting.
-    const konkrete = kandidater.filter((k) => k.radarensGrunn?.startsWith('Avhengighet') || sak.selskaper.some((x) => x.orgnr === k.orgnr && ((x.status === 'bekreftet' && !/^Nevnt i kildeteksten/.test(x.grunn || '')) || /^Tidligere myndighetsdialog/.test(x.grunn || '')))).slice(0, 10);
+    // Virksomheter som er tatt ut av salgsarbeidet i selskapsregisteret, vurderes ikke for salg
+    const konkrete = kandidater.filter((k) => U.per.get(k.orgnr)?.salg !== false).filter((k) => k.radarensGrunn?.startsWith('Avhengighet') || sak.selskaper.some((x) => x.orgnr === k.orgnr && ((x.status === 'bekreftet' && !/^Nevnt i kildeteksten/.test(x.grunn || '')) || /^Tidligere myndighetsdialog/.test(x.grunn || '')))).slice(0, 10);
     if (!konkrete.length) { utenKandidat++; continue; }
     const helFulltekst = signaler.some((s) => !s.metadata && data.dokumenter[s.dok]?.fulltekst);
     const prioritet = sak.politisk * 0.5 + sak.kommersiell * 0.3 + (sak.fase === 'tidlig' ? 10 : 0) + ((sak.frist?.dager ?? 99) <= 30 ? 8 : 0) - dagerSiden(sak.dato) / 10

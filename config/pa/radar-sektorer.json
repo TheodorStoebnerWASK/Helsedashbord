@@ -811,10 +811,25 @@
     "25.4",
     "30.3",
     "30.4",
-    "33.18",
-    "80"
+    "33.18"
    ],
    "minAnsatte": 20
+  },
+  {
+   "id": "vakt",
+   "navn": "Vakt og sikkerhetstjenester",
+   "nace": [
+    "80"
+   ],
+   "minAnsatte": 20,
+   "ord": [
+    "vekter",
+    "vakt",
+    "vaktselskap",
+    "sikkerhetstjeneste",
+    "alarm"
+   ],
+   "beskrivelse": "Vekterlov, alarmtjenester, offentlige anskaffelser og beredskap."
   },
   {
    "id": "arbeidsliv",
@@ -1071,7 +1086,8 @@
    "id": "forsvar",
    "navn": "Forsvar og sikkerhet",
    "under": [
-    "forsvar"
+    "forsvar",
+    "vakt"
    ],
    "bransjer": [
     "forsvar"

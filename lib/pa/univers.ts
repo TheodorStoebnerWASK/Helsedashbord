@@ -4,6 +4,30 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import sektorCfg from '@/config/pa/radar-sektorer.json';
+import registerCfg from '@/config/pa/selskapsregister.json';
+
+// Intern styring av registeret (config/pa/selskapsregister.json): om virksomheten kan inngå i salgsarbeidet,
+// dokumenterte konsernkoblinger og sektorplassering der næringskoden gir feil bilde
+const REG = registerCfg as unknown as {
+  salg: { orgnr: string; salg: boolean; grunn: string }[];
+  konsern: { orgnr: string; mor: string; grunnlag: string }[];
+  sektor: { orgnr: string; under: string[]; grunn: string }[];
+};
+const SALG_REG = new Map(REG.salg.map((x) => [x.orgnr, x]));
+const SEKTOR_REG = new Map(REG.sektor.map((x) => [x.orgnr, x]));
+/** Standardregler når virksomheten ikke er vurdert enkeltvis. Organisasjonsform, omsetning og ansatte avgjør ikke alene. */
+function salgFor(s: { orgnr: string; nace?: string; form?: string; navn: string }): { salg: boolean; grunn?: string } {
+  const r = SALG_REG.get(s.orgnr);
+  if (r) return { salg: r.salg, grunn: r.grunn };
+  const n = s.nace || '';
+  if (n.startsWith('84')) return { salg: false, grunn: 'Offentlig myndighet' };
+  if (n.startsWith('94.2')) return { salg: false, grunn: 'Fagforening eller arbeidstakerorganisasjon' };
+  if (n.startsWith('73.1') && !SEKTOR_REG.has(s.orgnr)) return { salg: false, grunn: 'Kommunikasjons- eller reklamebyrå (konkurrent)' };
+  if (n.startsWith('93.1') && s.form === 'FLI') return { salg: false, grunn: 'Idrettslag eller lokal klubb' };
+  if (n.startsWith('01.6') && s.form === 'SA' && /avl[øo]y?s|landbrukst[je]*enest/i.test(s.navn)) return { salg: false, grunn: 'Lokalt avløserlag' };
+  if (/studentsamskipnad/i.test(s.navn)) return { salg: false, grunn: 'Forvaltningsnær institusjon (studentsamskipnad)' };
+  return { salg: true };
+}
 
 // Reserveklassifisering for virksomheter uten treff på næringskoden (se «reserve» i radar-sektorer.json)
 const CFG = sektorCfg as unknown as { hovedsektorer: { id: string; under: string[] }[]; reserve?: { orgnr: Record<string, string>; nace: Record<string, string> } };
@@ -41,6 +65,10 @@ export interface UniversSelskap {
   /** Konsern: juridiske enheter med samme nettdomene som begge er registrert i konsern. Den største er konsernspiss
    *  i registeret; de andre peker på den og telles ikke i summene når spissen har konsernregnskap. */
   medlemAv?: string; medlemmer?: string[];
+  /** Internt: om virksomheten kan inngå i salgsarbeidet. false = bare politisk aktør (analyse, interessentkart, høringer). */
+  salg: boolean; salgGrunn?: string;
+  /** Grunnlaget for en konsernkobling fra selskapsregisteret */
+  konsernGrunnlag?: string;
 }
 
 const SMÅ = new Set(['AS', 'ASA', 'SA', 'NUF', 'BA', 'DA', 'ANS', 'KS', 'SF', 'HF', 'RHF', 'IKS', 'KF', 'AB', 'AG', 'ASA.', 'II', 'III', 'IV']);
@@ -77,7 +105,18 @@ export function univers() {
         kl = { under, hoved: [...new Set(under.map((x) => HOVED_AV[x]).filter(Boolean))], sektorKilde: 'formål' };
       }
     }
-    return { ...s, ...kl, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune };
+    // Vakt og sikkerhetstjenester (næring 80) er skilt fra forsvarsindustrien
+    if ((s.nace || '').startsWith('80') && s.under?.includes('forsvar')) {
+      const under = ['vakt', ...s.under.filter((x) => x !== 'forsvar' && x !== 'vakt')];
+      kl = { ...kl, under: kl.under ? ['vakt', ...kl.under.filter((x) => x !== 'forsvar' && x !== 'vakt')] : under, hoved: kl.hoved || s.hoved };
+    }
+    const rs = SEKTOR_REG.get(s.orgnr);
+    if (rs) {
+      const under = [...rs.under, ...(kl.under || s.under || []).filter((x) => !rs.under.includes(x) && !['radgivning', 'forskning', 'bygg'].includes(x))];
+      kl = { under, hoved: [...new Set(under.map((x) => HOVED_AV[x]).filter(Boolean))], sektorKilde: 'register' };
+    }
+    const sg = salgFor(s);
+    return { ...s, ...kl, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune, salg: sg.salg, salgGrunn: sg.grunn };
   });
   // Samme virksomhet gjennom flere juridiske enheter: grupperes på nettdomene når enhetene er i konsern
   const domene = (h?: string) => { if (!h) return ''; const d = h.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0]; const del = d.split('.'); return del.length >= 2 ? del.slice(-2).join('.') : ''; };
@@ -112,6 +151,8 @@ export function univers() {
     if (!samme && !(s.konsern && f.konsernRegnskap?.length && bart(f.navn))) continue;
     s.medlemAv = f.orgnr;
   }
+  // Dokumenterte konsernkoblinger fra selskapsregisteret (konsernregnskap hos morselskapet) går foran navneregelen
+  for (const k of REG.konsern) { const x = perOrg.get(k.orgnr); if (x && perOrg.has(k.mor) && k.mor !== k.orgnr) { x.medlemAv = k.mor; x.konsernGrunnlag = k.grunnlag; } }
   // Kjeder (datter av et selskap som selv er datter) peker til øverste spiss; medlemslistene bygges på nytt
   const rot = (s: UniversSelskap, n = 0): UniversSelskap => (s.medlemAv && n < 5 && perOrg.get(s.medlemAv) && perOrg.get(s.medlemAv) !== s ? rot(perOrg.get(s.medlemAv)!, n + 1) : s);
   for (const s of liste) { delete s.medlemmer; }

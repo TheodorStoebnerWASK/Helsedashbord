@@ -42,7 +42,7 @@ export function analyser(s: Signal, kob: Kobling[] = [], iDag = new Date()): Ana
   const grunnlag: string[] = [];
   const hist = historisk(s), bud = budsjett(s);
   const sektorer = sektorerFor(s).filter((x) => !POLITIKKOMRADER.has(x));
-  const begr = kob.filter((k) => k.niva !== 'mulig' && !k.offentlig);
+  const begr = kob.filter((k) => k.niva !== 'mulig' && !k.offentlig && !k.ikkeSalg);
   const dims = (s.dimensjoner || []).filter((d) => { const rx = DIMRX.get(d); return !rx || rx.test(s.utdrag) || rx.test(s.endring || ''); });
   const dagerTilFrist = s.milepael?.dato ? Math.round((new Date(s.milepael.dato).getTime() - iDag.getTime()) / 864e5) : undefined;
   const tidskritisk = dagerTilFrist !== undefined && dagerTilFrist >= 0 && dagerTilFrist <= 45;
