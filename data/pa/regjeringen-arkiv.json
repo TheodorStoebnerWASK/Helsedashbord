@@ -60074,7 +60074,7 @@
   "feed": "Nyhet"
  },
  "3160695": {
-  "dep": 627,
+  "dep": 298,
   "tittel": "Landbruks- og matministeren og barne- og familieministeren innkaller hestenæringen til et møte",
   "beskrivelse": "Bakgrunnen for møtet er en rekke medieoppslag med eksempler på ukultur og kritikkverdige forhold i næringen. Møtet finner sted onsdag 27. mai klokken 14 i Landbruks- og matdepartementet.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/landbruks-og-matministeren-og-barne-og-familieministeren-innkaller-hestenaringen-til-et-mote/id3160695/",
@@ -75315,11 +75315,56 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197314": {
+  "dep": 709,
+  "tittel": "Enighet mellom Norge og Storbritannia om bilateral fiskeriavtale for 2027",
+  "beskrivelse": "Norge og Storbritannia har i dag blitt enige om en bilateral fiskeriavtale for 2027, som inkluderer gjensidig adgang på bunnfisk og sild, samt bytte av fiskekvoter.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/bilateral-avtale-mellom-norge-og-uk/id3197314/",
+  "dato": "2026-12-15T11:58:10.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197316": {
   "dep": 833,
   "tittel": "Statement from Minister Eide on conversation with Foreign Minister Yair Lapid",
   "lenke": "https://www.regjeringen.no/no/aktuelt/statement-from-minister-eide-on-conversation-with-foreign-minister-yair-lapid/id3197316/",
   "dato": "2026-12-15T10:21:34.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197317": {
+  "dep": 627,
+  "tittel": "Rammevilkår for meierisektoren framover",
+  "beskrivelse": "Landbruks- og matdepartementet vil i nær framtid legge fram et samlet forslag til endringer i flere forskjellige regelverk som berører markedsordningen for melk og konkurransen mellom meieriselskaper i Norge. For å forberede grunnlaget for forslaget som skal sendes på høring, har Landbruks- og matdepartementet hatt flere og grundige innspillsmøter enkeltvis med meieriaktørene.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/rammevilkar-for-meierisektoren-framover/id3197317/",
+  "dato": "2026-12-15T11:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197320": {
+  "dep": 750,
+  "tittel": "Begrenser energileddet i nettleien",
+  "beskrivelse": "Energidepartementet gir nå nettselskapene mulighet til å begrense kraftprisens utslag på energileddet i nettleien i 2027. For flere industribedrifter kan dette utgjøre millioner av kroner i 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/begrenser-energileddet-i-nettleien/id3197320/",
+  "dato": "2026-12-15T11:59:54.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197415": {
+  "dep": 709,
+  "tittel": "Norge og Storbritannia har inngått kyststatsavtale om norsk vårgytende sild",
+  "beskrivelse": "Norge og Storbritannia har i dag inngått en bilateral kyststatsavtale om kyststatsandeler til norsk vårgytende sild (nvg-sild). Avtalen gir Storbritannia en kyststatsandel på 1, 95 % av totalkvoten og norsk andel er fastsatt til 64,18 % av totalkvoten.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/kyststatsavtale/id3197415/",
+  "dato": "2026-12-15T12:02:04.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197416": {
+  "dep": 627,
+  "tittel": "Høyeste jordbruksinntekt på ti år i 2025",
+  "beskrivelse": "NIBIO har i dag lagt frem Driftsgranskningene for 2025. Tallene viser at bøndene i 2025 hadde den høyeste jordbruksinntekten i hele perioden som analyseres (2016–2025). Den gjennomsnittlige jordbruksinntekten økte med 17 prosent fra 2024 til 2025, til 574 000 kroner per årsverk.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/hoyeste-jordbruksinntekt-pa-ti-ar-i-2025/id3197416/",
+  "dato": "2026-12-15T12:05:45.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }

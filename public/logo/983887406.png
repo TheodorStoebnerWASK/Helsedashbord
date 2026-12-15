@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+
+
+
+
+<html class="no-js" lang="nb">
+
+<head>
+    
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="consent.ver" content="20250221">
+<meta name="consent.cookie.name" content="_consent">
+
+
+
+    <title>Forsiden - regjeringen.no</title>
+
+<link rel="stylesheet" href="/dist-web/css/main.css?v=202612085_163607" type="text/css">
+
+
+
+<script>
+!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{src: "https://js.monitor.azure.com/scripts/b/ai.2.gbl.min.js", crossOrigin: "anonymous", cfg: {"connectionString":"InstrumentationKey=22fc96c4-8166-44e3-86f0-bee17cf5ef69;IngestionEndpoint=https://norwayeast-0.in.applicationinsights.azure.com/;LiveEndpoint=https://norwayeast.livediagnostics.monitor.azure.com/;ApplicationId=6f4928bd-f664-43ef-97e9-3ba28bae17d8","disableCookiesUsage":true,"disableAjaxTracking":true,"disableFetchTracking":true,"disablePageUnloadEvents":["unload"]}});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<meta name="title" content="regjeringen.no">
+
+<meta name="description" content="Regjeringen.no skal gi befolkningen innsikt i regjeringens og departementenes arbeid og skape engasjement i demokratiske prosesser.">
+
+
+<meta name="DC.Title" content="regjeringen.no">
+
+
+
+
+<meta name="DC.Description" content="Regjeringen.no skal gi befolkningen innsikt i regjeringens og departementenes arbeid og skape engasjement i demokratiske prosesser.">
+
+
+<meta name="DC.Date" content="2017-05-16">
+<meta name="DC.Type.Status" content="Gyldig">
+
+<meta name="DC.Type" content="Portalforside">
+
+<meta name="DC.Format" content="text/html">
+
+
+<meta name="DC.Identifier.URL" content="/no/id4/">
+
+
+<meta name="DC.Language" content="nb-NO">
+
+<meta name="DC.Publisher" content="regjeringen.no">
+
+
+
+<meta name="ownerid" content="4">
+
+<meta name="last-modified" content="Tue, 15 Dec 2026 13:11:51 GMT">
+<meta name="revised" content="Tue, 15 Dec 2026 13:11:51 GMT">
+
+
+    <meta name="csp-nonce" content="Gy4JmRG3GDtykVoQIDDciQ==" />
+    <script nonce="Gy4JmRG3GDtykVoQIDDciQ==">
+        (function () {
+            var root = document.documentElement;
+            var hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+            root.classList.replace("no-js", "js");
+            root.classList.toggle("touch", hasTouch);
+            root.classList.toggle("no-touch", !hasTouch);
+        })();
+    </script>
+
+    
+<meta property="og:site_name" content="Regjeringen.no">
+<meta property="og:title" content="regjeringen.no"> 
+<meta property="og:description" content="Regjeringen.no skal gi befolkningen innsikt i regjeringens og departementenes arbeid og skape engasjement i demokratiske prosesser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.regjeringen.no/dist-web/img/regjeringen_opengraph_image1200x630.jpg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="regjeringen.no">
+<meta name="twitter:description" content="Regjeringen.no skal gi befolkningen innsikt i regjeringens og departementenes arbeid og skape engasjement i demokratiske prosesser.">
+<meta name="twitter:image" content="https://www.regjeringen.no/dist-web/img/twitter_1600x900_fallback_no.jpg">
+
+<meta property="og:url" content="https://www.regjeringen.no/no/id4/">
+    <link rel="apple-touch-icon" sizes="57x57" href="/dist-web/ico/apple-touch-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/dist-web/ico/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/dist-web/ico/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/dist-web/ico/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/dist-web/ico/apple-touch-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/dist-web/ico/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/dist-web/ico/apple-touch-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/dist-web/ico/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/dist-web/ico/apple-touch-icon-180x180.png">
+<meta name="apple-mobile-web-app-title" content="Regjeringen.no">
+<link rel="icon" type="image/png" href="/dist-web/ico/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/dist-web/ico/favicon-160x160.png" sizes="160x160">
+<link rel="icon" type="image/png" href="/dist-web/ico/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/dist-web/ico/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/x-icon" href="/dist-web/ico/favicon.ico">
+<link rel="icon" type="image/png" href="/dist-web/ico/favicon-32x32.png" sizes="32x32">
+<meta name="msapplication-TileColor" content="#002e5e">
+<meta name="msapplication-TileImage" content="/dist-web/ico/mstile-144x144.png">
+<meta name="application-name" content="Regjeringen.no">
+    
+<link rel="alternate" hreflang="en" href="https://www.regjeringen.no/en/id4/">
+<link rel="alternate" hreflang="nb" href="https://www.regjeringen.no/no/id4/">
+<link rel="alternate" hreflang="se" href="https://www.regjeringen.no/se/id4/">
+
+<!-- Matomo Tag Manager -->
+<script>
+    var _mtm = window._mtm = window._mtm || [];
+    _mtm.push({ 'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start' });
+    var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+    g.async = true; g.src = 'https://cdn.matomo.cloud/regjeringen.matomo.cloud/container_G8N8bAjb.js'; s.parentNode.insertBefore(g, s);
+</script>
+<!-- End Matomo Tag Manager -->
+    
+
+<template id="page-translations">{"langCloseButton":"Lukk","langLinkDownloadImage":"Last ned bilde","langTruncateTitle":"Vis hele tittelen","langZoomImage":"Forst\u00F8rr bilde","langShowFullTable":"Vis tabellen i full bredde","langZoomImageOverlay":"Forst\u00F8rr bilde","langShowFullTableOverlay":"Vis tabellen i full bredde","langLongdocTogglerShow":"Vis innholdsfortegnelse og s\u00F8k","langLongdocTogglerHide":"Skjul innholdsfortegnelse og s\u00F8k","langOpenLongdocItem":"\u00C5pne dette niv\u00E5","langCloseLongdocItem":"Lukk dette niv\u00E5","langLongdocNavToggleAll":"Vis hele innholdsfortegnelsen","langLongdocNavToggleOnlyOpen":"Vis bare \u00E5pne punkter","langOpen":"\u00C5pne","langClose":"Lukk","footnote":"Fotnote","langFootnote":"Fotnote","langCloseFootnote":"Lukk fotnote","langLinktoolClose":"Lukk","langLinktoolLinkCopied":"Lenke kopiert!","langLinktoolClickToCopy":"Klikk her for \u00E5 kopiere lenke til dette punktet i teksten"}</template>
+
+    
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.regjeringen.no/#website","url":"https://www.regjeringen.no/","potentialAction":{"@type":"SearchAction","target":"https://www.regjeringen.no/no/sok/id86008/?term={search_term_string}","query-input":"required name=search_term_string"},"inLanguage":["nb","nn","en","se"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.regjeringen.no/id4/#webpage","isPartOf":"https://www.regjeringen.no/#website","name":"regjeringen.no","url":"https://www.regjeringen.no/no/id4/","inLanguage":"nb"}</script>
+<script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{src: "https://js.monitor.azure.com/scripts/b/ai.2.gbl.min.js", crossOrigin: "anonymous", cfg: {"connectionString":"InstrumentationKey=22fc96c4-8166-44e3-86f0-bee17cf5ef69;IngestionEndpoint=https://norwayeast-0.in.applicationinsights.azure.com/;LiveEndpoint=https://norwayeast.livediagnostics.monitor.azure.com/;ApplicationId=6f4928bd-f664-43ef-97e9-3ba28bae17d8","disableCookiesUsage":true,"disableAjaxTracking":true,"disableFetchTracking":true,"disablePageUnloadEvents":["unload"]}});</script></head>
+
+<body class="page-frontpage page-frontpage-fullwidth ">
+
+
+
+<div id="cb_wrapper-std" class="cookie_banner_wrapper not-selectable" data-nosnippet>
+    <div id="std-elm" class="is-hidden" tabindex="-1">
+        <div id="cookieApiData"></div>
+    </div>
+</div>
+
+<div id="cb_wrapper-dec" class="cookie_banner_wrapper not-selectable" data-nosnippet>
+    <div id="dec-elm" class="is-hidden">
+        <div id="cookieDeclarationApiData"></div>
+    </div>
+</div>
+
+<div 
+    id="cookiebannerInfo" 
+    class="cookiebannerInfo" 
+    data-consentname="_consent" 
+    data-svarbaseurl="https://svar.regjeringen.no" 
+    data-bannertitle="Regjeringen.no" 
+    data-apilanguage ="no" 
+    data-bannerversion = "20250221"
+    data-nosnippet>
+</div>
+
+    <a id="top-of-page" tabindex="-1"></a>
+
+<a href="#mainContent" class="skipLink">
+    Til hovedinnhold
+</a>
+
+<noscript>
+    <p class="enable-js">Aktiver Javascript i din nettleser for en bedre opplevelse på regjeringen.no</p>
+</noscript>
+
+
+
+
+
+
+    <h1 class="sr-only">Forsiden</h1>
+
+<header class="pageHeader ">
+    <div class="hygieneMenuWrapper">
+        
+<span data-hygiene-menu-large-sceen-anchor></span>
+<nav class="hygieneMenu" aria-label='Globale verktøy' data-hygiene-menu>
+    <ul>
+        <li class="fontsize">
+            <button type="button" id="fontsize_note_label" aria-controls="fontsize_note" aria-expanded="false" data-fontsize-btn>Skriftstørrelse</button>
+
+            <div tabindex="-1" id="fontsize_note" data-fontsize-note>
+                <p>For å endre tekststørrelsen, hold Ctrl-tasten nede (Cmd-tasten på Mac) og trykk på + for å forstørre eller - for å forminske.</p>
+            </div>
+        </li>
+        <li class="language" data-nav="lang_selector">
+
+            <button type="button"
+                    id="languageSelectorTrigger"
+                    lang="no"
+                    data-toggle-language-selector=""
+                    aria-expanded="false"
+                    aria-controls="languageSelector"
+                    class="language-selector-trigger flag nor">
+                <span>Norsk</span>
+            </button>
+
+            <ul id="languageSelector"
+                class="custom-language-selector"
+                tabindex="-1"
+                aria-labelledby="languageSelectorTrigger"
+                data-language-selector="">
+
+                            <li class="first-in-group">
+                                <a href="/en/id4/" class="flag eng" lang="en-GB">
+                                    Show this page in English
+                                </a>
+                            </li>
+                            <li class="first-in-group last-in-group">
+                                <a href="/se/id4/" class="flag sme" lang="se-NO">
+                                    &#x10C;&#xE1;jet d&#xE1;n siiddu s&#xE1;megillii
+                                </a>
+                            </li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+
+
+    </div>
+
+    <div class="pageHeaderUpper">
+        <div class="logoWrapper">
+            
+
+<div class="logo">
+    <span>
+        <a href="/no/id4/">
+            Regjeringen.no<span></span>
+        </a>
+    </span>
+</div>
+
+
+            
+            <button type="button" class="menuToggler" data-toggle-menu aria-expanded="false">
+                Meny
+            </button>
+
+            <button type="button" class="searchToggler" data-toggle-search aria-expanded="false">
+                Søk
+            </button>
+        </div>
+    </div>
+
+    <div class="mobileMenuContainer">
+        <div class="mobileMenuWrapper">
+            <div class="mobileMenuWrapperInner">
+                
+
+<div class="topNavigationSearch">
+<form action="/no/sok/id86008/" autocomplete="off" id="topNavigationSearchForm" method="get">        <reg-search-suggest
+            class="topNavigationSearchWrap"
+            data-form-id="topNavigationSearchForm"
+            data-autocomplete-source="/no/api/autosuggestapi/search/?q="
+            data-autocomplete-enabled="true"
+        >
+            <label for="quickSearch" class="visuallyhidden">
+                Søk
+            </label>
+            <input
+                type="text"
+                name="term"
+                placeholder="S&#xF8;k"
+                class="quickSearch autocomplete"
+                id="quickSearch"
+                data-search-suggest-input
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="topnav-search-suggest-list"
+                aria-haspopup="listbox"
+                aria-autocomplete="list"
+                autocomplete="off"
+                enterkeyhint="search"
+            >
+            <div
+                class="search-suggest is-hidden"
+                data-search-suggest-results="1"
+                data-nav="search-suggest"
+                id="topnav-search-suggest"
+            >
+                <p class="legend" id="topnav-search-suggest-label">Utvalgte hurtiglenker</p>
+                <ul
+                    class="search-suggest-list"
+                    id="topnav-search-suggest-list"
+                    data-search-suggest-list
+                    role="listbox"
+                    aria-labelledby="topnav-search-suggest-label"
+                ></ul>
+            </div>
+            <button type="submit" class="searchSubmit">
+                Søk
+            </button>
+        </reg-search-suggest>
+</form></div>
+
+            </div>
+            <span data-hygiene-menu-small-sceen-anchor></span>
+            
+
+    <nav class="megaMenu" aria-label="Hovedmeny">
+        <ul>
+                <li class="megaMenuItem">
+                    <a href="/no/tema/id208/"
+                       class="primaryMenuItem  hasDropdown"
+                       id="megamenupanel_0_label"
+                       role="button"
+                       aria-controls="megamenupanel_0">
+                        Tema
+                    </a>
+
+
+<div class="megamenupanel_listing" id="megamenupanel_0" tabindex="-1" data-megamenu-target>
+    <div class="megamenuInner" data-nav="megamenu">
+        <div class="border-frame">
+            <p class="toSection"><a href="/no/tema/id208/">Finn tema</a></p>
+            <div class="section">
+                
+                    <ul class="columnize">
+                            <li>
+                                <a href="/no/tema/antikorrupsjon/id3146748/">Antikorrupsjon</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/arbeidsliv/id210/">Arbeidsliv</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/fns-barekraftsmal/id2590133/">B&#xE6;rekraftsm&#xE5;lene</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/energi/id212/">Energi</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/europapolitikk/id1151/">Europa</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/familie-og-barn/id213/">Familie og barn</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/forbruker/id214/">Forbruker</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/forskning/id1427/">Forskning</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/forsvar/id215/">Forsvar</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/hav/id2603523/">Hav</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/helse-og-omsorg/id917/">Helse og omsorg</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/innvandring-og-integrering/id918/">Innvandring og integrering</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/klima-og-miljo/id925/">Klima og milj&#xF8;</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/kommuner-og-regioner/id921/">Kommuner og regioner</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/kultur-idrett-og-frivillighet/id920/">Kultur, idrett og frivillighet</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/likestilling-og-mangfold/id922/">Likestilling og mangfold</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/lov-og-rett/id923/">Lov og rett</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/mat-fiske-og-landbruk/id924/">Mat, fiske og landbruk</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/nordomradene/id1154/">Nordomr&#xE5;dene</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/naringsliv/id926/">N&#xE6;ringsliv</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/pensjon-trygd-og-sosiale-tjenester/id942/">Pensjon, trygd og sosiale tjenester</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/plan-bygg-og-eiendom/id211/">Plan, bygg og eiendom</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/samfunnssikkerhet-og-beredskap/id1120/">Samfunnssikkerhet og beredskap</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/statlig-forvaltning/id927/">Statlig forvaltning</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/svalbard-og-polaromradene/id1324/">Svalbard og polaromr&#xE5;dene</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/transport-og-kommunikasjon/id928/">Transport og kommunikasjon</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/tro-og-livssyn/id1147/">Tro og livssyn</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/ukraina/id2905202/">Ukraina</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/urfolk-og-minoriteter/id929/">Urfolk og minoriteter</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/utdanning/id930/">Utdanning</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/utenrikssaker/id919/">Utenrikssaker</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/valg-og-demokrati/id537969/">Valg og demokrati</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/ytringsfrihet/id3063988/">Ytringsfrihet</a>
+                            </li>
+                            <li>
+                                <a href="/no/tema/okonomi-og-budsjett/id931/">&#xD8;konomi og budsjett</a>
+                            </li>
+                    </ul>
+            </div>
+           
+            <button type="button" class="closeButton" data-close-megamenu><span class="visuallyhidden">Lukk meny</span></button>
+        </div>
+    </div>
+</div>                </li>
+                <li class="megaMenuItem">
+                    <a href="/no/dokument/id2000006/"
+                       class="primaryMenuItem  hasDropdown"
+                       id="megamenupanel_1_label"
+                       role="button"
+                       aria-controls="megamenupanel_1">
+                        Dokument
+                    </a>
+
+
+<div class="megamenupanel_listing" id="megamenupanel_1" tabindex="-1" data-megamenu-target>
+    <div class="megamenuInner" data-nav="megamenu">
+        <div class="border-frame">
+            <p class="toSection"><a href="/no/dokument/id2000006/">Finn dokument</a></p>
+            <div class="section">
+                
+<div class="section">
+
+<ul>
+<li><a href="/no/statsbudsjett/2027/id3172975/">Statsbudsjettet 2027</a>
+</li>
+
+
+<li><a href="/no/dokument/hoyringar/id1763/">Høyringar</a></li>
+<li><a href="/no/dokument/innspel/id3015054/">Innspel</a></li>
+<li><a href="/no/dokument/prop/id1753/">Proposisjonar til Stortinget</a></li>
+<li><a href="/no/dokument/meldst/id1754/">Meldingar til Stortinget</a></li>
+<li><a href="/no/dokument/nou-ar/id1767/">NOU-ar</a></li>
+</ul>
+
+<ul>
+<li><a href="/no/dokument/veiledninger_brosjyrer/id438822/">Veiledninger og brosjyrer</a></li>
+<li><a href="/no/dokument/rapporter_planer/id438817/">Rapportar, planar og strategiar</a></li>
+<li><a href="/no/dokument/tildelingsbrev/id2357472/">Tildelingsbrev, instruksar og årsrapportar</a></li>
+<li><a href="/no/dokument/brev/id1777/">Brev</a></li>
+
+</ul>
+
+<ul>
+<li><a href="/no/dokument/lover_regler/id438754/">Lover og regler</a>
+<ul>
+<li><a href="/no/dokument/lover_regler/lover/id438755/">Lover</a></li>
+<li><a href="/no/dokument/lover_regler/forskrifter/id1758/">Forskrifter</a></li>
+<li><a href="/no/dokument/kongelig-resolusjon/id2076044/">Kongelige resolusjoner</a></li>
+<li><a href="/no/dokument/lover_regler/retningslinjer/id1759/" >Retningslinjer og juridiske veiledninger</a></li>
+<li><a href="/no/dokument/lover_regler/tolkningsuttalelser/id441575/">Tolkningsuttalelser</a></li>
+<li><a href="/no/dokument/lover_regler/reglement/id1761/">Reglement</a></li>
+<li><a href="/no/dokument/rundskriv/id1762/">Rundskriv</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+            </div>
+           
+            <button type="button" class="closeButton" data-close-megamenu><span class="visuallyhidden">Lukk meny</span></button>
+        </div>
+            <div class="megamenu-extra-links">
+                <a href="/no/dokument/bestilling-av-publikasjoner/id439327/">Bestilling av trykte publikasjoner</a>
+            </div>
+    </div>
+</div>                </li>
+                <li class="megaMenuItem">
+                    <a href="/no/aktuelt/id1150/"
+                       class="primaryMenuItem  hasDropdown"
+                       id="megamenupanel_2_label"
+                       role="button"
+                       aria-controls="megamenupanel_2">
+                        Aktuelt
+                    </a>
+
+
+<div class="megamenupanel_listing" id="megamenupanel_2" tabindex="-1" data-megamenu-target>
+    <div class="megamenuInner" data-nav="megamenu">
+        <div class="border-frame">
+            <p class="toSection"><a href="/no/aktuelt/id1150/">Aktuelt</a></p>
+            <div class="section">
+                
+<div class="section">
+<ul>
+<li><a href="/no/aktuelt/nyheter/id2006120/">Nyheter og pressemeldinger</a></li>
+<li><a href="/no/aktuelt/nett-tv/id2000007/">Pressekonferanser og nett-tv</a></li>
+<li><a href="/no/aktuelt/taler_artikler/id1334/">Taler og innlegg</a></li>
+<li><a href="/no/aktuelt/offisielt-fra-statsrad/offisielt-fra-statsrad1/id30297/">Offisielt frå statsrådet</a></li>
+</ul>
+<ul>
+<li><a href="/no/aktuelt/kalender/id1330/">Kalender</a></li>
+<li><a href="/no/aktuelt/pressekontakter/id445715/">Pressekontakter</a></li>
+<li><a href="/no/aktuelt/dialog-med-stortinget/id2343343/">Svar til Stortinget</a></li>
+</ul>
+<ul>
+<li><a href="/no/aktuelt/einnsyn/id604997/">eInnsyn – elektronisk postjournal</a></li>
+<li><a href="/no/aktuelt/jobb-i-departementene/id3087969/">Jobb i departementene</a></li>
+</ul>
+</div>            </div>
+           
+            <button type="button" class="closeButton" data-close-megamenu><span class="visuallyhidden">Lukk meny</span></button>
+        </div>
+            <div class="megamenu-extra-links">
+                <a href="/no/dokumentarkiv/id115322/">Historisk arkiv</a>
+            </div>
+    </div>
+</div>                </li>
+                <li class="megaMenuItem">
+                    <a href="/no/dep/id933/"
+                       class="primaryMenuItem  hasDropdown"
+                       id="megamenupanel_3_label"
+                       role="button"
+                       aria-controls="megamenupanel_3">
+                        Departement
+                    </a>
+
+
+
+<div class="megamenupanel_departementene" id="megamenupanel_3" tabindex="-1" data-megamenu-target>
+    <div class="megamenuInner" data-nav="megamenu">
+        <div class="border-frame">
+            <p class="toSection">
+                <a href="/no/dep/id933/">Departementene</a>
+            </p>
+            <div class="section">
+                <ul>
+                    
+
+<li>
+    <a href="/no/dep/smk/id875/" class="dep-title">
+        Statsministerens kontor
+    </a>
+
+        <a href="/no/dep/smk/organisasjonskart/statsminister-jonas-gahr-store/id2877186/" class="dep-minister">
+            Jonas Gahr St&#xF8;re (Ap)
+        </a>
+</li>
+                </ul>
+                <ul>
+                    
+
+<li>
+    <a href="/no/dep/aid/id165/" class="dep-title">
+        Arbeids- og inkluderingsdepartementet
+    </a>
+
+        <a href="/no/dep/aid/om-arbeids-og-inkluderingsdepartementet/arbeids-og-inkluderingsminister-kjersti-stenseng/id3119047/" class="dep-minister">
+            Kjersti Stenseng (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/bfd/id298/" class="dep-title">
+        Barne- og familiedepartementet
+    </a>
+
+        <a href="/no/dep/bfd/org/barne-og-familieminister-lene-vagslid/id3085903/" class="dep-minister">
+            Lene V&#xE5;gslid (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/dfd/id810/" class="dep-title">
+        Digitaliserings- og forvaltningsdepartementet
+    </a>
+
+        <a href="/no/dep/dfd/org/digitaliserings-og-forvaltningsminister-torgeir-micaelsen/id3172398/" class="dep-minister">
+            Torgeir Micaelsen (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/ed/id750/" class="dep-title">
+        Energidepartementet
+    </a>
+
+        <a href="/no/dep/ed/org/energiminister-terje-aasland/id2903197/" class="dep-minister">
+            Terje Aasland (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/fin/id216/" class="dep-title">
+        Finansdepartementet
+    </a>
+
+        <a href="/no/dep/fin/org/finansminister-jens-stoltenberg/id3086196/" class="dep-minister">
+            Jens Stoltenberg (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/fd/id380/" class="dep-title">
+        Forsvarsdepartementet
+    </a>
+
+        <a href="/no/dep/fd/organisering-og-ledelse/forsvarsminister-tore-o.-sandvik/id3086270/" class="dep-minister">
+            Tore O. Sandvik (Ap)
+        </a>
+</li>
+                </ul>
+                <ul>
+                    
+
+<li>
+    <a href="/no/dep/hod/id421/" class="dep-title">
+        Helse- og omsorgsdepartementet
+    </a>
+
+        <a href="/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/helse-og-omsorgsminister-jan-christian-vestre/id3035364/" class="dep-minister">
+            Jan Christian Vestre (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/jd/id463/" class="dep-title">
+        Justis- og beredskapsdepartementet
+    </a>
+
+        <a href="/no/dep/jd/org/justis-og-beredskapsminister-astri-aas-hansen/id3086325/" class="dep-minister">
+            Astri Aas-Hansen (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/kld/id668/" class="dep-title">
+        Klima- og milj&#xF8;departementet
+    </a>
+
+        <a href="/no/dep/kld/organisasjon/klima-og-miljominister-sigrun-aasland/id3172393/" class="dep-minister">
+            Sigrun Aasland (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/kdd/id504/" class="dep-title">
+        Kommunal- og distriktsdepartementet
+    </a>
+
+        <a href="/no/dep/kdd/org/kommunal-og-distriktsminister-bjornar-selnes-skjaran/id3119065/" class="dep-minister">
+            Bj&#xF8;rnar Selnes Skj&#xE6;ran (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/kud/id545/" class="dep-title">
+        Kultur- og likestillingsdepartementet
+    </a>
+
+        <a href="/no/dep/kud/org/kultur-og-likestillingsminister-lubna-jaffery-lubna-jaffery/id2987187/" class="dep-minister">
+            Lubna Jaffery (Ap)
+        </a>
+</li>
+                </ul>
+                <ul>
+                    
+
+<li>
+    <a href="/no/dep/kd/id586/" class="dep-title">
+        Kunnskapsdepartementet
+    </a>
+
+        <a href="/no/dep/kd/org/kunnskapsminister-kari-nessa-nordtun/id3000181/" class="dep-minister">
+            Kari Nessa Nordtun (Ap)
+        </a>
+        <a href="/no/dep/kd/org/forsknings-og-hoyere-utdanningsminister-eileen-fugelsnes/id3172386/" class="dep-minister">
+            Eileen Fugelsnes (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/lmd/id627/" class="dep-title">
+        Landbruks- og matdepartementet
+    </a>
+
+        <a href="/no/dep/lmd/organisasjon/landbruks-og-matminister-nils-kristen-sandtroen/id3086277/" class="dep-minister">
+            Nils Kristen Sandtr&#xF8;en (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/nfd/id709/" class="dep-title">
+        N&#xE6;rings- og fiskeridepartementet
+    </a>
+
+        <a href="/no/dep/nfd/org/naringsminister-cecilie-myrseth/id3035377/" class="dep-minister">
+            Cecilie Myrseth (Ap)
+        </a>
+        <a href="/no/dep/nfd/org/fiskeri-og-havminister-marianne-sivertsen-nass/id3035385/" class="dep-minister">
+            Marianne Sivertsen N&#xE6;ss (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/sd/id791/" class="dep-title">
+        Samferdselsdepartementet
+    </a>
+
+        <a href="/no/dep/sd/org/samferdselsminister-kamzy-gunaratnam/id3172387/" class="dep-minister">
+            Kamzy Gunaratnam (Ap)
+        </a>
+</li>
+
+<li>
+    <a href="/no/dep/ud/id833/" class="dep-title">
+        Utenriksdepartementet
+    </a>
+
+        <a href="/no/dep/ud/org/utenriksminister-espen-espen-barth-eide/id3000220/" class="dep-minister">
+            Espen Barth Eide (Ap)
+        </a>
+        <a href="/no/dep/ud/org/utviklingsminister-asmund-aukrust/id3086307/" class="dep-minister">
+            &#xC5;smund Aukrust (Ap)
+        </a>
+</li>
+                </ul>
+            </div>
+            <button type="button" class="closeButton" data-close-megamenu>
+                <span class="visuallyhidden">Lukk meny</span>
+            </button>
+        </div>
+
+            <div class="megamenu-extra-links">
+                <a href="/no/org/etater-virksomheter-og-selskaper/id2520884/">Etater, virksomheter og selskaper</a>
+            </div>
+    </div>
+</div>                </li>
+                <li class="megaMenuItem">
+                    <a href="/no/om-regjeringa/id443314/"
+                       class="primaryMenuItem  hasDropdown"
+                       id="megamenupanel_4_label"
+                       role="button"
+                       aria-controls="megamenupanel_4">
+                        Regjering
+                    </a>
+
+
+<div class="megamenupanel_listing" id="megamenupanel_4" tabindex="-1" data-megamenu-target>
+    <div class="megamenuInner" data-nav="megamenu">
+        <div class="border-frame">
+            <p class="toSection"><a href="/no/om-regjeringa/id443314/">Regjering</a></p>
+            <div class="section">
+                
+                    <ul class="columnize">
+                            <li>
+                                <a href="/no/om-regjeringa/noverande/regjeringen-store/id2877247/">Regjeringen Støre</a>
+                                    <ul>
+                                            <li>
+                                                <a href="/no/om-regjeringa/noverande/regjeringensmedlemmer/id543170/">Regjeringens medlemmer</a>
+                                            </li>
+                                            <li>
+                                                <a href="/no/om-regjeringa/noverande/regjeringens-plan-for-norge/id3142802/">Regjeringens plan for Norge (2025&#x2013;29)</a>
+                                            </li>
+                                    </ul>
+                            </li>
+                            <li>
+                                <a href="/no/om-regjeringa/sru/id2405055/">Statlige styrer, r&#xE5;d og utvalg</a>
+                                    <ul>
+                                    </ul>
+                            </li>
+                            <li>
+                                <a href="/no/om-regjeringa/slik-blir-norge-styrt/id85844/">Slik blir Norge styrt</a>
+                                    <ul>
+                                            <li>
+                                                <a href="/no/om-regjeringa/slik-blir-norge-styrt/regjeringen-i-arbeid-2/id2001100/">Regjeringen i arbeid</a>
+                                            </li>
+                                            <li>
+                                                <a href="/no/om-regjeringa/slik-blir-norge-styrt/kva-skjer-ved-eit-regjeringsskifte/id270340/">Kva skjer ved eit regjeringsskifte?</a>
+                                            </li>
+                                            <li>
+                                                <a href="/no/om-regjeringa/slik-blir-norge-styrt/Regjeringa-i-arbeid/id2564958/">Film om korleis Noreg vert styrt</a>
+                                            </li>
+                                            <li>
+                                                <a href="/no/om-regjeringa/slik-blir-norge-styrt/slik-blir-lover-til2/id2565033/">Slik blir lover til</a>
+                                            </li>
+                                    </ul>
+                            </li>
+                            <li>
+                                <a href="/no/om-regjeringa/tidligere-regjeringer-og-historie/id85847/">Tidligere regjeringer og historie</a>
+                                    <ul>
+                                            <li>
+                                                <a href="/no/om-regjeringa/tidligere-regjeringer-og-historie/sok-i-regjeringer-siden-1814/id2578015/">S&#xF8;k i regjeringer siden 1814</a>
+                                            </li>
+                                            <li>
+                                                <a href="/no/om-regjeringa/tidligere-regjeringer-og-historie/statistikk/id2563489/">Statistikk</a>
+                                            </li>
+                                    </ul>
+                            </li>
+                    </ul>
+            </div>
+           
+            <button type="button" class="closeButton" data-close-megamenu><span class="visuallyhidden">Lukk meny</span></button>
+        </div>
+            <div class="megamenu-extra-links">
+                <a href="/no/dokumentarkiv/id115322/">Historisk arkiv</a>
+            </div>
+    </div>
+</div>                </li>
+        </ul>
+    </nav>
+
+        </div>
+
+
+    </div>
+</header>
+
+<div class="megaMenuOverlay" data-megamenu-overlay></div>
+
+
+
+
+<main id="mainContent" tabindex="-1">
+
+
+
+    <div class="mainContentArea">
+        
+
+
+
+        <div class="content-row fullwidth">
+            
+
+
+        </div>
+
+
+
+
+
+
+
+<div class="content-row">
+    <div class="content-section content-col-3" data-nav="top-task">
+        
+<ul class="top-tasks" >
+
+        <li>
+<a href="/no/statsbudsjett/2027/id3172975/">Statsbudsjettet 2027</a>        </li>
+        <li>
+<a href="/no/tema/utenrikssaker/reiseinformasjon/id2413163/">UDs reiseinformasjon</a>        </li>
+        <li>
+<a href="/no/aktuelt/offisielt-fra-statsrad/offisielt-fra-statsrad1/id30297/">Offisielt fr&#xE5; statsr&#xE5;det</a>        </li>
+        <li>
+<a href="/no/aktuelt/nett-tv/id2000007/">Pressekonferanser</a>        </li>
+        <li>
+<a href="/no/dokument/hoyringar/id1763/">H&#xF8;yringar</a>        </li>
+        <li>
+<a href="/no/tema/arbeidsliv/Statlig-arbeidsgiverpolitikk/statens-personalhandbok/id543129/">Statens personalh&#xE5;ndbok og sentrale avtaler i staten</a>        </li>
+</ul>
+    </div>
+</div>
+
+
+
+
+        <div class="content-grid-row fp-grid">
+            <div class="content-section content-col-3" data-nav="insight-selected">
+
+<div class="content-grid-row"><div class=" content-section content-col-50">
+
+
+
+
+            <a href="/no/aktuelt/bpa-ekspertutvalget-overleverer-sin-rapport/id3196021/">
+                
+
+
+
+<div class="webBroadcastBlock smallview">
+            <h2>
+                
+<span class="media-banner">
+    <span class="media-banner-nett-tv">Nett-tv</span>
+    <span class="media-banner"
+      data-broadcaststatus-uri="/no/api/webbroadcastapi/GetWebBroadcastStatus/3196249"
+      data-content-id="3196249">
+    </span>
+</span>
+
+
+            </h2>
+            <span>
+
+                    <img src='https://tv24.regjeringen.no/acc/R/I/RI8Et_TVZFofxYV53HJVVg_image/720p.jpg?v=2' alt="Se sendingen her" />
+
+            </span>
+    </div>
+
+                            <p class="subtitle mc-title">Onsdag 16. desember kl. 09.30:</p>
+<h2 class=title>BPA-ekspertutvalget overleverer sin rapport</h2>
+            </a>
+
+
+
+
+
+
+
+
+        <p class="intro">
+            Regjeringen har tidligere satt ned et ekspertutvalg om brukerstyrt personlig assistanse. Onsdag 16. desember overleverer utvalget sin rapport.
+        </p>
+
+</div><div class=" content-section content-col-50">
+
+
+
+
+        <a href="/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/">
+            
+
+        <img src="/globalassets/departementene/ed/margrete/strom/img_22758.jpg?preset=OneAndHalfColumn&amp;v=1969727268"  title="Foto: ED"  alt="Str&#xF8;mmaster i Kjekstadmarka"  />
+
+            <h2 class=title>Regjeringen utvider p&#xE5;meldingsfristen for Norgespris</h2>
+        </a>
+
+
+
+
+
+
+            <p class="meta-info">
+                    <span class="type">Pressemelding</span>
+
+                    <span class="date">15.12.2026</span>
+            </p>
+
+
+        <p class="intro">
+            Tirsdag 5. januar 2027 &#xE5;pnes det for bestilling av Norgespris for 2027. Dersom du bestiller Norgespris innen 20. januar vil du f&#xE5; Norgespris for hele januar.
+        </p>
+
+</div><div class=" content-section content-col-50">
+
+
+
+
+        <a href="/no/aktuelt/for-forste-gong-ein-milliard-kroner-til-norges-idrettsforbund/id3196879/">
+            
+
+        <img src="/globalassets/departementene/kud/bilder/idrett/my-profit-tutor-royayxhgeh4-unsplash.jpg?preset=OneAndHalfColumn&amp;v=1434216476"  title="Foto: my profit tutor/Unsplash"  alt="Jente trikser med fotball"  />
+
+            <h2 class=title>For f&#xF8;rste gong: ein milliard kroner til Norges idrettsforbund</h2>
+        </a>
+
+
+
+
+
+
+            <p class="meta-info">
+                    <span class="type">Pressemelding</span>
+
+                    <span class="date">11.12.2026</span>
+            </p>
+
+
+        <p class="intro">
+            Regjeringa har bestemt at Norges idrettsforbund og paralympiske komit&#xE9; (NIF) i 2027 skal f&#xE5; ein milliard kroner i spelemidlar, det er ein auke p&#xE5; 35 millionar kroner fr&#xE5; 2026.
+        </p>
+
+</div><div class=" content-section content-col-50">
+
+
+
+
+        <a href="/no/aktuelt/tydeleggjer-reglar-for-saksbehandlingsfristar-i-byggesaker/id3196682/">
+            
+
+        <img src="/globalassets/departementene/smk/nyheter2025/bjornar1.jpg?preset=OneAndHalfColumn&amp;v=523742106_fp169"  title="Foto: KDD / Magnus Skaara Drabl&#xF8;s"  alt="Portrett av statsr&#xE5;den med lys bakgrunn"  />
+
+            <h2 class=title>Tydeleggjer reglar for saksbehandlingsfristar i byggesaker</h2>
+        </a>
+
+
+
+
+
+
+            <p class="meta-info">
+                    <span class="type">Pressemelding</span>
+
+                    <span class="date">11.12.2026</span>
+            </p>
+
+
+        <p class="intro">
+            For &#xE5; f&#xE5; fart p&#xE5; bustadbygginga m&#xE5; byggesaker behandlast effektivt og f&#xF8;reseieleg. Regjeringa foresl&#xE5;r derfor tydelegare reglar for saksbehandlingsfristar, slik at byggeprosjekt kan planleggjast og gjennomf&#xF8;rast raskare.
+        </p>
+
+</div><div class=" content-section content-col-50">
+
+
+
+
+        <a href="/no/aktuelt/opnar-for-kino-sondag-foremiddag/id3196764/">
+            
+
+        <img src="/globalassets/departementene/kud/bilder/film-medier-og-dataspill/img_6638.jpeg?preset=OneAndHalfColumn&amp;v=&#x2212;1037135810"  title="Kultur- og likestillingsminister Lubna Jaffery p&#xE5; Vega kino. Foto: Kultur- og likestillingsdepartementet"  alt="Statsr&#xE5;den sittende i en tom kinosal med r&#xF8;de seter"  />
+
+            <h2 class=title>Opnar for kino s&#xF8;ndag f&#xF8;remiddag</h2>
+        </a>
+
+
+
+
+
+
+            <p class="meta-info">
+                    <span class="type">Pressemelding</span>
+
+                    <span class="date">11.12.2026</span>
+            </p>
+
+
+        <p class="intro">
+            Regjeringa opnar no for at kinoane kan starte med framsyningar tidlegare p&#xE5; s&#xF8;ndagar.
+        </p>
+
+</div><div class=" content-section content-col-50">
+
+
+
+
+            <a href="/no/aktuelt/pressekonferanse-med-statsministeren-og-fredsprisvinnaren/id3195364/">
+                
+
+
+
+<div class="webBroadcastBlock smallview">
+            <h2>
+                
+<span class="media-banner">
+    <span class="media-banner-nett-tv">Nett-tv</span>
+    <span class="media-banner"
+      data-broadcaststatus-uri="/nn/api/webbroadcastapi/GetWebBroadcastStatus/3196237"
+      data-content-id="3196237">
+    </span>
+</span>
+
+
+            </h2>
+            <span>
+
+                    <img src='https://tv24.regjeringen.no/img/D/q/Dq9nh5npcAJiy6NL1NUvgQ_image/720p.jpg?v=3' alt="Se sendingen her" />
+
+            </span>
+    </div>
+
+                <h2 class=title>Pressekonferanse med statsministeren og fredsprisvinnaren</h2>
+            </a>
+
+
+
+
+
+
+
+
+        <p class="intro">
+            Her kan du sj&#xE5; opptak av pressekonferansen med statsminister Jonas Gahr St&#xF8;re og fredsprisvinnar Navi Pillay fredag formiddag.
+        </p>
+
+</div></div>
+                        <p class="read-more all-topics no-margin-top">
+                            <a href="/no/aktuelt/nyheter/id2006120/" >
+                                Nyheter og pressemeldinger
+                            </a>
+                        </p>
+            </div>
+        </div>
+
+
+
+
+
+
+        <div class="content-row">
+            <div class="heading-side-lines">
+                <h2 class="heading">Tema</h2>
+            </div>
+
+            <div class="content-intro-topics content-col-3 no-margins" data-nav="topic-selected">
+                <ul class="topiclist topiclist-insight">
+
+
+<li><a href="/no/tema/arbeidsliv/id210/">Arbeidsliv</a></li><li><a href="/no/tema/energi/id212/">Energi</a></li><li><a href="/no/tema/familie-og-barn/id213/">Familie og barn</a></li><li><a href="/no/tema/utenrikssaker/fn/id1149/">FN</a></li><li><a href="/no/tema/forsvar/id215/">Forsvar</a></li><li><a href="/no/tema/helse-og-omsorg/id917/">Helse og omsorg</a></li><li><a href="/no/tema/kommuner-og-regioner/id921/">Kommuner og regioner</a></li><li><a href="/no/tema/lov-og-rett/id923/">Lov og rett</a></li><li><a href="/no/tema/naringsliv/id926/">N&#xE6;ringsliv</a></li><li><a href="/no/tema/pensjon-trygd-og-sosiale-tjenester/id942/">Pensjon, trygd og sosiale tjenester</a></li><li><a href="/no/tema/transport-og-kommunikasjon/id928/">Transport og kommunikasjon</a></li><li><a href="/no/tema/ukraina/id2905202/">Ukraina</a></li><li><a href="/no/tema/utdanning/id930/">Utdanning</a></li><li><a href="/no/tema/utenrikssaker/id919/">Utenrikssaker</a></li><li><a href="/no/tema/okonomi-og-budsjett/id931/">&#xD8;konomi og budsjett</a></li>                </ul>
+            </div>
+            <div class="content-grid-row">
+                <div class="content-section content-col-3 no-margin-bottom">
+                    <p class="read-more all-topics space-above no-margin-bottom">
+                        <a href="/no/tema/id208/">Se alle tema</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+
+<div class="content-row">
+    
+<div><div>
+
+    <div class="heading-side-lines">
+        <h2 class="heading">
+            Regjeringen St&#xF8;re
+        </h2>
+    </div>
+    <div class="carousel-wrapper clearfix" data-carousel-wrapper="portrait" data-carousel-id="2541813">
+        <div class="carousel" data-carousel data-nav="carousel-browse">
+            <ul class="clearfix">
+                
+
+<li data-carousel-item="1">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/statsminister_jgs.jpg?preset=carouselportrait&amp;v=678871082"  title="Foto:  NTB Kommunikasjon/Statsministerens kontor"  alt="Jonas Gahr St&#xF8;re (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/smk/organisasjonskart/statsminister-jonas-gahr-store/id2877186/">Jonas Gahr St&#xF8;re (Ap)</a>
+        </h3>
+        <p class="position">Statsminister</p>
+        <p class="description">Statsministeren er den fremste blant regjeringsmedlemmene og har ansvar for &#xE5; samordne og lede arbeidet i regjeringen.</p>
+        <blockquote class="quote"> </blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="2">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/vestre.jpg?preset=carouselportrait&amp;v=&#x2212;906322511"  title="Foto: Martin Siewartz Nielsen / Kunnskapsdepartementet"  alt="Jan Christian Vestre  (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/helse-og-omsorgsminister-jan-christian-vestre/id3035364/">Jan Christian Vestre  (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Helse- og omsorgsministeren har ansvar for politikken knyttet til sykehus, legemiddelomr&#xE5;det, kommunale helse- og omsorgstjenester, rus og psykisk helsevern, og folkehelsepolitikken.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="3">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0007_jens-stoltenberg.jpg?preset=carouselportrait&amp;v=&#x2212;1048729538"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="Jens Stoltenberg (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/fin/org/finansminister-jens-stoltenberg/id3086196/">Jens Stoltenberg (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Finansministeren har et hovedansvar for landets &#xF8;konomiske politikk, og samordner arbeidet med statsbudsjettet.</p>
+        <blockquote class="quote">&#xA;</blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="4">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/eide.jpg?preset=carouselportrait&amp;v=&#x2212;1810038536"  title="Foto:  NTB Kommunikasjon/Statsministerens kontor"  alt="Espen Barth Eide (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/ud/org/utenriksminister-espen-espen-barth-eide/id3000220/">Espen Barth Eide (Ap)</a>
+        </h3>
+        <p class="position">Utenriksminister</p>
+        <p class="description">Utenriksministeren har ansvar for norsk utenrikspolitikk, arbeidet med &#xE5; fremme Norges interesser internasjonalt og utenrikstjenestens oppgaver. Utenrikstjenesten omfatter 101 utenriksstasjoner - ambassader, faste delegasjoner og generalkonsulater.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="5">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/aasland2.jpg?preset=carouselportrait&amp;v=&#x2212;6926518"  title="Foto: Ilja C. Hendel"  alt="Terje Aasland (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/ed/org/energiminister-terje-aasland/id2903197/">Terje Aasland (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Energiministeren skal sikre h&#xF8;g verdiskaping gjennom effektiv og milj&#xF8;vennleg forvaltning av energiressursane i landet.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="6">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/jaffery.jpg?preset=carouselportrait&amp;v=1306398054"  title="Foto: Ilja C. Hendel/KUD"  alt="Lubna Jaffery (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/kud/org/kultur-og-likestillingsminister-lubna-jaffery-lubna-jaffery/id2987187/">Lubna Jaffery (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d </p>
+        <p class="description">Kultur- og likestillingsministeren har ansvar for kulturpolitikk, likestillings- og diskrimineringspolitikk, mediepolitikk, idrettspolitikk, spill- og lotterisaker, og koordinerer statlig politikk i forbindelse med frivillig sektor.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="7">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/skjaeran.jpg?preset=carouselportrait&amp;v=&#x2212;1162499949"  title="Foto:  NTB Kommunikasjon / Statsministerens kontor"  alt="Bj&#xF8;rnar Skj&#xE6;ran (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/kdd/org/kommunal-og-distriktsminister-bjornar-selnes-skjaran/id3119065/">Bj&#xF8;rnar Skj&#xE6;ran (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Kommunal- og distriktsministeren har ansvaret for bustadpolitikk, plan- og bygningslova, kart- og geodatapolitikken, kommune&#xF8;konomi og lokalforvaltning, regional- og distriktspolitikk, valgjennomf&#xF8;ring og politikken overfor samar og nasjonale minoritetar.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="8">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/myrseth.jpg?preset=carouselportrait&amp;v=&#x2212;765128464"  title="Foto: Stortinget"  alt="Cecilie Terese Myrseth (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/nfd/org/naringsminister-cecilie-myrseth/id3035377/">Cecilie Terese Myrseth (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">N&#xE6;ringsministeren har ansvaret for &#xE5; utforme en fremtidsrettet n&#xE6;ringslivspolitikk.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="9">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/nassa.jpg?preset=carouselportrait&amp;v=46776688"  title="Foto: Martin Siewartz Nielsen / KD"  alt="Kari Nessa Nordtun (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/kd/org/kunnskapsminister-kari-nessa-nordtun/id3000181/">Kari Nessa Nordtun (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Kunnskapsministeren har ansvar for &#xE5; gjennomf&#xF8;re regjeringens politikk for barnehager, grunnskole og videreg&#xE5;ende oppl&#xE6;ring.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="10">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/nssmar_ekstrastort.jpg?preset=carouselportrait&amp;v=1897363818"  title="Foto: David Berg Tvetene / NFD"  alt="Marianne Sivertsen N&#xE6;ss (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/nfd/org/fiskeri-og-havminister-marianne-sivertsen-nass/id3035385/">Marianne Sivertsen N&#xE6;ss (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Fiskeri- og havministeren har ansvaret for fiskeri- og havsaker i N&#xE6;rings- og fiskeridepartementet, herunder ansvaret for fiskeri- og havbrukspolitikken, sj&#xF8;matpolitikken og den maritime forsknings- og innovasjonspolitikken.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="11">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0006_tore-o-sandvik.jpg?preset=carouselportrait&amp;v=1124097202"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="Tore O. Sandvik (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/fd/organisering-og-ledelse/forsvarsminister-tore-o.-sandvik/id3086270/">Tore O. Sandvik (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Forsvarsministeren har ansvar for utforming og iverksetting av norsk sikkerhets- og forsvarspolitikk. &#xA;</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="12">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0005_astrid-aas-hansen.jpg?preset=carouselportrait&amp;v=774696500"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="Astri Aas-Hansen (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/jd/org/justis-og-beredskapsminister-astri-aas-hansen/id3086325/">Astri Aas-Hansen (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Justis- og beredskapsministeren har ansvar for rettsvesenet, kriminalomsorgen, politi- og p&#xE5;talemyndigheten, asyl og innvandring, samfunnssikkerhet, Svalbard og polaromr&#xE5;dene.&#xA;</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="13">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0004_kjersti-stenseng.jpg?preset=carouselportrait&amp;v=26998983"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="Kjersti Stenseng (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/aid/om-arbeids-og-inkluderingsdepartementet/arbeids-og-inkluderingsminister-kjersti-stenseng/id3119047/">Kjersti Stenseng (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Arbeids- og inkluderingsministeren har ansvar for politikken knyttet til arbeidsmarked, arbeidsmilj&#xF8;, pensjoner, velferd og inkludering.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="14">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0002_sigrun-aasland.jpg?preset=carouselportrait&amp;v=1903464311"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="Sigrun Aasland (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/kld/organisasjon/klima-og-miljominister-sigrun-aasland/id3172393/">Sigrun Aasland (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Klima- og milj&#xF8;ministeren har hovedansvaret for &#xE5; ivareta helheten i regjeringens klima- og milj&#xF8;politikk.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="15">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0000_asmund-aukrust.jpg?preset=carouselportrait&amp;v=&#x2212;968628750"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="&#xC5;smund Gr&#xF8;ver Aukrust (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/ud/org/utviklingsminister-asmund-aukrust/id3086307/">&#xC5;smund Gr&#xF8;ver Aukrust (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Utviklingsministeren har ansvaret for det utviklingspolitiske arbeidet i alle regioner utenfor OSSE-omr&#xE5;det, Midt&#xF8;sten, Nord-Afrika og Afghanistan. I tillegg har statsr&#xE5;den ansvaret for  utviklingssamarbeidet med FN-systemet, Verdensbanken, de regionale utviklingsbankene og &#xF8;vrige globale fond og programmer. Utviklingsministeren har videre ansvaret for Norad, Norsk senter for utvekslingssamarbeid (Norec) og Norfund.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="16">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0003_lene-vagslid.jpg?preset=carouselportrait&amp;v=1442463430"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="Lene V&#xE5;gslid (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/bfd/org/barne-og-familieminister-lene-vagslid/id3085903/">Lene V&#xE5;gslid (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Barne- og familieministeren har ansvar for regjeringens politikk knyttet til barn og unges oppvekst- og levek&#xE5;r, familie og samliv, tro og livssyn og forbrukerpolitikk.</p>
+        <blockquote class="quote">&#xA;</blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="17">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_0001_nils-krisiten-sandtroen.jpg?preset=carouselportrait&amp;v=&#x2212;1186256898"  title="Foto: Torgeir Haugaard / Forsvaret"  alt="Nils Kristen Sandtr&#xF8;en (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/lmd/organisasjon/landbruks-og-matminister-nils-kristen-sandtroen/id3086277/">Nils Kristen Sandtr&#xF8;en (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d </p>
+        <p class="description">Landbruks- og matministeren har ansvar for &#xE5; gjennomf&#xF8;re regjeringen sin landbruks- og matpolitikk.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="18">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/fugelsnes.jpg?preset=carouselportrait&amp;v=&#x2212;634120028"  alt="Eileen Fugelsnes (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/kd/org/forsknings-og-hoyere-utdanningsminister-eileen-fugelsnes/id3172386/">Eileen Fugelsnes (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Forsknings- og h&#xF8;yere utdanningsministeren har ansvar for &#xE5; gjennomf&#xF8;re regjeringens politikk knyttet til fagskole, generelle kompetansepolitiske saker, utdanningsst&#xF8;tte, forskning og h&#xF8;yere utdanning.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="19">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/torgeir-micaelsen.jpg?preset=carouselportrait&amp;v=&#x2212;836289568"  title="Foto: Martin Siewartz Nielsen / KD"  alt="Torgeir Micaelsen (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/dfd/org/digitaliserings-og-forvaltningsminister-torgeir-micaelsen/id3172398/">Torgeir Micaelsen (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Digitaliserings- og forvaltningsministeren har ansvaret for IKT- og forvaltningspolitikk, elektronisk kommunikasjon, statleg arbeidsgivarpolitikk, statleg bygg- og eigedomsforvaltning, det administrative ansvaret for statsforvaltarane og arbeid med berekraftsm&#xE5;la.</p>
+        <blockquote class="quote"></blockquote>
+    </div>
+</li>
+
+<li data-carousel-item="20">
+
+
+        <img src="/globalassets/departementene/dio/bildekaruseller/statsradskarusell-elementer/jonas-gahr-stores/minister_gunaratnam.jpg?preset=carouselportrait&amp;v=&#x2212;1967522564"  title="Kamzy Gunaratnam Foto: Martin Siewartz Nielsen / KD"  alt="Kamzy Gunaratnam (Ap)" data-carousel-image width="165" height="220" />
+    
+    <div class="info">
+        <h3 class="name"><a href="/no/dep/sd/org/samferdselsminister-kamzy-gunaratnam/id3172387/">Kamzy Gunaratnam (Ap)</a>
+        </h3>
+        <p class="position">Statsr&#xE5;d</p>
+        <p class="description">Samferdselsministeren har ansvar for politikken knyttet til transport av personer og gods og posttjenester.</p>
+        <blockquote class="quote">&#xA;</blockquote>
+    </div>
+</li>
+            </ul>
+        </div>
+
+        <button type="button" class="carousel-prev" title="Forrige" data-carousel-prev>
+            <span class="visuallyhidden">Forrige</span>
+        </button>
+
+        <button type="button" class="carousel-next" title="Neste" data-carousel-next>
+            <span class="visuallyhidden">Neste</span>
+        </button>
+
+        <div class="carousel-info clearfix" data-carousel-info data-nav="carousel-click" aria-live="assertive" aria-relevant="all" aria-atomic="true">
+            <div data-carousel-info-content aria-live="assertive" aria-relevant="additions" aria-atomic="true"></div>
+            <span class="carousel-info-pointer" data-carousel-info-pointer></span>
+        </div>
+    </div>
+
+</div></div>
+
+    
+<ul class="link-list carousel-linklist" >
+
+        <li>
+<a href="/no/om-regjeringa/noverande/regjeringensmedlemmer/id543170/">Regjeringens medlemmer</a>        </li>
+        <li>
+<a href="/no/om-regjeringa/noverande/regjeringens-plan-for-norge/id3142802/">Regjeringens plan for Norge</a>        </li>
+        <li>
+<a href="/no/om-regjeringa/slik-blir-norge-styrt/id85844/">Slik blir Norge styrt</a>        </li>
+</ul>
+</div>
+
+    </div>
+</main>
+
+
+
+<footer class="page-footer">
+    <div class="wrapper">
+        <div class="clearfix">
+
+            <div class="col">
+                <div class="logo">
+                    <a href="/">
+                        Regjeringen.no<span></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col">
+                <h2 class="title fw-500">
+                    Om nettstedet
+                </h2>
+                
+<ul class="link-list " >
+
+        <li>
+<a href="/no/om-nettstedet/strategi-og-organisering-av-regjeringenn/id641504/">Strategi og organisering av regjeringen.no</a>        </li>
+        <li>
+<a href="/no/om-nettstedet/innholdsstrategi/id2076583/">Innholdsstrategi for regjeringen.no</a>        </li>
+        <li>
+<a href="/no/om-nettstedet/personvernerklaring/id650340/">Personvernerkl&#xE6;ring for  regjeringen.no</a>        </li>
+        <li>
+<a href="/no/id4/?cedit=true" rel="nofollow">Administrer informasjonskapsler</a>        </li>
+        <li>
+<a href="https://uustatus.no/nb/erklaringer/publisert/fdbebf8e-1686-46e8-9e44-dcbda310f12f">Tilgjengelighetserkl&#xE6;ring</a>        </li>
+        <li>
+<a href="/no/om-nettstedet/bruk-av-bilder-og-videomateriale/id2715005/">Bruks- og opphavsrett for bilder og videomateriale</a>        </li>
+        <li>
+<a href="/no/om-nettstedet/statistikk/besokstatistikk-for-20242/id3086638/">Bes&#xF8;ksstatistikk</a>        </li>
+        <li>
+<a href="/no/om-nettstedet/nyhetsvarsel/id2580650/">Nyhetsvarsel</a>        </li>
+        <li>
+<a href="/no/om-nettstedet/hjelp/rss/id476715/">RSS</a>        </li>
+</ul>
+            </div>
+                        
+            <div class="col">
+                <p>Departementenes digitaliseringsorganisasjon (DIO)</p>
+<p>Postboks 8129 Dep, 0032 Oslo <br />Telefon: (+47) 22 24 90 90</p>
+<ul class="link-list">
+<li><a href="/no/kontakt/id224637/">Kontaktinformasjon</a></li>
+</ul>
+<p>Org.nr. 932 931 311</p>                               
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+
+<script src="/dist-web/js/vendor/jquery-combined.js?v=202612085_163607"></script>
+<script type="module" src="/dist-web/js/bundle-global.js?v=202612085_163607"></script>
+
+    <script src="/dist-web/js/cookie-consent.js?v=202612085_163607"></script>
+
+
+
+    <script src="/dist-web/js/carousel-combined.js?v=202612085_163607"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

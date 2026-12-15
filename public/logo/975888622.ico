@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Vetlis - Produsentnøytral informasjon om bruk av legemidler for dyr</title>
+<meta http-equiv="expires" content="0">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="">
+<meta name="keywords" content="">
+<link rel="image_src" href="" /> 
+<link href="/elementsGlobal/defaults.css" rel="stylesheet" type="text/css" >
+<link href="/modules/Mainlayout/layoutfiles/General.css" rel="stylesheet" type="text/css" >
+<link href="/modules/menu/output/output.css" rel="stylesheet" type="text/css" ><link href="/modules/frontpage/output/output.css" rel="stylesheet" type="text/css" >
+<script type="text/javascript" src="lib/jquery/jquery.js"></script>
+<script type="text/javascript" src="lib/jquery/jquery-ui/jquery-ui.js"></script>
+<link rel="stylesheet" type="text/css" href="lib/jquery/jquery-ui/jquery-ui.css" />
+
+<script type="text/javascript" src="lib/jquery/jquery.mousewheel.js"></script>
+
+<script type="text/javascript" src="lib/jquery/fancybox/jquery.fancybox.js"></script>
+<link rel="stylesheet" type="text/css" href="lib/jquery/fancybox/jquery.fancybox.css" />
+
+<script type="text/javascript" src="lib/jquery/jquery.timers.js"></script>
+
+
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,700' rel='stylesheet' type='text/css'>
+<script src="lib/jquery/bjqs/bjqs-1.3.js"></script>
+
+<link rel="stylesheet" href="lib/jquery/bjqs/bjqs.css">
+<script type="text/javascript" src="https://ajax.microsoft.com/ajax/jquery.validate/1.7/jquery.validate.min.js"></script>
+
+<script type="text/javascript">
+$(document).ready(function() {	$('.fancybox').fancybox();		$("#form").validate();	$( "#dateFrom, #dateTo" ).datepicker();});
+</script></head>
+<body id="pagebody" leftmargin="0" rightmargin="0" topmargin="0" marginheight="0" marginwidth="0">
+<div id="body"><div id="header">
+
+<div class="box"><p class="slogan">Produsentnøytral informasjon om bruk av legemidler for dyr</p><a href="/" class="logo" style="background: url('uploads/logo_0.png') no-repat right top;"></a><div id="menu"><ul class="menu">
+
+		<li id="mainmenu1" class="active">
+			<a href="/index.php?pageID=28&amp;openLevel=1&showList=1">Hjem</a>
+		</li>
+
+		<li id="mainmenu4" class="">
+			<a href="/informasjon-om-legemidler/informasjon">Informasjon om legemidler</a>
+		</li>
+
+		<li id="mainmenu3" class="">
+			<a href="/nyheter/nyheter">Nyheter</a>
+		</li>
+
+		<li id="mainmenu5" class="">
+			<a href="/linker/linker">Linker</a>
+		</li>
+
+		<li id="mainmenu6" class="">
+			<a href="/kontakt/kontakt">Kontakt</a>
+		</li>
+
+		<li id="mainmenu2" class="">
+			<a href="/om-vetlis/om-vetlis">Om Vetlis</a>
+		</li>
+
+</ul>
+</div></div></div><div id="slider"><div class="box slider">
+
+<ul class="bjqs">
+
+<li style="background: url('uploads/slide1_0.jpg') #FFF no-repeat top left;" >
+<div class="title">
+<div><p>
+	<strong>VETERIN&AElig;RMEDISINSK</strong><br />
+	LEGEMIDDELINFORMASJONS-<br />
+	SENTER</p>
+</div>
+<a href="/#1" class="button">Mer info</a></div>
+
+</li>
+
+
+<li style="background: url('uploads/slide2_0.jpg') #FFF no-repeat top left;" >
+<div class="title">
+<div>PRODUSENTN&Oslash;YTRAL<br />
+<strong>INFORMASJON </strong>OM BRUK AV<br />
+<strong>LEGEMIDLER&nbsp;</strong>TIL <strong>DYR</strong></div>
+<a href="/#2" class="button">Mer info</a></div>
+
+</li>
+
+
+<li style="background: url('uploads/slide3_0.jpg') #FFF no-repeat top left;" >
+<div class="title">
+<div><p><strong>VETLIS </strong>BIDRAR TIL &Aring; <strong>KARTLEGGE</strong><br />
+OG EVALUERE <strong>LEGEMIDDELBRUK</strong><br />
+I VETERIN&AElig;RMEDISINEN</p>
+</div>
+<a href="/#3" class="button">Mer info</a></div>
+
+</li>
+
+</ul>
+
+
+<div style="clear: both;"></div>
+
+<script type="text/javascript">
+$(document).ready(function() {
+	
+	$('.slider').bjqs({
+		animspeed : 6000,
+		animtype : 	'fade',
+		height        : 530,
+		width         : $('#banners').width(),
+		responsive    : true,
+		usecaptions   : false,
+		nexttext : '<img border="0" src="elementsGlobal/arrow_right.png" />', // Text for 'next' button (can use HTML)
+		prevtext : '<img border="0" src="elementsGlobal/arrow_left.png" />', // Text for 'previous' button (can use HTML)		
+		showmarkers	  : true,
+		centermarkers : false,
+		showcontrols  : false
+		/**** REMOVE COMMA at the end or this bjqs won't work under IE7 and IE6 ***/
+	});
+	
+});
+</script>
+
+<style>
+#slider, .slider {
+	height: 530px !important;
+	 overflow: hidden;
+	 position:relative;
+}
+</style>
+
+
+</div></div><div id="content"><div class="box frontpage">
+<h1><strong>NYHETER</strong></h1>
+	<div class="newsitem"> 
+	<h2>Unngå at parasittbehandlingen påvirker miljøet!</h2>
+	<p>
+	<strong>12. Mar 2026</strong><br/><br/>
+	
+	Råd til dyreeiere ved behandling med parasittmidler.</p>
+	<a href="nyheter/nyheter?news=46" class="button">Mer info</a>
+	</div>
+	<div class="newsitem"> 
+	<h2>Bruk av parasittmidler - miljøaspekter</h2>
+	<p>
+	<strong>12. Mar 2026</strong><br/><br/>
+	
+	Bruk av parasittmidler - miljøaspekter</p>
+	<a href="nyheter/nyheter?news=45" class="button">Mer info</a>
+	</div>
+	<div class="newsitem"> 
+	<h2>Behandling mot spolorm hos kattunger</h2>
+	<p>
+	<strong>11. Mar 2026</strong><br/><br/>
+	
+	Råd ved behandling mot spolorm hos kattunger</p>
+	<a href="nyheter/nyheter?news=47" class="button">Mer info</a>
+	</div>
+<div style="clear: both;"></div>
+</div>
+
+
+<div class="info">
+
+<div class="box frontpage">
+<h1><strong>INFORMASJON</strong></h1>
+<div class="infoitem"> 
+	<h2>Forsiktighetsregler ved bruk av legemidler</h2>
+	<p>	Forsiktighetsregler ved bruk av legemidler.
+
+<br/>
+	</p>
+	<em><a href="informasjon-om-legemidler/informasjon?news=1">Mer info > </a></em>
+	</div><div class="infoitem"> 
+	<h2>Nye preparater</h2>
+	<p>	Nye preparater<br/>
+	</p>
+	<em><a href="informasjon-om-legemidler/informasjon?news=2">Mer info > </a></em>
+	</div><div class="infoitem"> 
+	<h2>Parasittmidler, hund og katt</h2>
+	<p>	Parasittmidler, hund og katt
+<br/>
+	</p>
+	<em><a href="informasjon-om-legemidler/informasjon?news=3">Mer info > </a></em>
+	</div><div class="infoitem"> 
+	<h2>Aktuell informasjon</h2>
+	<p>	Aktuell informasjon<br/>
+	</p>
+	<em><a href="informasjon-om-legemidler/informasjon?news=4">Mer info > </a></em>
+	</div><div style="clear: both;"></div>
+
+</div>
+</div>
+</div><div id="footer">
+
+<div class="box">
+<div class="col" style="background: url('elementsGlobal/icon_address.png') no-repeat top left; width: 33%;"><p>
+	VETLIS (Veterin&aelig;rmedisinsk legemiddelinformasjonssenter)<br />
+	Lokalisert ved NMBU Veterin&aelig;rh&oslash;gskolen<br />
+	<br />
+	&nbsp;</p>
+</div>
+<div class="col" style="background: url('elementsGlobal/icon_phone.png') no-repeat top left; width: 31%;">97 15 92 62<br />
+(telefonvakt mandag-fredag, 0900-1500, i juli ikke betjent)</div>
+<div class="col" style="background: url('elementsGlobal/icon_post.png') no-repeat top left; width: 14%;"><a href="mailto:marit.bangen@nmbu.no" target="_blank">marit.bangen@nmbu.no</a><br />
+</div>
+<div style="clear:both"></div>
+
+</div></div></div></body>
+</html>
