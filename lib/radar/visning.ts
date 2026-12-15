@@ -45,13 +45,16 @@ export async function bygg(radar: RadarFil) {
   const aktuelle = justerMedTilbakemelding(signaler.filter((s) => (s.dato || s.funnet) >= grense), radar.vurderinger, dokumenter);
   // Koblinger er dyre å regne ut. De gjenbrukes så lenge profilene og vurderingene er de samme. Etter ti minutter
   // regnes de ut på nytt i bakgrunnen (kunderelasjoner fra CRM-ene kan ha endret seg), mens forrige resultat brukes.
-  const nøkkel = JSON.stringify([Object.values(radar.profiler).map((p) => [p.orgnr, p.endret]), Object.keys(radar.vurderinger).length]);
+  const nøkkel = nøkkelFor(radar);
   const regn = async () => {
     const selskaper = await alleSelskaper(radar.profiler);
     const indeks = lagIndeks(selskaper);
     const per = new Map<string, { liste: Kobling[]; muligTotalt: number }>();
     const analyse = new Map<string, Analyse>();
+    let i = 0;
     for (const s of aktuelle) {
+      // Slipper til andre forespørsler underveis, så utregningen ikke låser serveren i flere sekunder
+      if (++i % 250 === 0) await new Promise((r) => setImmediate(r));
       const uten = analyser(s);
       if (uten.niva !== 'ratreff' || radar.vurderinger[s.id]) per.set(s.id, koblinger(s, dokumenter[s.dok], indeks));
       analyse.set(s.id, per.has(s.id) ? analyser(s, per.get(s.id)!.liste) : uten);
@@ -64,6 +67,9 @@ export async function bygg(radar: RadarFil) {
   return { aktuelle, dokumenter, kilder, logg, koblinger: koblingCache!.per, selskaper: koblingCache!.selskaper };
 }
 let pågår: Promise<void> | null = null;
+const nøkkelFor = (radar: RadarFil) => JSON.stringify([Object.values(radar.profiler).map((p) => [p.orgnr, p.endret]), Object.keys(radar.vurderinger).length]);
+/** Om koblingene for disse profilene allerede er regnet ut i denne instansen (da er bygg() raskt) */
+export const byggKlar = (radar: RadarFil) => !!koblingCache && koblingCache.nøkkel === nøkkelFor(radar);
 
 /** Salgsmuligheter: kommersielt relevante signaler med begrunnet selskapseksponering hos virksomheter som ikke er kunder.
  *  - Bransjerelevans alene gir aldri salgsmulighet.

@@ -1,13 +1,13 @@
 // Marked i WA Public Affairs: markedsoversikt per hovedsektor, selskapsregister (filtrering og sider på serveren),
 // selskapsprofil og sammenligning. Bygger på selskapsuniverset (data/pa/marked.json) og radarens koblinger, med
 // kundestatus fra de eksisterende CRM-ene (org.nr. som nøkkel). Beskyttet av middleware (passordet til WA Public Affairs).
-import type { NextRequest } from 'next/server';
+import { after, type NextRequest } from 'next/server';
 import { univers, type UniversSelskap } from '@/lib/pa/univers';
-import { bygg, kortSignal, lesRadar } from '@/lib/radar/visning';
+import { bygg, byggKlar, kortSignal, lesRadar } from '@/lib/radar/visning';
 import { kunderAktivert } from '@/lib/kundeLager';
 import { tomRadar } from '@/lib/radar/typer';
 import { HOVEDSEKTORER, HOVEDNAVN, SEKTORNAVN_RADAR, hovedsektorerFor } from '@/lib/radar/sektorer';
-import { SEKTORNAVN } from '@/lib/radar/selskaper';
+import { SEKTORNAVN, alleSelskaper } from '@/lib/radar/selskaper';
 import { finnTeam } from '@/lib/team';
 import { grunnprofil } from '@/lib/radar/eksponering';
 
@@ -36,7 +36,19 @@ async function grunnlag() {
     eks.set(k.orgnr, e);
   }
   GRUNNLAG = { per: data.koblinger, g: { radar, data, kunde, eks } };
-  return { radar, data, kunde, eks };
+  return { radar, data, kunde, eks, utenEks: false };
+}
+/** Pitchlisten uten sortering eller filter på politiske signaler trenger ikke koblingene. Er de ikke regnet ut ennå
+ *  (kald start), vises listen med kunderelasjoner med en gang, og koblingene regnes ut i bakgrunnen til neste visning. */
+async function grunnlagRask() {
+  const radar = kunderAktivert() ? await lesRadar() : tomRadar();
+  if (byggKlar(radar)) return grunnlag();
+  // Etter at svaret er sendt, så utregningen ikke holder igjen listen
+  after(() => bygg(radar).then(() => undefined, () => undefined));
+  const selskaper = await alleSelskaper(radar.profiler);
+  const kunde = new Map<string, { sektor: string; status?: string; ansvarlig?: string }[]>();
+  for (const s of selskaper) if (s.kunde.length) kunde.set(s.orgnr, s.kunde);
+  return { radar, data: { selskaper } as unknown as Awaited<ReturnType<typeof bygg>>, kunde, eks: new Map<string, Eksponering>(), utenEks: true };
 }
 const relasjon = (k?: { status?: string }[]): Rel => (!k?.length ? 'ingen' : k.some((x) => x.status === 'kunde') ? 'kunde' : k.some((x) => x.status === 'prospekt' || !x.status) ? 'prospekt' : 'tidligere');
 const REL_NAVN: Record<Rel, string> = { kunde: 'Kunde', prospekt: 'I salgsoppfølging', tidligere: 'Tidligere kunde', ingen: 'Ingen relasjon' };
@@ -63,7 +75,7 @@ function rad(s: UniversSelskap, g: Awaited<ReturnType<typeof grunnlag>>) {
     orgnr: s.orgnr, navn: s.navn, logo: s.logo, hoved: s.hoved, under: s.under, fylke: s.fylke, kommune: s.kommune, ansatte: s.ansatte,
     omsetning: kons ? Math.round(r!.omsetning! * kurs) : s.omsetningNok, aar: r?.aar, konsernTall: kons || undefined, driftsresultat: nok(r?.driftsresultat), resultat: nok(r?.resultat), konsern: !!s.konsern,
     medlemAv: s.medlemAv, medlemAvNavn: s.medlemAv ? univers().per.get(s.medlemAv)?.navn : undefined, medlemmer: s.medlemmer?.length || 0,
-    signaler: (e?.dok || 0) + (e?.sann || 0), dokumentert: e?.dok || 0,
+    signaler: g.utenEks ? null : (e?.dok || 0) + (e?.sann || 0), dokumentert: g.utenEks ? null : e?.dok || 0,
     relasjon: relasjon(k), kunde: k?.map((x) => ({ sektor: SEKTORNAVN[x.sektor] || x.sektor, status: x.status, ansvarlig: finnTeam(x.ansvarlig || '')?.navn || x.ansvarlig })),
   };
 }
@@ -134,7 +146,7 @@ export async function GET(req: NextRequest) {
     return Response.json({ oppdatert: U.oppdatert, totalt: sektorSum(U.liste), sektorer });
   }
 
-  const g = await grunnlag();
+  const g = del === 'selskaper' && q.get('sorter') !== 'signaler' && !q.get('eksponering') ? await grunnlagRask() : await grunnlag();
 
   if (del === 'sektor') {
     const h = HOVEDSEKTORER.find((x) => x.id === q.get('id'));
@@ -197,14 +209,14 @@ export async function GET(req: NextRequest) {
     if (okonomi === 'underskudd') rader = rader.filter((r) => r.driftsresultat != null && r.driftsresultat < 0);
     if (okonomi === 'uten') rader = rader.filter((r) => r.omsetning == null);
     if (rel) rader = rader.filter((r) => (rel === 'relasjon' ? r.relasjon !== 'ingen' : r.relasjon === rel));
-    if (eks === 'signaler') rader = rader.filter((r) => r.signaler > 0);
-    if (eks === 'dokumentert') rader = rader.filter((r) => r.dokumentert > 0);
+    if (eks === 'signaler') rader = rader.filter((r) => (r.signaler ?? 0) > 0);
+    if (eks === 'dokumentert') rader = rader.filter((r) => (r.dokumentert ?? 0) > 0);
     const vv = (r: { vekst?: number | null; omsetning: number | null }) => (r.omsetning != null && r.omsetning >= 2e7 ? r.vekst ?? null : null);
     const cmp: Record<string, (a: typeof rader[number], b: typeof rader[number]) => number> = {
       omsetning: (a, b) => (b.omsetning ?? -1) - (a.omsetning ?? -1),
       ansatte: (a, b) => (b.ansatte ?? -1) - (a.ansatte ?? -1),
       resultat: (a, b) => (b.driftsresultat ?? -Infinity) - (a.driftsresultat ?? -Infinity),
-      signaler: (a, b) => b.signaler - a.signaler || (b.omsetning ?? -1) - (a.omsetning ?? -1),
+      signaler: (a, b) => (b.signaler ?? 0) - (a.signaler ?? 0) || (b.omsetning ?? -1) - (a.omsetning ?? -1),
       // Vekst fra et svært lavt nivå (f.eks. nye selskaper) sier lite; under 20 mill. kr i omsetning sorteres etter de andre
       vekst: (a, b) => (vv(b) ?? -Infinity) - (vv(a) ?? -Infinity) || (b.omsetning ?? -1) - (a.omsetning ?? -1),
       navn: (a, b) => a.navn.localeCompare(b.navn, 'nb'),

@@ -9,7 +9,7 @@
 //   node scripts/pa-selskaper.mjs [--maks=3000] [--regnskap-dager=30] [--bare-utvalg]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { hentLogo, domeneFra } from './lib/selskaper.mjs';
+import { hentLogo, domeneFra, gjettDomene } from './lib/selskaper.mjs';
 
 const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.split('=')[1] : process.argv.includes(`--${n}`) ? true : d; };
 const MAKS = Number(arg('maks', 3300));
@@ -213,7 +213,7 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
     under: u, hoved, registre: [...new Set([...(andre.get(o) || []), ...(kilder.has('radar') ? ['Nevnt i myndighetsdokumenter'] : [])])],
     regnskap, konsernRegnskap, regnskapHentet, lisenser, lisenserHentet,
     omsetningNok: siste?.omsetning != null ? Math.round(siste.omsetning * (KURS[siste.valuta] || 1)) : null,
-    logo: finnLogo(o), logoForsok: før?.logoForsok,
+    logo: finnLogo(o), logoForsok: før?.logoForsok, logoV: før?.logoV, logoDomene: før?.logoDomene,
   });
 });
 // ---------- Logoer ----------
@@ -227,18 +227,24 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
   const perDomene = new Map();
   for (const x of ut) { const d = domeneFra(x.hjemmeside); if (d && x.logo) perDomene.set(d, x.logo); }
   for (const x of ut) { const d = domeneFra(x.hjemmeside); if (!x.logo && d && perDomene.has(d)) x.logo = perDomene.get(d); }
-  const kø = ut.filter((x) => !x.logo && x.hjemmeside && (!x.logoForsok || x.logoForsok < igjen))
-    .sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1));
-  let nye = 0, forsøkt = 0;
+  // Versjon 2 av logohentingen prøver flere faste ikonstier, og finner domenet ut fra navnet når nettside mangler.
+  // Forsøk gjort med en eldre versjon prøves på nytt med en gang.
+  const LOGO_V = 2;
+  const dom = (x) => domeneFra(x.hjemmeside) || x.logoDomene;
+  const kø = ut.filter((x) => !x.logo && (!x.logoForsok || x.logoForsok < igjen || (x.logoV || 1) < LOGO_V))
+    .sort((a, b) => Number(!!b.hjemmeside) - Number(!!a.hjemmeside) || (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1));
+  let nye = 0, forsøkt = 0, gjettet = 0;
   await parallell(kø, 8, async (x) => {
     if (Date.now() > stopp) return;
-    const d = domeneFra(x.hjemmeside);
+    let d = dom(x);
+    if (!d) { d = await gjettDomene(x.navn).catch(() => null); if (d) { x.logoDomene = d; gjettet++; } }
+    if (!d) { x.logoForsok = new Date().toISOString(); x.logoV = LOGO_V; return; }
     if (perDomene.has(d)) { x.logo = perDomene.get(d); return; }
     forsøkt++;
     const l = await hentLogo({ nokkel: x.orgnr, navn: x.navn, domene: d }, `${ROT}public/logo`, null).catch(() => null);
-    if (l) { x.logo = l; perDomene.set(d, l); nye++; delete x.logoForsok; } else x.logoForsok = new Date().toISOString();
+    if (l) { x.logo = l; perDomene.set(d, l); nye++; delete x.logoForsok; delete x.logoV; } else { x.logoForsok = new Date().toISOString(); x.logoV = LOGO_V; }
   });
-  logg(`Logoer: ${nye} nye av ${forsøkt} forsøkt (${kø.length} i kø), ${ut.filter((x) => x.logo).length} av ${ut.length} har logo`);
+  logg(`Logoer: ${nye} nye av ${forsøkt} forsøkt, ${gjettet} domener funnet fra navnet (${kø.length} i kø), ${ut.filter((x) => x.logo).length} av ${ut.length} har logo`);
 }
 ut.sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1) || (b.ansatte ?? 0) - (a.ansatte ?? 0));
 await mkdir(ROT + 'data/pa', { recursive: true });

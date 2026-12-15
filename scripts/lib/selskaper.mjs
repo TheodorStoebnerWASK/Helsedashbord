@@ -46,12 +46,14 @@ export async function hentLogo(s, dir, logg) {
       const str = Number(/sizes=["'](\d+)/i.exec(m[0])?.[1] || (/apple/i.test(m[1]) ? 180 : 32));
       return href ? { href: new URL(href, base).href, str, apple: /apple/i.test(m[1]) } : null;
     }).filter(Boolean).sort((a, b) => b.str - a.str);
-    const kandidater = [...lenker.map((l) => l.href), `${base}/favicon.ico`];
+    // Faste stier som mange nettsteder har uten å lenke til dem i HTML
+    const kandidater = [...lenker.map((l) => l.href), `${base}/apple-touch-icon.png`, `${base}/apple-touch-icon-precomposed.png`, `${base}/favicon.svg`, `${base}/favicon.png`, `${base}/favicon.ico`];
     for (const url of kandidater) {
       try {
         const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
         if (!res.ok) continue;
         const type = res.headers.get('content-type') || '';
+        if (/text\/html/.test(type)) continue;
         const ext = /svg/.test(type) || url.endsWith('.svg') ? 'svg' : /png/.test(type) || url.endsWith('.png') ? 'png' : /icon|ico/.test(type) || url.endsWith('.ico') ? 'ico' : null;
         if (!ext) continue;
         const buf = Buffer.from(await res.arrayBuffer());
@@ -64,6 +66,32 @@ export async function hentLogo(s, dir, logg) {
   return null;
 }
 
+
+// Ord i foretaksnavn som ikke skiller virksomheter fra hverandre
+const FORMORD = new Set(['as', 'asa', 'sa', 'nuf', 'ba', 'da', 'ans', 'ks', 'sf', 'hf', 'iks', 'kf', 'ab', 'fli', 'sti', 'bbl', 'publ', 'og', 'i', 'for', 'av', 'the', 'and', 'of']);
+const GENERISK = new Set(['norsk', 'norske', 'norges', 'nordic', 'norway', 'norge', 'stiftelsen', 'gruppen', 'group', 'holding', 'eiendom', 'service', 'invest', 'energi', 'kraft', 'transport', 'bygg', 'helse', 'data', 'consult', 'partner', 'capital', 'filial', 'avd', 'avdeling']);
+const fold = (x) => x.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a');
+/**
+ * Nettdomene for virksomheter som ikke har oppgitt nettside i Enhetsregisteret. Domener lages av navnet
+ * («Nordic Shelter AS» → nordicshelter.no, nordic-shelter.no) og godtas bare når forsiden har virksomhetens
+ * særpregede navneord i tittelen eller nettstedsnavnet. Brukes bare til logo, aldri som offisiell nettside.
+ */
+export async function gjettDomene(navn) {
+  const ord = fold(navn).replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((w) => w && !FORMORD.has(w));
+  const sær = ord.filter((w) => w.length >= 4 && !GENERISK.has(w));
+  if (!ord.length || !sær.length || ord.length > 4) return null;
+  const nf = (x) => fold(x).replace(/[^a-z0-9]/g, '');
+  const kand = [...new Set([`${ord.join('')}.no`, `${ord.join('-')}.no`, `${ord.join('')}.com`, ord.length > 1 ? `${sær[0]}.no` : null].filter(Boolean))];
+  for (const d of kand) {
+    try {
+      const html = await hentTekst(`https://www.${d}`, { forsøk: 1, tidsavbrudd: 10000 }).catch(() => hentTekst(`https://${d}`, { forsøk: 1, tidsavbrudd: 10000 }));
+      const tittel = nf([/<title[^>]*>([^<]{0,200})/i.exec(html)?.[1], /property=["']og:site_name["'][^>]*content=["']([^"']{0,120})/i.exec(html)?.[1]].filter(Boolean).join(' '));
+      // Hele navnet (uten selskapsform) må stå i tittelen eller nettstedsnavnet
+      if (tittel && tittel.includes(nf(ord.join('')))) return d;
+    } catch { /* prøv neste */ }
+  }
+  return null;
+}
 
 /**
  * Logoer fra LMIs medlemsside (ekte logoer, bedre enn nettstedenes små ikoner). Siden leses som HTML: hvert bilde

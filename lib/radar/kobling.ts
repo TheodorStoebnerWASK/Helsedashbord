@@ -128,11 +128,18 @@ export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks,
     }
   }
   // 3. Generell bransjerelevans: signalets sektor er virksomhetens primære undersektor
+  //    Virksomheter som bare har bransjerelevans, kan være flere hundre per signal. Bare de som kan komme med i
+  //    utvalget (de maksMulig første etter kunde, ansvarlig og rang) får begrunnelse og eget objekt.
   let muligTotalt = 0;
+  const bare = new Map<number, string[]>();
   for (const u of sektorer) for (const i of indeks.perUnder.get(u) || []) { // stigende rekkefølge (bygd slik i lagIndeks)
-    const { s } = indeks.selskaper[i];
-    if (!per.has(i)) muligTotalt++;
-    sett(i, 'mulig', `Bransjerelevans: ${SEKTORNAVN_RADAR[u] || u}${s.naceTekst[0] ? ` (${s.naceTekst[0]})` : ''}`);
+    if (per.has(i)) { const { s } = indeks.selskaper[i]; sett(i, 'mulig', `Bransjerelevans: ${SEKTORNAVN_RADAR[u] || u}${s.naceTekst[0] ? ` (${s.naceTekst[0]})` : ''}`); continue; }
+    const b = bare.get(i); if (b) b.push(u); else { bare.set(i, [u]); muligTotalt++; }
+  }
+  if (bare.size) {
+    const nokkel = (i: number) => { const { s, rang } = indeks.selskaper[i]; return [Number(s.kunde.some((k) => k.status === 'kunde')), Number(!!s.kunde.find((k) => k.ansvarlig)?.ansvarlig), rang]; };
+    const valgt = [...bare.keys()].map((i) => ({ i, k: nokkel(i) })).sort((a, b) => b.k[0] - a.k[0] || b.k[1] - a.k[1] || a.k[2] - b.k[2] || a.i - b.i).slice(0, maksMulig);
+    for (const { i } of valgt) { const { s } = indeks.selskaper[i]; for (const u of bare.get(i)!) sett(i, 'mulig', `Bransjerelevans: ${SEKTORNAVN_RADAR[u] || u}${s.naceTekst[0] ? ` (${s.naceTekst[0]})` : ''}`); }
   }
   const ut: (Kobling & { r: number })[] = [];
   for (const [i, { niva, grunn }] of per) {
