@@ -11,7 +11,7 @@ import { FolgKnapp } from '../overvaking/felles';
 // ---------- Departementene ----------
 export interface Dep { navn: string; rent: string; kort: string; nokkel: string; rss: number | null; orgnr?: string; url?: string; rolle?: string; kat: string[] }
 // Departementets politikkområde i dashbordet (samme inndeling som komiteene)
-export const DEP_KAT: Record<number, string[]> = { 165: ['arbeid'], 298: ['familie'], 750: ['energi'], 216: ['okonomi'], 380: ['utenriks'], 421: ['helse'], 463: ['justis'], 668: ['energi'], 504: ['kommunal'], 545: ['familie'], 586: ['utdanning'], 627: ['naering'], 709: ['naering'], 791: ['samferdsel'], 833: ['utenriks'], 875: ['politikk'] };
+export const DEP_KAT: Record<number, string[]> = { 165: ['arbeid'], 298: ['familie'], 750: ['energi'], 216: ['okonomi'], 380: ['utenriks'], 421: ['helse'], 463: ['justis'], 668: ['energi'], 504: ['kommunal'], 545: ['familie'], 586: ['utdanning'], 627: ['naering'], 709: ['naering'], 791: ['samferdsel'], 833: ['utenriks'], 875: ['kontroll'] };
 const kortAv = (navn: string) => /\(([^)]+)\)/.exec(navn)?.[1] || navn;
 export const rentNavn = (navn: string) => navn.replace(/\s*\(.*\)\s*/, '').trim();
 export const DEPER: Dep[] = (cfg.etater as { navn: string; rss?: number | null; orgnr?: string; url?: string; rolle?: string }[]).map((d) => ({
@@ -57,7 +57,7 @@ export function usePubliseringer() {
     for (const p of d?.poster || []) {
       const e = el.get(p.id);
       sett.add(p.id);
-      ut.push({ id: p.id, dep: p.dep, tittel: p.t, beskrivelse: p.b, url: p.u, dato: p.d, ...somNyhet(p.k, !!p.n), nyhet: !!p.n, kategori: e?.kategori || (p.dep ? DEP_KAT[p.dep]?.[0] : '') || 'politikk', el: e });
+      ut.push({ id: p.id, dep: p.dep, tittel: p.t, beskrivelse: p.b, url: p.u, dato: p.d, ...somNyhet(p.k, !!p.n), nyhet: !!p.n, kategori: e?.kategori || (p.dep ? DEP_KAT[p.dep]?.[0] : '') || 'kontroll', el: e });
     }
     // Elementer som ennå ikke er med i det bygde arkivet
     for (const [id, e] of el) if (!sett.has(id)) ut.push({ id, dep: e.dep, tittel: e.tittel, beskrivelse: e.beskrivelse, url: e.url || '', dato: e.dato || '', type: e.dokType || 'Dokument', nyhet: e.dokType === 'Nyhet', kategori: e.kategori, el: e });

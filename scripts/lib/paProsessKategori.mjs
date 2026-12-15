@@ -8,10 +8,10 @@ const ref = (t = '') => {
 /** Endrer elementene på stedet. Returnerer antall som ble rettet. */
 export function rettProsessKategori(elementer) {
   const reg = new Map();
-  for (const e of elementer) if (e.type === 'regjering' && e.kategori && e.kategori !== 'politikk') { const r = ref(e.tittel); if (r && !reg.has(r)) reg.set(r, e); }
+  for (const e of elementer) if (e.type === 'regjering' && e.kategori && e.kategori !== 'politikk' && e.kategori !== 'kontroll') { const r = ref(e.tittel); if (r && !reg.has(r)) reg.set(r, e); }
   let n = 0;
   for (const e of elementer) {
-    if (e.type !== 'sak' || e.kategori !== 'politikk') continue;
+    if (e.type !== 'sak' || !(e.kategori === 'politikk' || (e.kategori === 'kontroll' && !e.komite))) continue;
     const r = ref(e.henvisning); const k = r && reg.get(r);
     if (!k) continue;
     e.kategori = k.kategori; e.temaer = k.temaer?.length ? [...k.temaer] : e.temaer; n++;

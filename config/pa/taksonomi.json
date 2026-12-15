@@ -4,11 +4,6 @@
  "kiRelevant": "norsk politikk, Stortinget, regjeringen, partier, statsbudsjettet, lovverk, offentlig forvaltning og lokalpolitikk",
  "kategorier": [
   {
-   "id": "politikk",
-   "navn": "Partier, valg og regjering",
-   "farge": "#0E2841"
-  },
-  {
    "id": "okonomi",
    "navn": "Økonomi, skatt og budsjett",
    "farge": "#2F86B8",
@@ -76,7 +71,7 @@
   },
   {
    "id": "kontroll",
-   "navn": "Kontroll og konstitusjon",
+   "navn": "Kontroll, konstitusjon og valg",
    "farge": "#7D7A74",
    "komite": "KONTROLL"
   }
@@ -85,7 +80,7 @@
   {
    "id": "partier",
    "navn": "Partier, valg og regjeringen",
-   "kategori": "politikk",
+   "kategori": "kontroll",
    "ord": [
     "parti",
     "*parti",

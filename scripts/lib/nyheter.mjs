@@ -72,17 +72,32 @@ export const KILDER_KRITISK = [
 ];
 // WA Public Affairs: de store avisene, næringslivsavisene, de politiske fagmediene og regionavisene.
 // Alle er brede, så bare saker som handler om politikk (sektorordene) tas med.
-const pol = (id, navn, url, gruppe) => ({ id, navn, type: 'medie', gruppe, filtrer: true, finn: rss(url) });
+/** Fjerner sporingsparametere, så samme artikkel fra RSS og sitemap får samme nøkkel. */
+export const utenSporing = (u) => u.replace(/[?&](utm_[a-z]+|rss|ref|xtor)=[^&#]*/gi, '').replace(/\?&/, '?').replace(/[?&]$/, '');
+/** Flere strømmer for samme kilde (RSS-adresser eller egne finnere), uten dubletter. Én strøm som feiler stopper ikke de andre. */
+const flere = (lister) => async () => {
+  const ut = new Map(); let feil = 0;
+  for (const l of lister) {
+    try { for (const x of await (typeof l === 'string' ? rss(l)() : l())) { const u = utenSporing(x.url); if (!ut.has(u)) ut.set(u, { ...x, url: u }); } }
+    catch (e) { feil++; if (feil === lister.length) throw e; }
+  }
+  return [...ut.values()];
+};
+const pol = (id, navn, url, gruppe) => ({ id, navn, type: 'medie', gruppe, filtrer: true, finn: Array.isArray(url) ? flere(url) : rss(url) });
+// RSS gir tittel og ingress, men bare de 20–40 sakene som ligger på forsiden. «Siste 48 timer»-sitemapene (Google News)
+// har alle artikler med tittel og publiseringstidspunkt. Vi bruker begge: RSS først (med ingress), så sitemapet.
+const UTEN_SEKSJON = /\/(sport|rampelys|reise|mat|motor|tek|forbruker\/test|vektklubb|podkast|podcast|video|tv|spill|kryssord|horoskop|annonse|partnerinnhold)\//i;
+const pa48 = (u) => () => fraSitemap(u, /^https:\/\//).then((l) => l.filter((x) => !UTEN_SEKSJON.test(x.url)));
 export const KILDER_PA = [
-  pol('nrk', 'NRK', 'https://www.nrk.no/toppsaker.rss', 'Riksmedier'),
-  pol('vg', 'VG', 'https://www.vg.no/rss/feed/', 'Riksmedier'),
-  pol('aftenposten', 'Aftenposten', 'https://www.aftenposten.no/rss/?kat=norge/politikk', 'Riksmedier'),
+  pol('nrk', 'NRK', ['https://www.nrk.no/toppsaker.rss', 'https://www.nrk.no/norge/toppsaker.rss', 'https://www.nrk.no/nyheter/siste.rss', 'https://www.nrk.no/urix/toppsaker.rss'], 'Riksmedier'),
+  pol('vg', 'VG', ['https://www.vg.no/rss/feed/?limit=100', pa48('https://www.vg.no/sitemaps/files/articles-48hrs.xml')], 'Riksmedier'),
+  pol('aftenposten', 'Aftenposten', ['https://www.aftenposten.no/rss/?kat=norge/politikk', pa48('https://www.aftenposten.no/sitemaps/files/articles-48hrs.xml')], 'Riksmedier'),
   pol('dagbladet', 'Dagbladet', 'https://www.dagbladet.no/?lab_viewport=rss', 'Riksmedier'),
   pol('nettavisen', 'Nettavisen', 'https://www.nettavisen.no/service/rich-rss', 'Riksmedier'),
-  pol('tv2', 'TV 2', 'https://www.tv2.no/rss/nyheter/politikk', 'Riksmedier'),
+  pol('tv2', 'TV 2', ['https://www.tv2.no/rss/nyheter/politikk', 'https://www.tv2.no/rss/nyheter', pa48('https://www.tv2.no/sitemap/news/sitemap.xml')], 'Riksmedier'),
   pol('abc', 'ABC Nyheter', 'https://www.abcnyheter.no/?lab_viewport=rss', 'Riksmedier'),
   pol('dn', 'DN', 'https://services.dn.no/api/feed/rss/', 'Næringsliv'),
-  pol('e24', 'E24', 'https://e24.no/rss2/', 'Næringsliv'),
+  pol('e24', 'E24', ['https://e24.no/rss2/', pa48('https://e24.no/sitemaps/files/articles-48hrs.xml')], 'Næringsliv'),
   pol('finansavisen', 'Finansavisen', 'https://ws.finansavisen.no/api/articles.rss', 'Næringsliv'),
   pol('altinget', 'Altinget', 'https://www.altinget.no/rss', 'Politiske fagmedier'),
   pol('klassekampen', 'Klassekampen', 'https://klassekampen.no/rss', 'Politiske fagmedier'),
@@ -147,6 +162,8 @@ async function lenkerFraSider(base, sider, rx) {
 export async function hentNyheter(cache, { logg = console.log, dager = 180, maksPerKilde = 250, klassifiser, kilder = KILDER } = {}) {
   const grense = new Date(Date.now() - dager * 86400000).toISOString();
   const status = {};
+  // Eldre nøkler med sporingsparametere (VG: ?utm_medium=rss) får samme nøkkel som sitemapet
+  for (const u of Object.keys(cache)) { const r = utenSporing(u); if (r !== u) { if (!cache[r]) cache[r] = cache[u]; delete cache[u]; } }
   for (const k of kilder) {
     let funnet = [];
     try { funnet = await k.finn(); } catch (e) { status[k.id] = { ok: false, feil: e.message.slice(0, 120) }; logg(`Nyheter ${k.navn}: kunne ikke hentes (${e.message.slice(0, 80)})`); continue; }

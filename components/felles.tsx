@@ -180,7 +180,7 @@ export function ElementRad({ e }: { e: Element }) {
   const erPa = S().id === 'pa';
   const erSp = SPORSMAL_TYPER.includes(e.type);
   // «Partier, valg og regjeringen» ble satt på nesten alle spørsmål fordi de nevner regjeringen eller statsråden
-  const temaer = erPa && e.kategori !== 'politikk' ? e.temaer.filter((t) => t !== 'partier') : e.temaer;
+  const temaer = erPa && e.kategori !== 'kontroll' ? e.temaer.filter((t) => t !== 'partier') : e.temaer;
   const lang = (e.tittel || '').length > 220;
   const tid = e.type === 'horing' && e.tider?.length ? e.tider[0].tid : e.dato;
   return (

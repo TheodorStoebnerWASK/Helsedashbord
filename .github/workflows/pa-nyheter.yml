@@ -1,0 +1,38 @@
+name: Nyheter (Public Affairs)
+
+# Forsidestrømmene til avisene har bare de siste 20–40 sakene, så nyhetene hentes hver time på dagtid
+# (06–23 norsk tid). Den fulle dataoppdateringen henter nyhetene i tillegg.
+on:
+  schedule:
+    - cron: '23 5-22 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oppdater-data
+  cancel-in-progress: false
+
+jobs:
+  nyheter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/pa-nyheter.mjs
+      - name: Lagre
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/pa/nyheter.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Oppdater nyheter (pa) $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 10; done

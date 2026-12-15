@@ -25,6 +25,17 @@ const PARTI = new RegExp(`${G}(?:Ap|Aps|FrP|Frp|FrPs|Frps|KrF|KrFs|MDG|MDGs|SV|S
 // Svake ord: politikk, men like gjerne i andre land eller i næringslivet
 const SVAK = ord(['\\p{L}*minister\\p{L}*', 'regjering\\p{L}*', 'politikk\\p{L}*', 'politiker\\p{L}*', 'politisk\\p{L}*', 'budsjett\\p{L}*', 'skatt\\p{L}*', 'avgift\\p{L}*', 'valg\\p{L}*', 'lov', 'loven', 'lovendring\\p{L}*', 'kommune\\p{L}*', 'fylkeskommune\\p{L}*', 'reform\\p{L}*']);
 const NORSK = ord(['norge', 'norges', 'norsk', 'norske', 'nordmenn', 'oslo', 'bergen', 'trondheim', 'stavanger', 'tromsø', 'kristiansand', 'bodø', 'drammen', 'fredrikstad', '\\p{L}+ kommune', '\\p{L}+ fylkeskommune']);
+// Samfunn og forvaltning: offentlig politikk også når verken Stortinget eller partiene nevnes (streik, Nato, Norgespris,
+// tilsyn, utvinningsrett). Med i norske saker, og i utenlandssaker bare sammen med et internasjonalt politisk ord.
+const MIDDELS = ord([
+  '\\p{L}*streik\\p{L}*', 'lønnsoppgjør\\p{L}*', 'mekling\\p{L}*', 'tariff\\p{L}*', 'pst', 'forsvaret\\p{L}*', 'forsvarssjef\\p{L}*', 'norgespris\\p{L}*', 'strømstøtte\\p{L}*', 'nettleie\\p{L}*',
+  'utvinningsrett\\p{L}*', 'konsesjon\\p{L}*', 'forskningsrådet', '\\p{L}*direktorat\\p{L}*', '\\p{L}+tilsynet', 'ssb', 'staten', 'statens', 'statlig\\p{L}*', 'offentlig\\p{L}*',
+  'forvaltning\\p{L}*', 'fredspris\\p{L}*', 'nobelkomite\\p{L}*', 'kommunene', 'kommunal\\p{L}*', 'fylkene', 'sykehus\\p{L}*', 'helsevesen\\p{L}*', 'bistand\\p{L}*', 'sanksjon\\p{L}*',
+  'nato', 'eu', 'eøs', 'fn', 'asyl\\p{L}*', 'innvandring\\p{L}*', 'flyktning\\p{L}*', 'tollsats\\p{L}*', 'rentekutt', 'renteheving', 'styringsrente\\p{L}*', 'klimamål\\p{L}*', 'utslippskutt\\p{L}*',
+  'regelverk\\p{L}*', 'pfas', 'sjeldne jordarter', 'mineralnæring\\p{L}*', 'atomsikkerhet', 'cyberangrep\\p{L}*', 'beredskap\\p{L}*', 'barnehage\\p{L}*', 'skolen', 'lærer\\p{L}*', 'velferd\\p{L}*', 'pensjon\\p{L}*',
+]);
+const INTERNASJONAL = ord(['nato', 'eu', 'eu-\\p{L}+', 'fn', 'sanksjon\\p{L}*', 'våpenhvile\\p{L}*', 'fredsavtale\\p{L}*', 'fangeutveksling\\p{L}*', 'toppmøte\\p{L}*', 'g20', 'g7', 'president\\p{L}*',
+  'statsminister\\p{L}*', 'parlament\\p{L}*', 'regjering\\p{L}*', 'valg\\p{L}*', 'invasjon\\p{L}*', 'krigen', 'opprør\\p{L}*', 'benåd\\p{L}*']);
 // Utlandet og næringslivssaker uten norsk politisk vinkel
 const UTLAND = ord([
   'usa', 'amerikansk\\p{L}*', 'trump\\p{L}*', 'biden', 'vance', 'washington', 'kongressen', 'senatet', 'det hvite hus', 'kina', 'kinesisk\\p{L}*', 'russland', 'russisk\\p{L}*', 'putin\\p{L}*',
@@ -74,6 +85,9 @@ export function lagPolitiskFilter(navn = [], etternavn = []) {
       if (utland && !norsk && !PARTI.test(tekst) && !(NAVN?.test(tekst)) && !/stortinget|statsbudsjett|ordfører|kommunestyre|fylkesting|nav\b|norges bank/iu.test(tekst)) return false;
       return true;
     }
+    // Samfunn og forvaltning: med når saken er norsk, og internasjonal politikk når utenlandssaken har et politisk ord
+    if (MIDDELS.test(tekst) && (!utland || norsk)) return true;
+    if (utland && INTERNASJONAL.test(tekst)) return true;
     // Uten sterkt anker: minst to politiske ord og en tydelig norsk vinkel, og ikke utenriks
     return svake >= 2 && norsk && !utland;
   };

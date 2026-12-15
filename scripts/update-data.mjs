@@ -3,7 +3,7 @@
 // Bruk:  node scripts/update-data.mjs        (regelbasert klassifisering)
 //        node scripts/update-data.mjs --ki   (KI via Claude; krever ANTHROPIC_API_KEY)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { rettKategori } from '../lib/pa/nyhetKlasse.mjs';
+import { lagPaNyhetKlassifiser } from './lib/paNyhetKlassifiser.mjs';
 import { rettProsessKategori } from './lib/paProsessKategori.mjs';
 import { existsSync } from 'node:fs';
 import { XMLParser } from 'fast-xml-parser';
@@ -22,7 +22,6 @@ import { hentStatsforvaltning } from './lib/statsforvaltning.mjs';
 import { hentForvaltningsdatabasen } from './lib/forvaltningsdatabasen.mjs';
 import { SEKTORER } from './lib/sektorer.mjs';
 import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
-import { lagPolitiskFilter } from './lib/politisk.mjs';
 import { hentMalinger, hentLokal, hentStatsregnskap, hentRegjeringen, hentStatssekretarer } from './lib/pa.mjs';
 import { hentOkonomi } from './lib/okonomi.mjs';
 import { hentBudsjett, lesGulbok } from './lib/budsjett.mjs';
@@ -324,6 +323,7 @@ const MINISTER_KAT = [
   [/kunnskap|forskning|utdanning/i, 'utdanning'], [/barne|kultur|likestilling/i, 'familie'], [/kommunal|digitalisering|forvaltning/i, 'kommunal'],
   [/energi|klima|miljø/i, 'energi'], [/samferdsel/i, 'samferdsel'], [/justis/i, 'justis'], [/utenriks|forsvar|utvikling/i, 'utenriks'],
 ];
+const UTENRIKS_RX = /\b(toppmøte\w*|g20|g7|nato|eu\b|ukraina\w*|zelenskyj|russland|president\w*|nordisk\w*|statsbesøk\w*|fredspris\w*|utenriks\w*|sverige|danmark|finland|tyskland|usa|kina)\b/i;
 const DEP_KAT = { 165: 'arbeid', 298: 'familie', 750: 'energi', 216: 'okonomi', 380: 'utenriks', 421: 'helse', 463: 'justis', 668: 'energi', 504: 'kommunal', 545: 'familie', 586: 'utdanning', 627: 'naering', 709: 'naering', 791: 'samferdsel', 833: 'utenriks' };
 function paKategori(k) {
   const d = k.data || {};
@@ -337,8 +337,9 @@ if (ALT) for (const k of kandidater) {
   const c = cache[k.id];
   if (!c) continue;
   c.relevant = true;
-  // Uten komité, statsråd eller departement og uten treff på nøkkelordene: partier, valg og regjering
-  if (!kat) { if (!taks.kategorier.some((x) => x.id === c.kategori) || c.temaer?.[0] === 'annet') { c.kategori = 'politikk'; c.temaer = ['partier']; } continue; }
+  // Uten komité, statsråd eller departement og uten treff på nøkkelordene: utenriks når det handler om toppmøter og
+  // andre land, ellers Kontroll, konstitusjon og valg (Stortinget, valg, partier og regjeringens organisering)
+  if (!kat) { if (!taks.kategorier.some((x) => x.id === c.kategori) || c.temaer?.[0] === 'annet') { const ut = UTENRIKS_RX.test(`${k.tittel} ${k.data?.til || ''}`); c.kategori = ut ? 'utenriks' : 'kontroll'; c.temaer = [ut ? HOVEDTEMA.utenriks : 'partier']; } continue; }
   const egne = (c.temaer || []).filter((t) => kategoriAv[t] === kat);
   const forst = egne[0] || HOVEDTEMA[kat];
   // «Partier, valg og regjeringen» slår til på ord som «regjeringen» og «statsråden» i nesten alle spørsmål og saker,
@@ -484,10 +485,7 @@ await writeFile(debattFil, JSON.stringify(debatter));
 // ---------- Nyhetsstrøm: helse (Dagens Medisin, Medwatch, HealthTalk, DMP, Sykehusinnkjøp, EMA) og fagmediene for maritim og kritisk ----------
 // WA Public Affairs: bare saker om norsk politikk (se scripts/lib/politisk.mjs). Statsrådene fra forrige kjøring.
 const REGJERING_NAVN = ALT ? ((await lesJson(DATA + 'dashboard.json', {})).hod?.personer || []).map((p) => p.navn) : [];
-const politiskNyhet = ALT ? lagPolitiskFilter(
-  Object.values(personer).filter((p) => p.aktiv).map((p) => p.navn),
-  ['Jonas Gahr Støre', 'Sylvi Listhaug', 'Ine Eriksen Søreide', 'Trygve Slagsvold Vedum', 'Kirsti Bergstø', 'Marie Sneve Martinussen', 'Dag Inge Ulstein', 'Guri Melby', 'Arild Hermstad', 'Jens Stoltenberg', ...REGJERING_NAVN],
-) : null;
+const paKlassifiser = ALT ? lagPaNyhetKlassifiser({ regler, kategoriAv, representanter: Object.values(personer).filter((p) => p.aktiv).map((p) => p.navn), regjering: REGJERING_NAVN }) : null;
 const NYHETSKILDER_AKTIV = ER_HELSE ? NYHETSKILDER : KILDER_PER_SEKTOR[SEKTOR] || [];
 let nyhetStatus = {};
 {
@@ -498,12 +496,8 @@ try {
     logg,
     kilder: NYHETSKILDER_AKTIV,
     ...(ER_HELSE ? {} : ALT ? { dager: 45, maksPerKilde: 150 } : { dager: 120, maksPerKilde: 120 }),
-    klassifiser: (a, url) => {
+    klassifiser: ALT ? paKlassifiser : (a) => {
       const k = regelKlassifiser({ tittel: a.t, ekstra: a.i, type: 'nyhet' }, regler, kategoriAv);
-      // WA Public Affairs: bare saker som handler om politikk (sektorordene); de andre fjernes fra de brede mediene
-      if (ALT && !politiskNyhet(a.t, a.i, a.k, url)) return { kat: k.kategori, tem: ['annet'] };
-      // Ingen tema: «Partier, valg og regjering» bare når saken faktisk handler om det (ellers «øvrige»)
-      if (ALT && k.temaer[0] === 'annet') return rettKategori({ t: a.t, i: a.i, kat: 'politikk' }) ? { kat: 'politikk', tem: ['partier'] } : { kat: null, tem: ['ovrige'] };
       const und = k.temaer[0] !== 'annet' ? finnUndertemaer({ tittel: a.t, ekstra: a.i }, k.temaer, regler) : [];
       return { kat: k.kategori, tem: k.temaer, und: und.length ? und : undefined, se: k.storEndring || undefined };
     },
