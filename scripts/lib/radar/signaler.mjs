@@ -84,6 +84,30 @@ const navngittOrdning = (t, dims) => ORDNING.test(t) && dims.some((d) => STERK.h
 const BESKRIVENDE = /viser til|merker seg|registrerer|tar til orientering|har ingen merknader/i;
 
 const MÅNED = { januar: '01', februar: '02', mars: '03', april: '04', mai: '05', juni: '06', juli: '07', august: '08', september: '09', oktober: '10', november: '11', desember: '12' };
+const MND = 'januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember';
+const UKEDAG = '(?:(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)(?: den)?\\s+)?(?:den\\s+)?';
+const HORINGSFRIST = [
+  new RegExp(`h[øo]y?ringsfrist(?:en)?\\s*(?:er|blir|:|settes til|er satt til)?\\s*${UKEDAG}(\\d{1,2})\\.\\s*(${MND})\\s*(\\d{4})`, 'iu'),
+  new RegExp(`(?:h[øo]y?ringsuttalelse\\p{L}*|h[øo]y?ringsinnspill\\p{L}*|h[øo]y?ringssvar\\p{L}*|h[øo]yringsfråsegn\\p{L}*|uttalelse\\p{L}*|innspill\\p{L}*|merknade\\p{L}*)[^.]{0,120}?(?:innen|seinast|senest|før|frist)\\s+${UKEDAG}(\\d{1,2})\\.\\s*(${MND})\\s*(\\d{4})`, 'iu'),
+  new RegExp(`frist(?:en)? for (?:å (?:sende|gi|avgi|komme med) )?(?:h[øo]y?rings)?(?:uttalelse|svar|innspill|merknader)\\p{L}*[^.]{0,40}?${UKEDAG}(\\d{1,2})\\.\\s*(${MND})\\s*(\\d{4})`, 'iu'),
+];
+/** Høringsfristen slik den står i høringsbrevet eller høringsnotatet. Aldri en ikrafttredelse, og aldri før dokumentdatoen. */
+export function finnHoringsfrist(tekst, dokDato = '') {
+  const t = String(tekst || '').replace(/\s+/g, ' ');
+  const funn = [];
+  for (const rx of HORINGSFRIST) {
+    const g = new RegExp(rx.source, 'giu');
+    for (const m of t.matchAll(g)) {
+      const før = t.slice(Math.max(0, m.index - 80), m.index).split(/[.!?]\s/).pop();
+      if (/i kraft|ikrafttred|gikk ut|utløp|tidligere|forrige/iu.test(før + m[0].slice(0, 40))) continue;
+      const dato = `${m[3]}-${MÅNED[m[2].toLowerCase()]}-${m[1].padStart(2, '0')}`;
+      if (dokDato && dato < dokDato.slice(0, 10)) continue;
+      funn.push({ dato, tekst: `Høringsfrist ${+m[1]}. ${m[2].toLowerCase()} ${m[3]}`, sitat: m[0].slice(0, 200) });
+    }
+    if (funn.length) break;
+  }
+  return funn.sort((a, b) => a.dato.localeCompare(b.dato))[0];
+}
 /** Milepæler som faktisk står i teksten (ikke konstruerte). */
 export function finnMilepael(tekst) {
   const t = tekst;

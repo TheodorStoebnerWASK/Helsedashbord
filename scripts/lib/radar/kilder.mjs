@@ -184,6 +184,37 @@ export async function horingFraEinnsyn(tittel, { logg = () => {} } = {}) {
   return null;
 }
 
+/** Høringsfristen fra høringsbrevet i eInnsyn, når høringsnotatet selv ikke oppgir den. Gir null når ingen brev har frist. */
+export async function horingsfristFraEinnsyn(tittel, dokDato, finn, { logg = () => {} } = {}) {
+  const kjerne = tittel.replace(/^(h[øo]y?ring|h[øo]yring)\s*(av|om|-|–|:)?\s*/i, '').replace(/\s+/g, ' ').trim();
+  if (kjerneord(kjerne).length < 2) return null;
+  let j;
+  try { j = await hent(`https://api.einnsyn.no/search?query=${encodeURIComponent(kjerne.slice(0, 90))}&limit=40`, { type: 'json', tid: 30000 }); }
+  catch (e) { logg(`  eInnsyn-søk feilet: ${e.message}`); return null; }
+  const poster = (j.items || []).filter((x) => x.entity === 'Journalpost' && x.dokumentbeskrivelse?.length && !IKKE_NOTAT.test(x.offentligTittel || '') && likhet(kjerne, x.offentligTittel || '') >= 0.6).slice(0, 6);
+  let forsøk = 0;
+  for (const x of poster) {
+    for (const db of x.dokumentbeskrivelse.slice(0, 4)) {
+      let d;
+      try { d = await hent(`https://api.einnsyn.no/dokumentbeskrivelse/${db}?expand=dokumentobjekt`, { type: 'json', tid: 20000 }); } catch { continue; }
+      const t = d.tittel || '';
+      const o = (d.dokumentobjekt || []).find((y) => y.id && (!y.format || /pdf/i.test(y.format)));
+      if (!o || IKKE_NOTAT.test(t) || !/h[øo]y?ringsbrev|h[øo]yringsbrev|^h[øo]y?ring\b/i.test(t) || /notat/i.test(t)) continue;
+      if (++forsøk > 3) return null;
+      try {
+        const buf = await hent(`https://api.einnsyn.no/dokumentobjekt/${o.id}/download`, { type: 'buf', tid: 60000 });
+        if (buf.subarray(0, 5).toString() !== '%PDF-') continue;
+        const tekst = await pdfTilTekst(buf, { maksSider: 20 });
+        if (likhet(kjerne, tekst.slice(0, 20000)) < 0.6) continue;
+        const f = finn(tekst, dokDato);
+        if (f) return { ...f, kilde: t };
+      } catch (e) { logg(`  høringsbrev feilet: ${String(e.message).slice(0, 100)}`); }
+    }
+    await vent(250);
+  }
+  return null;
+}
+
 const ukeNr = () => { const d = new Date(); const start = Date.UTC(d.getUTCFullYear(), 0, 1); return `${d.getUTCFullYear()}-${Math.ceil(((d - start) / 864e5 + new Date(start).getUTCDay() + 1) / 7)}`; };
 export function horinger(arkiv, depNavn, { dager = 120, dokumenter = {}, logg = () => {} } = {}) {
   const grense = Date.now() - dager * 864e5;
