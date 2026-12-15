@@ -4733,5 +4733,14 @@
   "dato": "2026-12-15T07:00:22.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197320": {
+  "dep": 750,
+  "tittel": "Begrenser energileddet i nettleien",
+  "beskrivelse": "Energidepartementet gir nå nettselskapene mulighet til å begrense kraftprisens utslag på energileddet i nettleien i 2027. For flere industribedrifter kan dette utgjøre millioner av kroner i 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/begrenser-energileddet-i-nettleien/id3197320/",
+  "dato": "2026-12-15T11:59:54.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
