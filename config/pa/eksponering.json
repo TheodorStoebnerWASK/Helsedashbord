@@ -1393,6 +1393,27 @@
       ]
     },
     {
+      "prefiks": "85.1",
+      "navn": "Private barnehager",
+      "forretningsmodell": "Drift av barnehager",
+      "lover": [
+        "barnehageloven"
+      ],
+      "ordninger": [
+        "tilskudd til private barnehager",
+        "pensjonspåslag*",
+        "kapitaltilskudd*",
+        "makspris*"
+      ],
+      "begreper": [
+        "private barnehage*",
+        "barnehagesektor*"
+      ],
+      "myndigheter": [
+        "Utdanningsdirektoratet"
+      ]
+    },
+    {
       "prefiks": "85",
       "navn": "Private utdanningsaktører",
       "forretningsmodell": "Private skoler og opplæring",
@@ -1680,6 +1701,27 @@
       "begreper": [
         "revisjonsplikt*"
       ]
+    },
+    {
+      "lisens": "Registrert datasenteroperatør",
+      "tekst": "registrert som datasenteroperatør hos Nkom",
+      "lover": [
+        "ekomloven",
+        "datasenterforskriften"
+      ],
+      "ordninger": [
+        "registreringsplikt for datasentre",
+        "elavgift for datasent*",
+        "elavgiftssats for datasent*"
+      ],
+      "begreper": [
+        "datasenteroperatør*",
+        "kryptoutvinning*",
+        "utvinning av kryptovaluta"
+      ],
+      "myndigheter": [
+        "Nkom"
+      ]
     }
   ],
   "sektorer": [
@@ -1712,6 +1754,120 @@
       "myndigheter": [
         "Forsvarsdepartementet",
         "Forsvarsmateriell"
+      ]
+    },
+    {
+      "sektor": "datasenter",
+      "navn": "Datasentre",
+      "forretningsmodell": "Drift av datasentre, kolokasjon og databehandling",
+      "lover": [
+        "ekomloven",
+        "datasenterforskriften"
+      ],
+      "ordninger": [
+        "elavgift for datasent*",
+        "elavgiftssats for datasent*",
+        "elavgiften for datasent*",
+        "registreringsplikt for datasentre"
+      ],
+      "begreper": [
+        "kryptoutvinning*",
+        "utvinning av kryptovaluta"
+      ],
+      "myndigheter": [
+        "Nkom"
+      ]
+    },
+    {
+      "sektor": "digitalhelse",
+      "navn": "Digital helse",
+      "forretningsmodell": "Programvare og digitale tjenester til helse- og omsorgstjenesten",
+      "lover": [
+        "pasientjournalloven",
+        "helseregisterloven",
+        "e-helseloven"
+      ],
+      "ordninger": [
+        "kjernejournal*",
+        "pasientens journalverktøy",
+        "felles journal*",
+        "digital hjemmeoppfølging",
+        "velferdsteknologi*"
+      ],
+      "begreper": [
+        "e-helse*",
+        "journalsystem*",
+        "telemedisin*",
+        "helsedata*"
+      ],
+      "myndigheter": [
+        "Helsedirektoratet",
+        "Norsk helsenett"
+      ]
+    },
+    {
+      "sektor": "dyrehelse",
+      "navn": "Dyrehelse",
+      "forretningsmodell": "Veterinærtjenester, veterinærmedisin og fiskehelse",
+      "lover": [
+        "dyrehelsepersonelloven",
+        "matloven",
+        "dyrevelferdsloven"
+      ],
+      "ordninger": [
+        "veterinærvakt*",
+        "akvakulturdriftsforskriften",
+        "fiskehelse*"
+      ],
+      "begreper": [
+        "dyrehelse*",
+        "veterinærmedisin*",
+        "fiskevaksine*"
+      ],
+      "myndigheter": [
+        "Mattilsynet",
+        "Direktoratet for medisinske produkter"
+      ]
+    },
+    {
+      "sektor": "trening",
+      "navn": "Trening og forebygging",
+      "forretningsmodell": "Treningssentre og livsstilstjenester",
+      "lover": [
+        "folkehelseloven"
+      ],
+      "ordninger": [
+        "frisklivssentral*"
+      ],
+      "begreper": [
+        "treningssent*",
+        "treningsbransje*"
+      ],
+      "myndigheter": [
+        "Helsedirektoratet"
+      ]
+    },
+    {
+      "sektor": "medtek",
+      "navn": "Medisinsk utstyr",
+      "forretningsmodell": "Utvikling, salg og distribusjon av medisinsk utstyr",
+      "lover": [
+        "lov om medisinsk utstyr"
+      ],
+      "ordninger": [
+        "MDR",
+        "IVDR",
+        "Nye metoder"
+      ],
+      "begreper": [
+        "medisinsk utstyr",
+        "medisinsk teknologi",
+        "helseteknologi*",
+        "velferdsteknologi*"
+      ],
+      "myndigheter": [
+        "Direktoratet for medisinske produkter",
+        "Sykehusinnkjøp"
       ]
     }
   ]

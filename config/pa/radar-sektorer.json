@@ -566,6 +566,54 @@
    "minAnsatte": 25
   },
   {
+   "id": "digitalhelse",
+   "navn": "Digital helse",
+   "beskrivelse": "Journalsystemer, e-helse, velferdsteknologi og digitale helsetjenester",
+   "ord": [
+    "e-helse",
+    "pasientjournal",
+    "journalsystem",
+    "kjernejournal",
+    "helsedata",
+    "velferdsteknologi",
+    "telemedisin",
+    "Helsenorge"
+   ],
+   "nace": [],
+   "minAnsatte": 10
+  },
+  {
+   "id": "dyrehelse",
+   "navn": "Dyrehelse",
+   "beskrivelse": "Veterinærtjenester, veterinærmedisin og fiskehelse",
+   "ord": [
+    "dyrehelse",
+    "veterinær",
+    "fiskehelse",
+    "dyrlege",
+    "fiskevaksine"
+   ],
+   "nace": [
+    "75"
+   ],
+   "minAnsatte": 30
+  },
+  {
+   "id": "trening",
+   "navn": "Trening og forebygging",
+   "beskrivelse": "Treningssentre og livsstilstjenester",
+   "ord": [
+    "treningssenter",
+    "treningssentre",
+    "treningsbransjen",
+    "frisklivssentral"
+   ],
+   "nace": [
+    "93.13"
+   ],
+   "minAnsatte": 30
+  },
+  {
    "id": "omsorg",
    "navn": "Omsorg, velferd og barnehage",
    "beskrivelse": "Eldreomsorg, barnehager, barnevern og private velferdsleverandører.",
@@ -584,7 +632,8 @@
    ],
    "nace": [
     "87",
-    "88"
+    "88",
+    "85.1"
    ],
    "minAnsatte": 60
   },
@@ -667,6 +716,20 @@
     "58.2"
    ],
    "minAnsatte": 20
+  },
+  {
+   "id": "datasenter",
+   "navn": "Datasentre",
+   "beskrivelse": "Datasenteroperatører registrert hos Nkom, inkludert kryptoutvinning",
+   "ord": [
+    "datasenter",
+    "datasentr",
+    "kryptoutvinning",
+    "utvinning av kryptovaluta",
+    "datasenterforskrift"
+   ],
+   "nace": [],
+   "minAnsatte": 5
   },
   {
    "id": "media",
@@ -993,7 +1056,10 @@
     "legemidler",
     "medtek",
     "helsetjenester",
-    "apotek"
+    "apotek",
+    "digitalhelse",
+    "dyrehelse",
+    "trening"
    ],
    "bransjer": [
     "helse"
@@ -1024,7 +1090,8 @@
    "id": "teknologi",
    "navn": "Teknologi",
    "under": [
-    "ikt"
+    "ikt",
+    "datasenter"
    ],
    "bransjer": [
     "ikt"

@@ -10,9 +10,11 @@ import registerCfg from '@/config/pa/selskapsregister.json';
 // dokumenterte konsernkoblinger og sektorplassering der næringskoden gir feil bilde
 const REG = registerCfg as unknown as {
   salg: { orgnr: string; salg: boolean; grunn: string }[];
-  konsern: { orgnr: string; mor: string; grunnlag: string }[];
+  konsern: { orgnr: string; spiss: string; juridiskMor?: string; salgsinngang?: string; grunnlag: string; kilde?: string }[];
   sektor: { orgnr: string; under: string[]; grunn: string }[];
+  alias: { orgnr: string; alias: string[] }[];
 };
+const ALIAS_REG = new Map(REG.alias.map((x) => [x.orgnr, x.alias]));
 const SALG_REG = new Map(REG.salg.map((x) => [x.orgnr, x]));
 const SEKTOR_REG = new Map(REG.sektor.map((x) => [x.orgnr, x]));
 /** Standardregler når virksomheten ikke er vurdert enkeltvis. Organisasjonsform, omsetning og ansatte avgjør ikke alene. */
@@ -25,6 +27,9 @@ function salgFor(s: { orgnr: string; nace?: string; form?: string; navn: string 
   if (n.startsWith('73.1') && !SEKTOR_REG.has(s.orgnr)) return { salg: false, grunn: 'Kommunikasjons- eller reklamebyrå (konkurrent)' };
   if (n.startsWith('93.1') && s.form === 'FLI') return { salg: false, grunn: 'Idrettslag eller lokal klubb' };
   if (n.startsWith('01.6') && s.form === 'SA' && /avl[øo]y?s|landbrukst[je]*enest/i.test(s.navn)) return { salg: false, grunn: 'Lokalt avløserlag' };
+  if (n.startsWith('85.1') && /barnehage(?:\s|$)/iu.test(s.navn)) return { salg: false, grunn: 'Enkeltbarnehage; salgsinngangen er kjeden eller barnehageorganisasjonen' };
+  if ((n.startsWith('85.2') || n.startsWith('85.3')) && ['STI', 'FLI', 'ANNA', 'SA'].includes(s.form || '')) return { salg: false, grunn: 'Enkeltskole; rammevilkårene følges via skoleorganisasjonene' };
+  if (n.startsWith('78') && s.form === 'NUF') return { salg: false, grunn: 'Utenlandsk bemanningsenhet uten selvstendig norsk beslutningsmandat' };
   if (/studentsamskipnad/i.test(s.navn)) return { salg: false, grunn: 'Forvaltningsnær institusjon (studentsamskipnad)' };
   return { salg: true };
 }
@@ -60,15 +65,24 @@ export interface UniversSelskap {
   under: string[]; hoved: string[]; registre: string[];
   regnskap?: Aar[]; konsernRegnskap?: Aar[]; regnskapHentet?: string; omsetningNok: number | null; logo?: string;
   lisenser?: string[];
+  /** Registreringer i offentlige sektorregistre (Nkoms datasenteroperatører m.fl.): dokumentert regulatorisk eksponering */
+  sektorregistre?: string[];
   /** Hvordan hovedsektoren er satt når den ikke kommer fra næringskoden: «formål» eller «reserve» */
   sektorKilde?: string;
-  /** Konsern: juridiske enheter med samme nettdomene som begge er registrert i konsern. Den største er konsernspiss
-   *  i registeret; de andre peker på den og telles ikke i summene når spissen har konsernregnskap. */
+  /** Dokumentert konsernkobling (selskapsregisteret): medlemAv er konsernspissen. Bare disse slår sammen salgsarbeidet
+   *  (ett selskap per konsern i pitchlisten). */
   medlemAv?: string; medlemmer?: string[];
+  /** Juridisk morselskap og felles salgsinngang når de er dokumentert og skiller seg fra konsernspissen */
+  juridiskMor?: string; salgsinngang?: string;
+  /** Ubekreftet konsernkobling (samme nettdomene eller samme særpregede navn, begge i konsern). Brukes bare for å unngå
+   *  dobbelttelling i summer og vises som forslag. Slår ikke sammen salgsarbeid. */
+  muligDelAv?: string;
   /** Internt: om virksomheten kan inngå i salgsarbeidet. false = bare politisk aktør (analyse, interessentkart, høringer). */
   salg: boolean; salgGrunn?: string;
   /** Grunnlaget for en konsernkobling fra selskapsregisteret */
   konsernGrunnlag?: string;
+  /** Merkevarer, produktnavn og tidligere navn (selskapsregisteret). Brukes i søk og navnetreff. */
+  alias?: string[];
 }
 
 const SMÅ = new Set(['AS', 'ASA', 'SA', 'NUF', 'BA', 'DA', 'ANS', 'KS', 'SF', 'HF', 'RHF', 'IKS', 'KF', 'AB', 'AG', 'ASA.', 'II', 'III', 'IV']);
@@ -116,7 +130,7 @@ export function univers() {
       kl = { under, hoved: [...new Set(under.map((x) => HOVED_AV[x]).filter(Boolean))], sektorKilde: 'register' };
     }
     const sg = salgFor(s);
-    return { ...s, ...kl, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune, salg: sg.salg, salgGrunn: sg.grunn };
+    return { ...s, ...kl, navn: visNavn(s.navn), kommune: s.kommune ? visNavn(s.kommune) : s.kommune, salg: sg.salg, salgGrunn: sg.grunn, alias: ALIAS_REG.get(s.orgnr) };
   });
   // Samme virksomhet gjennom flere juridiske enheter: grupperes på nettdomene når enhetene er i konsern
   const domene = (h?: string) => { if (!h) return ''; const d = h.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0]; const del = d.split('.'); return del.length >= 2 ? del.slice(-2).join('.') : ''; };
@@ -127,7 +141,7 @@ export function univers() {
     g.sort((a, b) => (b.konsernRegnskap?.length ? 1 : 0) - (a.konsernRegnskap?.length ? 1 : 0) || (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1) || (b.ansatte ?? 0) - (a.ansatte ?? 0));
     const [spiss, ...rest] = g;
     spiss.medlemmer = rest.map((x) => x.orgnr);
-    for (const x of rest) x.medlemAv = spiss.orgnr;
+    for (const x of rest) x.muligDelAv = spiss.orgnr;
   }
   // Samme konsern under flere navn («Mowi ASA», «Mowi Markets Norway AS», «Mowi Feed AS»): selskapene med samme
   // særpregede førsteord samles under konsernspissen, slik at listene viser ett morselskap. Spissen er den med
@@ -149,14 +163,22 @@ export function univers() {
     // Samme hovedsektor, eller et datterselskap i konsern under et morselskap som heter bare «Mowi ASA» og har konsernregnskap
     const samme = f.hoved[0] === s.hoved[0];
     if (!samme && !(s.konsern && f.konsernRegnskap?.length && bart(f.navn))) continue;
-    s.medlemAv = f.orgnr;
+    s.muligDelAv = f.orgnr;
   }
-  // Dokumenterte konsernkoblinger fra selskapsregisteret (konsernregnskap hos morselskapet) går foran navneregelen
-  for (const k of REG.konsern) { const x = perOrg.get(k.orgnr); if (x && perOrg.has(k.mor) && k.mor !== k.orgnr) { x.medlemAv = k.mor; x.konsernGrunnlag = k.grunnlag; } }
-  // Kjeder (datter av et selskap som selv er datter) peker til øverste spiss; medlemslistene bygges på nytt
+  // Dokumenterte konsernkoblinger fra selskapsregisteret (årsrapport, konsernregnskap eller eierdokument)
+  for (const k of REG.konsern) {
+    const x = perOrg.get(k.orgnr); if (!x || !perOrg.has(k.spiss) || k.spiss === k.orgnr) continue;
+    x.medlemAv = k.spiss; x.konsernGrunnlag = k.grunnlag; delete x.muligDelAv;
+    if (k.juridiskMor && k.juridiskMor !== k.spiss) x.juridiskMor = k.juridiskMor;
+    if (k.salgsinngang && k.salgsinngang !== k.spiss) x.salgsinngang = k.salgsinngang;
+  }
+  // Kjeder (datter av et selskap som selv er datter) peker til øverste spiss; medlemslistene bygges på nytt.
+  // Ubekreftede koblinger følger dokumenterte koblinger oppover, men aldri omvendt.
   const rot = (s: UniversSelskap, n = 0): UniversSelskap => (s.medlemAv && n < 5 && perOrg.get(s.medlemAv) && perOrg.get(s.medlemAv) !== s ? rot(perOrg.get(s.medlemAv)!, n + 1) : s);
+  const rotMulig = (s: UniversSelskap, n = 0): UniversSelskap => { const m = s.medlemAv || s.muligDelAv; const p = m ? perOrg.get(m) : undefined; return p && p !== s && n < 5 ? rotMulig(p, n + 1) : s; };
   for (const s of liste) { delete s.medlemmer; }
   for (const s of liste) { if (!s.medlemAv) continue; const r = rot(s); if (r === s) { delete s.medlemAv; continue; } s.medlemAv = r.orgnr; (r.medlemmer ||= []).push(s.orgnr); }
+  for (const s of liste) { if (!s.muligDelAv) continue; const r = rotMulig(s); if (r === s || s.medlemAv === r.orgnr) delete s.muligDelAv; else s.muligDelAv = r.orgnr; }
   // Logo arves fra morselskapet og innen samme nettdomene
   for (const g of grupper.values()) { const l = g.find((x) => x.logo)?.logo; if (l) for (const x of g) if (!x.logo) x.logo = l; }
   for (const s of liste) if (!s.logo && s.medlemAv) s.logo = perOrg.get(s.medlemAv)?.logo;

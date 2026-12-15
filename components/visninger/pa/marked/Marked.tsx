@@ -68,7 +68,7 @@ function Datakontroll({ k }: { k?: Kontroll }) {
 }
 interface Rad {
   orgnr: string; navn: string; logo?: string; hoved: string[]; under: string[]; fylke?: string; kommune?: string; ansatte: number | null; omsetning: number | null; aar?: number;
-  driftsresultat: number | null; resultat: number | null; vekst?: number | null; valuta?: string; konsern: boolean; medlemAv?: string; medlemAvNavn?: string; medlemmer?: number; signaler: number; dokumentert: number; relasjon: string; kunde?: { sektor: string; status?: string; ansvarlig?: string }[];
+  driftsresultat: number | null; resultat: number | null; vekst?: number | null; valuta?: string; konsern: boolean; medlemAv?: string; medlemAvNavn?: string; muligDelAvNavn?: string; salgsinngangNavn?: string; medlemmer?: number; signaler: number; dokumentert: number; relasjon: string; kunde?: { sektor: string; status?: string; ansvarlig?: string }[];
 }
 const SelskapNavn = ({ r }: { r: Pick<Rad, 'orgnr' | 'navn' | 'logo'> }) => (
   <span className="selskap-navn firmanavn liten">
@@ -235,7 +235,7 @@ function SelskapListe({ rader, start = 0, valgt, velg, folg }: { rader: Rad[]; s
     <ul className="selskaper pa-selskaper">
       {rader.map((r, i) => {
         const under = r.under.map((u) => UNDERNAVN[u] || '').filter(Boolean)[0];
-        const konsern = r.medlemAvNavn ? `del av ${r.medlemAvNavn}` : r.medlemmer ? `konsern, ${r.medlemmer} selskap${r.medlemmer === 1 ? '' : 'er'} til` : '';
+        const konsern = r.medlemAvNavn ? `del av ${r.medlemAvNavn}${r.salgsinngangNavn ? `, salgsinngang ${r.salgsinngangNavn}` : ''}` : r.medlemmer ? `konsern, ${r.medlemmer} selskap${r.medlemmer === 1 ? '' : 'er'} til` : r.muligDelAvNavn ? `trolig del av ${r.muligDelAvNavn} (ikke bekreftet)` : '';
         return (
           <li key={r.orgnr}>
             <div className={`selskap-rad pa-sel-rad${velg || folg ? ' med-valg' : ''}`} onClick={() => tilProfil(r.orgnr)}>
@@ -555,7 +555,7 @@ export function PaSammenlign() {
 
 // ---------- Selskapsprofil ----------
 interface ProfilData {
-  selskap: Rad & { form?: string; nace?: string; naceTekst?: string; instsektor?: string; hjemmeside?: string; stiftet?: string; formaal?: string; hovedNavn: string[]; underNavn: string[]; regnskap?: Aar[]; konsernRegnskap?: Aar[]; omsetningNok: number | null };
+  selskap: Rad & { form?: string; nace?: string; naceTekst?: string; instsektor?: string; hjemmeside?: string; stiftet?: string; formaal?: string; hovedNavn: string[]; underNavn: string[]; regnskap?: Aar[]; konsernRegnskap?: Aar[]; omsetningNok: number | null; alias?: string[]; konsernGrunnlag?: string; juridiskMorNavn?: string; sektorregistre?: string[] };
   rad: Rad; registre: string[];
   signaler: { id: string; niva: string; grunn: string[]; tittel: string; dato?: string; type: SignalType; avsender: string; kategori: Kategori; prosess?: string; dokTittel?: string; dokUrl?: string; side?: number; hist: boolean; prioritet: number }[];
   muligheter: { id: string; status: MulighetStatus; ansvarlig?: string; dato: string; ki?: MulighetKi }[];
@@ -597,7 +597,11 @@ export function PaSelskapsprofil() {
           <dl className="fakta">
             <dt>Sektor</dt><dd>{s.hovedNavn.join(', ')}{s.underNavn.length ? <span className="dempet"> ({s.underNavn.join(', ')})</span> : null}</dd>
             <dt>Næring</dt><dd>{s.nace} {s.naceTekst}</dd>
+            {!!s.alias?.length && <><dt>Også kjent som</dt><dd>{s.alias.join(', ')}</dd></>}
             <dt>Organisasjonsform</dt><dd>{s.form}{s.konsern ? ', del av konsern' : ''}</dd>
+            {s.medlemAvNavn && <><dt>Konsern</dt><dd>Konsernspiss {s.medlemAvNavn}{s.juridiskMorNavn ? `, eies av ${s.juridiskMorNavn}` : ''}{s.salgsinngangNavn ? `, salgsinngang ${s.salgsinngangNavn}` : ''}{s.konsernGrunnlag ? <span className="dempet"> ({s.konsernGrunnlag})</span> : null}</dd></>}
+            {!s.medlemAvNavn && s.muligDelAvNavn && <><dt>Konsern</dt><dd>Trolig del av {s.muligDelAvNavn} <span className="dempet">(samme navn eller nettdomene; eierskap ikke dokumentert)</span></dd></>}
+            {!!s.sektorregistre?.length && <><dt>Offentlige registre</dt><dd>{s.sektorregistre.join('; ')}</dd></>}
             {s.stiftet && <><dt>Stiftet</dt><dd>{dato(s.stiftet)}</dd></>}
             <dt>Geografi</dt><dd>{[s.kommune, s.fylke].filter(Boolean).join(', ')}</dd>
             {s.hjemmeside && <><dt>Nettside</dt><dd><a href={/^https?:/.test(s.hjemmeside) ? s.hjemmeside : `https://${s.hjemmeside}`} target="_blank" rel="noreferrer">{s.hjemmeside}</a></dd></>}

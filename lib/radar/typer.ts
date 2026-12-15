@@ -133,6 +133,8 @@ export interface RadarSelskap {
   offentlig?: boolean;
   /** Tatt ut av salgsarbeidet i selskapsregisteret (politisk aktør): kan kobles, men blir ikke salgsmulighet */
   ikkeSalg?: boolean;
+  /** Merkevarer og tidligere navn fra selskapsregisteret (Renteradar for Hayon AS) */
+  alias?: string[];
 }
 export type KoblingNiva = 'dokumentert' | 'sannsynlig' | 'mulig';
 /** dokumentert = dokumentert selskapseksponering, sannsynlig = begrunnet mulig eksponering, mulig = generell bransjerelevans.

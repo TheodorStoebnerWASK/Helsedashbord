@@ -1,0 +1,267 @@
+{
+ "nkom-datasenter": {
+  "navn": "Nkom: datasenteroperatør",
+  "kilde": "https://nkom.no/datasenter/oversikt",
+  "under": "datasenter",
+  "hentet": "2026-12-15",
+  "enheter": [
+   {
+    "orgnr": "933664295",
+    "navn": "YFOSS AS"
+   },
+   {
+    "orgnr": "863847672",
+    "navn": "UNIC NETTVERK AS"
+   },
+   {
+    "orgnr": "927050188",
+    "navn": "TYDAL DATA CENTER AS"
+   },
+   {
+    "orgnr": "983450342",
+    "navn": "TUSSA IKT AS"
+   },
+   {
+    "orgnr": "999648274",
+    "navn": "TROLLFJORD IKT SENTER AS"
+   },
+   {
+    "orgnr": "911678608",
+    "navn": "TROLL HOUSING AS",
+    "merknad": "Kryptoutvinning: 97% av forbruk"
+   },
+   {
+    "orgnr": "933436012",
+    "navn": "THERMALTECH AS",
+    "merknad": "Kryptoutvinning: 100% av forbruk"
+   },
+   {
+    "orgnr": "926970208",
+    "navn": "TERAKRAFT AS"
+   },
+   {
+    "orgnr": "981929055",
+    "navn": "TELIA NORGE AS"
+   },
+   {
+    "orgnr": "936143288",
+    "navn": "TEKVYN AS"
+   },
+   {
+    "orgnr": "977461863",
+    "navn": "TAFJORD CONNECT AS"
+   },
+   {
+    "orgnr": "916871821",
+    "navn": "STORESPEED AS"
+   },
+   {
+    "orgnr": "930086339",
+    "navn": "SKYGARD AS"
+   },
+   {
+    "orgnr": "935496624",
+    "navn": "SKYGARD 2 AS"
+   },
+   {
+    "orgnr": "922735573",
+    "navn": "SI OSL 04 AS"
+   },
+   {
+    "orgnr": "920030564",
+    "navn": "SI OSL 03.2 AS"
+   },
+   {
+    "orgnr": "912189287",
+    "navn": "SI OSL 03.1 AS"
+   },
+   {
+    "orgnr": "994817477",
+    "navn": "SI OSL 02 AS"
+   },
+   {
+    "orgnr": "981663322",
+    "navn": "SI OSL 01 AS"
+   },
+   {
+    "orgnr": "933054365",
+    "navn": "REN RØROS DIGITAL AS"
+   },
+   {
+    "orgnr": "928431096",
+    "navn": "POLARDC DRA AS"
+   },
+   {
+    "orgnr": "925218790",
+    "navn": "ODIN GREEN DC AS"
+   },
+   {
+    "orgnr": "926516019",
+    "navn": "NTE TELEKOM AS"
+   },
+   {
+    "orgnr": "988534005",
+    "navn": "NTC SERVICES AS"
+   },
+   {
+    "orgnr": "828605062",
+    "navn": "NSCALE DRIFT AS"
+   },
+   {
+    "orgnr": "933925897",
+    "navn": "NOTHING HILL DC AS",
+    "merknad": "Kryptoutvinning: 100% av forbruk"
+   },
+   {
+    "orgnr": "920653766",
+    "navn": "NORDIC BLOCKS AS",
+    "merknad": "Kryptoutvinning: 1% av forbruk"
+   },
+   {
+    "orgnr": "874367532",
+    "navn": "NETTDRIFT AS"
+   },
+   {
+    "orgnr": "920254977",
+    "navn": "NET ZERO COMPUTE AS"
+   },
+   {
+    "orgnr": "928700968",
+    "navn": "NEAS IT AS"
+   },
+   {
+    "orgnr": "911599252",
+    "navn": "LEFDAL MINE DATACENTER AS"
+   },
+   {
+    "orgnr": "923456317",
+    "navn": "KLERI GROUP AS"
+   },
+   {
+    "orgnr": "828105442",
+    "navn": "ITSJEFEN AS"
+   },
+   {
+    "orgnr": "983902553",
+    "navn": "ISERV COMPUTING AS"
+   },
+   {
+    "orgnr": "927410362",
+    "navn": "INTRAHOUSE DATA CENTERS AS"
+   },
+   {
+    "orgnr": "926643851",
+    "navn": "HOVEDKVARTERET IT AS"
+   },
+   {
+    "orgnr": "829283352",
+    "navn": "GREEN MOUNTAIN INNLANDET AS"
+   },
+   {
+    "orgnr": "994989391",
+    "navn": "GREEN MOUNTAIN AS"
+   },
+   {
+    "orgnr": "890164072",
+    "navn": "GLOBALCONNECT AS"
+   },
+   {
+    "orgnr": "933452549",
+    "navn": "GIGAHOST AS"
+   },
+   {
+    "orgnr": "921677421",
+    "navn": "EXANORTH AS",
+    "merknad": "Kryptoutvinning: 100% av forbruk"
+   },
+   {
+    "orgnr": "982770297",
+    "navn": "EVINY FIBER AS"
+   },
+   {
+    "orgnr": "968504436",
+    "navn": "EMP SECURE AS"
+   },
+   {
+    "orgnr": "880258222",
+    "navn": "EIDSIVA DIGITAL AS"
+   },
+   {
+    "orgnr": "921064802",
+    "navn": "ECIT SOLUTIONS AS"
+   },
+   {
+    "orgnr": "935477670",
+    "navn": "DHUS AS"
+   },
+   {
+    "orgnr": "989766872",
+    "navn": "DATAFJELLET AS"
+   },
+   {
+    "orgnr": "979441320",
+    "navn": "DATACITY AS"
+   },
+   {
+    "orgnr": "933453898",
+    "navn": "CURRENCY EDGE AS",
+    "merknad": "Kryptoutvinning: 100% av forbruk"
+   },
+   {
+    "orgnr": "923118535",
+    "navn": "BULK DATA CENTERS OS-IX AS"
+   },
+   {
+    "orgnr": "933932680",
+    "navn": "BULK DATA CENTERS N01 DCM102 AS"
+   },
+   {
+    "orgnr": "932255561",
+    "navn": "BULK DATA CENTERS N01 DCM101 AS"
+   },
+   {
+    "orgnr": "916871376",
+    "navn": "BULK DATA CENTERS N01 AS"
+   },
+   {
+    "orgnr": "993743801",
+    "navn": "BLUEFJORDS AS",
+    "merknad": "Kryptoutvinning: 14% av forbruk"
+   },
+   {
+    "orgnr": "922053162",
+    "navn": "BLUEBITE GMBH",
+    "merknad": "Kryptoutvinning: 55% av forbruk"
+   },
+   {
+    "orgnr": "993128708",
+    "navn": "BLIX SOLUTIONS AS"
+   },
+   {
+    "orgnr": "986643583",
+    "navn": "BITPRO AS"
+   },
+   {
+    "orgnr": "928077993",
+    "navn": "AVUR AS"
+   },
+   {
+    "orgnr": "976239997",
+    "navn": "ATEA AS"
+   },
+   {
+    "orgnr": "931764225",
+    "navn": "ASP DATA CENTER AS"
+   },
+   {
+    "orgnr": "935798973",
+    "navn": "ARCTIC FLUX AS",
+    "merknad": "Kryptoutvinning: 95% av forbruk"
+   },
+   {
+    "orgnr": "936306225",
+    "navn": "AKVATECHNIC AS"
+   }
+  ]
+ }
+}

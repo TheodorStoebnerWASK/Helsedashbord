@@ -3,7 +3,8 @@ name: Markedsregister (WA Public Affairs)
 # Bygger selskapsuniverset i WA Public Affairs › Marked (data/pa/marked.json) fra Enhetsregisteret og
 # Regnskapsregisteret. Ukentlig; regnskap hentes på nytt etter 30 dager. Ingen telefonnumre, e-post eller
 # personopplysninger lagres, og ingen selskaper legges inn i salgsoppfølgingen. Logoer hentes fra selskapenes
-# egne nettsteder (ikon i størst mulig størrelse) og lagres i public/logo/<orgnr>.
+# egne nettsteder (ikon i størst mulig størrelse) og lagres i public/logo/<orgnr>. Offentlige sektorregistre (Nkoms
+# datasenteroperatører) hentes samtidig og lagres i data/pa/sektorregistre.json.
 on:
   schedule:
     # UTC, mandag morgen
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/pa-selskaper.mjs', 'scripts/lib/selskaper.mjs', 'config/pa/radar-sektorer.json', 'config/pa/univers-tillegg.json', '.github/workflows/pa-selskaper.yml']
+    paths: ['scripts/pa-selskaper.mjs', 'scripts/lib/selskaper.mjs', 'scripts/lib/sektorregistre.mjs', 'config/pa/radar-sektorer.json', 'config/pa/univers-tillegg.json', '.github/workflows/pa-selskaper.yml']
 
 permissions:
   contents: write
@@ -37,7 +38,7 @@ jobs:
         run: |
           git config user.name "helsedashbord-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pa/marked.json public/logo
+          git add data/pa/marked.json data/pa/sektorregistre.json public/logo
           if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
           git commit -m "Oppdater markedsregisteret (WA Public Affairs) $(date -u +'%Y-%m-%d')"
           for i in 1 2 3 4; do

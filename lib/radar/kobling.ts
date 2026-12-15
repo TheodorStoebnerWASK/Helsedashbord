@@ -25,7 +25,7 @@ const RANG: Record<KoblingNiva, number> = { dokumentert: 0, sannsynlig: 1, mulig
 /** Forhåndskompilerte søkeuttrykk. Navn testes per selskap; regulatoriske begreper testes én gang per signal og slås
  *  opp mot selskapene som har avhengigheten (grunnprofilene deler mange begreper). */
 interface Term { term: string; rx: RegExp; /** Første ord i begrepet (små bokstaver). Står det ikke i signalet, trengs ikke uttrykket testes. */ nokkel: string; /** Antall virksomheter med begrepet fra grunnprofilen */ grunnN: number; hvem: { i: number; kilde: string; grunnprofil: boolean; lisens?: boolean }[] }
-export interface Indeks { selskaper: { s: RadarSelskap; navn: RegExp | null; forste: string; /** Plass i alfabetisk rekkefølge (nb) */ rang: number }[]; termer: Term[]; /** Første ord i navnet → selskapene (navnetreff testes bare når ordet står i signalet) */ perOrd: Map<string, number[]>; perOrgnr: Map<string, number>; perUnder: Map<string, number[]>; /** Første ord → begrepene (indekser i termer) som bare kan treffe når ordet står helt i signalet */ termPerOrd: Map<string, number[]>; /** Begreper som må testes hver gang (prefiks med stjerne eller uten ord) */ termAndre: number[] }
+export interface Indeks { selskaper: { s: RadarSelskap; navn: RegExp | null; forste: string; /** Første ord i navnet og hvert alias */ ord: string[]; /** Plass i alfabetisk rekkefølge (nb) */ rang: number }[]; termer: Term[]; /** Første ord i navnet → selskapene (navnetreff testes bare når ordet står i signalet) */ perOrd: Map<string, number[]>; perOrgnr: Map<string, number>; perUnder: Map<string, number[]>; /** Første ord → begrepene (indekser i termer) som bare kan treffe når ordet står helt i signalet */ termPerOrd: Map<string, number[]>; /** Begreper som må testes hver gang (prefiks med stjerne eller uten ord) */ termAndre: number[] }
 export function lagIndeks(selskaper: RadarSelskap[]): Indeks {
   const termer = new Map<string, Term>();
   const ut = selskaper.map((s, i) => {
@@ -38,7 +38,7 @@ export function lagIndeks(selskaper: RadarSelskap[]): Indeks {
         const k = t.toLowerCase(); if (sett.has(k)) continue; sett.add(k);
         const x = termer.get(k) || { term: t.replace(/\*$/, ''), rx: ordRx(t), nokkel: (k.replace(/\*$/, '').match(ORD)?.[0] || ''), grunnN: 0, hvem: [] };
         const kd = typeof kilde === 'function' ? kilde(k) : kilde;
-        x.hvem.push({ i, kilde: kd, grunnprofil, lisens: grunnprofil && kd.includes('konsesjon for') }); if (grunnprofil) x.grunnN++; termer.set(k, x);
+        x.hvem.push({ i, kilde: kd, grunnprofil, lisens: grunnprofil && (kd.includes('konsesjon for') || kd.includes('registrert som')) }); if (grunnprofil) x.grunnN++; termer.set(k, x);
       }
     };
     legg(p?.lover, 'lov i profilen'); legg(p?.ordninger, 'ordning i profilen'); legg(p?.konsesjoner, 'konsesjon i profilen'); legg(p?.begreper, 'overvåkingsbegrep i profilen'); legg(p?.prosesser, 'regulatorisk prosess i profilen');
@@ -48,15 +48,19 @@ export function lagIndeks(selskaper: RadarSelskap[]): Indeks {
     const lisenser = [...new Set([...(p?.finanstilsynet?.lisenser || []), ...(s.lisenser || [])].map((l) => l.replace(/\s*\(.*\)$/, '')))];
     // Grunnprofilen: regulatoriske avhengigheter for virksomhetens næringskode og konsesjoner
     const g = grunnprofil(s.nace, lisenser, s.under?.[0]);
-    if (g) { const kf = (art: string) => (t: string) => { const k = g.kildeFor[t] || g.kilder[0]; return k.startsWith('konsesjon for') ? `virksomheten har ${k}` : `${art} for ${k}`; }; legg(g.lover, kf('regelverk'), true); legg(g.ordninger, kf('ordning'), true); legg(g.begreper, kf('avhengighet'), true); }
+    if (g) { const kf = (art: string) => (t: string) => { const k = g.kildeFor[t] || g.kilder[0]; return k.startsWith('konsesjon for') ? `virksomheten har ${k}` : k.startsWith('registrert som') ? `virksomheten er ${k}` : `${art} for ${k}`; }; legg(g.lover, kf('regelverk'), true); legg(g.ordninger, kf('ordning'), true); legg(g.begreper, kf('avhengighet'), true); }
     const strengt = s.registre.length === 1 && s.registre[0] === 'Markedsregisteret' && ['AS', 'ASA'].includes(s.form || '');
-    return { s, navn: navnRx(s.navn, strengt), forste: (renNavn(s.navn).match(ORD)?.[0] || '').toLowerCase(), rang: 0 };
+    // Merkevarer og tidligere navn (selskapsregisteret) gir samme navnetreff som det juridiske navnet
+    const rx = [navnRx(s.navn, strengt), ...(s.alias || []).map((x) => navnRx(x))].filter((x): x is RegExp => !!x);
+    const navn = rx.length > 1 ? new RegExp(rx.map((x) => `(?:${x.source})`).join('|'), 'u') : rx[0] || null;
+    const ord = [s.navn, ...(s.alias || [])].map((n) => (renNavn(n).match(ORD)?.[0] || '').toLowerCase()).filter(Boolean);
+    return { s, navn, forste: ord[0] || '', ord: [...new Set(ord)], rang: 0 };
   });
   // Alfabetisk plass regnes ut én gang, så koblingene per signal kan sorteres på tall i stedet for med Intl
   const alfa = ut.map((_, i) => i).sort((a, b) => NB(ut[a].s.navn, ut[b].s.navn));
   alfa.forEach((i, r) => { ut[i].rang = r > 0 && NB(ut[alfa[r - 1]].s.navn, ut[i].s.navn) === 0 ? ut[alfa[r - 1]].rang : r; });
   const perOrd = new Map<string, number[]>();
-  ut.forEach((x, i) => { if (x.forste) (perOrd.get(x.forste) || perOrd.set(x.forste, []).get(x.forste)!).push(i); });
+  ut.forEach((x, i) => { for (const w of x.ord) (perOrd.get(w) || perOrd.set(w, []).get(w)!).push(i); });
   const perUnder = new Map<string, number[]>();
   ut.forEach((x, i) => { const u = x.s.under?.[0]; if (u) (perUnder.get(u) || perUnder.set(u, []).get(u)!).push(i); });
   const tl = [...termer.values()];

@@ -1,5 +1,5 @@
 {
- "_kommentar": "Intern styring av selskapsregisteret i WA Public Affairs. «salg» angir om virksomheten kan inngå i salgsarbeidet; false betyr at den bare brukes som politisk aktør (analyse, interessentkart, høringer). Konsern kobles bare når morselskapet leverer konsernregnskap til Regnskapsregisteret og datterselskapet er registrert i konsern. Ingen kundeopplysninger.",
+ "_kommentar": "Intern styring av selskapsregisteret i WA Public Affairs. «salg» angir om virksomheten kan inngå i salgsarbeidet; false betyr at den bare brukes som politisk aktør (analyse, interessentkart, høringer). «konsern» er dokumenterte koblinger (årsrapport, konsernregnskap eller eierdokument): spiss er konsernspissen, juridiskMor det direkte morselskapet og salgsinngang felles salgsinngang når de skiller seg fra spissen. Koblinger som bare bygger på samme navn eller nettdomene er ubekreftede og slår ikke sammen salgsarbeid. «alias» er merkevarer, produktnavn og tidligere navn. Ingen kundeopplysninger.",
  "kontrollert": "2026-12-15",
  "salg": [
   {
@@ -569,8 +569,8 @@
   {
    "orgnr": "970323910",
    "navn": "Pensjonistforbundet",
-   "salg": false,
-   "grunn": "Lokal forening eller frivillig organisasjon"
+   "salg": true,
+   "grunn": "Nasjonal interesseorganisasjon (pensjon, skatt, eldrepolitikk)"
   },
   {
    "orgnr": "971277270",
@@ -1559,14 +1559,14 @@
   {
    "orgnr": "985833362",
    "navn": "Stiftelsen Antidoping Norge",
-   "salg": false,
-   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+   "salg": true,
+   "grunn": "Nasjonal fagaktør med politiske rammevilkår"
   },
   {
    "orgnr": "982820898",
    "navn": "Stine Sofies Stiftelse",
-   "salg": false,
-   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+   "salg": true,
+   "grunn": "Nasjonal stiftelse; finansiering og politikk for utsatte barn"
   },
   {
    "orgnr": "956204860",
@@ -1655,8 +1655,8 @@
   {
    "orgnr": "971021160",
    "navn": "Rådgivning Om Spiseforstyrrelser",
-   "salg": false,
-   "grunn": "Lokal eller liten forening, stiftelse eller kulturinstitusjon"
+   "salg": true,
+   "grunn": "Nasjonal helseorganisasjon; interesser i tilskudd og behandlingstilbud"
   },
   {
    "orgnr": "971275510",
@@ -1937,8 +1937,8 @@
   {
    "orgnr": "971525061",
    "navn": "Folketrygdfondet",
-   "salg": false,
-   "grunn": "Statlig forvaltningsorgan"
+   "salg": true,
+   "grunn": "Statlig kapitalforvalter med eget styre og mandat; ikke myndighetsorgan"
   },
   {
    "orgnr": "916305656",
@@ -1963,218 +1963,402 @@
    "navn": "Norske Boligbyggelags Landsforbund SA",
    "salg": true,
    "grunn": "Næringskoden gir feil bilde; virksomheten er regulatorisk eksponert"
+  },
+  {
+   "orgnr": "997273826",
+   "navn": "Bergen Røde Kors Sykehjem AS",
+   "salg": false,
+   "grunn": "Lokal driftsenhet; salgsinngangen er den nasjonale organisasjonen"
+  },
+  {
+   "orgnr": "974804344",
+   "navn": "Blå Kors Kristiansand",
+   "salg": false,
+   "grunn": "Lokalt ledd; salgsinngangen er den nasjonale organisasjonen"
+  },
+  {
+   "orgnr": "927177064",
+   "navn": "Ehra E-Sport",
+   "salg": false,
+   "grunn": "Lokal eller smal organisasjon"
+  },
+  {
+   "orgnr": "915925529",
+   "navn": "Elhub AS",
+   "salg": false,
+   "grunn": "Systemoperatør med offentlig oppdrag (Statnett); følges i saker"
+  },
+  {
+   "orgnr": "994598759",
+   "navn": "Norsk Helsenett SF",
+   "salg": false,
+   "grunn": "Statsforetak med offentlig oppdrag; følges i saker"
+  },
+  {
+   "orgnr": "882288072",
+   "navn": "Odeon Kino Stavanger/Sandnes AS",
+   "salg": false,
+   "grunn": "Lokal kino; salgsinngangen er kjeden eller bransjeorganisasjonen"
+  },
+  {
+   "orgnr": "961847818",
+   "navn": "Oslo Røde Kors",
+   "salg": false,
+   "grunn": "Lokalt ledd; salgsinngangen er den nasjonale organisasjonen"
+  },
+  {
+   "orgnr": "930542342",
+   "navn": "Preg Barnehager Toftøy AS",
+   "salg": false,
+   "grunn": "Enkeltbarnehage; salgsinngangen er kjeden eller barnehageorganisasjonen"
+  },
+  {
+   "orgnr": "959258503",
+   "navn": "Sandnes Sentrum AS",
+   "salg": false,
+   "grunn": "Lokal sentrumsforening"
+  },
+  {
+   "orgnr": "956114233",
+   "navn": "Stiftelsen Blå Kors Fredrikstad",
+   "salg": false,
+   "grunn": "Lokalt ledd; salgsinngangen er den nasjonale organisasjonen"
+  },
+  {
+   "orgnr": "970918515",
+   "navn": "Stiftelsen Lo Media",
+   "salg": false,
+   "grunn": "LO-eid medievirksomhet; kilde og interessent"
+  },
+  {
+   "orgnr": "981048369",
+   "navn": "Trondheim Kino AS",
+   "salg": false,
+   "grunn": "Lokal kino; salgsinngangen er kjeden eller bransjeorganisasjonen"
+  },
+  {
+   "orgnr": "830550682",
+   "navn": "Espira Baggerødbanen AS",
+   "salg": false,
+   "grunn": "Enkeltbarnehage; salgsinngangen er kjeden eller barnehageorganisasjonen"
+  },
+  {
+   "orgnr": "989932543",
+   "navn": "Espira Rå AS",
+   "salg": false,
+   "grunn": "Enkeltbarnehage; salgsinngangen er kjeden eller barnehageorganisasjonen"
+  },
+  {
+   "orgnr": "991127402",
+   "navn": "Espira Ulsetskogen AS",
+   "salg": false,
+   "grunn": "Enkeltbarnehage; salgsinngangen er kjeden eller barnehageorganisasjonen"
   }
  ],
  "konsern": [
   {
    "orgnr": "992147377",
    "navn": "Avarn Security Aviation AS",
-   "mor": "926867970",
-   "morNavn": "Avarn Security Group Holding AS",
+   "spiss": "926867970",
+   "spissNavn": "Avarn Security Group Holding AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "912041557",
    "navn": "Avarn Security Service AS",
-   "mor": "926867970",
-   "morNavn": "Avarn Security Group Holding AS",
+   "spiss": "926867970",
+   "spissNavn": "Avarn Security Group Holding AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "915453597",
    "navn": "Sector Alarm Drift AS",
-   "mor": "889158212",
-   "morNavn": "Sector Alarm Holding AS",
+   "spiss": "889158212",
+   "spissNavn": "Sector Alarm Holding AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "915453732",
    "navn": "Sector Alarm Als AS",
-   "mor": "889158212",
-   "morNavn": "Sector Alarm Holding AS",
+   "spiss": "889158212",
+   "spissNavn": "Sector Alarm Holding AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "980038300",
    "navn": "Nammo Raufoss AS",
-   "mor": "979984731",
-   "morNavn": "Nammo AS",
+   "spiss": "979984731",
+   "spissNavn": "Nammo AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "979340354",
    "navn": "Kitron AS",
-   "mor": "976605713",
-   "morNavn": "Kitron ASA",
+   "spiss": "976605713",
+   "spissNavn": "Kitron ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "894759372",
    "navn": "Rema Distribusjon Norge AS",
-   "mor": "914526647",
-   "morNavn": "Reitan Retail AS",
+   "spiss": "914526647",
+   "spissNavn": "Reitan Retail AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "971047917",
    "navn": "Norgesgruppen Data AS",
-   "mor": "819731322",
-   "morNavn": "Norgesgruppen ASA",
+   "spiss": "819731322",
+   "spissNavn": "Norgesgruppen ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "932783649",
    "navn": "Meny Mlh AS",
-   "mor": "819731322",
-   "morNavn": "Norgesgruppen ASA",
+   "spiss": "819731322",
+   "spissNavn": "Norgesgruppen ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "985315728",
    "navn": "Norgesgruppen Spar Midt-norge AS",
-   "mor": "819731322",
-   "morNavn": "Norgesgruppen ASA",
+   "spiss": "819731322",
+   "spissNavn": "Norgesgruppen ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "993224146",
    "navn": "Norgesgruppen Hr-tjenester AS",
-   "mor": "819731322",
-   "morNavn": "Norgesgruppen ASA",
+   "spiss": "819731322",
+   "spissNavn": "Norgesgruppen ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "982187001",
    "navn": "Rema Distribusjon Import AS",
-   "mor": "914526647",
-   "morNavn": "Reitan Retail AS",
+   "spiss": "914526647",
+   "spissNavn": "Reitan Retail AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "911610744",
    "navn": "Mowi Feed AS",
-   "mor": "964118191",
-   "morNavn": "Mowi ASA",
+   "spiss": "964118191",
+   "spissNavn": "Mowi ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "932538032",
    "navn": "Lerøy Havbruk Service AS",
-   "mor": "975350940",
-   "morNavn": "Lerøy Seafood Group ASA",
+   "spiss": "975350940",
+   "spissNavn": "Lerøy Seafood Group ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "993373710",
    "navn": "Wilhelmsen Global Business Services AS",
-   "mor": "995277905",
-   "morNavn": "Wilh. Wilhelmsen Holding ASA",
+   "spiss": "995277905",
+   "spissNavn": "Wilh. Wilhelmsen Holding ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "937270062",
    "navn": "Norsk Gjenvinning AS",
-   "mor": "937270151",
-   "morNavn": "Ng Nordic AS",
+   "spiss": "937270151",
+   "spissNavn": "Ng Nordic AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "983413161",
    "navn": "Norsk Gjenvinning Metall AS",
-   "mor": "937270151",
-   "morNavn": "Ng Nordic AS",
+   "spiss": "937270151",
+   "spissNavn": "Ng Nordic AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "989717316",
    "navn": "Thon Gardermoen AS",
-   "mor": "938050287",
-   "morNavn": "Thon Holding AS",
+   "spiss": "938050287",
+   "spissNavn": "Thon Holding AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "966840528",
    "navn": "Salmar Farming AS",
-   "mor": "960514718",
-   "morNavn": "Salmar ASA",
+   "spiss": "960514718",
+   "spissNavn": "Salmar ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "985848718",
    "navn": "Lerøy Midt AS",
-   "mor": "975350940",
-   "morNavn": "Lerøy Seafood Group ASA",
+   "spiss": "975350940",
+   "spissNavn": "Lerøy Seafood Group ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "985940460",
    "navn": "Lerøy Aurora AS",
-   "mor": "975350940",
-   "morNavn": "Lerøy Seafood Group ASA",
+   "spiss": "975350940",
+   "spissNavn": "Lerøy Seafood Group ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "886813082",
    "navn": "Lerøy Vest AS",
-   "mor": "975350940",
-   "morNavn": "Lerøy Seafood Group ASA",
+   "spiss": "975350940",
+   "spissNavn": "Lerøy Seafood Group ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "935509920",
    "navn": "Måsøval Drift AS",
-   "mor": "933792854",
-   "morNavn": "Måsøval AS",
+   "spiss": "933792854",
+   "spissNavn": "Måsøval AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "937543948",
    "navn": "Salmar Settefisk AS",
-   "mor": "960514718",
-   "morNavn": "Salmar ASA",
+   "spiss": "960514718",
+   "spissNavn": "Salmar ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "917056595",
    "navn": "Lerøy Fossen AS",
-   "mor": "975350940",
-   "morNavn": "Lerøy Seafood Group ASA",
+   "spiss": "975350940",
+   "spissNavn": "Lerøy Seafood Group ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "932986493",
    "navn": "Måsøval Harvest AS",
-   "mor": "933792854",
-   "morNavn": "Måsøval AS",
+   "spiss": "933792854",
+   "spissNavn": "Måsøval AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "985057265",
    "navn": "Sporveien T-banen AS",
-   "mor": "915070434",
-   "morNavn": "Sporveien AS",
+   "spiss": "915070434",
+   "spissNavn": "Sporveien AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "985057192",
    "navn": "Sporveien Trikken AS",
-   "mor": "915070434",
-   "morNavn": "Sporveien AS",
+   "spiss": "915070434",
+   "spissNavn": "Sporveien AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "917374988",
    "navn": "Vy Tog AS",
-   "mor": "984661177",
-   "morNavn": "Vygruppen AS",
+   "spiss": "984661177",
+   "spissNavn": "Vygruppen AS",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
   },
   {
    "orgnr": "954630668",
    "navn": "Wilhelmsen Marine Personnel (norway) AS",
-   "mor": "995277905",
-   "morNavn": "Wilh. Wilhelmsen Holding ASA",
+   "spiss": "995277905",
+   "spissNavn": "Wilh. Wilhelmsen Holding ASA",
    "grunnlag": "Konsernregnskap hos morselskapet og registrert i konsern i Enhetsregisteret"
+  },
+  {
+   "orgnr": "930208868",
+   "navn": "Storebrand Asset Management AS",
+   "spiss": "916300484",
+   "spissNavn": "Storebrand ASA",
+   "juridiskMor": "916300484",
+   "grunnlag": "Storebrand ASA er eneaksjonær (fusjonsplan 14.7.2025) og konsernspiss (årsrapport 2025)",
+   "kilde": "https://www.storebrand.no/en/investor-relations/annual-reports"
+  },
+  {
+   "orgnr": "953299216",
+   "navn": "Storebrand Bank ASA",
+   "spiss": "916300484",
+   "spissNavn": "Storebrand ASA",
+   "grunnlag": "Konsernstruktur i Storebrands årsrapport 2025",
+   "kilde": "https://www.storebrand.no/en/investor-relations/annual-reports"
+  },
+  {
+   "orgnr": "958995369",
+   "navn": "Storebrand Livsforsikring AS",
+   "spiss": "916300484",
+   "spissNavn": "Storebrand ASA",
+   "grunnlag": "Konsernstruktur i Storebrands årsrapport 2025",
+   "kilde": "https://www.storebrand.no/en/investor-relations/annual-reports"
+  },
+  {
+   "orgnr": "935456444",
+   "navn": "Storebrand Real Estate AS",
+   "spiss": "916300484",
+   "spissNavn": "Storebrand ASA",
+   "juridiskMor": "930208868",
+   "grunnlag": "Aksjene overført til Storebrand Asset Management AS (årsrapport 2025)",
+   "kilde": "https://www.storebrand.no/en/investor-relations/annual-reports"
+  },
+  {
+   "orgnr": "986392858",
+   "navn": "Lerøy Havfisk AS",
+   "spiss": "975350940",
+   "spissNavn": "Lerøy Seafood Group ASA",
+   "grunnlag": "Datterselskap i Lerøys årsrapport 2025; morselskapet har konsernregnskap",
+   "kilde": "https://www.leroyseafood.com/en/investor/reports-and-webcast/annual-report-2025/"
+  },
+  {
+   "orgnr": "995548194",
+   "navn": "Lerøy Norway Seafoods AS",
+   "spiss": "975350940",
+   "spissNavn": "Lerøy Seafood Group ASA",
+   "grunnlag": "Oppgitt som datterselskap av Lerøy; direkte eier ikke dokumentert",
+   "kilde": "https://www.leroyseafood.com/no/karriere/fagomrader/"
+  }
+ ],
+ "alias": [
+  {
+   "orgnr": "921534191",
+   "navn": "Hayon AS",
+   "alias": [
+    "Renteradar"
+   ],
+   "grunn": "Renteradar eies og drives av Hayon AS (renteradar.no)"
+  },
+  {
+   "orgnr": "953299216",
+   "navn": "Storebrand Bank ASA",
+   "alias": [
+    "Kron"
+   ],
+   "grunn": "Kron oppgir Storebrand Bank som tjenesteleverandør"
+  },
+  {
+   "orgnr": "914048117",
+   "navn": "I K Lykke Drift AS",
+   "alias": [
+    "Bunnpris"
+   ],
+   "grunn": "Driver Bunnpris-kjeden"
+  },
+  {
+   "orgnr": "971037296",
+   "navn": "TEK Norge",
+   "alias": [
+    "IKT-Norge",
+    "Norsk Datasenterindustri"
+   ],
+   "grunn": "IKT-Norge har skiftet navn til TEK Norge; Norsk Datasenterindustri er en del av organisasjonen (samme orgnr)"
+  },
+  {
+   "orgnr": "915487467",
+   "navn": "Abel Medical AS",
+   "alias": [
+    "Eyr",
+    "Eyr Medical"
+   ],
+   "grunn": "Eyr drives av Abel Medical AS (tidligere Eyr Medical AS, nettside eyr.md)"
   }
  ],
  "sektor": [
@@ -2233,9 +2417,9 @@
    "orgnr": "932597187",
    "navn": "Stack Infrastructure Norway Opco AS",
    "under": [
-    "ikt"
+    "datasenter"
    ],
-   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+   "grunn": "Datasenterdrift"
   },
   {
    "orgnr": "922949891",
@@ -2345,19 +2529,17 @@
    "orgnr": "982749042",
    "navn": "Pharmaq Analytiq AS",
    "under": [
-    "legemidler",
-    "sjomat"
+    "dyrehelse"
    ],
-   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
   },
   {
    "orgnr": "995153637",
    "navn": "Vaxxinova Norway AS",
    "under": [
-    "legemidler",
-    "sjomat"
+    "dyrehelse"
    ],
-   "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
   },
   {
    "orgnr": "921695322",
@@ -2390,6 +2572,848 @@
     "legemidler"
    ],
    "grunn": "Næringskoden gir feil sektor; plassert etter faktisk virksomhet"
+  },
+  {
+   "orgnr": "981363019",
+   "navn": "Abbott Diagnostics Technologies AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "933783405",
+   "navn": "Abbott Rapid Diagnostics AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "936869335",
+   "navn": "Abilia AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "927384302",
+   "navn": "Aidn AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "935872812",
+   "navn": "Alcatel Submarine Networks Norway AS",
+   "under": [
+    "ikt"
+   ],
+   "grunn": "Kommersiell teknologivirksomhet, ikke forskningsinstitutt"
+  },
+  {
+   "orgnr": "812878042",
+   "navn": "Alcon Nordic A/S NUF",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "928612449",
+   "navn": "Aq Compute Norway AS",
+   "under": [
+    "datasenter"
+   ],
+   "grunn": "Datasenterdrift"
+  },
+  {
+   "orgnr": "915459528",
+   "navn": "Arthrex Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "927610922",
+   "navn": "Azane Fuel Solutions AS",
+   "under": [
+    "energi"
+   ],
+   "grunn": "Drivstoff- og energiinfrastruktur"
+  },
+  {
+   "orgnr": "914113172",
+   "navn": "B Braun Medical AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "981191757",
+   "navn": "Bano Life AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "981062310",
+   "navn": "Biomerieux Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "996101894",
+   "navn": "Bliksund AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "990985596",
+   "navn": "Boehringer Ingelheim Animal Health Denmark A/S NUF",
+   "under": [
+    "dyrehelse",
+    "legemidler"
+   ],
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
+  },
+  {
+   "orgnr": "816269792",
+   "navn": "Bulk Data Centers AS",
+   "under": [
+    "datasenter"
+   ],
+   "grunn": "Datasenterdrift"
+  },
+  {
+   "orgnr": "986616500",
+   "navn": "Careium Norge AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "999642993",
+   "navn": "Cochlear Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "931925822",
+   "navn": "Coloplast Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "966585404",
+   "navn": "Compugroup Medical Norway AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "992780118",
+   "navn": "Convatec Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "963310439",
+   "navn": "DNV Imatis AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "971648457",
+   "navn": "Dansac and Hollister Scandinavia Inc NUF",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "988013617",
+   "navn": "Dechra Veterinary Products AS",
+   "under": [
+    "dyrehelse",
+    "legemidler"
+   ],
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
+  },
+  {
+   "orgnr": "818885032",
+   "navn": "Demant Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "948782979",
+   "navn": "Dental Sør AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "929180852",
+   "navn": "Dentsply Ih AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "912220036",
+   "navn": "Diffia AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "996362337",
+   "navn": "Dignio AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "979543883",
+   "navn": "Dips AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "990808414",
+   "navn": "Eg Checkware AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "876597152",
+   "navn": "Etac AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "992931183",
+   "navn": "Forsvars- og Sikkerhetsindustriens Forening (fsi)",
+   "under": [
+    "organisasjoner"
+   ],
+   "grunn": "Bransje- eller klyngeorganisasjon; sektoren den representerer beholdes som sekundær"
+  },
+  {
+   "orgnr": "966232315",
+   "navn": "Funcom Oslo AS",
+   "under": [
+    "media"
+   ],
+   "grunn": "Spillutvikling"
+  },
+  {
+   "orgnr": "912920437",
+   "navn": "GN Hearing Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "914829674",
+   "navn": "GE Healthcare AS",
+   "under": [
+    "legemidler",
+    "medtek"
+   ],
+   "grunn": "Kontrastmidler og diagnostikk; legemidler som hovedsektor"
+  },
+  {
+   "orgnr": "926293621",
+   "navn": "Ge Healthcare Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "958625820",
+   "navn": "Getinge Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "994989391",
+   "navn": "Green Mountain AS",
+   "under": [
+    "datasenter"
+   ],
+   "grunn": "Datasenterdrift"
+  },
+  {
+   "orgnr": "913292049",
+   "navn": "Huddly AS",
+   "under": [
+    "ikt"
+   ],
+   "grunn": "Kommersiell teknologivirksomhet, ikke forskningsinstitutt"
+  },
+  {
+   "orgnr": "918882014",
+   "navn": "Jacobsen Dental AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "993346292",
+   "navn": "Karl Storz Endoskopi Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "941668844",
+   "navn": "Kebomed AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "911599252",
+   "navn": "Lefdal Mine Datacenter AS",
+   "under": [
+    "datasenter"
+   ],
+   "grunn": "Datasenterdrift"
+  },
+  {
+   "orgnr": "998354528",
+   "navn": "Legelisten.no AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "932538032",
+   "navn": "Lerøy Havbruk Service AS",
+   "under": [
+    "sjomat"
+   ],
+   "grunn": "Havbrukstjenester, ikke havn"
+  },
+  {
+   "orgnr": "978603769",
+   "navn": "MSD Animal Health Norge AS",
+   "under": [
+    "dyrehelse",
+    "legemidler"
+   ],
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
+  },
+  {
+   "orgnr": "822988822",
+   "navn": "Mastercard Payment Services Norway AS",
+   "under": [
+    "fintech"
+   ],
+   "grunn": "Betalings- eller bankinfrastruktur"
+  },
+  {
+   "orgnr": "966250003",
+   "navn": "Medema Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "981080262",
+   "navn": "Mediq Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "975806529",
+   "navn": "Medtronic Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "958103425",
+   "navn": "Medu Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "918343814",
+   "navn": "Mia Health AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "985282129",
+   "navn": "Microchip Technology Norway AS",
+   "under": [
+    "ikt"
+   ],
+   "grunn": "Kommersiell teknologivirksomhet, ikke forskningsinstitutt"
+  },
+  {
+   "orgnr": "979512341",
+   "navn": "Mölnlycke Health Care AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "914553695",
+   "navn": "Nerliens Meszansky AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "996345734",
+   "navn": "Nets Denmark A/S NUF",
+   "under": [
+    "fintech"
+   ],
+   "grunn": "Betalings- eller bankinfrastruktur"
+  },
+  {
+   "orgnr": "995011727",
+   "navn": "Norgesplaster AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "939377409",
+   "navn": "Norsk Elektro Optikk AS",
+   "under": [
+    "ikt"
+   ],
+   "grunn": "Kommersiell teknologivirksomhet, ikke forskningsinstitutt"
+  },
+  {
+   "orgnr": "933474224",
+   "navn": "Oiva Health Norway AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "950637323",
+   "navn": "Olympus Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "953424894",
+   "navn": "Onemed AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "966416734",
+   "navn": "Opplysningsrådet for Veitrafikken AS",
+   "under": [
+    "organisasjoner"
+   ],
+   "grunn": "Bransje- eller klyngeorganisasjon; sektoren den representerer beholdes som sekundær"
+  },
+  {
+   "orgnr": "970966498",
+   "navn": "Optikerbransjen",
+   "under": [
+    "organisasjoner"
+   ],
+   "grunn": "Bransje- eller klyngeorganisasjon; sektoren den representerer beholdes som sekundær"
+  },
+  {
+   "orgnr": "938998582",
+   "navn": "Ortomedic AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "991068503",
+   "navn": "Oslo Cancer Cluster SA",
+   "under": [
+    "organisasjoner"
+   ],
+   "grunn": "Bransje- eller klyngeorganisasjon; sektoren den representerer beholdes som sekundær"
+  },
+  {
+   "orgnr": "886953402",
+   "navn": "Pharmaq AS",
+   "under": [
+    "dyrehelse",
+    "legemidler"
+   ],
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
+  },
+  {
+   "orgnr": "914768217",
+   "navn": "Plandent AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "912719103",
+   "navn": "Pridok AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "987852208",
+   "navn": "Roche Diagnostics Norge AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "982718112",
+   "navn": "Roede AS",
+   "under": [
+    "trening"
+   ],
+   "grunn": "Trenings- eller livsstilstjenester"
+  },
+  {
+   "orgnr": "975353265",
+   "navn": "Sectra Norge AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "919415223",
+   "navn": "Sensio AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "912228738",
+   "navn": "Sero AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "932310449",
+   "navn": "Siemens Healthcare AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "930086339",
+   "navn": "Skygard AS",
+   "under": [
+    "datasenter"
+   ],
+   "grunn": "Datasenterdrift"
+  },
+  {
+   "orgnr": "933183947",
+   "navn": "Smith & Nephew AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "976847350",
+   "navn": "Sonova Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "975825337",
+   "navn": "Starkey Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "964873755",
+   "navn": "Stim AS",
+   "under": [
+    "dyrehelse",
+    "legemidler"
+   ],
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
+  },
+  {
+   "orgnr": "978661017",
+   "navn": "Stormgeo AS",
+   "under": [
+    "ikt"
+   ],
+   "grunn": "Kommersiell teknologivirksomhet, ikke forskningsinstitutt"
+  },
+  {
+   "orgnr": "980344320",
+   "navn": "Stryker AB NUF",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "966042028",
+   "navn": "Sunrise Medical AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "917519919",
+   "navn": "Tellu AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "986400990",
+   "navn": "Thermo Fisher Diagnostics AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "931190636",
+   "navn": "Tieto Banktech Norway AS",
+   "under": [
+    "fintech"
+   ],
+   "grunn": "Betalings- eller bankinfrastruktur"
+  },
+  {
+   "orgnr": "981931114",
+   "navn": "Tieto Card Services AS",
+   "under": [
+    "fintech"
+   ],
+   "grunn": "Betalings- eller bankinfrastruktur"
+  },
+  {
+   "orgnr": "963538952",
+   "navn": "Triolab AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "933742881",
+   "navn": "Unident AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "920171400",
+   "navn": "Veas AS",
+   "under": [
+    "miljo",
+    "energi"
+   ],
+   "grunn": "Avløpsrensing og ressursgjenvinning; energi beholdes som sekundær"
+  },
+  {
+   "orgnr": "963201230",
+   "navn": "Veso AS",
+   "under": [
+    "dyrehelse",
+    "legemidler"
+   ],
+   "grunn": "Veterinærmedisin, fiskehelse eller dyrehelsetjenester"
+  },
+  {
+   "orgnr": "848236632",
+   "navn": "Vingmed AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "919329211",
+   "navn": "Vitalthings AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "940953456",
+   "navn": "WS Audiology Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
+  },
+  {
+   "orgnr": "921572166",
+   "navn": "Webmed Epj AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "916293739",
+   "navn": "Youwell AS",
+   "under": [
+    "digitalhelse",
+    "ikt"
+   ],
+   "grunn": "Programvare eller digitale tjenester til helse- og omsorgstjenesten"
+  },
+  {
+   "orgnr": "995610930",
+   "navn": "Zimmer Biomet Norway AS",
+   "under": [
+    "medtek",
+    "legemidler"
+   ],
+   "grunn": "Medisinsk utstyr, diagnostikk eller hjelpemidler; legemidler beholdes som sekundær ved blandet portefølje"
   }
  ],
  "internasjonale": [

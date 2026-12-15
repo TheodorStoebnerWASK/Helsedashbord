@@ -4,7 +4,7 @@
 // mulig eksponering for akkurat de virksomhetene som har avhengigheten.
 import cfg from '@/config/pa/eksponering.json';
 
-interface Post { prefiks?: string; lisens?: string; sektor?: string; /** Næringskoder sektorprofilen ikke gjelder for (f.eks. vakttjenester i sektoren forsvar og sikkerhet) */ utenNace?: string[]; navn?: string; forretningsmodell?: string; lover?: string[]; ordninger?: string[]; begreper?: string[]; myndigheter?: string[] }
+interface Post { prefiks?: string; lisens?: string; /** Kildetekst for registreringer som ikke er konsesjoner (Nkom) */ tekst?: string; sektor?: string; /** Næringskoder sektorprofilen ikke gjelder for (f.eks. vakttjenester i sektoren forsvar og sikkerhet) */ utenNace?: string[]; navn?: string; forretningsmodell?: string; lover?: string[]; ordninger?: string[]; begreper?: string[]; myndigheter?: string[] }
 export interface Grunnprofil {
   kilder: string[]; forretningsmodell?: string;
   lover: string[]; ordninger: string[]; begreper: string[]; myndigheter: string[];
@@ -16,7 +16,7 @@ const LIS = cfg.lisenser as Post[];
 // Grunnprofiler etter sektor i markedsregisteret, for virksomheter der næringskoden ikke viser hva de driver med
 // (f.eks. elektronikkprodusenter som leverer til forsvaret). Sektoren settes i config/pa/univers-tillegg.json.
 const SEK = ((cfg as { sektorer?: Post[] }).sektorer || []);
-const kildeTekst = (p: Post) => (p.prefiks ? `${p.navn} (næringskode ${p.prefiks})` : p.sektor ? `${p.navn} (sektor i markedsregisteret)` : `konsesjon for ${p.lisens!.toLowerCase()}`);
+const kildeTekst = (p: Post) => (p.prefiks ? `${p.navn} (næringskode ${p.prefiks})` : p.sektor ? `${p.navn} (sektor i markedsregisteret)` : p.tekst || `konsesjon for ${p.lisens!.toLowerCase()}`);
 
 const cache = new Map<string, Grunnprofil | null>();
 export function grunnprofil(nace: string[], lisenser: string[] = [], sektor?: string): Grunnprofil | null {

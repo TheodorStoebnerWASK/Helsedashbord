@@ -627,6 +627,48 @@
       "navn": "Sector Alarm Holding AS",
       "grunn": "Morselskap i Sector Alarm-konsernet (konsernregnskap)",
       "sektor": "vakt"
+    },
+    {
+      "orgnr": "917351538",
+      "navn": "Aera Payment & Identification AS",
+      "grunn": "Betalings- og identitetsinfrastruktur; betalingstjenesteregelverket",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "919041021",
+      "navn": "Neonomics AS",
+      "grunn": "Kontoinformasjon og betalingsinitiering (PSD2); konsesjon hos Finanstilsynet",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "925976105",
+      "navn": "Two AS",
+      "grunn": "Fakturabetaling og bedriftskreditt; kredittregulering",
+      "sektor": "fintech"
+    },
+    {
+      "orgnr": "916300484",
+      "navn": "Storebrand ASA",
+      "grunn": "Konsernspiss for Storebrand; finansforetaksloven og pensjonsregelverket",
+      "sektor": "forsikring"
+    },
+    {
+      "orgnr": "915487467",
+      "navn": "Abel Medical AS (Eyr)",
+      "grunn": "Digitale legetjenester; helsepersonelloven og pasientjournalloven",
+      "sektor": "digitalhelse"
+    },
+    {
+      "orgnr": "971037296",
+      "navn": "TEK Norge (tidligere IKT-Norge)",
+      "grunn": "Interesseorganisasjon for teknologi og datasentre; ekomloven og KI-regulering",
+      "sektor": "organisasjoner"
+    },
+    {
+      "orgnr": "916314981",
+      "navn": "Aspelin Reitan Eiendom AS",
+      "grunn": "Eiendomsselskap etter omorganiseringen av Aspelin Ramm; plan- og bygningsloven",
+      "sektor": "bygg"
     }
   ]
 }

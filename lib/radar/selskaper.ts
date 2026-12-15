@@ -37,7 +37,7 @@ function faste() {
   // Markedsregisteret i WA Public Affairs (bredt univers fra Brønnøysund). Bare navn og næring; ingen kundestatus.
   for (const s of univers().liste) {
     legg(s.orgnr, s.navn, 'Markedsregisteret', s.nace ? `${s.nace} ${s.naceTekst || ''}`.trim() : undefined, s.formaal);
-    const x = ut.get(s.orgnr); if (x) { x.form = s.form; x.under = s.under; x.lisenser = s.lisenser; x.ikkeSalg = s.salg === false || undefined; }
+    const x = ut.get(s.orgnr); if (x) { x.form = s.form; x.under = s.under; x.lisenser = s.sektorregistre?.length ? [...(s.lisenser || []), ...s.sektorregistre] : s.lisenser; x.ikkeSalg = s.salg === false || undefined; if (s.alias?.length) x.alias = s.alias; }
   }
   // Offentlige og administrative aktører (helseforetak, direktorater, kommuner) er med i de andre registrene, men er
   // ikke en del av markedsuniverset og skal aldri bli automatiske salgsmuligheter
