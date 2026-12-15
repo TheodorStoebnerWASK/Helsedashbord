@@ -1,6 +1,6 @@
 {
- "_om": "Regjeringens politiske ledelse slik regjeringen.no viser den (kontrollert 3. desember 2026). Overstyrer automatisk henting av statssekretærer.",
- "kontrollert": "2026-12-03",
+ "_om": "Regjeringens politiske ledelse slik regjeringen.no viser den (kontrollert 3. desember 2026, oppdatert etter pressemelding om statssekretærer 4. desember 2026). Overstyrer automatisk henting av statssekretærer.",
+ "kontrollert": "2026-12-15",
  "kilde": "https://www.regjeringen.no/no/om-regjeringa/noverande/regjeringen-store/id2877247/",
  "personer": [
   {
@@ -192,13 +192,14 @@
    "under": "Tore O. Sandvik"
   },
   {
-   "navn": "Andreas Flåm",
+   "navn": "Eivind Vad Petersson",
    "rolle": "Statssekretær",
    "parti": "A",
    "departement": "Forsvarsdepartementet",
    "statsraad": false,
-   "url": "https://www.regjeringen.no/no/dep/fd/organisering-og-ledelse/politisk_ledelse/statssekretar-andreas-flam/id3086276/",
-   "under": "Tore O. Sandvik"
+   "url": "https://www.regjeringen.no/no/aktuelt/endringar-blant-statssekretarane18/id3195789/",
+   "under": "Tore O. Sandvik",
+   "fra": "2026-12-04"
   },
   {
    "navn": "Mathias Solli",
@@ -234,7 +235,8 @@
    "departement": "Helse- og omsorgsdepartementet",
    "statsraad": false,
    "url": "https://www.regjeringen.no/no/dep/hod/organiseringen-av-helse-og-omsorgsdepartementet/politisk_ledelse_helse-og-omsorgsminister/statssekretar-usman-ahmad-mushtaq/id3049618/",
-   "under": "Jan Christian Vestre"
+   "under": "Jan Christian Vestre",
+   "merknad": "Permisjon fra 1. desember 2026"
   },
   {
    "navn": "Ellen Rønning-Arnesen",
@@ -306,7 +308,8 @@
    "departement": "Justis- og beredskapsdepartementet",
    "statsraad": false,
    "url": "https://www.regjeringen.no/no/dep/jd/org/ovrig-politisk-ledelse/statssekretar-marte-ingul/id3170989/",
-   "under": "Astri Aas-Hansen"
+   "under": "Astri Aas-Hansen",
+   "merknad": "Konstituert 21. august til 31. desember 2026"
   },
   {
    "navn": "Herman Høgby Robertsen",
@@ -814,13 +817,14 @@
    "under": "Espen Barth Eide"
   },
   {
-   "navn": "Eivind Vad Petersson",
    "rolle": "Statssekretær",
    "parti": "A",
    "departement": "Utenriksdepartementet",
    "statsraad": false,
-   "url": "https://www.regjeringen.no/no/dep/ud/org/pol_ledelse/umin_ledelse/statssekr_evp/id2877347/",
-   "under": "Espen Barth Eide"
+   "under": "Espen Barth Eide",
+   "navn": "Milla Skaug Ødegaard",
+   "url": "https://www.regjeringen.no/no/aktuelt/endringar-blant-statssekretarane18/id3195789/",
+   "fra": "2026-12-04"
   },
   {
    "navn": "Milla Skaug Ødegaard",

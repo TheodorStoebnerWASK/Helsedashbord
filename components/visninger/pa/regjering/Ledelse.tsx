@@ -29,6 +29,7 @@ export function PersonKort({ p, kompakt }: { p: HodPerson; kompakt?: boolean }) 
         <span className="eyebrow">{p.rolle}</span>
         <strong>{p.navn}</strong>
         <span className="dempet liten-tekst">{p.parti && <><i className="prikk" style={{ background: partiFarge(p.parti) }} /> {partiKort(p.parti)} · </>}{dep?.kort || p.departement}</span>
+        {p.merknad && <span className="dempet liten-tekst">{p.merknad}</span>}
       </span>
     </a>
   );
@@ -163,8 +164,9 @@ function PersonProfil({ p, lukk }: { p: HodPerson; lukk: () => void }) {
           <h2 className="pa-tittel">{p.navn}</h2>
           <p>{p.parti && <><i className="prikk" style={{ background: partiFarge(p.parti) }} /> {partiKort(p.parti)} · </>}{dep ? <a href={`#regjering/etater/${dep.nokkel}`}>{dep.rent}</a> : p.departement}</p>
           {p.fra && <p className="dempet liten-tekst">Tiltrådte {datoKort(p.fra)} (nåværende rolle)</p>}
+          {p.merknad && <p className="dempet liten-tekst">{p.merknad}</p>}
           {!p.statsraad && statsrad && <p className="dempet liten-tekst">Arbeider for <a href={`#regjering/rledelse/${slug(statsrad.navn)}`}>{statsrad.navn}</a> ({statsrad.rolle.toLowerCase()})</p>}
-          {p.url && <p><a href={p.url} target="_blank" rel="noreferrer">Offisiell profil og kontaktinformasjon på regjeringen.no ↗</a></p>}
+          {p.url && <p><a href={p.url} target="_blank" rel="noreferrer">{/\/aktuelt\//.test(p.url) ? 'Pressemelding om utnevnelsen på regjeringen.no ↗' : 'Offisiell profil og kontaktinformasjon på regjeringen.no ↗'}</a></p>}
         </div>
       </div>
       <div className="rutenett-2">
