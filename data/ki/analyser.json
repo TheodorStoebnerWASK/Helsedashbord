@@ -3640,13 +3640,78 @@
    "endringer": [],
    "nokkeltall": [],
    "kostnad": 0.001066
+  },
+  "pa:horing-3191986": {
+   "sak": "horing-3191986",
+   "plattform": "pa",
+   "signaler": [
+    "888c5dbb2115"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3191986",
+     "versjon": "ei-2026-51",
+     "hash": "5cd03477c6b94cee"
+    },
+    {
+     "id": "einnsyn:horing-3191986",
+     "versjon": "2"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-15",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Kun tittel og ingress er lest. Kilden viser ingen konkrete endringer i beløp, vilkår eller plikter, og ingen kandidat har dokumentert kommersiell kobling. Legeforeningen og Datatilsynet er høringsinstanser eller har bedt om utsatt frist, ik",
+   "overskrift": "Høringsnotat om endringer i reguleringen av NPR og KPR",
+   "hvaSkjer": "Helse- og omsorgsdepartementet har sendt ut høringsnotat om endringer i lover og forskrifter for behandling av helseopplysninger i Norsk pasientregister og Kommunalt pasient- og brukerregister. Saksgangen viser høringsfristforlengelser og innsynsklager, men ikke hvilke endringer som foreslås.",
+   "konsekvenser": "Ikke vurdert. Ingressen sier ikke hva som endres for tilgang til registerdata, og det er ikke vist hvilke virksomheter som bruker registrene i sin forretningsmodell.",
+   "behov": "Ingen konkret bistand foreslås før originalhøringsnotatet er lest og det er avklart om endringene gjelder tilgang til data for tredjeparter.",
+   "hvorforNaa": "Høringen ser ut til å ha vært åpen i november 2026, men frist er ikke oppgitt. Det må kontrolleres om høringen fortsatt er åpen.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Løpende politisk monitorering"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "960474341"
+   ],
+   "berorteTyper": [
+    "helsedata og registre"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Kun ingress er lest. Det er ikke vist konkrete endringer eller kandidater med dokumentert kobling til forretningsmodell.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "888c5dbb2115",
+    "sitat": "Høring- om endringer i reguleringen av Norsk pasientregister (NPR) og Kommunalt pasient- og brukerregister (KPR)",
+    "dok": "horing-3191986",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høringsnotatet foreslår flere endringer i lover og forskrifter for NPR og KPR. Frist er ikke oppgitt i kilden. Saksgangen viser fristforlengelsesforespørsler fra Legeforeningen og Datatilsynet.",
+    "mulig": "Endringer i tilgang til helseregisterdata kan få betydning for aktører som bruker registerdata, men dette er ikke bekreftet.",
+    "vurdering": "Må kontrolleres i originaldokumentet: hvilke bestemmelser som endres, om tilgang for tredjeparter berøres, og høringsfrist. Legeforeningen er en interesseorganisasjon og ikke kandidat for salgsmulighet. Bare tittel og ingress er lest."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.002514
   }
  },
  "ko": {
-  "tid": "2026-12-15T09:22:09.223Z",
-  "antall": 1,
-  "saker": [
-   "horing-3191986"
-  ]
+  "tid": "2026-12-15T10:50:40.894Z",
+  "antall": 0,
+  "saker": []
  }
 }

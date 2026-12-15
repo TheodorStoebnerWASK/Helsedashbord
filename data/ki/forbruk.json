@@ -1,6 +1,37 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-15T10:50:40.896Z-automatisk",
+   "tid": "2026-12-15T10:50:40.896Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0.002514,
+   "kall": [
+    {
+     "tid": "2026-12-15T10:50:43.737Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.002514,
+     "inn": 2191,
+     "ut": 2610,
+     "anslag": 0.0090425,
+     "dokumenter": [
+      "horing-3191986",
+      "einnsyn:horing-3191986"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    }
+   ],
+   "analyserteDokumenter": 2,
+   "funn": 0,
+   "ingenFunn": 1,
+   "gjenbrukt": 36,
+   "iKo": 0,
+   "hoppetOver": 0,
+   "feil": []
+  },
+  {
    "id": "2026-12-15T09:22:09.224Z-automatisk",
    "tid": "2026-12-15T09:22:09.224Z",
    "plattform": "felles",
