@@ -4698,12 +4698,30 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197178": {
+  "dep": 463,
+  "tittel": "Vi må forsterke IT-sikkerhetssystemene våre – lanserer veikart for overgang til kvantesikker kryptografi",
+  "beskrivelse": "Den siste utviklingen innen kunstig intelligens (KI) understreker behovet for at norske virksomheter og myndigheter raskt øker IT-sikkerheten og bytter til kvantesikker kryptografi. Nasjonal sikkerhetsmyndighet (NSM) har i samråd med Justis- og beredskapsdepartementet utarbeidet et nasjonalt veikart for å få fortgang i denne overgangen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/vi-ma-forsterke-it-sikkerhetssystemene-vare-lanserer-veikart-for-overgang-til-kvantesikker-kryptografi/id3197178/",
+  "dato": "2026-12-15T05:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197182": {
   "dep": 750,
   "tittel": "Utdrag frå energiminister Terje Aaslands kalender for veke 51",
   "beskrivelse": "Statsministeren og statsrådane har normalt desse faste postane i vekeprogrammet: Regjeringskonferanse torsdag kl. 12.30 og statsråd på Slottet fredag kl. 11.00. Det kan skje endringar i programmet på kort varsel.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/utdrag-fra-energiminister-terje-aaslands-kalender-for-veke-51/id3197182/",
   "dato": "2026-12-14T15:07:08.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197219": {
+  "dep": 750,
+  "tittel": "Regjeringen utvider påmeldingsfristen for Norgespris",
+  "beskrivelse": "Tirsdag 5. januar 2027 åpnes det for bestilling av Norgespris for 2027. Dersom du bestiller Norgespris innen 20. januar vil du få Norgespris for hele januar.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-utvider-pameldingsfristen-for-norgespris/id3197219/",
+  "dato": "2026-12-15T07:00:22.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
