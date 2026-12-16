@@ -4097,10 +4097,145 @@
     }
    ],
    "kostnad": 0.122024
+  },
+  "pa:miljøfleksibilitetsordning": {
+   "sak": "miljøfleksibilitetsordning",
+   "plattform": "pa",
+   "signaler": [
+    "d3e3f448720b",
+    "1392c091484a",
+    "1aa9fe413f2f"
+   ],
+   "dokumenter": [
+    {
+     "id": "stortinget-inns-202627-117s",
+     "versjon": "2026-12-15T17:31:49.000Z",
+     "hash": "7c7d919177b0c8f8"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-16",
+   "ingenFunn": false,
+   "overskrift": "Stortingsforslag om å utvide miljøfleksibilitetsordningen og oppheve forbudet mot samdrift",
+   "hvaSkjer": "Næringskomiteen innstiller på at Stortinget ber regjeringen fastsette den utvidede miljøfleksibilitetsordningen for lavutslipp i havbruk innen utgangen av 2027. Et mindretall i komiteen foreslår også å oppheve forbudet mot samdrift og samlokalisering i akvakulturdriftsforskriften § 49.",
+   "konsekvenser": "Dersom samdrift tillates, kan lokaliteter deles mellom selskaper og investeringer i ny teknologi organiseres sammen, noe som endrer konkurransen om lokaliteter. Store oppdrettere med egne lokaliteter kan få lavere investeringskostnad, mens nye aktører kan komme inn i markedet.",
+   "behov": "Analyse av hvordan samdrift og en utvidet miljøfleksibilitetsordning kan påvirke konkurransen om lokaliteter og investeringsvilkårene for de berørte selskapene.",
+   "hvorforNaa": "Innstillingen er datert 2026-12-15, og forslaget er nå til Stortingets behandling i Dokument 8:31 (2026, 2027).",
+   "tidspunkt": "Stortinget ber regjeringen fastsette ordningen innen utgangen av 2027. Behandling i Stortinget er ikke oppgitt.",
+   "tjenester": [
+    "Analyse av politiske og regulatoriske rammevilkår",
+    "Myndighetskontakt",
+    "Løpende politisk monitorering"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "forslag fra opposisjonen",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "formelt forslag",
+   "aktor": "opposisjon",
+   "selskaper": [
+    {
+     "orgnr": "964118191",
+     "navn": "Mowi",
+     "hvorfor": "Mowi har lakseoppdrett i sjø; en oppheving av samdriftsforbudet kan endre lokalitetsstruktur og investeringsvilkår.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "966840528",
+     "navn": "Salmar Farming AS",
+     "hvorfor": "Salmar Farming driver matfiskoppdrett i sjø; forslaget om miljøfleksibilitetsordning og samdrift berører lokalitetsbruk og investeringer.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "961922976",
+     "navn": "Cermaq Norway",
+     "hvorfor": "Cermaq Norway driver lakseoppdrett i Nordland og Finnmark; ordningen og samdriftsforbudet gjelder direkte for lokalitetene.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "985848718",
+     "navn": "Lerøy Midt AS",
+     "hvorfor": "Lerøy Midt driver oppdrett; endringer i samdrift og miljøfleksibilitet kan påvirke lokalitetsbruk og investeringer.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "955750802",
+     "navn": "Nordlaks Oppdrett AS",
+     "hvorfor": "Nordlaks Oppdrett driver fiskeoppdrett; forslaget kan endre samarbeidsmuligheter om lokaliteter og teknologi.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "886813082",
+     "navn": "Lerøy Vest AS",
+     "hvorfor": "Lerøy Vest driver fiskeoppdrett; samdrift og miljøfleksibilitetsordningen gjelder direkte for virksomheten.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "838065392",
+     "navn": "Grieg Seafood Rogaland AS",
+     "hvorfor": "Grieg Seafood Rogaland driver sjømatproduksjon med oppdrett; forslaget kan påvirke lokalitetsbruk og avl-investeringer.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "836597702",
+     "navn": "Seashore Sjø AS",
+     "hvorfor": "Seashore Sjø driver fiskeoppdrett; forslaget kan gi bedre mulighet til samarbeid om lokaliteter og teknologi.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "916146337",
+    "985940460"
+   ],
+   "berorteTyper": [
+    "havbruksselskaper",
+    "små og mellomstore oppdrettere",
+    "lokalitetseiere"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret forslag fra komiteen med tydelig frist, men det er et stortingsforslag og er ikke vedtatt. Koblingen til lokaliteter er sannsynlig, ikke dokumentert for hvert selskap.",
+   "betydning": "høy",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "d3e3f448720b",
+    "sitat": "Stortinget ber regjeringen snarest, og senest innen utgangen av 2027, fastsette den utvidede miljøfleksibilitetsordningen for lavutslipp i havbruksnæringen.",
+    "dok": "stortinget-inns-202627-117s",
+    "kapittel": "Dokument 8:31 (2026–2027)",
+    "avsnitt": 10
+   },
+   "usikkerhet": {
+    "fakta": "Innstilling Innst. 117 S (2026, 2027) fra næringskomiteen, datert 2026-12-15, fremmer forslaget. Forbudet mot samdrift i akvakulturdriftsforskriften § 49 foreslås opphevet av en gruppe medlemmer. Stortingets votering er ikke oppgitt.",
+    "mulig": "Oppheving av samdriftsforbudet kan gi nye samarbeidsmodeller og økt konkurranse om lokaliteter. Konsekvensene for store og små aktører kan være ulike.",
+    "vurdering": "Det er uklart hvilke partier som står bak mindretallsmerknadene, og om flertallet støtter forslaget. Originaldokumentet må kontrolleres for detaljer i ordningen, frister og eventuelle beløpsgrenser før rådgivning."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Forbudet mot samdrift og samlokalisering i akvakulturdriftsforskriften § 49 foreslås opphevet av medlemmer i komiteen."
+    },
+    {
+     "type": "markedstilgang",
+     "tekst": "Utvidet miljøfleksibilitetsordning for lavutslipp i havbruk skal fastsettes av regjeringen innen utgangen av 2027."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.003719
   }
  },
  "ko": {
-  "tid": "2026-12-15T14:59:50.041Z",
+  "tid": "2026-12-16T06:33:48.857Z",
   "antall": 0,
   "saker": []
  }

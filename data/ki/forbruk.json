@@ -1,6 +1,36 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-16T06:33:48.858Z-automatisk",
+   "tid": "2026-12-16T06:33:48.858Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0.003719,
+   "kall": [
+    {
+     "tid": "2026-12-16T06:33:52.435Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.003719,
+     "inn": 3023,
+     "ut": 4692,
+     "anslag": 0.009188,
+     "dokumenter": [
+      "stortinget-inns-202627-117s"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    }
+   ],
+   "analyserteDokumenter": 1,
+   "funn": 1,
+   "ingenFunn": 0,
+   "gjenbrukt": 31,
+   "iKo": 0,
+   "hoppetOver": 0,
+   "feil": []
+  },
+  {
    "id": "2026-12-15T13:16:10.433Z-automatisk",
    "tid": "2026-12-15T13:16:10.433Z",
    "plattform": "felles",
