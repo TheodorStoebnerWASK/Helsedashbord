@@ -2265,6 +2265,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3196592": {
+  "dep": 421,
+  "tittel": "Regjeringen gir 103 millioner kroner til sju forskningsprosjekter om kvinnehelse",
+  "beskrivelse": "Prosjektene skal bidra med ny kunnskap om kvinners helse gjennom hele livsløpet, med særlig vekt på plager i overgangsalder.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-gir-103-millioner-kroner-til-sju-forskningsprosjekter-om-kvinnehelse/id3196592/",
+  "dato": "2026-12-16T05:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3196700": {
   "dep": 421,
   "tittel": "Rapport fra Teknisk beregningsutvalg for spesialisthelsetjenestens økonomi",
@@ -2289,6 +2298,24 @@
   "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-legger-frem-ny-demensplan/id3197044/",
   "dato": "2026-12-14T09:40:37.000Z",
   "type": "Presseinvitasjon",
+  "feed": "Nyhet"
+ },
+ "3197224": {
+  "dep": 421,
+  "tittel": "BPA – et likestillingsverktøy",
+  "beskrivelse": "Regjeringen satte 13. oktober 2025 ned et ekspertutvalg om brukerstyrt personlig assistanse (BPA). Utvalget skulle foreslå hvordan BPA kan reguleres, utformes og organiseres for å fremme likestilling, likeverd og samfunnsdeltakelse, samtidig som ordningen ivaretar brukere og assistenter og er økonomisk og personellmessig bærekraftig.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/bpa/id3197224/",
+  "dato": "2026-12-16T08:30:00.000Z",
+  "type": "Dokument",
+  "feed": "Dokument"
+ },
+ "3197488": {
+  "dep": 421,
+  "tittel": "Regjeringen mottok BPA-innstilling fra ekspertutvalg",
+  "beskrivelse": "Utvalget fikk i 2025 i oppdrag å vurdere hvordan brukerstyrt personlig assistanse (BPA) kan innrettes for å bidra til likestilling, likeverd og samfunnsdeltakelse.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-mottok-bpa-innstilling-fra-ekspertutvalg/id3197488/",
+  "dato": "2026-12-16T08:30:00.000Z",
+  "type": "Nyhet",
   "feed": "Nyhet"
  }
 }
