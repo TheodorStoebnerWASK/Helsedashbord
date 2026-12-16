@@ -139,6 +139,13 @@ export async function hentMalinger({ fra = '2008-01-01', logg = console.log, rot
     } catch (e) { logg(`Målinger: valgresultat ${aar} feilet (${e.message.slice(0, 60)})`); }
   }
   logg(`Målinger: ${malinger.length} målinger siden ${fra}, ${snitt.length} månedssnitt`);
+  // Vakt: et endret format hos Poll of polls skal ikke overskrive gode data med tomme eller avkortede lister
+  const forrige = gammel?.malinger?.length || 0, forrigeSnitt = gammel?.snitt?.length || 0;
+  if (!malinger.length || malinger.length < forrige * 0.9) throw new Error(`Poll of polls ga ${malinger.length} målinger mot ${forrige} sist; beholder forrige fil`);
+  if (!snitt.length || snitt.length < forrigeSnitt * 0.9) throw new Error(`Poll of polls ga ${snitt.length} månedssnitt mot ${forrigeSnitt} sist; beholder forrige fil`);
+  const siste = malinger.reduce((m, x) => (x.d > m ? x.d : m), '');
+  if (Date.now() - Date.parse(siste) > 21 * 864e5) logg(`ADVARSEL: siste måling fra Poll of polls er fra ${siste}`);
+  if (partier.length < 8) throw new Error(`Poll of polls ga bare ${partier.length} partier; beholder forrige fil`);
   // Lokale målinger: kommunene og fylkene i kartet
   let lokalt = gammel?.lokalt;
   try {
