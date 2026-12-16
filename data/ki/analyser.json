@@ -863,8 +863,8 @@
     },
     {
      "id": "einnsyn-jp_01m9d90z44e6j9vmvwrxnk4pqf",
-     "versjon": "19",
-     "hash": "e067eb57f217108c"
+     "versjon": "20",
+     "hash": "5a1dfc03499b8835"
     },
     {
      "id": "einnsyn-jp_01m9dqq0qbe2f9yn8jh73exx32",
@@ -888,34 +888,38 @@
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-opus-5-5",
-   "dato": "2026-12-15",
+   "dato": "2026-12-16",
    "dyp": true,
    "ingenFunn": false,
-   "overskrift": "Forslag om forbud mot bruk av gjeldsopplysninger til målrettet lånemarkedsføring",
-   "hvaSkjer": "Barne- og familiedepartementet sendte 4. desember 2026 på høring et forslag om ny § 12 a i gjeldsinformasjonsloven. Den forbyr bruk av gjeldsopplysninger til markedsføring, inkludert segmentering og målrettede tilbud om kreditt, også når opplysningene er hentet via den registrertes eget innsyn. Departementet drøfter i tillegg regler mot profilering og monito",
-   "konsekvenser": "Forslaget rammer forretningsmodellen til låneformidlere og apper for refinansiering og gjeldsoversikt. Disse bruker samtykkebasert innhenting av gjeldsdata til å segmentere kunder, varsle om refinansiering og presentere lånetilbud. Når forbudet også gjelder opplysninger fra den registrerte, lukkes innsynsløsningen som kanal for kommersiell bruk. Det kan svekke kundeanskaffelse og konverteringsrater. En eventuell begrensning av monitorering kan ramme løpende gjeldsvarsler som produkt. Interessene",
-   "behov": "Utvikle en felles posisjon og dokumentasjon for formidlere og fintech-aktører om forbrukernytte og konkurranse, og kanalisere den inn i høringssvar og møter med BFD om avgrensning og unntak i § 12 a.",
-   "hvorforNaa": "Høringen ble nettopp åpnet. Utformingen av forbudet, definisjonen av markedsføring og unntakene i forskriftshjemmelen er fortsatt åpne, og Konkurransetilsynets innvendinger gir et faglig grunnlag å bygge på.",
-   "tidspunkt": "Høringsfrist ikke oppgitt i utdragene. Må kontrolleres i høringsbrevet.",
+   "overskrift": "BFD foreslår forbud mot bruk av gjeldsopplysninger til målrettet lånemarkedsføring",
+   "hvaSkjer": "BFD foreslår en ny § 12 a som forbyr bruk av gjeldsopplysninger til markedsføring, blant annet segmentering og målrettede lånetilbud. Forbudet skal også gjelde når opplysningene er hentet med samtykke fra den registrerte via innsynsløsningen.",
+   "konsekvenser": "Låneformidlere og refinansieringsapper som bruker samtykkebasert gjeldsinnsyn til å finne og målrette kunder, kan miste en sentral kanal for kundeanskaffelse og konvertering. Konkurransetilsynet mener samtykkebasert innsyn styrker mindre kredittytere. Dermed står formidlere og mindre aktører mot hensynet til forbrukervern, som Datatilsynet støtter.",
+   "behov": "Høringsinnspill innen fristen og myndighetskontakt mot BFD om avgrensningen i § 12 a og om unntak i forskrift, bygget på konkurranseargumentene fra Konkurransetilsynet og utviklingen i FIDA.",
+   "hvorforNaa": "Høringsnotatet ble publisert 4. desember 2026 med frist 15. januar 2027, og forskriftshjemmelen for unntak er fortsatt åpen.",
+   "tidspunkt": "Høringsfrist 15. januar 2027.",
    "tjenester": [
     "Høringsinnspill",
-    "Alliansebygging og bransjesamarbeid",
-    "Myndighetskontakt"
+    "Myndighetskontakt",
+    "Alliansebygging og bransjesamarbeid"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
    "foreslatteSelskaper": [
     {
-     "navn": "Gjeldsregisteret AS",
-     "hvorfor": "Er gjeldsinformasjonsforetak og leverer opplysningene. Forbudet og eventuelle monitoreringsregler påvirker bruken av foretakets innsynsløsning."
+     "navn": "Axo Finans AS",
+     "hvorfor": "Låneformidler som sendte høringssvar i 2025-runden og trolig bruker gjeldsopplysninger i kundeløpet."
     },
     {
-     "navn": "Norsk Gjeldsinformasjon AS",
-     "hvorfor": "Er gjeldsinformasjonsforetak og berøres av nye regler for bruk av opplysningene som utleveres."
+     "navn": "Sambla",
+     "hvorfor": "Stor låneformidler med refinansiering av forbrukslån som kjerneprodukt."
+    },
+    {
+     "navn": "Zmarta",
+     "hvorfor": "Låneformidler med samme avhengighet av gjeldsdata i formidling og oppfølging av kunder."
     },
     {
      "navn": "Kredittbanken ASA",
-     "hvorfor": "Sendte høringssvar i den forrige gjeldsinformasjonshøringen i 2025. Som mindre kredittyter berøres banken av Konkurransetilsynets poeng om informasjonstilgang."
+     "hvorfor": "Mindre kredittyter som sendte høringssvar i 2025 og omfattes av Konkurransetilsynets poeng om mindre kredittyteres informasjonsgrunnlag."
     }
    ],
    "salgsmulighet": true,
@@ -925,70 +929,45 @@
     {
      "orgnr": "997523814",
      "navn": "Lendo AS",
-     "hvorfor": "Lendo er låneformidler og betalingsforetak med kontoinformasjonstjenester. Målrettede lånetilbud basert på gjeldsdata er kjernen i modellen.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "998543320",
-     "navn": "Axo Finans AS",
-     "hvorfor": "Axo Finans er låneformidler med refinansiering som hovedprodukt. Selskapet sendte høringssvar i den forrige gjeldsinformasjonshøringen i 2025.",
-     "art": "risiko",
-     "kobling": "dokumentert"
-    },
-    {
-     "orgnr": "917454000",
-     "navn": "Sambla Group AS",
-     "hvorfor": "Sambla er låneformidler med markedsaktiviteter for kreditt i formålet. Segmentering og målrettede tilbud omfattes direkte av forslaget.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "921695322",
-     "navn": "Horde AS",
-     "hvorfor": "Horde utvikler programvare og har lisens som betalingsforetak og låneformidler. Modellen tilsier gjeldsoversikt og refinansieringsvarsler, som rammes av forbudet og av eventuelle monitoreringsregler.",
-     "art": "risiko",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "921670605",
-     "navn": "Zen Finans AS",
-     "hvorfor": "Zen Finans er låneformidler som formidler kunder til banker. Bruk av gjeldsdata til tilbud om refinansiering rammes.",
+     "hvorfor": "Lendo formidler lån og har konsesjon for kontoinformasjonstjenester, så både målretting og samtykkebasert datainnhenting kan rammes av forbudet.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
      "orgnr": "921320639",
      "navn": "Uno Finans AS",
-     "hvorfor": "Uno Finans er låneformidler. Målretting basert på gjeldsopplysninger omfattes av forbudet.",
+     "hvorfor": "Uno Finans lever av låneformidling, og forbudet mot segmentering og målrettede tilbud basert på gjeldsdata kan treffe kundeanskaffelsen direkte.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
-     "orgnr": "987214597",
-     "navn": "Eiendomsfinans Drift AS",
-     "hvorfor": "Eiendomsfinans er låneformidler. Selskapet er mindre og trolig mer avhengig av effektiv kundeanskaffelse basert på gjeldsdata.",
+     "orgnr": "921695322",
+     "navn": "Horde AS",
+     "hvorfor": "Horde kombinerer låneformidling med betalingsforetakskonsesjon, og en løsning som viser gjeldsoversikt og foreslår refinansiering kan rammes av forbudet og av en eventuell regel mot monitorering.",
      "art": "risiko",
      "kobling": "sannsynlig"
     }
    ],
    "avviste": [
     "831247592",
+    "920428959",
+    "917351538",
+    "919041021",
+    "920970931",
     "918713867",
     "919932465"
    ],
    "berorteTyper": [
-    "låneformidlere",
-    "refinansierings- og gjeldsoversiktsapper",
-    "kontoinformasjonstjenester",
-    "mindre kredittytere",
-    "gjeldsinformasjonsforetak"
+    "Låneformidlere",
+    "Refinansierings- og gjeldsoversiktsapper",
+    "Mindre kredittytere",
+    "Gjeldsinformasjonsforetak"
    ],
    "prioritet": "høy",
-   "prioritetGrunn": "Et konkret lovforslag på høring rammer kjernen i forretningsmodellen til identifiserbare låneformidlere. Utformingen av unntakene står fortsatt åpen.",
+   "prioritetGrunn": "Et konkret lovforslag rammer kjernen i låneformidleres forretningsmodell, og høringen er åpen med kort frist.",
    "betydning": "høy",
    "hast": "høy",
-   "sikkerhet": "høy",
+   "sikkerhet": "middels",
    "kilde": {
     "utdrag": "8fdc4feb4357",
     "sitat": "forbudet omfatter blant annet segmentering og selektering av personer for å målrette anbefalinger, varsler eller tilbud om lån eller andre kredittprodukter",
@@ -998,32 +977,28 @@
     "avsnitt": 96
    },
    "usikkerhet": {
-    "fakta": "BFDs høringsnotat av 4. desember 2026 foreslår ny § 12 a med forbud mot bruk av gjeldsopplysninger til markedsføring, også når opplysningene kommer fra den registrerte. Forslaget gir en forskriftshjemmel for nærmere regler og unntak. Konkurransetilsynet har vært kritisk. Regler mot profilering og monitorering er bare drøftet som et spørsmål.",
-    "mulig": "Forbudet kan svekke kundeanskaffelse og refinansieringsvarsler. Monitoreringsregler kan ramme gjeldsoversiktsprodukter. Unntak i forskrift kan dempe virkningen.",
-    "vurdering": "Endringen er reell og ny, og høy prioritet er riktig. Høringsfristen er ikke oppgitt og må kontrolleres. Det må også avklares hvilket standpunkt departementet tar i pkt. 6.6.3 om profilering og monitorering. Graden av avhengighet per selskap er ikke dokumentert."
+    "fakta": "Ny § 12 a foreslås med forbud mot markedsføringsbruk, også når opplysningene kommer fra den registrerte, og en forskriftshjemmel for nærmere regler og unntak. Departementet drøfter regler mot profilering og monitorering i pkt. 6.6.3.",
+    "mulig": "Et forbud mot monitorering av gjeldsutvikling kan ramme varslingsfunksjoner i apper. Forskriften kan på den annen side åpne for unntak, for eksempel for refinansiering etter kundens initiativ.",
+    "vurdering": "Hvor langt «annen bruk med sikte på å fremme formidling av kreditt» rekker, og hva departementet konkluderer i 6.6.3, må kontrolleres i høringsnotatet. Hvor avhengig hvert selskap er av gjeldsdata i markedsføringen, er ikke kjent."
    },
    "historisk": false,
    "varsle": true,
    "endringer": [
     {
      "type": "forbud eller ny plikt",
-     "tekst": "Ny § 12 a forbyr bruk av gjeldsopplysninger til markedsføring, inkludert segmentering og målrettede varsler og tilbud om kreditt."
+     "tekst": "Ny § 12 a forbyr bruk av gjeldsopplysninger til segmentering og selektering for målrettede anbefalinger, varsler eller tilbud om kreditt."
     },
     {
      "type": "forbud eller ny plikt",
-     "tekst": "Forbudet gjelder også opplysninger som er utlevert fra den registrerte via innsynsløsningen."
+     "tekst": "Forbudet skal også gjelde opplysninger som den registrerte selv har delt via innsynsløsningen (§ 12 a fjerde ledd)."
     },
     {
      "type": "unntak og avgrensning",
-     "tekst": "En forskriftshjemmel skal fastsette hva som regnes som markedsføring, og kan åpne for unntak."
-    },
-    {
-     "type": "forbud eller ny plikt",
-     "tekst": "Departementet drøfter regler som begrenser profilering og monitorering av gjeldsutvikling for å fremme kreditt."
+     "tekst": "En forskriftshjemmel i § 12 a femte ledd skal avgrense hva som regnes som markedsføring, og kan gi unntak fra forbudet."
     }
    ],
    "nokkeltall": [],
-   "kostnad": 0.146137
+   "kostnad": 0.138376
   },
   "pa:konsesjonskraft-pris": {
    "sak": "konsesjonskraft-pris",
@@ -4347,10 +4322,81 @@
    "endringer": [],
    "nokkeltall": [],
    "kostnad": 0.002872
+  },
+  "pa:horing-3196565": {
+   "sak": "horing-3196565",
+   "plattform": "pa",
+   "signaler": [
+    "699af0879845"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3196565",
+     "versjon": "ei-2026-51",
+     "hash": "5bd56eee2b9b6710"
+    },
+    {
+     "id": "einnsyn:horing-3196565",
+     "versjon": "7"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-16",
+   "ingenFunn": false,
+   "overskrift": "Forslag om krav til utvidet politiattest for personell i havner og havneanlegg",
+   "hvaSkjer": "Nærings- og fiskeridepartementet sender forslag om krav til uttømmende og utvidet politiattest for personer som utfører oppgaver av betydning for sikring av havner og havneanlegg på høring. Endringen gjelder forskrift om sikring av havner og forskrift om sikring av havneanlegg.",
+   "konsekvenser": "Havneanlegg og terminaloperatører kan få plikt til å innhente politiattest for ansatte og innleide, med administrative kostnader og mulig tidsbruk før oppstart. Konkrete kriterier og kostnadsbilde er ikke oppgitt i grunnlaget.",
+   "behov": "Gjennomgang av forslaget etter tilgjengelig originaldokument, og avklaring av om kunder har plikt eller behov for dokumentasjon.",
+   "hvorforNaa": "Forslaget er sendt til høring 2026-12-16 etter departementsforeleggelse i november 2026, og innspillsfristen er ikke oppgitt.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Analyse av politiske og regulatoriske rammevilkår",
+    "Løpende politisk monitorering"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "945510552",
+    "976470923",
+    "974795027"
+   ],
+   "berorteTyper": [
+    "havner",
+    "havneanlegg",
+    "terminaloperatører"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Kandidatene er offentlige havneforetak og kommunale aktører, og grunnlaget er bare tittel og ingress.",
+   "betydning": "middels",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "699af0879845",
+    "sitat": "Forslag til endring av forskrift om sikring av havner og forskrift om sikring av havneanlegg – høring",
+    "dok": "horing-3196565",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Grunnlaget er tittel og ingress fra høringsnotat datert 2026-12-16. Høringsfrist er ikke oppgitt.",
+    "mulig": "Plikt til politiattest kan gi kostnader og krav til dokumentasjon for private havneanlegg og terminaler.",
+    "vurdering": "Originaldokumentet må kontrolleres for høringsfrist, personkrets, kostnad og tildelingskriterier. Kandidatene i listen er offentlige havneforetak, og de er derfor ikke vurdert som salgsmuligheter."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.002554
   }
  },
  "ko": {
-  "tid": "2026-12-16T09:14:38.098Z",
+  "tid": "2026-12-16T21:44:33.408Z",
   "antall": 0,
   "saker": []
  }
