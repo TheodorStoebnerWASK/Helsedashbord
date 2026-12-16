@@ -164,15 +164,20 @@ for (const [o, l] of srPer) { const m = l.filter((x) => x.alltidMed); if (m.leng
 // og oppfyller størrelsesgrensen.
 const gammel = await lesJson(FIL, { selskaper: [] });
 const tidligere = new Set((gammel.selskaper || []).map((s) => s.orgnr));
+const underGrense = [];
 const mangler = [...new Set([...andre.keys(), ...nevnt, ...tidligere])].filter((o) => !kandidater.has(o));
 await parallell(mangler, 6, async (o) => {
   const e = await json(`${BRREG}/enhetsregisteret/api/enheter/${o}`).catch(() => null);
   if (!e) return;
   if (andre.has(o) || nevnt.has(o)) { legg(e, andre.has(o) ? 'register' : 'radar'); return; }
+  // Virksomheter som allerede er i registeret, fjernes aldri i stillhet. Er de fortsatt aktive, beholdes de selv om
+  // antall ansatte har falt under størrelsesgrensen. Slettede, konkursrammede og avviklede virksomheter faller ut i legg().
   const u = treffUnder(e.naeringskode1?.kode, e.institusjonellSektorkode?.kode);
   const grense = u.length ? Math.min(...u.map((id) => under.find((x) => x.id === id).minAnsatte ?? 0)) : Infinity;
-  if ((e.antallAnsatte ?? 0) >= grense) legg(e, 'tidligere');
+  if ((e.antallAnsatte ?? 0) < grense) underGrense.push(`${e.navn} (${o})`);
+  legg(e, 'tidligere');
 });
+if (underGrense.length) logg(`Beholdt under størrelsesgrensen: ${underGrense.length} (${underGrense.slice(0, 10).join(', ')})`);
 for (const [o, x] of kandidater) { if (andre.has(o)) x.kilder.add('register'); if (nevnt.has(o)) x.kilder.add('radar'); }
 logg(`Kandidater: ${kandidater.size} (${mangler.length} hentet fra andre registre og radaren)`);
 
