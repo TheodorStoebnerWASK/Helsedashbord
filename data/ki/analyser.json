@@ -4232,10 +4232,125 @@
    ],
    "nokkeltall": [],
    "kostnad": 0.003719
+  },
+  "pa:horing-3173070": {
+   "sak": "horing-3173070",
+   "plattform": "pa",
+   "signaler": [
+    "f629d2e7bd78",
+    "f07cb827b9c4",
+    "aedf50933240",
+    "ee746d9e385f",
+    "2156121f0e5f",
+    "8231e1fa777a"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3170886",
+     "versjon": "ei-2026-51",
+     "hash": "226cf72f1dc47184"
+    },
+    {
+     "id": "horing-3173894",
+     "versjon": "ei-2026-51",
+     "hash": "6b0256c5302f36d9"
+    },
+    {
+     "id": "horing-3173070",
+     "versjon": "ei-2026-51",
+     "hash": "166d5290a930edf6"
+    },
+    {
+     "id": "kudos-a279c50a-a7f0-4150-9838-5cd527c3811b",
+     "versjon": "d9b7dd37307458467f815189e621823e5ab6a89e3e038a191a6026767e3fe8c8",
+     "hash": "d9b7dd3730745846"
+    },
+    {
+     "id": "kudos-a3791fbb-1d7d-4c57-a5f2-aea193140992",
+     "versjon": "b9e5b6082e4f2741b80e4f99a82aa73b66f3d11b39113109e2fff788c0f02921",
+     "hash": "b9e5b6082e4f2741"
+    },
+    {
+     "id": "stortinget-inns-202526-148s",
+     "versjon": "2026-03-03T14:12:40.000Z",
+     "hash": "1c27b7a8f66337a6"
+    },
+    {
+     "id": "stortinget-inns-202526-354s",
+     "versjon": "2026-05-27T15:32:48.000Z",
+     "hash": "a30fdb89cbd194a7"
+    },
+    {
+     "id": "stortinget-inns-202526-154s",
+     "versjon": "2026-03-02T08:23:37.000Z",
+     "hash": "95563b3c031d2367"
+    },
+    {
+     "id": "einnsyn:horing-3173894",
+     "versjon": "2"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-16",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Forslaget gjelder skolers saksbehandling og elevers klagerett, ikke rammevilkår for næringslivet. Ingen av kandidatselskapene har dokumentert kobling til endringen.",
+   "overskrift": "Forslag om å oppheve klagerett på standpunktvurderinger i opplæringsloven",
+   "hvaSkjer": "Kunnskapsdepartementet foreslår å oppheve retten til å klage på hvordan standpunktvurderinger er satt i grunnskolen, videregående opplæring og opplæring for voksne. Departementet foreslår også endringer i reguleringen av permisjon fra grunnskoleopplæringen.",
+   "konsekvenser": "Endringen påvirker skolers og elevers saksbehandling, ikke markedet for kandidatselskapene. Konsekvenser for private skoler etter privatskoleloven er ikke oppgitt i utdraget.",
+   "behov": "",
+   "hvorforNaa": "",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "971272643",
+    "826157062",
+    "991926577",
+    "975717771",
+    "998514983",
+    "996987337",
+    "890046452",
+    "980018563",
+    "871281602"
+   ],
+   "berorteTyper": [
+    "offentlige skoler",
+    "private skoler",
+    "elever"
+   ],
+   "prioritet": "lav",
+   "prioritetGrunn": "Ingen identifiserte kommersielt berørte kandidater.",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "f07cb827b9c4",
+    "sitat": "Høring av forslag til endringer i enkelte saksbehandlings- og klageregler i opplæringsloven og opplæringsforskriften mv.",
+    "dok": "horing-3173894",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Høringsnotatet foreslår å oppheve klagerett på standpunktvurderinger. Høringsfrist er ikke oppgitt i kildene. Saksgangen viser høringssvar til 8. desember 2026.",
+    "mulig": "Endringer for private skoler etter privatskoleloven kan finnes i originaldokumentet, men det er ikke bekreftet i utdragene.",
+    "vurdering": "Det er ikke grunnlag for rådgivning mot kandidatlisten. Originaldokumentet bør kontrolleres for eventuelle endringer i privatskoleloven og permisjonsreglene."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.002872
   }
  },
  "ko": {
-  "tid": "2026-12-16T06:33:48.857Z",
+  "tid": "2026-12-16T09:14:38.098Z",
   "antall": 0,
   "saker": []
  }
