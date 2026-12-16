@@ -31,6 +31,7 @@ export function PaSammendrag() {
 
   return (
     <div className="pa-forside">
+      <ForsinketData />
       <div className="stats">
         <Stat tall={tall.nye7.length} etikett="nye politiske saker" hint="siste 7 dager" onClick={() => paGaTil('oversikt/endringer', { periode: '7', store: false })} />
         <Stat tall={tall.horinger.length} etikett="åpne høringer" hint={tall.depNye.length ? `med kjent frist, ${tall.depNye.length} til uten oppgitt frist` : 'med kjent frist'} onClick={() => paGaTil('oversikt/kalender', { type: 'frist' })} />
@@ -105,6 +106,20 @@ function SisteMaling() {
 }
 
 /** Faktiske mandater (representantene nå), regjeringspartiene og Poll of polls sin siste mandatberegning. */
+/** Vises bare når en datakilde er forsinket eller innhentingen har stoppet. Detaljene ligger under Kilder og kjøringer. */
+function ForsinketData() {
+  const [d, setD] = useState<{ innhentingStoppet: boolean; kilder: { navn: string; forsinket: boolean }[] } | null>(null);
+  useEffect(() => { fetch('/api/pa/datastatus').then((r) => (r.ok ? r.json() : null)).then(setD).catch(() => setD(null)); }, []);
+  const sene = d?.kilder.filter((k) => k.forsinket) || [];
+  if (!d || (!d.innhentingStoppet && !sene.length)) return null;
+  return (
+    <p className="advarsel liten-tekst" role="status">
+      {d.innhentingStoppet ? 'Datainnhentingen har ikke kjørt siste døgn.' : `Ikke oppdatert som planlagt: ${sene.map((k) => k.navn).join(', ')}.`}
+      {' '}<button className="lenkeknapp" onClick={() => tilRadar('ovkilder')}>Se datainnhenting</button>
+    </p>
+  );
+}
+
 export function useMandatGrunnlag() {
   const { data } = useData();
   const { d } = useMalinger();

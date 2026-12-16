@@ -1722,6 +1722,30 @@
       "myndigheter": [
         "Nkom"
       ]
+    },
+    {
+      "lisens": "Omsetningskonsesjon hos RME",
+      "tekst": "registrert som omsetningskonsesjonær hos RME",
+      "lover": [
+        "energiloven",
+        "energilovforskriften",
+        "kontrollforskriften",
+        "avregningsforskriften"
+      ],
+      "ordninger": [
+        "sektoravgift for omsetningskonsesjon*",
+        "sektoravgift til RME",
+        "inntektsramme*",
+        "nettleie*"
+      ],
+      "begreper": [
+        "omsetningskonsesjon*",
+        "omsetningskonsesjonær*"
+      ],
+      "myndigheter": [
+        "RME",
+        "Reguleringsmyndigheten for energi"
+      ]
     }
   ],
   "sektorer": [

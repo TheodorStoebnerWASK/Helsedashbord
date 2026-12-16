@@ -47,6 +47,9 @@ const PERIODER = [
 ];
 // WA Public Affairs (alt) tar med alt fra Stortinget og regjeringen, og derfor bare inneværende periode
 const ALT = !!S.alt;
+// Datafilene som vises i statusoversikten. Navn og forventet oppdatering står i lib/pa/datastatus.ts.
+const DATAKILDER = ['dashboard.json', 'stortinget.json', 'malinger.json', 'lokal.json', 'okonomi.json', 'nokkeltall.json', 'statsregnskap.json',
+  'budsjettposter.json', 'skatt.json', 'statsforvaltning.json', 'forvaltningsdatabasen.json', 'marked.json'].map((fil) => ({ fil }));
 const FORSTE_SESJON = ALT ? PERIODER.at(-1).fra : PERIODER[0].fra;
 // Sesjoner før denne klassifiseres bare med nøkkelord (ingen KI-kostnad for historikken)
 const KI_FRA = '2021-2022';
@@ -62,7 +65,12 @@ const DEP_EIERE = ALT
   : [S.depEier].flat().map((d) => (typeof d === 'number' ? { id: d } : d));
 const HELSE_EMNER = new Set(S.emner); // Stortingets emner som alltid regnes som relevante
 const BRUK_KI = process.argv.includes('--ki');
-const logg = (...a) => console.log(new Date().toISOString().slice(11, 19), `[${SEKTOR}]`, ...a);
+// Advarsler samles i data/<sektor>/datastatus.json, så dashbordet kan vise dem uten at noen må lese loggen
+const ADVARSLER = [];
+const logg = (...a) => {
+  if (typeof a[0] === 'string' && a[0].startsWith('ADVARSEL')) ADVARSLER.push(a[0].replace(/^ADVARSEL:\s*/, '').slice(0, 240));
+  console.log(new Date().toISOString().slice(11, 19), `[${SEKTOR}]`, ...a);
+};
 
 const taks = JSON.parse(await readFile(ROT + S.taksonomi, 'utf8'));
 const regler = lagRegler(taks);
@@ -718,4 +726,13 @@ const ut = {
 };
 if (ALT && ut.elementer) logg(`Samme prosess, samme politikkområde: ${rettProsessKategori(ut.elementer)} stortingssaker rettet`);
 await writeFile(DATA + 'dashboard.json', JSON.stringify(ut));
+if (ALT) {
+  // Sist oppdatert per datafil. Alderen regnes ut når siden vises, så en innhenting som har stoppet blir også synlig.
+  const kilder = {};
+  for (const f of DATAKILDER) {
+    const j = await lesJson(DATA + f.fil, null); if (!j) continue;
+    kilder[f.fil] = { oppdatert: j.oppdatert || j.meta?.oppdatert, ...(j.kjoring ? { kjoring: j.kjoring } : {}) };
+  }
+  await writeFile(DATA + 'datastatus.json', JSON.stringify({ kjort: new Date().toISOString(), advarsler: ADVARSLER, kilder }, null, 1));
+}
 logg(`Ferdig: ${elementer.length} elementer`, ut.meta.antall, `KI: ${kiStatus}`);

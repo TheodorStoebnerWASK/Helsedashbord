@@ -1,0 +1,42 @@
+{
+ "kjort": "2026-12-16T05:20:08.718Z",
+ "advarsler": [],
+ "kilder": {
+  "dashboard.json": {
+   "oppdatert": "2026-12-16T05:20:08.718Z"
+  },
+  "stortinget.json": {
+   "oppdatert": "2026-12-16T05:20:03.054Z"
+  },
+  "malinger.json": {
+   "oppdatert": "2026-12-16T05:16:55.043Z"
+  },
+  "lokal.json": {
+   "oppdatert": "2026-12-16T05:18:14.963Z"
+  },
+  "okonomi.json": {
+   "oppdatert": "2026-12-16T05:18:16.585Z"
+  },
+  "nokkeltall.json": {
+   "oppdatert": "2026-12-16T05:18:33.039Z"
+  },
+  "statsregnskap.json": {
+   "oppdatert": "2026-12-16T05:18:16.583Z"
+  },
+  "budsjettposter.json": {
+   "oppdatert": "2026-12-15T08:21:43.367Z"
+  },
+  "skatt.json": {
+   "oppdatert": "2026-12-11T13:00:23.255Z"
+  },
+  "statsforvaltning.json": {
+   "oppdatert": "2026-12-16T01:37:53.141Z"
+  },
+  "forvaltningsdatabasen.json": {
+   "oppdatert": "2026-12-11T04:07:04.415Z"
+  },
+  "marked.json": {
+   "oppdatert": "2026-12-15T19:30:53.108Z"
+  }
+ }
+}

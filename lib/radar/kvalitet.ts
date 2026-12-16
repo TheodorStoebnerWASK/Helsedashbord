@@ -365,3 +365,11 @@ export function tittelFraSignal(s: Signal, fase: 'tidlig' | 'forslag' | 'vedtatt
   }
   return undefined;
 }
+
+/** Faglige dokumenter (rapporter, evalueringer, utredninger, NOU) beskriver alternativer og anbefalinger, ikke vedtatt
+ *  politikk. En overskrift som sier at avsenderen «vil endre» noe, gjøres om til «vurderer å endre». */
+export const FAGLIG_DOKTYPE = /^(Evaluering|Studie|Kartlegging|Forhåndsutredning|Kunnskapsoppsummering|NOU|KVU\/KS1\/KS2|Riksrevisjonsrapport)$/u;
+export function statusverbForDok(tittel: string, dokType?: string): string {
+  if (!dokType || !FAGLIG_DOKTYPE.test(dokType)) return tittel;
+  return tittel.replace(/\b(vil|skal) (?=\p{L}+e\b)/u, 'vurderer å ');
+}

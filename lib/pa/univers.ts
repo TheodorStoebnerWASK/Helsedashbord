@@ -63,7 +63,7 @@ export interface UniversSelskap {
   orgnr: string; navn: string; form?: string; nace?: string; naceTekst?: string; nace2?: string; instsektor?: string; ansatte: number | null;
   kommune?: string; fylke?: string; hjemmeside?: string; stiftet?: string; konsern?: boolean; formaal?: string;
   under: string[]; hoved: string[]; registre: string[];
-  regnskap?: Aar[]; konsernRegnskap?: Aar[]; regnskapHentet?: string; omsetningNok: number | null; logo?: string;
+  regnskap?: Aar[]; konsernRegnskap?: Aar[]; regnskapHentet?: string; regnskapUstottet?: string; omsetningNok: number | null; logo?: string;
   lisenser?: string[];
   /** Registreringer i offentlige sektorregistre (Nkoms datasenteroperatører m.fl.): dokumentert regulatorisk eksponering */
   sektorregistre?: string[];

@@ -125,7 +125,9 @@ export function koblinger(sig: Signal, dok: DokInfo | undefined, indeks: Indeks,
     if ((t.nokkel && !liten.includes(t.nokkel)) || !t.rx.test(sig.utdrag)) continue;
     const n = t.grunnN, bred = n > MAKS_BREDDE;
     for (const h of t.hvem) {
-      if (h.grunnprofil && bred) { sett(h.i, 'mulig', `Signalet nevner «${t.term}», som gjelder mange virksomheter (${h.kilde})`); continue; }
+      // Bredden nedgraderer bare koblinger utledet fra næringskode eller sektor. En konsesjon eller registrering i et
+      // offentlig register er dokumentert eksponering, også når mange virksomheter har den.
+      if (h.grunnprofil && bred && !h.lisens) { sett(h.i, 'mulig', `Signalet nevner «${t.term}», som gjelder mange virksomheter (${h.kilde})`); continue; }
       if (!h.grunnprofil) presis.add(h.i);
       else { const b = bredde.get(h.i); if (!b || n < b.n || (n === b.n && h.lisens)) bredde.set(h.i, { n, lisens: !!h.lisens }); }
       sett(h.i, 'sannsynlig', `Signalet nevner «${t.term}» (${h.kilde})`);

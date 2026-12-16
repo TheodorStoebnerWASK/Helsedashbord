@@ -3,7 +3,9 @@
   "navn": "Nkom: datasenteroperatør",
   "kilde": "https://nkom.no/datasenter/oversikt",
   "under": "datasenter",
-  "hentet": "2026-12-15",
+  "tekst": "Registrert datasenteroperatør hos Nkom",
+  "alltidMed": true,
+  "hentet": "2026-12-16",
   "enheter": [
    {
     "orgnr": "933664295",
@@ -261,6 +263,4306 @@
    {
     "orgnr": "936306225",
     "navn": "AKVATECHNIC AS"
+   }
+  ]
+ },
+ "rme-omsetningskonsesjon": {
+  "navn": "RME: omsetningskonsesjon",
+  "kilde": "https://www.nve.no/umbraco/api/license/GetTradingLicensees?period=4",
+  "under": "energi",
+  "tekst": "Omsetningskonsesjon hos RME",
+  "alltidMed": false,
+  "hentet": "2026-12-16",
+  "enheter": [
+   {
+    "orgnr": "830005412",
+    "navn": "1ST ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning, aggregator"
+   },
+   {
+    "orgnr": "932495112",
+    "navn": "ACDC ENERGY AS",
+    "merknad": "Kraftleverandør: kraftproduksjon"
+   },
+   {
+    "orgnr": "927167778",
+    "navn": "ADAPTIC TECHNOLOGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "914902371",
+    "navn": "AGVA KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "989795848",
+    "navn": "AKER BP ASA",
+    "merknad": "Nettselskap uten inntektsramme: distribusjonsnett"
+   },
+   {
+    "orgnr": "976542622",
+    "navn": "AKERSHUS ENERGI VANNKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "825336672",
+    "navn": "AKSA VANN AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "915729290",
+    "navn": "Aktieselskabet Saudefaldene",
+    "merknad": "Nettselskap: kraftproduksjon, regionalnett"
+   },
+   {
+    "orgnr": "916958900",
+    "navn": "AKTIESELSKABET TYSSEFALDENE",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "911074184",
+    "navn": "ALBERT COLLETT",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "928825345",
+    "navn": "ALCOA NORWAY AS",
+    "merknad": "Nettselskap uten inntektsramme: regionalnett"
+   },
+   {
+    "orgnr": "924547553",
+    "navn": "ALLRATE AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "921888945",
+    "navn": "ALLTEC AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "930390186",
+    "navn": "ALPHA ENERGY TRADING DENMARK NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "993514535",
+    "navn": "ALPIQ AG",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "944588132",
+    "navn": "ALTA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "971029390",
+    "navn": "ALTA KRAFTLAG SA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925336637",
+    "navn": "ALUT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "939984194",
+    "navn": "ALVDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "828987712",
+    "navn": "ANEO AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, distribusjonsnett"
+   },
+   {
+    "orgnr": "919627603",
+    "navn": "ANEO ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "911605384",
+    "navn": "ANGA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "979331622",
+    "navn": "ARCTIC WIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923993355",
+    "navn": "AREA NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "910261525",
+    "navn": "ARENDALS FOSSEKOMPANI ASA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "979151950",
+    "navn": "ARVA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "911281732",
+    "navn": "AS EGELANDS VERK",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "917743193",
+    "navn": "ASKER NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "918710507",
+    "navn": "ASKO HEDMARK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "982081998",
+    "navn": "ASKO OSLO AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "912015238",
+    "navn": "ASKO ØST AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "964968330",
+    "navn": "ASKVOLL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "936049400",
+    "navn": "ATLAS ENERGY DESIGNATED ACTIVITY COMPANY NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "975332438",
+    "navn": "AURLAND ENERGIVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "925700398",
+    "navn": "AURSJOKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "924004088",
+    "navn": "AUSTEVOLL KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "995900971",
+    "navn": "AUSTRI KJØLBERGET DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "999292852",
+    "navn": "AUSTRI RASKIFTET DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985198292",
+    "navn": "AVINOR AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "937107617",
+    "navn": "AXD POWER TRADING NUF",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "986198113",
+    "navn": "AXPO NORDIC AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "971034696",
+    "navn": "BAGN KRAFTVERK DA",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "971592117",
+    "navn": "BALLANGEN ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923093508",
+    "navn": "BALLANGEN UTVIKLING AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917082308",
+    "navn": "BANE NOR SF",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "864993982",
+    "navn": "BARDU KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "971058854",
+    "navn": "BARENTS NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "990892687",
+    "navn": "BE KRAFTSALG AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "984512481",
+    "navn": "BEFRING KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "961147867",
+    "navn": "BEIARN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "995357895",
+    "navn": "BELE KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "928963675",
+    "navn": "BERGEN SYNERGY HOLDING AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "990917779",
+    "navn": "BERGESLI KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "991936491",
+    "navn": "BERGSELVI KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "962388108",
+    "navn": "BERLEVÅG KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "964983380",
+    "navn": "BINDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "953181606",
+    "navn": "BINDAL KRAFTLAG SA",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "985825408",
+    "navn": "BIR RESSURS AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "929887700",
+    "navn": "BIRTEDALEN KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "988034347",
+    "navn": "BJERKREIM VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "976944801",
+    "navn": "BKK AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "936886426",
+    "navn": "BLÅFALL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "972418013",
+    "navn": "BODØ KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "917998760",
+    "navn": "BOEN FOSS AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985993610",
+    "navn": "BOGE KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "911177870",
+    "navn": "BOLIDEN ODDA AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning"
+   },
+   {
+    "orgnr": "996162451",
+    "navn": "BONNTJENNSVEGEN 13 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "895623032",
+    "navn": "BORREGAARD AS",
+    "merknad": "Nettselskap uten inntektsramme: distribusjonsnett"
+   },
+   {
+    "orgnr": "911605244",
+    "navn": "BOTNA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "997832086",
+    "navn": "BOTNEN KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923189378",
+    "navn": "BP GAS MARKETING LIMITED",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "921045417",
+    "navn": "BRATTABØELVI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925539317",
+    "navn": "BRATTVÅG KRAFTVERK AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "924527994",
+    "navn": "BREHEIM NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "925575062",
+    "navn": "BREIVIKELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "981412001",
+    "navn": "BREIVOLD ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "992484918",
+    "navn": "BREKKEFOSSEN KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "959318166",
+    "navn": "BREMANGER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "992545526",
+    "navn": "BRUNSTAD KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "998784840",
+    "navn": "BRÅBERG KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "996101045",
+    "navn": "BUHEII VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "932559595",
+    "navn": "BUSET KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "917378428",
+    "navn": "BÆRUM ENERGIOMSETNING AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "988376582",
+    "navn": "BØEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922290415",
+    "navn": "BØLAKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923934138",
+    "navn": "BØMLO KRAFTNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "831755032",
+    "navn": "BØRTER E VERK AS",
+    "merknad": "Omsetter med begrenset produksjon og begrenset nettvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "929263006",
+    "navn": "C A COMMODITIES",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "831565292",
+    "navn": "CADRE ELVEKRAFT 2 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "929375769",
+    "navn": "CADRE ELVEKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "916462786",
+    "navn": "CENTRICA ENERGY TRADING NUF",
+    "merknad": "Utenlandsk foretak: kraftomsetning"
+   },
+   {
+    "orgnr": "914779405",
+    "navn": "CHEAP ENERGY NORGE AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "915640850",
+    "navn": "CHR SALVESEN & CHR THAMS'S COMMUNICATIONS AKTIESELSKAB",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "912511480",
+    "navn": "CLEMENS KRAFT AS",
+    "merknad": "Nettselskap uten inntektsramme: kraftomsetning, distribusjonsnett"
+   },
+   {
+    "orgnr": "911605430",
+    "navn": "DAGSVIKELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "920716636",
+    "navn": "DALANE ENERGISALG AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "982388406",
+    "navn": "DALANE KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "997702204",
+    "navn": "DALANE VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "919751134",
+    "navn": "DALE KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922211329",
+    "navn": "DANSKE COMMODITIES",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "928095150",
+    "navn": "DB KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924862602",
+    "navn": "DE NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "911204177",
+    "navn": "DRAGEFOSSEN AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "924862696",
+    "navn": "DRANGEDAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "915183530",
+    "navn": "DRAVLAUS KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "947590618",
+    "navn": "DRIVA KRAFTVERK DA",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "921673000",
+    "navn": "DVERGFOSSEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "911605473",
+    "navn": "DYRDAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "927344718",
+    "navn": "DYRSTAD KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "996746062",
+    "navn": "DØNNESFJORD VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985904057",
+    "navn": "DØVIK KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "980251160",
+    "navn": "EASTERN NORGE SVARTISEN AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "991903283",
+    "navn": "EDF TRADING LIMITED NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "969095335",
+    "navn": "EFTESTØL Ole Tom",
+    "merknad": "Omsetter med begrenset produksjon og begrenset nettvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "994583085",
+    "navn": "EGERSUND VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923354247",
+    "navn": "EIDEFOSS STRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "923354220",
+    "navn": "EIDEFOSS VANNKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "944227121",
+    "navn": "EIDFJORD KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "926707043",
+    "navn": "EIDSDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "980258165",
+    "navn": "EIDSIVA BIOENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "921662114",
+    "navn": "EIDSLAND ENERGI AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "979497563",
+    "navn": "EIKER KRAFTPRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "993300012",
+    "navn": "EIKER STRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "935880432",
+    "navn": "EIO ENERGI APS NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "913347412",
+    "navn": "ELDAO KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "929590759",
+    "navn": "ELETRA ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "979379455",
+    "navn": "ELINETT AS",
+    "merknad": "Nettselskap: kraftomsetning, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "911382008",
+    "navn": "ELKEM ASA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924690429",
+    "navn": "ELKOMPIS ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "962959318",
+    "navn": "ELKRAFT AKSJESELSKAP",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "986347801",
+    "navn": "ELMEA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "933312232",
+    "navn": "ELMERA ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "979497482",
+    "navn": "ELVENETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "980489698",
+    "navn": "ELVIA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "917375690",
+    "navn": "ELX ENERGY NORGE AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "994230905",
+    "navn": "EMBLA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "996257959",
+    "navn": "EMBRETSFOSSKRAFTVERKENE DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "929347560",
+    "navn": "ENDRA AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "929135776",
+    "navn": "ENERGETICK APS NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "927106531",
+    "navn": "ENERGIHUSET MARKED AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "835875512",
+    "navn": "ENERGY GROUP APS NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "928483819",
+    "navn": "ENGELHART CTP RENEWABLES GMBH NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "930330957",
+    "navn": "ENGENE SOLAR AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964948976",
+    "navn": "ENGERDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "987857048",
+    "navn": "ENGESET KRAFT AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "918312730",
+    "navn": "ENIDA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "930761443",
+    "navn": "ENLINK AS",
+    "merknad": "Kraftleverandør: kraftomsetning, aggregator"
+   },
+   {
+    "orgnr": "933775763",
+    "navn": "ENNY ASSET MANAGEMENT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "819449392",
+    "navn": "ENTELIOS AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "933820114",
+    "navn": "ENZEE COMMODITIES",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "923609016",
+    "navn": "EQUINOR ASA",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftproduksjon, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "980518647",
+    "navn": "ERAMET NORWAY AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "923366547",
+    "navn": "ERVIKSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "998805198",
+    "navn": "ESPEELVI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "882783022",
+    "navn": "ETNA NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "959435375",
+    "navn": "ETNE KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "920709893",
+    "navn": "EUROPEAN COMMODITY CLEARING AG",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret"
+   },
+   {
+    "orgnr": "940642140",
+    "navn": "EVENES KOMMUNE / EVENÁSSI SUOHKAN",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "966731508",
+    "navn": "EVERKET AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "876944642",
+    "navn": "EVINY FORNYBAR AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, regionalnett"
+   },
+   {
+    "orgnr": "979427697",
+    "navn": "EVINY TERMO AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "917999295",
+    "navn": "EWZ MÅKAKNUTEN VIND AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, regionalnett"
+   },
+   {
+    "orgnr": "998390966",
+    "navn": "EWZ STIGAFJELLET VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "915635857",
+    "navn": "FAGNE AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "931657119",
+    "navn": "FAKKEN VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "972418021",
+    "navn": "FAUSKE KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "984220839",
+    "navn": "FEIOS KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "911608103",
+    "navn": "FELLESKJØPET AGRI SA",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, distribusjonsnett"
+   },
+   {
+    "orgnr": "971037253",
+    "navn": "FINNDØLA KRAFTVERK DA",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "934039254",
+    "navn": "FINNFJORD AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "923934170",
+    "navn": "FINNÅS KRAFTLAG AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "911647605",
+    "navn": "FIRDAKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "971028548",
+    "navn": "FITJAR KRAFTLAG SA",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "864968422",
+    "navn": "FJALER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "923354204",
+    "navn": "FJELLNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "916054998",
+    "navn": "FJERDINGELVA AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921891687",
+    "navn": "FJORD KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "976944682",
+    "navn": "FJORDKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "916498721",
+    "navn": "FJÆRLAND KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964967369",
+    "navn": "FLEKKEFJORD KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "964951462",
+    "navn": "FLÅ KOMMUNE",
+    "merknad": "Kommune: kraftomsetning, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "830068112",
+    "navn": "FOLKEKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "919665289",
+    "navn": "FOLKEKRAFT.NO AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "912466566",
+    "navn": "FOLLSJÅ KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "992701110",
+    "navn": "FORSØGET HAUGAELVA SMÅKRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "970938974",
+    "navn": "FORTUM HEDGING AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "982584027",
+    "navn": "FORTUM STRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "993465224",
+    "navn": "FORUS ENERGIGJENVINNING 2 AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "985557098",
+    "navn": "FORUS INDUSTRY ARENA AS",
+    "merknad": "Kraftleverandør"
+   },
+   {
+    "orgnr": "916456077",
+    "navn": "FOSEN VIND DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "883152212",
+    "navn": "FOSENKRAFT ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "922543917",
+    "navn": "FOSSANE WIJGERGANGS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "997723635",
+    "navn": "FOSSBRÅTEN KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925531162",
+    "navn": "FOSSDALEN KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "963092873",
+    "navn": "FOSSHEIM ENERGIVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "997325788",
+    "navn": "FOSSÅA 1 K AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "893519432",
+    "navn": "FREDRIKSTAD INNOVASJONSPARK AS",
+    "merknad": "Nettselskap uten inntektsramme: distribusjonsnett"
+   },
+   {
+    "orgnr": "998390702",
+    "navn": "FREIM KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "933773671",
+    "navn": "FREYJA ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "891341032",
+    "navn": "FRITZØE ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921886098",
+    "navn": "FRØYA VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "999296947",
+    "navn": "FUGLEÅSEN 7 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "994835947",
+    "navn": "FUGLEÅSEN LOGISTIKK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "929485238",
+    "navn": "FURUSETH SOLKRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "971589752",
+    "navn": "FØIE AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "925549738",
+    "navn": "FØRE AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "940363586",
+    "navn": "GAIVUONA SUOHKAN KÅFJORD KOMMUNE KAIVUONON KOMUUNI",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "995705737",
+    "navn": "GEITÅNI KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "845901422",
+    "navn": "GILDESKÅL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "999102808",
+    "navn": "GISMARVIK VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "991428275",
+    "navn": "GISNAFALLET KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925531138",
+    "navn": "GJEMLESTAD KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923991247",
+    "navn": "GJERDELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964978573",
+    "navn": "GJESDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "923799222",
+    "navn": "GJUVÅA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "989176021",
+    "navn": "GLESÅA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "982974011",
+    "navn": "GLITRE NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "971034637",
+    "navn": "GLITREVANNVERKET IKS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "987287608",
+    "navn": "GLOMMA KRAFTPRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "993039330",
+    "navn": "GLOPPEN ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "936054455",
+    "navn": "GNIST BATTERY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "891634102",
+    "navn": "GODFARFOSS KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964952612",
+    "navn": "GOL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "920804039",
+    "navn": "GRAFFER KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "940643112",
+    "navn": "GRANE KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "937343035",
+    "navn": "GRASROTENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "991089330",
+    "navn": "GRAVBRØTFOSS KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "829283352",
+    "navn": "GREEN MOUNTAIN INNLANDET AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "931338455",
+    "navn": "GREENERWAY AS",
+    "merknad": "Spesialvilkår"
+   },
+   {
+    "orgnr": "929616170",
+    "navn": "GRIDCORE ENERGY STORAGE AS",
+    "merknad": "Spesialvilkår"
+   },
+   {
+    "orgnr": "953681781",
+    "navn": "GRIUG AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "940010853",
+    "navn": "GRONG KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "977023998",
+    "navn": "GRUNNÅI KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "998876532",
+    "navn": "GRØNDALSELVA AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925535974",
+    "navn": "GRØNT HJERTE AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "999315720",
+    "navn": "GRÅKLUBBEN KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "916319983",
+    "navn": "GUDBRANDSDAL ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "941739601",
+    "navn": "GUDBRANDSDAL ENERGI PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "930579939",
+    "navn": "GUL ENERGI AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "992528346",
+    "navn": "GULESLETTENE VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921661509",
+    "navn": "GULLBERGELVA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "989776878",
+    "navn": "GYL KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "970542507",
+    "navn": "HÁBMERA SUOHKAN - HAMARØY KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "977296919",
+    "navn": "HAFSLUND CELSIO AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "976894677",
+    "navn": "HAFSLUND KRAFT AS",
+    "merknad": "Nettselskap: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "887396752",
+    "navn": "HAFSLUND KRAFT INNLANDET AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "987223200",
+    "navn": "HAFSLUND PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "887287562",
+    "navn": "HALDEN KRAFTPRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "998884063",
+    "navn": "HALVDAGSÅA KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "995680939",
+    "navn": "HAMMERFEST ENERGI KRAFTOMSETNING AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "986950281",
+    "navn": "HAMMERFEST ENERGI PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "999177638",
+    "navn": "HAMNEFJELL VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985808546",
+    "navn": "HARAM KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "983502601",
+    "navn": "HARDANGER ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "923789324",
+    "navn": "HARINGNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "944716904",
+    "navn": "HATTFJELLDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "991236104",
+    "navn": "HATTFJELLDAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "915635903",
+    "navn": "HAUGALAND KRAFT ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "929542797",
+    "navn": "HAUGSVÆR KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "924004150",
+    "navn": "HAVNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "979391188",
+    "navn": "HEIDELVA KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "930338028",
+    "navn": "HEILHORNKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "920920004",
+    "navn": "HEIM KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "989469282",
+    "navn": "HEINA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917424748",
+    "navn": "HELGELAND KRAFT STRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "917424896",
+    "navn": "HELGELAND KRAFT VANNKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "912756734",
+    "navn": "HELLEFOSS KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921424396",
+    "navn": "HELLIFOSSEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "846316442",
+    "navn": "HEMNES KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "925729507",
+    "navn": "HEMSEDAL ENERGI MARKED AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "964952701",
+    "navn": "HEMSEDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "991357823",
+    "navn": "HERAND KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "998509289",
+    "navn": "HERØYA NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "935189365",
+    "navn": "HESTENES KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "947293265",
+    "navn": "HIAS IKS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "985386706",
+    "navn": "HISVATN KRAFTLAG AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985129177",
+    "navn": "HITRA VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "864979092",
+    "navn": "HJELMELAND KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "944889116",
+    "navn": "HOL KOMMUNE",
+    "merknad": "Kommune: kraftomsetning, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "891287232",
+    "navn": "HOLMEM KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "989342053",
+    "navn": "HOLMEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "995332744",
+    "navn": "HOLSEN KRAFT NORDDØLA AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "813266652",
+    "navn": "HOPLAND KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "928603008",
+    "navn": "HORPEDAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "889553782",
+    "navn": "HOVUDUK KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "921891628",
+    "navn": "HUNDHAMMERFJELLET AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "979914733",
+    "navn": "HURUM KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "934221095",
+    "navn": "HUSLEIESTRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "916612699",
+    "navn": "HUSSTØL KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "924791438",
+    "navn": "HUSVOLLÅE KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917537534",
+    "navn": "HYDRO ALUMINIUM AS",
+    "merknad": "Nettselskap: kraftproduksjon, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "930187240",
+    "navn": "HYDRO ENERGI AS",
+    "merknad": "Nettselskap: kraftomsetning, kraftproduksjon, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "923263985",
+    "navn": "HYDRO RENEWABLES HOLDING AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "930013013",
+    "navn": "HYDROPOWER AS",
+    "merknad": "Produksjon med begrenset omfang: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "987934441",
+    "navn": "HYNNA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923488960",
+    "navn": "HØLAND OG SETSKOG ELVERK AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "944439838",
+    "navn": "HØYANGER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "979355548",
+    "navn": "HØYDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923096035",
+    "navn": "HÅN 22 KV AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "980903389",
+    "navn": "HÅNDVERKSVEIEN 10-12 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "935683165",
+    "navn": "IMC TRADING B.V. NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "927263734",
+    "navn": "IN COMMODITIES NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "938485488",
+    "navn": "IN COMMODITIES STACK A/S NUF",
+    "merknad": "Kraftleverandør"
+   },
+   {
+    "orgnr": "997391853",
+    "navn": "INDERØY KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "919415096",
+    "navn": "INDRE HORDALAND KRAFTNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "920123899",
+    "navn": "INDRE ØSTFOLD KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "934505557",
+    "navn": "INEOS TYSSEDAL AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning"
+   },
+   {
+    "orgnr": "924934891",
+    "navn": "INFRANORD PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "832319732",
+    "navn": "INFRANORD SA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "936662684",
+    "navn": "INGRID CAPACITY AB NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning, aggregator"
+   },
+   {
+    "orgnr": "933641686",
+    "navn": "INNLANDET FORNYBAR KILE AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "933641635",
+    "navn": "INNLANDET FORNYBAR MÅNA AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "988300306",
+    "navn": "INNVIK KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "941298036",
+    "navn": "INTERFRUKT SA",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "937354509",
+    "navn": "INTERGRID OY NUF",
+    "merknad": "Utenlandsk foretak: kraftomsetning"
+   },
+   {
+    "orgnr": "934751256",
+    "navn": "ISE KVARV KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "914385172",
+    "navn": "ISE PRODUKSJON RØYRVATN AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "979139268",
+    "navn": "ISHAVSKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning, aggregator"
+   },
+   {
+    "orgnr": "923253920",
+    "navn": "ISTAD KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "998817374",
+    "navn": "JORDA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985704562",
+    "navn": "JORDALEN KRAFTLAG AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "925604569",
+    "navn": "JOTUN KRAFTPRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "881475162",
+    "navn": "JOTUNKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "936107923",
+    "navn": "JOULX NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "929170288",
+    "navn": "JULFOSS KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "982943485",
+    "navn": "JÆREN ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "824914982",
+    "navn": "JÆREN EVERK AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "928938611",
+    "navn": "JÆRKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "994276484",
+    "navn": "JØLÅNA KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "962130453",
+    "navn": "JØRPELAND KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "995764555",
+    "navn": "KAIA SOLUTIONS AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "911931931",
+    "navn": "KALDÅNA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925797553",
+    "navn": "KANDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "977285712",
+    "navn": "KE NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "895691232",
+    "navn": "KILDEN KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "976820592",
+    "navn": "KINECT ENERGY SPOT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "997092864",
+    "navn": "KJELDALSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "915148360",
+    "navn": "KJERRINGNES KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "929056019",
+    "navn": "KJERÅA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "990564884",
+    "navn": "KJØLLEFJORD VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "913453174",
+    "navn": "KLARKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "811605352",
+    "navn": "KLAUVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "923436596",
+    "navn": "KLIVE AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "931693980",
+    "navn": "KOGEN AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "863956692",
+    "navn": "KONGSBERG ENERGISELSKAP AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "943387354",
+    "navn": "KONGSBERG TEKNOLOGIPARK AS",
+    "merknad": "Nettselskap uten inntektsramme: kraftomsetning, distribusjonsnett"
+   },
+   {
+    "orgnr": "944117784",
+    "navn": "KONGSVINGER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "971330937",
+    "navn": "KONSESJONSKRAFT IKS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "983145566",
+    "navn": "KONSESJONSKRAFTSTYRET I TELEMARK KOMMUNALT OPPGÅVEFELLESSKAP",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "975966798",
+    "navn": "KONTRARI EIENDOM AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "980341232",
+    "navn": "KRAFTIA TJENESTER AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "975991512",
+    "navn": "KRAFTRIKET AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "947576283",
+    "navn": "KRAFTVERKENE I ORKLA DA",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "923591893",
+    "navn": "KROKA2 KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "921045468",
+    "navn": "KROSSDALSELVI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924662158",
+    "navn": "KRØDSHERAD KRAFTPRODUKSJON KF",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "988228982",
+    "navn": "KUPE KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922953244",
+    "navn": "KUPEKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923816089",
+    "navn": "KUVELDA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "994701088",
+    "navn": "KVALHEIM KRAFT DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "944233199",
+    "navn": "KVAM HERAD",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "979599684",
+    "navn": "KVAM KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "882370542",
+    "navn": "KVANNVATN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "989551868",
+    "navn": "KVELDROVEIEN 19 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "911959178",
+    "navn": "KVEMMA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "979490364",
+    "navn": "KVENNHUSÅI KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "996632326",
+    "navn": "KVERNFOSSEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "929537157",
+    "navn": "KVERNINGA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "955664361",
+    "navn": "KVIKNE-RENNEBU KRAFTLAG AS",
+    "merknad": "Kraftleverandør: kraftproduksjon"
+   },
+   {
+    "orgnr": "988498297",
+    "navn": "KVIKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "966309202",
+    "navn": "KVINNHERAD ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964967636",
+    "navn": "KVINNHERAD KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "995703963",
+    "navn": "KVITNO KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "997434072",
+    "navn": "KVITVELLA ELECTRISITETSVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "987200715",
+    "navn": "KVIVEN KRAFT AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "940331102",
+    "navn": "KVÆNANGEN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "992895292",
+    "navn": "KVÆRNERTOMTA AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "926185896",
+    "navn": "KVÆVEBEKKEN 2 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "991336699",
+    "navn": "KYLLAND KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "923152601",
+    "navn": "KYSTNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "915341500",
+    "navn": "LANGEDAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "896921762",
+    "navn": "LANGFJORDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "936088902",
+    "navn": "LASTAD KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922414440",
+    "navn": "LAUVSTAD KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "940400392",
+    "navn": "LEBESBY KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "979422679",
+    "navn": "LEDE AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "923662618",
+    "navn": "LEIKANGER KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964949204",
+    "navn": "LESJA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "991936505",
+    "navn": "LHI SOLARWIND HYDRO GRØNLIELVA 2641 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "891936532",
+    "navn": "LHI SOLARWIND HYDRO KULU 2642 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "991936475",
+    "navn": "LHI SOLARWIND HYDRO RYDDØLA 2643 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "991936521",
+    "navn": "LHI SOLARWIND HYDRO VIKAÅNE 2644 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "991936440",
+    "navn": "LHI SOLARWIND HYDRO VOLDSETELVA 2645 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "972417963",
+    "navn": "LIERNE KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "988573345",
+    "navn": "LIFJELLKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917424799",
+    "navn": "LINEA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "912631532",
+    "navn": "LINJA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "981410505",
+    "navn": "LISTA VINDKRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "912040909",
+    "navn": "LITJ-HENA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "992530448",
+    "navn": "LITLEBØ KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "994724819",
+    "navn": "LJOTÅ KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "980038408",
+    "navn": "LNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "987081414",
+    "navn": "LOFOTKRAFT PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "914980755",
+    "navn": "LOGIN VAGLE AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "992724641",
+    "navn": "LOGIN VINTERBRO AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "959377677",
+    "navn": "LOM KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "931563106",
+    "navn": "LONA KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "982897327",
+    "navn": "LUCERNA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "980165140",
+    "navn": "LUNDS ENERGI NORGE AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924528001",
+    "navn": "LUSTER ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "988913480",
+    "navn": "LUSTER SMÅKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "993501972",
+    "navn": "LUTELANDET ENERGIPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "980335224",
+    "navn": "LYSE ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "974702673",
+    "navn": "LYSE MARKED AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "982929733",
+    "navn": "LYSE NEO AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "980335216",
+    "navn": "LYSE PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "929415957",
+    "navn": "LYSE STRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "923833706",
+    "navn": "LYSNA AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "977106184",
+    "navn": "LYSVATN AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "982699614",
+    "navn": "LØVENSKIOLD FOSSUM KRAFT",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "994200682",
+    "navn": "LØVENSKIOLD-FOSSUM KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "992313897",
+    "navn": "MADLAND KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "979400152",
+    "navn": "MALMO ELEKTRISITETSVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "929438388",
+    "navn": "MARINE TRADING AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "915592163",
+    "navn": "MARKER VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923590722",
+    "navn": "MARKÅNI KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "945627913",
+    "navn": "MASFJORDEN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "925668389",
+    "navn": "MELLOM AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "919173122",
+    "navn": "MELØY ENERGI AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "913293940",
+    "navn": "MERAKER KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "835231712",
+    "navn": "MERÅKER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "927756315",
+    "navn": "MFT ENERGY NORWAY BRANCH 1 NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "921894066",
+    "navn": "MIDGARD VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "977205719",
+    "navn": "MIDT ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "988440124",
+    "navn": "MIDTFJELLET VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917385734",
+    "navn": "MIDTGÅRDVEIEN 12 AS",
+    "merknad": "Kraftleverandør"
+   },
+   {
+    "orgnr": "917856222",
+    "navn": "MIDTNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "998475368",
+    "navn": "MIDTUNKRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "991819304",
+    "navn": "MIND ENERGY A/S NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "994328417",
+    "navn": "MIND ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "819150842",
+    "navn": "MIP MILJØKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "934112164",
+    "navn": "MISFJORD KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "995955954",
+    "navn": "MJØLSVIK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "833584812",
+    "navn": "MK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "964969302",
+    "navn": "MODALEN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "971030674",
+    "navn": "MODUM KRAFTPRODUKSJON KF",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "921221967",
+    "navn": "MOLDE KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "923366563",
+    "navn": "MORDØLA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "912831922",
+    "navn": "MORK KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "950246901",
+    "navn": "MOSSEFOSSEN ANS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "933584801",
+    "navn": "MOSTRAUM NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "927605538",
+    "navn": "MOTKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "932697300",
+    "navn": "MT EIENDOM II AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, distribusjonsnett"
+   },
+   {
+    "orgnr": "996346854",
+    "navn": "MUOIDEJOHKA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "998072867",
+    "navn": "MYGLAND KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "950311916",
+    "navn": "MYKLEBY MASKIN AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "992160047",
+    "navn": "MÅGE NATURKRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "972418005",
+    "navn": "MÅLSELV KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "864982212",
+    "navn": "NAMSSKOGAN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "998416930",
+    "navn": "NAPE KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "960684737",
+    "navn": "NEAS ENERGI TELEKOM AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "918325603",
+    "navn": "NEDRE OTTA DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "892110972",
+    "navn": "NEDRE ROMERIKE VANN- OG AVLØPSSELSKAP IKS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "932072416",
+    "navn": "NEOWATT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "964951640",
+    "navn": "NESBYEN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "991704817",
+    "navn": "NESET KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "914720222",
+    "navn": "NESSAKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924330678",
+    "navn": "NETERA AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "921688679",
+    "navn": "NETTSELSKAPET AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "936918956",
+    "navn": "NEXT GEN ENERGY NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "930566098",
+    "navn": "NGB AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "926198246",
+    "navn": "NIDHOG NORGE",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "933403777",
+    "navn": "NITOR ENERGY A/S NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "921870876",
+    "navn": "NL BRØNNBÅT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "964963371",
+    "navn": "NOME KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "918710558",
+    "navn": "NOOVA ENERGI SYSTEM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "921680554",
+    "navn": "NORANETT ANDØY AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "985411131",
+    "navn": "NORANETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett, transmisjonsnett"
+   },
+   {
+    "orgnr": "917983550",
+    "navn": "NORANETT HADSEL AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "936587240",
+    "navn": "NORD ENERGY OY NUF",
+    "merknad": "Utenlandsk foretak: kraftomsetning"
+   },
+   {
+    "orgnr": "961381908",
+    "navn": "NORD-AURDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "992143282",
+    "navn": "NORDBØÅNA KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "974543273",
+    "navn": "NORD-FRON KOMMUNE SENTRALADMINISTRASJON",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "818589042",
+    "navn": "NORDIC BOOSTER AS",
+    "merknad": "Spesialvilkår: aggregator"
+   },
+   {
+    "orgnr": "931157507",
+    "navn": "NORDIC ENERGY HOUSE APS",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "983633080",
+    "navn": "NORDIC PAPER AS",
+    "merknad": "Nettselskap uten inntektsramme: distribusjonsnett"
+   },
+   {
+    "orgnr": "914341183",
+    "navn": "NORDIC POWER AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "993843865",
+    "navn": "NORDIC POWER TORSNES AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "916544863",
+    "navn": "NORDIC WIND POWER DA",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "916116993",
+    "navn": "NORDKRAFT ENERGIDRIFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "927661055",
+    "navn": "NORDKRAFT INDUSTRINETT AS",
+    "merknad": "Nettselskap uten inntektsramme: regionalnett"
+   },
+   {
+    "orgnr": "928657213",
+    "navn": "NORDKRAFT MAGASIN AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "991193332",
+    "navn": "NORDLAKS SMOLT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "984660049",
+    "navn": "NORDLANDSKRAFT AS",
+    "merknad": "Kraftleverandør: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "995204517",
+    "navn": "NORDLINK NORGE AS",
+    "merknad": "Spesialvilkår: transmisjonsnett"
+   },
+   {
+    "orgnr": "861381722",
+    "navn": "NORDRE LAND KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "995114666",
+    "navn": "NORD-SALTEN KRAFT AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "980824586",
+    "navn": "NORDVEST NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "988225657",
+    "navn": "NORDVIK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922695237",
+    "navn": "NORDÅNA OG DALAÅNA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964950946",
+    "navn": "NORE OG UVDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "824701482",
+    "navn": "NOREFJELL NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "916286074",
+    "navn": "NORGESGRUPPEN FORNYBAR AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "934110706",
+    "navn": "NORICO NORGE AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "933514366",
+    "navn": "NORLYS ENERGY TRADING A/S NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "998890314",
+    "navn": "NORSJØKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "938418136",
+    "navn": "NORSK ENERGI FORMIDLING AS",
+    "merknad": "Kraftleverandør"
+   },
+   {
+    "orgnr": "914778271",
+    "navn": "Norsk Hydro ASA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "935790506",
+    "navn": "NORSK KRAFTALLIANSE AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "915575234",
+    "navn": "NORSK MILJØKRAFT RAUDFJELL AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "996732703",
+    "navn": "NORSKE SKOG SAUGBRUGS AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, distribusjonsnett"
+   },
+   {
+    "orgnr": "996732673",
+    "navn": "NORSKE SKOG SKOGN AS",
+    "merknad": "Nettselskap uten inntektsramme: kraftomsetning, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "922302529",
+    "navn": "NORWEGIAN POWER AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "999263798",
+    "navn": "NOTODDEN ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "938583986",
+    "navn": "NOTODDEN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "997334205",
+    "navn": "NOTTVEIT ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "835808092",
+    "navn": "NTC SERVICES AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "988340715",
+    "navn": "NTE ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "991854126",
+    "navn": "NTE MARKED AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "924787570",
+    "navn": "NTE SOLKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "935298989",
+    "navn": "NUNELVA AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "893040412",
+    "navn": "NYDALSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917117764",
+    "navn": "NYGÅRDSFJELLET VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "915585825",
+    "navn": "NØRLANDSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924824905",
+    "navn": "ODAL VINDKRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "919372362",
+    "navn": "OKKEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "964983003",
+    "navn": "OPPDAL KOMMUNE",
+    "merknad": "Kommune: kraftomsetning, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "944237631",
+    "navn": "OPPLANDSKRAFT DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917019258",
+    "navn": "ORKLAND ENERGI PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921233418",
+    "navn": "ORKLAND KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "962942172",
+    "navn": "OSLO LYSVERKER AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "955007514",
+    "navn": "OTRA KRAFT DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "939896600",
+    "navn": "OVERHALLA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "828688812",
+    "navn": "PARETO SOLAR FUND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "982795745",
+    "navn": "PASVIK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "980317471",
+    "navn": "POLAR KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "915231640",
+    "navn": "PORSA KRAFTLAG AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "959411735",
+    "navn": "PORSANGER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "939991034",
+    "navn": "PORSGRUNN KOMMUNE",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "925279641",
+    "navn": "POWERMART APS",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "929229711",
+    "navn": "PSF 1 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "971030690",
+    "navn": "RAMFOSS KRAFTLAG KOMMUNALT OPPGAVEFELLESSKAP",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "916657676",
+    "navn": "RAMSLIÅNA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "872418032",
+    "navn": "RANA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "988669598",
+    "navn": "RAUDFJELL VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925017515",
+    "navn": "RAULAND KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "971066547",
+    "navn": "RAUMA ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "970974253",
+    "navn": "RAUMA ENERGI PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "864980902",
+    "navn": "RAUMA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "936569404",
+    "navn": "REBEL ELHANDEL AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "992042834",
+    "navn": "REGNBUEN LOGISTIKKBYGG AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "989525298",
+    "navn": "REINLI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "898328082",
+    "navn": "REINSTAUL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "919884428",
+    "navn": "REN RØROS STRØM AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "989074687",
+    "navn": "RENANTIS NORWAY AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "940028515",
+    "navn": "RENDALEN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "940083672",
+    "navn": "RENNEBU KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "925239739",
+    "navn": "RESERVOIR FARADAY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "922177953",
+    "navn": "RESERVOIR NEWTON AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "925020443",
+    "navn": "RESERVOIR STURGEON AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "991590463",
+    "navn": "RETURKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "940138051",
+    "navn": "RINDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "890064892",
+    "navn": "RINGDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "987293586",
+    "navn": "RINGERIKSKRAFT PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "987398639",
+    "navn": "RISDAL ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "915420400",
+    "navn": "RISSA KRAFTLAG SA",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "935073790",
+    "navn": "RK ENERGI OG FIBER AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "925017809",
+    "navn": "RK NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "935073758",
+    "navn": "RK PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925067911",
+    "navn": "R-NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "925736619",
+    "navn": "ROAN VIND DA",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "994687786",
+    "navn": "RODAL KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "971045698",
+    "navn": "ROGALAND FYLKESKOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "964963282",
+    "navn": "ROLLAG KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "926377841",
+    "navn": "ROMSDALSNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "937756763",
+    "navn": "RSTRØM AS",
+    "merknad": "Kraftleverandør"
+   },
+   {
+    "orgnr": "918085394",
+    "navn": "RUSDALSÅNI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "991934995",
+    "navn": "RWE SUPPLY & TRADING GMBH",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "945717173",
+    "navn": "RØDØY KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "915558119",
+    "navn": "RØDØY-LURØY KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "814484602",
+    "navn": "RØYRMYRA VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "926418351",
+    "navn": "SAGA ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "982275431",
+    "navn": "SAGE KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "915311555",
+    "navn": "SAGELVA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "980411060",
+    "navn": "SAKSENVIK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922643172",
+    "navn": "SALHUSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "972417734",
+    "navn": "SALTDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "964968985",
+    "navn": "SAMNANGER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "985569851",
+    "navn": "SANDAL & FOSSHEIM KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964965137",
+    "navn": "SANDNES KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "979488424",
+    "navn": "SANDØY VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "913436407",
+    "navn": "SAREN ENERGY BIO-EL AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "943646465",
+    "navn": "SARP KRAFTSTASJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "938801363",
+    "navn": "SARPSBORG KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "916694385",
+    "navn": "SARPSFOSS LIMITED NUF",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964979367",
+    "navn": "SAUDA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "931666703",
+    "navn": "SCALAR ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "934317661",
+    "navn": "SECOND FOUNDATION TRADING AG NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "934195531",
+    "navn": "SEFE MARKETING & TRADING LIMITED NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "925613029",
+    "navn": "SEGADAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "939617671",
+    "navn": "SEL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "980498646",
+    "navn": "SELBU ENERGIVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "971197609",
+    "navn": "SELBU KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "925531189",
+    "navn": "SELJA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "995897695",
+    "navn": "SELSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921369417",
+    "navn": "SENJA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "995773570",
+    "navn": "SETREDALEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "926186787",
+    "navn": "SEV AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "989883488",
+    "navn": "SEVRE KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "984882106",
+    "navn": "SFE AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, regionalnett"
+   },
+   {
+    "orgnr": "971030631",
+    "navn": "SIGDAL ENERGI",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "917886202",
+    "navn": "SIGDESTAD KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "935298997",
+    "navn": "SIMSFOSSEN AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "954090493",
+    "navn": "SIRA KVINA KRAFTSELSKAP",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "920828108",
+    "navn": "SIRDAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "986530673",
+    "navn": "SISO ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "840044262",
+    "navn": "SKAFSÅ KRAFTVERK ANS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "929369491",
+    "navn": "SKAGERAK ENERGITJENESTER AS",
+    "merknad": "Kraftleverandør: kraftomsetning, aggregator"
+   },
+   {
+    "orgnr": "979563531",
+    "navn": "SKAGERAK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "916493800",
+    "navn": "SKANDIAENERGI OMSETNING AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "911605260",
+    "navn": "SKEIDSFLÅTEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985316406",
+    "navn": "SKIEN KRAFTPRODUKSJON AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "991492305",
+    "navn": "SKINANSFJELLET VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "993772194",
+    "navn": "SKIPELVA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "941962726",
+    "navn": "SKIPTVET KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "922414424",
+    "navn": "SKJEGGFOSS KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923366571",
+    "navn": "SKJERDALSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "992621362",
+    "navn": "SKJERVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "915956858",
+    "navn": "SKJÆRDALEN EIENDOM AS",
+    "merknad": "Omsetter med begrenset produksjon og begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "961381096",
+    "navn": "SKJÅK KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "825700382",
+    "navn": "SKJÅK VASSKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "985964327",
+    "navn": "SKJÅSTAD KRAFTVERK AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "942110197",
+    "navn": "SKOLLENBORG KRAFTVERK DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "982818842",
+    "navn": "SKOLTEN KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "999577431",
+    "navn": "SKORGA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985592144",
+    "navn": "SKS HANDEL AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "915637353",
+    "navn": "SKS PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "929915690",
+    "navn": "SKYFRI ENERGY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "923591028",
+    "navn": "SKÅRÅNA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "914442451",
+    "navn": "SLEVEÅNE KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "995287889",
+    "navn": "SMART ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "885232272",
+    "navn": "SMELTEVERKET EIENDOM AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet"
+   },
+   {
+    "orgnr": "915372805",
+    "navn": "SMISTO KRAFT AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "986113681",
+    "navn": "SMØLA VIND 2 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "986671846",
+    "navn": "SMÅDØLA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "984616155",
+    "navn": "SMÅKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921075758",
+    "navn": "SMÅKRAFT GREEN BOND 1 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "825750932",
+    "navn": "SMÅKRAFT GREEN BOND 2 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "928613313",
+    "navn": "SMÅKRAFT USPP 1 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "931733850",
+    "navn": "SMÅKRAFT VEKST 2025 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "931733907",
+    "navn": "SMÅKRAFT VEKST 2026 AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "996170098",
+    "navn": "SNEFJELLÅKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923819177",
+    "navn": "S-NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "983474594",
+    "navn": "SODVIN AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "922121893",
+    "navn": "SOGNDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "916069634",
+    "navn": "SOGNEKRAFT PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "964965692",
+    "navn": "SOKNDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "932426498",
+    "navn": "SOLDEKKE AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "990898847",
+    "navn": "SOLVIND PROSJEKT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "997408535",
+    "navn": "SOLVIND ÅSEN AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "989236482",
+    "navn": "SOLØR BIOENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "934180070",
+    "navn": "SORS MARKETS NORWAY AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "931722603",
+    "navn": "SPINNERIFOSSEN KRAFTKOMPANI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "925971855",
+    "navn": "SPRINGBOARD ENERGY SYSTEMS AS",
+    "merknad": "Spesialvilkår: aggregator"
+   },
+   {
+    "orgnr": "936441742",
+    "navn": "SSW ENERGY TRADING GMBH NUF",
+    "merknad": "Utenlandsk foretak: kraftomsetning"
+   },
+   {
+    "orgnr": "924940379",
+    "navn": "STANNUM AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "995445174",
+    "navn": "STARDALEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "987059699",
+    "navn": "STATKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning"
+   },
+   {
+    "orgnr": "987059729",
+    "navn": "STATKRAFT ENERGI AS",
+    "merknad": "Nettselskap: kraftomsetning, kraftproduksjon, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "962986633",
+    "navn": "STATNETT SF",
+    "merknad": "Spesialvilkår: transmisjonsnett"
+   },
+   {
+    "orgnr": "918330178",
+    "navn": "STEINDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "916368313",
+    "navn": "STEINSVIK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921894295",
+    "navn": "STOKKFJELLET AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "931323636",
+    "navn": "STORBEKKEN SMÅKRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "983103030",
+    "navn": "STOREDALEN KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "964948887",
+    "navn": "STOR-ELVDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "964994129",
+    "navn": "STORFJORD KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "985229244",
+    "navn": "STORFORSHEI NATURKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "918614826",
+    "navn": "STORØY VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "914385261",
+    "navn": "STRAM AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "995358670",
+    "navn": "STRANDOS KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925354813",
+    "navn": "STRAUMEN NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "922694435",
+    "navn": "STRAUMNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "911605333",
+    "navn": "STRUPEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923834001",
+    "navn": "STRØYMA AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "930182516",
+    "navn": "STYRKESNESELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "984016336",
+    "navn": "STØLSKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "927943883",
+    "navn": "STÅRHEIM KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "964979189",
+    "navn": "SULDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "935650283",
+    "navn": "SUNDAL KRAFT AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "971034793",
+    "navn": "SUNDSBARM KRAFTVERK DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "925335703",
+    "navn": "SUNNDAL ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "964981604",
+    "navn": "SUNNDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "921244207",
+    "navn": "SUNNFJORD KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "916435711",
+    "navn": "SUNNHORDLAND KRAFTLAG AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "916579020",
+    "navn": "SUNNMØRE ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964981892",
+    "navn": "SURNADAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "921025610",
+    "navn": "SVABO INDUSTRINETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "922592543",
+    "navn": "SVANDALEN KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "916447264",
+    "navn": "SVANEDAL AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "915148301",
+    "navn": "SVARDØLA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "986530649",
+    "navn": "SVELGEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "984181485",
+    "navn": "SVORKA AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "919763159",
+    "navn": "SVORKA ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924428007",
+    "navn": "SVORKA SMÅKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "924619260",
+    "navn": "SYGNIR AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "979918224",
+    "navn": "SYKKYLVEN ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "932420570",
+    "navn": "SYMPOWER NORWAY AS",
+    "merknad": "Spesialvilkår: aggregator"
+   },
+   {
+    "orgnr": "995673479",
+    "navn": "SYVERSÆTRE FOSS KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "997748093",
+    "navn": "SÆDALEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "961381630",
+    "navn": "SØNDRE LAND KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "997712099",
+    "navn": "SØR AURDAL ENERGI AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "942474024",
+    "navn": "SØRFJORD KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "917201951",
+    "navn": "SØRFJORD VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "941827195",
+    "navn": "SØR-FRON KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "921886241",
+    "navn": "SØRMARKFJELLET AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "942110286",
+    "navn": "SØR-VARANGER KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "918196986",
+    "navn": "SØRÅNI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "977461898",
+    "navn": "TAFJORD KRAFTPRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "977461804",
+    "navn": "TAFJORD KRAFTVARME AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "963022158",
+    "navn": "TELEMARK ENERGI PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "925315044",
+    "navn": "TELEMARK KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "817156622",
+    "navn": "TELLENES VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "918999361",
+    "navn": "TENDRANETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "988807648",
+    "navn": "TENSIO TN AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "978631029",
+    "navn": "TENSIO TS AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "926308661",
+    "navn": "TERRÅK KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "917245975",
+    "navn": "TIBBER NORGE AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "859223672",
+    "navn": "TIME KOMMUNE",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "925575119",
+    "navn": "TINDÅGA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "916763476",
+    "navn": "TINFOS AS",
+    "merknad": "Nettselskap: kraftomsetning, kraftproduksjon, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "932012839",
+    "navn": "TINFOS STRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "982173329",
+    "navn": "TINN ENERGI OG FIBER AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "864963552",
+    "navn": "TINN KOMMUNE",
+    "merknad": "Kommune: kraftomsetning, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "990930716",
+    "navn": "TINNKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "916769318",
+    "navn": "TITANIA AS",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "925803375",
+    "navn": "TNETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "918335838",
+    "navn": "TODØLA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "919544651",
+    "navn": "TOKAGJELET AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "940192404",
+    "navn": "TOLGA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "994419439",
+    "navn": "TONSTAD VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "988613169",
+    "navn": "TOVEIEN 28 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "825108882",
+    "navn": "TOVEIEN 41 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "918538046",
+    "navn": "TOVEIEN 51 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "911678608",
+    "navn": "TROLL HOUSING AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "920387896",
+    "navn": "TROLLEKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "920804047",
+    "navn": "TROLLVIKELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "979152116",
+    "navn": "TROMS KRAFT PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "979575289",
+    "navn": "TROMSØ VIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "918354239",
+    "navn": "TRONDHEIMSVEIEN 183 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "929500644",
+    "navn": "TRONGSTADLIA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "864948502",
+    "navn": "TRYSIL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "880396072",
+    "navn": "TRØNDELAGKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "878631072",
+    "navn": "TRØNDERENERGI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "914121868",
+    "navn": "TUFTEELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "876795442",
+    "navn": "TUSSA ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "911605406",
+    "navn": "TVERRDALSELVI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "931009729",
+    "navn": "TWIG ENERGY NUF",
+    "merknad": "Utenlandsk foretak: kraftomsetning"
+   },
+   {
+    "orgnr": "927050188",
+    "navn": "TYDAL DATA CENTER AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "864983472",
+    "navn": "TYDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "940837685",
+    "navn": "TYNSET KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "986736565",
+    "navn": "TYSVÆR VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "988306665",
+    "navn": "UGEDAL ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "992840978",
+    "navn": "ULEFOSS KRAFTVERK DA",
+    "merknad": "Omsetter med begrenset nettvirksomhet: kraftomsetning, kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "920500633",
+    "navn": "ULLENSVANG KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "998590140",
+    "navn": "ULLESTAD KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "971159928",
+    "navn": "ULVIK HERAD",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "994451723",
+    "navn": "UNIPER GLOBAL COMMODITIES SE NUF",
+    "merknad": "Utenlandsk foretak: kraftomsetning"
+   },
+   {
+    "orgnr": "965809090",
+    "navn": "USTEKVEIKJA ENERGI AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "971040246",
+    "navn": "USTEKVEIKJA KRAFTVERK DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "967670170",
+    "navn": "UVDAL KRAFTFORSYNING SA",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "813442612",
+    "navn": "VADHEIM KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "961821967",
+    "navn": "VAKSDAL KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "993016608",
+    "navn": "VAKSVIK KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922721327",
+    "navn": "VALDRES ENERGI VEKST AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "985383820",
+    "navn": "VALEN KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "893463852",
+    "navn": "VALGERMO/GISKEMO KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "824368082",
+    "navn": "VANG ENERGIVERK AS",
+    "merknad": "Nettselskap: distribusjonsnett"
+   },
+   {
+    "orgnr": "914462703",
+    "navn": "VANGJOLO KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "985519366",
+    "navn": "VARANGER KRAFTMARKED AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "998433290",
+    "navn": "VARANGER KRAFTVIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "992792353",
+    "navn": "VARDAFJELLET VINDKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "981104293",
+    "navn": "VARDAR VANNKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "991117776",
+    "navn": "VARDAR VARME AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "991918787",
+    "navn": "VASSBREKKA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "979975554",
+    "navn": "VATTENFALL AB FILIAL NORGE NUF",
+    "merknad": "Utenlandsk foretak: kraftomsetning"
+   },
+   {
+    "orgnr": "938207763",
+    "navn": "VATTENFALL NORGE AS",
+    "merknad": "Kraftleverandør"
+   },
+   {
+    "orgnr": "844824122",
+    "navn": "VEFSN KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "977359805",
+    "navn": "VEGUSDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "889234512",
+    "navn": "VENGÅKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "980405540",
+    "navn": "VENI METERING AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "923324593",
+    "navn": "VESLA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "968168134",
+    "navn": "VESTALL AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "977044863",
+    "navn": "VESTERÅLSKRAFT PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "821311632",
+    "navn": "VESTLAND FYLKESKOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "979399901",
+    "navn": "VESTMAR NETT AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "961382157",
+    "navn": "VESTRE SLIDRE KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "955996836",
+    "navn": "VEST-TELEMARK KRAFTLAG AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "987216883",
+    "navn": "VEV ROMERIKE AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "916319908",
+    "navn": "VEVIG AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "919439734",
+    "navn": "VIBB AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "927779455",
+    "navn": "VIDDAKRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "919884452",
+    "navn": "VIERMIE AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "937498764",
+    "navn": "VIK KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "978657222",
+    "navn": "VIKESÅ KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "920414389",
+    "navn": "VIMLE AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "964964610",
+    "navn": "VINJE KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "944001751",
+    "navn": "VINSTRA KRAFTSELSKAP DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921683057",
+    "navn": "VISSI AS",
+    "merknad": "Nettselskap: distribusjonsnett, regionalnett"
+   },
+   {
+    "orgnr": "916080050",
+    "navn": "VITOL S.A.",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "961113539",
+    "navn": "VIUL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "976550013",
+    "navn": "VOKKS KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "939760946",
+    "navn": "VOLDA KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "960760778",
+    "navn": "VOLLAKVERNFALLET AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "934292081",
+    "navn": "VOLTA ENERGY DESIGNATED ACTIVITY COMPANY NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "863769132",
+    "navn": "VOLUE ENERGY MARKET SERVICES AS",
+    "merknad": "Kraftleverandør: kraftomsetning, aggregator"
+   },
+   {
+    "orgnr": "918784594",
+    "navn": "VOSS ENERGI KRAFT AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "984665776",
+    "navn": "VOSS ENERGI PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "960510542",
+    "navn": "VOSS HERAD",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "914514053",
+    "navn": "VOSSEDALSELVI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "930992836",
+    "navn": "VSTRØM AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "912154882",
+    "navn": "VÆLA KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "989788892",
+    "navn": "VÅGEN KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "939607706",
+    "navn": "VÅGÅ KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "925638153",
+    "navn": "WATTN AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "896380982",
+    "navn": "WATTS UP ? AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "984015666",
+    "navn": "YARA NORGE AS",
+    "merknad": "Nettselskap uten inntektsramme: distribusjonsnett"
+   },
+   {
+    "orgnr": "913680294",
+    "navn": "YMBER PRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "984550510",
+    "navn": "YTRE KANDAL KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "997295390",
+    "navn": "YTRE OPPEDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "921886292",
+    "navn": "YTRE VIKNA 1 AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "980340775",
+    "navn": "YTTERÅA KRAFTVERK AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "970961755",
+    "navn": "ØRTEREN KRAFTVERK HOL KF",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "980343235",
+    "navn": "ØSTERDALEN KRAFTPRODUKSJON AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "879904412",
+    "navn": "ØSTFOLD ENERGI AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "920008976",
+    "navn": "ØSTRE HURDALSVEG 189 AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "996101630",
+    "navn": "ØVERDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "927640104",
+    "navn": "ØVRE KVEMMA KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "987969059",
+    "navn": "ØVRE OTTA DA",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "923366598",
+    "navn": "ØVRE STORELVI KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "922953112",
+    "navn": "ØVREBØ KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "935617898",
+    "navn": "ØYADALEN KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "998127068",
+    "navn": "ØYFJELLET WIND AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "931347071",
+    "navn": "ØYGARDSELVA KRAFT AS",
+    "merknad": "Produksjon med begrenset omfang: kraftproduksjon"
+   },
+   {
+    "orgnr": "961382068",
+    "navn": "ØYSTRE SLIDRE KOMMUNE",
+    "merknad": "Produksjon med begrenset omfang: kraftomsetning, kraftproduksjon, videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "882973972",
+    "navn": "Å ENERGI VANNKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "979947003",
+    "navn": "ÅBJØRAKRAFT KOLSVIK KRAFTVERK",
+    "merknad": "Nettselskap uten inntektsramme: kraftproduksjon, distribusjonsnett"
+   },
+   {
+    "orgnr": "983600514",
+    "navn": "ÅGJØLET KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "992389370",
+    "navn": "ÅGSKARKRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "971030577",
+    "navn": "ÅL KRAFTVERK KF",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "940152496",
+    "navn": "ÅMOT KOMMUNE",
+    "merknad": "Kommune: videresalg av konsesjonskraft"
+   },
+   {
+    "orgnr": "921657145",
+    "navn": "ÅMOTSFOSS KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "987069287",
+    "navn": "ÅNSTADBLÅHEIA VINDPARK AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
+   },
+   {
+    "orgnr": "922694443",
+    "navn": "ÅRDAL KRAFTLAG AS",
+    "merknad": "Kraftleverandør: kraftomsetning"
+   },
+   {
+    "orgnr": "926133039",
+    "navn": "ÅRDAL KRAFTVERK AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "934669959",
+    "navn": "AARHUS TRADING A/S NUF",
+    "merknad": "Utenlandsk foretak uten rapportering til Brønnøysundregisteret: kraftomsetning"
+   },
+   {
+    "orgnr": "994581708",
+    "navn": "ÅSELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftproduksjon"
+   },
+   {
+    "orgnr": "811605212",
+    "navn": "AA-TVERRELVA KRAFT AS",
+    "merknad": "Omsetningsvirksomhet: kraftomsetning, kraftproduksjon"
    }
   ]
  }

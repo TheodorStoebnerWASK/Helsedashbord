@@ -167,9 +167,10 @@ TESTER.push(
     ['fanget og prioritert', x.prioritert], ['høringen er ikke et tidlig signal', x.fase === 'forslag'],
     ['tidlig varsel: utkast til høringsnotat i eInnsyn før høringen', x.hendelser[0].type === 'Utkast til høring' && (x.hendelser[0].dato || '') <= '2026-11-19'],
     // Etter KI-vurderingen kobles mindre långivere som Horde og Hayon (referansecasen); uten KI er de bransjetreff
+    ['KI-forslag utenfor registeret finnes ikke allerede i registeret', !(x.ki?.foreslatteSelskaper || []).some((f) => /Kredittbanken/i.test(f.navn))],
     ['långivere: bransjetreff, eller Horde koblet etter KI-vurdering', x.selskaper.every((y) => y.status === 'uavklart') || x.selskaper.some((y) => /Horde/.test(y.navn) && y.status !== 'uavklart')]]);
   sak('Melk: innfraktordningen og prisutjevningen', /innfraktordningen for melk|^innfrakt-melk$/, (x) => [
-    ['tidlig fase (utredning)', x.fase === 'tidlig'], ['Tine koblet med begrunnelse', x.selskaper.some((y) => /Tine/.test(y.navn) && y.status !== 'uavklart')],
+    ['tidlig fase (utredning)', x.fase === 'tidlig'], ['statusverb for en rapport («vurderer», ikke «vil»)', !/\bvil\b/u.test(x.tittel)], ['Tine koblet med begrunnelse', x.selskaper.some((y) => /Tine/.test(y.navn) && y.status !== 'uavklart')],
     ['bare meierier koblet', x.selskaper.filter((y) => y.status !== 'uavklart').every((y) => /meieri|Tine|Kavli|Synnøve|Q-/i.test(y.navn))]]);
   sak('Legemidler: tidlig tilgang (godkjenningsfritak), ingen salgsmulighet fra bransjetreff', /tidlig tilgang til legemidler for alvorlig syke/i, (x) => [
     ['ingen salgsmulighet', !x.salg], ['legemiddelselskapene er bransjetreff', x.selskaper.length > 0 && x.selskaper.every((y) => y.status === 'uavklart')]]);
@@ -178,7 +179,11 @@ TESTER.push(
   sak('CO2 fiskeflåten: høring, anmodningsvedtak, svar og budsjettmerknader er én sak', /CO2-kompensasjonsordningen for fiskeflåten/, (x) => [
     ['samlet sak', x.id === 'co2-fiskeflaten' && x.hendelser.length >= 3], ['høring og svar fra statsråd i saksgangen', x.hendelser.some((h) => h.type === 'Høringsforslag') && saker.filter((y) => y.salg && /co[2₂]/iu.test(y.tittel)).length === 1],
     ['ikrafttredelse er ikke høringsfrist', !/ikraft/iu.test(x.frist?.tekst || '')], ['ikke høringssvar etter avsluttet høring', !/^Høringssvar/u.test(x.behov || '')]]);
-  sak('Oslo Børs er bare nevnt i omnibusproposisjonen (tjenestepensjonsdirektivet)', /tjenestepensjonsdirektivet/, (x) => [['ingen salgsmulighet', !x.salg], ['ikrafttredelse før proposisjonen brukes ikke', x.ikraft?.tekst !== '6. desember 2025']]);
+  sak('RME sektoravgift: omsetningskonsesjonærene koblet fra RMEs register', /sektoravgift for omsetningskonsesjon|^horing-3193444$/, (x) => [
+    ['ansvarlig er Energidepartementet', /Energidepartementet/.test(x.avsender)], ['høringsfrist 6. januar 2027', x.frist?.dato === '2027-01-06'],
+    ['minst én konsesjonær koblet via registeret', x.selskaper.some((y) => /omsetningskonsesjonær hos RME/.test(y.grunn))]]);
+  // Samleproposisjonen kan få overskrift fra hvilken som helst av delendringene
+  sak('Oslo Børs er bare nevnt i omnibusproposisjonen (tjenestepensjonsdirektivet)', /tjenestepensjonsdirektivet|verdipapirhandelloven § 9-39/, (x) => [['ingen salgsmulighet', !x.salg], ['ikrafttredelse før proposisjonen brukes ikke', x.ikraft?.tekst !== '6. desember 2025']]);
   sak('Sikkerhetsloven: statsrådens beskrivelse av praksis er ikke lovendring', /^Mulige endringer i sikkerhetsloven$/, (x) => [['ingen salgsmulighet', !x.salg], ['lav prioritet', x.prioritet === 'lav']]);
   sak('Petroleumsloven: søknad om samtykke er en enkeltsak', /petroleumsloven$/, (x) => [['ingen salgsmulighet', !x.salg], ['enkeltsak', /Enkeltsak/.test(x.merknad || '')]]);
   sak('Deltakerloven: utkast til svar på skriftlig spørsmål er ikke en intensjon', /deltakerloven/, (x) => [['ingen salgsmulighet', !x.salg], ['type svar fra statsråd', x.type === 'Svar fra statsråd']]);

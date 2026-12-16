@@ -43,10 +43,16 @@ async function json(url, forsok = 4) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(40000), headers: { Accept: 'application/json' } });
       if (res.status === 404) return null;
-      if ((res.status === 429 || res.status >= 500) && i < forsok) { await vent(1500 * (i + 1)); continue; }
+      if (res.status === 500) {
+        // Regnskapsregisteret svarer 500 for oppstillingsplaner API-et ikke støtter (bank, forsikring, ideell). Det er varig.
+        const t = await res.text(); const m = t.match(/oppstillingsplan som ikke er st.ttet \((\w+)\)/);
+        if (m) throw Object.assign(new Error(`ikke støttet: ${m[1]}`), { ustottet: m[1] });
+        if (i < forsok) { await vent(1500 * (i + 1)); continue; }
+      }
+      if ((res.status === 429 || res.status > 500) && i < forsok) { await vent(1500 * (i + 1)); continue; }
       if (!res.ok) throw new Error(`${res.status} ${url}`);
       return await res.json();
-    } catch (e) { if (i >= forsok) throw e; await vent(1500 * (i + 1)); }
+    } catch (e) { if (e.ustottet || i >= forsok) throw e; await vent(1500 * (i + 1)); }
   }
 }
 async function parallell(liste, n, f) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < liste.length) { const x = liste[i++]; await f(x); } })); }
@@ -66,8 +72,8 @@ const sr = await hentSektorregistre(ROT + 'data/pa/sektorregistre.json');
 for (const l of sr.logg) logg(l);
 const srPer = new Map();
 for (const r of Object.values(sr.data)) for (const x of r.enheter) {
-  srPer.set(x.orgnr, [...(srPer.get(x.orgnr) || []), { register: r.navn, under: r.under, tekst: `Registrert ${r.navn.replace(/^Nkom: /, '')} hos Nkom${x.merknad ? ` (${x.merknad})` : ''}` }]);
-  TILLEGG.add(x.orgnr);
+  srPer.set(x.orgnr, [...(srPer.get(x.orgnr) || []), { register: r.navn, under: r.under, alltidMed: r.alltidMed !== false, tekst: `${r.tekst || r.navn}${x.merknad ? ` (${x.merknad})` : ''}` }]);
+  if (r.alltidMed !== false) TILLEGG.add(x.orgnr);
 }
 // Næringskoder som ikke sier hva virksomheten driver med; der får registerets undersektor forrang
 const GENERELL_NACE = /^(62|63\.1|68|70|74|35\.3|82|64\.2)/;
@@ -90,26 +96,43 @@ const legg = (e, kilde) => {
 // Én spørring per tosifret næringskode og laveste grense i den koden; finere koder filtreres her
 const sporringer = new Map();
 for (const s of under) for (const p of s.nace) { const k = p.slice(0, 2); sporringer.set(k, Math.min(sporringer.get(k) ?? 1e9, s.minAnsatte || 0)); }
+// Brønnøysund gir høyst 10 000 treff per søk (10 sider à 1000). Har en næringskode flere, deles søket i intervaller
+// av antall ansatte til hvert intervall er under grensen, så også de minste virksomhetene over grensen kommer med.
+const MAKS_TREFF = 10000;
+async function sokIntervall(kode, fra, til, behandle) {
+  const url = (side) => `${BRREG}/enhetsregisteret/api/enheter?naeringskode=${kode}&fraAntallAnsatte=${fra}${til != null ? `&tilAntallAnsatte=${til}` : ''}&size=1000&page=${side}&sort=antallAnsatte,desc`;
+  const forste = await json(url(0));
+  const totalt = forste?.page?.totalElements || 0;
+  if (totalt > MAKS_TREFF && (til == null || til > fra)) {
+    // Del ved et punkt der det store intervallet er smalt: de små virksomhetene er flest
+    const midt = til == null ? Math.max(fra, Math.min(fra * 4, fra + 200)) : Math.floor((fra + til) / 2);
+    const a = await sokIntervall(kode, fra, midt, behandle);
+    const b = await sokIntervall(kode, midt + 1, til, behandle);
+    return { totalt: a.totalt + b.totalt, avkortet: a.avkortet + b.avkortet };
+  }
+  let d = forste;
+  for (let side = 0; ; ) {
+    const liste = d?._embedded?.enheter || [];
+    for (const e of liste) behandle(e);
+    side++;
+    if (!liste.length || side >= (d?.page?.totalPages || 0) || side >= MAKS_TREFF / 1000) break;
+    await vent(150);
+    d = await json(url(side));
+  }
+  return { totalt, avkortet: Math.max(0, totalt - MAKS_TREFF) };
+}
 for (const [kode, min0] of sporringer) {
   const min = Math.max(5, min0); // Brønnøysund tillater ikke søk på 1–4 ansatte (personvern)
-  let side = 0, totalt = 0, beholdt = 0;
-  for (;;) {
-    const d = await json(`${BRREG}/enhetsregisteret/api/enheter?naeringskode=${kode}&fraAntallAnsatte=${min}&size=1000&page=${side}&sort=antallAnsatte,desc`);
-    const liste = d?._embedded?.enheter || [];
-    totalt = d?.page?.totalElements || 0;
-    for (const e of liste) {
-      if (!e.naeringskode1?.kode?.startsWith(kode)) continue;
-      // Grensen gjelder undersektoren selskapet hører til
-      const u = treffUnder(e.naeringskode1.kode, e.institusjonellSektorkode?.kode);
-      const grense = Math.min(...u.map((id) => under.find((s) => s.id === id).minAnsatte ?? 0));
-      if (!u.length || (e.antallAnsatte ?? 0) < grense) continue;
-      legg(e, 'nace'); beholdt++;
-    }
-    side++;
-    if (!liste.length || side >= (d?.page?.totalPages || 0) || side >= 10) break;
-    await vent(150);
-  }
-  logg(`NACE ${kode} (minst ${min} ansatte): ${totalt} i registeret, ${beholdt} beholdt`);
+  let beholdt = 0;
+  const { totalt, avkortet } = await sokIntervall(kode, min, null, (e) => {
+    if (!e.naeringskode1?.kode?.startsWith(kode)) return;
+    // Grensen gjelder undersektoren selskapet hører til
+    const u = treffUnder(e.naeringskode1.kode, e.institusjonellSektorkode?.kode);
+    const grense = Math.min(...u.map((id) => under.find((s) => s.id === id).minAnsatte ?? 0));
+    if (!u.length || (e.antallAnsatte ?? 0) < grense) return;
+    legg(e, 'nace'); beholdt++;
+  });
+  logg(`NACE ${kode} (minst ${min} ansatte): ${totalt} i registeret, ${beholdt} beholdt${avkortet ? `, ADVARSEL: ${avkortet} utenfor søkegrensen` : ''}`);
   await vent(150);
 }
 // Banker og forsikring etter institusjonell sektor uansett størrelse (sparebanker med få ansatte er også relevante)
@@ -135,7 +158,7 @@ try { for (const l of (await readFile(ROT + 'data/pa/radar/dokumenter.json', 'ut
 // Sektor satt av rådgiverne legges først (næringskoden sier ikke alltid hva virksomheten driver med)
 const tilleggSektor = new Map(tilleggListe.filter((x) => x.sektor).map((x) => [String(x.orgnr), x.sektor]));
 for (const o of tillegg) andre.set(o, [...(andre.get(o) || []), 'Lagt til i markedsregisteret']);
-for (const [o, l] of srPer) andre.set(o, [...new Set([...(andre.get(o) || []), ...l.map((x) => x.register)])]);
+for (const [o, l] of srPer) { const m = l.filter((x) => x.alltidMed); if (m.length) andre.set(o, [...new Set([...(andre.get(o) || []), ...m.map((x) => x.register)])]); }
 // Virksomheter som allerede er i registeret, hentes enkeltvis når søket per næringskode ikke fant dem (søket gir
 // høyst 10 000 treff per kode, og rekkefølgen ved like mange ansatte varierer). De beholdes hvis de fortsatt er aktive
 // og oppfyller størrelsesgrensen.
@@ -194,7 +217,7 @@ for (const f of ['data/marked.json', 'data/maritim/marked.json', 'data/kritisk/m
   for (const x of d.selskaper || []) if (x.orgnr && x.logo && existsSync(`${ROT}public${x.logo}`)) andreLogoer.set(String(x.orgnr), x.logo);
 }
 const finnLogo = (o) => ['svg', 'png', 'ico', 'webp', 'jpg'].map((x) => `/logo/${o}.${x}`).find((f) => existsSync(`${ROT}public${f}`)) || andreLogoer.get(o);
-let hentet = 0, feil = 0, lisensHentet = 0;
+let hentet = 0, feil = 0, ustottet = 0, lisensHentet = 0;
 const ut = [];
 await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
   // Reserve: virksomheter fra de andre dashbordene uten treff på næringskoden (se «reserve» i radar-sektorer.json)
@@ -206,7 +229,7 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
     u = !ts && (!u.length || GENERELL_NACE.test(e.naeringskode1?.kode || '')) ? [r.under, ...u] : [...u, r.under];
   }
   const før = cache.get(o);
-  let regnskap = før?.regnskap, konsernRegnskap = før?.konsernRegnskap, regnskapHentet = før?.regnskapHentet;
+  let regnskap = før?.regnskap, konsernRegnskap = før?.konsernRegnskap, regnskapHentet = før?.regnskapHentet, regnskapUstottet = før?.regnskapUstottet;
   if (!regnskapHentet || regnskapHentet < grense) {
     try {
       const r = await json(`${BRREG}/regnskapsregisteret/regnskap/${o}`);
@@ -215,8 +238,10 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
       regnskap = slå(før?.regnskap, alle.filter((y) => y.type === 'selskap'));
       konsernRegnskap = slå(før?.konsernRegnskap, alle.filter((y) => y.type === 'konsern'));
       if (!konsernRegnskap.length) konsernRegnskap = undefined;
-      regnskapHentet = new Date().toISOString(); hentet++;
-    } catch { feil++; }
+      regnskapHentet = new Date().toISOString(); hentet++; regnskapUstottet = undefined;
+    } catch (e) {
+      if (e.ustottet) { regnskapUstottet = e.ustottet; regnskapHentet = new Date().toISOString(); ustottet++; } else feil++;
+    }
   }
   // Konsesjoner og registreringer hos Finanstilsynet (finansforetak og tilleggene). Grunnlag for eksponeringsprofilen.
   let lisenser = før?.lisenser, lisenserHentet = før?.lisenserHentet;
@@ -241,7 +266,7 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
     hjemmeside: e.hjemmeside, stiftet: e.stiftelsesdato, konsern: e.erIKonsern || undefined,
     formaal: (e.vedtektsfestetFormaal || e.aktivitet || []).join(' ').replace(/\s+/g, ' ').trim().slice(0, 400) || undefined,
     under: u, hoved, registre: [...new Set([...(andre.get(o) || []), ...(kilder.has('radar') ? ['Nevnt i myndighetsdokumenter'] : [])])],
-    regnskap, konsernRegnskap, regnskapHentet, lisenser, lisenserHentet,
+    regnskap, konsernRegnskap, regnskapHentet, regnskapUstottet, lisenser, lisenserHentet,
     sektorregistre: srPer.get(o)?.map((x) => x.tekst),
     omsetningNok: siste?.omsetning != null ? Math.round(siste.omsetning * (KURS[siste.valuta] || 1)) : null,
     logo: finnLogo(o), logoForsok: før?.logoForsok, logoV: før?.logoV, logoDomene: før?.logoDomene,
@@ -280,5 +305,6 @@ await parallell(utvalg, 6, async ({ e, under: u, kilder }) => {
 ut.sort((a, b) => (b.omsetningNok ?? -1) - (a.omsetningNok ?? -1) || (b.ansatte ?? 0) - (a.ansatte ?? 0));
 await mkdir(ROT + 'data/pa', { recursive: true });
 // Én virksomhet per linje holder endringene i git små
-await writeFile(FIL, `{"oppdatert":${JSON.stringify(new Date().toISOString())},"selskaper":[\n${ut.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`);
-logg(`Ferdig: ${ut.length} virksomheter, regnskap hentet for ${hentet} (${feil} feil), konsesjoner hentet for ${lisensHentet}, ${ut.filter((s) => s.regnskap?.length).length} med regnskap`);
+const kjoring = { regnskapHentet: hentet, regnskapFeil: feil, regnskapUstottet: ustottet, medRegnskap: ut.filter((s) => s.regnskap?.length).length, virksomheter: ut.length };
+await writeFile(FIL, `{"oppdatert":${JSON.stringify(new Date().toISOString())},"kjoring":${JSON.stringify(kjoring)},"selskaper":[\n${ut.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`);
+logg(`Ferdig: ${ut.length} virksomheter, regnskap hentet for ${hentet} (${feil} feil, ${ustottet} med oppstilling Brreg ikke leverer), konsesjoner hentet for ${lisensHentet}, ${ut.filter((s) => s.regnskap?.length).length} med regnskap`);

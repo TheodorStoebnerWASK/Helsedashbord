@@ -15,7 +15,7 @@ import { nokkeltallFra, type Nokkeltall } from './nokkeltall';
 import { analyseForSak } from '@/lib/ki/lager';
 import type { KiAnalyse } from '@/lib/ki/agent';
 import { analyseFor } from './visning';
-import { ARTFASE, FORMALITET, artFor, budsjett, fokusert, historisk, lagTittel, objekt, prosess, tittelFraDok, tittelFraSignal, tittelOk, type Art, type Kategori } from './kvalitet';
+import { ARTFASE, FORMALITET, artFor, budsjett, fokusert, historisk, lagTittel, objekt, prosess, statusverbForDok, tittelFraDok, tittelFraSignal, tittelOk, type Art, type Kategori } from './kvalitet';
 import { hovedsektorerFor } from './sektorer';
 import { univers } from '@/lib/pa/univers';
 import saksgrupper from '@/config/pa/saksgrupper.json';
@@ -170,11 +170,19 @@ export interface SakKi {
 
 /** Legger KI-analysen på saken: overskrift, hva skjer, konsekvenser, behov, prioritet og bekreftede selskaper.
  *  Selskaper analysen ikke kunne begrunne flyttes til «uten nok begrunnelse» (med mindre en rådgiver har vurdert dem). */
-function brukKi(sak: Sak, dokIder: string[]) {
+function brukKi(sak: Sak, dokIder: string[], iDag?: Date) {
   const a = analyseForSak(sak.ider, dokIder);
   if (!a) return;
+  // Ved avspilling av en tidligere dag brukes bare analyser som fantes den dagen
+  if (iDag && a.dato && a.dato.slice(0, 10) > iDag.toISOString().slice(0, 10)) return;
   sak.ki = { status: a.status, aktor: a.aktor, prioritetGrunn: a.prioritetGrunn, betydning: a.betydning, hast: a.hast, sikkerhet: a.sikkerhet, tidspunkt: a.tidspunkt, hvorforNaa: a.hvorforNaa, salgsmulighet: a.salgsmulighet, tjenester: a.tjenester, foreslatteSelskaper: a.foreslatteSelskaper, vindu: a.vindu, endringstype: a.endringstype, usikkerhet: a.usikkerhet, kilde: a.kilde,
     grunnlag: a.grunnlag, berorteTyper: a.berorteTyper, modell: a.modell, dato: a.dato, dyp: a.dyp, utdatert: a.utdatert, ingenFunn: a.ingenFunn, ingenFunnGrunn: a.ingenFunnGrunn, varsle: a.varsle && !a.utdatert, endringer: a.endringer?.length ? a.endringer : undefined };
+  // Forslag «utenfor registeret» som likevel finnes i selskapsregisteret (navn eller alias), vises ikke som nye forslag
+  if (sak.ki.foreslatteSelskaper?.length) {
+    const kjente = new Set(univers().liste.flatMap((x) => [x.navn, ...(x.alias || [])]).map(normNavn));
+    sak.ki.foreslatteSelskaper = sak.ki.foreslatteSelskaper.filter((x) => !kjente.has(normNavn(x.navn)));
+    if (!sak.ki.foreslatteSelskaper.length) sak.ki.foreslatteSelskaper = undefined;
+  }
   // Nøkkeltall fra analysen (kontrollert mot utdragene) går foran dem vanlig kode fant
   if (a.nokkeltall?.length && !a.utdatert) sak.nokkeltall = [...a.nokkeltall, ...(sak.nokkeltall || []).filter((x) => !a.nokkeltall!.some((y) => y.verdi === x.verdi))].slice(0, 4);
   sak.analyse = 'ki';
@@ -513,7 +521,9 @@ export function byggSaker(aktuelle: Signal[], koblinger: Map<string, { liste: Ko
       analyse: liste.some((x) => x.ki) ? 'ki' : kontekst.ok ? 'kontekst' : 'uavklart', merknad: stopp || kontekst.merknad, salg, niva,
       dokTittel: d?.tittel, dokUrl: d?.url,
     };
-    if (!utenKi) brukKi(sak, dokListe.map((x) => x.dok));
+    if (!utenKi) brukKi(sak, dokListe.map((x) => x.dok), iDag);
+    // Statusverbet skal svare til hoveddokumentet, også når overskriften kommer fra en eldre lagret analyse
+    sak.tittel = statusverbForDok(sak.tittel, (hoved?.d || d)?.dokType);
     brukKorreksjon(sak, radar.korreksjoner?.[sak.id]);
     // Myndigheter og interesseorganisasjoner er høringsinstanser i saken, ikke salgsmuligheter
     for (const x of sak.selskaper) {

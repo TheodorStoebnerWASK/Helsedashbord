@@ -555,7 +555,7 @@ export function PaSammenlign() {
 
 // ---------- Selskapsprofil ----------
 interface ProfilData {
-  selskap: Rad & { form?: string; nace?: string; naceTekst?: string; instsektor?: string; hjemmeside?: string; stiftet?: string; formaal?: string; hovedNavn: string[]; underNavn: string[]; regnskap?: Aar[]; konsernRegnskap?: Aar[]; omsetningNok: number | null; alias?: string[]; konsernGrunnlag?: string; juridiskMorNavn?: string; sektorregistre?: string[] };
+  selskap: Rad & { form?: string; nace?: string; naceTekst?: string; instsektor?: string; hjemmeside?: string; stiftet?: string; formaal?: string; hovedNavn: string[]; underNavn: string[]; regnskap?: Aar[]; konsernRegnskap?: Aar[]; regnskapUstottet?: string; omsetningNok: number | null; alias?: string[]; konsernGrunnlag?: string; juridiskMorNavn?: string; sektorregistre?: string[] };
   rad: Rad; registre: string[];
   signaler: { id: string; niva: string; grunn: string[]; tittel: string; dato?: string; type: SignalType; avsender: string; kategori: Kategori; prosess?: string; dokTittel?: string; dokUrl?: string; side?: number; hist: boolean; prioritet: number }[];
   muligheter: { id: string; status: MulighetStatus; ansvarlig?: string; dato: string; ki?: MulighetKi }[];
@@ -726,6 +726,8 @@ function Eksponering({ d }: { d: ProfilData }) {
   </>;
 }
 
+const OPPSTILLING: Record<string, string> = { BANK: 'banker', SKADE: 'skadeforsikring', LIV: 'livsforsikring', IDEELL: 'ideelle organisasjoner', PENSJ: 'pensjonskasser' };
+
 function Okonomi({ s }: { s: ProfilData['selskap'] }) {
   const r = s.regnskap || [], k = s.konsernRegnskap || [];
   const spec: GrafSpec | null = r.length > 1 ? {
@@ -741,7 +743,7 @@ function Okonomi({ s }: { s: ProfilData['selskap'] }) {
   );
   return <>
     <div className="rutenett-sidepanel">
-      <Seksjon tittel="Selskapsregnskap">{r.length ? <Tab l={r} /> : <p className="tomt">Ingen regnskap i Regnskapsregisteret (gjelder ofte organisasjoner og stiftelser).</p>}</Seksjon>
+      <Seksjon tittel="Selskapsregnskap">{r.length ? <Tab l={r} /> : <p className="tomt">{s.regnskapUstottet ? `Regnskapet er levert, men Brønnøysundregistrenes åpne data leverer ikke regnskap etter ${OPPSTILLING[s.regnskapUstottet] ? `oppstillingsplanen for ${OPPSTILLING[s.regnskapUstottet]}` : 'denne oppstillingsplanen'}.` : 'Ingen regnskap i Regnskapsregisteret (gjelder ofte organisasjoner og stiftelser).'}</p>}</Seksjon>
       <aside>{spec && <Graf spec={spec} />}</aside>
     </div>
     {k.length > 0 && <Seksjon tittel="Konsernregnskap"><Tab l={k} /><p className="dempet liten-tekst">Konserntall brukes ikke i sektorsummene, for å unngå at datterselskaper telles to ganger.</p></Seksjon>}

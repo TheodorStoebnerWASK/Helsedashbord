@@ -171,6 +171,40 @@ function VarslingOppsett({ r }: { r: RTilstand }) {
   );
 }
 
+interface Datastatus {
+  kjort?: string; innhentingStoppet: boolean; advarsler: string[]; forsinket: number;
+  kilder: { fil: string; navn: string; kilde: string; frekvens: string; oppdatert?: string; forsinket: boolean; kjoring?: Record<string, number> }[];
+}
+const tidspunkt = (t?: string) => (t ? new Date(t).toLocaleString('nb-NO', { dateStyle: 'short', timeStyle: 'short' }) : '–');
+
+/** Øvrige datakilder i dashbordet: sist oppdatert, forsinkelser og advarsler fra siste innhenting */
+function Datainnhenting() {
+  const [d, setD] = useState<Datastatus | null>(null);
+  useEffect(() => { fetch('/api/pa/datastatus').then((r) => (r.ok ? r.json() : null)).then(setD).catch(() => setD(null)); }, []);
+  if (!d) return null;
+  const merknad = (k: Datastatus['kilder'][number]) => {
+    const j = k.kjoring;
+    if (!j) return '';
+    return [j.regnskapFeil ? `${j.regnskapFeil} regnskap feilet` : '', j.regnskapUstottet ? `${j.regnskapUstottet} regnskap Brreg ikke leverer (bank, forsikring, ideell)` : ''].filter(Boolean).join(' · ');
+  };
+  return (
+    <Seksjon tittel="Datainnhenting" hoyre={<span className={d.forsinket || d.innhentingStoppet ? 'advarsel' : 'dempet liten-tekst'}>{d.innhentingStoppet ? 'Innhentingen har stoppet' : d.forsinket ? `${d.forsinket} forsinket` : 'Alt oppdatert'}</span>}>
+      <p className="dempet liten-tekst">Siste innhenting: {tidspunkt(d.kjort)}.</p>
+      <div className="tabell-wrap"><table className="tabell">
+        <thead><tr><th>Data</th><th>Kilde</th><th>Frekvens</th><th>Sist oppdatert</th><th>Status</th><th>Merknad</th></tr></thead>
+        <tbody>{d.kilder.map((k) => (
+          <tr key={k.fil}><td>{k.navn}</td><td className="liten-tekst">{k.kilde}</td><td className="liten-tekst">{k.frekvens}</td><td>{tidspunkt(k.oppdatert)}</td>
+            <td>{k.forsinket ? <span className="advarsel">Forsinket</span> : 'OK'}</td><td className="liten-tekst dempet">{merknad(k)}</td></tr>
+        ))}</tbody>
+      </table></div>
+      {d.advarsler.length > 0 && <>
+        <p className="liten-tekst"><strong>Advarsler fra siste innhenting</strong></p>
+        <ul className="rd-enkel liten-tekst">{d.advarsler.map((a, i) => <li key={i}>{a}</li>)}</ul>
+      </>}
+    </Seksjon>
+  );
+}
+
 function Kilder({ r }: { r: RTilstand }) {
   const [vis, setVis] = useState<'alle' | 'feilet' | 'i kø' | 'venter'>('feilet');
   const kilder = Object.entries(r.kilder);
@@ -199,6 +233,7 @@ function Kilder({ r }: { r: RTilstand }) {
           </p>
         </Seksjon>
       )}
+      <Datainnhenting />
       <Seksjon tittel="Kilderegister">
         <p className="dempet liten-tekst">Viser dokumenter som ikke er hentet eller analysert. De teller ikke som analyserte.</p>
         <div className="tabell-wrap"><table className="tabell">
