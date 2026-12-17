@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Dashbordene WA Helse og WA Public Affairs (Next.js på Vercel).
+WA-dashbordet: fire dashbord i én kodebase (Next.js på Vercel): WA Helse, WA Maritim, WA Kritisk infrastruktur og WA Public Affairs.
 
 ## Språk
 
