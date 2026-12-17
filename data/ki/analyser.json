@@ -44,8 +44,8 @@
     },
     {
      "id": "einnsyn-jp_01m7w7e6dce76vh3b3f9ze306b",
-     "versjon": "6",
-     "hash": "e9aa0e79e0455d91"
+     "versjon": "5",
+     "hash": "0c3ed72f2db55520"
     },
     {
      "id": "einnsyn-jp_01m8v465sxep9s0htfqc9yhnfh",
@@ -62,14 +62,13 @@
    "modell": "claude-haiku-5-5",
    "dato": "2026-12-17",
    "ingenFunn": false,
-   "overskrift": "Prop. 37 L: unntak for skadeforsikring og klarere frivillig rapportering til FIU",
-   "hvaSkjer": "Finansdepartementet foreslår å unnta skadeforsikring fra hvitvaskingsloven og innføre ny § 16-2 a i finansforetaksloven om frivillig rapportering til FIU. Forslaget skal tydeliggjøre at taushetsplikt ikke hindrer slik rapportering.",
-   "konsekvenser": "For betalingsforetak og e-pengeforetak endres i første rekke rapporteringsgrunnlaget, ikke plikter: de har allerede rapporteringsplikt og kan rapportere frivillig uten å bryte taushetsplikten. Kilden beskriver ikke konkrete kostnads- eller inntektsvirkninger for enkeltselskaper.",
-   "behov": "Løpende monitorering av Prop. 37 L i Stortinget for å avklare om bestemmelsen om frivillig FIU-rapportering endrer rammevilkårene for betalingsforetak og e-pengeforetak.",
-   "hvorforNaa": "Proposisjonen er datert 11. desember 2026 og er et formelt lovforslag til Stortinget.",
+   "overskrift": "Forslag om unntak av skadeforsikring fra hvitvaskingsloven og ny rapporteringshjemmel",
+   "hvaSkjer": "Prop. 37 L (2026, 2027) foreslår å unnta skadeforsikring fra hvitvaskingsloven og innføre ny § 16-2 a i finansforetaksloven for frivillig rapportering til FIU. Beløpsgrense for kontanter er bare vurdert av arbeidsgruppen, ikke foreslått.",
+   "konsekvenser": "Skadeforsikrere, inkludert sjøforsikring, slipper hvitvaskingsloven etter forslaget, og det kan endre konkurransevilkårene mot andre EØS-land. Kandidatlisten består av betalings- og e-pengeforetak som ikke er nevnt i endringene, så koblingen er ikke dokumentert.",
+   "behov": "Høringsinnspill til Finansdepartementet om avgrensningen av skadeforsikring, etter kontroll av kandidatlisten mot faktiske produkter.",
+   "hvorforNaa": "Proposisjonen er datert 2026-12-11, og forslaget er ikke vedtatt.",
    "tidspunkt": "ikke oppgitt",
    "tjenester": [
-    "Løpende politisk monitorering",
     "Analyse av politiske og regulatoriske rammevilkår"
    ],
    "vindu": "aktuell mulighet",
@@ -91,56 +90,42 @@
     "831247592"
    ],
    "berorteTyper": [
-    "betalingsforetak",
-    "e-pengeforetak",
     "skadeforsikring",
-    "advokater og skatterådgivere"
+    "betalingstjenester",
+    "e-penger"
    ],
    "prioritet": "lav",
-   "prioritetGrunn": "Konkret lovforslag, men kildene viser ingen direkte konsekvens for identifiserte kandidater utover en tydeliggjøring av taushetsplikt ved frivillig rapportering.",
+   "prioritetGrunn": "Konkret forslag, men ingen kandidat kan knyttes til endringen med sikkerhet.",
    "betydning": "lav",
    "hast": "lav",
    "sikkerhet": "middels",
    "kilde": {
-    "utdrag": "c64cfad2f51a",
-    "sitat": "De viser til at Finland, som tidligere har hatt tilsvarende regulering, foreslår å oppheve den.",
+    "utdrag": "af23a4ec4ef2",
+    "sitat": "Departementet foreslår endringer i hvitvaskingsloven § 4 for å unnta skadeforsikring fra hvitvaskingsloven.",
     "dok": "kudos-a36f7c35-fb54-4b06-a30e-2a22c0b1825c",
     "side": 12,
-    "kapittel": "3.1.4 Høringsinstansenes syn",
-    "avsnitt": 44
+    "kapittel": "3.1.5 Departementets vurdering",
+    "avsnitt": 45
    },
    "usikkerhet": {
-    "fakta": "Prop. 37 L (2026, 2027) fra Finansdepartementet, datert 11.12.2026, foreslår unntak for skadeforsikring fra hvitvaskingsloven (§ 4) og ny § 16-2 a i finansforetaksloven om frivillig rapportering til FIU. Ikrafttredelse og Stortingets behandling er ikke oppgitt i utdragene.",
-    "mulig": "Betalingsforetak og e-pengeforetak kan få større trygghet for å rapportere mistenkelige forhold frivillig. Beløpsgrense for kontanter er kun vurdert av arbeidsgruppen og er ikke foreslått i proposisjonen.",
-    "vurdering": "Kandidatselskapene har lisens, men kilden viser ingen konkret endring i deres vilkår som kan forklares. Endringene om skatterådgivere og kontanter berører ikke kandidatene direkte. Ikke salgsmulighet nå; følges med til Stortingets behandling."
+    "fakta": "Proposisjonen foreslår unntak for skadeforsikring i hvitvaskingsloven § 4 og ny § 16-2 a i finansforetaksloven. Ikrafttredelse og frist er ikke oppgitt i utdraget.",
+    "mulig": "Skadeforsikrere kan få lavere compliance-kostnader, mens aktører som bruker skadeforsikring i sin forretningsmodell kan påvirkes indirekte.",
+    "vurdering": "Kandidatene i listen er betalings- og e-pengeforetak, og endringene i utdraget rammer ikke disse direkte. Originaldokumentet bør kontrolleres for eventuelle følgeendringer for betalingstjenester."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [
     {
      "type": "unntak og avgrensning",
-     "tekst": "Skadeforsikring foreslås unntatt fra hvitvaskingsloven (§ 4)."
-    },
-    {
-     "type": "rapporteringskrav",
-     "tekst": "Ny § 16-2 a i finansforetaksloven legger til rette for frivillig rapportering til FIU, og taushetsplikt skal ikke hindre dette."
+     "tekst": "Skadeforsikring unntas fra hvitvaskingsloven (§ 4)."
     },
     {
      "type": "unntak og avgrensning",
-     "tekst": "Unntaket fra rapporteringsplikt for advokater og andre rettshjelpere skal også gjelde når de er underlagt hvitvaskingsloven på grunn av skatterådgivning (§ 26 tredje ledd)."
+     "tekst": "Ny § 16-2 a i finansforetaksloven tydeliggjør at taushetsplikt ikke hindrer frivillig rapportering til FIU."
     }
    ],
-   "nokkeltall": [
-    {
-     "verdi": "20 000 kroner",
-     "hva": "Grense der næringsdrivende allerede kan nekte kontantbetaling, slik kilden beskriver eksisterende ordning."
-    },
-    {
-     "verdi": "10 000 euro",
-     "hva": "Grense for rapporteringsplikt til FIU ved kontantinnskudd og -betalinger i lokaler til kredittinstitusjoner, betalingstjenesteytere og e-pengeutstedere, slik kilden beskriver gjeldende ordning."
-    }
-   ],
-   "kostnad": 0.004888
+   "nokkeltall": [],
+   "kostnad": 0.002824
   },
   "pa:innfrakt-melk": {
    "sak": "innfrakt-melk",
@@ -4110,129 +4095,74 @@
    "dokumenter": [
     {
      "id": "stortinget-inns-202627-117s",
-     "versjon": "2026-12-15T17:31:49.000Z",
-     "hash": "7c7d919177b0c8f8"
+     "versjon": "2026-12-17T13:05:51.000Z",
+     "hash": "dff1f4176bafafcf"
     }
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-16",
+   "dato": "2026-12-17",
    "ingenFunn": false,
-   "overskrift": "Stortingsforslag om å utvide miljøfleksibilitetsordningen og oppheve forbudet mot samdrift",
-   "hvaSkjer": "Næringskomiteen innstiller på at Stortinget ber regjeringen fastsette den utvidede miljøfleksibilitetsordningen for lavutslipp i havbruk innen utgangen av 2027. Et mindretall i komiteen foreslår også å oppheve forbudet mot samdrift og samlokalisering i akvakulturdriftsforskriften § 49.",
-   "konsekvenser": "Dersom samdrift tillates, kan lokaliteter deles mellom selskaper og investeringer i ny teknologi organiseres sammen, noe som endrer konkurransen om lokaliteter. Store oppdrettere med egne lokaliteter kan få lavere investeringskostnad, mens nye aktører kan komme inn i markedet.",
-   "behov": "Analyse av hvordan samdrift og en utvidet miljøfleksibilitetsordning kan påvirke konkurransen om lokaliteter og investeringsvilkårene for de berørte selskapene.",
-   "hvorforNaa": "Innstillingen er datert 2026-12-15, og forslaget er nå til Stortingets behandling i Dokument 8:31 (2026, 2027).",
-   "tidspunkt": "Stortinget ber regjeringen fastsette ordningen innen utgangen av 2027. Behandling i Stortinget er ikke oppgitt.",
+   "overskrift": "Stortinget ber regjeringen fastsette utvidet miljøfleksibilitetsordning for havbruk innen 2027",
+   "hvaSkjer": "Næringskomiteen ber regjeringen fastsette den utvidede miljøfleksibilitetsordningen for lavutslipp i havbruk senest innen utgangen av 2027. Enkelte komitémedlemmer vil også oppheve forbudet mot samdrift og samlokalisering i akvakulturdriftsforskriften § 49.",
+   "konsekvenser": "Utvidet ordning og en eventuell oppheving av samdriftsforbudet kan endre investeringsvilkårene for oppdrettere, særlig mindre aktører som vil samarbeide om ny teknologi. Kandidatene er identifisert på næringskode, og konkret berørthet er ikke dokumentert.",
+   "behov": "Analyse av rammevilkår for samdrift og samlokalisering i akvakulturdriftsforskriften § 49, med oversikt over hvilke selskaper som har lokaliteter på samme sted.",
+   "hvorforNaa": "Innstillingen er datert 2026-12-17, og komitémedlemmer fra Senterpartiet og Kristelig Folkeparti mener regjeringen ikke har gitt tydelige signaler om oppfølging av havbruksmeldingen.",
+   "tidspunkt": "innen utgangen av 2027",
    "tjenester": [
     "Analyse av politiske og regulatoriske rammevilkår",
-    "Myndighetskontakt",
     "Løpende politisk monitorering"
    ],
-   "vindu": "aktuell mulighet",
-   "endringstype": "forslag fra opposisjonen",
+   "vindu": "tidlig mulighet",
+   "endringstype": "konkret forslag",
    "foreslatteSelskaper": [],
    "salgsmulighet": false,
-   "status": "formelt forslag",
-   "aktor": "opposisjon",
-   "selskaper": [
-    {
-     "orgnr": "964118191",
-     "navn": "Mowi",
-     "hvorfor": "Mowi har lakseoppdrett i sjø; en oppheving av samdriftsforbudet kan endre lokalitetsstruktur og investeringsvilkår.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "966840528",
-     "navn": "Salmar Farming AS",
-     "hvorfor": "Salmar Farming driver matfiskoppdrett i sjø; forslaget om miljøfleksibilitetsordning og samdrift berører lokalitetsbruk og investeringer.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "961922976",
-     "navn": "Cermaq Norway",
-     "hvorfor": "Cermaq Norway driver lakseoppdrett i Nordland og Finnmark; ordningen og samdriftsforbudet gjelder direkte for lokalitetene.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "985848718",
-     "navn": "Lerøy Midt AS",
-     "hvorfor": "Lerøy Midt driver oppdrett; endringer i samdrift og miljøfleksibilitet kan påvirke lokalitetsbruk og investeringer.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "955750802",
-     "navn": "Nordlaks Oppdrett AS",
-     "hvorfor": "Nordlaks Oppdrett driver fiskeoppdrett; forslaget kan endre samarbeidsmuligheter om lokaliteter og teknologi.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "886813082",
-     "navn": "Lerøy Vest AS",
-     "hvorfor": "Lerøy Vest driver fiskeoppdrett; samdrift og miljøfleksibilitetsordningen gjelder direkte for virksomheten.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "838065392",
-     "navn": "Grieg Seafood Rogaland AS",
-     "hvorfor": "Grieg Seafood Rogaland driver sjømatproduksjon med oppdrett; forslaget kan påvirke lokalitetsbruk og avl-investeringer.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "836597702",
-     "navn": "Seashore Sjø AS",
-     "hvorfor": "Seashore Sjø driver fiskeoppdrett; forslaget kan gi bedre mulighet til samarbeid om lokaliteter og teknologi.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    }
-   ],
+   "status": "anbefaling",
+   "aktor": "annen",
+   "selskaper": [],
    "avviste": [
     "916146337",
-    "985940460"
+    "964118191",
+    "966840528",
+    "961922976",
+    "985848718",
+    "985940460",
+    "955750802",
+    "886813082",
+    "838065392",
+    "836597702"
    ],
    "berorteTyper": [
-    "havbruksselskaper",
-    "små og mellomstore oppdrettere",
-    "lokalitetseiere"
+    "havbruk",
+    "akvakulturdrift"
    ],
    "prioritet": "middels",
-   "prioritetGrunn": "Konkret forslag fra komiteen med tydelig frist, men det er et stortingsforslag og er ikke vedtatt. Koblingen til lokaliteter er sannsynlig, ikke dokumentert for hvert selskap.",
-   "betydning": "høy",
+   "prioritetGrunn": "Konkret stortingsbehandling med frist, men ingen selskaper kan knyttes til endringen.",
+   "betydning": "middels",
    "hast": "lav",
-   "sikkerhet": "lav",
+   "sikkerhet": "middels",
    "kilde": {
     "utdrag": "d3e3f448720b",
     "sitat": "Stortinget ber regjeringen snarest, og senest innen utgangen av 2027, fastsette den utvidede miljøfleksibilitetsordningen for lavutslipp i havbruksnæringen.",
     "dok": "stortinget-inns-202627-117s",
-    "kapittel": "Dokument 8:31 (2026–2027)",
+    "kapittel": "Dokument 8:31 S (2026–2027)",
     "avsnitt": 10
    },
    "usikkerhet": {
-    "fakta": "Innstilling Innst. 117 S (2026, 2027) fra næringskomiteen, datert 2026-12-15, fremmer forslaget. Forbudet mot samdrift i akvakulturdriftsforskriften § 49 foreslås opphevet av en gruppe medlemmer. Stortingets votering er ikke oppgitt.",
-    "mulig": "Oppheving av samdriftsforbudet kan gi nye samarbeidsmodeller og økt konkurranse om lokaliteter. Konsekvensene for store og små aktører kan være ulike.",
-    "vurdering": "Det er uklart hvilke partier som står bak mindretallsmerknadene, og om flertallet støtter forslaget. Originaldokumentet må kontrolleres for detaljer i ordningen, frister og eventuelle beløpsgrenser før rådgivning."
+    "fakta": "Innstillingen er fra næringskomiteen (Innst. 117 S, Dokument 8:31 S). Stemmeforhold og om innstillingen er vedtatt, er ikke oppgitt.",
+    "mulig": "Oppheving av samdriftsforbudet kan gi mindre aktører tilgang til å dele lokaliteter og investeringer, og dermed endre konkurransen i havbruk.",
+    "vurdering": "Kandidatlisten er basert på næringskode alene. Den bør verifiseres mot lokalitetsdata før eventuell pitch, og det er uklart om endringen faktisk gjennomføres."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [
     {
-     "type": "forbud eller ny plikt",
-     "tekst": "Forbudet mot samdrift og samlokalisering i akvakulturdriftsforskriften § 49 foreslås opphevet av medlemmer i komiteen."
-    },
-    {
-     "type": "markedstilgang",
-     "tekst": "Utvidet miljøfleksibilitetsordning for lavutslipp i havbruk skal fastsettes av regjeringen innen utgangen av 2027."
+     "type": "unntak og avgrensning",
+     "tekst": "Komitémedlemmer ønsker å oppheve forbudet mot samdrift og samlokalisering i akvakulturdriftsforskriften § 49."
     }
    ],
    "nokkeltall": [],
-   "kostnad": 0.003719
+   "kostnad": 0.002824
   },
   "pa:horing-3173070": {
    "sak": "horing-3173070",
@@ -4422,7 +4352,7 @@
   }
  },
  "ko": {
-  "tid": "2026-12-17T01:25:29.810Z",
+  "tid": "2026-12-17T18:24:59.097Z",
   "antall": 0,
   "saker": []
  }
