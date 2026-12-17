@@ -261,6 +261,48 @@
       "nivaa": "Internasjonalt",
       "gruppe": "Internasjonale fagmedier",
       "fase": 4
+    },
+    {
+      "id": "fiskeribladet",
+      "navn": "Fiskeribladet",
+      "type": "sitemap",
+      "url": "https://www.fiskeribladet.no/sitemap/news.xml",
+      "lenke": "fiskeribladet\\.no/.+/2-1-\\d+",
+      "nivaa": "Norge",
+      "gruppe": "Norske fagmedier",
+      "fase": 4
+    },
+    {
+      "id": "intrafish",
+      "navn": "IntraFish",
+      "type": "sitemap",
+      "url": "https://www.intrafish.no/sitemap/news.xml",
+      "lenke": "intrafish\\.no/.+/2-1-\\d+",
+      "nivaa": "Norge",
+      "gruppe": "Norske fagmedier",
+      "fase": 4
+    },
+    {
+      "id": "kyst",
+      "navn": "Kyst.no",
+      "type": "sitemap",
+      "url": "https://www.kyst.no/sitemap.xml",
+      "lenke": "kyst\\.no/.+/\\d+$",
+      "nivaa": "Norge",
+      "gruppe": "Norske fagmedier",
+      "fase": 4,
+      "lesTittel": true
+    },
+    {
+      "id": "skipsrevyen",
+      "navn": "Skipsrevyen",
+      "type": "sitemap",
+      "url": "https://www.skipsrevyen.no/sitemap.xml",
+      "lenke": "skipsrevyen\\.no/.+/\\d+$",
+      "nivaa": "Norge",
+      "gruppe": "Norske fagmedier",
+      "fase": 4,
+      "lesTittel": true
     }
   ],
   "einnsynUtenom": "svar på spørsmål|spørsmål nr\\.|skriftlig besvarelse"

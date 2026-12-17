@@ -57,7 +57,7 @@ async function sitemap(k) {
     const url = (/<loc>([^<]+)<\/loc>/.exec(x)?.[1] || '').trim();
     const nyhetTittel = renTekst(/<news:title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/news:title>/.exec(x)?.[1] || '');
     const dato = /<news:publication_date>([^<]+)</.exec(x)?.[1] || /<lastmod>([^<]+)<\/lastmod>/.exec(x)?.[1] || '';
-    const fraAdresse = decodeURIComponent(url.replace(/\/$/, '').split('/').pop() || '').replace(/-\d+$/, '').replace(/-/g, ' ');
+    const fraAdresse = decodeURIComponent(url.replace(/\/$/, '').replace(/\/\d+$/, '').split('/').pop() || '').replace(/-\d+$/, '').replace(/-/g, ' ');
     return { url, tittel: nyhetTittel || (fraAdresse.charAt(0).toUpperCase() + fraAdresse.slice(1)), utdrag: '', dato: iso(dato) };
   }).filter((x) => rx.test(x.url)).sort((a, b) => b.dato.localeCompare(a.dato)).slice(0, 60);
 }
@@ -148,7 +148,7 @@ export async function hentTidligeSignaler({ cfg, sektorord, gammel, logg = conso
           const før = forrige.get(`${k.id}:${x.url}`);
           if (før?.tittelLest) { x.tittel = før.tittel; x.utdrag = før.utdrag; x.tittelLest = true; continue; }
           if (lest >= 25) continue;
-          try { const m = lesMeta(await hentTekst(x.url, { forsøk: 1 })); if (m.tittel) { x.tittel = m.tittel.replace(/\s*[|–-]\s*(Sjøfartsdirektoratet|Kystverket)\s*$/i, ''); x.utdrag = (m.ingress || '').slice(0, 300); x.tittelLest = true; } } catch { /* beholder tittelen fra adressen */ }
+          try { const m = lesMeta(await hentTekst(x.url, { forsøk: 1 })); if (m.tittel) { x.tittel = m.tittel.replace(/\s*[|–-]\s*(Sjøfartsdirektoratet|Kystverket|Kyst\.no|Skipsrevyen(?:\.no)?)\s*$/i, ''); x.utdrag = (m.ingress || '').slice(0, 300); x.tittelLest = true; } } catch { /* beholder tittelen fra adressen */ }
           lest++;
         }
       }
@@ -185,6 +185,8 @@ export async function hentTidligeSignaler({ cfg, sektorord, gammel, logg = conso
   for (const s of nye) if (!alle.has(s.id) && (!s.dato || (s.frist || s.dato) >= grense)) alle.set(s.id, s);
   for (const s of forrige.values()) if (!alle.has(s.id) && s.dato && (s.frist || s.dato) >= grense) alle.set(s.id, s);
   const signaler = [...alle.values()].sort((a, b) => b.dato.localeCompare(a.dato)).slice(0, 2000);
+  // «antall» er sakene som vises (innenfor tidsvinduet), «hentet» det kilden ga ved siste henting
+  for (const st of status) if (!st.feil) { st.hentet = st.antall; st.antall = signaler.filter((x) => x.kilde === st.id).length; }
   logg(`Tidlige signaler: ${signaler.length} (${status.map((s) => `${s.navn} ${s.feil ? 'FEIL' : s.antall}`).join(', ')})`);
   return { oppdatert: nå, kilder: status, signaler, einnsynEnheter: gammel?.einnsynEnheter || {} };
 }
