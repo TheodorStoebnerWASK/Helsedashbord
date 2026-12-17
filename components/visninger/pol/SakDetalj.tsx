@@ -13,6 +13,7 @@ import { SPORSMAL_TYPER } from '@/lib/types';
 import { FolgKnapp, FOLG_SAKER, KildeMerke, MerkKnapp, PolRad, StatusMerke, TypeMerke, sakLenke, useSelskapsKobling, usePolTeam, KortListe } from './felles';
 import { Innlegg } from './Saker';
 import { apneProfil } from '../ks/felles';
+import { horingStatus } from '@/lib/horing';
 
 type SakApi = {
   feil?: string; tittel?: string; henvisning?: string; status?: string; saksgang?: string; kortvedtak?: string; vedtak?: string; innstilling?: string; emner?: string[];
@@ -65,7 +66,7 @@ export function SakDetalj({ id, tilbake }: { id: string; tilbake: () => void }) 
           </Seksjon>
 
           <Seksjon tittel="Status">
-            <p>{st ? SAK_STATUS_NAVN[st] : e.type === 'horing' ? (e.horingStatus || 'Høring') : SPORSMAL_TYPER.includes(e.type) ? (e.besvartDato ? `Besvart ${datoKort(dag(e.besvartDato))}${e.besvartAv ? ` av ${e.besvartAv}` : ''}` : 'Ikke besvart ennå') : 'Publisert'}</p>
+            <p>{st ? SAK_STATUS_NAVN[st] : e.type === 'horing' ? (horingStatus(e) || 'Høring') : SPORSMAL_TYPER.includes(e.type) ? (e.besvartDato ? `Besvart ${datoKort(dag(e.besvartDato))}${e.besvartAv ? ` av ${e.besvartAv}` : ''}` : 'Ikke besvart ennå') : 'Publisert'}</p>
             {n && <p><b>{n.sikker ? 'Neste:' : 'Forventet neste steg:'}</b> {n.tekst}{n.dato ? ` ${datoKort(dag(n.dato))}` : ''} {!n.sikker && <KildeMerke type="auto" tittel="Utledet av saksgangen, ikke en bekreftet dato" />}</p>}
           </Seksjon>
 

@@ -7,6 +7,7 @@ import { PARTIER, bildeUrl, partiFarge, partiKort, partiLogo } from '@/lib/parti
 import { datoKort } from '@/lib/analyse';
 import { SporsmalSvar } from './visninger/pa/stortinget/SporsmalSvar';
 import { FolgKnapp } from './visninger/pa/overvaking/felles';
+import { horingStatus } from '@/lib/horing';
 
 // ---------- Kontekst: data + globale filtre ----------
 export interface Filtre {
@@ -213,7 +214,7 @@ export function ElementRad({ e }: { e: Element }) {
           {e.status && <span className="dempet">{e.status}</span>}
           {e.komite && e.komite !== data.komite.id && <span className="dempet">{data.komiteNavn[e.komite] || e.komite}</span>}
           {e.saksordforere?.length ? <span className="dempet">Saksordfører: {e.saksordforere.map((id) => <span key={id} className="navn-parti">{data.personer[id]?.navn || id} <PartiMerke parti={data.personer[id]?.parti} /></span>)}</span> : null}
-          {e.type === 'horing' && e.horingStatus && <span className="dempet">{e.horingStatus}{e.skriftlig ? ' · skriftlig' : ''}{e.frist ? ` · frist ${datoKort(e.frist)}` : ''}</span>}
+          {e.type === 'horing' && e.horingStatus && <span className="dempet">{horingStatus(e)}{e.skriftlig ? ' · skriftlig' : ''}{e.frist ? ` · frist ${datoKort(e.frist)}` : ''}</span>}
         </div>
         <div className="element-merker">
           <KategoriMerke id={e.kategori} />

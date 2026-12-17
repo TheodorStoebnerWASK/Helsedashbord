@@ -10,6 +10,7 @@ import { perioder, sakStatus, SAK_STATUS_NAVN, type PolTeam } from '@/lib/politi
 import { selskapsOrd, ordRegex } from '@/lib/selskapsanalyse';
 import type { Element, MarkedData, Selskap } from '@/lib/types';
 import { SPORSMAL_TYPER } from '@/lib/types';
+import { horingStatus } from '@/lib/horing';
 
 // ---------- Typer og farger ----------
 export type PolType = 'sak' | 'horing' | 'sporsmal' | 'debatt' | 'regjering';
@@ -33,7 +34,7 @@ export function TypeMerke({ e, type }: { e?: Element; type?: PolType }) {
 export function StatusMerke({ e }: { e: Element }) {
   const st = sakStatus(e);
   if (st) return <span className={`pol-status pol-status-${st}`}>{SAK_STATUS_NAVN[st]}</span>;
-  if (e.type === 'horing') return <span className="pol-status">{e.horingStatus || 'Høring'}</span>;
+  if (e.type === 'horing') return <span className="pol-status">{horingStatus(e) || 'Høring'}</span>;
   if (SPORSMAL_TYPER.includes(e.type)) return <span className={`pol-status${e.besvartDato ? ' pol-status-behandlet' : ' pol-status-til'}`}>{e.besvartDato ? 'Besvart' : 'Ubesvart'}</span>;
   return null;
 }

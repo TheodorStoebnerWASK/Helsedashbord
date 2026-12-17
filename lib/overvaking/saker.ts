@@ -4,6 +4,7 @@
 import { hentStortingSak, type StortingSak } from '@/lib/stortingSak';
 import { korpus, elementer, komiteNavn, personNavn, salen, depNavn } from './korpus';
 import type { Dok, FulgtSak, SakArt } from './typer';
+import { horingStatus } from '@/lib/horing';
 
 export interface Lenke { tittel: string; url?: string; intern?: string; dato?: string; type?: string; status?: string; grunn?: string }
 export interface SakDetalj {
@@ -124,7 +125,7 @@ async function horingDetalj(ref: string): Promise<SakDetalj> {
   const k = korpus();
   return {
     art: 'horing', ref, tittel: e?.tittel || `Høring ${ref}`, url: e?.url, intern: saker[0] ? `#stortinget/saker/sak-${saker[0]}` : undefined,
-    status: e?.horingStatus, type: 'Komitéhøring', komite: komiteNavn(e?.komite), saksordforere: sak?.saksordforere || [], henvisning: sak?.henvisning,
+    status: e ? horingStatus(e) : undefined, type: 'Komitéhøring', komite: komiteNavn(e?.komite), saksordforere: sak?.saksordforere || [], henvisning: sak?.henvisning,
     hendelser: sak?.hendelser || [], dokumenter: sak?.dokumenter || [], frister: [...frister, ...(sak?.frister || [])].filter((f, i, a) => a.findIndex((g) => g.dato === f.dato) === i).sort((a, b) => a.dato.localeCompare(b.dato)),
     vedtak: sak?.vedtak, sammeProsess: dedup(saker.map((id) => { const d = k.perId.get(`sak-${id}`); return d ? lenke(d, 'Saken høringen gjelder') : { tittel: `Sak ${id}`, url: `https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=${id}`, grunn: 'Saken høringen gjelder' }; }).concat(sak?.sammeProsess || [])),
     tematisk: sak?.tematisk || [], siste: sak?.siste, merknad: sak?.merknad,

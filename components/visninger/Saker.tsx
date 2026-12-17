@@ -7,6 +7,7 @@ import { Graf } from '../Graf';
 import { PARTIER, PARTI_REKKEFOLGE, partiFarge } from '@/lib/parti';
 import { datoTid, telle } from '@/lib/analyse';
 import type { GrafSpec } from '@/lib/graf';
+import { horingStatus } from '@/lib/horing';
 
 export function Saker({ statistikk = false }: { statistikk?: boolean }) {
   const { data, filtrert } = useData();
@@ -60,7 +61,7 @@ export function Saker({ statistikk = false }: { statistikk?: boolean }) {
                 <time>{h.tider?.length ? datoTid(h.tider[0].tid) : `Frist ${datoTid(h.frist)}`}</time>
                 <a href={h.url} target="_blank" rel="noreferrer">{h.tittel}</a>
                 <span className="dempet liten-tekst">
-                  {data.komiteNavn[h.komite || '']} · {h.horingStatus}{h.skriftlig ? ' · skriftlig høring' : ''}
+                  {data.komiteNavn[h.komite || '']} · {horingStatus(h)}{h.skriftlig ? ' · skriftlig høring' : ''}
                   {h.frist ? ` · innspillsfrist ${datoTid(h.frist)}` : ''}{h.tider?.[0]?.sted ? ` · ${h.tider[0].sted}` : ''}
                 </span>
               </li>
