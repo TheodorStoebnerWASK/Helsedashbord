@@ -1,6 +1,48 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-17T23:33:34.439Z-automatisk",
+   "tid": "2026-12-17T23:33:34.439Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0.00411,
+   "kall": [
+    {
+     "tid": "2026-12-17T23:33:37.773Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.00411,
+     "inn": 7180,
+     "ut": 4643,
+     "anslag": 0.009666875,
+     "dokumenter": [
+      "horing-3195787",
+      "einnsyn-jp_01m9t3e9x7e15sx0qen0hv70fj",
+      "einnsyn-jp_01m8v47gtvedkrdpy4mk0qqa8q",
+      "einnsyn-jp_01m9cvbewaevnsqk3qddqm8ah3",
+      "einnsyn-jp_01m8c3f6mheytvek5ye67jyp5x",
+      "einnsyn-jp_01m8eeqnk4e35akm7qkcf810v2",
+      "einnsyn-jp_01m9d90z44e6j9vmvwrxnk4pqf",
+      "einnsyn-jp_01m9dqq0qbe2f9yn8jh73exx32",
+      "einnsyn-jp_01m9jq3r54ekaa63f1bbvths0p",
+      "einnsyn-jp_01m9t3bhtketn9vteehdsyvwdq",
+      "einnsyn-jp_01ma35c04vexavnacn3p1t40vk",
+      "einnsyn-jp_01ma35gvr9ev2837htw3v5ekjg",
+      "einnsyn:horing-3195787"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    }
+   ],
+   "analyserteDokumenter": 13,
+   "funn": 1,
+   "ingenFunn": 0,
+   "gjenbrukt": 33,
+   "iKo": 0,
+   "hoppetOver": 0,
+   "feil": []
+  },
+  {
    "id": "2026-12-17T18:24:59.099Z-automatisk",
    "tid": "2026-12-17T18:24:59.099Z",
    "plattform": "felles",
