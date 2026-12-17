@@ -2335,5 +2335,14 @@
   "dato": "2026-12-17T10:00:00.000Z",
   "type": "Dokument",
   "feed": "Dokument"
+ },
+ "3197864": {
+  "dep": 421,
+  "tittel": "Justeringer i stønadsforskriften",
+  "beskrivelse": "Helse- og omsorgsdepartementet og Legeforeningen er enige om justeringer i stønadsforskriften og fastlegenes takster fra 1. januar 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/justeringer-i-stonadsforskriften/id3197864/",
+  "dato": "2026-12-17T15:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
