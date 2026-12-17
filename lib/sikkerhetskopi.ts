@@ -2,8 +2,9 @@
 // Kopiene lagres privat i det samme Vercel Blob-lageret under sikkerhetskopi/<tidspunkt>/, aldri i repoet.
 // Det tas en kopi automatisk første gang dataene leses eller endres hver dag, før noe skrives, og de siste
 // 60 kopiene beholdes. Oversikten viser bare antall (selskaper, møter, kontakter, notater), ikke innholdet.
-import { get, list, put, del } from '@vercel/blob';
+import { list, put, del } from '@vercel/blob';
 import { TESTFIL } from './kundeLager';
+import { lesJson } from './blobJson';
 import type { KundeInfo } from './types';
 
 export const FILER = ['kunder/kunder.json', 'kunder/maritim.json', 'kunder/kritisk.json', 'marked/ekstra.json'];
@@ -27,10 +28,10 @@ export function tell(data: Record<string, KundeInfo> | null): Telling {
   };
 }
 
+/** Leser fra lageret som er i bruk (Blob eller Supabase). Kopiene lagres alltid i Blob, adskilt fra Supabase. */
 async function lesRaa(sti: string): Promise<string | null> {
-  const r = await get(sti, { access: 'private', useCache: false }).catch(() => null);
-  if (!r || r.statusCode !== 200) return null;
-  return new Response(r.stream).text();
+  const { data } = await lesJson<unknown>(sti).catch(() => ({ data: null }));
+  return data == null ? null : JSON.stringify(data);
 }
 
 /** Tar en full kopi nå. Returnerer oversikten over hva som ble kopiert. */
