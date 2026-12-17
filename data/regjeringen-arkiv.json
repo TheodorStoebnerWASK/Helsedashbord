@@ -2317,5 +2317,23 @@
   "dato": "2026-12-16T08:30:00.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197686": {
+  "dep": 421,
+  "tittel": "Regjeringen legger frem Demensplan 2035",
+  "beskrivelse": "Regjeringen vil at alle personer med en demensdiagnose og deres pårørende skal oppleve helhetlige og sammenhengende tjenester, og tar i den nye Demensplan 2035 flere grep for å få dette til. – Norge skal være i verdenstoppen på gode helse- og omsorgstjenester til personer med demens, sier helse- og omsorgsminister Jan Christian Vestre.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-legger-frem-demensplan-2035/id3197686/",
+  "dato": "2026-12-17T10:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197726": {
+  "dep": 421,
+  "tittel": "Demensplan 2035",
+  "beskrivelse": "Regjeringen vil at Norge skal være verdensledende i helse- og omsorgstjenester til personer med demens. Demensplan 2035 har som mål at alle med demens og deres pårørende får tidlig, sammenhengende og kunnskapsbasert hjelp.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/demensplan-2035/id3197726/",
+  "dato": "2026-12-17T10:00:00.000Z",
+  "type": "Dokument",
+  "feed": "Dokument"
  }
 }
