@@ -3827,7 +3827,7 @@
  "193493": {
   "dep": 421,
   "tittel": "St.meld. nr. 43 (1999-2000) - Om akuttmedisinsk beredskap",
-  "lenke": "https://www.regjeringen.no/no/dokumenter/stmeld-nr-43-1999-2000-/id193493/",
+  "lenke": "https://www.regjeringen.no/no/dokument/id2000006/?sortby=1&page=1&topic=1427&from=01.01.2012&to=31.12.2012&documenttype=dokumenter/nouer&ownerid=298&term=usa",
   "dato": "2000-06-30T09:58:21.000Z",
   "type": "Stortingsmelding",
   "feed": "Dokument",
@@ -21051,7 +21051,7 @@
   "fast": true
  },
  "2619932": {
-  "dep": 545,
+  "dep": 298,
   "tittel": "Utredning: Sammenslåing/Samordning Frifond organisasjon og nasjonal grunnstøtte",
   "beskrivelse": "I dette prosjektet har Rambøll undersøkt muligheten for å samordne eller sammenslå tilskuddsordningene Frifond organisasjon og nasjonal grunnstøtte.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/utredning-sammenslaingsamordning-frifond-organisasjon-og-nasjonal-grunnstotte/id2619932/",
@@ -75619,6 +75619,16 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197711": {
+  "dep": 545,
+  "tittel": "Høring av utredningen av operapensjonsordningen",
+  "beskrivelse": "Kultur- og likestillingsdepartementet sender med dette på høring en ekstern utredning av operapensjonsordningen for de kunstnerisk ansatte ved Den Norske Opera & Ballett, som er omfattet av operapensjonsloven. Utredningen er utarbeidet av Menon Economics i samarbeid med Formue Pensjonsrådgivning, Aksio og Hauk Heyerdahl.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-av-utredningen-av-operapensjonsordningen/id3197711/",
+  "dato": "2026-12-17T13:37:20.000Z",
+  "type": "Høring",
+  "feed": "Dokument",
+  "fast": true
+ },
  "3197715": {
   "dep": 380,
   "tittel": "Endringer i lover og regler fra 1. januar 2027 fra Forsvarsdepartementet",
@@ -75647,6 +75657,16 @@
   "feed": "Dokument",
   "fast": true
  },
+ "3197764": {
+  "dep": 545,
+  "tittel": "Utredning av operapensjonsordningen",
+  "beskrivelse": "På oppdrag for Kultur- og likestillingsdepartementet har Menon Economics utredet problemstillinger knyttet til pensjonsordningen for ballettdansere, sangsolister og korsangere ved Den Norske Opera & Ballett.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/utredning-av-operapensjonsordningen/id3197764/",
+  "dato": "2026-12-17T13:34:17.000Z",
+  "type": "Rapport",
+  "feed": "Dokument",
+  "fast": true
+ },
  "3197786": {
   "dep": 709,
   "tittel": "Førebels kvote på makrell på 83 858 tonn i 2027",
@@ -75665,6 +75685,24 @@
   "type": "Rapport",
   "feed": "Dokument",
   "fast": true
+ },
+ "3197799": {
+  "dep": 545,
+  "tittel": "Utredning om operapensjonsordningen sendes på høring",
+  "beskrivelse": "Kultur- og likestillingsdepartementet har mottatt en utredning av operapensjonsordningen som nå sendes på høring. Utredningen skal danne grunnlag for å vurdere endringer i pensjonsordningen, samt mulige overgangsordninger og tilpasninger etter pensjonsreformen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/utredning-om-operapensjonsordningen-sendes-pa-horing/id3197799/",
+  "dato": "2026-12-17T13:40:24.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197808": {
+  "dep": 545,
+  "tittel": "Nytt styre i Fond for lyd og bilde 2027–2029",
+  "beskrivelse": "Kultur- og likestillingsdepartementet har oppnemnt nytt styre i Fond for lyd og bilde for perioden 2027 til 2029. Musikar, medievitar og gründer Thomas Ryjord er ny styreleiar. Han har lang fartstid i kulturbransjen, mellom anna som dagleg leiar i Trondheim Calling.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/nytt-styre-i-fond-for-lyd-og-bilde-20272029/id3197808/",
+  "dato": "2026-12-17T12:55:17.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  },
  "3197811": {
   "dep": 668,
