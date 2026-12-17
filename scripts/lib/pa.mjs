@@ -77,6 +77,25 @@ function lesUkeCsv(csv) {
 }
 const csvUrl = (type, id, fra, til) => `${POP}lastned.csv?tabell=liste_galluper&type=${type}&start=${fra}&slutt=${til}&kommuneid=${id}`;
 
+/** Lokale målinger som er publisert, men ennå ikke er hos Poll of polls (config/pa/malinger-manuell.json). Legges bare til
+ *  når Poll of polls ikke har en måling fra samme byrå innen sju dager. */
+export function leggTilManuelleLokale(lokalt, manuell, logg = () => {}) {
+  let n = 0;
+  for (const [nr, liste] of Object.entries(manuell?.fylker || {})) {
+    const e = lokalt.fylker?.[nr];
+    if (!e) continue;
+    for (const m of liste) {
+      const finnes = e.malinger.some((x) => x.b === m.b && Math.abs(Date.parse(x.d) - Date.parse(m.d)) <= 7 * 864e5);
+      if (finnes) continue;
+      const { kilde, n: svar, felt, ...rest } = m;
+      e.malinger.push({ ...rest, manuell: true, kilde, svar, felt });
+      e.malinger.sort((a, b) => a.d.localeCompare(b.d));
+      n++;
+    }
+  }
+  if (n) logg(`Målinger: ${n} lokale målinger lagt til manuelt (ikke hos Poll of polls ennå)`);
+}
+
 /** Lokale målinger for alle kommuner og fylker. Tar noen minutter, så det gjøres én gang i døgnet (ellers gjenbrukes forrige). */
 async function hentLokaleMalinger({ kommuner, fylker, gammel, logg }) {
   const idag = new Date().toISOString().slice(0, 10);
@@ -152,6 +171,7 @@ export async function hentMalinger({ fra = '2008-01-01', logg = console.log, rot
     const kart = async (fil, felt, navnFelt) => JSON.parse(await (await import('node:fs/promises')).readFile(`${rot}public/kart/${fil}.json`, 'utf8')).features.map((f) => ({ nr: String(f.properties[felt] || f.properties.id), navn: f.properties[navnFelt] || f.properties.name }));
     lokalt = await hentLokaleMalinger({ kommuner: await kart('kommuner', 'kommunenummer', 'kommunenavn'), fylker: await kart('fylker', 'fylkesnummer', 'fylkesnavn'), gammel: gammel?.lokalt, logg });
   } catch (e) { logg(`ADVARSEL: lokale målinger feilet (${e.message.slice(0, 80)})`); }
+  if (lokalt) leggTilManuelleLokale(lokalt, JSON.parse(await (await import('node:fs/promises')).readFile(`${rot}config/pa/malinger-manuell.json`, 'utf8').catch(() => '{}')), logg);
   const kommentarer = await hentKommentarer(gammel?.kommentarer, logg);
   return { oppdatert: new Date().toISOString(), kilde: 'pollofpolls.no', partier, malinger, snitt, valg, lokalt, kommentarer };
 }

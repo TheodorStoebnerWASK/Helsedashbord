@@ -1,0 +1,13 @@
+{
+  "merknad": "Lokale målinger som ennå ikke er hos Poll of polls. Fjernes automatisk fra visningen når Poll of polls har samme måling (samme byrå, innen sju dager).",
+  "fylker": {
+    "55": [
+      { "d": "2026-12-17", "b": "Norstat", "o": "NRK", "n": 801, "felt": "8.–14.12.2026", "kilde": "https://www.nrk.no/artikkel/ida-og-dagfinn-med-nok-ei-supermaling-ma-mobilisere-sofavelgerne-1536202",
+        "p": { "Ap": 18.5, "Høyre": 15.0, "Frp": 31.9, "SV": 9.2, "Sp": 6.2, "KrF": 3.3, "Venstre": 1.0, "MDG": 3.1, "Rødt": 8.8, "Andre": 3.1 }, "m": {} }
+    ],
+    "18": [
+      { "d": "2026-12-17", "b": "Norstat", "o": "NRK", "n": 802, "felt": "8.–14.12.2026", "kilde": "https://www.nrk.no/artikkel/ida-og-dagfinn-med-nok-ei-supermaling-ma-mobilisere-sofavelgerne-1536202",
+        "p": { "Ap": 20.0, "Høyre": 14.5, "Frp": 27.1, "SV": 5.2, "Sp": 11.6, "KrF": 2.3, "Venstre": 3.6, "MDG": 2.3, "Rødt": 9.7, "Andre": 3.7 }, "m": {} }
+    ]
+  }
+}
