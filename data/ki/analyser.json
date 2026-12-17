@@ -44,8 +44,8 @@
     },
     {
      "id": "einnsyn-jp_01m7w7e6dce76vh3b3f9ze306b",
-     "versjon": "5",
-     "hash": "0c3ed72f2db55520"
+     "versjon": "6",
+     "hash": "e9aa0e79e0455d91"
     },
     {
      "id": "einnsyn-jp_01m8v465sxep9s0htfqc9yhnfh",
@@ -60,15 +60,16 @@
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-15",
+   "dato": "2026-12-17",
    "ingenFunn": false,
-   "overskrift": "Prop. 37 L: unntak for skadeforsikring fra hvitvaskingsloven og frivillig FIU-rapportering",
-   "hvaSkjer": "Finansdepartementet foreslår å unnta skadeforsikring fra hvitvaskingsloven og å innføre en ny § 16-2 a i finansforetaksloven for frivillig rapportering til FIU. Proposisjonen er datert 2026-12-11 og er under Stortingets behandling.",
-   "konsekvenser": "For skadeforsikringsselskaper faller antihvitvaskingsplikter bort, noe som kan redusere kostnader til kundetiltak og rapportering. Usikkerheten gjelder hvilke forsikringsprodukter som omfattes, og hvordan det påvirker forsikringsselskapenes ansvar for kundekjennskap.",
-   "behov": "Vurdere om unntaket og den nye frivillige rapporteringshjemmelen berører forsikringsvirksomheter og gi innspill til Finans Norge eller Cefor før vedtak.",
-   "hvorforNaa": "Proposisjonen er fremmet 2026-12-11 og fulgt av høringsinnspill fra Cefor, Finans Norge og Finanstilsynet.",
+   "overskrift": "Prop. 37 L: unntak for skadeforsikring og klarere frivillig rapportering til FIU",
+   "hvaSkjer": "Finansdepartementet foreslår å unnta skadeforsikring fra hvitvaskingsloven og innføre ny § 16-2 a i finansforetaksloven om frivillig rapportering til FIU. Forslaget skal tydeliggjøre at taushetsplikt ikke hindrer slik rapportering.",
+   "konsekvenser": "For betalingsforetak og e-pengeforetak endres i første rekke rapporteringsgrunnlaget, ikke plikter: de har allerede rapporteringsplikt og kan rapportere frivillig uten å bryte taushetsplikten. Kilden beskriver ikke konkrete kostnads- eller inntektsvirkninger for enkeltselskaper.",
+   "behov": "Løpende monitorering av Prop. 37 L i Stortinget for å avklare om bestemmelsen om frivillig FIU-rapportering endrer rammevilkårene for betalingsforetak og e-pengeforetak.",
+   "hvorforNaa": "Proposisjonen er datert 11. desember 2026 og er et formelt lovforslag til Stortinget.",
    "tidspunkt": "ikke oppgitt",
    "tjenester": [
+    "Løpende politisk monitorering",
     "Analyse av politiske og regulatoriske rammevilkår"
    ],
    "vindu": "aktuell mulighet",
@@ -76,45 +77,70 @@
    "foreslatteSelskaper": [],
    "salgsmulighet": false,
    "status": "formelt forslag",
-   "aktor": "regjeringen",
+   "aktor": "departement eller direktorat",
    "selskaper": [],
    "avviste": [
     "918713867",
     "919932465",
+    "920428959",
     "997523814",
     "921695322",
+    "919041021",
+    "917351538",
+    "920970931",
     "831247592"
    ],
    "berorteTyper": [
+    "betalingsforetak",
+    "e-pengeforetak",
     "skadeforsikring",
-    "kredittinstitusjoner",
-    "betalingstjenesteytere",
-    "e-pengeutstedere",
-    "skatterådgivere"
+    "advokater og skatterådgivere"
    ],
    "prioritet": "lav",
-   "prioritetGrunn": "Kandidatlisten (e-pengeforetak og betalingsforetak) har ingen dokumentert kobling til de foreslåtte endringene i kilden.",
+   "prioritetGrunn": "Konkret lovforslag, men kildene viser ingen direkte konsekvens for identifiserte kandidater utover en tydeliggjøring av taushetsplikt ved frivillig rapportering.",
    "betydning": "lav",
    "hast": "lav",
-   "sikkerhet": "lav",
+   "sikkerhet": "middels",
    "kilde": {
-    "utdrag": "af23a4ec4ef2",
-    "sitat": "Departementet foreslår endringer i hvitvaskingsloven § 4 for å unnta skadeforsikring fra hvitvaskingsloven.",
+    "utdrag": "c64cfad2f51a",
+    "sitat": "De viser til at Finland, som tidligere har hatt tilsvarende regulering, foreslår å oppheve den.",
     "dok": "kudos-a36f7c35-fb54-4b06-a30e-2a22c0b1825c",
     "side": 12,
-    "kapittel": "3.1.5 Departementets vurdering",
-    "avsnitt": 45
+    "kapittel": "3.1.4 Høringsinstansenes syn",
+    "avsnitt": 44
    },
    "usikkerhet": {
-    "fakta": "Proposisjonen foreslår unntak for skadeforsikring og ny § 16-2 a i finansforetaksloven om frivillig FIU-rapportering. Arbeidsgruppen omtaler også mulig beløpsgrense for kontanter, uten å foreslå den.",
-    "mulig": "Endringene kan påvirke compliance-kostnader for forsikringsselskaper og gi nye vilkår for skatterådgivere under hvitvaskingsloven.",
-    "vurdering": "Kandidatselskapene er betalingsaktører, og kilden viser ingen direkte kobling til dem. Kontroller i originaldokumentet om beløpsgrensen er foreslått eller bare utredet."
+    "fakta": "Prop. 37 L (2026, 2027) fra Finansdepartementet, datert 11.12.2026, foreslår unntak for skadeforsikring fra hvitvaskingsloven (§ 4) og ny § 16-2 a i finansforetaksloven om frivillig rapportering til FIU. Ikrafttredelse og Stortingets behandling er ikke oppgitt i utdragene.",
+    "mulig": "Betalingsforetak og e-pengeforetak kan få større trygghet for å rapportere mistenkelige forhold frivillig. Beløpsgrense for kontanter er kun vurdert av arbeidsgruppen og er ikke foreslått i proposisjonen.",
+    "vurdering": "Kandidatselskapene har lisens, men kilden viser ingen konkret endring i deres vilkår som kan forklares. Endringene om skatterådgivere og kontanter berører ikke kandidatene direkte. Ikke salgsmulighet nå; følges med til Stortingets behandling."
    },
    "historisk": false,
    "varsle": false,
-   "endringer": [],
-   "nokkeltall": [],
-   "kostnad": 0.00159
+   "endringer": [
+    {
+     "type": "unntak og avgrensning",
+     "tekst": "Skadeforsikring foreslås unntatt fra hvitvaskingsloven (§ 4)."
+    },
+    {
+     "type": "rapporteringskrav",
+     "tekst": "Ny § 16-2 a i finansforetaksloven legger til rette for frivillig rapportering til FIU, og taushetsplikt skal ikke hindre dette."
+    },
+    {
+     "type": "unntak og avgrensning",
+     "tekst": "Unntaket fra rapporteringsplikt for advokater og andre rettshjelpere skal også gjelde når de er underlagt hvitvaskingsloven på grunn av skatterådgivning (§ 26 tredje ledd)."
+    }
+   ],
+   "nokkeltall": [
+    {
+     "verdi": "20 000 kroner",
+     "hva": "Grense der næringsdrivende allerede kan nekte kontantbetaling, slik kilden beskriver eksisterende ordning."
+    },
+    {
+     "verdi": "10 000 euro",
+     "hva": "Grense for rapporteringsplikt til FIU ved kontantinnskudd og -betalinger i lokaler til kredittinstitusjoner, betalingstjenesteytere og e-pengeutstedere, slik kilden beskriver gjeldende ordning."
+    }
+   ],
+   "kostnad": 0.004888
   },
   "pa:innfrakt-melk": {
    "sak": "innfrakt-melk",
@@ -4396,7 +4422,7 @@
   }
  },
  "ko": {
-  "tid": "2026-12-16T21:44:33.408Z",
+  "tid": "2026-12-17T01:25:29.810Z",
   "antall": 0,
   "saker": []
  }
