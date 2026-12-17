@@ -392,7 +392,17 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   useEffect(() => {
     fetch(sektor === 'helse' ? '/api/data' : `/api/${sektor}/data`)
       .then((r) => { if (r.status === 401) { location.href = sektor === 'helse' ? '/login' : `/login?til=${sektor}`; throw new Error('401'); } return r.json(); })
-      .then(setData)
+      .then((d: Data) => {
+        setData(d);
+        // Public Affairs: elementer fra tidligere perioder hentes etter at siden er vist og legges til i datagrunnlaget
+        if (d.meta.eldre) {
+          const hent = () => fetch(`/api/${sektor}/data/eldre`).then((r) => (r.ok ? r.json() : null))
+            .then((x: { elementer: Data['elementer'] } | null) => { if (x?.elementer?.length) setData((n) => (n ? { ...n, elementer: [...n.elementer, ...x.elementer] } : n)); })
+            .catch(() => {});
+          const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
+          if (w.requestIdleCallback) w.requestIdleCallback(hent, { timeout: 3000 }); else setTimeout(hent, 1500);
+        }
+      })
       .catch((e) => e.message !== '401' && setFeil('Kunne ikke laste data.'));
     const lesHash = () => {
       // Gamle adresser til Velgerne (før den tematiske inndelingen) peker til de nye underfanene

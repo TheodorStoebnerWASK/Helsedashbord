@@ -77,6 +77,8 @@ export interface Data {
     ki: string;
     kiAndel: number;
     antall: Record<ElementType, number>;
+    /** WA Public Affairs: antall elementer fra tidligere perioder som hentes separat (/api/pa/data/eldre) */
+    eldre?: number;
   };
   taksonomi: { kategorier: Kategori[]; temaer: Tema[] };
   komite: { id: string; navn: string; medlemmer: string[]; roller: Record<string, string> };
