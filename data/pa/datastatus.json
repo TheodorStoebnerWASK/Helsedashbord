@@ -1,29 +1,29 @@
 {
- "kjort": "2026-12-17T14:40:46.608Z",
+ "kjort": "2026-12-17T17:25:52.076Z",
  "advarsler": [
-  "nøkkeltall produktivitet feilet (data.ssb.no svarte 429 (for mange forespørsler) tre ganger)"
+  "nøkkeltall bransjeVolum feilet (data.ssb.no svarte 429 (for mange forespørsler) tre ganger)"
  ],
  "kilder": {
   "dashboard.json": {
-   "oppdatert": "2026-12-17T14:40:46.355Z"
+   "oppdatert": "2026-12-17T17:25:51.802Z"
   },
   "stortinget.json": {
-   "oppdatert": "2026-12-17T14:40:42.323Z"
+   "oppdatert": "2026-12-17T17:25:47.939Z"
   },
   "malinger.json": {
-   "oppdatert": "2026-12-17T14:38:07.164Z"
+   "oppdatert": "2026-12-17T17:21:50.431Z"
   },
   "lokal.json": {
-   "oppdatert": "2026-12-17T14:39:14.704Z"
+   "oppdatert": "2026-12-17T17:24:03.720Z"
   },
   "okonomi.json": {
-   "oppdatert": "2026-12-17T14:39:15.991Z"
+   "oppdatert": "2026-12-17T17:24:05.068Z"
   },
   "nokkeltall.json": {
-   "oppdatert": "2026-12-17T14:39:23.750Z"
+   "oppdatert": "2026-12-17T17:24:19.165Z"
   },
   "statsregnskap.json": {
-   "oppdatert": "2026-12-17T14:39:15.989Z"
+   "oppdatert": "2026-12-17T17:24:05.067Z"
   },
   "budsjettposter.json": {
    "oppdatert": "2026-12-17T08:30:11.340Z"
@@ -35,7 +35,7 @@
    "oppdatert": "2026-12-16T01:37:53.141Z"
   },
   "forvaltningsdatabasen.json": {
-   "oppdatert": "2026-12-11T04:07:04.415Z"
+   "oppdatert": "2026-12-17T17:19:47.560Z"
   },
   "marked.json": {
    "oppdatert": "2026-12-17T07:33:06.526Z",

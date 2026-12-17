@@ -67511,7 +67511,7 @@
   "feed": "Nyhet"
  },
  "3173713": {
-  "dep": 833,
+  "dep": 504,
   "tittel": "Statsbudsjettet 2027: Regjeringa løfter Nord-Noreg gjennom satsing på Forsvaret, beredskap og infrastruktur.",
   "beskrivelse": "I forslaget til statsbudsjett for 2027 foreslår regjeringa ei rekkje tiltak som støttar opp under levande lokalsamfunn og gir grunnlag for auka aktivitet i nord.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringa-lofter-nord-noreg-gjennom-satsing-pa-forsvaret-beredskap-og-infrastruktur/id3173713/",
@@ -75723,12 +75723,30 @@
   "feed": "Dokument",
   "fast": true
  },
+ "3197864": {
+  "dep": 421,
+  "tittel": "Justeringer i stønadsforskriften",
+  "beskrivelse": "Helse- og omsorgsdepartementet og Legeforeningen er enige om justeringer i stønadsforskriften og fastlegenes takster fra 1. januar 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/justeringer-i-stonadsforskriften/id3197864/",
+  "dato": "2026-12-17T15:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197867": {
   "dep": 298,
   "tittel": "Departementet anker dommen om Norsk vegansamfunn til Høyesterett",
   "beskrivelse": "Barne- og familiedepartementet er uenig i dommen fra Borgarting lagmannsrett der Norsk vegansamfunn fikk medhold om å bli registrert som livssynssamfunn etter trossamfunnsloven. Departementet har derfor besluttet å anke dommen til Høyesterett.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/departementet-anker-dommen-om-norsk-vegansamfunn-til-hoyesterett/id3197867/",
   "dato": "2026-12-17T14:07:40.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197893": {
+  "dep": 833,
+  "tittel": "Norden styrker samarbeidet for å bistå borgere i kriser i utlandet",
+  "beskrivelse": "De nordiske landene vil samarbeide enda tettere for å bistå egne borgere når alvorlige kriser oppstår i utlandet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/norden-styrker-samarbeidet-for-a-bista-borgere-i-kriser-i-utlandet/id3197893/",
+  "dato": "2026-12-17T16:01:34.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }

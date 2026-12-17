@@ -1609,7 +1609,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:18.275Z"
+   "sjekket": "2026-12-17T17:23:17.994Z"
   },
   "15": {
    "v": 3,
@@ -1679,7 +1679,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:19.803Z"
+   "sjekket": "2026-12-17T17:23:19.469Z"
   },
   "18": {
    "v": 2,
@@ -1698,7 +1698,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:23.621Z"
+   "sjekket": "2026-12-17T17:23:21.014Z"
   },
   "31": {
    "v": 2,
@@ -1963,7 +1963,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:27.889Z"
+   "sjekket": "2026-12-17T17:23:25.342Z"
   },
   "32": {
    "v": 2,
@@ -2648,14 +2648,14 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:34.828Z"
+   "sjekket": "2026-12-17T17:23:31.842Z"
   },
   "33": {
    "v": 2,
    "organer": [
     {
      "navn": "Hovedutvalg for kultur, idrett og folkehelse",
-     "url": "http://bfk.no/politikk/utvalg/hovedutvalg-for-kultur-idrett-og-folkehelse/",
+     "url": "https://bfk.no/politikk/utvalg/hovedutvalg-for-kultur-idrett-og-folkehelse/",
      "personer": [
       {
        "navn": "Kristin Løvaas Gjerde",
@@ -2671,7 +2671,7 @@
     },
     {
      "navn": "Hovedutvalg for opplæring",
-     "url": "http://bfk.no/politikk/utvalg/hovedutvalg-for-opplaring/",
+     "url": "https://bfk.no/politikk/utvalg/hovedutvalg-for-opplaring/",
      "personer": [
       {
        "navn": "Simen Murud",
@@ -2687,7 +2687,7 @@
     },
     {
      "navn": "Hovedutvalg for næring og innovasjon",
-     "url": "http://bfk.no/politikk/utvalg/hovedutvalg-for-naring-og-innovasjon/",
+     "url": "https://bfk.no/politikk/utvalg/hovedutvalg-for-naring-og-innovasjon/",
      "personer": [
       {
        "navn": "Roger Larsen",
@@ -2703,7 +2703,7 @@
     },
     {
      "navn": "Hovedutvalg for samferdsel",
-     "url": "http://bfk.no/politikk/utvalg/hovedutvalg-for-samferdsel/",
+     "url": "https://bfk.no/politikk/utvalg/hovedutvalg-for-samferdsel/",
      "personer": [
       {
        "navn": "Christopher Amundsen Wand",
@@ -2718,7 +2718,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:39.610Z"
+   "sjekket": "2026-12-17T17:23:35.257Z"
   },
   "34": {
    "v": 2,
@@ -3387,7 +3387,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:43.400Z"
+   "sjekket": "2026-12-17T17:23:39.192Z"
   },
   "39": {
    "v": 3,
@@ -3395,30 +3395,341 @@
     {
      "navn": "Fylkesutvalget",
      "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/fylkesutvalget/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Høyre Anne Strømøy",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Johanne W. Kirsebom",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Jan Birger Løken",
+       "parti": "H",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Venstre Dag N. Kristoffersen",
+       "parti": "V",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Fremskrittspartiet Ellen Eriksen",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Knut Anvik",
+       "parti": "FrP",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Kristelig Folkeparti Bror-Lennart Mentzoni",
+       "parti": "KrF",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Arbeiderpartiet Arild Theimann",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Mette Kalve",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Sosialistisk Venstreparti Lisa Agathe Winther",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Senterpartiet Per-Asbjørn Andvik",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "De Grønne Harald Kjær Moskvil",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Rødt André Heggheim",
+       "parti": "R",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for inkludering, idrett og kultur",
      "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-inkludering-idrett-og-kultur/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Jan Birger Løken",
+       "parti": "H",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Petter Berg",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Odin Thune",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tom Andreas Bøen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Nicolai Bratsberg",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Mette Kalve",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Katharina Halvorsen Nygaard",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ellen Eriksen",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Benedichte Lyngås",
+       "parti": "KrF",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ketil Teigen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Marie Hernes Rød",
+       "parti": "MDG",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for næring, klima og miljø",
      "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-naring-og-reiseliv/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Dag N. Kristoffersen",
+       "parti": "V",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Anna Pedersen",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Stig Arild Nilsen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Arild Theimann",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Heidi Ørnlo",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Elisabeth Irgens Hokstad",
+       "parti": "SP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ingar Eikbråten",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Mari Pran",
+       "parti": "H",
+       "rolle": "Nestleder",
+       "type": "nestleder"
+      },
+      {
+       "navn": "Tine Ramberg",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Rune Høiseth",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Lisa Agathe Winther",
+       "parti": "SV",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for samferdsel",
      "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-samferdsel/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Knut Anvik",
+       "parti": "FrP",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Suzy Christina Haugan",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Liv Karto",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Stian Hauenschild",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Fabian Wahl Sandvold",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Per-Asbjørn Andvik",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Silje Iren Klemetvold",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bror-Lennart Mentzoni",
+       "parti": "KrF",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Pål Ese",
+       "parti": "Uavhengig",
+       "type": "medlem"
+      },
+      {
+       "navn": "Liselotte Aune Lee",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Harald Kjær Moskvil",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tonje Granmo",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Rune Berg",
+       "parti": "Frp",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for utdanning",
      "url": "https://www.vestfoldfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-utdanning-og-kompetanse/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Lasse Berntzen",
+       "parti": "H",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Mats Flåtten",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ola Buvik Skedsmo",
+       "parti": "FrP",
+       "rolle": "Nestleder",
+       "type": "nestleder"
+      },
+      {
+       "navn": "Atle Bonstad",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "André Heggheim",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ole Henrik Olsen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Johanne W. Kirsebom",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Camilla Bilstad Johannessen",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Elin Agdestein Gran",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Pernille R. Grung",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Jørgen Elstad",
+       "parti": "Frp",
+       "type": "medlem"
+      }
+     ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:44.968Z"
+   "sjekket": "2026-12-17T17:23:42.655Z"
   },
   "40": {
    "v": 3,
@@ -3426,30 +3737,306 @@
     {
      "navn": "Fylkesutvalget",
      "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/fylkesutvalget/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Arbeiderpartiet Sven Tore Løkslid",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Martine Tinderholt Øverland",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Hilde Alice Vågslid",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Senterpartiet Terje Riis-Johansen",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Anne-Nora Oma Dahle",
+       "parti": "Sp",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Høyre Gunn Marit Helgesen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Veslemøy Wåle Gjestrud",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Fremskrittspartiet Thorleif Fluer Vikre",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Celina Hristov",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Sosialistisk Venstreparti Baiba Sheine",
+       "parti": "SV",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Rødt Pål Berby",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Kristelig Folkeparti Anders Rambekk",
+       "parti": "KrF",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tommy Hans Andersen",
+       "parti": "INP",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for kultur, reiseliv og frivillighet",
      "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-kultur-folkehelse-tannhelse-og-idrett/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Hilde Alice Vågslid",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Torgeir Bakken",
+       "parti": "AP",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Gunn Marit Helgesen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bent Frode Bystrøm",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bjørn Magne Langkås",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Jan Egil Weiseth",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Unni Wærstad",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Heidi Therese Herum",
+       "parti": "SP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Henriette Fluer Vikre",
+       "parti": "FRP",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for samferdsel",
      "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-samferdsel/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Anne-Nora Oma Dahle",
+       "parti": "Sp",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Birger Hovden",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Benedikte Nes",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Petter Ellefsen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Kim Kise",
+       "parti": "Uavhengig",
+       "type": "medlem"
+      },
+      {
+       "navn": "Torgeir Fossli",
+       "parti": "V",
+       "type": "medlem"
+      },
+      {
+       "navn": "Martine Tinderholt Øverland",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Sigvald Oppebøen Hansen",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Gro Helga Lilleland",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Anders Rambekk",
+       "parti": "Krf",
+       "type": "medlem"
+      },
+      {
+       "navn": "Veslemøy Wåle Gjestrud",
+       "parti": "H",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for næring, industri og klima",
      "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-naring-og-reiseliv/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Baiba Sheine",
+       "parti": "SV",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Ada Josefine Romsdalen",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Marius Schulze",
+       "parti": "MDG",
+       "type": "medlem"
+      },
+      {
+       "navn": "Tonje Harbek Brokke",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Thorleif Fluer Vikre",
+       "parti": "FrP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Bjørn Rudborg",
+       "parti": "AP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Silje Laland Tinnesand Moe",
+       "parti": "AP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Nikolai Boye",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Celina Hristov",
+       "parti": "Frp",
+       "type": "medlem"
+      }
+     ]
     },
     {
      "navn": "Hovedutvalg for utdanning, folkehelse og tannhelse",
      "url": "https://www.telemarkfylke.no/no/meny/politikk/politisk-organisering/utvalg/hovedutvalg-for-utdanning-og-kompetanse/",
-     "personer": []
+     "personer": [
+      {
+       "navn": "Stig Kolbjørnsen",
+       "parti": "Ap",
+       "rolle": "Leder",
+       "type": "leder"
+      },
+      {
+       "navn": "Veslemøy Wåle Gjestrud",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Nhan Kien Nguyen Huynh",
+       "parti": "Frp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Anders Rambekk",
+       "parti": "KrF",
+       "type": "medlem"
+      },
+      {
+       "navn": "Ewin Salih",
+       "parti": "R",
+       "type": "medlem"
+      },
+      {
+       "navn": "Torunn Hauen Aks",
+       "parti": "Ap",
+       "type": "medlem"
+      },
+      {
+       "navn": "Knut Jarle Sørdalen",
+       "parti": "Sp",
+       "type": "medlem"
+      },
+      {
+       "navn": "Fredrik Halsen",
+       "parti": "H",
+       "type": "medlem"
+      },
+      {
+       "navn": "Stine Margrethe Knutsdatter Stamland",
+       "parti": "FRP",
+       "type": "medlem"
+      },
+      {
+       "navn": "Lise Larsen",
+       "parti": "SV",
+       "type": "medlem"
+      },
+      {
+       "navn": "Peder Vigerust Søvde",
+       "parti": "Ap",
+       "type": "medlem"
+      }
+     ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:46.543Z"
+   "sjekket": "2026-12-17T17:23:45.011Z"
   },
   "42": {
    "v": 2,
@@ -3801,7 +4388,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:49.738Z"
+   "sjekket": "2026-12-17T17:23:47.816Z"
   },
   "46": {
    "v": 2,
@@ -3823,7 +4410,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:15:52.004Z"
+   "sjekket": "2026-12-17T17:23:49.925Z"
   },
   "50": {
    "v": 3,
@@ -3854,7 +4441,7 @@
      "personer": []
     }
    ],
-   "sjekket": "2026-12-10T15:15:57.065Z"
+   "sjekket": "2026-12-17T17:23:54.438Z"
   },
   "55": {
    "v": 2,
@@ -4105,7 +4692,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:16:02.605Z"
+   "sjekket": "2026-12-17T17:24:00.802Z"
   },
   "56": {
    "v": 2,
@@ -4317,7 +4904,7 @@
      ]
     }
    ],
-   "sjekket": "2026-12-10T15:16:05.326Z"
+   "sjekket": "2026-12-17T17:24:03.718Z"
   }
  }
 }
