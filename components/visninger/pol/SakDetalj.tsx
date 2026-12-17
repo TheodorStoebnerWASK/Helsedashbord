@@ -29,7 +29,7 @@ export function SakDetalj({ id, tilbake }: { id: string; tilbake: () => void }) 
   if (!e) return (
     <>
       <button className="lenkeknapp" onClick={tilbake}>← Alle saker</button>
-      <p className="tomt">Fant ikke saken. Den kan være fjernet fra dataene, eller lenken kan være feil.</p>
+      <p className="tomt">{data.meta.eldre ? 'Laster saken …' : 'Fant ikke saken. Den kan være fjernet fra dataene, eller lenken kan være feil.'}</p>
     </>
   );
   const st = sakStatus(e);

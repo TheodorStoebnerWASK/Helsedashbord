@@ -1,11 +1,9 @@
-import data from '@/data/dashboard.json';
+import { helseData } from '@/lib/sektorData';
 import { CACHE } from '@/lib/delData';
 
 // Voteringene hentes av dashbordet etter at siden er vist. Beskyttet av middleware.
 export const dynamic = 'force-static';
 
-const ut = { voteringer: (data as { voteringer?: unknown[] }).voteringer || [] };
-
 export function GET() {
-  return Response.json(ut, { headers: CACHE });
+  return Response.json(helseData.voteringer, { headers: CACHE });
 }

@@ -19,7 +19,10 @@ export function Rapport() {
   useEffect(() => { setNokkel(new URLSearchParams(location.search).get('selskap') || ''); }, []);
   const { data: marked } = useLat<MarkedData>('/api/marked');
   const { data: acc } = useLat<AccessData>('/api/access');
-  const { data: data } = useLat<Data>('/api/data');
+  const { data: start } = useLat<Data>('/api/data');
+  // Rapporten ser to år tilbake, så sakene fra forrige stortingsperiode må med
+  const { data: eldre } = useLat<{ elementer: Data['elementer'] }>('/api/data/eldre');
+  const data = useMemo(() => (start && eldre ? { ...start, elementer: [...start.elementer, ...eldre.elementer] } : null), [start, eldre]);
   const { liste: nyheter, lastet: nyheterLastet } = useNyheter();
   const { data: kunder } = useKunder();
   const s = marked?.selskaper.find((x) => x.nokkel === nokkel);

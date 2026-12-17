@@ -393,20 +393,22 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
   const [tredje, setTredje] = useState(''); // undersiden i adressen (en sak, en profil)
 
   useEffect(() => {
-    fetch(sektor === 'helse' ? '/api/data' : `/api/${sektor}/data`)
+    const base = sektor === 'helse' ? '/api/data' : `/api/${sektor}/data`;
+    fetch(base)
       .then((r) => { if (r.status === 401) { location.href = sektor === 'helse' ? '/login' : `/login?til=${sektor}`; throw new Error('401'); } return r.json(); })
       .then((d: Data) => {
         setData(d);
         // Voteringene hentes i et eget svar etter at siden er vist og legges til i datagrunnlaget
         if (d.meta.voteringer) {
-          fetch(sektor === 'helse' ? '/api/data/voteringer' : `/api/${sektor}/data/voteringer`).then((r) => (r.ok ? r.json() : null))
+          fetch(`${base}/voteringer`).then((r) => (r.ok ? r.json() : null))
             .then((x: { voteringer: Data['voteringer'] } | null) => { if (x?.voteringer?.length) setData((n) => (n ? { ...n, voteringer: x.voteringer } : n)); })
             .catch(() => {});
         }
-        // Public Affairs: elementer fra tidligere perioder hentes etter at siden er vist og legges til i datagrunnlaget
+        // Saker fra tidligere stortingsperioder hentes etter at siden er vist og legges til i datagrunnlaget.
+        // meta.eldre settes til 0 når de er lagt til, så visningene vet at datagrunnlaget er komplett.
         if (d.meta.eldre) {
-          const hent = () => fetch(`/api/${sektor}/data/eldre`).then((r) => (r.ok ? r.json() : null))
-            .then((x: { elementer: Data['elementer'] } | null) => { if (x?.elementer?.length) setData((n) => (n ? { ...n, elementer: [...n.elementer, ...x.elementer] } : n)); })
+          const hent = () => fetch(`${base}/eldre`).then((r) => (r.ok ? r.json() : null))
+            .then((x: { elementer: Data['elementer'] } | null) => { if (x?.elementer) setData((n) => (n ? { ...n, elementer: [...n.elementer, ...x.elementer], meta: { ...n.meta, eldre: 0 } } : n)); })
             .catch(() => {});
           const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
           if (w.requestIdleCallback) w.requestIdleCallback(hent, { timeout: 3000 }); else setTimeout(hent, 1500);

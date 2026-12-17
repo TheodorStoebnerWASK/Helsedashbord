@@ -36,6 +36,7 @@ export function DekningMerknad({ periode }: { periode: string }) {
   const p = periodeAv(data, periode);
   if (!p) return null;
   const n = data.elementer.filter((e) => sesjonerI(data, periode).includes(e.sesjon)).length;
+  if (!n && data.meta.eldre) return <p className="merknad">Laster sakene fra {p.navn} …</p>;
   if (!n) return <p className="merknad">Dataene for {p.navn} er ikke hentet ennå. De hentes inn i bakgrunnen ved de neste oppdateringene.</p>;
   return (
     <p className="dempet liten-tekst">
