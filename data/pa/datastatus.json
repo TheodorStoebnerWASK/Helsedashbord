@@ -1,29 +1,29 @@
 {
- "kjort": "2026-12-17T12:13:57.198Z",
+ "kjort": "2026-12-17T13:00:55.823Z",
  "advarsler": [
-  "nøkkeltall produktivitet feilet (Cannot read properties of undefined (reading 'id'))"
+  "nøkkeltall konkurser feilet (Cannot read properties of undefined (reading 'id'))"
  ],
  "kilder": {
   "dashboard.json": {
-   "oppdatert": "2026-12-17T12:13:56.887Z"
+   "oppdatert": "2026-12-17T13:00:55.522Z"
   },
   "stortinget.json": {
-   "oppdatert": "2026-12-17T12:13:52.399Z"
+   "oppdatert": "2026-12-17T13:00:49.286Z"
   },
   "malinger.json": {
-   "oppdatert": "2026-12-17T12:10:42.575Z"
+   "oppdatert": "2026-12-17T12:57:38.841Z"
   },
   "lokal.json": {
-   "oppdatert": "2026-12-17T12:12:14.832Z"
+   "oppdatert": "2026-12-17T12:59:15.010Z"
   },
   "okonomi.json": {
-   "oppdatert": "2026-12-17T12:12:16.123Z"
+   "oppdatert": "2026-12-17T12:59:16.123Z"
   },
   "nokkeltall.json": {
-   "oppdatert": "2026-12-17T12:12:28.860Z"
+   "oppdatert": "2026-12-17T12:59:26.130Z"
   },
   "statsregnskap.json": {
-   "oppdatert": "2026-12-17T12:12:16.120Z"
+   "oppdatert": "2026-12-17T12:59:16.120Z"
   },
   "budsjettposter.json": {
    "oppdatert": "2026-12-17T08:30:11.340Z"

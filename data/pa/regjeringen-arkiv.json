@@ -71330,7 +71330,7 @@
  },
  "3190681": {
   "dep": 421,
-  "tittel": "Nytt skritt på veien mot helsereform: : Vestre tok imot Helsereformutvalgets forslag",
+  "tittel": "Nytt skritt på veien mot helsereform: Vestre tok imot Helsereformutvalgets forslag",
   "beskrivelse": "Helse- og omsorgsminister Jan Christian Vestre fikk i dag overlevert Helsereformutvalgets utredning. Den vil være med å legge grunnlaget for regjeringens helsereform. – Vi skal lage pasientenes, pårørendes og fagfolkenes helsereform, sier Vestre.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/vestre-tok-imot-helsereformutvalgets-forslag/id3190681/",
   "dato": "2026-11-02T10:30:00.000Z",
@@ -74409,11 +74409,11 @@
  },
  "3196021": {
   "dep": 421,
-  "tittel": "Presseinvitasjon: BPA-ekspertutvalget overleverer sin rapport",
-  "beskrivelse": "Regjeringen har tidligere satt ned et ekspertutvalg om brukerstyrt personlig assistanse. Onsdag 16. desember overleverer utvalget sin rapport.",
-  "lenke": "https://www.regjeringen.no/no/aktuelt/bpa-ekspertutvalget-overleverer-sin-rapport/id3196021/",
-  "dato": "2026-12-07T14:00:58.000Z",
-  "type": "Presseinvitasjon",
+  "tittel": "BPA-ekspertutvalet overleverte sin rapport",
+  "beskrivelse": "Statssekretær Ellen Rønning-Arnesen tok onsdag 16. desember imot rapporten frå ekspertutvalet om brukarstyrt personleg assistanse (BPA).",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/bpa-ekspertutvalet-overleverte-sin-rapport/id3196021/",
+  "dato": "2026-12-16T08:29:00.000Z",
+  "type": "Nyhet",
   "feed": "Nyhet"
  },
  "3196042": {
@@ -75200,10 +75200,10 @@
  },
  "3197044": {
   "dep": 421,
-  "tittel": "Presseinvitasjon: Regjeringen legger frem ny demensplan",
-  "beskrivelse": "Torsdag 17. desember legger regjeringen frem ny demensplan hos Nasjonalforeningen for folkehelse. Pressen er velkommen til å delta.",
-  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-legger-frem-ny-demensplan/id3197044/",
-  "dato": "2026-12-14T09:40:37.000Z",
+  "tittel": "Presseinvitasjon: Regjeringa la fram ny demensplan",
+  "beskrivelse": "Torsdag 17. desember la regjeringa fram ny demensplan hjå Nasjonalforeninga for folkehelse.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringa-la-fram-ny-demensplan/id3197044/",
+  "dato": "2026-12-14T11:00:00.000Z",
   "type": "Presseinvitasjon",
   "feed": "Nyhet"
  },
@@ -75662,6 +75662,25 @@
   "beskrivelse": "Fafo i samarbeid med Framlent har, på oppdrag fra AID, gjennomført følgeforskning av forsøksprosjekter som har fått midler fra regjeringens Heltidspott for redusert bruk av deltid og økt bruk av heltid.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/folgeforskning-av-heltidspotten/id3197787/",
   "dato": "2026-12-17T11:05:04.000Z",
+  "type": "Rapport",
+  "feed": "Dokument",
+  "fast": true
+ },
+ "3197811": {
+  "dep": 668,
+  "tittel": "Endringar i lover og reglar frå 1. januar 2027 frå Klima- og miljødepartementet",
+  "beskrivelse": "Her er ei oversikt over viktige regelendringar frå 1. januar på ansvarsområdet til Klima- og miljødepartementet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/endringar-i-lover-og-regler-fra-1.-januar-2027-fra-klima-og-miljodepartementet/id3197811/",
+  "dato": "2026-12-17T12:41:46.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197846": {
+  "dep": 833,
+  "tittel": "Evaluering av Utenriksdepartement (UD) sin konsulære krisehåndtering",
+  "beskrivelse": "Midtøsten står i en vedvarende krise som involverer mange land i regionen og har alvorlige sikkerhetsmessige, politiske, økonomiske og humanitære konsekvenser. Krisen som her evalueres er den sammensatte konsulære krisen i perioden 28. februar til 13.mars 2026, det vil si krisen som rammet nordmenn og norsk næringsliv i regionen, i tillegg til utenrikstjenestens egne ansatte.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/evaluering-av-utenriksdepartement-ud-sin-konsulare-krisehandtering-midtosten-krisen-februar-og-mars-2026/id3197846/",
+  "dato": "2026-12-17T12:46:05.000Z",
   "type": "Rapport",
   "feed": "Dokument",
   "fast": true
