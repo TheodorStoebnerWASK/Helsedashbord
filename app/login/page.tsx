@@ -22,7 +22,11 @@ export default function Login() {
             setFeil('');
             const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pw, til }) });
             if (r.ok) location.href = (await r.json()).sti || '/';
-            else { setFeil(r.status === 503 ? 'Passordet er ikke satt opp ennå (miljøvariablene i Vercel).' : 'Feil passord.'); setJobber(false); }
+            else {
+              const vent = r.status === 429 ? Math.ceil(((await r.json().catch(() => ({}))).vent || 900) / 60) : 0;
+              setFeil(r.status === 503 ? 'Passordet er ikke satt opp ennå (miljøvariablene i Vercel).' : vent ? `For mange feil forsøk. Prøv igjen om ${vent} min.` : 'Feil passord.');
+              setJobber(false);
+            }
           }}
         >
           <label className="felt">

@@ -1,81 +1,118 @@
-# Helsepolitisk radar – Wergeland Apenes
+# WA-dashbord
 
-Dashbord for helse- og omsorgskomiteen og helsefeltet i Stortinget og regjeringen. Det dekker stortingsperioden 2025–2029, det vil si sesjon 2025–26 og 2026–27.
+Fire dashbord for Wergeland Apenes i én kodebase:
 
-## Innhold
+| Dashbord | Adresse | Passord (miljøvariabel) |
+|---|---|---|
+| WA Helse | `/` | `DASHBOARD_PASSWORD` |
+| WA Maritim | `/maritim` | `DASHBOARD_PASSWORD_MARITIM` |
+| WA Kritisk infrastruktur | `/kritisk` | `DASHBOARD_PASSWORD_KRITISK` |
+| WA Public Affairs | `/pa` | `DASHBOARD_PASSWORD_PA` |
 
-| Fane | Innhold |
+Produksjon: https://helsedashbord.vercel.app (Vercel-prosjektet «wergelandapenes», team WergelandApenes).
+
+Tekst i grensesnittet følger [`WA-SPRAKGUIDE.md`](WA-SPRAKGUIDE.md). Regler for utvikling står i [`CLAUDE.md`](CLAUDE.md).
+
+## Oppbygging
+
+```
+GitHub Actions ──► scripts/ henter offentlige data ──► data/*.json ──► commit ──► Vercel bygger
+                                                                                     │
+Nettleser ──► middleware (innlogging) ──► app/api/* ──► data/ (bygget inn) + lagring (Blob / Supabase)
+```
+
+- **Frontend og backend:** Next.js 15 på Vercel. API-rutene ligger i `app/api/`, grensesnittet i `components/`,
+  felles logikk i `lib/`.
+- **Offentlige data** (Stortinget, regjeringen.no, høringer, nyheter, Brønnøysund, SSB, anbud) hentes av skriptene i
+  `scripts/` og committes til `data/`. De bygges inn i API-rutene ved hver publisering.
+- **Egne data** (kunder, møter, notater, overvåking, tilbakemeldinger, KI-analyser) lagres i Vercel Blob gjennom
+  `lib/blobJson.ts`. Kode for Supabase er klar (`lib/supabase.ts`), men slås først på med `LAGRING=supabase`.
+  Egne data skal aldri ligge i repoet.
+
+### Datainnhenting (`.github/workflows/`)
+
+| Arbeidsflyt | Når (UTC) | Hva |
+|---|---|---|
+| `oppdater-data.yml` | 05:17 og 10:30, og når `scripts/` eller `config/` endres | Alle fire dashbord etter tur: Stortinget, regjeringen, høringsinnspill, nyheter, marked, tidlige signaler og anbud |
+| `pa-nyheter.yml` | Hver time 05–22 | Nyheter for WA Public Affairs |
+| `radar.yml` | 13:07 og 20:07 | Politisk radar (signaler, saker, selskapskoblinger) |
+| `pa-selskaper.yml` | Mandag 04:23 | Markedsregisteret for WA Public Affairs |
+| `ki-test.yml`, `probe.yml` | Manuelt | KI-test på historiske caser og sjekk av kilder |
+
+Hvert dashbord konfigureres i `config/` (`config/maritim/`, `config/kritisk/`, `config/pa/`, og roten for WA Helse).
+
+### Første lasting
+
+Dashbordet henter først den gjeldende stortingsperioden (`/api/data`, `/api/<sektor>/data`). Voteringer og saker
+fra tidligere perioder hentes etterpå fra `…/data/voteringer` og `…/data/eldre` (`lib/delData.ts`, `lib/sektorData.ts`).
+
+## KI
+
+- KI-agenten bruker Anthropic (`lib/ki/agent.ts`). Instruksene står i `PRINSIPPER`.
+- Kostnadsgrensen er 0,50 USD per kjøring og 20 USD per måned, felles for alle dashbord. Den håndheves i
+  `lib/ki/budsjett.ts`.
+- KI kjøres aldri ved sidevisning, søk eller filtrering. Analysene lagres og gjenbrukes.
+
+## Sikkerhet
+
+- **Innlogging:** et passord per dashbord, satt som miljøvariabel. Passordet gir en informasjonskapsel
+  (SHA-256 av passord og `AUTH_SECRET`, httpOnly, 30 dager). Mangler variabelen, slipper ingen inn på det dashbordet.
+- **Middleware** (`middleware.ts`) stenger alle sider og API-ruter for dem som ikke er innlogget på riktig dashbord.
+  API-ruter svarer 401.
+- **Sperre mot gjetting** (`lib/innloggingsvern.ts`): etter 10 feil forsøk fra samme adresse på 15 minutter
+  stenges innloggingen for adressen ut perioden. IP-adressen lagres ikke, bare en hash.
+- **Sikkerhetshoder** (`next.config.mjs`): siden kan ikke bygges inn i andre nettsider, og nettleseren gjetter ikke
+  filtyper. Vercel legger på HSTS.
+- **Hemmeligheter** står bare i Vercel-miljøvariabler og GitHub-secrets, aldri i koden. Repoet er offentlig.
+- E-postinnlogging per bruker er under arbeid. Når den er på plass, skal de felles passordene byttes.
+
+## Miljøvariabler
+
+Settes i Vercel (Settings → Environment Variables). Skriptene i Actions bruker GitHub-secrets med samme navn.
+
+| Variabel | Brukes til |
 |---|---|
-| **Oversikt** | Nøkkeltall, siste nytt, helsespørsmål per måned, temaer siste 90 dager, kommende høringer, mest aktive representanter |
-| **Store endringer** | Saker som kan bety omfattende endringer: lover, forskrifter, terskelverdier, reformer, nedleggelser og finansiering. KI-en begrunner hvert flagg |
-| **Temaer** | De fire kategoriene (Legemidler & Biotek, Medtek & diagnostikk, Digital Helse, Regulering & Politikk) med 22 undertemaer, trend og en egen side per tema |
-| **Spørsmål** | Skriftlige spørsmål, spørretime og interpellasjoner per parti, representant og tema, med sammenligning (per måned, kumulativt, per sesjon og samme periode i fjor) |
-| **Komiteen** | Medlemmene med bilde, aktivitet og temaer. Klikk på en person for å se profilen |
-| **Saker & høringer** | Høringskalender, saker til behandling, representantforslag per parti, også fra andre komiteer |
-| **Regjeringen** | Nyheter og dokumenter fra Helse- og omsorgsdepartementet: høringer, NOU-er, proposisjoner og strategier |
-
-Alle grafer har disse knappene:
-
-- **Kopier:** kopierer grafen som bilde, klar til å limes inn i PowerPoint.
-- **PNG:** laster ned grafen i høy oppløsning.
-- **PPT:** laster ned grafen som en ekte PowerPoint-graf. Den kan redigeres, og dataene ligger i et innebygd Excel-ark.
-- **+ Presentasjon:** legger grafen i en samling. Hele samlingen kan lastes ned som én PowerPoint med WA-forside.
-
-Helsespørsmål til andre statsråder, og helsesaker i andre komiteer, fanges også opp og merkes «Andre komiteer».
-
-## Design
-
-Dashbordet bruker WA-designsystemet fra nettsiden (`wask_website_2_0`):
-
-- `app/tokens.css` er kopiert uendret fra `web/assets/css/tokens.css`.
-- Fontene i `public/fonts/` er DM Sans og Source Serif 4 (SIL Open Font License).
-- Logoen er `public/wa-logo.svg`. Den hvite varianten er `public/wa-logo-hvit.svg`.
-
-Endres merkevaren på nettsiden, kopierer du `tokens.css` over på nytt. Komponentene i `app/globals.css` følger nettsidens regler:
-
-- firkantede hjørner
-- sperret versal på etiketter
-- blått bare ved hover og fokus
-- rødt bare som varsel
-
-## Slik fungerer det
-
-```
-GitHub Actions (06:17 hver dag + 13:17 på hverdager)
-  └─ scripts/update-data.mjs --ki
-       ├─ data.stortinget.no: spørsmål, saker, høringer, representanter
-       ├─ regjeringen.no: RSS fra HOD, lagres i data/regjeringen-arkiv.json
-       ├─ KI-klassifisering via GitHub Models (gratis, ingen API-nøkkel)
-       │    reserve: nøkkelordregler i config/taksonomi.json
-       └─ skriver data/dashboard.json → commit → Vercel publiserer automatisk
-```
-
-- **KI-en er gratis.** Den bruker GitHub Models med den innebygde `GITHUB_TOKEN` i Actions (modell `openai/gpt-4.1-mini`). Klassifiseringen lagres i `data/klassifisering.json`, så hver sak klassifiseres bare én gang. Hvis dagskvoten brukes opp, fortsetter jobben ved neste kjøring.
-- **Bilder** av representantene hentes direkte fra Stortingets API.
-- **Passordet** settes bare med miljøvariabelen `DASHBOARD_PASSWORD` i Vercel. Det står ikke i koden. Mangler variabelen, slipper ingen inn.
-
-## Oppsett (én gang)
-
-1. **GitHub:** Lag et **privat** repo og last opp denne mappen.
-2. **Actions:** Gå til *Settings → Actions → General → Workflow permissions* og velg *Read and write permissions*.
-3. **Første kjøring:** Gå til *Actions → Oppdater data → Run workflow*. Første kjøring KI-klassifiserer alt, ca. 1 400 saker, og tar 10–15 minutter.
-4. **Vercel:** Velg *Add New → Project*, importer repoet og legg inn miljøvariabelen `DASHBOARD_PASSWORD`. Velg også `AUTH_SECRET`, en tilfeldig tekst, og trykk *Deploy*.
-
-> Merk: Vercels gratisplan (Hobby) er bare for ikke-kommersiell bruk. For bruk i byrået trengs Vercel Pro (ca. 20 USD/mnd per bruker).
-
-## Tilpasning
-
-- **Temaer, nøkkelord og «store endringer»:** endres i `config/taksonomi.json`. Endringene brukes ved neste kjøring.
-  - Slett `data/klassifisering.json` hvis du vil KI-klassifisere alt på nytt.
-- **Roller i komiteen** (leder, nestleder osv.): legges inn i `config/komite-roller.json` som `{"roller": {"KJT": "Leder"}}`. Person-ID-en står i lenken til representanten på stortinget.no.
+| `DASHBOARD_PASSWORD`, `…_MARITIM`, `…_KRITISK`, `…_PA` | Passord per dashbord |
+| `AUTH_SECRET` | Salt for innloggingen. Byttes den, logges alle ut |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob (egne data) |
+| `ANTHROPIC_API_KEY` | KI-agenten |
+| `KI_MAANED_USD`, `KI_KJORING_USD` | Overstyrer KI-grensene (valgfritt) |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SUPABASE_*` | Supabase (settes av Vercel-integrasjonen) |
+| `LAGRING` | `supabase` flytter egne data fra Blob til Supabase. Uten den brukes Blob |
+| `DOFFIN_API_KEY` | GitHub-secret for norske anbud i WA Maritim og WA Kritisk infrastruktur |
 
 ## Lokalt
 
 ```bash
 npm install
-npm run data   # henter data, med regelbasert klassifisering
-echo 'DASHBOARD_PASSWORD=velg-et-passord' > .env.local
-npm run dev    # http://localhost:3000
+npm run data -- --sektor=maritim   # henter data for ett dashbord (helse, maritim, kritisk eller pa)
 ```
 
-Bak en proxy må Node få beskjed om å bruke den: `NODE_USE_ENV_PROXY=1 npm run data`.
+```bash
+echo 'DASHBOARD_PASSWORD=test' > .env.local
+echo 'AUTH_SECRET=en-lang-tilfeldig-tekst' >> .env.local
+npm run dev                        # http://localhost:3000
+```
+
+Bak en proxy: `NODE_USE_ENV_PROXY=1 npm run data`. Uten `BLOB_READ_WRITE_TOKEN` virker ikke kunder, møter og
+overvåking lokalt, men resten av dashbordet gjør det.
+
+## Tester
+
+```bash
+npx tsc --noEmit                       # typekontroll
+npx tsx scripts/radar-kvalitetstest.ts # signaler, saksmodell og selskapskoblinger mot historiske caser
+npx tsx scripts/access-test.ts         # Access-modellen i WA Helse
+npx tsx scripts/ki-budsjett-test.ts    # KI-budsjettet
+```
+
+## Design
+
+Dashbordet bruker WA-designsystemet fra nettsiden. `app/tokens.css` er kopiert uendret derfra, og fontene i
+`public/fonts/` er DM Sans og Source Serif 4 (SIL Open Font License). Endres merkevaren, kopieres `tokens.css` på nytt.
+
+## Data og personvern
+
+- Ingen kundenotater, kontaktpersoner, møte- eller pitchdata i repoet.
+- Offentlige jobbadresser fra Stortinget og publiserte høringsinnspill ligger i dataene, slik kildene publiserer dem.
+- Ingen e-postutsendelser, og ingen selskaper kontaktes automatisk.
