@@ -17,6 +17,11 @@ const TYPER = { 'cn-standard': 'Kunngjøring', 'cn-social': 'Kunngjøring', 'cn-
 const KI_KJOPER = /statens vegvesen|nye veier|bane ?nor|jernbanedirektorat|avinor|statnett|kystverket|\bnve\b|\b(\w+ )?energi\b|\bkraft|elvia|\blnett|glitre|\bvann\b|vannverk|avløp|\biks\b|\bhavn\b|\bhamn\b|ruter\b|skyss|kolumbus|\batb\b|brakar|\bdsb\b|sikkerhetsmyndighet|\bnkom\b|sporveien|bybanen|vegforum|enova|gassco|gassnova/i;
 const KI_ORD = /\b(road|roads|highway|tunnel|bridge|railway|airport|harbour|ferry|ferries|public transport|water supply|drinking water|wastewater|waste water|sewage|power grid|electricity|grid|energy|hydropower|wind power|district heating|broadband|data cent(re|er)s?|preparedness|crisis management|civil protection|critical infrastructure|security of supply|flood|landslide|climate adaptation)\b/i;
 
+// WA Maritim: maritime oppdragsgivere og ord (norsk og engelsk)
+const MAR_KJOPER = /kystverket|maritime authority|coastal administration|directorate of fisheries|institute of marine research|seafood council|food safety authority|sjøfartsdirektorat|fiskeridirektorat|havforskningsinstitutt|mattilsynet|kystvakt|redningsselskap|\bhavn\b|\bhamn\b|havnevesen|port of|ferje|ferge|hurtigbåt|fjord1|norled|torghatten|boreal sjø|sjømatråd|nofima|sintef ocean|fiskeri/i;
+const MAR_ORD = /\b(ship|ships|shipping|vessel|vessels|maritime|ferry|ferries|port|harbour|fisheries|fishing|aquaculture|seafood|offshore wind|marine)\b|skip|fartøy|maritim|ferje|ferge|hurtigbåt|havn|hamn|fiskeri|havbruk|akvakultur|sjømat|havvind|kystrute|farled/i;
+export const maritimTreff = (kjopere, tekst) => (MAR_KJOPER.exec(kjopere) || MAR_ORD.exec(tekst))?.[0]?.toLowerCase();
+
 // Hva slags oppdrag det er. Kunngjøringer som ikke passer noen av disse, tas ikke med.
 const OMRADER = [
   ['Kommunikasjon og samfunnskontakt', /\b(communication|communications|public relations|\bpr\b|public affairs|stakeholder|press|media relations|reputation|information work|information services|dialogue|engagement|lobby)/i],
@@ -62,6 +67,7 @@ export async function hentAnbud({ logg = console.log, dager = 365 } = {}) {
         beskrivelse: beskrivelse.slice(0, 700) || undefined,
         url: n.links?.html?.ENG || `https://ted.europa.eu/en/notice/-/detail/${n['publication-number']}`,
         ki: kiTreff ? kiTreff[0].toLowerCase() : undefined,
+        maritim: maritimTreff(oppdragsgiver.join(' '), tittel),
       });
     }
     if ((d.notices || []).length < 100) break;
@@ -118,7 +124,7 @@ export async function hentDoffin({ nokkel, logg = console.log, dager = 365 } = {
           oppdragsgiver: kjopere, sted: n.placeOfPerformance?.[0]?.name || n.locationId || undefined, publisert, frist: dato(forstStr(n.deadline, n.tenderDeadline)),
           verdi: Number(verdi) || undefined, valuta: n.estimatedValue?.currencyCode || (verdi ? 'NOK' : undefined),
           tjenester: [CPV[cpv]], cpv: [cpv], vinnere: [], beskrivelse: beskrivelse.slice(0, 700) || undefined,
-          url: `https://doffin.no/notices/${id}`, ki: ki ? ki[0].toLowerCase() : undefined, kilde: 'Doffin',
+          url: `https://doffin.no/notices/${id}`, ki: ki ? ki[0].toLowerCase() : undefined, maritim: maritimTreff(kjopere.join(' '), tittel), kilde: 'Doffin',
         });
       }
       await vent(7000); // holder oss godt innenfor grensen på forespørsler per minutt

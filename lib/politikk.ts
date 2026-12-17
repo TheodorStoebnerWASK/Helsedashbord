@@ -1,6 +1,6 @@
 // WA Helse › Politikk: felles regler for perioder, komiteen på en gitt dato, temaer, status og kalender.
 // Alt her bygger på dataene som hentes fra Stortinget, regjeringen.no og Nye metoder. Ingenting fylles inn.
-import type { AccessData, Data, Element } from './types';
+import type { AccessData, Data, Element, FastProsess } from './types';
 import { SPORSMAL_TYPER } from './types';
 
 export const iDag = () => new Date().toISOString().slice(0, 10);
@@ -208,17 +208,17 @@ export function nesteSteg(data: Data, e: Element): { tekst: string; dato?: strin
 }
 
 // ---------- Kalender ----------
-export type KalType = 'horing' | 'horingsfrist' | 'regfrist' | 'innstilling' | 'salen' | 'budsjett' | 'beslutningsforum' | 'bestillerforum';
+export type KalType = 'horing' | 'horingsfrist' | 'regfrist' | 'innstilling' | 'salen' | 'budsjett' | 'beslutningsforum' | 'bestillerforum' | 'fast';
 export interface KalHendelse {
   id: string; dato: string; type: KalType; tittel: string; url?: string; detalj?: string; komite?: string;
   /** Anslått dato (budsjettåret), ikke hentet fra en kilde */ omtrentlig?: boolean;
   /** Har klokkeslett fra kilden */ harTid?: boolean;
-  element?: string; omrade: 'storting' | 'regjering' | 'budsjett' | 'legemiddel';
+  element?: string; omrade: 'storting' | 'regjering' | 'budsjett' | 'legemiddel' | 'faste';
   /** Hva fristen gjelder, i klartekst */ gjelder?: string;
 }
 export const KAL_NAVN: Record<KalType, string> = {
   horing: 'Høring i Stortinget', horingsfrist: 'Innspillsfrist, Stortinget', regfrist: 'Høringsfrist, departementet', innstilling: 'Frist for innstilling', salen: 'Behandling i salen',
-  budsjett: 'Budsjettåret', beslutningsforum: 'Beslutningsforum', bestillerforum: 'Bestillerforum',
+  budsjett: 'Budsjettåret', beslutningsforum: 'Beslutningsforum', bestillerforum: 'Bestillerforum', fast: 'Fast prosess',
 };
 const tidFra = (iso: string) => { const k = new Date(iso).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' }); return k !== '00:00' && k !== '23:59'; };
 
@@ -236,6 +236,16 @@ function budsjettaret(aar: number): KalHendelse[] {
     h(11, 20, 'Budsjettforhandlinger og budsjettforlik', ''),
     h(12, 10, 'Finansdebatt og vedtak av statsbudsjettet', ''),
   ];
+}
+
+const MND = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+/** Faste prosesser som går igjen hvert år (eller annethvert). Uten fast dag plasseres de midt i måneden og merkes som anslått. */
+function fasteProsesser(liste: FastProsess[], aar: number): KalHendelse[] {
+  return liste.filter((p) => p.hyppighet === 'årlig' || (p.hyppighet === 'partall') === (aar % 2 === 0)).map((p) => ({
+    id: `fast-${p.id}-${aar}`, dato: `${aar}-${String(p.mnd).padStart(2, '0')}-${String(p.dag || 15).padStart(2, '0')}`, type: 'fast' as const, tittel: p.tittel, url: p.url,
+    omtrentlig: !p.dag, omrade: 'faste' as const, gjelder: p.hvorfor,
+    detalj: [p.type, p.nivaa, p.hvem, !p.dag ? (p.tilMnd ? `${MND[p.mnd - 1]} til ${MND[p.tilMnd - 1]}` : `i løpet av ${MND[p.mnd - 1]}`) : ''].filter(Boolean).join(' · '),
+  }));
 }
 
 /** Alle hendelser i kalenderen. Samme hendelse fra flere kilder tas bare med én gang. */
@@ -277,6 +287,7 @@ export function kalenderHendelser(data: Data, acc?: AccessData | null, horingsfr
   }
   const aar = new Date().getFullYear();
   ut.push(...budsjettaret(aar), ...budsjettaret(aar + 1));
+  for (const y of [aar, aar + 1]) ut.push(...fasteProsesser(data.kalender?.faste || [], y));
   const sett = new Set<string>();
   return ut.filter((h) => {
     const n = `${dag(h.dato)}|${h.type}|${h.tittel.toLowerCase().replace(/\s+/g, ' ').trim()}`;

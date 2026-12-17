@@ -10,15 +10,15 @@ import type { AccessData } from '@/lib/types';
 import { sakLenke, useSelskapsKobling, KildeMerke } from './felles';
 import { apneProfil } from '../ks/felles';
 
-type Filter = 'alle' | 'storting' | 'regjering' | 'horinger' | 'budsjett' | 'legemiddel' | 'arrangementer' | 'frister';
+type Filter = 'alle' | 'storting' | 'regjering' | 'horinger' | 'budsjett' | 'legemiddel' | 'faste' | 'arrangementer' | 'frister';
 const FILTER: { id: Filter; navn: string }[] = [
   { id: 'alle', navn: 'Alle' }, { id: 'storting', navn: 'Stortinget' }, { id: 'regjering', navn: 'Regjeringen' }, { id: 'horinger', navn: 'Høringer' },
-  { id: 'budsjett', navn: 'Budsjettåret' }, { id: 'legemiddel', navn: 'Legemiddeltilgang' }, { id: 'arrangementer', navn: 'Arrangementer' },
+  { id: 'budsjett', navn: 'Budsjettåret' }, { id: 'legemiddel', navn: 'Legemiddeltilgang' }, { id: 'faste', navn: 'Faste prosesser' }, { id: 'arrangementer', navn: 'Arrangementer' },
 ];
 const passer = (f: Filter, h: KalHendelse) =>
   f === 'alle' ? true : f === 'storting' ? h.omrade === 'storting' : f === 'regjering' ? h.omrade === 'regjering' : f === 'horinger' ? ['horing', 'horingsfrist', 'regfrist'].includes(h.type)
-  : f === 'budsjett' ? h.omrade === 'budsjett' : f === 'legemiddel' ? h.omrade === 'legemiddel' : f === 'frister' ? ['horingsfrist', 'regfrist', 'innstilling'].includes(h.type) : false;
-const OMRADE_NAVN: Record<KalHendelse['omrade'], string> = { storting: 'Politisk · Stortinget', regjering: 'Politisk · Regjeringen', budsjett: 'Budsjett', legemiddel: 'Regulatorisk · Nye metoder' };
+  : f === 'budsjett' ? h.omrade === 'budsjett' : f === 'legemiddel' ? h.omrade === 'legemiddel' : f === 'faste' ? h.omrade === 'faste' : f === 'frister' ? ['horingsfrist', 'regfrist', 'innstilling'].includes(h.type) : false;
+const OMRADE_NAVN: Record<KalHendelse['omrade'], string> = { storting: 'Politisk · Stortinget', regjering: 'Politisk · Regjeringen', budsjett: 'Budsjett', legemiddel: 'Regulatorisk · Nye metoder', faste: 'Fast prosess i sektoren' };
 
 const dagTekst = (iso: string) => new Date(iso).toLocaleDateString('nb-NO', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Oslo' });
 const kl = (iso: string) => new Date(iso).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' });
@@ -49,13 +49,13 @@ export function PolKalender() {
   return (
     <div className="pol-kalender">
       <div className="lokale-filtre">
-        <Segment etikett="Vis" verdi={filter === 'frister' ? 'alle' : filter} sett={setFilter} valg={FILTER.filter((f) => f.id !== 'legemiddel' || S().id === 'helse')} />
+        <Segment etikett="Vis" verdi={filter === 'frister' ? 'alle' : filter} sett={setFilter} valg={FILTER.filter((f) => (f.id !== 'legemiddel' || S().id === 'helse') && (f.id !== 'faste' || !!data.kalender?.faste?.length))} />
         <Segment etikett="Visning" verdi={visning} sett={setVisning} valg={[{ id: 'liste', navn: 'Liste' }, { id: 'maned', navn: 'Måned' }]} />
         {visning === 'liste' && <label className="bryter"><input type="checkbox" checked={passerte} onChange={(e) => setPasserte(e.target.checked)} /> Ta med siste 30 dager</label>}
       </div>
       <p className="kal-forklaring liten-tekst">
-        <span className="kal-nokkel kal-omrade-storting">Stortinget</span> <span className="kal-nokkel kal-omrade-regjering">Regjeringen</span> {S().id === 'helse' && <span className="kal-nokkel kal-omrade-legemiddel">Nye metoder</span>} <span className="kal-nokkel kal-omrade-budsjett">Budsjettåret</span>
-        <span className="dempet"> «Bekreftet» er datoer fra Stortinget, regjeringen.no{S().id === 'helse' ? ' og nyemetoder.no' : ''}. «Omtrentlig» er anslag ut fra hvordan budsjettåret pleier å gå. Klokkeslett vises bare når kilden oppgir det.</span>
+        <span className="kal-nokkel kal-omrade-storting">Stortinget</span> <span className="kal-nokkel kal-omrade-regjering">Regjeringen</span> {S().id === 'helse' && <span className="kal-nokkel kal-omrade-legemiddel">Nye metoder</span>} <span className="kal-nokkel kal-omrade-budsjett">Budsjettåret</span>{data.kalender?.faste?.length ? <> <span className="kal-nokkel kal-omrade-faste">Faste prosesser</span></> : null}
+        <span className="dempet"> «Bekreftet» er datoer fra Stortinget, regjeringen.no{S().id === 'helse' ? ' og nyemetoder.no' : ''}. «Omtrentlig» er anslag ut fra hvordan budsjettåret{data.kalender?.faste?.length ? ' og de faste prosessene' : ''} pleier å gå. Klokkeslett vises bare når kilden oppgir det.</span>
       </p>
       {filter === 'frister' && <p className="merknad">Viser frister: innspill til Stortinget, høringsfrister i departementet og frister for komiteens innstilling. <button className="lenkeknapp" onClick={() => setFilter('alle')}>Vis alt</button></p>}
       {filter === 'arrangementer' ? (

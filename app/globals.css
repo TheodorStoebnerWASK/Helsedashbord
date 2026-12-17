@@ -1477,6 +1477,7 @@ details.laer[open] > summary::before { content: '−'; }
 .helse .kal-omrade-regjering { border-left-color: #B23A2A !important; }
 .helse .kal-omrade-legemiddel { border-left-color: #1F7A52 !important; }
 .helse .kal-omrade-budsjett { border-left-color: #9A6D00 !important; }
+.helse .kal-omrade-faste { border-left-color: #5B4B8A !important; }
 .helse .kal-forklaring { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 0 0 var(--space-4); }
 .helse .kal-nokkel { border-left: 4px solid; padding-left: 6px; font-weight: 500; }
 .helse .kal-mnd-tittel { font: var(--type-subhead); font-size: 18px; margin: var(--space-5) 0 var(--space-2); text-transform: capitalize; }

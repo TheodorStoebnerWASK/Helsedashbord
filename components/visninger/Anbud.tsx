@@ -7,12 +7,18 @@ import { useLat } from './Innspill';
 import { useHusk } from '../husk';
 import { datoKort } from '@/lib/analyse';
 import { helSetning } from '@/lib/tekst';
+import { S, api } from '@/lib/sektor';
 
 interface Anbud {
   id: string; tittel: string; type: string; oppdragsgiver: string[]; sted?: string; publisert?: string; frist?: string;
   verdi?: number; valuta?: string; tjenester: string[]; omrader: string[]; vinnere: string[]; beskrivelse?: string; url: string; ki?: string;
 }
 interface AnbudData { oppdatert: string; kilde: string; anbud: Anbud[] }
+// Merket som settes ut fra oppdragsgiver og ord i kunngjøringen: «ki» i Kritisk infrastruktur, «maritim» i WA Maritim (lagt i samme felt)
+const MERKE: Record<string, { navn: string; forklaring: string }> = {
+  kritisk: { navn: 'Kritisk infrastruktur', forklaring: '«Kritisk infrastruktur» settes ut fra oppdragsgiver (for eksempel Statens vegvesen, Avinor, Statnett, VA-selskaper og havner) og ord i kunngjøringen.' },
+  maritim: { navn: 'Maritimt', forklaring: '«Maritimt» settes ut fra oppdragsgiver (for eksempel Sjøfartsdirektoratet, Kystverket, Fiskeridirektoratet, Mattilsynet, havner og ferjeselskaper) og maritime ord i tittelen.' },
+};
 
 const idag = () => new Date(Date.now() + 36e5).toISOString().slice(0, 10);
 const dagerTil = (d: string) => Math.round((new Date(d + 'T12:00').getTime() - Date.now()) / 864e5);
@@ -20,7 +26,8 @@ const kr = (v?: number, valuta?: string) => (v ? `${v >= 1e6 ? `${(v / 1e6).toLo
 const OMRADER = ['Kommunikasjon og samfunnskontakt', 'Beredskap og krise', 'Markedsføring og kampanjer', 'Rådgivning og analyse', 'Arrangement og konferanser'];
 
 export function Anbud() {
-  const { data, feil } = useLat<AnbudData>('/api/kritisk/anbud');
+  const { data, feil } = useLat<AnbudData>(api('anbud'));
+  const merke = MERKE[S().id] || MERKE.kritisk;
   const [vis, setVis] = useHusk('anbud.vis', 'apne');
   const [utvalg, setUtvalg] = useHusk('anbud.utvalg', 'ki');
   const [omrade, setOmrade] = useHusk('anbud.omrade', '');
@@ -49,12 +56,12 @@ export function Anbud() {
     <>
       <div className="stats kompakt">
         <Stat tall={unike.filter(erApen).length} etikett="åpne anbud" hint="kommunikasjon, rådgivning, beredskap og markedsføring" onClick={() => { setVis('apne'); setUtvalg('alle'); }} />
-        <Stat tall={apneKi} etikett="åpne innen kritisk infrastruktur" onClick={() => { setVis('apne'); setUtvalg('ki'); }} />
+        <Stat tall={apneKi} etikett={`åpne, ${merke.navn.toLowerCase()}`} onClick={() => { setVis('apne'); setUtvalg('ki'); }} />
         <Stat tall={snart} etikett="med frist innen 14 dager" />
       </div>
       <div className="lokale-filtre">
         <Segment etikett="Vis" verdi={vis} sett={setVis} valg={[{ id: 'apne', navn: 'Åpne' }, { id: 'tildelt', navn: 'Tildelt' }, { id: 'alle', navn: 'Alle siste år' }]} />
-        <Segment etikett="Oppdragsgivere" verdi={utvalg} sett={setUtvalg} valg={[{ id: 'ki', navn: 'Kritisk infrastruktur' }, { id: 'alle', navn: 'Alle offentlige' }]} />
+        {unike.some((a) => !a.ki) && <Segment etikett="Oppdragsgivere" verdi={utvalg} sett={setUtvalg} valg={[{ id: 'ki', navn: merke.navn }, { id: 'alle', navn: 'Alle offentlige' }]} />}
         <label className="velger">
           <span className="eyebrow">Type oppdrag</span>
           <select value={omrade} onChange={(e) => setOmrade(e.target.value)}>
@@ -81,7 +88,7 @@ export function Anbud() {
                 {a.vinnere.length > 0 && <p className="liten-tekst">Tildelt: <b>{a.vinnere.join(', ')}</b></p>}
                 <div className="element-merker">
                   {a.omrader.map((o) => <span key={o} className="stikkord">{o}</span>)}
-                  {a.ki && <span className="stikkord" title={`Gjenkjent på «${a.ki}»`}>Kritisk infrastruktur</span>}
+                  {a.ki && <span className="stikkord" title={`Gjenkjent på «${a.ki}»`}>{merke.navn}</span>}
                 </div>
               </div>
             </li>
@@ -90,7 +97,7 @@ export function Anbud() {
       )}
       <p className="dempet liten-tekst">
         Kilde: {data.kilde}, oppdatert {datoKort(data.oppdatert)}. {/doffin/i.test(data.kilde) ? 'Doffin har alle norske kunngjøringer, også de mindre; TED brukes i tillegg for anbud over EØS-terskelverdiene.' : 'TED har anbudene over EØS-terskelverdiene og oversetter titlene til engelsk; mindre anbud som bare kunngjøres på Doffin, kommer med når Doffin-nøkkelen er lagt inn.'}
-        «Kritisk infrastruktur» settes ut fra oppdragsgiver (for eksempel Statens vegvesen, Avinor, Statnett, VA-selskaper og havner) og ord i kunngjøringen.
+        {merke.forklaring}
       </p>
     </>
   );

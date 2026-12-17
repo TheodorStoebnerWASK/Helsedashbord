@@ -22,6 +22,7 @@ import { hentStatsforvaltning } from './lib/statsforvaltning.mjs';
 import { hentForvaltningsdatabasen } from './lib/forvaltningsdatabasen.mjs';
 import { SEKTORER } from './lib/sektorer.mjs';
 import { hentAnbud, hentDoffin } from './lib/anbud.mjs';
+import { hentTidligeSignaler } from './lib/tidlige-signaler.mjs';
 import { hentMalinger, hentLokal, hentStatsregnskap, hentRegjeringen, hentStatssekretarer } from './lib/pa.mjs';
 import { hentOkonomi } from './lib/okonomi.mjs';
 import { hentBudsjett, lesGulbok } from './lib/budsjett.mjs';
@@ -591,8 +592,21 @@ if (!ER_HELSE && !ALT) {
   } catch (e) { logg(`ADVARSEL: selskaper feilet (${e.message})`); }
 }
 
-// ---------- Anbud (WA Kritisk infrastruktur): kommunikasjon og rådgivning fra offentlige oppdragsgivere ----------
-if (SEKTOR === 'kritisk') {
+// ---------- Tidlige signaler (WA Maritim): direktorater, postjournaler, EU, IMO og internasjonale fagmedier ----------
+if (existsSync(`${ROT}config/${SEKTOR}/tidlige-signaler.json`)) {
+  try {
+    const cfg = JSON.parse(await readFile(`${ROT}config/${SEKTOR}/tidlige-signaler.json`, 'utf8'));
+    const taks = JSON.parse(await readFile(ROT + S.taksonomi, 'utf8'));
+    const fil = DATA + 'signaler.json';
+    const ts = await hentTidligeSignaler({ cfg, sektorord: taks.sektorord || [], gammel: await lesJson(fil, null), logg });
+    for (const k of ts.kilder) if (k.feil) logg(`ADVARSEL: tidlige signaler, ${k.navn} feilet`);
+    await writeFile(fil, JSON.stringify(ts));
+  } catch (e) { logg(`ADVARSEL: tidlige signaler feilet (${e.message})`); }
+}
+
+// ---------- Anbud (WA Kritisk infrastruktur og WA Maritim): kommunikasjon og rådgivning fra offentlige oppdragsgivere ----------
+// Feltet «ki» er sektortreffet: kritisk infrastruktur i WA Kritisk, maritimt i WA Maritim.
+if (SEKTOR === 'kritisk' || SEKTOR === 'maritim') {
   try {
     const ted = await hentAnbud({ logg });
     if (process.env.DOFFIN_API_KEY) {
@@ -605,6 +619,8 @@ if (SEKTOR === 'kritisk') {
         ted.kilde = 'Doffin og TED';
       } catch (e) { logg(`ADVARSEL: Doffin feilet (${e.message})`); }
     } else logg('Anbud: DOFFIN_API_KEY mangler, bruker bare TED');
+    if (SEKTOR === 'maritim') ted.anbud = ted.anbud.map(({ ki: _k, maritim, ...a }) => ({ ...a, ki: maritim })).filter((a) => a.ki);
+    else ted.anbud = ted.anbud.map(({ maritim: _m, ...a }) => a);
     await writeFile(DATA + 'anbud.json', JSON.stringify(ted));
   }
   catch (e) { logg(`ADVARSEL: anbud feilet (${e.message})`); }

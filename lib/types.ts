@@ -93,7 +93,7 @@ export interface Data {
   statsrader?: { id: string; navn: string; tittel: string; fra: string; til: string; antall: number }[];
   voteringSaker?: Record<string, { tittel: string; sesjon: string; komite?: string; helse?: boolean; kategori?: string; temaer?: string[] }>;
   voteringer?: Votering[];
-  kalender?: { salen: { dato: string; sakId?: number; tekst: string; henvisning?: string; komite?: string; nr?: string }[] };
+  kalender?: { salen: { dato: string; sakId?: number; tekst: string; henvisning?: string; komite?: string; nr?: string }[]; faste?: FastProsess[] };
   overvaking?: Overvakingsliste[];
   nyhetskilder?: Nyhetskilde[];
   hod?: { personer: HodPerson[]; kilde?: string; sistKontrollert?: string };
@@ -193,3 +193,9 @@ export interface KundeInfo {
   vinkel?: string; merknad?: string;
   notater: KundeNotat[]; moter?: KundeMote[]; endret?: string; endretAv?: string }
 export interface KundeData { aktivert: boolean; kunder: Record<string, KundeInfo>; feil?: string }
+
+/** Fast årlig prosess i sektoren (kvoteråd, forhandlinger, internasjonale møter, rapporteringsfrister). Fra config/<sektor>/faste-prosesser.json. */
+export interface FastProsess {
+  id: string; tittel: string; mnd: number; dag?: number; tilMnd?: number;
+  hyppighet: 'årlig' | 'partall' | 'oddetall'; type: string; nivaa: string; hvem: string; hvorfor: string; url?: string;
+}
