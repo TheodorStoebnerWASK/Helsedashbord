@@ -1,32 +1,32 @@
 {
- "kjort": "2026-12-17T08:01:02.994Z",
+ "kjort": "2026-12-17T08:30:24.806Z",
  "advarsler": [
   "nøkkeltall konkurser feilet (Cannot read properties of undefined (reading 'id'))"
  ],
  "kilder": {
   "dashboard.json": {
-   "oppdatert": "2026-12-17T08:01:02.802Z"
+   "oppdatert": "2026-12-17T08:30:24.519Z"
   },
   "stortinget.json": {
-   "oppdatert": "2026-12-17T08:00:55.901Z"
+   "oppdatert": "2026-12-17T08:30:11.387Z"
   },
   "malinger.json": {
-   "oppdatert": "2026-12-17T07:57:35.852Z"
+   "oppdatert": "2026-12-17T08:26:00.537Z"
   },
   "lokal.json": {
-   "oppdatert": "2026-12-17T07:59:15.083Z"
+   "oppdatert": "2026-12-17T08:27:15.350Z"
   },
   "okonomi.json": {
-   "oppdatert": "2026-12-17T07:59:16.838Z"
+   "oppdatert": "2026-12-17T08:27:16.747Z"
   },
   "nokkeltall.json": {
-   "oppdatert": "2026-12-17T07:59:30.897Z"
+   "oppdatert": "2026-12-17T08:27:25.311Z"
   },
   "statsregnskap.json": {
-   "oppdatert": "2026-12-17T07:59:16.837Z"
+   "oppdatert": "2026-12-17T08:27:16.744Z"
   },
   "budsjettposter.json": {
-   "oppdatert": "2026-12-15T08:21:43.367Z"
+   "oppdatert": "2026-12-17T08:30:11.340Z"
   },
   "skatt.json": {
    "oppdatert": "2026-12-11T13:00:23.255Z"
