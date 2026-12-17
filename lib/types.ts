@@ -79,6 +79,8 @@ export interface Data {
     antall: Record<ElementType, number>;
     /** WA Public Affairs: antall elementer fra tidligere perioder som hentes separat (/api/pa/data/eldre) */
     eldre?: number;
+    /** Antall voteringer som hentes separat (/api/…/data/voteringer) */
+    voteringer?: number;
   };
   taksonomi: { kategorier: Kategori[]; temaer: Tema[] };
   komite: { id: string; navn: string; medlemmer: string[]; roller: Record<string, string> };

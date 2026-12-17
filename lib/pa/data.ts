@@ -24,4 +24,7 @@ const alle = {
 const gjeldende = new Set(data.meta.sesjoner);
 type MedSesjon = { sesjon?: string };
 export const paEldre = (alle.elementer as MedSesjon[]).filter((e) => !gjeldende.has(e.sesjon || ''));
-export const paData = { ...alle, meta: { ...alle.meta, eldre: paEldre.length }, elementer: (alle.elementer as MedSesjon[]).filter((e) => gjeldende.has(e.sesjon || '')) };
+// Voteringene sendes også separat (/api/pa/data/voteringer).
+export const paVoteringer = (alle as { voteringer?: unknown[] }).voteringer || [];
+const { voteringer: _v, ...utenVot } = alle as typeof alle & { voteringer?: unknown[] };
+export const paData = { ...utenVot, meta: { ...alle.meta, eldre: paEldre.length, voteringer: paVoteringer.length }, elementer: (alle.elementer as MedSesjon[]).filter((e) => gjeldende.has(e.sesjon || '')) };

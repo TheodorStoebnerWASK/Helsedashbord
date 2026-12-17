@@ -173,8 +173,8 @@ export async function hentNyheter(cache, { logg = console.log, dager = 180, maks
       try {
         const m = f.meta?.tittel ? f.meta : lesMeta(await hentTekst(f.url, { forsøk: 1 }));
         let tittel = (m.tittel || '').replace(/\s*[|–-]\s*(Dagens Medisin|MedWatch|HealthTalk|DMP|Fiskeribladet|IntraFish|iLaks|Kyst\.no|Europower|TU\.no|Teknisk Ukeblad|Digi\.no|Byggeindustrien|Kommunal Rapport|TradeWinds|Skipsrevyen|Energiteknikk)$/i, '').trim();
-        const pluss = /^\(\+\)\s*/.test(tittel);
-        tittel = tittel.replace(/^\(\+\)\s*/, '');
+        const pluss = /^\(\+\)\s*|\s*\(\+\)$/.test(tittel);
+        tittel = tittel.replace(/^\(\+\)\s*|\s*\(\+\)$/g, '');
         const dato = isoDato(m.dato) || isoDato(f.endret);
         if (!tittel || !dato) return;
         cache[f.url] = { k: k.id, t: tittel, i: (m.ingress || '').slice(0, 400), d: dato, s: m.seksjon || undefined, p: pluss || undefined };

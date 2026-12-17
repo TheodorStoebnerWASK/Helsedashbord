@@ -13,6 +13,7 @@ async function json(url) {
       return await r.json();
     } catch (e) { if (i === 2) throw e; await new Promise((res) => setTimeout(res, 3000)); }
   }
+  throw new Error(`${new URL(url).host} svarte 429 (for mange forespørsler) tre ganger`);
 }
 const normTid = (t) => t.replace(/^(\d{4})M(\d\d)$/, '$1-$2').replace(/^(\d{4})K(\d)$/, '$1-Q$2');
 const TOTAL = [/^(hele|heile) landet$/i, /^0$/, /^TOTAL$/, /i alt$|^i alt|totalt|^alle\b|begge kjønn|^00-99$/i];

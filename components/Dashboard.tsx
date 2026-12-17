@@ -397,6 +397,12 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
       .then((r) => { if (r.status === 401) { location.href = sektor === 'helse' ? '/login' : `/login?til=${sektor}`; throw new Error('401'); } return r.json(); })
       .then((d: Data) => {
         setData(d);
+        // Voteringene hentes i et eget svar etter at siden er vist og legges til i datagrunnlaget
+        if (d.meta.voteringer) {
+          fetch(sektor === 'helse' ? '/api/data/voteringer' : `/api/${sektor}/data/voteringer`).then((r) => (r.ok ? r.json() : null))
+            .then((x: { voteringer: Data['voteringer'] } | null) => { if (x?.voteringer?.length) setData((n) => (n ? { ...n, voteringer: x.voteringer } : n)); })
+            .catch(() => {});
+        }
         // Public Affairs: elementer fra tidligere perioder hentes etter at siden er vist og legges til i datagrunnlaget
         if (d.meta.eldre) {
           const hent = () => fetch(`/api/${sektor}/data/eldre`).then((r) => (r.ok ? r.json() : null))
@@ -565,11 +571,11 @@ export default function Dashboard({ sektor = 'helse' }: { sektor?: SektorId }) {
               <h1>{S().slagord[0]}<em>{S().slagord[1]}</em></h1>
               <p className="hero-tekst">
                 {sektor === 'helse' ? <>
-                  WA Helse samler kunde- og salgsarbeidet vårt med løpende innsikt i helsemarkedet og helsepolitikken. Her finner du kundene våre, møter, aktuelle salgsmuligheter og utviklingstrekk som er relevante for rådgivningen vår.
+                  WA Helse samler kundene, møtene og salgsmulighetene våre med løpende innsikt i helsemarkedet og helsepolitikken.
                 </> : sektor === 'maritim' ? <>
                   WA Maritim samler den maritime politikken og markedet på ett sted: {S().komite.toLowerCase()}, {S().ministeren} og {S().dep}, etatene, og rederiene, verftene, leverandørene, havnene og havbruks- og sjømatselskapene.
                 </> : sektor === 'pa' ? <>
-                  Her avdekker vi når noe skjer i politikken, slik at vi og kundene våre kan være i forkant: fra de første signalene i utvalg, høringer og budsjettforhandlinger til vedtak, beslutningstakere og nye muligheter for rådgivning.
+                  WA Public Affairs fanger opp politiske prosesser tidlig: fra de første signalene i utvalg, høringer og budsjettforhandlinger til vedtak, beslutningstakere og nye rådgivningsoppdrag.
                 </> : <>
                   WA Kritisk infrastruktur samler politikken og markedet for energi, samferdsel, vann og avløp, digital infrastruktur og beredskap på ett sted, med anbud fra offentlige oppdragsgivere.
                 </>}

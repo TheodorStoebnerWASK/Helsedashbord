@@ -161,6 +161,7 @@ export function Voteringer() {
   }, [par, voteringer]);
 
   const temaValg = data.taksonomi.temaer.filter((t) => t.id !== 'annet');
+  if (!data.voteringer?.length && data.meta.voteringer) return <p className="tomt">Laster voteringer …</p>;
   if (!data.voteringer?.length) return <p className="tomt">Voteringsdata er ikke hentet ennå. De kommer ved neste automatiske oppdatering.</p>;
 
   return (

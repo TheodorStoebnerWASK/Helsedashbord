@@ -209,7 +209,7 @@ export function Struktur({ f }: { f: BFil }) {
       </div>
       <Seksjon tittel="Endringer i departementsstrukturen">
         <ul className="enkel-liste">{endret.sort((x, y) => forst(x).localeCompare(forst(y))).map((d) => <li key={d}><strong>{d}</strong>: {forst(d) !== aar[0] ? `første gang i Gul bok for ${forst(d)}` : ''}{forst(d) !== aar[0] && sist(d) !== aar[aar.length - 1] ? ', ' : ''}{sist(d) !== aar[aar.length - 1] ? `siste gang i Gul bok for ${sist(d)}` : ''}.</li>)}</ul>
-        <p className="dempet liten-tekst">DFØ fører alle år på dagens departementsstruktur, så under Statsbudsjettet og Politiske prioriteringer er tallene allerede justert for omorganiseringene. Her ser du strukturen slik den faktisk var. Kilde: Finansdepartementet, Gul bok {aar[0]}-{aar[aar.length - 1]}.</p>
+        <p className="dempet liten-tekst">DFØ fører alle år på dagens departementsstruktur, så under Statsbudsjettet og Politiske prioriteringer er tallene allerede justert for omorganiseringene. Tabellen viser strukturen slik den faktisk var. Kilde: Finansdepartementet, Gul bok {aar[0]}-{aar[aar.length - 1]}.</p>
       </Seksjon>
     </>
   );

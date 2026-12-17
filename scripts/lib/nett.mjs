@@ -29,17 +29,22 @@ const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: 
 export const avkod = (s = '') => String(s)
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-  .replace(/&([a-z]+);/gi, (m, n) => ENT[n] ?? ENT[n.toLowerCase()] ?? m);
+  .replace(/&([a-z]+);/gi, (m, n) => ENT[n] ?? ENT[n.toLowerCase()] ?? m)
+  .replace(/[\u00AD\u200B-\u200D\uFEFF]/g, '');
 export const renTekst = (s = '') => avkod(String(s).replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+export const ROBOTSJEKK = /^(are we human\??|just a moment\.*|attention required!?.*|access denied|captcha|verifying you are human.*)$/i;
 
 /** Tittel, ingress, dato og seksjon fra metataggene på en artikkelside. */
 export function lesMeta(html) {
   const meta = (navn) => {
     const rx = new RegExp(`<meta[^>]+(?:property|name)=["']${navn}["'][^>]*>`, 'i');
     const tag = rx.exec(html)?.[0];
-    return tag ? avkod(/content=["']([^"']*)["']/i.exec(tag)?.[1] || '').trim() : '';
+    return tag ? avkod(/content=(["'])([\s\S]*?)\1/i.exec(tag)?.[2] || '').trim() : '';
   };
-  const tittel = meta('og:title') || renTekst(/<title>([\s\S]*?)<\/title>/i.exec(html)?.[1] || '');
+  // Sider som viser en robotsjekk i stedet for artikkelen gir ingen tittel, så artikkelen prøves igjen neste kjøring.
+  const t0 = meta('og:title') || renTekst(/<title>([\s\S]*?)<\/title>/i.exec(html)?.[1] || '');
+  const tittel = ROBOTSJEKK.test(t0) ? '' : t0;
   const dato = meta('article:published_time') || meta('og:published_time') || meta('date') ||
     /"datePublished"\s*:\s*"([^"]+)"/.exec(html)?.[1] || /<time[^>]+datetime=["']([^"']+)["']/i.exec(html)?.[1] || '';
   return {

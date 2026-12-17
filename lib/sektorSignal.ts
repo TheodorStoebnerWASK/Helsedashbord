@@ -10,7 +10,7 @@ export interface AnbudKort { id: string; tittel: string; type: string; oppdragsg
 export interface TidligSignal { tittel: string; utdrag?: string; url: string; dato: string; forstSett?: string; kildeNavn: string }
 export interface SignalKilder { nyheter: NyhetMedUrl[]; elementer: Element[]; innspill?: InnspillData | null; anbud?: AnbudKort[]; tidlige?: TidligSignal[] }
 
-export interface Treff { type: 'nyhet' | 'politikk' | 'innspill' | 'anbud' | 'signal' | 'regnskap'; dato: string; tittel: string; tekst?: string; url?: string; kilde: string }
+export interface Treff { type: 'nyhet' | 'politikk' | 'innspill' | 'anbud' | 'signal' | 'regnskap'; dato: string; tittel: string; tekst?: string; url?: string; kilde: string; kort?: string }
 export interface Signaler { s: Selskap; treff: Treff[]; poeng: number; grunner: string[] }
 
 const dagerFra = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -53,7 +53,10 @@ export function signalerFor(s: Selskap, k: SignalKilder): Signaler {
   const [r, f] = s.regnskap || [];
   if (r?.omsetning && f?.omsetning) {
     const v = (r.omsetning / f.omsetning - 1) * 100;
-    if (Math.abs(v) >= 25) treff.push({ type: 'regnskap', dato: `${r.aar}-12-31`, tittel: `Omsetningen ${v > 0 ? 'økte' : 'falt'} ${Math.abs(v).toFixed(0)} % i ${r.aar}`, kilde: 'Regnskap' });
+    const mill = (n: number) => `${Math.round(n / 1e6).toLocaleString('nb-NO')} mill. kr`;
+    // Et fall på fire femtedeler eller mer skyldes som regel at driften er flyttet til et annet selskap i konsernet
+    if (v <= -80) treff.push({ type: 'regnskap', dato: `${r.aar}-12-31`, tittel: `Omsetningen gikk fra ${mill(f.omsetning)} til ${mill(r.omsetning)} i ${r.aar}. Sjekk om driften er flyttet til et annet konsernselskap.`, kort: `omsetningen gikk fra ${mill(f.omsetning)} til ${mill(r.omsetning)} i ${r.aar}, trolig flyttet drift i konsernet`, kilde: 'Regnskap' });
+    else if (Math.abs(v) >= 25) treff.push({ type: 'regnskap', dato: `${r.aar}-12-31`, tittel: `Omsetningen ${v > 0 ? 'økte' : 'falt'} ${Math.abs(v).toFixed(0)} % i ${r.aar}`, kilde: 'Regnskap' });
   }
   if (r?.resultat != null && f?.resultat != null && r.resultat < 0 && f.resultat >= 0) treff.push({ type: 'regnskap', dato: `${r.aar}-12-31`, tittel: `Gikk med underskudd i ${r.aar} etter overskudd året før`, kilde: 'Regnskap' });
   treff.sort((a, b) => b.dato.localeCompare(a.dato));
@@ -66,7 +69,7 @@ export function signalerFor(s: Selskap, k: SignalKilder): Signaler {
     n('nyhet', 90) && `${n('nyhet', 90)} ${n('nyhet', 90) === 1 ? 'sak' : 'saker'} i fagmediene siste 90 dager`,
     n('anbud', 180) && `${n('anbud', 180)} anbud siste halvår`,
     n('signal', 180) && `nevnt i ${n('signal', 180)} ${n('signal', 180) === 1 ? 'tidlig signal' : 'tidlige signaler'} siste halvår`,
-    ...treff.filter((x) => x.type === 'regnskap').map((x) => x.tittel.toLowerCase()),
+    ...treff.filter((x) => x.type === 'regnskap').map((x) => x.kort ?? x.tittel.toLowerCase()),
   ].filter((x): x is string => !!x);
   return { s, treff, poeng, grunner };
 }
