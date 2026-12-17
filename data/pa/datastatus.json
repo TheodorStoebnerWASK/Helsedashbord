@@ -1,29 +1,29 @@
 {
- "kjort": "2026-12-17T13:53:46.237Z",
+ "kjort": "2026-12-17T14:40:46.608Z",
  "advarsler": [
-  "nøkkeltall konkurser feilet (Cannot read properties of undefined (reading 'id'))"
+  "nøkkeltall produktivitet feilet (data.ssb.no svarte 429 (for mange forespørsler) tre ganger)"
  ],
  "kilder": {
   "dashboard.json": {
-   "oppdatert": "2026-12-17T13:53:45.965Z"
+   "oppdatert": "2026-12-17T14:40:46.355Z"
   },
   "stortinget.json": {
-   "oppdatert": "2026-12-17T13:53:41.171Z"
+   "oppdatert": "2026-12-17T14:40:42.323Z"
   },
   "malinger.json": {
-   "oppdatert": "2026-12-17T13:50:47.431Z"
+   "oppdatert": "2026-12-17T14:38:07.164Z"
   },
   "lokal.json": {
-   "oppdatert": "2026-12-17T13:52:14.653Z"
+   "oppdatert": "2026-12-17T14:39:14.704Z"
   },
   "okonomi.json": {
-   "oppdatert": "2026-12-17T13:52:15.374Z"
+   "oppdatert": "2026-12-17T14:39:15.991Z"
   },
   "nokkeltall.json": {
-   "oppdatert": "2026-12-17T13:52:25.426Z"
+   "oppdatert": "2026-12-17T14:39:23.750Z"
   },
   "statsregnskap.json": {
-   "oppdatert": "2026-12-17T13:52:15.372Z"
+   "oppdatert": "2026-12-17T14:39:15.989Z"
   },
   "budsjettposter.json": {
    "oppdatert": "2026-12-17T08:30:11.340Z"
