@@ -1,14 +1,16 @@
 // Signaler om selskapene i WA Maritim og WA Kritisk infrastruktur: omtale i fagmediene, i Stortinget og fra
-// departementet, høringsinnspill de har levert, anbud de har lyst ut og store endringer i regnskapet.
+// departementet, høringsinnspill de har levert, anbud de har lyst ut, tidlige signaler (WA Maritim) og store endringer i regnskapet.
 // Brukes av Aktuelt, Salgsmuligheter og Selskapsprofil, så reglene er like overalt.
 import type { Element, InnspillData, Nyhet, Selskap } from './types';
 import { esc, sokenavn } from './selskapsanalyse';
 
 export type NyhetMedUrl = Nyhet & { url: string };
 export interface AnbudKort { id: string; tittel: string; type: string; oppdragsgiver: string[]; publisert?: string; frist?: string; url: string }
-export interface SignalKilder { nyheter: NyhetMedUrl[]; elementer: Element[]; innspill?: InnspillData | null; anbud?: AnbudKort[] }
+/** Tidlige signaler (WA Maritim): direktorater, EU, IMO og fagmedier. */
+export interface TidligSignal { tittel: string; utdrag?: string; url: string; dato: string; forstSett?: string; kildeNavn: string }
+export interface SignalKilder { nyheter: NyhetMedUrl[]; elementer: Element[]; innspill?: InnspillData | null; anbud?: AnbudKort[]; tidlige?: TidligSignal[] }
 
-export interface Treff { type: 'nyhet' | 'politikk' | 'innspill' | 'anbud' | 'regnskap'; dato: string; tittel: string; tekst?: string; url?: string; kilde: string }
+export interface Treff { type: 'nyhet' | 'politikk' | 'innspill' | 'anbud' | 'signal' | 'regnskap'; dato: string; tittel: string; tekst?: string; url?: string; kilde: string }
 export interface Signaler { s: Selskap; treff: Treff[]; poeng: number; grunner: string[] }
 
 const dagerFra = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -42,6 +44,10 @@ export function signalerFor(s: Selskap, k: SignalKilder): Signaler {
         treff.push({ type: 'innspill', dato: i.dato.slice(0, 10), tittel: e?.tittel || i.tittel, tekst: i.tekst?.slice(0, 200), url: e?.url, kilde: 'Høringsinnspill' });
       }
     }
+    for (const t of k.tidlige || []) {
+      const d = (t.dato || t.forstSett || '').slice(0, 10);
+      if (d && d >= aar && rx.test(`${t.tittel} ${t.utdrag || ''}`)) treff.push({ type: 'signal', dato: d, tittel: t.tittel, tekst: t.utdrag, url: t.url, kilde: t.kildeNavn });
+    }
     for (const a of k.anbud || []) if ((a.publisert || '') >= aar && a.oppdragsgiver.some((o) => rx.test(o))) treff.push({ type: 'anbud', dato: a.publisert || '', tittel: a.tittel, url: a.url, kilde: a.type });
   }
   const [r, f] = s.regnskap || [];
@@ -53,16 +59,17 @@ export function signalerFor(s: Selskap, k: SignalKilder): Signaler {
   treff.sort((a, b) => b.dato.localeCompare(a.dato));
 
   const n = (t: Treff['type'], dager = 365) => treff.filter((x) => x.type === t && x.dato >= dagerFra(-dager)).length;
-  const poeng = n('nyhet', 90) * 1 + n('politikk', 180) * 2 + n('innspill') * 3 + n('anbud', 180) * 2 + n('regnskap') * 1.5;
+  const poeng = n('nyhet', 90) * 1 + n('politikk', 180) * 2 + n('innspill') * 3 + n('anbud', 180) * 2 + n('signal', 180) * 2 + n('regnskap') * 1.5;
   const grunner = [
     n('innspill') && `${n('innspill')} høringsinnspill`,
     n('politikk', 180) && `nevnt ${n('politikk', 180)} ${n('politikk', 180) === 1 ? 'gang' : 'ganger'} i politikken siste halvår`,
     n('nyhet', 90) && `${n('nyhet', 90)} ${n('nyhet', 90) === 1 ? 'sak' : 'saker'} i fagmediene siste 90 dager`,
-    n('anbud', 180) && `${n('anbud', 180)} ${n('anbud', 180) === 1 ? 'anbud' : 'anbud'} siste halvår`,
+    n('anbud', 180) && `${n('anbud', 180)} anbud siste halvår`,
+    n('signal', 180) && `nevnt i ${n('signal', 180)} ${n('signal', 180) === 1 ? 'tidlig signal' : 'tidlige signaler'} siste halvår`,
     ...treff.filter((x) => x.type === 'regnskap').map((x) => x.tittel.toLowerCase()),
   ].filter((x): x is string => !!x);
   return { s, treff, poeng, grunner };
 }
 
-export const TREFF_FARGE: Record<Treff['type'], string> = { nyhet: '#2F86B8', politikk: '#E5402A', innspill: '#8A5AB0', anbud: '#DDA21A', regnskap: '#2E9E6E' };
-export const TREFF_NAVN: Record<Treff['type'], string> = { nyhet: 'I mediene', politikk: 'Politikk', innspill: 'Høringsinnspill', anbud: 'Anbud', regnskap: 'Regnskap' };
+export const TREFF_FARGE: Record<Treff['type'], string> = { nyhet: '#2F86B8', politikk: '#E5402A', innspill: '#8A5AB0', anbud: '#DDA21A', signal: '#5B4B8A', regnskap: '#2E9E6E' };
+export const TREFF_NAVN: Record<Treff['type'], string> = { nyhet: 'I mediene', politikk: 'Politikk', innspill: 'Høringsinnspill', anbud: 'Anbud', signal: 'Tidlige signaler', regnskap: 'Regnskap' };

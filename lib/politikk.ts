@@ -2,6 +2,7 @@
 // Alt her bygger på dataene som hentes fra Stortinget, regjeringen.no og Nye metoder. Ingenting fylles inn.
 import type { AccessData, Data, Element, FastProsess } from './types';
 import { SPORSMAL_TYPER } from './types';
+import { S } from './sektor';
 
 export const iDag = () => new Date().toISOString().slice(0, 10);
 const dag = (iso?: string) => (iso ? String(iso).slice(0, 10) : '');
@@ -226,7 +227,7 @@ function budsjettaret(aar: number): KalHendelse[] {
   const h = (mnd: number, d: number, tittel: string, gjelder: string): KalHendelse =>
     ({ id: `budsjett-${aar}-${mnd}-${d}`, dato: `${aar}-${String(mnd).padStart(2, '0')}-${String(d).padStart(2, '0')}`, type: 'budsjett', tittel, gjelder, omtrentlig: true, omrade: 'budsjett' });
   return [
-    h(1, 15, 'Satsingsforslag: HOD melder inn behov til Finansdepartementet', 'Innspill til regjeringen pågår fra november til mars.'),
+    h(1, 15, `Satsingsforslag: ${S().id === 'pa' ? 'departementene' : S().id === 'kritisk' ? 'fagdepartementene' : S().depKort} melder inn behov til Finansdepartementet`, 'Innspill til regjeringen pågår fra november til mars.'),
     h(3, 20, 'Regjeringens budsjettkonferanse: rammene for neste år settes', 'Siste sjanse til å påvirke rammene i regjeringen.'),
     h(5, 12, 'Revidert nasjonalbudsjett (RNB) legges fram', 'Ment for uforutsette behov.'),
     h(6, 19, 'RNB vedtas i Stortinget', ''),
@@ -241,8 +242,10 @@ function budsjettaret(aar: number): KalHendelse[] {
 const MND = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
 /** Faste prosesser som går igjen hvert år (eller annethvert). Uten fast dag plasseres de midt i måneden og merkes som anslått. */
 function fasteProsesser(liste: FastProsess[], aar: number): KalHendelse[] {
+  const na = new Date(), iAar = na.getFullYear() === aar, mndNa = na.getMonth() + 1;
   return liste.filter((p) => p.hyppighet === 'årlig' || (p.hyppighet === 'partall') === (aar % 2 === 0)).map((p) => ({
-    id: `fast-${p.id}-${aar}`, dato: `${aar}-${String(p.mnd).padStart(2, '0')}-${String(p.dag || 15).padStart(2, '0')}`, type: 'fast' as const, tittel: p.tittel, url: p.url,
+    // En prosess som pågår over flere måneder (eller resten av måneden), vises på dagens dato så lenge den varer
+    id: `fast-${p.id}-${aar}`, dato: !p.dag && iAar && mndNa >= p.mnd && mndNa <= (p.tilMnd || p.mnd) ? iDag() : `${aar}-${String(p.mnd).padStart(2, '0')}-${String(p.dag || 15).padStart(2, '0')}`, type: 'fast' as const, tittel: p.tittel, url: p.url,
     omtrentlig: !p.dag, omrade: 'faste' as const, gjelder: p.hvorfor,
     detalj: [p.type, p.nivaa, p.hvem, !p.dag ? (p.tilMnd ? `${MND[p.mnd - 1]} til ${MND[p.tilMnd - 1]}` : `i løpet av ${MND[p.mnd - 1]}`) : ''].filter(Boolean).join(' · '),
   }));

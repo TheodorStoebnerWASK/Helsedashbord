@@ -1,7 +1,7 @@
 'use client';
 // Aktuelt, Salgsmuligheter og Selskapsprofil for WA Maritim og WA Kritisk infrastruktur.
 // Bygd på samme mønster som i WA Helse, men med kildene som finnes her: fagmediene, Stortinget og departementet,
-// høringsinnspill, anbud (kritisk infrastruktur) og tall fra Brønnøysund.
+// høringsinnspill, anbud, tidlige signaler (maritim) og tall fra Brønnøysund.
 import { useEffect, useMemo, useState } from 'react';
 import { useData, Seksjon, Segment, Stat } from '../felles';
 import { useLat } from './Innspill';
@@ -13,7 +13,7 @@ import { Logo } from './Marked';
 import { useSendt } from '../GlobalSok';
 import { datoKort } from '@/lib/analyse';
 import { S, api } from '@/lib/sektor';
-import { signalerFor, TREFF_FARGE, TREFF_NAVN, type AnbudKort, type Signaler, type Treff } from '@/lib/sektorSignal';
+import { signalerFor, TREFF_FARGE, TREFF_NAVN, type AnbudKort, type Signaler, type TidligSignal, type Treff } from '@/lib/sektorSignal';
 import type { InnspillData, KundeStatus, MarkedData, Selskap } from '@/lib/types';
 import type { SektorKategori } from '@/lib/sektorMarked';
 import { helSetning } from '@/lib/tekst';
@@ -27,13 +27,16 @@ export function useSignaler() {
   const { data } = useData();
   const { data: marked } = useLat<Data>(api('marked'));
   const { data: innspill } = useLat<InnspillData>(api('innspill'));
-  const { data: anbud } = useLat<{ anbud: AnbudKort[] }>(S().id === 'kritisk' ? '/api/kritisk/anbud' : api('marked'));
+  const harAnbud = S().id === 'kritisk' || S().id === 'maritim';
+  // Uten anbud eller tidlige signaler brukes en adresse som allerede er lastet (hooks kan ikke være betinget)
+  const { data: anbud } = useLat<{ anbud: AnbudKort[] }>(harAnbud ? api('anbud') : api('marked'));
+  const { data: tidlige } = useLat<{ signaler: TidligSignal[] }>(S().id === 'maritim' ? api('signaler') : api('marked'));
   const { liste: nyheter, lastet } = useNyheter();
   const signaler = useMemo(() => {
     if (!marked) return null;
-    const kilder = { nyheter, elementer: data.elementer, innspill, anbud: S().id === 'kritisk' ? anbud?.anbud || [] : [] };
+    const kilder = { nyheter, elementer: data.elementer, innspill, anbud: harAnbud ? anbud?.anbud || [] : [], tidlige: S().id === 'maritim' ? tidlige?.signaler || [] : [] };
     return new Map(marked.selskaper.map((s) => [s.nokkel, signalerFor(s, kilder)]));
-  }, [marked, nyheter, data.elementer, innspill, anbud]);
+  }, [marked, nyheter, data.elementer, innspill, anbud, tidlige, harAnbud]);
   return { marked, signaler, klar: !!marked && lastet && !!signaler };
 }
 
@@ -87,7 +90,8 @@ export function SektorAktuelt() {
   const mestOmtalt = [...signaler.values()].filter((x) => !bare || folger.has(x.s.nokkel)).filter((x) => x.poeng > 0).sort((a, b) => b.poeng - a.poeng).slice(0, 10);
   const TYPER: { id: Treff['type'] | ''; navn: string }[] = [
     { id: '', navn: `Alt (${alle.length})` }, { id: 'nyhet', navn: `I mediene (${tell('nyhet')})` }, { id: 'politikk', navn: `Politikk (${tell('politikk')})` },
-    { id: 'innspill', navn: `Høringsinnspill (${tell('innspill')})` }, ...(S().id === 'kritisk' ? [{ id: 'anbud' as const, navn: `Anbud (${tell('anbud')})` }] : []),
+    { id: 'innspill', navn: `Høringsinnspill (${tell('innspill')})` }, ...(S().id !== 'helse' ? [{ id: 'anbud' as const, navn: `Anbud (${tell('anbud')})` }] : []),
+    ...(S().id === 'maritim' ? [{ id: 'signal' as const, navn: `Tidlige signaler (${tell('signal')})` }] : []),
   ];
 
   return (
@@ -195,7 +199,7 @@ export function SektorSalg() {
           <p className="dempet liten-tekst">Rangert etter omsetning i Norge. Ikke registrert som kunde, prospekt eller i pitch.</p>
         </Seksjon>
       </div>
-      <p className="dempet liten-tekst">Poeng: høringsinnspill teller mest, deretter omtale i Stortinget og fra departementet, anbud, store endringer i regnskapet og saker i fagmediene. Treffene er på selskapsnavnet.</p>
+      <p className="dempet liten-tekst">Poeng: høringsinnspill teller mest, deretter omtale i Stortinget og fra departementet, anbud{S().id === 'maritim' ? ', tidlige signaler' : ''}, store endringer i regnskapet og saker i fagmediene. Treffene er på selskapsnavnet.</p>
     </>
   );
 }
@@ -243,7 +247,7 @@ export function SektorProfil() {
   const gruppe = (st: KundeStatus) => selskaper.filter((x) => kunder.kunder[x.nokkel]?.status === st);
   const rs = s?.regnskap?.[0];
   const treff = (sig?.treff || []).filter((t) => !type || t.type === type);
-  const typer = (['nyhet', 'politikk', 'innspill', 'anbud', 'regnskap'] as const).filter((t) => sig?.treff.some((x) => x.type === t));
+  const typer = (['nyhet', 'politikk', 'innspill', 'signal', 'anbud', 'regnskap'] as const).filter((t) => sig?.treff.some((x) => x.type === t));
 
   return (
     <>
@@ -369,7 +373,7 @@ export function SektorAktueltProfil({ nokkel }: { nokkel: string }) {
   const [antall, setAntall] = useState(12);
   if (!klar || !signaler) return <p className="laster"><span className="spinner" /> Laster …</p>;
   const sig = signaler.get(nokkel);
-  const typer = (['nyhet', 'politikk', 'innspill', 'anbud', 'regnskap'] as const).filter((t) => sig?.treff.some((x) => x.type === t));
+  const typer = (['nyhet', 'politikk', 'innspill', 'signal', 'anbud', 'regnskap'] as const).filter((t) => sig?.treff.some((x) => x.type === t));
   const treff = (sig?.treff || []).filter((t) => !type || t.type === type);
   return (
     <>
