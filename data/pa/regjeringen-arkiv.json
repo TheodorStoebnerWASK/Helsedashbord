@@ -26650,7 +26650,7 @@
   "fast": true
  },
  "2766022": {
-  "dep": 668,
+  "dep": 627,
   "tittel": "Høring av endringer i viltloven mv. (bruk av kunstig lys ved jakt på villsvin mv.)",
   "beskrivelse": "Landbruks- og matdepartementet foreslår, i samarbeid med Klima- og miljødepartementet, endringer i lov om jakt og fangst av vilt (viltloven) og forskrift om utøvelse av jakt, felling og fangst (utøvelsesforskriften).",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing---forslag-om-endringer-i-viltloven-mv/id2766022/",
@@ -44873,7 +44873,7 @@
   "fast": true
  },
  "3046348": {
-  "dep": 668,
+  "dep": 627,
   "tittel": "Høring av ny lov om utøvelse av jakt, fangst og felling av vilt mv. (viltressursloven)",
   "beskrivelse": "Landbruks- og matdepartementet og Klima- og miljødepartementet sender med dette på høring et forslag til ny lov om utøvelse av jakt, fangst og felling av vilt mv. (viltressursloven).",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing-av-ny-viltlov/id3046348/",
@@ -54094,7 +54094,7 @@
   "fast": true
  },
  "3126685": {
-  "dep": 668,
+  "dep": 627,
   "tittel": "Høring - Endringer i lov om jakt, fangst og felling av vilt mv. (viltressursloven) og relevante forskrifter",
   "beskrivelse": "Landbruks- og matdepartementet og Klima- og miljødepartementet sender med dette endringer i lov om jakt, fangst og felling av vilt mv. (viltressursloven) og relevante forskrifter på høring. Forslaget følger opp anmodningsvedtak som Stortinget vedtok i forbindelse med behandling av viltressursloven tidligere i år.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing-endringer-i-lov-om-jakt-fangst-og-felling-av-vilt-mv.-viltressursloven-og-relevante-forskrifter/id3126685/",
@@ -60274,7 +60274,7 @@
   "feed": "Nyhet"
  },
  "3161252": {
-  "dep": 216,
+  "dep": 668,
   "tittel": "Brev til EU-kommisjonen om taksonomien for bærekraftig økonomisk aktivitet",
   "beskrivelse": "Review of the EU Taxonomy – concerns regarding hydropower",
   "lenke": "https://www.regjeringen.no/no/dokumenter/brev-til-eu-kommisjonen-om-taksonomien-for-barekraftig-okonomisk-aktivitet/id3161252/",
@@ -63214,7 +63214,7 @@
   "feed": "Nyhet"
  },
  "3167619": {
-  "dep": 668,
+  "dep": 627,
   "tittel": "Høring - Forslag til endringer i gjødselbrukforskriften",
   "beskrivelse": "Landbruks- og matdepartementet, Klima- og miljødepartementet og Helse- og omsorgsdepartementet sender med dette forslag til endringer i forskrift 29. januar 2025 nr. 115 om lagring og bruk av gjødsel mv. (gjødselbrukforskriften) på høring.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-gjodselbrukforskriften/id3167619/",
@@ -74015,7 +74015,7 @@
   "feed": "Nyhet"
  },
  "3195590": {
-  "dep": 668,
+  "dep": 627,
   "tittel": "Høring – Forslag til endringer i gjødselbrukforskriften – fosforbalansegjødsling",
   "beskrivelse": "Landbruks- og matdepartementet, Klima- og miljødepartementet og Helse- og omsorgsdepartementet sender med dette forslag til endringer i forskrift 29. januar 2025 nr. 115 om lagring og bruk av gjødsel mv. (gjødselbrukforskriften) på høring.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-gjodselbrukforskriften-fosforbalansegjodsling/id3195590/",
@@ -75547,6 +75547,15 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197499": {
+  "dep": 586,
+  "tittel": "Stadig færre førsteklassingar får si eiga digitale eining",
+  "beskrivelse": "På to år har delen elevar med eiga digital eining gått ned 18 prosentpoeng. Det viser nye tal frå Grunnskolens informasjonssystem (GSI). Kunnskapsminister Kari Nessa Nordtun er glad for at kommunane i større grad prioriterer fysiske bøker, og trur utviklinga vil halde fram.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/stadig-farre-forsteklassingar-far-si-eiga-digitale-eining/id3197499/",
+  "dato": "2026-12-17T07:00:22.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197559": {
   "dep": 709,
   "tittel": "Regjeringen foreslår ny lov om investeringskontroll",
@@ -75571,6 +75580,33 @@
   "beskrivelse": "Finansminister Jens Stoltenberg vil be om å få møte i Stortingets europautvalg for å redegjøre for måter en kan bevare den tradisjonelle organiseringen av sparebankene innenfor rammene av EØS-regelverket.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-vil-bevare-sparebanktradisjonen/id3197588/",
   "dato": "2026-12-16T16:09:15.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197607": {
+  "dep": 298,
+  "tittel": "150 millionar kroner til forsking på inkludering av barn og unge",
+  "beskrivelse": "Korleis kan vi få fleire barn og unge med i fellesskapen? Det skal ti nye forskingsprosjekt bidra til å finne svar på. Ulike forskingsmiljø får no til saman 150 millionar kroner som ein del av samfunnsoppdraget til regjeringa «Ingen barn og unge utanfor!»",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/150-millionar-kroner-til-forsking-pa-inkludering-av-barn-og-unge/id3197607/",
+  "dato": "2026-12-17T06:00:32.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197618": {
+  "dep": 586,
+  "tittel": "Regjeringen styrker arbeidet med sensitive teknologier og forskningssikkerhet",
+  "beskrivelse": "Norsk forskning og teknologi må beskyttes bedre. Nå vil regjeringen bygge opp et nasjonalt kompetansemiljø for sensitive teknologier og forskningssikkerhet, som skal utvikle kunnskap og verktøy som kan brukes av både offentlig og privat sektor. Det skal styrke Norges forsvarsevne, motstandskraft og økonomiske sikkerhet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-styrker-arbeidet-med-sensitive-teknologier-og-forskningssikkerhet/id3197618/",
+  "dato": "2026-12-17T05:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197643": {
+  "dep": 380,
+  "tittel": "Ny tilskuddsordning for økt produksjonskapasitet i norsk forsvarsindustri",
+  "beskrivelse": "Fra 1. januar trer en ny tilskuddsordning for økt produksjonskapasitet i kraft. Ordningen skal bidra til at norske forsvarsbedrifter kan utvide produksjon som er kritiske for å møte Forsvaret og NATOs behov.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-tilskuddsordning-for-okt-produksjonskapasitet-i-norsk-forsvarsindustri/id3197643/",
+  "dato": "2026-12-17T06:50:00.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
