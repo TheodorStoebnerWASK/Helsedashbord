@@ -1857,6 +1857,14 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197271": {
+  "dep": 709,
+  "tittel": "Endringar i lover og regler frå 1. januar 2027 frå Nærings- og fiskeridepartementet",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/endringar-i-lover-og-regler-fra-1.-januar-2027-fra-narings-og-fiskeridepartementet/id3197271/",
+  "dato": "2026-12-18T12:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197313": {
   "dep": 709,
   "tittel": "Høring av lov om kontroll med utenlandske investeringer",
@@ -1901,5 +1909,23 @@
   "dato": "2026-12-18T11:00:23.000Z",
   "type": "Høring",
   "feed": "Dokument"
+ },
+ "3198093": {
+  "dep": 709,
+  "tittel": "Nytt regelverk om strukturgevinst fastsatt",
+  "beskrivelse": "Nærings- og fiskeridepartementet har fastsatt nytt regelverk for fordeling av strukturgevinst i fiskeflåten og enkelte andre endringer i fiskeriregelverket.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-side11/id3198093/",
+  "dato": "2026-12-18T14:00:21.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3198120": {
+  "dep": 709,
+  "tittel": "Årets rapporter om lakseluspåvirkning er klare",
+  "beskrivelse": "Ekspertgruppen og Styringsgruppen for trafikklyssystemet har levert sine rapporter med vurderinger av lakseluspåvirkning av villaks i produksjonsområdene i 2026. Rapportene offentliggjøres i dag av Styringsgruppen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-side12/id3198120/",
+  "dato": "2026-12-18T16:00:22.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
