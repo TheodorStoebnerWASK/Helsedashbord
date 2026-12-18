@@ -1,33 +1,35 @@
 {
- "kjort": "2026-12-18T11:56:18.952Z",
- "advarsler": [],
+ "kjort": "2026-12-18T17:12:59.778Z",
+ "advarsler": [
+  "folketall fra SSB feilet (Unexpected token '<', \"\n<html><hea\"... is not valid JSON)"
+ ],
  "kilder": {
   "dashboard.json": {
-   "oppdatert": "2026-12-18T11:56:18.689Z"
+   "oppdatert": "2026-12-18T17:12:59.506Z"
   },
   "stortinget.json": {
-   "oppdatert": "2026-12-18T11:56:11.924Z"
+   "oppdatert": "2026-12-18T17:10:09.964Z"
   },
   "malinger.json": {
-   "oppdatert": "2026-12-18T11:53:01.102Z"
+   "oppdatert": "2026-12-18T16:57:26.321Z"
   },
   "lokal.json": {
-   "oppdatert": "2026-12-18T11:54:15.116Z"
+   "oppdatert": "2026-12-18T16:59:11.599Z"
   },
   "okonomi.json": {
-   "oppdatert": "2026-12-18T11:54:18.147Z"
+   "oppdatert": "2026-12-18T16:59:14.425Z"
   },
   "nokkeltall.json": {
-   "oppdatert": "2026-12-18T11:54:59.633Z"
+   "oppdatert": "2026-12-18T17:08:38.264Z"
   },
   "statsregnskap.json": {
-   "oppdatert": "2026-12-18T11:54:18.144Z"
+   "oppdatert": "2026-12-18T16:59:14.423Z"
   },
   "budsjettposter.json": {
    "oppdatert": "2026-12-17T08:30:11.340Z"
   },
   "skatt.json": {
-   "oppdatert": "2026-12-11T13:00:23.255Z"
+   "oppdatert": "2026-12-18T17:10:09.440Z"
   },
   "statsforvaltning.json": {
    "oppdatert": "2026-12-16T01:37:53.141Z"
