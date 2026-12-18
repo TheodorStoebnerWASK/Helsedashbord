@@ -4743,12 +4743,30 @@
   "type": "Nyhet",
   "feed": "Nyhet"
  },
+ "3197321": {
+  "dep": 463,
+  "tittel": "Nytt fra nyttår på Justis- og beredskapsdepartementets område",
+  "beskrivelse": "Her er en oversikt over de viktigste lov- og regelendringer som trer i kraft fra 1. januar 2027. Merk at enkelte endringer enten har trådt i kraft rett før nyttår, eller vil gjøre det tidlig i 2027. Oversikten vil oppdateres etter at justisbudsjettet for neste år er vedtatt.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/nytt-fra-nyttar-pa-justis-og-beredskapsdepartementets-omrade/id3197321/",
+  "dato": "2026-12-18T12:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197485": {
   "dep": 463,
   "tittel": "Høring – Utvidelse av innholdet i barneomsorgsattesten etter politiregisterloven § 39 og politiattester etter helse- og omsorgstjenesteloven § 5-4 m.m.",
   "beskrivelse": "Justis- og beredskapsdepartementet sender med dette på høring forslag til utvidelse av hvilke lovbrudd som skal anmerkes på barneomsorgsattester og på politiattester som kreves av personer som utfører kommunale helse- og omsorgstjenester.",
   "lenke": "https://www.regjeringen.no/no/dokumenter/horing-utvidelse-av-innholdet-i-barneomsorgsattesten-etter-politiregisterloven-39-og-politiattester-etter-helse-og-omsorgstjenesteloven-5-4-m.m/id3197485/",
   "dato": "2026-12-16T08:59:20.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3197518": {
+  "dep": 750,
+  "tittel": "Høring av forslag til ny forskrift om måling og fakturering av varme, kjøling og varmt tappevann",
+  "beskrivelse": "Energidepartementet sender med dette på høring forslag til ny forskrift om måling og fakturering av varme, kjøling og varmt tappevann.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-av-forslag-til-ny-forskrift-om-maling-og-fakturering-av-varme-kjoling-og-varmt-tappevann/id3197518/",
+  "dato": "2026-12-18T13:03:45.000Z",
   "type": "Høring",
   "feed": "Dokument"
  },
@@ -4769,6 +4787,15 @@
   "dato": "2026-12-18T08:37:57.000Z",
   "type": "Høring",
   "feed": "Dokument"
+ },
+ "3197913": {
+  "dep": 791,
+  "tittel": "Endringer i lover og forskrifter fra 1. januar 2027 fra Samferdselsdepartementet",
+  "beskrivelse": "Oversikt over utvalgte regelendringer fra 1. januar 2027 på Samferdselsdepartementets ansvarsområde.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/endringer-i-lover-og-forskrifter-fra-1.-januar-2027-fra-samferdselsdepartementet/id3197913/",
+  "dato": "2026-12-18T12:00:22.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  },
  "3197938": {
   "dep": 463,
@@ -4812,6 +4839,51 @@
   "beskrivelse": "Her er ei oversikt over viktige regelendringar frå 1. januar 2027 frå Energidepartementet.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/endringar-i-lover-og-regler-fra-1.-januar-2027-fra-energidepartementet/id3197963/",
   "dato": "2026-12-18T11:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3198071": {
+  "dep": 750,
+  "tittel": "Ny rapport om markedsituasjonen for CO2-håndtering i Norge og Europa",
+  "beskrivelse": "Energiministeren har mottatt en rapport fra Gassnova om markedet for CO2-håndtering i Norge og Europa.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-rapport-om-markedsituasjonen-for-co2-handtering-i-norge-og-europa/id3198071/",
+  "dato": "2026-12-18T13:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3198079": {
+  "dep": 750,
+  "tittel": "Ny studie: Petroleumsforskning har gitt staten mer tilbake enn den har kostet",
+  "beskrivelse": "Energiminister Terje Aasland mottok fredag 18. desember en ny studie fra Forskningsrådet om effektene av petroleumsrettet forskning og utvikling. Studien viser at forskningsmidlene allerede har gitt staten mer tilbake i skatteinntekter enn de har kostet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-studie-petroleumsforskning-har-gitt-staten-mer-tilbake-enn-den-har-kostet/id3198079/",
+  "dato": "2026-12-18T13:06:55.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3198084": {
+  "dep": 463,
+  "tittel": "Høring - forslag til endringer i prosesslovgivningen (adgangen til å kreve en sak i forliksrådet innstilt, rettspsykiatrisk sakkyndiges innhenting av taushetsbelagte helseopplysninger mv)",
+  "beskrivelse": "Justis- og beredskapsdepartementet sender med dette på høring forslag til endringer i domstolloven, straffeprosessloven og tvisteloven.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-til-endringer-i-prosesslovgivningen-adgangen-til-a-kreve-en-sak-i-forliksradet-innstilt-rettspsykiatrisk-sakkyndiges-innhenting-av-taushetsbelagte-helseopplysninger-mv/id3198084/",
+  "dato": "2026-12-18T12:52:34.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3198091": {
+  "dep": 750,
+  "tittel": "Nye regler om måling og fakturering av varme, kjøling og varmt tappevann på høring",
+  "beskrivelse": "Energidepartementet sender på høring forslag til en ny forskrift om måling og fakturering av varme, kjøling og varmt tappevann. Forslaget skal bidra til mer presis måling og fakturering av energiforbruk, og gi sluttbrukerne bedre informasjon om eget forbruk.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/nye-regler-om-maling-og-fakturering-av-varme-kjoling-og-varmt-tappevann-pa-horing/id3198091/",
+  "dato": "2026-12-18T13:30:21.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3198098": {
+  "dep": 463,
+  "tittel": "Høyring om endringar i prosesslovgivinga",
+  "beskrivelse": "Justis- og beredskapsdepartementet har i dag sendt på høyring forslag om endringar i domstollova, straffeprosesslova og tvistelova.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/hoyring-om-prosess/id3198098/",
+  "dato": "2026-12-18T13:01:41.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
