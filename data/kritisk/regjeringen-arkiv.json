@@ -4752,12 +4752,66 @@
   "type": "Høring",
   "feed": "Dokument"
  },
+ "3197696": {
+  "dep": 463,
+  "tittel": "Høring - Endringer i valutaregisterloven - Utlendingsmyndighetenes tilgang til og bruk av opplysninger fra valutaregisteret",
+  "beskrivelse": "Justis- og beredskapsdepartementet sender med dette på høring forslag til endringer i valutaregisterloven om utlendingsmyndighetenes tilgang til og bruk av opplysninger fra valutaregisteret",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-endringer-i-valutaregisterloven-utlendingsmyndighetenes-tilgang-til-og-bruk-av-opplysninger-fra-valutaregisteret/id3197696/",
+  "dato": "2026-12-18T09:00:18.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3197713": {
+  "dep": 463,
+  "tittel": "Høring – forslag om at vindkraftverk unntas fra naturskadeforsikringsordningen, mv.",
+  "beskrivelse": "Justis- og beredskapsdepartementet sender på høring et forslag om at vindkraftverk unntas fra naturskadeforsikringsordningen, mv.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-forslag-om-at-vindkraftverk-unntas-fra-naturskadeforsikringsordningen-mv/id3197713/",
+  "dato": "2026-12-18T08:37:57.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
  "3197938": {
   "dep": 463,
   "tittel": "Innsynskrav om vannverk i flere kommuner",
   "beskrivelse": "Flere kommuner har fått likelydende innsynskrav som gjelder vannverkenes infrastruktur. Helse- og omsorgsdepartementet ber landets kommuner vente med å behandle disse innsynskravene til de har fått en nærmere veiledning fra Justis- og beredskapsdepartementet om hvordan de kan håndteres.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/innsynskrav-om-vannverk-i-flere-kommuner/id3197938/",
   "dato": "2026-12-18T05:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197947": {
+  "dep": 463,
+  "tittel": "Høring – Endringer i forvaltningsloven og sektorlovgivningen i forbindelse med ikraftsetting av ny forvaltningslov",
+  "beskrivelse": "Justis- og beredskapsdepartementet sender med dette på høring forslag om endringer i forvaltningsloven og sektorlovgivningen i forbindelse med ikraftsetting av ny forvaltningslov",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-endringer-i-forvaltningsloven-og-sektorlovgivningen-i-forbindelse-med-ikraftsetting-av-ny-forvaltningslov/id3197947/",
+  "dato": "2026-12-18T08:37:13.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
+ },
+ "3197953": {
+  "dep": 463,
+  "tittel": "Økt bidrag fra turister som besøker Longyearbyen",
+  "beskrivelse": "Longyearbyen skal være et godt sted å bo, og et godt sted å besøke. Regjeringen innfører nå besøksbidrag for Longyearbyen. Det betyr at turister vil bidra mer til å utvikle Longyearbyen som reisemål og til å finansiere infrastrukturen reiselivet trenger.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/okt-bidrag-fra-turister-som-besoker-longyearbyen/id3197953/",
+  "dato": "2026-12-18T11:30:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197961": {
+  "dep": 463,
+  "tittel": "Foreslår å unnta vindkraftverk fra naturskadeforsikringsordningen",
+  "beskrivelse": "Justis- og beredskapsdepartementet har sendt på høring et forslag om at vindkraftverk unntas fra naturskadeforsikringsordningen.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/foreslar-a-unnta-vindkraftverk-fra-naturskadeforsikringsordningen/id3197961/",
+  "dato": "2026-12-18T08:44:48.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197963": {
+  "dep": 750,
+  "tittel": "Endringar i lover og regler frå 1. januar 2027 frå Energidepartementet",
+  "beskrivelse": "Her er ei oversikt over viktige regelendringar frå 1. januar 2027 frå Energidepartementet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/endringar-i-lover-og-regler-fra-1.-januar-2027-fra-energidepartementet/id3197963/",
+  "dato": "2026-12-18T11:00:00.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
