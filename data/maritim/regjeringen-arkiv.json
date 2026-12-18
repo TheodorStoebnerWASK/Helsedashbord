@@ -1883,5 +1883,14 @@
   "dato": "2026-12-17T10:51:43.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197940": {
+  "dep": 709,
+  "tittel": "Ny rapport om norske fartøys deltakelse etter Deepwater Horizon-ulykken",
+  "beskrivelse": "Sjøfartsdirektoratet har levert sin rapport om mulige helseskader blant norske sjøfolk som deltok i arbeidet etter Deepwater Horizon-ulykken i 2010. Rapporten gir ikke et klart svar på om sjøfolkene har fått helseskader som følge av arbeidet, og direktoratet anbefaler en videre forskningsbasert oppfølging av de berørte sjøfolkene.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-rapport-om-norske-fartoys-deltakelse-etter-deepwater-horizon-ulykken/id3197940/",
+  "dato": "2026-12-18T07:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
