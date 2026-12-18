@@ -1892,5 +1892,14 @@
   "dato": "2026-12-18T07:00:00.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197982": {
+  "dep": 709,
+  "tittel": "Høring av forslag til forskrift til mineralloven om nasjonal sikkerhet",
+  "beskrivelse": "Nærings- og fiskeridepartementet sender med dette på høring forslag til forskrift til mineralloven om nasjonal sikkerhet. Forskriften utfyller § 1-9 i ny minerallov, som trådte i kraft 1. juli 2026.",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/horing-av-forslag-til-forskrift-til-mineralloven-om-nasjonal-sikkerhet/id3197982/",
+  "dato": "2026-12-18T11:00:23.000Z",
+  "type": "Høring",
+  "feed": "Dokument"
  }
 }
