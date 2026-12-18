@@ -1,6 +1,77 @@
 {
  "kjoringer": [
   {
+   "id": "2026-12-18T18:07:33.142Z-automatisk",
+   "tid": "2026-12-18T18:07:33.142Z",
+   "plattform": "felles",
+   "jobb": "automatisk",
+   "pott": "lopende",
+   "kostnad": 0.146045,
+   "kall": [
+    {
+     "tid": "2026-12-18T18:07:37.384Z",
+     "modell": "claude-haiku-5-5",
+     "kostnad": 0.008329,
+     "inn": 12079,
+     "ut": 12102,
+     "anslag": 0.010176375,
+     "dokumenter": [
+      "horing-3195787",
+      "einnsyn-jp_01m9t3e9x7e15sx0qen0hv70fj",
+      "einnsyn-jp_01m8v47gtvedkrdpy4mk0qqa8q",
+      "einnsyn-jp_01m9cvbewaevnsqk3qddqm8ah3",
+      "einnsyn-jp_01m8c3f6mheytvek5ye67jyp5x",
+      "einnsyn-jp_01m8eeqnk4e35akm7qkcf810v2",
+      "einnsyn-jp_01m9d90z44e6j9vmvwrxnk4pqf",
+      "einnsyn-jp_01m9dqq0qbe2f9yn8jh73exx32",
+      "einnsyn-jp_01m9jq3r54ekaa63f1bbvths0p",
+      "einnsyn-jp_01m9t3bhtketn9vteehdsyvwdq",
+      "einnsyn-jp_01ma35c04vexavnacn3p1t40vk",
+      "einnsyn-jp_01ma35gvr9ev2837htw3v5ekjg",
+      "einnsyn:horing-3195787",
+      "horing-3197713",
+      "einnsyn:horing-3197713",
+      "horing-3197948",
+      "einnsyn:horing-3197948"
+     ],
+     "formaal": "løpende",
+     "pott": "lopende"
+    },
+    {
+     "tid": "2026-12-18T18:08:26.237Z",
+     "modell": "claude-opus-5-5",
+     "kostnad": 0.137716,
+     "inn": 7254,
+     "ut": 3294,
+     "anslag": 0.16702,
+     "dokumenter": [
+      "horing-3195787",
+      "einnsyn-jp_01m9t3e9x7e15sx0qen0hv70fj",
+      "einnsyn-jp_01m8v47gtvedkrdpy4mk0qqa8q",
+      "einnsyn-jp_01m9cvbewaevnsqk3qddqm8ah3",
+      "einnsyn-jp_01m8c3f6mheytvek5ye67jyp5x",
+      "einnsyn-jp_01m8eeqnk4e35akm7qkcf810v2",
+      "einnsyn-jp_01m9d90z44e6j9vmvwrxnk4pqf",
+      "einnsyn-jp_01m9dqq0qbe2f9yn8jh73exx32",
+      "einnsyn-jp_01m9jq3r54ekaa63f1bbvths0p",
+      "einnsyn-jp_01m9t3bhtketn9vteehdsyvwdq",
+      "einnsyn-jp_01ma35c04vexavnacn3p1t40vk",
+      "einnsyn-jp_01ma35gvr9ev2837htw3v5ekjg",
+      "einnsyn:horing-3195787"
+     ],
+     "formaal": "viktig sak",
+     "pott": "viktig"
+    }
+   ],
+   "analyserteDokumenter": 17,
+   "funn": 3,
+   "ingenFunn": 1,
+   "gjenbrukt": 32,
+   "iKo": 0,
+   "hoppetOver": 0,
+   "feil": []
+  },
+  {
    "id": "2026-12-17T23:33:34.439Z-automatisk",
    "tid": "2026-12-17T23:33:34.439Z",
    "plattform": "felles",

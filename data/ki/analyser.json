@@ -854,8 +854,8 @@
     },
     {
      "id": "einnsyn-jp_01m8v47gtvedkrdpy4mk0qqa8q",
-     "versjon": "11",
-     "hash": "61084a0442a93c48"
+     "versjon": "12",
+     "hash": "8e5605d8a019364d"
     },
     {
      "id": "einnsyn-jp_01m9cvbewaevnsqk3qddqm8ah3",
@@ -908,23 +908,33 @@
     }
    ],
    "grunnlag": "fulltekst",
-   "modell": "claude-haiku-5-5",
-   "dato": "2026-12-17",
+   "modell": "claude-opus-5-5",
+   "dato": "2026-12-18",
+   "dyp": true,
    "ingenFunn": false,
-   "overskrift": "Forslag om forbud mot bruk av gjeldsopplysninger til målrettet kredittmarkedsføring",
-   "hvaSkjer": "Barne- og familiedepartementet foreslår et nytt forbud mot å bruke gjeldsopplysninger til segmentering, selektering og målretting av lån og andre kredittprodukter. Forbudet skal også gjelde når opplysningene kommer fra den registrerte selv.",
-   "konsekvenser": "For låneformidlere og kredittytere som bruker gjeldsdata i markedsføring og kundeanskaffelse, kan målrettede tilbud basert på gjeldsinformasjon bli forbudt. Konkurransetilsynet mener samtykkebasert innsyn kan gi mindre kredittytere et bedre informasjonsgrunnlag, og det motsatte perspektivet gir dem en konkurransefordel.",
-   "behov": "Høringsinnspill til Barne- og familiedepartementet med kartlegging av hvilke bruksområder for gjeldsdata som rammes, og hvilke unntak som bør kreves.",
-   "hvorforNaa": "Høringsnotatet er datert 4. desember 2026, og høringsfristen 15. januar 2027 gir kort tid til innspill.",
+   "overskrift": "Høring foreslår forbud mot bruk av gjeldsopplysninger til målrettet lånemarkedsføring",
+   "hvaSkjer": "BFD foreslår en ny § 12 a som forbyr bruk av gjeldsopplysninger til markedsføring, blant annet segmentering og selektering for målrettede lånetilbud, også når opplysningene hentes via den registrertes eget innsyn. Departementet spør også om profilering og monitorering av gjeldsutvikling bør begrenses.",
+   "konsekvenser": "Refinansierings- og sammenligningstjenester som bruker kundens gjeldsdata til å varsle om og anbefale lån, kan miste kjernen i kundeinnhentingen sin. Konkurransetilsynet peker på at samtykkebasert innsyn styrker mindre kredittytere. Interessene til låneformidlere og mindre kredittytere står dermed mot forbrukervernhensynet bak forslaget, og trolig også mot større bankers.",
+   "behov": "Høringssvar og myndighetsmøter for låneformidlere og fintech-aktører som dokumenterer hvordan forbudet rammer tjenestene, og som foreslår konkrete unntak i forskriften etter femte ledd.",
+   "hvorforNaa": "Høringsnotatet ble publisert 4. desember 2026 med frist 15. januar 2027, og unntakene skal fastsettes i forskrift som ennå ikke er utformet.",
    "tidspunkt": "Høringsfrist 15. januar 2027.",
    "tjenester": [
     "Høringsinnspill",
-    "Analyse av politiske og regulatoriske rammevilkår",
-    "Myndighetskontakt"
+    "Myndighetskontakt",
+    "Alliansebygging og bransjesamarbeid"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
-   "foreslatteSelskaper": [],
+   "foreslatteSelskaper": [
+    {
+     "navn": "Axo Finans AS",
+     "hvorfor": "Selskapet er låneformidler og sendte høringssvar i forrige gjeldsinformasjonshøring i 2025. Det rammes av forbudet mot å bruke gjeldsdata til å målrette lånetilbud."
+    },
+    {
+     "navn": "Gjeldsregisteret AS",
+     "hvorfor": "Selskapet er gjeldsinformasjonsforetak og driver innsynsløsningen. Forbudet i § 12 a fjerde ledd regulerer bruken av opplysningene som hentes ut via denne løsningen."
+    }
+   ],
    "salgsmulighet": true,
    "status": "høring",
    "aktor": "departement eller direktorat",
@@ -932,40 +942,28 @@
     {
      "orgnr": "997523814",
      "navn": "Lendo AS",
-     "hvorfor": "Lendo driver låneformidling og markedsfører nettsteder for finansielle tjenester, og målretting basert på gjeldsdata kan bli forbudt.",
-     "art": "risiko",
-     "kobling": "dokumentert"
-    },
-    {
-     "orgnr": "921320639",
-     "navn": "Uno Finans AS",
-     "hvorfor": "Uno Finans driver formidling av finansielle tjenester med lisens for låneformidling, og påvirkes av forbudet mot målretting av kredittilbud.",
-     "art": "risiko",
-     "kobling": "dokumentert"
-    },
-    {
-     "orgnr": "921695322",
-     "navn": "Horde AS",
-     "hvorfor": "Horde har lisens for låneformidling og betalingstjenester, og kan miste grunnlag for målrettede kredittilbud.",
-     "art": "risiko",
-     "kobling": "dokumentert"
-    },
-    {
-     "orgnr": "831247592",
-     "navn": "Forex Norge AS",
-     "hvorfor": "Forex Norge har finansieringsforetak-lisens og er sannsynlig avhengig av målrettet kredittmarkedsføring.",
+     "hvorfor": "Lendo er låneformidler med konsesjon for kontoinformasjonstjenester. Bruk av gjeldsdata til å matche og anbefale lån er trolig sentralt i modellen og rammes av forbudet mot segmentering.",
      "art": "risiko",
      "kobling": "sannsynlig"
     },
     {
-     "orgnr": "920428959",
-     "navn": "Norgesgruppen Finans AS",
-     "hvorfor": "Norgesgruppen Finans er kredittyter med finansieringsforetak-lisens og kan bli rammet av begrensninger i bruk av gjeldsdata i markedsføring.",
+     "orgnr": "921695322",
+     "navn": "Horde AS",
+     "hvorfor": "Horde har lisens for låneformidling og betalingsforetak. En tjeneste som overvåker gjeld og foreslår refinansiering rammes både av forbudet og av en eventuell begrensning av monitorering.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "921320639",
+     "navn": "Uno Finans AS",
+     "hvorfor": "Uno Finans er låneformidler. Bruk av gjeldsopplysninger fra kundens innsyn til å målrette refinansieringstilbud vil omfattes av den foreslåtte § 12 a.",
      "art": "risiko",
      "kobling": "sannsynlig"
     }
    ],
    "avviste": [
+    "831247592",
+    "920428959",
     "917351538",
     "919041021",
     "920970931",
@@ -974,41 +972,46 @@
    ],
    "berorteTyper": [
     "låneformidlere",
-    "kredittytere",
-    "forbrukere"
+    "refinansierings- og gjeldsoversiktstjenester",
+    "kontoinformasjonstjenester",
+    "mindre kredittytere"
    ],
-   "prioritet": "middels",
-   "prioritetGrunn": "Konkret forslag med klar påvirkning på målrettet kredittmarkedsføring for identifiserbare låneformidlere, men omfang per selskap og endelig utforming er uavklart.",
-   "betydning": "middels",
+   "prioritet": "høy",
+   "prioritetGrunn": "Et konkret lovforslag på høring rammer direkte hvordan låneformidlere bruker gjeldsdata til å skaffe kunder, og fristen er kort.",
+   "betydning": "høy",
    "hast": "høy",
    "sikkerhet": "middels",
    "kilde": {
-    "utdrag": "f053aa463ebd",
-    "sitat": "Konkurransetilsynet vurderer at et forbud mot å utlevere gjeldsopplysninger til markedsføringsformål bør vurderes i lys av utvikling i relevante EUregelverk, herunder det reviderte betalingstjenestedirektivet (PSD2), og forslaget til EUrammeverk for tilgang til finansielle data (FIDA).",
+    "utdrag": "8fdc4feb4357",
+    "sitat": "forbudet omfatter blant annet segmentering og selektering av personer for å målrette anbefalinger, varsler eller tilbud om lån eller andre kredittprodukter",
     "dok": "horing-3195787",
-    "side": 17,
-    "kapittel": "87 L (2016-2017), som lå til grunn for gjeldsinformasjonsloven, heter det om dette (side 62):",
-    "avsnitt": 39
+    "side": 45,
+    "kapittel": "6 Retten til dataportabilitet | Datatilsynet",
+    "avsnitt": 96
    },
    "usikkerhet": {
-    "fakta": "Forslaget er et høringsnotat datert 4. desember 2026 med frist 15. januar 2027. Forbudet gjelder bruk av gjeldsopplysninger til segmentering og selektering for målrettede kredittilbud, og det foreslås en forskriftshjemmel med mulige unntak.",
-    "mulig": "Låneformidlere og kredittytere kan måtte endre markedsføringsmodeller. Samtykkebaserte løsninger kan bli et alternativ for mindre kredittytere.",
-    "vurdering": "Det er uklart hvor langt forbudet rekker for markedsføring som ikke bruker gjeldsopplysninger direkte. Forskriftshjemmelen kan endre rekkevidden, og selskapenes faktiske bruk av gjeldsdata er ikke kjent. Originalhøringsnotatet bør kontrolleres for unntak og konkrete definisjoner."
+    "fakta": "BFD foreslår ny § 12 a med et forbud mot markedsføringsbruk, som også gjelder opplysninger fra den registrerte, og en forskriftshjemmel for nærmere regler og unntak. En begrensning av profilering og monitorering drøftes bare som spørsmål.",
+    "mulig": "Varsel- og anbefalingsfunksjoner basert på gjeldsdata kan bli ulovlige. Forskriften kan likevel åpne for unntak.",
+    "vurdering": "Det er ikke kjent hvor stor andel av inntektene hos det enkelte selskapet som bygger på gjeldsdata. Forslaget i pkt. 6.6.3 og eventuelle unntak må leses i høringsnotatet."
    },
    "historisk": false,
    "varsle": true,
    "endringer": [
     {
      "type": "forbud eller ny plikt",
-     "tekst": "Nytt forbud i ny § 12 a andre ledd mot segmentering og selektering av personer for å målrette tilbud om lån eller andre kredittprodukter, også når opplysningene kommer fra den registrerte."
+     "tekst": "Gjeldsopplysninger kan ikke brukes til markedsføring, herunder segmentering og selektering for målrettede anbefalinger, varsler eller lånetilbud."
+    },
+    {
+     "type": "forbud eller ny plikt",
+     "tekst": "Forbudet gjelder også når opplysningene kommer fra den registrerte via innsynsløsningen."
     },
     {
      "type": "unntak og avgrensning",
-     "tekst": "Forskriftshjemmel i femte ledd gir departementet adgang til å presisere hva som er markedsføring og å åpne for unntak fra forbudet."
+     "tekst": "En forskriftshjemmel gir grunnlag for å definere hva som regnes som markedsføring, og for eventuelle unntak fra forbudet."
     }
    ],
    "nokkeltall": [],
-   "kostnad": 0.00411
+   "kostnad": 0.137716
   },
   "pa:konsesjonskraft-pris": {
    "sak": "konsesjonskraft-pris",
@@ -4348,10 +4351,160 @@
    "endringer": [],
    "nokkeltall": [],
    "kostnad": 0.002554
+  },
+  "pa:horing-3197713": {
+   "sak": "horing-3197713",
+   "plattform": "pa",
+   "signaler": [
+    "b5c8da88afa5"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3197713",
+     "versjon": "ei-2026-51",
+     "hash": "d6610a8aa0cbb604"
+    },
+    {
+     "id": "einnsyn:horing-3197713",
+     "versjon": "1"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-18",
+   "ingenFunn": false,
+   "overskrift": "Høring foreslår at vindkraftverk unntas fra naturskadeforsikringsordningen",
+   "hvaSkjer": "Justis- og beredskapsdepartementet sender på høring forslag om at vindkraftverk unntas fra naturskadeforsikringsordningen, mv. Kun tittel og ingress er lest, og det er ikke oppgitt hva unntaket innebærer for eksisterende forsikringer.",
+   "konsekvenser": "Vindkraftverk kan miste dekning gjennom naturskadeordningen, noe som kan øke egenrisiko og forsikringskostnader for eierne. Statkraft er eneste kandidat med dokumenterte vindkraftaktiviteter, mens øvrige kandidater er kraftselskaper uten dokumenterte vindparker.",
+   "behov": "Lese høringsnotatet og avklare om Statkraft eller andre vindkraftverkseiere har kjent eksponering mot naturskadeordningen.",
+   "hvorforNaa": "Departementsforeleggelsen i november 2026 og høringsnotatet datert 18. desember 2026 viser at forslaget er nær høringsstart.",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [
+    "Analyse av politiske og regulatoriske rammevilkår"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "987059729",
+     "navn": "Statkraft",
+     "hvorfor": "Virksomhetsbeskrivelsen nevner vind som produksjonsform, så forslaget kan påvirke forsikringsvilkårene for vindparker.",
+     "art": "risiko",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "962986633",
+    "930187240",
+    "882973972",
+    "976944682",
+    "819449392",
+    "982584027",
+    "980489698",
+    "980335216",
+    "976894677"
+   ],
+   "berorteTyper": [
+    "vindkraftverkseiere"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Relevant for oppfølging, men kobling og omfang må avklares i fulltekst.",
+   "betydning": "middels",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "b5c8da88afa5",
+    "sitat": "Høring – forslag om at vindkraftverk unntas fra naturskadeforsikringsordningen, mv.",
+    "dok": "horing-3197713",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Kun tittel og ingress er lest. Høringsfrist er ikke oppgitt i kilden.",
+    "mulig": "Vindkraftverkseiere kan få økte forsikrings- og egenrisikokostnader ved unntak fra naturskadeordningen.",
+    "vurdering": "Koblingen til Statkraft er sannsynlig, ikke dokumentert. Må kontrolleres i fulltekst: hvilke anlegg som omfattes, eventuelle overgangsregler og om unntaket gjelder alle vindkraftverk."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [
+    {
+     "type": "unntak og avgrensning",
+     "tekst": "Forslag om at vindkraftverk unntas fra naturskadeforsikringsordningen, mv."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.002776
+  },
+  "pa:horing-3197948": {
+   "sak": "horing-3197948",
+   "plattform": "pa",
+   "signaler": [
+    "901f10daba61"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3197948",
+     "versjon": "ei-2026-51",
+     "hash": "439e88417cd3f296"
+    },
+    {
+     "id": "einnsyn:horing-3197948",
+     "versjon": "1"
+    }
+   ],
+   "grunnlag": "ingress",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-18",
+   "ingenFunn": true,
+   "ingenFunnGrunn": "Teknisk oppdatering av jurisdiksjonsliste uten ny regel for næringslivet. Høringen er avsluttet, og eneste kandidat er en interesseorganisasjon.",
+   "overskrift": "Teknisk oppdatering av jurisdiksjonsangivelser i forskrift om ikke-samarbeidsvillige jurisdiksjoner",
+   "hvaSkjer": "Finansdepartementet sender på høring endringer i angivelsen av jurisdiksjoner i forskrift nr. 1379 om ikke-samarbeidsvillige jurisdiksjoner for skatteformål §§ 3 og 4. Skattedirektoratets høringssvar er registrert 17. juni 2026.",
+   "konsekvenser": "Ingen dokumentert endring i regler for næringslivet utover oppdatering av jurisdiksjonslisten. Finans Norge er interesseorganisasjon og høringsinstans, ikke kommersielt berørt virksomhet.",
+   "behov": "",
+   "hvorforNaa": "",
+   "tidspunkt": "ikke oppgitt",
+   "tjenester": [],
+   "vindu": "etter beslutning",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": false,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [],
+   "avviste": [
+    "996549488"
+   ],
+   "berorteTyper": [],
+   "prioritet": "lav",
+   "prioritetGrunn": "",
+   "betydning": "lav",
+   "hast": "lav",
+   "sikkerhet": "lav",
+   "kilde": {
+    "utdrag": "901f10daba61",
+    "sitat": "Høring - oppdatering av forskrift om ikke-samarbeidsvillige jurisdiksjoner for skatteformål",
+    "dok": "horing-3197948",
+    "kapittel": "Tittel og ingress (RSS)",
+    "avsnitt": 1
+   },
+   "usikkerhet": {
+    "fakta": "Kilden er tittel og ingress. Høringen startet juni 2026, og kilden viser ingen ny frist.",
+    "mulig": "Endringer i listen kan påvirke aktører med krav knyttet til jurisdiksjoner, men dette er ikke dokumentert i kilden.",
+    "vurdering": "Ingen salgsmulighet: høringen er avsluttet og kilden viser ingen konkret kommersiell endring."
+   },
+   "historisk": false,
+   "varsle": false,
+   "endringer": [],
+   "nokkeltall": [],
+   "kostnad": 0.002776
   }
  },
  "ko": {
-  "tid": "2026-12-17T23:33:34.437Z",
+  "tid": "2026-12-18T18:07:33.140Z",
   "antall": 0,
   "saker": []
  }
