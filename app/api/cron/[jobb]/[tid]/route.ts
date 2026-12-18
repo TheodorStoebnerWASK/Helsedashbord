@@ -26,9 +26,20 @@ export async function GET(req: Request, { params }: { params: Promise<{ jobb: st
 
   for (const status of ['queued', 'in_progress']) {
     const r = await gh(`/runs?status=${status}&per_page=1`);
-    if (r.ok && ((await r.json()).total_count ?? 0) > 0) return NextResponse.json({ ok: true, startet: false, grunn: `${j.fil} kjører allerede` });
+    if (!r.ok) { console.warn(`cron ${jobb}: GitHub svarte ${r.status} på kjørelisten: ${(await r.text()).slice(0, 300)}`); continue; }
+    const antall = (await r.json()).total_count ?? 0;
+    if (antall > 0) {
+      console.log(`cron ${jobb}: ${j.fil} har ${antall} kjøring(er) med status ${status}, starter ikke ny`);
+      return NextResponse.json({ ok: true, startet: false, grunn: `${j.fil} kjører allerede` });
+    }
   }
-  const r = await gh('/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
-  if (r.status !== 204) return NextResponse.json({ ok: false, feil: `GitHub svarte ${r.status}` }, { status: 502 });
+  let r = await gh('/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
+  if (r.status >= 500) { await new Promise((ok) => setTimeout(ok, 3000)); r = await gh('/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) }); }
+  if (r.status !== 204) {
+    const melding = (await r.text()).slice(0, 300);
+    console.error(`cron ${jobb}: GitHub avviste start av ${j.fil} (${r.status}): ${melding}`);
+    return NextResponse.json({ ok: false, feil: `GitHub svarte ${r.status}`, melding }, { status: 502 });
+  }
+  console.log(`cron ${jobb}: startet ${j.fil}`);
   return NextResponse.json({ ok: true, startet: true, jobb: j.fil });
 }
