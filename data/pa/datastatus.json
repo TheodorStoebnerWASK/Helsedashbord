@@ -1,29 +1,27 @@
 {
- "kjort": "2026-12-17T17:25:52.076Z",
- "advarsler": [
-  "nøkkeltall bransjeVolum feilet (data.ssb.no svarte 429 (for mange forespørsler) tre ganger)"
- ],
+ "kjort": "2026-12-18T08:23:17.554Z",
+ "advarsler": [],
  "kilder": {
   "dashboard.json": {
-   "oppdatert": "2026-12-17T17:25:51.802Z"
+   "oppdatert": "2026-12-18T08:23:17.277Z"
   },
   "stortinget.json": {
-   "oppdatert": "2026-12-17T17:25:47.939Z"
+   "oppdatert": "2026-12-18T08:23:10.980Z"
   },
   "malinger.json": {
-   "oppdatert": "2026-12-17T17:21:50.431Z"
+   "oppdatert": "2026-12-18T08:19:53.867Z"
   },
   "lokal.json": {
-   "oppdatert": "2026-12-17T17:24:03.720Z"
+   "oppdatert": "2026-12-18T08:21:15.268Z"
   },
   "okonomi.json": {
-   "oppdatert": "2026-12-17T17:24:05.068Z"
+   "oppdatert": "2026-12-18T08:21:18.316Z"
   },
   "nokkeltall.json": {
-   "oppdatert": "2026-12-17T17:24:19.165Z"
+   "oppdatert": "2026-12-18T08:21:57.686Z"
   },
   "statsregnskap.json": {
-   "oppdatert": "2026-12-17T17:24:05.067Z"
+   "oppdatert": "2026-12-18T08:21:18.313Z"
   },
   "budsjettposter.json": {
    "oppdatert": "2026-12-17T08:30:11.340Z"

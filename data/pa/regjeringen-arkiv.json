@@ -75749,5 +75749,41 @@
   "dato": "2026-12-17T16:01:34.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
+ },
+ "3197937": {
+  "dep": 421,
+  "tittel": "Anmodning om å avvente behandlingen av innsynskrav som gjelder vannverk",
+  "beskrivelse": "Mattilsynet gjorde på ettermiddagen 16. desember Helse- og omsorgsdepartementet oppmerksom på at en rekke kommuner og vannverk siden slutten av november har opplevd en vesentlig økt pågang i innsynshenvendelser. Henvendelsene angår ulike områder fra informasjon om anskaffelser av nettverksinformasjonssystemer (NIS) og geografiske informasjonssystemer (GIS), til eierforforhold og informasjon om pum",
+  "lenke": "https://www.regjeringen.no/no/dokumenter/postadresse-postboks-8011-dep-0030-oslo-postmottakhod.dep.no-kontoradresse-teatergt.-9-www.hod.dep.no-telefon-22-24-90-90-org.nr.-983-887-406-avdeling-folkehelseavdelingen-saksbehandler-line-vold-22-24/id3197937/",
+  "dato": "2026-12-18T05:00:00.000Z",
+  "type": "Dokument",
+  "feed": "Dokument"
+ },
+ "3197938": {
+  "dep": 463,
+  "tittel": "Innsynskrav om vannverk i flere kommuner",
+  "beskrivelse": "Flere kommuner har fått likelydende innsynskrav som gjelder vannverkenes infrastruktur. Helse- og omsorgsdepartementet ber landets kommuner vente med å behandle disse innsynskravene til de har fått en nærmere veiledning fra Justis- og beredskapsdepartementet om hvordan de kan håndteres.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/innsynskrav-om-vannverk-i-flere-kommuner/id3197938/",
+  "dato": "2026-12-18T05:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197940": {
+  "dep": 709,
+  "tittel": "Ny rapport om norske fartøys deltakelse etter Deepwater Horizon-ulykken",
+  "beskrivelse": "Sjøfartsdirektoratet har levert sin rapport om mulige helseskader blant norske sjøfolk som deltok i arbeidet etter Deepwater Horizon-ulykken i 2010. Rapporten gir ikke et klart svar på om sjøfolkene har fått helseskader som følge av arbeidet, og direktoratet anbefaler en videre forskningsbasert oppfølging av de berørte sjøfolkene.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/ny-rapport-om-norske-fartoys-deltakelse-etter-deepwater-horizon-ulykken/id3197940/",
+  "dato": "2026-12-18T07:00:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3197945": {
+  "dep": 709,
+  "tittel": "Regjeringen ønsker aktivitet i Sydvaranger gruve",
+  "beskrivelse": "Regjeringen vil bidra til at gruvedriften Sydvaranger gruve kan komme i gang igjen, og undersøker muligheten for å gi investeringstilskudd til selskapet.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/regjeringen-onsker-aktivitet-i-sydvaranger-gruve/id3197945/",
+  "dato": "2026-12-18T06:00:32.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
  }
 }
