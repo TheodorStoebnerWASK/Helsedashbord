@@ -39,6 +39,10 @@ Nettleser ──► middleware (innlogging) ──► app/api/* ──► data/ 
 | `pa-selskaper.yml` | Mandag 04:23 | Markedsregisteret for WA Public Affairs |
 | `ki-test.yml`, `probe.yml` | Manuelt | KI-test på historiske caser og sjekk av kilder |
 
+Tidene startes av Vercel Cron (`vercel.json`), som kaller `/api/cron/<jobb>/<ttmm>`. Ruten starter jobben i GitHub med
+`workflow_dispatch`, med mindre den allerede kjører eller står i kø. GitHubs egen planlegging ligger igjen som reserve,
+men den starter ofte mange timer for sent. Tidene står i `lib/utlosere.ts` og må stemme med `vercel.json`.
+
 Hvert dashbord konfigureres i `config/` (`config/maritim/`, `config/kritisk/`, `config/pa/`, og roten for WA Helse).
 
 ### Første lasting
@@ -79,6 +83,8 @@ Settes i Vercel (Settings → Environment Variables). Skriptene i Actions bruker
 | `KI_MAANED_USD`, `KI_KJORING_USD` | Overstyrer KI-grensene (valgfritt) |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SUPABASE_*` | Supabase (settes av Vercel-integrasjonen) |
 | `LAGRING` | `supabase` flytter egne data fra Blob til Supabase. Uten den brukes Blob |
+| `CRON_SECRET` | Vercel sender den med hvert cron-kall. Uten den avviser `/api/cron` alle kall |
+| `GITHUB_DISPATCH_TOKEN` | Finkornet GitHub-token som bare kan starte jobber i dette repoet (Actions: lese og skrive) |
 | `DOFFIN_API_KEY` | GitHub-secret for norske anbud i WA Maritim og WA Kritisk infrastruktur |
 
 ## Lokalt

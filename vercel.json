@@ -1,0 +1,96 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/data/0517",
+      "schedule": "17 5 * * *"
+    },
+    {
+      "path": "/api/cron/data/1030",
+      "schedule": "30 10 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/0523",
+      "schedule": "23 5 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/0623",
+      "schedule": "23 6 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/0723",
+      "schedule": "23 7 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/0823",
+      "schedule": "23 8 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/0923",
+      "schedule": "23 9 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1023",
+      "schedule": "23 10 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1123",
+      "schedule": "23 11 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1223",
+      "schedule": "23 12 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1323",
+      "schedule": "23 13 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1423",
+      "schedule": "23 14 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1523",
+      "schedule": "23 15 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1623",
+      "schedule": "23 16 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1723",
+      "schedule": "23 17 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1823",
+      "schedule": "23 18 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/1923",
+      "schedule": "23 19 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/2023",
+      "schedule": "23 20 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/2123",
+      "schedule": "23 21 * * *"
+    },
+    {
+      "path": "/api/cron/nyheter/2223",
+      "schedule": "23 22 * * *"
+    },
+    {
+      "path": "/api/cron/radar/1307",
+      "schedule": "7 13 * * *"
+    },
+    {
+      "path": "/api/cron/radar/2007",
+      "schedule": "7 20 * * *"
+    },
+    {
+      "path": "/api/cron/selskaper/0423",
+      "schedule": "23 4 * * 1"
+    }
+  ]
+}
