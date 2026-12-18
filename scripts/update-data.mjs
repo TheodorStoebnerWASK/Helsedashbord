@@ -2,6 +2,7 @@
 // Henter data fra Stortinget (data.stortinget.no) og regjeringen.no (RSS), klassifiserer og skriver data/dashboard.json.
 // Bruk:  node scripts/update-data.mjs        (regelbasert klassifisering)
 //        node scripts/update-data.mjs --ki   (KI via Claude; krever ANTHROPIC_API_KEY)
+import './lib/ssbKo.mjs'; // må komme først: køen for SSB-kall
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { lagPaNyhetKlassifiser } from './lib/paNyhetKlassifiser.mjs';
 import { rettProsessKategori } from './lib/paProsessKategori.mjs';
