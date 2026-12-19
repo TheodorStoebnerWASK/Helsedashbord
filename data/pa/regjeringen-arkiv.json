@@ -75994,6 +75994,15 @@
   "feed": "Dokument",
   "fast": true
  },
+ "3197881": {
+  "dep": 216,
+  "tittel": "Garanterte pensjonsprodukter: Utsatt virkning for deler av regelverket",
+  "beskrivelse": "Regler om flytting til markedsverdi får utsatt virkning til 1. januar 2028 for risikodekninger tilknyttet private tjenestepensjonsordninger. Regler om utbetaling av avkastningsbuffere som kronebeløp fastsettes heller ikke med virkning fra 1. januar 2027.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/utsatt-virkning-for-deler-av-regelverket/id3197881/",
+  "dato": "2026-12-18T19:31:00.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
  "3197893": {
   "dep": 833,
   "tittel": "Norden styrker samarbeidet for å bistå borgere i kriser i utlandet",
@@ -76300,6 +76309,15 @@
   "beskrivelse": "Utenriksdepartementet skjerper i dag reiseadvarselen for Mosambik til også å omfatte distriktet Lalaua i provinsen Napula samt distriktet Nipepe i provinsen Niassa.",
   "lenke": "https://www.regjeringen.no/no/aktuelt/utenriksdepartementet-skjerper-reiseadvarselen-for-mosambik/id3198160/",
   "dato": "2026-12-18T15:30:22.000Z",
+  "type": "Nyhet",
+  "feed": "Nyhet"
+ },
+ "3198210": {
+  "dep": 709,
+  "tittel": "Næringsministeren ber bedriftene ta en digital sikkerhetsvask før jul",
+  "beskrivelse": "Cyberangrep er en økende trussel mot norsk næringsliv. Nå oppfordrer næringsministeren særlig små og mellomstore bedrifter til å gå gjennom sin digitale sikkerhet før jul.",
+  "lenke": "https://www.regjeringen.no/no/aktuelt/naringsministeren-ber-bedriftene-ta-en-digital-sikkerhetsvask-for-jul/id3198210/",
+  "dato": "2026-12-19T09:30:08.000Z",
   "type": "Nyhet",
   "feed": "Nyhet"
  }
