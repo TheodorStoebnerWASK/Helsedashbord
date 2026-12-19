@@ -40,8 +40,8 @@ Nettleser ──► middleware (innlogging) ──► app/api/* ──► data/ 
 | `ki-test.yml`, `probe.yml` | Manuelt | KI-test på historiske caser og sjekk av kilder |
 
 Tidene startes av Vercel Cron (`vercel.json`), som kaller `/api/cron/<jobb>/<ttmm>`. Ruten starter jobben i GitHub med
-`workflow_dispatch`, med mindre den allerede kjører eller står i kø. GitHubs egen planlegging ligger igjen som reserve,
-men den starter ofte mange timer for sent. Tidene står i `lib/utlosere.ts` og må stemme med `vercel.json`.
+`workflow_dispatch`, med mindre den allerede kjører eller står i kø. GitHubs egen planlegging er tatt ut,
+fordi den startet jobbene timevis for sent. `GITHUB_DISPATCH_TOKEN` utløper 18.12.2027 og må fornyes før det. Tidene står i `lib/utlosere.ts` og må stemme med `vercel.json`.
 
 Hvert dashbord konfigureres i `config/` (`config/maritim/`, `config/kritisk/`, `config/pa/`, og roten for WA Helse).
 

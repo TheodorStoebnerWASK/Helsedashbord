@@ -3,10 +3,8 @@ name: Politisk radar
 # Henter og analyserer dokumenter for den politiske radaren (WA Public Affairs › Overvåking) og lagrer signalene
 # i data/pa/radar. Egen jobb, slik at den lange fulltekstanalysen ikke forsinker den vanlige dataoppdateringen.
 on:
-  schedule:
-    # UTC. Rundt 14 og 21 norsk tid, utenom den vanlige dataoppdateringen
-    - cron: '7 13 * * *'
-    - cron: '7 20 * * *'
+  # Tidene settes av Vercel Cron (vercel.json), som starter jobben med workflow_dispatch.
+  # GitHubs egen planlegging startet jobbene timevis for sent, og er derfor tatt ut.
   workflow_dispatch:
     inputs:
       pa_nytt:

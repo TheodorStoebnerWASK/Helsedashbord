@@ -6,9 +6,8 @@ name: Markedsregister (WA Public Affairs)
 # egne nettsteder (ikon i størst mulig størrelse) og lagres i public/logo/<orgnr>. Offentlige sektorregistre (Nkoms
 # datasenteroperatører) hentes samtidig og lagres i data/pa/sektorregistre.json.
 on:
-  schedule:
-    # UTC, mandag morgen
-    - cron: '23 4 * * 1'
+  # Tidene settes av Vercel Cron (vercel.json), som starter jobben med workflow_dispatch.
+  # GitHubs egen planlegging startet jobbene timevis for sent, og er derfor tatt ut.
   workflow_dispatch:
   push:
     branches: [main]

@@ -1,11 +1,8 @@
 name: Oppdater data
 
 on:
-  schedule:
-    # GitHub bruker UTC og starter ofte 5–60 min forsinket. Tidene er satt så data er klare før møtene:
-    # 06:17 og 11:30 norsk vintertid (07:17 og 12:30 sommertid), hver dag.
-    - cron: '17 5 * * *'
-    - cron: '30 10 * * *'
+  # Tidene settes av Vercel Cron (vercel.json), som starter jobben med workflow_dispatch.
+  # GitHubs egen planlegging startet jobbene timevis for sent, og er derfor tatt ut.
   workflow_dispatch: {}
   # Kjør også når koden eller oppsettet endres (ikke ved endringer i data/, så det blir ingen løkke)
   push:
