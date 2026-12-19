@@ -53,6 +53,11 @@
      "hash": "dd189e23e325690c"
     },
     {
+     "id": "einnsyn-jp_01m8rw3af0ebdsedcyabgvc6sw",
+     "versjon": "3",
+     "hash": "c1ed31a723e3dfee"
+    },
+    {
      "id": "einnsyn-jp_01m7mpzckweszv8w2d53fnnsxc",
      "versjon": "6",
      "hash": "34f2881810d7218b"
@@ -60,23 +65,21 @@
    ],
    "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-17",
+   "dato": "2026-12-19",
    "ingenFunn": false,
-   "overskrift": "Forslag om unntak av skadeforsikring fra hvitvaskingsloven og ny rapporteringshjemmel",
-   "hvaSkjer": "Prop. 37 L (2026, 2027) foreslår å unnta skadeforsikring fra hvitvaskingsloven og innføre ny § 16-2 a i finansforetaksloven for frivillig rapportering til FIU. Beløpsgrense for kontanter er bare vurdert av arbeidsgruppen, ikke foreslått.",
-   "konsekvenser": "Skadeforsikrere, inkludert sjøforsikring, slipper hvitvaskingsloven etter forslaget, og det kan endre konkurransevilkårene mot andre EØS-land. Kandidatlisten består av betalings- og e-pengeforetak som ikke er nevnt i endringene, så koblingen er ikke dokumentert.",
-   "behov": "Høringsinnspill til Finansdepartementet om avgrensningen av skadeforsikring, etter kontroll av kandidatlisten mot faktiske produkter.",
-   "hvorforNaa": "Proposisjonen er datert 2026-12-11, og forslaget er ikke vedtatt.",
+   "overskrift": "Lovforslag unntar skadeforsikring fra hvitvaskingsloven og åpner for frivillig FIU-rapportering",
+   "hvaSkjer": "Prop. 37 L (2026, 2027) foreslår å unnta skadeforsikring fra hvitvaskingsloven § 4 og innføre ny § 16-2 a i finansforetaksloven om frivillig rapportering til FIU-en. Forslaget er fra Finansdepartementet, datert 11. desember 2026.",
+   "konsekvenser": "Utdragene viser ingen endring i plikter for betalingsforetak eller e-pengeforetak i kandidatlisten. Beløpsgrensen for kontanter er bare omtalt som vurdering i en arbeidsgruppe og er ikke fremmet i proposisjonen.",
+   "behov": "Ingen konkret WA-leveranse for kandidatene kan begrunnes i dette materialet.",
+   "hvorforNaa": "Proposisjonen er datert 11. desember 2026 og er nylig fremmet for Stortinget.",
    "tidspunkt": "ikke oppgitt",
-   "tjenester": [
-    "Analyse av politiske og regulatoriske rammevilkår"
-   ],
+   "tjenester": [],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
    "foreslatteSelskaper": [],
    "salgsmulighet": false,
    "status": "formelt forslag",
-   "aktor": "departement eller direktorat",
+   "aktor": "regjeringen",
    "selskaper": [],
    "avviste": [
     "918713867",
@@ -89,13 +92,9 @@
     "920970931",
     "831247592"
    ],
-   "berorteTyper": [
-    "skadeforsikring",
-    "betalingstjenester",
-    "e-penger"
-   ],
+   "berorteTyper": [],
    "prioritet": "lav",
-   "prioritetGrunn": "Konkret forslag, men ingen kandidat kan knyttes til endringen med sikkerhet.",
+   "prioritetGrunn": "Endringene gjelder skadeforsikring og FIU-rapportering, ikke betalingsforetakene i kandidatlisten.",
    "betydning": "lav",
    "hast": "lav",
    "sikkerhet": "middels",
@@ -108,24 +107,20 @@
     "avsnitt": 45
    },
    "usikkerhet": {
-    "fakta": "Proposisjonen foreslår unntak for skadeforsikring i hvitvaskingsloven § 4 og ny § 16-2 a i finansforetaksloven. Ikrafttredelse og frist er ikke oppgitt i utdraget.",
-    "mulig": "Skadeforsikrere kan få lavere compliance-kostnader, mens aktører som bruker skadeforsikring i sin forretningsmodell kan påvirkes indirekte.",
-    "vurdering": "Kandidatene i listen er betalings- og e-pengeforetak, og endringene i utdraget rammer ikke disse direkte. Originaldokumentet bør kontrolleres for eventuelle følgeendringer for betalingstjenester."
+    "fakta": "Prop. 37 L foreslår å unnta skadeforsikring fra hvitvaskingsloven § 4 og å innføre ny § 16-2 a i finansforetaksloven.",
+    "mulig": "Endringen kan påvirke skadeforsikringsselskaper, som ikke finnes i kandidatlisten.",
+    "vurdering": "Kandidatene er betalingsforetak og e-pengeforetak, og kilden viser ingen endring i deres plikter. Ikrafttredelse er ikke oppgitt i utdragene."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [
     {
      "type": "unntak og avgrensning",
-     "tekst": "Skadeforsikring unntas fra hvitvaskingsloven (§ 4)."
-    },
-    {
-     "type": "unntak og avgrensning",
-     "tekst": "Ny § 16-2 a i finansforetaksloven tydeliggjør at taushetsplikt ikke hindrer frivillig rapportering til FIU."
+     "tekst": "Skadeforsikring unntas fra hvitvaskingsloven etter forslag til endring i § 4."
     }
    ],
    "nokkeltall": [],
-   "kostnad": 0.002824
+   "kostnad": 0.002242
   },
   "pa:innfrakt-melk": {
    "sak": "innfrakt-melk",
@@ -2048,135 +2043,79 @@
    "sak": "horing-3193201",
    "plattform": "pa",
    "signaler": [
-    "30c24b0adcf8"
+    "0045d3caa095"
    ],
    "dokumenter": [
     {
      "id": "horing-3193201",
-     "versjon": "meta",
-     "hash": "60a8ed30fb4f6696"
+     "versjon": "ei-2026-52",
+     "hash": "352113c528f7347b"
     },
     {
      "id": "einnsyn:horing-3193201",
      "versjon": "1"
     }
    ],
-   "grunnlag": "ingress",
+   "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-14",
+   "dato": "2026-12-19",
    "ingenFunn": false,
-   "overskrift": "Områdetildeling for havbruk til havs i tre nye områder",
-   "hvaSkjer": "Nærings- og fiskeridepartementet har sendt forslag til områdetildelingsforskrift for Trænabanken I, Frøyabanken Nord I og Norskerenna Sør og utkast til veileder for områdeplan på høring. Forslaget er sendt ut etter departementsforeleggelse i oktober og november 2026.",
-   "konsekvenser": "Nye områder til havs kan gi nye lokalitetsmuligheter for etablerte lakseoppdrettere, men kan også legge om konkurransen om lokaliteter. Kandidatene har næringskode for oppdrett og kan være avhengige av tildelingsprosessen.",
-   "behov": "Utarbeide høringsinnspill om tildelingskriterier og vilkår for lokaliteter til havs for relevante oppdrettere.",
-   "hvorforNaa": "Høringen er åpnet, og innspill til tildelingskriterier og veileder kan fortsatt påvirke utformingen.",
-   "tidspunkt": "ikke oppgitt (høringsfrist er ikke angitt i kilden)",
+   "overskrift": "Høring om vilkår for tildeling av havbruk til havs i laksetildelingsforskriften",
+   "hvaSkjer": "Nærings- og fiskeridepartementet sender på høring forslag til områdetildelingsforskrift for tre områder og endringer i laksetildelingsforskriften. Endringene gjelder betingelsene for vedtakstrinnene i tildelingen av havbruk til havs.",
+   "konsekvenser": "Endringene kan påvirke hvilke vilkår og hvor lang tid som gjelder for områdetilsagn og senere vedtak. Kandidatene er valgt ut på næringskode, og utdragene viser ingen konkret kobling til de tre områdene.",
+   "behov": "Høringsinnspill om vilkår for vedtakstrinnene, dersom en kandidat kan dokumentere en konkret interesse i områdene.",
+   "hvorforNaa": "Høringen er sendt ut 1. desember 2026, og høringsfristen er ikke oppgitt i materialet.",
+   "tidspunkt": "ikke oppgitt",
    "tjenester": [
-    "Høringsinnspill",
-    "Myndighetskontakt",
-    "Analyse av politiske og regulatoriske rammevilkår"
+    "Høringsinnspill"
    ],
    "vindu": "aktuell mulighet",
    "endringstype": "konkret forslag",
    "foreslatteSelskaper": [],
-   "salgsmulighet": true,
+   "salgsmulighet": false,
    "status": "høring",
    "aktor": "departement eller direktorat",
-   "selskaper": [
-    {
-     "orgnr": "964118191",
-     "navn": "Mowi",
-     "hvorfor": "Mowi er verdens største lakseoppdretter og kan være aktuell for lokaliteter til havs.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "966840528",
-     "navn": "Salmar Farming AS",
-     "hvorfor": "Salmar Farming driver oppdrett av matfisk og kan være aktuell for nye havbruksområder.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "961922976",
-     "navn": "Cermaq Norway",
-     "hvorfor": "Cermaq Norway er lakseoppdretter i Nordland og Finnmark og kan være aktuell for nye områder.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "985848718",
-     "navn": "Lerøy Midt AS",
-     "hvorfor": "Lerøy Midt driver oppdrett og foredling og kan være aktuell for lokaliteter til havs.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "985940460",
-     "navn": "Lerøy Aurora AS",
-     "hvorfor": "Lerøy Aurora driver produksjon av sjømat og kan være aktuell for nye områder.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "955750802",
-     "navn": "Nordlaks Oppdrett AS",
-     "hvorfor": "Nordlaks Oppdrett driver fiskeoppdrett og kan være aktuell for lokaliteter til havs.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "886813082",
-     "navn": "Lerøy Vest AS",
-     "hvorfor": "Lerøy Vest driver fiskeoppdrett og kan være aktuell for nye områder.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "838065392",
-     "navn": "Grieg Seafood Rogaland AS",
-     "hvorfor": "Grieg Seafood Rogaland driver sjømatproduksjon og kan være aktuell for nye områder.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    },
-    {
-     "orgnr": "836597702",
-     "navn": "Seashore Sjø AS",
-     "hvorfor": "Seashore Sjø driver fiskeoppdrett og kan være aktuell for lokaliteter til havs.",
-     "art": "mulighet",
-     "kobling": "sannsynlig"
-    }
-   ],
+   "selskaper": [],
    "avviste": [
-    "916146337"
+    "916146337",
+    "964118191",
+    "966840528",
+    "961922976",
+    "985848718",
+    "985940460",
+    "955750802",
+    "886813082",
+    "838065392",
+    "836597702"
    ],
-   "berorteTyper": [
-    "lakseoppdrettere",
-    "havbruk til havs",
-    "leverandører til havbruk"
-   ],
+   "berorteTyper": [],
    "prioritet": "middels",
-   "prioritetGrunn": "Konkret forslag om nye områder til havs med betydning for oppdrettere, men tildelingsvilkår og omfang er ikke lest i originaldokumentet.",
+   "prioritetGrunn": "Endringen er konkret, men koblingen til enkeltselskaper er ikke dokumentert.",
    "betydning": "middels",
-   "hast": "middels",
-   "sikkerhet": "middels",
+   "hast": "lav",
+   "sikkerhet": "lav",
    "kilde": {
-    "utdrag": "30c24b0adcf8",
-    "sitat": "Høring av områdetildelingsforskrift, endringer i laksetildelingsforskriften, og utkast til veileder til områdeplan",
+    "utdrag": "0045d3caa095",
+    "sitat": "Forslag til endringer i laksetildelingsforskriften innebærer i hovedsak endringer i betingelsene for de ulike vedtakstrinnene i prosessen for tildeling av tillatelse til havbruk til havs.",
     "dok": "horing-3193201",
-    "kapittel": "Tittel og ingress (RSS)",
+    "side": 1,
     "avsnitt": 1
    },
    "usikkerhet": {
-    "fakta": "Forslaget gjelder tre områder til havs, endring i laksetildelingsforskriften og utkast til veileder. Høringsfrist og konkrete vilkår er ikke oppgitt i kilden.",
-    "mulig": "Nye områder kan gi tilgang til lokaliteter for oppdrettere, men kan også endre konkurransevilkårene for eksisterende aktører.",
-    "vurdering": "Kontroller tildelingskriterier, lokalitetsvilkår og høringsfrist i originaldokumentet. Kobling til enkeltselskaper er sannsynlig, ikke dokumentert. Bare tittel og ingress er lest."
+    "fakta": "Forslaget endrer betingelsene for vedtakstrinnene i tildeling av tillatelse til havbruk til havs, og klargjør rettsvirkninger, varighet og begrensninger for områdetilsagnet.",
+    "mulig": "Endringene kan påvirke hvor raskt og på hvilke vilkår eksisterende aktører kan få tillatelser til havs.",
+    "vurdering": "Kandidatene er valgt ut på næringskode alene, som ikke er nok for en salgsmulighet. Høringsfrist, detaljer i forskriftsteksten og eventuelle kommersielle konsekvenser må kontrolleres i originalhøringen."
    },
    "historisk": false,
    "varsle": false,
-   "endringer": [],
+   "endringer": [
+    {
+     "type": "vilkår og kvalifikasjonskrav",
+     "tekst": "Betingelsene for vedtakstrinnene i tildeling av havbruk til havs endres, inkludert rettsvirkninger og varighet for områdetilsagn."
+    }
+   ],
    "nokkeltall": [],
-   "kostnad": 0.00204
+   "kostnad": 0.002242
   },
   "pa:horing-3190736": {
    "sak": "horing-3190736",
@@ -3408,65 +3347,66 @@
    "sak": "horing-3195128",
    "plattform": "pa",
    "signaler": [
-    "bb172a176818"
+    "2a010bebd352",
+    "c69ac5d3bc39"
    ],
    "dokumenter": [
     {
      "id": "horing-3195128",
-     "versjon": "ei-2026-51",
-     "hash": "7949c497aece78a8"
+     "versjon": "ei-2026-52",
+     "hash": "5e550bcd4fbc723e"
     },
     {
      "id": "einnsyn:horing-3195128",
      "versjon": "2"
     }
    ],
-   "grunnlag": "ingress",
+   "grunnlag": "fulltekst",
    "modell": "claude-haiku-5-5",
-   "dato": "2026-12-15",
+   "dato": "2026-12-19",
    "ingenFunn": true,
-   "ingenFunnGrunn": "Høringen gjelder et program for offisiell statistikk som SSB utarbeider. Dokumentet inneholder ingen endringer i rettigheter, plikter, tilgang til data eller rammevilkår for virksomheter. Spekter og Den Norske Advokatforening er høringsinst",
-   "overskrift": "Høring om nasjonalt statistikkprogram 2028-2031",
-   "hvaSkjer": "Finansdepartementet har sendt SSBs forslag til nasjonalt program for offisiell statistikk 2028-2031 på høring. Høringssvar er innkommet fra blant andre Sirk AS.",
-   "konsekvenser": "Ikke oppgitt i kilden. Programmet ser ut til å videreføre eksisterende statistikkvirksomhet uten vesentlige endringer for næringslivet.",
-   "behov": "Ingen konkret bistand foreslått.",
-   "hvorforNaa": "Høringen er avsluttet, og det er ikke identifisert konkret betydning for kandidatselskapene.",
-   "tidspunkt": "ikke oppgitt",
+   "ingenFunnGrunn": "Høringen gjelder SSBs statistikkprogram. Utdragene beskriver ny statistikk, ikke endringer i regler, vilkår, avgifter eller støtte for næringslivet. Spekter er høringsinstans/arbeidsgiverorganisasjon og ikke kommersielt berørt virksomhet.",
+   "overskrift": "Høring om nasjonalt statistikkprogram 2028-2031 uten kommersielle regelendringer",
+   "hvaSkjer": "Finansdepartementet sendte på høring forslag til nasjonalt statistikkprogram 2028-2031. Utdragene viser planlagt ny statistikk om integreringsstønad for nyankomne flyktninger og om befolkningens pensjonsformue.",
+   "konsekvenser": "Ingen konkret virkning på produkt, inntekt, kostnad, marked eller konkurranse er identifisert i utdragene. Statistikken er et offentlig informasjonsgrunnlag.",
+   "behov": "Ikke oppgitt.",
+   "hvorforNaa": "Høringen er offentliggjort 3. desember 2026, men utdragene gir ikke grunnlag for at den har kommersiell betydning for identifiserte virksomheter.",
+   "tidspunkt": "Høringsfrist 26. februar 2027.",
    "tjenester": [],
    "vindu": "aktuell mulighet",
-   "endringstype": "enkeltsak",
+   "endringstype": "konkret forslag",
    "foreslatteSelskaper": [],
    "salgsmulighet": false,
    "status": "høring",
    "aktor": "departement eller direktorat",
    "selskaper": [],
    "avviste": [
-    "871281602",
-    "936575668"
+    "871281602"
    ],
    "berorteTyper": [],
    "prioritet": "lav",
-   "prioritetGrunn": "Gjelder statistikkprogram uten identifisert kommersiell påvirkning.",
+   "prioritetGrunn": "Statistikkprogram uten identifisert kommersiell regelendring.",
    "betydning": "lav",
    "hast": "lav",
    "sikkerhet": "lav",
    "kilde": {
-    "utdrag": "bb172a176818",
-    "sitat": "Høring - forslag til nasjonalt statistikkprogram 2028-2031",
+    "utdrag": "2a010bebd352",
+    "sitat": "SSB tar sikte på å utvikle statistikk om mottakere av integreringsstønad for nyankomne flyktninger, basert på en ny ordning som forventes innført i programperioden.",
     "dok": "horing-3195128",
-    "kapittel": "Tittel og ingress (RSS)",
-    "avsnitt": 1
+    "side": 48,
+    "kapittel": "6.15.3 Offentlige pensjoner og stønader",
+    "avsnitt": 130
    },
    "usikkerhet": {
-    "fakta": "Høringsnotatet er kun lest i tittel og ingress. Originaldokumentet er ikke lest.",
-    "mulig": "Ingen identifiserte konsekvenser for næringslivet.",
-    "vurdering": "Ingen handling nødvendig. Dersom originaldokumentet inneholder nye datakrav eller tilgangsregler for virksomheter, må dette kontrolleres. Bare tittel og ingress er lest."
+    "fakta": "Høringsnotatet fra Finansdepartementet (1. desember 2026) omtaler ny statistikk om integreringsstønad og pensjonsformue. Høringsfrist er 26. februar 2027.",
+    "mulig": "Statistikken kan på sikt gi bedre datagrunnlag for markedsanalyser innen pensjon eller offentlige stønader, men dette er ikke vurdert i kilden.",
+    "vurdering": "Spekter er kandidat fra eInnsyn, men er en arbeidsgiverforening og ikke en berørt virksomhet. Ingen selskaper er identifisert med sikkerhet. Originaldokumentet er ikke lest i sin helhet, bare utdrag."
    },
    "historisk": false,
    "varsle": false,
    "endringer": [],
    "nokkeltall": [],
-   "kostnad": 0.001066
+   "kostnad": 0.001326
   },
   "pa:horing-3191919": {
    "sak": "horing-3191919",
@@ -4501,10 +4441,116 @@
    "endringer": [],
    "nokkeltall": [],
    "kostnad": 0.002776
+  },
+  "pa:horing-3173007": {
+   "sak": "horing-3173007",
+   "plattform": "pa",
+   "signaler": [
+    "21885c923c81",
+    "4b997eedea56",
+    "f9abebcf7d28",
+    "66c8ed65aa9d",
+    "e34dd73c982d"
+   ],
+   "dokumenter": [
+    {
+     "id": "horing-3173007",
+     "versjon": "ei-2026-52",
+     "hash": "f608305aa99ca6a5"
+    },
+    {
+     "id": "einnsyn:horing-3173007",
+     "versjon": "2"
+    }
+   ],
+   "grunnlag": "fulltekst",
+   "modell": "claude-haiku-5-5",
+   "dato": "2026-12-19",
+   "ingenFunn": false,
+   "overskrift": "Høring utvider sykepleieres rekvireringsrett for vaksiner i vaksinasjonsprogram",
+   "hvaSkjer": "Helse- og omsorgsdepartementet foreslår å endre dagens rekvireringsrett for sykepleiere og farmasøyter for vaksiner i vaksinasjonsprogram i tråd med Folkehelseinstituttets og Helsedirektoratets vurderinger. Forslaget endrer også legemiddelhåndteringsforskriften § 7.",
+   "konsekvenser": "Endringen kan redusere farmasøyters og apotekenes faste rolle i vaksinasjon, særlig for influensavaksine. Det kan også gi apotek en mulighet hvis farmasøytisk vaksinering utenfor program utvides.",
+   "behov": "Høringsinnspill før fristen 23. desember 2026, om hvordan endringen påvirker apotekenes vaksinasjonstjenester.",
+   "hvorforNaa": "Høringsfristen er 23. desember 2026, fire dager etter dagens dato, og flere høringsinstanser har allerede levert.",
+   "tidspunkt": "Høringsfrist 2026-12-23",
+   "tjenester": [
+    "Høringsinnspill",
+    "Interessent- og maktkartlegging"
+   ],
+   "vindu": "aktuell mulighet",
+   "endringstype": "konkret forslag",
+   "foreslatteSelskaper": [],
+   "salgsmulighet": true,
+   "status": "høring",
+   "aktor": "departement eller direktorat",
+   "selskaper": [
+    {
+     "orgnr": "965336796",
+     "navn": "Norsk Medisinaldepot (Vitusapotek)",
+     "hvorfor": "Apotekvirksomhet med farmasøytisk vaksinering kan påvirkes av endret rekvireringsrett for farmasøyter.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "982547822",
+     "navn": "Alliance Healthcare (Boots apotek)",
+     "hvorfor": "Apotekdrift kan påvirkes av endringer i farmasøyters rekvireringsrett for influensavaksine.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    },
+    {
+     "orgnr": "913379721",
+     "navn": "Farmasiet AS",
+     "hvorfor": "Apotek som tilbyr vaksinering kan påvirkes av endrede regler for farmasøyter i apotek.",
+     "art": "mulighet",
+     "kobling": "sannsynlig"
+    }
+   ],
+   "avviste": [
+    "983044778",
+    "982826047",
+    "924572051",
+    "914168341",
+    "995605384",
+    "916179480",
+    "912672719"
+   ],
+   "berorteTyper": [
+    "apotek",
+    "farmasøyter"
+   ],
+   "prioritet": "middels",
+   "prioritetGrunn": "Konkret høring med nær frist, men konsekvensen for apotekene må avklares.",
+   "betydning": "middels",
+   "hast": "høy",
+   "sikkerhet": "middels",
+   "kilde": {
+    "utdrag": "66c8ed65aa9d",
+    "sitat": "Departementet legger Folkehelseinstituttets og Helsedirektoratets faglige vurderinger til grunn, og foreslår at dagens rekvireringsrett for sykepleiere og farmasøyter for vaksiner i vaksinasjonsprogram endres i tråd med etatenes anbefalinger.",
+    "dok": "horing-3173007",
+    "side": 14,
+    "kapittel": "6.2.3 Anbefaling",
+    "avsnitt": 57
+   },
+   "usikkerhet": {
+    "fakta": "Høringsfristen er 23. desember 2026, og forslaget endrer rekvireringsretten for vaksiner i program og for influensavaksine.",
+    "mulig": "Apotek som tilbyr vaksinering kan få endret konkurransegrunnlag, og utvidet rekvireringsrett kan gi nye tjenester for apotek.",
+    "vurdering": "Kilden viser ikke omfanget av apotekenes vaksinasjonsvolum eller hvilke apotek som tilbyr tjenesten. Kobling er sannsynlig, ikke dokumentert."
+   },
+   "historisk": false,
+   "varsle": true,
+   "endringer": [
+    {
+     "type": "vilkår og kvalifikasjonskrav",
+     "tekst": "Sykepleieres rekvireringsrett for pneumokokkvaksine i program spesifiseres i forskriftens § 7-1a, og farmasøyters rett for pneumokokkvaksine i § 7-2."
+    }
+   ],
+   "nokkeltall": [],
+   "kostnad": 0.002242
   }
  },
  "ko": {
-  "tid": "2026-12-18T23:36:21.301Z",
+  "tid": "2026-12-19T13:11:35.084Z",
   "antall": 0,
   "saker": []
  }
